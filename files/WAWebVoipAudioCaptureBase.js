@@ -14,7 +14,7 @@ __d(
     "WAWebUserPrefsVoip",
     "WAWebVoipAudioCaptureImplementationFactory",
     "WAWebVoipAudioContextResume",
-    "WAWebVoipDeviceAccessRecoveryGating",
+    "WAWebVoipInitialMicrophone",
     "WAWebVoipMicStreamBackstop",
     "WAWebVoipMicrophoneHealthPresence",
     "WAWebVoipMicrophoneInputState",
@@ -123,17 +123,15 @@ __d(
       ze,
       je,
       Ke,
-      Qe,
-      Xe,
-      Ye = 3,
-      Je = { event: "queued", recovery: "recovery" },
-      Ze = n("$InternalEnum").Mirrored([
+      Qe = 3,
+      Xe = { event: "queued", recovery: "recovery" },
+      Ye = n("$InternalEnum").Mirrored([
         "Uninitialized",
         "Initializing",
         "Ready",
         "Error",
       ]);
-    function et(t) {
+    function Je(t) {
       t.state === "suspended" &&
         t
           .resume()
@@ -156,11 +154,11 @@ __d(
             );
           });
     }
-    function tt(e) {
+    function Ze(e) {
       var t = Reflect.get(e, "closed");
       return t === !0;
     }
-    function nt(e) {
+    function et(e) {
       return (
         (e == null
           ? void 0
@@ -169,9 +167,9 @@ __d(
             })) === !0
       );
     }
-    function rt(e) {
+    function tt(e) {
       try {
-        return nt(e);
+        return et(e);
       } catch (e) {
         return (
           o("WALogger")
@@ -187,7 +185,7 @@ __d(
         );
       }
     }
-    function ot(e, t) {
+    function nt(e, t) {
       if (e === "recovery") {
         o("WALogger")
           .ERROR(
@@ -213,14 +211,14 @@ __d(
         .catching(r("getErrorSafe")(t))
         .sendLogs("voip-mic-device-change-failed");
     }
-    function at(e, t) {
+    function rt(e, t) {
       return e
         ? "capture-handoff"
         : t
           ? "automatic-device-switch"
           : "manual-device-switch";
     }
-    var it = (function () {
+    var ot = (function () {
       function e(e) {
         ((this.audioContext = null),
           (this.mediaStreamSource = null),
@@ -228,7 +226,7 @@ __d(
           (this.audioStream = null),
           (this.audioBuffer = null),
           (this.captureParams = null),
-          (this.audioCaptureInitState = Ze.Uninitialized),
+          (this.audioCaptureInitState = Ye.Uninitialized),
           (this.audioCaptureInitResolvable = null),
           (this.implementation = null),
           (this.deviceChangeHandler = null),
@@ -279,8 +277,8 @@ __d(
         }),
         (t.$3 = function () {
           return (
-            this.audioCaptureInitState === Ze.Ready ||
-            this.audioCaptureInitState === Ze.Initializing
+            this.audioCaptureInitState === Ye.Ready ||
+            this.audioCaptureInitState === Ye.Initializing
           );
         }),
         (t.$6 = function () {
@@ -461,7 +459,7 @@ __d(
               ((e.pendingAutomaticDeviceChange = null),
                 !(
                   t == null ||
-                  e.audioCaptureInitState !== Ze.Ready ||
+                  e.audioCaptureInitState !== Ye.Ready ||
                   (t === "recovery" && !e.$12())
                 ) &&
                   (o("WALogger").LOG(
@@ -472,19 +470,19 @@ __d(
                       ])),
                     t,
                   ),
-                  e.$13(Je[t])));
+                  e.$13(Xe[t])));
             }
           };
           return (n.then(r, r), n);
         }),
         (t.$13 = function (t) {
           this.$11().catch(function (e) {
-            ot(t, e);
+            nt(t, e);
           });
         }),
         (t.$12 = function () {
-          return this.micRecoveryAttempts >= Ye
-            ? (this.micRecoveryAttempts === Ye &&
+          return this.micRecoveryAttempts >= Qe
+            ? (this.micRecoveryAttempts === Qe &&
                 (this.micRecoveryAttempts++,
                 o("WALogger")
                   .WARN(
@@ -493,7 +491,7 @@ __d(
                         "voip: [MicInput] recovery exhausted after ",
                         " automatic switches",
                       ])),
-                    Ye,
+                    Qe,
                   )
                   .tags("non-sad")
                   .sendLogs("voip-mic-input-recovery-exhausted")),
@@ -535,9 +533,9 @@ __d(
         (t.initCaptureDriver = async function (t) {
           var e = t.auto_gain_control,
             n = t.bits_per_sample,
-            a = t.channels,
-            i = t.frames_per_chunk,
-            l = t.sample_rate;
+            r = t.channels,
+            a = t.frames_per_chunk,
+            i = t.sample_rate;
           if (
             (o("WALogger").LOG(
               L ||
@@ -549,13 +547,13 @@ __d(
                   ", autoGainControl=",
                   "",
                 ])),
-              l,
-              a,
-              n,
               i,
+              r,
+              n,
+              a,
               String(e !== !1),
             ),
-            this.audioCaptureInitState !== Ze.Uninitialized)
+            this.audioCaptureInitState !== Ye.Uninitialized)
           ) {
             (o("WALogger")
               .ERROR(
@@ -573,165 +571,133 @@ __d(
               await this.cleanup());
             return;
           }
-          ((this.audioCaptureInitState = Ze.Initializing),
+          ((this.audioCaptureInitState = Ye.Initializing),
             (this.audioCaptureInitResolvable = new (o(
               "WAResolvable",
             ).Resolvable)()));
-          var s = {
-            sampleRate: l,
-            channels: a,
+          var l = {
+            sampleRate: i,
+            channels: r,
             bitsPerSample: n,
-            framesPerChunk: i,
+            framesPerChunk: a,
             autoGainControl: e !== !1,
           };
-          this.captureParams = s;
+          this.captureParams = l;
           try {
+            var s, u;
             await o("WAWebAudioUtility").initWasmModule();
-            var u = await o("WAWebVoipSilentCapture").findMicrophone(),
-              c = u.missingReason,
-              d = u.selectedDeviceId;
-            if (c != null && this.$14(s, c)) return;
-            if (d == null) {
-              var m;
-              ((this.audioCaptureInitState = Ze.Error),
-                (m = this.audioCaptureInitResolvable) == null ||
-                  m.reject(r("err")("voip: [AV] No audio device selected.")));
-              return;
-            }
-            o("WALogger").LOG(
+            var c = await this.$14(l);
+            if (c == null) return;
+            var d = c.getTracks(),
+              m = d.slice(0, 3);
+            (o("WALogger").LOG(
               k ||
                 (k = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: [AV:initCaptureDriver] selected device: ",
+                  "voip: [AV] Initializing audio capture with ",
+                  " devices. Kinds: ",
+                  ", Labels: ",
+                  ", IDs: ",
                   "",
                 ])),
-              d,
-            );
-            var p = s;
-            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-              var _,
-                f,
-                g = await o("WAWebBackendApi").frontendSendAndReceive(
-                  "voipAcquireMediaStream",
-                  { type: "microphone", selectedDeviceId: d, params: p },
-                );
-              if (g == null)
-                throw r("err")("Failed to get media stream from getUserMedia");
-              var h = g.getTracks(),
-                y = h.slice(0, 3);
-              (o("WALogger").LOG(
+              d.length,
+              m.map(function (e) {
+                return e.kind;
+              }),
+              m.map(function (e) {
+                return e.label;
+              }),
+              m.map(function (e) {
+                return e.getSettings().deviceId;
+              }),
+            ),
+              o("WALogger").LOG(
                 I ||
                   (I = babelHelpers.taggedTemplateLiteralLoose([
-                    "voip: [AV] Initializing audio capture with ",
-                    " devices. Kinds: ",
-                    ", Labels: ",
-                    ", IDs: ",
-                    "",
+                    "voip: [AV:initCaptureDriver] granted mic permission and got audio stream",
                   ])),
-                h.length,
-                y.map(function (e) {
-                  return e.kind;
-                }),
-                y.map(function (e) {
-                  return e.label;
-                }),
-                y.map(function (e) {
-                  return e.getSettings().deviceId;
-                }),
               ),
+              (this.audioContext = o(
+                "WAWebVoipSilentCapture",
+              ).createCaptureAudioContext(l)),
+              this.audioContext.state === "suspended" &&
                 o("WALogger").LOG(
                   T ||
                     (T = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: [AV:initCaptureDriver] granted mic permission and got audio stream",
+                      "voip: [AV:initCaptureDriver] AudioContext suspended - will resume when needed",
                     ])),
+                ));
+            try {
+              this.mediaStreamSource =
+                this.audioContext.createMediaStreamSource(c);
+            } catch (e) {
+              throw (
+                o("WALogger").ERROR(
+                  D ||
+                    (D = babelHelpers.taggedTemplateLiteralLoose([
+                      `voip: [AV:initCaptureDriver] Failed to create MediaStreamSource:
+          `,
+                      "",
+                    ])),
+                  e,
                 ),
-                (this.audioContext = o(
-                  "WAWebVoipSilentCapture",
-                ).createCaptureAudioContext(p)),
-                this.audioContext.state === "suspended" &&
-                  o("WALogger").LOG(
-                    D ||
-                      (D = babelHelpers.taggedTemplateLiteralLoose([
-                        "voip: [AV:initCaptureDriver] AudioContext suspended - will resume when needed",
-                      ])),
-                  ));
-              try {
-                this.mediaStreamSource =
-                  this.audioContext.createMediaStreamSource(g);
-              } catch (e) {
-                throw (
-                  o("WALogger").ERROR(
-                    x ||
-                      (x = babelHelpers.taggedTemplateLiteralLoose([
-                        `voip: [AV:initCaptureDriver] Failed to create MediaStreamSource:
-            `,
-                        "",
-                      ])),
-                    e,
-                  ),
-                  e
-                );
-              }
-              (this.$15(g),
-                o("WAWebVoipPerfOptimizations").isPerfOptimizationEnabled(
-                  o("WAWebVoipPerfOptimizations").PerfOptimizationFlag
-                    .WORKLET_PRELOAD,
-                ) &&
-                  ((_ = this.implementation) == null
-                    ? void 0
-                    : _.preloadWorkletModule) != null &&
-                  this.audioContext != null &&
-                  this.implementation.preloadWorkletModule(this.audioContext),
-                this.$16());
-              var C = this.audioContext;
-              (C != null && this.$8(C, g, "initial"),
-                (this.audioCaptureInitState = Ze.Ready),
-                (f = this.audioCaptureInitResolvable) == null || f.resolve());
-            } else {
-              var b;
-              (o("WALogger")
-                .ERROR(
-                  $ ||
-                    ($ = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: [AV:initCaptureDriver] getUserMedia not supported",
-                    ])),
-                )
-                .sendLogs("voip: getUserMedia not supported"),
-                (this.audioCaptureInitState = Ze.Error),
-                (b = this.audioCaptureInitResolvable) == null ||
-                  b.reject(r("err")("getUserMedia not supported")));
+                e
+              );
             }
+            (this.$15(c),
+              o("WAWebVoipPerfOptimizations").isPerfOptimizationEnabled(
+                o("WAWebVoipPerfOptimizations").PerfOptimizationFlag
+                  .WORKLET_PRELOAD,
+              ) &&
+                ((s = this.implementation) == null
+                  ? void 0
+                  : s.preloadWorkletModule) != null &&
+                this.audioContext != null &&
+                this.implementation.preloadWorkletModule(this.audioContext),
+              this.$16());
+            var p = this.audioContext;
+            (p != null && this.$8(p, c, "initial"),
+              (this.audioCaptureInitState = Ye.Ready),
+              (u = this.audioCaptureInitResolvable) == null || u.resolve());
           } catch (e) {
-            var v;
+            var _;
             (o("WALogger")
               .ERROR(
-                P ||
-                  (P = babelHelpers.taggedTemplateLiteralLoose([
+                x ||
+                  (x = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:initCaptureDriver] error: ",
                     "",
                   ])),
                 e,
               )
               .sendLogs("voip: error in initCaptureDriver"),
-              (this.audioCaptureInitState = Ze.Error),
-              (v = this.audioCaptureInitResolvable) == null || v.reject(e),
+              (this.audioCaptureInitState = Ye.Error),
+              (_ = this.audioCaptureInitResolvable) == null || _.reject(e),
               await this.cleanup());
           }
           o("WALogger").LOG(
-            N ||
-              (N = babelHelpers.taggedTemplateLiteralLoose([
+            $ ||
+              ($ = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [AV:initCaptureDriver] completed successfully",
               ])),
           );
         }),
-        (t.$14 = function (t, n) {
+        (t.$14 = async function (t) {
+          var e = await o("WAWebVoipInitialMicrophone").openInitialMicrophone(
+            t,
+          );
+          if (e.type === "stream") return e.stream;
+          if (e.type === "silence") this.$17(t, e.reason);
+          else {
+            var n;
+            ((this.audioCaptureInitState = Ye.Error),
+              (n = this.audioCaptureInitResolvable) == null ||
+                n.reject(e.error));
+          }
+          return null;
+        }),
+        (t.$17 = function (t, n) {
           var e = this,
             r;
-          if (
-            !o(
-              "WAWebVoipDeviceAccessRecoveryGating",
-            ).isDeviceAccessRecoveryEnabled()
-          )
-            return !1;
           try {
             var a = o("WAWebVoipSilentCapture").createSilentCaptureGraph(
                 t,
@@ -746,38 +712,33 @@ __d(
             ((this.audioContext = i), (this.silentSource = l));
           } catch (e) {
             var s;
-            return (
-              o("WALogger")
-                .ERROR(
-                  M ||
-                    (M = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: [AV:initCaptureDriver] silent capture failed: ",
-                      "",
-                    ])),
-                  e,
-                )
-                .sendLogs("voip: silent capture failed"),
-              (this.audioCaptureInitState = Ze.Error),
-              (s = this.audioCaptureInitResolvable) == null || s.reject(e),
-              !0
-            );
+            (o("WALogger")
+              .ERROR(
+                P ||
+                  (P = babelHelpers.taggedTemplateLiteralLoose([
+                    "voip: [AV:initCaptureDriver] silent capture failed: ",
+                    "",
+                  ])),
+                e,
+              )
+              .sendLogs("voip: silent capture failed"),
+              (this.audioCaptureInitState = Ye.Error),
+              (s = this.audioCaptureInitResolvable) == null || s.reject(e));
+            return;
           }
-          return (
-            this.$16(),
-            (this.audioCaptureInitState = Ze.Ready),
+          (this.$16(),
+            (this.audioCaptureInitState = Ye.Ready),
             (r = this.audioCaptureInitResolvable) == null || r.resolve(),
             o("WALogger").LOG(
-              w ||
-                (w = babelHelpers.taggedTemplateLiteralLoose([
+              N ||
+                (N = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:initCaptureDriver] microphone unavailable (",
                   "), capturing silence",
                 ])),
               n,
-            ),
-            !0
-          );
+            ));
         }),
-        (t.$17 = function () {
+        (t.$18 = function () {
           var e = this.silentSource;
           e != null &&
             ((this.silentSource = null),
@@ -800,20 +761,20 @@ __d(
           var e = this.audioStream;
           (e != null &&
             e !== t &&
-            !rt(e) &&
+            !tt(e) &&
             o("WAWebVoipMicStreamBackstop").untrackMicStream(e),
             (this.audioStream = t),
             o("WAWebVoipMicStreamBackstop").trackMicStream(t));
         }),
         (t.hasLiveAudioTrack = function () {
           try {
-            return nt(this.audioStream);
+            return et(this.audioStream);
           } catch (e) {
             return (
               o("WALogger")
                 .WARN(
-                  A ||
-                    (A = babelHelpers.taggedTemplateLiteralLoose([
+                  M ||
+                    (M = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:hasLiveAudioTrack] failed to read microphone track state",
                     ])),
                 )
@@ -826,18 +787,18 @@ __d(
         (t.startCapture = async function (t) {
           var e;
           o("WALogger").LOG(
-            F ||
-              (F = babelHelpers.taggedTemplateLiteralLoose([
+            w ||
+              (w = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [AV:startCapture] start audio capture",
               ])),
           );
           var n = t != null ? t : o("WAWebBoolFunc").returnFalse;
-          if ((await this.$18(n)) && !n()) {
-            if (this.audioCaptureInitState !== Ze.Ready) {
+          if ((await this.$19(n)) && !n()) {
+            if (this.audioCaptureInitState !== Ye.Ready) {
               o("WALogger")
                 .ERROR(
-                  O ||
-                    (O = babelHelpers.taggedTemplateLiteralLoose([
+                  A ||
+                    (A = babelHelpers.taggedTemplateLiteralLoose([
                       `voip: [AV:startCapture] invalid initialization.
         State = `,
                       "",
@@ -854,8 +815,8 @@ __d(
             if (!this.audioContext || r == null) {
               o("WALogger")
                 .ERROR(
-                  B ||
-                    (B = babelHelpers.taggedTemplateLiteralLoose([
+                  F ||
+                    (F = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:startCapture] audio context or media stream source is null",
                     ])),
                 )
@@ -866,8 +827,8 @@ __d(
             if (!a) {
               o("WALogger")
                 .ERROR(
-                  W ||
-                    (W = babelHelpers.taggedTemplateLiteralLoose([
+                  O ||
+                    (O = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:startCapture] capture parameters are null",
                     ])),
                 )
@@ -875,12 +836,12 @@ __d(
               return;
             }
             var i = this.audioContext;
-            await this.$19(i, r, a, n);
+            await this.$20(i, r, a, n);
           }
         }),
-        (t.$18 = async function (t) {
+        (t.$19 = async function (t) {
           if (t()) return !1;
-          if (this.audioCaptureInitState !== Ze.Initializing) return !0;
+          if (this.audioCaptureInitState !== Ye.Initializing) return !0;
           try {
             var e;
             return (
@@ -892,8 +853,8 @@ __d(
           } catch (e) {
             return t()
               ? (o("WALogger").LOG(
-                  q ||
-                    (q = babelHelpers.taggedTemplateLiteralLoose([
+                  B ||
+                    (B = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:startCapture] cancelled after init error: ",
                       "",
                     ])),
@@ -902,8 +863,8 @@ __d(
                 !1)
               : (o("WALogger")
                   .ERROR(
-                    U ||
-                      (U = babelHelpers.taggedTemplateLiteralLoose([
+                    W ||
+                      (W = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:startCapture] error: ",
                         "",
                       ])),
@@ -913,7 +874,7 @@ __d(
                 !1);
           }
         }),
-        (t.$19 = async function (t, n, r, a) {
+        (t.$20 = async function (t, n, r, a) {
           try {
             if (t.state === "suspended") {
               try {
@@ -923,8 +884,8 @@ __d(
               } catch (e) {
                 if (a()) {
                   o("WALogger").LOG(
-                    V ||
-                      (V = babelHelpers.taggedTemplateLiteralLoose([
+                    q ||
+                      (q = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:startCapture] cancelled after AudioContext resume error: ",
                         "",
                       ])),
@@ -933,8 +894,8 @@ __d(
                   return;
                 }
                 o("WALogger").LOG(
-                  H ||
-                    (H = babelHelpers.taggedTemplateLiteralLoose([
+                  U ||
+                    (U = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:startCapture] AudioContext resume failed: ",
                       "",
                     ])),
@@ -947,7 +908,7 @@ __d(
                 r.framesPerChunk * r.channels * Float32Array.BYTES_PER_ELEMENT,
               i = await o("WAWebAudioUtility").mallocWasmBuffer(e);
             if (((this.audioBuffer = i), a())) {
-              await this.$20(i);
+              await this.$21(i);
               return;
             }
             if (
@@ -966,16 +927,16 @@ __d(
             )
               return;
             o("WALogger").LOG(
-              G ||
-                (G = babelHelpers.taggedTemplateLiteralLoose([
+              V ||
+                (V = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:startCapture] audio capture started successfully",
                 ])),
             );
           } catch (e) {
             if (a()) {
               o("WALogger").LOG(
-                z ||
-                  (z = babelHelpers.taggedTemplateLiteralLoose([
+                H ||
+                  (H = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:startCapture] cancelled after start error: ",
                     "",
                   ])),
@@ -985,8 +946,8 @@ __d(
             }
             (o("WALogger")
               .ERROR(
-                j ||
-                  (j = babelHelpers.taggedTemplateLiteralLoose([
+                G ||
+                  (G = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:startCapture] error: ",
                     "",
                   ])),
@@ -996,21 +957,21 @@ __d(
               await this.cleanup());
           }
         }),
-        (t.$20 = async function (t) {
+        (t.$21 = async function (t) {
           if (this.audioBuffer === t) {
             this.audioBuffer = null;
             try {
               (await o("WAWebAudioUtility").freeWasmBuffer(t),
                 o("WALogger").LOG(
-                  K ||
-                    (K = babelHelpers.taggedTemplateLiteralLoose([
+                  z ||
+                    (z = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:stopCapture] freed WASM audio buffer",
                     ])),
                 ));
             } catch (e) {
               o("WALogger").WARN(
-                Q ||
-                  (Q = babelHelpers.taggedTemplateLiteralLoose([
+                j ||
+                  (j = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:stopCapture] error freeing WASM audio buffer: ",
                     "",
                   ])),
@@ -1022,28 +983,28 @@ __d(
         (t.stopCapture = async function (t) {
           if (
             (o("WALogger").LOG(
-              X ||
-                (X = babelHelpers.taggedTemplateLiteralLoose([
+              K ||
+                (K = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: stopCapture",
                 ])),
             ),
-            this.audioCaptureInitState !== Ze.Ready)
+            this.audioCaptureInitState !== Ye.Ready)
           ) {
             if (
               (o("WALogger").WARN(
-                Y ||
-                  (Y = babelHelpers.taggedTemplateLiteralLoose([
+                Q ||
+                  (Q = babelHelpers.taggedTemplateLiteralLoose([
                     `voip: [AV:stopCapture] invalid initialization.
         State = `,
                     "",
                   ])),
                 this.audioCaptureInitState,
               ),
-              this.audioCaptureInitState === Ze.Initializing)
+              this.audioCaptureInitState === Ye.Initializing)
             ) {
               o("WALogger").LOG(
-                J ||
-                  (J = babelHelpers.taggedTemplateLiteralLoose([
+                X ||
+                  (X = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:stopCapture] waiting for init (up to 5s)",
                   ])),
               );
@@ -1073,8 +1034,8 @@ __d(
                 });
               } catch (e) {
                 o("WALogger").WARN(
-                  Z ||
-                    (Z = babelHelpers.taggedTemplateLiteralLoose([
+                  Y ||
+                    (Y = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:stopCapture] init wait failed or timed out, proceeding with cleanup: ",
                       "",
                     ])),
@@ -1083,8 +1044,8 @@ __d(
               }
             }
             o("WALogger").LOG(
-              ee ||
-                (ee = babelHelpers.taggedTemplateLiteralLoose([
+              J ||
+                (J = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:stopCapture] proceeding with cleanup",
                 ])),
             );
@@ -1093,8 +1054,8 @@ __d(
         }),
         (t.cleanup = async function (t) {
           (o("WALogger").LOG(
-            te ||
-              (te = babelHelpers.taggedTemplateLiteralLoose([
+            Z ||
+              (Z = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: cleanup audio capture",
               ])),
           ),
@@ -1116,7 +1077,7 @@ __d(
               ((this.automaticDeviceChangePromise = null),
               (this.pendingAutomaticDeviceChange = null),
               this.$1.stop(),
-              this.$17(),
+              this.$18(),
               await ((n = this.implementation) == null
                 ? void 0
                 : n.stopAudioCapture(void 0, { nativeStopped: t })),
@@ -1124,8 +1085,8 @@ __d(
                 (this.mediaStreamSource.disconnect(),
                 (this.mediaStreamSource = null),
                 o("WALogger").LOG(
-                  ne ||
-                    (ne = babelHelpers.taggedTemplateLiteralLoose([
+                  ee ||
+                    (ee = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: cleanup disconnected media stream source",
                     ])),
                 )),
@@ -1136,8 +1097,8 @@ __d(
                 e.stop();
               }),
                 o("WALogger").LOG(
-                  re ||
-                    (re = babelHelpers.taggedTemplateLiteralLoose([
+                  te ||
+                    (te = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:stopCapture] stopped ",
                       " tracks. Kinds: ",
                       "",
@@ -1149,8 +1110,8 @@ __d(
                 ),
                 (this.audioStream = null),
                 o("WALogger").LOG(
-                  oe ||
-                    (oe = babelHelpers.taggedTemplateLiteralLoose([
+                  ne ||
+                    (ne = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:stopCapture] stopped audio stream",
                     ])),
                 ));
@@ -1163,8 +1124,8 @@ __d(
                 i.state !== "closed" &&
                 i.close().catch(function (e) {
                   o("WALogger").LOG(
-                    ae ||
-                      (ae = babelHelpers.taggedTemplateLiteralLoose([
+                    re ||
+                      (re = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:cleanup] AudioContext close error (non-fatal): ",
                         "",
                       ])),
@@ -1176,12 +1137,12 @@ __d(
           } finally {
             if (this.audioBuffer != null) {
               var l = this.audioBuffer;
-              await this.$20(l);
+              await this.$21(l);
             }
-            ((this.audioCaptureInitState = Ze.Uninitialized),
+            ((this.audioCaptureInitState = Ye.Uninitialized),
               o("WALogger").LOG(
-                ie ||
-                  (ie = babelHelpers.taggedTemplateLiteralLoose([
+                oe ||
+                  (oe = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: cleanup finalized",
                   ])),
               ));
@@ -1190,8 +1151,8 @@ __d(
         (t.switchDevice = async function (t, n, r, a, i) {
           var e = this;
           o("WALogger").LOG(
-            le ||
-              (le = babelHelpers.taggedTemplateLiteralLoose([
+            ae ||
+              (ae = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [AV:switchDevice] deviceId: ",
                 ", forceContextRecreation: ",
                 "",
@@ -1199,12 +1160,12 @@ __d(
             t.slice(0, 8),
             String(r != null ? r : !1),
           );
-          var l = at(r === !0, a === !0);
-          if (this.audioCaptureInitState === Ze.Initializing)
+          var l = rt(r === !0, a === !0);
+          if (this.audioCaptureInitState === Ye.Initializing)
             return (
               o("WALogger").ERROR(
-                se ||
-                  (se = babelHelpers.taggedTemplateLiteralLoose([
+                ie ||
+                  (ie = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] audio capture is initializing already",
                   ])),
               ),
@@ -1221,8 +1182,8 @@ __d(
           if (!s)
             return (
               o("WALogger").ERROR(
-                ue ||
-                  (ue = babelHelpers.taggedTemplateLiteralLoose([
+                le ||
+                  (le = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] capture parameters are null",
                   ])),
               ),
@@ -1232,19 +1193,19 @@ __d(
           if (o("WAWebUA").UA.isFirefox && n != null && u)
             return (
               o("WALogger").LOG(
-                ce ||
-                  (ce = babelHelpers.taggedTemplateLiteralLoose([
+                se ||
+                  (se = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] Firefox context recreation needed, will recreate AudioContext in target window context",
                   ])),
               ),
-              this.$21(t, n, n !== window, l, a)
+              this.$22(t, n, n !== window, l, a)
             );
           var c = this.audioContext;
           if (c == null)
             return (
               o("WALogger").ERROR(
-                de ||
-                  (de = babelHelpers.taggedTemplateLiteralLoose([
+                ue ||
+                  (ue = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] audio context is null",
                   ])),
               ),
@@ -1265,16 +1226,16 @@ __d(
               onStreamUpdate: function (n) {
                 if (
                   p !== e.captureGeneration ||
-                  e.audioCaptureInitState !== Ze.Ready
+                  e.audioCaptureInitState !== Ye.Ready
                 ) {
                   (o("WALogger").WARN(
-                    me ||
-                      (me = babelHelpers.taggedTemplateLiteralLoose([
+                    ce ||
+                      (ce = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:switchDevice] capture stopped before the replacement stream arrived; releasing it",
                       ])),
                   ),
                     (m = !0),
-                    e.$22(null, null, n));
+                    e.$23(null, null, n));
                   return;
                 }
                 ((d = !0), e.$9(!1));
@@ -1287,8 +1248,8 @@ __d(
                       e.stop();
                     }),
                       o("WALogger").LOG(
-                        pe ||
-                          (pe = babelHelpers.taggedTemplateLiteralLoose([
+                        de ||
+                          (de = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [AV:switchDevice] stopped ",
                             " tracks. Kinds: ",
                             "",
@@ -1302,8 +1263,8 @@ __d(
                   (e.mediaStreamSource &&
                     (e.mediaStreamSource.disconnect(),
                     o("WALogger").LOG(
-                      _e ||
-                        (_e = babelHelpers.taggedTemplateLiteralLoose([
+                      me ||
+                        (me = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [AV:switchDevice] disconnected media stream source",
                         ])),
                     )),
@@ -1316,10 +1277,10 @@ __d(
                     e.implementation != null &&
                       e.mediaStreamSource != null &&
                       e.implementation.reconnect(e.mediaStreamSource),
-                    e.$17());
+                    e.$18());
                 } catch (t) {
                   throw (
-                    e.$22(null, null, n),
+                    e.$23(null, null, n),
                     (e.mediaStreamSource = null),
                     (e.audioStream = null),
                     t
@@ -1328,20 +1289,20 @@ __d(
                 (e.$8(c, n, l),
                   e.$1.watchStream(t),
                   o("WALogger").LOG(
-                    fe ||
-                      (fe = babelHelpers.taggedTemplateLiteralLoose([
+                    pe ||
+                      (pe = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:switchDevice] created new media stream source",
                       ])),
                   ));
               },
             });
-          return m ? !1 : this.$23(_, d, t);
+          return m ? !1 : this.$24(_, d, t);
         }),
-        (t.$23 = function (t, n, r) {
+        (t.$24 = function (t, n, r) {
           return t
             ? (o("WALogger").LOG(
-                ge ||
-                  (ge = babelHelpers.taggedTemplateLiteralLoose([
+                _e ||
+                  (_e = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] Successfully switched to device: ",
                     "",
                   ])),
@@ -1349,8 +1310,8 @@ __d(
               ),
               !0)
             : (o("WALogger").ERROR(
-                he ||
-                  (he = babelHelpers.taggedTemplateLiteralLoose([
+                fe ||
+                  (fe = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] Failed to switch to device: ",
                     "",
                   ])),
@@ -1359,13 +1320,13 @@ __d(
               n && this.$7(),
               !1);
         }),
-        (t.$24 = function (t) {
+        (t.$25 = function (t) {
           var e = o("WAWebUA").UA.isFirefox ? t.AudioContext : AudioContext,
             n = new e({ latencyHint: "interactive" });
           return (
             o("WALogger").LOG(
-              ye ||
-                (ye = babelHelpers.taggedTemplateLiteralLoose([
+              ge ||
+                (ge = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:switchDevice] created AudioContext, sample rate: ",
                   "Hz, usedTargetWindowCtor=",
                   "",
@@ -1376,7 +1337,7 @@ __d(
             n
           );
         }),
-        (t.$25 = async function (t) {
+        (t.$26 = async function (t) {
           for (
             var e = t.audioContext,
               n = t.deviceId,
@@ -1416,8 +1377,8 @@ __d(
           return (
             s > 0 &&
               o("WALogger").LOG(
-                Ce ||
-                  (Ce = babelHelpers.taggedTemplateLiteralLoose([
+                he ||
+                  (he = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] completed after ",
                     " retries with delays: ",
                     "ms",
@@ -1428,7 +1389,7 @@ __d(
             u
           );
         }),
-        (t.$26 = async function (t, n, a) {
+        (t.$27 = async function (t, n, a) {
           var e = this.implementation,
             i = this.audioBuffer;
           if (e == null || i == null)
@@ -1446,20 +1407,20 @@ __d(
             onInputLevel: this.$5(),
           });
         }),
-        (t.$27 = function (t) {
+        (t.$28 = function (t) {
           if (t != null)
             try {
               (t.disconnect(),
                 o("WALogger").LOG(
-                  be ||
-                    (be = babelHelpers.taggedTemplateLiteralLoose([
+                  ye ||
+                    (ye = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] disconnected media stream source",
                     ])),
                 ));
             } catch (e) {
               o("WALogger").WARN(
-                ve ||
-                  (ve = babelHelpers.taggedTemplateLiteralLoose([
+                Ce ||
+                  (Ce = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] media stream source disconnect failed: ",
                     "",
                   ])),
@@ -1467,15 +1428,15 @@ __d(
               );
             }
         }),
-        (t.$28 = function (t) {
+        (t.$29 = function (t) {
           if (t != null) {
             var e;
             try {
               e = t.getTracks();
             } catch (e) {
               o("WALogger").WARN(
-                Se ||
-                  (Se = babelHelpers.taggedTemplateLiteralLoose([
+                be ||
+                  (be = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] audio stream getTracks failed: ",
                     "",
                   ])),
@@ -1488,8 +1449,8 @@ __d(
                 e.stop();
               } catch (e) {
                 o("WALogger").WARN(
-                  Re ||
-                    (Re = babelHelpers.taggedTemplateLiteralLoose([
+                  ve ||
+                    (ve = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] audio track stop failed: ",
                       "",
                     ])),
@@ -1498,8 +1459,8 @@ __d(
               }
             }),
               o("WALogger").LOG(
-                Le ||
-                  (Le = babelHelpers.taggedTemplateLiteralLoose([
+                Se ||
+                  (Se = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] attempted to stop ",
                     " audio tracks",
                   ])),
@@ -1507,13 +1468,13 @@ __d(
               ));
           }
         }),
-        (t.$29 = function (t, n) {
+        (t.$30 = function (t, n) {
           if (!(t == null || t.state === "closed"))
             try {
               (t.close().catch(function (e) {
                 o("WALogger").LOG(
-                  Ee ||
-                    (Ee = babelHelpers.taggedTemplateLiteralLoose([
+                  Re ||
+                    (Re = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] ",
                       " AudioContext close failed: ",
                       "",
@@ -1523,8 +1484,8 @@ __d(
                 );
               }),
                 o("WALogger").LOG(
-                  ke ||
-                    (ke = babelHelpers.taggedTemplateLiteralLoose([
+                  Le ||
+                    (Le = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] initiated ",
                       " AudioContext close for context recreation",
                     ])),
@@ -1532,8 +1493,8 @@ __d(
                 ));
             } catch (e) {
               o("WALogger").WARN(
-                Ie ||
-                  (Ie = babelHelpers.taggedTemplateLiteralLoose([
+                Ee ||
+                  (Ee = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] ",
                     " AudioContext close threw: ",
                     "",
@@ -1543,54 +1504,54 @@ __d(
               );
             }
         }),
-        (t.$22 = function (t, n, r) {
-          this.$30({
+        (t.$23 = function (t, n, r) {
+          this.$31({
             audioContext: t,
             audioStream: r,
             logContext: "replacement",
             mediaStreamSource: n,
           });
         }),
-        (t.$31 = function (t, n) {
+        (t.$32 = function (t, n) {
           return (
-            this.$22(t.audioContext, t.mediaStreamSource, t.audioStream),
+            this.$23(t.audioContext, t.mediaStreamSource, t.audioStream),
             n && this.$7(),
             !1
           );
         }),
-        (t.$30 = function (t) {
+        (t.$31 = function (t) {
           var e = t.audioContext,
             n = t.audioStream,
             r = t.logContext,
             a = t.mediaStreamSource;
-          (this.$27(a),
-            this.$28(n),
+          (this.$28(a),
+            this.$29(n),
             n != null &&
-              (rt(n)
+              (tt(n)
                 ? o("WAWebVoipMicStreamBackstop").trackMicStream(n)
                 : o("WAWebVoipMicStreamBackstop").untrackMicStream(n)),
-            this.$29(e, r));
+            this.$30(e, r));
         }),
-        (t.$32 = function () {
+        (t.$33 = function () {
           return {
             audioContext: this.audioContext,
             mediaStreamSource: this.mediaStreamSource,
             audioStream: this.audioStream,
           };
         }),
-        (t.$33 = function (t) {
+        (t.$34 = function (t) {
           (this.audioContext === t.audioContext && (this.audioContext = null),
             this.mediaStreamSource === t.mediaStreamSource &&
               (this.mediaStreamSource = null),
             this.audioStream === t.audioStream && (this.audioStream = null));
         }),
-        (t.$34 = function (t, n) {
-          return this.audioCaptureInitState === Ze.Ready &&
+        (t.$35 = function (t, n) {
+          return this.audioCaptureInitState === Ye.Ready &&
             n === this.captureGeneration
             ? !0
             : (o("WALogger").WARN(
-                Te ||
-                  (Te = babelHelpers.taggedTemplateLiteralLoose([
+                ke ||
+                  (ke = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] capture state changed during ",
                     ", aborting context recreation. State = ",
                     "",
@@ -1600,13 +1561,13 @@ __d(
               ),
               !1);
         }),
-        (t.$35 = function () {
+        (t.$36 = function () {
           return this.implementation != null && this.audioBuffer != null
             ? !0
             : (o("WALogger")
                 .ERROR(
-                  De ||
-                    (De = babelHelpers.taggedTemplateLiteralLoose([
+                  Ie ||
+                    (Ie = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] missing capture implementation or audio buffer",
                     ])),
                 )
@@ -1615,45 +1576,45 @@ __d(
                 ),
               !1);
         }),
-        (t.$36 = async function () {
+        (t.$37 = async function () {
           var e = this.implementation;
           e != null &&
             (await e.stopAudioCapture(),
             o("WALogger").LOG(
-              xe ||
-                (xe = babelHelpers.taggedTemplateLiteralLoose([
+              Te ||
+                (Te = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:switchDevice] stopped audio capture implementation",
                 ])),
             ));
         }),
-        (t.$37 = async function (t) {
-          var e = this.$32();
+        (t.$38 = async function (t) {
+          var e = this.$33();
           return (
             this.$9(!1),
-            await this.$36(),
-            this.$17(),
-            this.$30({
+            await this.$37(),
+            this.$18(),
+            this.$31({
               audioContext: e.audioContext,
               audioStream: e.audioStream,
               logContext: "old",
               mediaStreamSource: e.mediaStreamSource,
             }),
-            this.$33(e),
+            this.$34(e),
             await new Promise(function (e) {
               return window.setTimeout(e, 200);
             }),
             t("current capture release")
           );
         }),
-        (t.$38 = async function () {
+        (t.$39 = async function () {
           var e = this.implementation;
           if (e != null)
             try {
               await e.stopAudioCapture();
             } catch (e) {
               o("WALogger").WARN(
-                $e ||
-                  ($e = babelHelpers.taggedTemplateLiteralLoose([
+                De ||
+                  (De = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] stop capture after context recreation abort failed: ",
                     "",
                   ])),
@@ -1661,11 +1622,11 @@ __d(
               );
             }
         }),
-        (t.$39 = async function (t, n, r, a, i) {
+        (t.$40 = async function (t, n, r, a, i) {
           if (n == null || r == null) {
             (o("WALogger").WARN(
-              Pe ||
-                (Pe = babelHelpers.taggedTemplateLiteralLoose([
+              xe ||
+                (xe = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [AV:switchDevice] cannot rollback context recreation; previous capture graph is missing",
                 ])),
             ),
@@ -1674,15 +1635,15 @@ __d(
           }
           try {
             if (
-              (et(n), await this.$26(n, r, t), i !== this.captureGeneration)
+              (Je(n), await this.$27(n, r, t), i !== this.captureGeneration)
             ) {
               (o("WALogger").LOG(
-                Ne ||
-                  (Ne = babelHelpers.taggedTemplateLiteralLoose([
+                $e ||
+                  ($e = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] capture torn down during rollback; leaving the restored graph to cleanup",
                   ])),
               ),
-                await this.$38());
+                await this.$39());
               return;
             }
             ((this.audioContext = n),
@@ -1691,8 +1652,8 @@ __d(
                 ? (this.$15(a), this.$8(n, a, "rollback"))
                 : this.$3() &&
                   (o("WALogger").WARN(
-                    Me ||
-                      (Me = babelHelpers.taggedTemplateLiteralLoose([
+                    Pe ||
+                      (Pe = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:switchDevice] rolled back without a stream to observe",
                       ])),
                   ),
@@ -1703,16 +1664,16 @@ __d(
                     reason: "rollback",
                   })),
               o("WALogger").LOG(
-                we ||
-                  (we = babelHelpers.taggedTemplateLiteralLoose([
+                Ne ||
+                  (Ne = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] rolled back to previous capture graph after context recreation failure",
                   ])),
               ));
           } catch (e) {
             (o("WALogger")
               .ERROR(
-                Ae ||
-                  (Ae = babelHelpers.taggedTemplateLiteralLoose([
+                Me ||
+                  (Me = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] rollback to previous capture graph failed: ",
                     "",
                   ])),
@@ -1724,11 +1685,11 @@ __d(
               this.$7());
           }
         }),
-        (t.$21 = async function (t, n, r, a, i) {
+        (t.$22 = async function (t, n, r, a, i) {
           var e = this;
           o("WALogger").LOG(
-            Fe ||
-              (Fe = babelHelpers.taggedTemplateLiteralLoose([
+            we ||
+              (we = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [AV:switchDevice] Starting context recreation for device: ",
                 "",
               ])),
@@ -1738,18 +1699,18 @@ __d(
           if (!l)
             return (
               o("WALogger").ERROR(
-                Oe ||
-                  (Oe = babelHelpers.taggedTemplateLiteralLoose([
+                Ae ||
+                  (Ae = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] capture parameters are null",
                   ])),
               ),
               !1
             );
-          if (tt(n))
+          if (Ze(n))
             return (
               o("WALogger").LOG(
-                Be ||
-                  (Be = babelHelpers.taggedTemplateLiteralLoose([
+                Fe ||
+                  (Fe = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] target window already closed, skipping switch",
                   ])),
               ),
@@ -1766,22 +1727,22 @@ __d(
             g = !1,
             h = this.captureGeneration,
             y = function (n) {
-              return e.$34(n, h);
+              return e.$35(n, h);
             },
             C = function () {
-              return e.$31(
+              return e.$32(
                 { audioContext: s, mediaStreamSource: c, audioStream: u },
                 g,
               );
             };
           try {
             if (
-              ((s = this.$24(n)),
-              !this.$35() || (!r && ((g = !0), !(await this.$37(y)))))
+              ((s = this.$25(n)),
+              !this.$36() || (!r && ((g = !0), !(await this.$38(y)))))
             )
               return C();
             if (
-              ((u = await this.$25({
+              ((u = await this.$26({
                 audioContext: s,
                 deviceId: t,
                 params: l,
@@ -1793,8 +1754,8 @@ __d(
                 r
                   ? o("WALogger")
                       .ERROR(
-                        We ||
-                          (We = babelHelpers.taggedTemplateLiteralLoose([
+                        Oe ||
+                          (Oe = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [AV:switchDevice] failed to acquire new audio stream",
                           ])),
                       )
@@ -1803,8 +1764,8 @@ __d(
                       )
                   : o("WALogger")
                       .ERROR(
-                        qe ||
-                          (qe = babelHelpers.taggedTemplateLiteralLoose([
+                        Be ||
+                          (Be = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [AV:switchDevice] failed to reacquire main-window audio stream after releasing popout capture",
                           ])),
                       )
@@ -1815,8 +1776,8 @@ __d(
               );
             if (
               (o("WALogger").LOG(
-                Ue ||
-                  (Ue = babelHelpers.taggedTemplateLiteralLoose([
+                We ||
+                  (We = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] acquired new audio stream before stopping current capture",
                   ])),
               ),
@@ -1825,39 +1786,39 @@ __d(
                 (d = this.audioContext),
                 (m = this.mediaStreamSource),
                 (p = this.audioStream),
-                r && (this.$9(!1), (g = !0), await this.$36(), (_ = !0)),
+                r && (this.$9(!1), (g = !0), await this.$37(), (_ = !0)),
                 !y("capture stop")))
             )
               return C();
             if (
-              (et(s),
-              await this.$26(s, c, l),
+              (Je(s),
+              await this.$27(s, c, l),
               o("WALogger").LOG(
-                Ve ||
-                  (Ve = babelHelpers.taggedTemplateLiteralLoose([
+                qe ||
+                  (qe = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] restarted audio capture implementation",
                   ])),
               ),
               !y("replacement capture start"))
             )
-              return (await this.$38(), C());
+              return (await this.$39(), C());
             if (
-              (this.$17(),
+              (this.$18(),
               (this.audioContext = s),
               (this.mediaStreamSource = c),
               this.$15(u),
               (f = !0),
               this.$8(s, u, a),
               o("WALogger").LOG(
-                He ||
-                  (He = babelHelpers.taggedTemplateLiteralLoose([
+                Ue ||
+                  (Ue = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] created new media stream source from new stream",
                   ])),
               ),
               r)
             )
               try {
-                this.$30({
+                this.$31({
                   audioContext: d,
                   audioStream: p,
                   logContext: "old",
@@ -1865,8 +1826,8 @@ __d(
                 });
               } catch (e) {
                 o("WALogger").WARN(
-                  Ge ||
-                    (Ge = babelHelpers.taggedTemplateLiteralLoose([
+                  Ve ||
+                    (Ve = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] old capture graph cleanup failed after replacement commit: ",
                       "",
                     ])),
@@ -1882,8 +1843,8 @@ __d(
                 ));
             } catch (e) {
               o("WALogger").WARN(
-                ze ||
-                  (ze = babelHelpers.taggedTemplateLiteralLoose([
+                He ||
+                  (He = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] device selection update failed after context recreation: ",
                     "",
                   ])),
@@ -1892,8 +1853,8 @@ __d(
             }
             return (
               o("WALogger").LOG(
-                je ||
-                  (je = babelHelpers.taggedTemplateLiteralLoose([
+                Ge ||
+                  (Ge = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:switchDevice] Successfully switched device with context recreation: ",
                     "",
                   ])),
@@ -1905,8 +1866,8 @@ __d(
             if (
               (o("WALogger")
                 .ERROR(
-                  Ke ||
-                    (Ke = babelHelpers.taggedTemplateLiteralLoose([
+                  ze ||
+                    (ze = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [AV:switchDevice] Context recreation failed: ",
                       "",
                     ])),
@@ -1920,8 +1881,8 @@ __d(
               } catch (e) {
                 o("WALogger")
                   .ERROR(
-                    Qe ||
-                      (Qe = babelHelpers.taggedTemplateLiteralLoose([
+                    je ||
+                      (je = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [AV:switchDevice] cleanup after context recreation failure also failed: ",
                         "",
                       ])),
@@ -1931,7 +1892,7 @@ __d(
                     "voip: switchDevice context recreation cleanup failed",
                   );
               }
-            else _ ? (this.$22(s, c, u), await this.$39(l, d, m, p, h)) : C();
+            else _ ? (this.$23(s, c, u), await this.$40(l, d, m, p, h)) : C();
             return !1;
           }
         }),
@@ -1971,8 +1932,8 @@ __d(
           return (
             c > 2 &&
               o("WALogger").WARN(
-                Xe ||
-                  (Xe = babelHelpers.taggedTemplateLiteralLoose([
+                Ke ||
+                  (Ke = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [AV:",
                     "] processed ",
                     " chunks, remaining buffer: ",
@@ -1991,7 +1952,7 @@ __d(
     ((l.scheduleCallEndMicRelease = o(
       "WAWebVoipMicStreamBackstop",
     ).scheduleCallEndMicRelease),
-      (l.WAWebVoipAudioCaptureBase = it));
+      (l.WAWebVoipAudioCaptureBase = ot));
   },
   98,
 );

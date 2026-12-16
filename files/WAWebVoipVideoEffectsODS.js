@@ -82,6 +82,26 @@ __d(
           r("WAWebODS").incr("web.call.video_effects.worker_recovery.timeout");
           break e;
         }
+        if (e === "frame_timeout_hidden") {
+          r("WAWebODS").incr("web.call.video_effects.frame_timeout.hidden");
+          break e;
+        }
+        if (e === "frame_timeout_after_start") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.frame_timeout.after_start",
+          );
+          break e;
+        }
+        if (e === "frame_timeout_after_change") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.frame_timeout.after_change",
+          );
+          break e;
+        }
+        if (e === "frame_timeout_steady") {
+          r("WAWebODS").incr("web.call.video_effects.frame_timeout.steady");
+          break e;
+        }
         if (e === "model_size_full") {
           r("WAWebODS").incr("web.call.video_effects.model_size.full");
           break e;
@@ -104,6 +124,14 @@ __d(
           r("WAWebODS").incr(
             "web.call.video_effects.model_size.step_down.small",
           );
+          break e;
+        }
+        if (e === "model_size_remembered") {
+          r("WAWebODS").incr("web.call.video_effects.model_size.remembered");
+          break e;
+        }
+        if (e === "frame_rate_reduced") {
+          r("WAWebODS").incr("web.call.video_effects.frame_rate.reduced");
           break e;
         }
         if (e === "warm_up_under_15") {

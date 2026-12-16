@@ -79,8 +79,9 @@ __d(
       L = null,
       E = 0,
       k = null,
-      I = new WeakSet();
-    function T(e) {
+      I = null,
+      T = new WeakSet();
+    function D(e) {
       var t,
         n,
         r,
@@ -99,7 +100,7 @@ __d(
           ? a
           : null;
     }
-    function D(e) {
+    function x(e) {
       var t;
       o("WAWebPathfinderEditingStartBinding").flushPendingEditingStart();
       var n = e.target;
@@ -107,61 +108,69 @@ __d(
         !s(n) ||
         r("justknobx")._("8647") ||
         !m(n) ||
-        I.has(n) ||
+        T.has(n) ||
         (L != null && window.clearTimeout(L),
         (b = n),
-        (v = (t = C != null && h.get(n) === C ? g : null) != null ? t : T(n)),
+        (v = (t = C != null && h.get(n) === C ? g : null) != null ? t : D(n)),
         (S = o(
           "WAWebPathfinderAccountToken",
         ).getPathfinderCaptureAccountToken()),
-        (R = B()),
+        (R = W()),
         (k = E),
+        (I = o("WAWebPathfinderEditingEndScreen").stampScreen(
+          o("WAWebPathfinderScreenName").getEditingScreenName(),
+          o("WAWebPathfinderTopSurface").getTopSurfaceId(),
+          R,
+        )),
         (L = window.setTimeout(function () {
           L = null;
           var e = b,
             t = v,
             n = S,
             r = R,
-            a = k;
+            a = k,
+            i = I;
           if (
             ((b = null),
             (v = null),
             (S = null),
             (R = null),
             (k = null),
-            !(e == null || r == null || r !== B()) &&
+            (I = null),
+            !(e == null || r == null || r !== W()) &&
               !o("WAWebPathfinderFieldEmptiness").hasStaticSecretSignal(e))
           ) {
-            var i = o(
+            var l = o(
               "WAWebPathfinderFieldEmptiness",
             ).getAllowListedTextEmptiness(e);
-            (x(e, a),
+            ($(e, a),
               o("WAWebPathfinderLogger").emitPathfinderEvent({
                 accountTokenAtCapture: n,
                 eventType: "CONTENT_CHANGED",
                 context:
-                  i != null ? JSON.stringify({ is_empty: String(i) }) : null,
+                  l != null ? JSON.stringify({ is_empty: String(l) }) : null,
                 heldBackSurface: t,
                 screenName: o(
-                  "WAWebPathfinderScreenName",
-                ).getEditingScreenName(),
+                  "WAWebPathfinderEditingEndScreen",
+                ).getCoveredScreenName(i, t),
                 timestampMs: Date.now(),
               }));
           }
         }, p)));
     }
-    function x(e, t) {
-      t === E && I.add(e);
+    function $(e, t) {
+      t === E && T.add(e);
     }
-    function $() {
+    function P() {
       (L != null && (window.clearTimeout(L), (L = null)),
         (b = null),
         (v = null),
         (S = null),
         (R = null),
-        (k = null));
+        (k = null),
+        (I = null));
     }
-    function P(e) {
+    function N(e) {
       o("WAWebPathfinderEditingStartBinding").flushPendingEditingStart();
       var t = e.target,
         n = o("WAWebPathfinderEditingStartBinding").isUserFocus(t, e.timeStamp);
@@ -169,7 +178,7 @@ __d(
         if (
           (E++,
           o("WAWebPathfinderFieldEmptiness").markPasswordField(t),
-          I.delete(t),
+          T.delete(t),
           !m(t))
         ) {
           o("WAWebPathfinderHealthReporter").recordPathfinderHealthCounter(
@@ -179,12 +188,12 @@ __d(
           return;
         }
         var r = o("WAWebPathfinderEditKey").getStableEditKey(t);
-        if (r != null && !N(t, r)) {
+        if (r != null && !M(t, r)) {
           ((f = r),
             o("WAWebPathfinderEditingEndScreen").beginEditStart(r),
             (C = y++),
             h.set(t, C),
-            (g = T(t)));
+            (g = D(t)));
           var a = {
             eventType: "BEGIN_EDITING",
             heldBackSurface: g,
@@ -195,14 +204,14 @@ __d(
             targetTrackingId: r,
             timestampMs: Date.now(),
           };
-          M(a, n);
+          w(a, n);
         }
       }
     }
-    function N(e, t) {
-      return f === t && (g == null || W(e));
-    }
     function M(e, t) {
+      return f === t && (g == null || q(e));
+    }
+    function w(e, t) {
       t
         ? ((e.screenName = o(
             "WAWebPathfinderScreenName",
@@ -217,29 +226,29 @@ __d(
           ).getPathfinderCaptureAccountToken()),
           o("WAWebPathfinderEditingStartBinding").deferEditingStart(
             e,
-            w,
+            A,
             o("WAWebPathfinderEditingEndScreen").recordEditStart,
           ));
     }
-    function w(e, t) {
+    function A(e, t) {
       f === e && (g != null || (g = t));
     }
-    function A() {
+    function F() {
       return (
         o("WAWebPathfinderEditingStartBinding").flushPendingEditingStart(),
         f != null && g != null
       );
     }
-    function F() {
+    function O() {
       var e = o(
         "WAWebPathfinderEditingStartBinding",
       ).discardPendingEditingStart();
       e != null && e === f && (g != null || (g = _));
     }
-    function O(e) {
+    function B(e) {
       o("WAWebPathfinderEditingStartBinding").flushPendingEditingStart();
       var t = e.target;
-      if (!(!(t instanceof HTMLElement) || !s(t)) && !(!W(t) && !m(t))) {
+      if (!(!(t instanceof HTMLElement) || !s(t)) && !(!q(t) && !m(t))) {
         var n =
           C != null && h.get(t) === C
             ? f
@@ -268,19 +277,19 @@ __d(
         }
       }
     }
-    function B() {
+    function W() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    function W(e) {
+    function q(e) {
       return C != null && h.get(e) === C;
     }
-    ((l.handleInput = D),
-      (l.discardPendingContentChanged = $),
-      (l.handleFocusIn = P),
-      (l.isCurrentEditWithheld = A),
-      (l.discardRotatedEditingStart = F),
-      (l.handleFocusOut = O));
+    ((l.handleInput = x),
+      (l.discardPendingContentChanged = P),
+      (l.handleFocusIn = N),
+      (l.isCurrentEditWithheld = F),
+      (l.discardRotatedEditingStart = O),
+      (l.handleFocusOut = B));
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "WAWebWorkDirectoryFetchMembersJob",
   [
     "WALogger",
+    "WAWebCanonicalGating",
     "WAWebCanonicalUtils",
     "WAWebNoop",
     "WAWebRelayClient",
@@ -77,6 +78,9 @@ __d(
       );
     }
     async function R(e) {
+      !o("WAWebCanonicalUtils").isCanonicalPresent() &&
+        o("WAWebCanonicalGating").isCanonicalEnabled() &&
+        (await o("WAWebCanonicalUtils").waitForCanonicalPresent());
       var t = new Map(),
         n = { invalidLidCount: 0 };
       try {

@@ -103,13 +103,14 @@ __d(
       H,
       G,
       z,
-      j = 9e4,
-      K = 300 * 1e3,
-      Q = 45 * 1e3,
-      X = 600 * 1e3,
-      Y = 9e4,
-      J = 300 * 1e3;
-    function Z() {
+      j,
+      K = 9e4,
+      Q = 300 * 1e3,
+      X = 45 * 1e3,
+      Y = 600 * 1e3,
+      J = 9e4,
+      Z = 300 * 1e3;
+    function ee() {
       return (
         "hidden=" +
         String(document.hidden) +
@@ -119,39 +120,39 @@ __d(
         String(document.hasFocus())
       );
     }
-    function ee(e) {
+    function te(e) {
       e === "foreground"
         ? o("WAWebCoreActionsODS").logCallVoipRpcReadyTimeoutForeground()
         : o("WAWebCoreActionsODS").logCallVoipRpcReadyTimeoutAbsolute();
     }
-    function te(e) {
+    function ne(e) {
       e === "foreground"
         ? o("WAWebCoreActionsODS").logCallVoipRpcInitTimeoutForeground()
         : o("WAWebCoreActionsODS").logCallVoipRpcInitTimeoutAbsolute();
     }
-    function ne() {
+    function re() {
       try {
         return r("justknobx")._("1699");
       } catch (e) {
         return !1;
       }
     }
-    function re() {
+    function oe() {
       try {
         return r("justknobx")._("360");
       } catch (e) {
         return !1;
       }
     }
-    function oe() {
+    function ae() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_voip_pre_init_worker_bootstrap",
       );
     }
-    function ae() {
+    function ie() {
       var t;
-      re();
-      var n = oe();
+      oe();
+      var n = ae();
       o("WAWebCrashAnnotations").logVoipWorkerBootstrapModeForCrash(n);
       var a = new (r("WAWebVoipInitializationBarrier"))(),
         i = o("WAWebBackendApi").frontendSendAndReceive("initializeVoipWasm");
@@ -161,12 +162,12 @@ __d(
         },
       );
       var l = 0,
-        ae = null,
-        ie = new (r("WAWebVoipJsWorkerRespawnGate"))(),
-        le = !1,
+        ie = null,
+        le = new (r("WAWebVoipJsWorkerRespawnGate"))(),
         se = !1,
-        ue = !1;
-      function ce(t, n, a, i) {
+        ue = !1,
+        ce = !1;
+      function de(t, n, a, i) {
         return new Promise(function (l, m) {
           var p = !1,
             _ = null,
@@ -187,7 +188,7 @@ __d(
                   h(),
                   y(),
                   a.close("RPC ready timeout"),
-                  ee(l));
+                  te(l));
                 var t =
                   l === "foreground"
                     ? "foreground timeout"
@@ -206,7 +207,7 @@ __d(
                   t,
                   s.wallMs.toFixed(1),
                   s.visibleMs.toFixed(1),
-                  Z(),
+                  ee(),
                 ),
                   m(
                     r("err")(
@@ -231,13 +232,13 @@ __d(
                     ])),
                   n,
                   t.wallMs.toFixed(1),
-                  Z(),
+                  ee(),
                 ),
                 (g = o(
                   "WAWebVisibilityAwareTimeout",
                 ).startVisibilityAwareTimeout({
-                  foregroundMs: Q,
-                  absoluteMs: X,
+                  foregroundMs: X,
+                  absoluteMs: Y,
                   onTimeout: function (n, r) {
                     (n === "foreground"
                       ? o(
@@ -256,11 +257,11 @@ __d(
                 })));
             },
             v = o("WAWebVisibilityAwareTimeout").startVisibilityAwareTimeout({
-              foregroundMs: j,
-              absoluteMs: K,
+              foregroundMs: K,
+              absoluteMs: Q,
               onTimeout: function (t, n) {
                 if (!p) {
-                  if (ne() && t === "absolute" && document.hidden && !f) {
+                  if (re() && t === "absolute" && document.hidden && !f) {
                     ((f = !0), b(n));
                     return;
                   }
@@ -278,7 +279,7 @@ __d(
                     ])),
                   n,
                   t.visibleMs.toFixed(1),
-                  Z(),
+                  ee(),
                 );
               },
               onResume: function (t) {
@@ -292,7 +293,7 @@ __d(
                     ])),
                   n,
                   t.visibleMs.toFixed(1),
-                  Z(),
+                  ee(),
                 );
               },
             }),
@@ -333,14 +334,14 @@ __d(
                   String(r),
                   t.wallMs.toFixed(1),
                   t.visibleMs.toFixed(1),
-                  Z(),
+                  ee(),
                 ),
                   l({ incomingSignalingFromHeap: r }));
               }
             })));
         });
       }
-      function de(e, t, n) {
+      function me(e, t, n) {
         return e.shutdown().catch(function (e) {
           (e instanceof o("WACustomError").TimeoutError
             ? r("WAWebODS").incr("web.call.voip_init.js_worker.join_timeout")
@@ -357,7 +358,7 @@ __d(
             ));
         });
       }
-      function me(e) {
+      function pe(e) {
         var t = e instanceof Error ? e.message : String(e);
         return (
           t.includes(
@@ -370,15 +371,15 @@ __d(
           )
         );
       }
-      function pe(e, t) {
+      function _e(e, t) {
         if (
           (o(
             "WAWebCoreActionsODS",
           ).logCallVoipRpcReadyCleanupShutdownAttempted(),
           o("WAWebVoipPthreadWorkerFields").isPthreadWorkerLoaded(e.worker))
         ) {
-          ie.track(
-            de(
+          le.track(
+            me(
               e,
               "RPC ready failure",
               o("WAWebCoreActionsODS").logCallVoipRpcReadyCleanupShutdownFailed,
@@ -390,7 +391,7 @@ __d(
           o(
             "WAWebVoipPthreadHardening",
           ).isVoipWorkerLifecycleHardeningEnabled() &&
-          me(t)
+          pe(t)
         ) {
           e.discardUnloadedWorker();
           return;
@@ -418,8 +419,8 @@ __d(
               ));
           }));
       }
-      function _e() {
-        var e = ae;
+      function fe() {
+        var e = ie;
         if (e != null) return e;
         var t = o(
           "WAWebVoipPthreadGlueFailureTracker",
@@ -427,17 +428,17 @@ __d(
         if (t != null) return Promise.reject(t);
         var a = (async function () {
           if (
-            ie.hasPending() &&
+            le.hasPending() &&
             (o("WALogger").LOG(
               f ||
                 (f = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WorkerProxy] waiting for previous worker shutdown before respawn",
                 ])),
             ),
-            await ie.waitForPrevious(function () {
-              return ae === a;
+            await le.waitForPrevious(function () {
+              return ie === a;
             }),
-            ae !== a)
+            ie !== a)
           )
             throw r("err")(
               "voip: JsWorkerThread lifecycle superseded while waiting",
@@ -486,7 +487,7 @@ __d(
             p = o(
               "WAWebVoipPthreadGlueFailureTracker",
             ).failFastOnPthreadGlueFailure(
-              ce(s, d, c, m.signal),
+              de(s, d, c, m.signal),
               "pthread_bootstrap",
               { workerID: s.getWorkerID(), ownsThread: !0 },
             );
@@ -498,7 +499,7 @@ __d(
                 "",
               ])),
             d,
-            Z(),
+            ee(),
           ),
             s.worker.postMessage(
               {
@@ -518,7 +519,7 @@ __d(
               );
             });
           } catch (e) {
-            throw (m.abort(e), c.close("RPC ready failure"), pe(s, e), e);
+            throw (m.abort(e), c.close("RPC ready failure"), _e(s, e), e);
           }
           return (
             o("WALogger").LOG(
@@ -527,18 +528,18 @@ __d(
                   "voip: [WorkerProxy] RPC channel ready",
                 ])),
             ),
-            le &&
-              ((le = !1),
+            se &&
+              ((se = !1),
               o("WAWebCoreActionsODS").logCallVoipRpcReadyRetrySuccess()),
             { jsWorker: s, rpc: c, capabilities: _ }
           );
         })();
         return (
-          (ae = a),
+          (ie = a),
           a.catch(function (e) {
-            ae === a &&
-              ((ae = null),
-              (le = !0),
+            ie === a &&
+              ((ie = null),
+              (se = !0),
               o("WALogger").WARN(
                 b ||
                   (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -547,50 +548,50 @@ __d(
                     "",
                   ])),
                 String(e),
-                Z(),
+                ee(),
               ));
           }),
           a
         );
       }
-      function fe() {
-        if (n && ue)
+      function ge() {
+        if (n && ce)
           throw r("err")(
             "voip: RPC attempted while worker lifecycle is shutting down",
           );
       }
-      async function ge(e) {
-        (fe(), n && (await a.wait()), fe());
-        var t = await _e(),
+      async function he(e) {
+        (ge(), n && (await a.wait()), ge());
+        var t = await fe(),
           r = t.capabilities,
           o = t.rpc;
-        fe();
+        ge();
         var i = e(r),
           l = i.args,
           s = i.method,
           u = i.transferList;
         o.fire({ args: l, method: s, transferList: u });
       }
-      function he(e, t, n) {
-        return ge(function () {
+      function ye(e, t, n) {
+        return he(function () {
           return { args: t, method: e, transferList: n };
         });
       }
-      async function ye(e, t, r, o) {
-        (fe(), n && (await a.wait()), fe());
-        var i = await _e(),
+      async function Ce(e, t, r, o) {
+        (ge(), n && (await a.wait()), ge());
+        var i = await fe(),
           l = i.rpc;
         return (
-          fe(),
+          ge(),
           l.invoke({ args: t, method: e, timeoutMs: o, transferList: r })
         );
       }
-      function Ce(e, t, n) {
-        ue ||
-          he(e, t, n).catch(function (t) {
-            ue ||
-              se ||
-              ((se = !0),
+      function be(e, t, n) {
+        ce ||
+          ye(e, t, n).catch(function (t) {
+            ce ||
+              ue ||
+              ((ue = !0),
               o("WALogger")
                 .ERROR(
                   v ||
@@ -604,10 +605,10 @@ __d(
                 .sendLogs("voip-worker-rpc-fire-failed"));
           });
       }
-      function be(e) {
+      function ve(e) {
         o("WAWebVoipWebTransportConnectionManager").registerPacketHandler(
           function (t, n, r) {
-            ue ||
+            ce ||
               e.fire({
                 args: { packet: t, ip: n, port: r },
                 method: "handleOnTransportMessage",
@@ -616,27 +617,27 @@ __d(
           },
         );
       }
-      async function ve(e, t, n) {
-        var r = await _e(),
+      async function Se(e, t, n) {
+        var r = await fe(),
           a = r.rpc;
         return a.invokeWithVisibilityAwareTimeout(
           e,
           t,
           {
-            foregroundMs: Y,
-            absoluteMs: J,
-            onTimeout: te,
+            foregroundMs: J,
+            absoluteMs: Z,
+            onTimeout: ne,
             onBackgroundPauseSuccess: o("WAWebCoreActionsODS")
               .logCallVoipRpcInitBackgroundPauseSuccess,
           },
           n,
         );
       }
-      function Se(e) {
-        var t = ae;
+      function Re(e) {
+        var t = ie;
         t != null &&
-          ((ae = null),
-          (le = !0),
+          ((ie = null),
+          (se = !0),
           o("WAWebVoipLogDrainer").stopLogDrainer(),
           o("WALogger").WARN(
             S ||
@@ -646,19 +647,19 @@ __d(
                 "",
               ])),
             String(e),
-            Z(),
+            ee(),
           ),
-          ie.track(
+          le.track(
             t
               .then(function (e) {
                 var t = e.jsWorker,
                   n = e.rpc;
-                return (n.close("VoIP init failure"), de(t, "init failure"));
+                return (n.close("VoIP init failure"), me(t, "init failure"));
               })
               .catch(r("WAWebNoop")),
           ));
       }
-      var Re = {
+      var Le = {
           onVoipReady: (t = r("WAWebNoop")),
           onCallEvent: t,
           initCaptureDriverJS: o("WAWebVoipAudioCaptureAndPlayback")
@@ -666,14 +667,14 @@ __d(
           startCaptureJS: o("WAWebVoipAudioCaptureAndPlayback").startCaptureJS,
           stopCaptureJS: o("WAWebVoipAudioCaptureAndPlayback").stopCaptureJS,
         },
-        Le = babelHelpers.extends(
+        Ee = babelHelpers.extends(
           {
             type: "web",
             parsers: r("WAWebVoipJsonParsersWeb"),
             voipInit: async function (t, a, l) {
               var e;
-              ue = !1;
-              var s = await _e(),
+              ce = !1;
+              var s = await fe(),
                 u = s.rpc,
                 c = await i;
               (o("WAWebVoipGatingUtils").resetWebTransportFallbackState(),
@@ -685,7 +686,7 @@ __d(
                     ])),
                   String(o("WAWebVoipGatingUtils").isWebTransportEnabled()),
                 ),
-                n || be(u),
+                n || ve(u),
                 o(
                   "WAWebVoipRelayReachability",
                 ).registerWebTransportConnectingCheck(
@@ -822,7 +823,7 @@ __d(
                   (await o(
                     "WAWebVoipPthreadGlueFailureTracker",
                   ).failFastOnPthreadGlueFailure(
-                    ve("voipInit", {
+                    Se("voipInit", {
                       selfJid: t,
                       selfUserJid: a,
                       selfLid: l,
@@ -845,7 +846,7 @@ __d(
                     );
                 }
               } catch (e) {
-                throw (Se(e), e);
+                throw (Re(e), e);
               } finally {
                 o("WAWebVoipQplHelpers").voipInitQplAddPoint(
                   o("WAWebVoipQplHelpers").VoipInitQplPoint.VOIP_STACK_INIT_END,
@@ -855,11 +856,11 @@ __d(
                 c,
                 "voip_stack_init",
               ),
-                (se = !1),
+                (ue = !1),
                 o(
                   "WAWebVoipAv1EncodeSupport",
                 ).checkWebCodecsAv1EncodeWhenEnabled(p, function (e) {
-                  return Ce("setWebCodecsAv1EncodeSupport", { supported: e });
+                  return be("setWebCodecsAv1EncodeSupport", { supported: e });
                 }));
               var y = c.getWebP2PVirtualIpv4(),
                 C = c.getWebP2PVirtualIpv6(),
@@ -871,7 +872,7 @@ __d(
               ),
                 o("WAWebVoipP2PConnectionManager").registerOnDataChannelMessage(
                   function (e) {
-                    Ce(
+                    be(
                       "handleOnTransportMessage",
                       { packet: e, ip: y, port: b },
                       [e],
@@ -890,7 +891,7 @@ __d(
                           "voip: P2P DataChannel opened, notifying WASM active=true",
                         ])),
                     ),
-                    Ce("notifyWebP2PChannelReady", { active: !0, useIPv6: !1 }))
+                    be("notifyWebP2PChannelReady", { active: !0, useIPv6: !1 }))
                   : v &&
                     ((v = !1),
                     o("WALogger").LOG(
@@ -901,12 +902,12 @@ __d(
                         ])),
                       e,
                     ),
-                    Ce("notifyWebP2PChannelReady", {
+                    be("notifyWebP2PChannelReady", {
                       active: !1,
                       useIPv6: !1,
                     }));
               }),
-                n && be(u));
+                n && ve(u));
             },
             setHideMyIp: async function (t) {
               (o("WALogger").LOG(
@@ -917,10 +918,10 @@ __d(
                   ])),
                 t,
               ),
-                await ve("setHideMyIp", { hideMyIp: t }));
+                await Se("setHideMyIp", { hideMyIp: t }));
             },
             setOwnOtherDeviceJids: async function (t) {
-              await he("setOwnOtherDeviceJids", { ownOtherDeviceJids: t });
+              await ye("setOwnOtherDeviceJids", { ownOtherDeviceJids: t });
             },
             handleSignOut: function () {
               if (
@@ -931,11 +932,11 @@ __d(
                     ])),
                 ),
                 n &&
-                  ((ue = !0),
+                  ((ce = !0),
                   a.reset(),
                   o("WAWebVoipP2PConnectionManager").cleanupP2PConnection()),
+                (ue = !1),
                 (se = !1),
-                (le = !1),
                 o("WAWebVoipLogDrainer").stopLogDrainer(),
                 o(
                   "WAWebVoipWebTransportConnectionManager",
@@ -946,16 +947,16 @@ __d(
                 ).finalizeFallbackOutcome(),
                 o("WAWebVoipTransportFallbackTracker").resetFallbackTracker(),
                 o("WAWebVoipGatingUtils").resetWebTransportFallbackState(),
-                ae != null)
+                ie != null)
               ) {
-                var e = ae;
-                ((ae = null),
-                  ie.track(
+                var e = ie;
+                ((ie = null),
+                  le.track(
                     e
                       .then(function (e) {
                         var t = e.jsWorker,
                           n = e.rpc;
-                        return (n.close("sign out"), de(t, "sign out"));
+                        return (n.close("sign out"), me(t, "sign out"));
                       })
                       .catch(function (e) {
                         o("WALogger").WARN(
@@ -986,7 +987,7 @@ __d(
                     e,
                   );
                 }),
-                await he("startCall", {
+                await ye("startCall", {
                   peerJid: t.toString({ legacy: !0 }),
                   deviceJids: n,
                   callId: r,
@@ -1039,7 +1040,7 @@ __d(
                     e,
                   );
                 }),
-                await he("startGroupCall", {
+                await ye("startGroupCall", {
                   pnUserJids: t,
                   lidUserJids: n,
                   deviceJidsCsv: r,
@@ -1075,7 +1076,7 @@ __d(
                           .LOBBY_ENTRY_POINT_TYPE.OPEN_FOR_RINGING,
                   ),
                 o("WAWebVoipCallIdProvider").resetPendingCallId(),
-                await he("acceptCall", {
+                await ye("acceptCall", {
                   isMicEnabled: t,
                   isCameraEnabled: n,
                 }));
@@ -1085,18 +1086,18 @@ __d(
                 o("WAWebVoipLocalCallStateStore").getLocalCallState() ===
                   o("WAWebVoipWaCallEnums").CallState.Rejoining,
               ),
-                await he("rejectCallWithEndReason", { endReason: t }));
+                await ye("rejectCallWithEndReason", { endReason: t }));
             },
           },
           o(
             "WAWebVoipWorkerProxyScreeningCalls",
-          ).createWorkerProxyScreeningCalls(ye),
+          ).createWorkerProxyScreeningCalls(Ce),
           {
             endCall: async function (t, n) {
               o("WAWebVoipGatingUtils").isWebTransportEnabled() &&
                 o("WAWebVoipWebTransportConnectionManager").prepareForEndCall();
               try {
-                await he("endCall", { endCallReason: t, sendTerminate: n });
+                await ye("endCall", { endCallReason: t, sendTerminate: n });
               } finally {
                 (o("WAWebVoipGatingUtils").isWebTransportEnabled() &&
                   o(
@@ -1110,10 +1111,10 @@ __d(
               }
             },
             transferCallStart: async function (t) {
-              return Number(await ye("transferCallStart", t));
+              return Number(await Ce("transferCallStart", t));
             },
             rejectCallWithoutCallContext: async function (t, n, r, o, a, i, l) {
-              await he("rejectCallWithoutCallContext", {
+              await ye("rejectCallWithoutCallContext", {
                 callId: t,
                 isGroupCall: n,
                 peerJid: r,
@@ -1159,7 +1160,7 @@ __d(
                 !f,
               ),
                 o("WAWebVoipCallIdProvider").resetPendingCallId(),
-                await he("joinOngoingCall", {
+                await ye("joinOngoingCall", {
                   callId: t,
                   callCreatorJid: n,
                   initialPeerJid: r,
@@ -1182,13 +1183,13 @@ __d(
           },
           o(
             "WAWebVoipWorkerProxyVoiceChatCalls",
-          ).createWorkerProxyVoiceChatCalls(ye, function () {
+          ).createWorkerProxyVoiceChatCalls(Ce, function () {
             return i;
           }),
           o(
             "WAWebVoipWorkerProxyFieldstatsCalls",
-          ).createWorkerProxyFieldstatsCalls(ye, function () {
-            return ae != null && !ue;
+          ).createWorkerProxyFieldstatsCalls(Ce, function () {
+            return ie != null && !ce;
           }),
           {
             simulateNativeAnr: t,
@@ -1226,7 +1227,7 @@ __d(
                 r != null ? r : null,
               ),
                 o("WAWebVoipCallIdProvider").resetPendingCallId());
-              var s = await ye("previewCallLink", {
+              var s = await Ce("previewCallLink", {
                 token: t,
                 videoEnabled: n,
                 lobbyEntryType: r != null ? r : 0,
@@ -1250,23 +1251,38 @@ __d(
               );
             },
             joinCallLink: async function () {
-              if (!o("WAWebVoipGatingUtils").isCallingEnabled()) {
-                o("WALogger").ERROR(
-                  B ||
-                    (B = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: joinCallLink: Call link feature is not enabled",
-                    ])),
+              if (!o("WAWebVoipGatingUtils").isCallingEnabled())
+                return (
+                  o("WALogger").ERROR(
+                    B ||
+                      (B = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: joinCallLink: Call link feature is not enabled",
+                      ])),
+                  ),
+                  -1
                 );
-                return;
-              }
-              await he("joinCallLink", {});
+              var e = Number(await Ce("joinCallLink", {}));
+              return (
+                e !== 0 &&
+                  o("WALogger")
+                    .ERROR(
+                      W ||
+                        (W = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: joinCallLink: failed with status ",
+                          "",
+                        ])),
+                      e,
+                    )
+                    .sendLogs("voip-join-call-link-failed"),
+                e
+              );
             },
             previewAndJoinCallLink: async function (t, n, r, a, l, s) {
               if (!o("WAWebVoipGatingUtils").isCallingEnabled())
                 return (
                   o("WALogger").ERROR(
-                    W ||
-                      (W = babelHelpers.taggedTemplateLiteralLoose([
+                    q ||
+                      (q = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: previewAndJoinCallLink: call links disabled",
                       ])),
                   ),
@@ -1282,15 +1298,15 @@ __d(
                   .initMLModelsForCall(e)
                   .catch(function (e) {
                     o("WALogger").WARN(
-                      q ||
-                        (q = babelHelpers.taggedTemplateLiteralLoose([
+                      U ||
+                        (U = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [initMLModelsForCall] unhandled error: ",
                           "",
                         ])),
                       e,
                     );
                   }),
-                await he("previewAndJoinCallLink", {
+                await ye("previewAndJoinCallLink", {
                   token: t,
                   videoEnabled: n,
                   lobbyEntryType: r != null ? r : 0,
@@ -1306,71 +1322,71 @@ __d(
           },
           o(
             "WAWebVoipWorkerProxySignalingCalls",
-          ).createWorkerProxySignalingCalls(he, ge, function () {
+          ).createWorkerProxySignalingCalls(ye, he, function () {
             return i;
           }),
           {
             notifyDeviceIdentityChangedOrDeleted: t,
             handleOnTransportMessage: async function (t, n, r) {
-              await he(
+              await ye(
                 "handleOnTransportMessage",
                 { packet: t, ip: n, port: r },
                 [t],
               );
             },
             markRelayConnected: async function (t, n) {
-              await he("markRelayConnected", { ip: t, port: n });
+              await ye("markRelayConnected", { ip: t, port: n });
             },
             logTsEventStringData: async function (t, n, r) {
-              ae != null &&
-                Ce("logTsEventStringData", {
+              ie != null &&
+                be("logTsEventStringData", {
                   eventId: t,
                   eventValue: n,
                   ignoreDupe: r,
                 });
             },
             setCallMute: async function (t) {
-              var e = await ye("setCallMute", { enable: t });
+              var e = await Ce("setCallMute", { enable: t });
               return Number(e);
             },
             setCallVideoMute: async function (t) {
               if (!t && !o("WAWebVoipLocalVideoPolicy").isLocalVideoAllowed())
                 return (
                   o("WALogger").LOG(
-                    U ||
-                      (U = babelHelpers.taggedTemplateLiteralLoose([
+                    V ||
+                      (V = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: setCallVideoMute(false) blocked by local video policy",
                       ])),
                   ),
                   o("WAWebVoipLocalVideoPolicy").LOCAL_VIDEO_BLOCKED_STATUS
                 );
-              var e = await ye("setCallVideoMute", { enable: t });
+              var e = await Ce("setCallVideoMute", { enable: t });
               return Number(e);
             },
             videoStreamPause: async function () {
-              var e = await ye("videoStreamPause", {});
+              var e = await Ce("videoStreamPause", {});
               return Number(e);
             },
             videoStreamResume: async function () {
-              var e = await ye("videoStreamResume", {});
+              var e = await Ce("videoStreamResume", {});
               return Number(e);
             },
             broadcastVideoState: async function () {
-              var e = await ye("broadcastVideoState", {});
+              var e = await Ce("broadcastVideoState", {});
               return Number(e);
             },
             sendReaction: async function (t) {
-              await he("sendReaction", { reaction: t });
+              await ye("sendReaction", { reaction: t });
             },
             raiseHand: async function (t) {
-              await he("raiseHand", { isHandRaised: t });
+              await ye("raiseHand", { isHandRaised: t });
             },
             sendCapiDtmfTone: async function (t) {
-              var e = await ye("sendCapiDtmfTone", { tone: t });
+              var e = await Ce("sendCapiDtmfTone", { tone: t });
               return Number(e);
             },
             notifyUiViewChange: async function (t, n) {
-              var e = await ye("notifyUiViewChange", {
+              var e = await Ce("notifyUiViewChange", {
                 viewMode: t,
                 pinnedPeerJid: n != null ? n : "",
               });
@@ -1380,34 +1396,34 @@ __d(
               if (!o("WAWebVoipLocalVideoPolicy").isLocalVideoAllowed())
                 return (
                   o("WALogger").LOG(
-                    V ||
-                      (V = babelHelpers.taggedTemplateLiteralLoose([
+                    H ||
+                      (H = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: requestVideoUpgrade blocked by local video policy",
                       ])),
                   ),
                   o("WAWebVoipLocalVideoPolicy").LOCAL_VIDEO_BLOCKED_STATUS
                 );
-              var e = await ye("requestVideoUpgrade", {});
+              var e = await Ce("requestVideoUpgrade", {});
               return Number(e);
             },
             requestSoftwareVideoEncoder: async function (t) {
-              var e = await ye("requestSoftwareVideoEncoder", { source: t });
+              var e = await Ce("requestSoftwareVideoEncoder", { source: t });
               return Number(e);
             },
             requestSoftwareVideoDecoder: async function () {
-              var e = await ye("requestSoftwareVideoDecoder", {});
+              var e = await Ce("requestSoftwareVideoDecoder", {});
               return Number(e);
             },
             setSoftwareVideoCodecPreference: async function (t) {
-              await ve("setSoftwareVideoCodecPreference", { preference: t });
+              await Se("setSoftwareVideoCodecPreference", { preference: t });
             },
             getCallInfo: async function () {
-              var e = await ye("getCallInfo", {});
+              var e = await Ce("getCallInfo", {});
               return (
                 e === "" &&
                   o("WALogger").ERROR(
-                    H ||
-                      (H = babelHelpers.taggedTemplateLiteralLoose([
+                    G ||
+                      (G = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: getCallInfo() failed to retrieve call info",
                       ])),
                   ),
@@ -1415,12 +1431,12 @@ __d(
               );
             },
             acceptPeerVideo: async function (t) {
-              var e = await ye("acceptPeerVideo", { jid: t.jid });
+              var e = await Ce("acceptPeerVideo", { jid: t.jid });
               return (
                 e !== 0 &&
                   o("WALogger").ERROR(
-                    G ||
-                      (G = babelHelpers.taggedTemplateLiteralLoose([
+                    z ||
+                      (z = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: acceptPeerVideo: Failed with status ",
                         "",
                       ])),
@@ -1430,64 +1446,64 @@ __d(
               );
             },
             requestPeerMute: async function (t) {
-              var e = await ye("requestPeerMute", { peerJid: t });
+              var e = await Ce("requestPeerMute", { peerJid: t });
               return Number(e);
             },
             removeCallParticipant: async function (t) {
-              var e = await ye("removeCallParticipant", { peerJid: t });
+              var e = await Ce("removeCallParticipant", { peerJid: t });
               return Number(e);
             },
             waitingRoomAdmit: async function (t) {
-              var e = await ye("waitingRoomAdmit", { peerJid: t });
+              var e = await Ce("waitingRoomAdmit", { peerJid: t });
               return Number(e);
             },
             waitingRoomDeny: async function (t) {
-              var e = await ye("waitingRoomDeny", { peerJid: t });
+              var e = await Ce("waitingRoomDeny", { peerJid: t });
               return Number(e);
             },
             waitingRoomAdmitAll: async function () {
-              var e = await ye("waitingRoomAdmitAll", {});
+              var e = await Ce("waitingRoomAdmitAll", {});
               return Number(e);
             },
             waitingRoomToggleActiveCall: async function (t) {
-              var e = await ye("waitingRoomToggleActiveCall", { enabled: t });
+              var e = await Ce("waitingRoomToggleActiveCall", { enabled: t });
               return Number(e);
             },
             startScreenShare: async function () {
-              var e = await ye("startScreenShare", {});
+              var e = await Ce("startScreenShare", {});
               return Number(e);
             },
             stopScreenShare: async function () {
-              var e = await ye("stopScreenShare", {});
+              var e = await Ce("stopScreenShare", {});
               return Number(e);
             },
             startVideoPreview: async function (t, n) {
-              var e = await ye("startVideoPreview", { callId: t, selfJid: n });
+              var e = await Ce("startVideoPreview", { callId: t, selfJid: n });
               return Number(e);
             },
             requestKeyFrame: async function (t, n) {
-              var e = await ye(
+              var e = await Ce(
                 n ? "requestAuxiliaryKeyFrame" : "requestKeyFrame",
                 { userJid: t.toJid() },
               );
               return Number(e);
             },
             updateParticipantsRxSubscription: async function (t, n) {
-              var e = await ye("updateParticipantsRxSubscription", {
+              var e = await Ce("updateParticipantsRxSubscription", {
                 participantJids: t,
                 videoQualities: n,
               });
               return Number(e);
             },
             updateNetworkMedium: async function (t, n) {
-              await he("updateNetworkMedium", {
+              await ye("updateNetworkMedium", {
                 networkMedium: t,
                 networkMtu: n,
               });
             },
             getNetworkConditionerState: async function () {
               try {
-                var e = await ye("getNetworkConditionerState", {});
+                var e = await Ce("getNetworkConditionerState", {});
                 if (e == null) return null;
                 var t = JSON.stringify(e);
                 return t == null ? null : JSON.parse(t);
@@ -1497,7 +1513,7 @@ __d(
             },
             getShortStatisticString: async function () {
               try {
-                var e = await ye("getShortStatisticString", {});
+                var e = await Ce("getShortStatisticString", {});
                 return String(e != null ? e : "");
               } catch (e) {
                 return "";
@@ -1505,7 +1521,7 @@ __d(
             },
             getDebugStatisticString: async function () {
               try {
-                var e = await ye("getDebugStatisticString", {});
+                var e = await Ce("getDebugStatisticString", {});
                 return String(e != null ? e : "");
               } catch (e) {
                 return "";
@@ -1518,7 +1534,7 @@ __d(
             },
             getVoipParam: async function (t) {
               try {
-                var e = await ye("getVoipParam", { paramPath: t });
+                var e = await Ce("getVoipParam", { paramPath: t });
                 return String(e != null ? e : "");
               } catch (e) {
                 return "";
@@ -1526,13 +1542,13 @@ __d(
             },
             isWebP2PEnabled: async function (t) {
               try {
-                var e = await ye("isWebP2PEnabled", { callId: t });
+                var e = await Ce("isWebP2PEnabled", { callId: t });
                 return e === !0;
               } catch (e) {
                 return (
                   o("WALogger").WARN(
-                    z ||
-                      (z = babelHelpers.taggedTemplateLiteralLoose([
+                    j ||
+                      (j = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [WorkerProxy] isWebP2PEnabled RPC failed, defaulting to false: ",
                         "",
                       ])),
@@ -1542,9 +1558,9 @@ __d(
                 );
               }
             },
-            callbacks: Re,
+            callbacks: Le,
             inviteToCall: async function (t, n, r) {
-              var e = await ye("inviteToCall", {
+              var e = await Ce("inviteToCall", {
                 invitedParticipantPnUserJid: t,
                 invitedParticipantLidUserJid: n,
                 deviceJids: r,
@@ -1552,17 +1568,17 @@ __d(
               return typeof e == "number" ? e : null;
             },
             sendWave: async function (t, n, r) {
-              await he("sendWave", {
+              await ye("sendWave", {
                 participantPnUserJid: t,
                 participantLidUserJid: n,
                 deviceJids: r,
               });
             },
             checkOngoingCalls: async function (t, n) {
-              await he("checkOngoingCalls", { callIds: t, callCreatorJids: n });
+              await ye("checkOngoingCalls", { callIds: t, callCreatorJids: n });
             },
             sendWebP2PTransport: async function (t, n, r, o, a, i) {
-              await he("sendWebP2PTransport", {
+              await ye("sendWebP2PTransport", {
                 callId: t,
                 ufrag: n,
                 pwd: r,
@@ -1573,19 +1589,19 @@ __d(
             },
           },
         );
-      if (!n) return Le;
-      var Ee = async function (t, n, r) {
-        await Le.voipInit(t, n, r);
+      if (!n) return Ee;
+      var ke = async function (t, n, r) {
+        await Ee.voipInit(t, n, r);
       };
-      return babelHelpers.extends({}, Le, {
+      return babelHelpers.extends({}, Ee, {
         voipInit: function (t, n, r) {
           return a.run({ selfJid: t, selfUserJid: n, selfLid: r }, function () {
-            return Ee(t, n, r);
+            return ke(t, n, r);
           });
         },
       });
     }
-    l.createWorkerProxyStackInterface = ae;
+    l.createWorkerProxyStackInterface = ie;
   },
   98,
 );

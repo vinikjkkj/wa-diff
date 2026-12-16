@@ -23,6 +23,7 @@ __d(
     "WAWebUsyncUser",
     "WAWebWid",
     "WAWebWidFactory",
+    "WAWebWorkAccountContactAction",
     "getErrorSafe",
     "requireDeferred",
   ],
@@ -223,6 +224,11 @@ __d(
             learningSource: "usync",
           }),
           p.isLid() || (y.wid = b)),
+        (d == null ? void 0 : d.isWorkAccount) === !0 &&
+          b != null &&
+          (await o(
+            "WAWebWorkAccountContactAction",
+          ).rememberWorkAccountsFromContactSync([b])),
         await E(p, f, c),
         y.disappearingMode != null && (await k(y.wid, y.disappearingMode)),
         await o("WAWebHandleUsernameSync").handleUsernameSync(i),
@@ -624,14 +630,18 @@ __d(
           null
         );
       if (p != null) {
-        p.isLid() &&
+        (p.isLid() &&
           d != null &&
           d.pn != null &&
           (await o("WAWebDBCreateLidPnMappings").createLidPnMappings({
             mappings: [{ pn: d.pn, lid: p }],
             write: "now",
             learningSource: "usync",
-          }));
+          })),
+          m.isWorkAccount === !0 &&
+            (await o(
+              "WAWebWorkAccountContactAction",
+            ).rememberWorkAccountsFromContactSync([p])));
         var g = !1,
           h = o("WAWebUsernameTypes").asMaybeUsername(f);
         if (h != null) {

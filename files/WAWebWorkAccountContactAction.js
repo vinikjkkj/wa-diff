@@ -2,7 +2,6 @@ __d(
   "WAWebWorkAccountContactAction",
   [
     "WALogger",
-    "WAWebAeaHistoryChatType",
     "WAWebBackendApi",
     "WAWebHandleMsgTypes",
     "WAWebLidAwareContactsDB",
@@ -14,8 +13,9 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = new (o("WAWebPromiseQueue").PromiseQueue)();
-    async function u(e, t) {
+      s,
+      u = new (o("WAWebPromiseQueue").PromiseQueue)();
+    async function c(e, t) {
       var n, r;
       if (
         !(
@@ -32,45 +32,55 @@ __d(
           var i = o("WAWebWidFactory").asUserWidOrThrow(a);
           !i.isRegularUser() ||
             o("WAWebUserUtils").isMeAccount(i) ||
-            (await d([i]));
+            (await p([i]));
         }
       }
     }
-    async function c(e) {
-      await d(
-        e
-          .filter(function (e) {
-            var t = e.nonE2EeType;
-            return (
-              o("WAWebAeaHistoryChatType").AeaHistoryChatType.cast(t) ===
-              o("WAWebAeaHistoryChatType").AeaHistoryChatType.WORK
-            );
-          })
-          .map(function (e) {
-            var t = e.user;
-            return t;
-          }),
+    async function d(e) {
+      await p(
+        e.filter(function (e) {
+          return e.isRegularUser() && !o("WAWebUserUtils").isMeAccount(e);
+        }),
       );
     }
-    async function d(t) {
-      t.length !== 0 &&
-        (await s.enqueue(async function () {
+    async function m(t) {
+      try {
+        var n = await r("WAWebLidAwareContactsDB").get(t.toJid());
+        return (n == null ? void 0 : n.isWorkAccount) === !0;
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[wawo] failed to read the Work account flag",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("wawo-work-account-contact-read-failed"),
+          !1
+        );
+      }
+    }
+    async function p(e) {
+      e.length !== 0 &&
+        (await u.enqueue(async function () {
           try {
-            await m(t);
-          } catch (t) {
+            await _(e);
+          } catch (e) {
             o("WALogger")
               .WARN(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[wawo] failed to store the Work account flag",
                   ])),
               )
-              .catching(r("getErrorSafe")(t))
+              .catching(r("getErrorSafe")(e))
               .sendLogs("wawo-work-account-contact-store-failed");
           }
         }));
     }
-    async function m(e) {
+    async function _(e) {
       var t = await r("WAWebLidAwareContactsDB").bulkGet(
           e.map(function (e) {
             return e.toJid();
@@ -87,9 +97,9 @@ __d(
           }),
           "WorkAccountContactAction.persistNewWorkAccounts",
         ),
-        n.forEach(p));
+        n.forEach(f));
     }
-    function p(e) {
+    function f(e) {
       var t = o("WAWebLidMigrationUtils").toUserLid(e);
       t != null &&
         o("WAWebBackendApi").frontendFireAndForget(
@@ -97,7 +107,10 @@ __d(
           { isWorkAccount: !0, lid: t },
         );
     }
-    ((l.rememberWorkSender = u), (l.rememberWorkAccountsFromHistory = c));
+    ((l.rememberWorkSender = c),
+      (l.rememberWorkAccountsFromContactSync = d),
+      (l.isWorkAccountContact = m),
+      (l.rememberWorkAccounts = p));
   },
   98,
 );

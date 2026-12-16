@@ -37,9 +37,8 @@ __d(
               l.push.apply(l, n));
           },
           "setChannelsFolderPlacement",
-          async function () {
-            var e = await s(t, n);
-            return e.length === n.length;
+          function () {
+            return u(t, n);
           },
         ),
         l.length > 0 &&
@@ -76,6 +75,17 @@ __d(
           r.push(i);
       }
       return r;
+    }
+    async function u(e, t) {
+      var n = await e.bulkGet(
+        t.map(function (e) {
+          return e.id.toString();
+        }),
+        !1,
+      );
+      return n.every(function (e) {
+        return e != null;
+      });
     }
     l.setChannelsFolderPlacement = e;
   },

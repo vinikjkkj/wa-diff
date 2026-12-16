@@ -129,23 +129,22 @@ __d(
       );
     }
     function L(e) {
-      var t, n;
-      if (!r("gkx")("18673") || !((t = r("qex")._("5287")) != null && t))
-        return !1;
-      var a =
-          e != null ? e : { callsite: "media_sources_read", logExposure: !1 },
-        i = a.callsite,
-        l = a.logExposure,
-        s = (n = l ? r("qex")._("6252") : r("qex")._("6253")) != null ? n : !1;
+      var t,
+        n = e != null ? e : { callsite: "media_sources_read", logExposure: !1 },
+        a = n.callsite,
+        i = n.logExposure;
+      if (!d({ callsite: a, logExposure: !1 })) return !1;
+      var l =
+        (t = i ? r("qex")._("6252") : r("qex")._("6253")) != null ? t : !1;
       return (
-        l &&
+        i &&
           o("MAIBAR23LoggingUtils").logMAIBAR23Exposure(
             "maiba_r23_e2e_recommend_media_universe",
-            s,
+            l,
             !0,
-            i,
+            a,
           ),
-        s
+        l
       );
     }
     ((l.isE2ETest = d),

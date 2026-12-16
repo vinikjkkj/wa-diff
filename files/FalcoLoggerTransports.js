@@ -320,7 +320,7 @@ __d(
         n = e.identity;
       return (n == null ? void 0 : n.serialized) != null &&
         n.serialized ===
-          ((t = (m || (m = r("AnalyticsCoreData"))).identity) == null
+          ((t = o("FalcoUtils").getEarlyBoundIdentity()) == null
             ? void 0
             : t.serialized)
         ? null
@@ -350,9 +350,9 @@ __d(
     function ge(e) {
       var t,
         n,
-        o,
         a,
-        i = {
+        i,
+        l = {
           deviceId: (m || (m = r("AnalyticsCoreData"))).device_id,
           familyDeviceId: null,
           osBuildNumber: null,
@@ -368,20 +368,20 @@ __d(
               ? n
               : null,
           identity: null,
-          serializedIdentity: ye(m.identity),
+          serializedIdentity: ye(o("FalcoUtils").getEarlyBoundIdentity()),
           pushPhase: m.push_phase,
         };
       return (
-        ((o =
-          (a = (m || (m = r("AnalyticsCoreData")))
+        ((a =
+          (i = (m || (m = r("AnalyticsCoreData")))
             .stateful_events_list_for_br) == null
             ? void 0
-            : a.length) != null
-          ? o
+            : i.length) != null
+          ? a
           : 0) > 0 &&
-          (i.ambientState = (m || (m = r("AnalyticsCoreData"))).state_for_br),
-        (i.identity = Ce(m.identity)),
-        Object.freeze(i)
+          (l.ambientState = (m || (m = r("AnalyticsCoreData"))).state_for_br),
+        (l.identity = Ce(o("FalcoUtils").getEarlyBoundIdentity())),
+        Object.freeze(l)
       );
     }
     function he(e) {
@@ -506,19 +506,19 @@ __d(
         )
       ) {
         var n = me(),
-          o = function (o) {
+          a = function (r) {
             return {
               event: babelHelpers.extends(
                 {},
-                Ie(e, "beacon_data_loss", t + o),
-                { identity: (m || (m = r("AnalyticsCoreData"))).identity },
+                Ie(e, "beacon_data_loss", t + r),
+                { identity: o("FalcoUtils").getEarlyBoundIdentity() },
               ),
-              odsSuffix: t + o + "." + e,
+              odsSuffix: t + r + "." + e,
             };
           };
-        (n.log(o("log")),
-          n.logImmediately(o("logImmediately")),
-          n.logCritical(o("logCritical")));
+        (n.log(a("log")),
+          n.logImmediately(a("logImmediately")),
+          n.logCritical(a("logCritical")));
       }
     }
     function ke() {
@@ -559,7 +559,7 @@ __d(
         sessionId: o("WebSession").getId(),
         appId: m.app_id,
         deviceId: m.device_id,
-        identity: m.identity,
+        identity: o("FalcoUtils").getEarlyBoundIdentity(),
       };
     }
     function Te() {
@@ -1043,7 +1043,7 @@ __d(
       function e(e) {
         try {
           var t = o("FalcoUtils").identityToString(
-            (m || (m = r("AnalyticsCoreData"))).identity,
+            o("FalcoUtils").getEarlyBoundIdentity(),
           );
           return e === t;
         } catch (e) {

@@ -258,12 +258,13 @@ __d(
         "AdsCreativeEndStateV2Utils",
       ).shouldRenderCESConnectedSourcesUpdate();
     }
-    function q(e, t, n, r) {
-      var a,
-        i = t.objective,
-        l = o("AdsAPICampaignRecordUtils").getPromotedObjectType(i, e),
-        s = !!(r.has(i) && (a = r.get(i)) != null && a.includes(l));
-      return U(e, t, n, i, l, s);
+    function q(e, t, n, r, a) {
+      var i;
+      a === void 0 && (a = !0);
+      var l = t.objective,
+        s = o("AdsAPICampaignRecordUtils").getPromotedObjectType(l, e),
+        u = !!(r.has(l) && (i = r.get(l)) != null && i.includes(s));
+      return U(e, t, n, l, s, u, a);
     }
     function U(e, t, n, a, i, l, s) {
       s === void 0 && (s = !0);
@@ -404,43 +405,52 @@ __d(
       return F(l, u, s) ? q(e, t, n, i) : !1;
     }
     function z(e, t, n) {
-      var r,
-        a = o(
+      var a,
+        i,
+        l = o(
           "AdsMetadataSiteExtensionDecisionTypes",
         ).createSEDecisionInputResolution("not_required", "not_required"),
-        i = (r = n.creative) == null ? void 0 : r.product_set_id;
-      return i != null
-        ? o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
-            "IS_DYNAMIC_AD",
-            a,
-          )
-        : o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAdOrCreativeAssetGroup(
-              n,
-            )
-          ? o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
-              "FLEXIBLE_FORMAT",
-              a,
-            )
-          : o("AdsAdgroupCreativeAssetGroupsSpecOriginMutators").hasAnyOrigins(
-                n,
-                ["multi_post_to_single_post_pre_test"],
-              )
-            ? o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
-                "MULTI_POST",
-                a,
-              )
-            : q(e, t, n, R)
-              ? o("AdsMetadataSiteExtensionDecisionTypes").allowSEDecision(a, {
-                  blockingReasonsExhaustive: !0,
-                })
-              : o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
-                  "INELIGIBLE_CONNECTED_SOURCES_SETUP",
-                  a,
-                  {
-                    blockingReasons: ["INELIGIBLE_CONNECTED_SOURCES_SETUP"],
-                    blockingReasonsExhaustive: !0,
-                  },
-                );
+        s = (a = n.creative) == null ? void 0 : a.product_set_id;
+      if (s != null)
+        return o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
+          "IS_DYNAMIC_AD",
+          l,
+        );
+      if (
+        o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAdOrCreativeAssetGroup(n)
+      )
+        return o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
+          "FLEXIBLE_FORMAT",
+          l,
+        );
+      if (
+        o("AdsAdgroupCreativeAssetGroupsSpecOriginMutators").hasAnyOrigins(n, [
+          "multi_post_to_single_post_pre_test",
+        ])
+      )
+        return o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
+          "MULTI_POST",
+          l,
+        );
+      var u =
+        t.objective === o("AdsAPIObjectives").OUTCOME_AWARENESS &&
+        e.destination_type === r("AdCampaignDestination").WEBSITE &&
+        !o("AdsAPIAdgroupRecordUtils").isExistingPostAd(n) &&
+        ((i = n.mrl_settings) == null ? void 0 : i.mrl_is_enabled) === !0 &&
+        r("gkx")("22607") &&
+        r("gkx")("23569");
+      return q(e, t, n, R, !u)
+        ? o("AdsMetadataSiteExtensionDecisionTypes").allowSEDecision(l, {
+            blockingReasonsExhaustive: !0,
+          })
+        : o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
+            "INELIGIBLE_CONNECTED_SOURCES_SETUP",
+            l,
+            {
+              blockingReasons: ["INELIGIBLE_CONNECTED_SOURCES_SETUP"],
+              blockingReasonsExhaustive: !0,
+            },
+          );
     }
     var j = {
       FLEXIBLE_FORMAT: "flexible_format",

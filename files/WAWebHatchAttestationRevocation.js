@@ -12,7 +12,7 @@ __d(
       s = 1440 * 60 * 1e3,
       u = 300 * 1e3,
       c = 255,
-      d = "prod.pc.revocation_list",
+      d = "prod.muse.revocation_list",
       m = "pc.revocation_list",
       p = 32;
     function _() {

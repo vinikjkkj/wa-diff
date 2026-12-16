@@ -10,8 +10,7 @@ __d(
     "WAWebBBInfoDrawerLogs",
     "WAWebBBNuxLogs",
     "WAWebBBPaymentLogs",
-    "WAWebBizBroadcastProOnboardingStatus",
-    "WAWebBusinessBroadcastsGatingUtils",
+    "WAWebBBUserJourneyLog",
     "WAWebSMBUserJourneyLogger",
     "WAWebWamEnumSmbFeatureNameEnum",
   ],
@@ -19,36 +18,7 @@ __d(
     "use strict";
     var e = (function () {
         function e() {
-          this.$1 = function (e) {
-            var t,
-              n =
-                o(
-                  "WAWebBusinessBroadcastsGatingUtils",
-                ).isBizBroadcastProEnabled() &&
-                !o(
-                  "WAWebBizBroadcastProOnboardingStatus",
-                ).isBizBroadcastProNuxOnboardingStatusResolved(),
-              r =
-                (t = e.bbTier) != null
-                  ? t
-                  : n
-                    ? null
-                    : o(
-                        "WAWebBizBroadcastProOnboardingStatus",
-                      ).getBizBroadcastProductTier();
-            o("WAWebSMBUserJourneyLogger").SMBUserJourneyLogger.log({
-              bbTier: r,
-              entryPoint: e.entryPoint,
-              entryPointDetails: e.entryPointDetails,
-              extraAttributes: e.extraAttributes,
-              featureName: o("WAWebWamEnumSmbFeatureNameEnum")
-                .SMB_FEATURE_NAME_ENUM.BUSINESS_BROADCAST,
-              stickyEntryPoint: e.stickyEntryPoint,
-              surface: e.surface,
-              userActionTarget: e.userActionTarget,
-              userActionType: e.action,
-            });
-          };
+          this.$1 = o("WAWebBBUserJourneyLog").logBusinessBroadcastUserJourney;
         }
         var t = e.prototype;
         return (
@@ -529,7 +499,7 @@ __d(
               l,
             );
           }),
-          (t.proSendResult = function (t, n, r, a, i, l, s, u, c, d) {
+          (t.proSendResult = function (t, n, r, a, i, l, s, u, c, d, m) {
             o("WAWebBBBroadcastCreationLogs").proSendResult(
               this.$1,
               t,
@@ -542,6 +512,33 @@ __d(
               u,
               c,
               d,
+              m,
+            );
+          }),
+          (t.proOverLimitTriggered = function (t, n, r, a) {
+            o("WAWebBBBroadcastCreationLogs").proOverLimitTriggered(
+              this.$1,
+              t,
+              n,
+              r,
+              a,
+            );
+          }),
+          (t.proOverLimitNoticeViewed = function (t, n, r, a) {
+            o("WAWebBBBroadcastCreationLogs").proOverLimitNoticeViewed(
+              this.$1,
+              t,
+              n,
+              r,
+              a,
+            );
+          }),
+          (t.proOverLimitVerifyClicked = function (t, n, r) {
+            o("WAWebBBBroadcastCreationLogs").proOverLimitVerifyClicked(
+              this.$1,
+              t,
+              n,
+              r,
             );
           }),
           (t.sendBroadcastResult = function (

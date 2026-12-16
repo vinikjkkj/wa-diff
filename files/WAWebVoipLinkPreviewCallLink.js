@@ -21,6 +21,7 @@ __d(
     "WAWebVoipStackInterface",
     "WAWebVoipUiDocPipPortalContainer.react",
     "WAWebVoipWaCallEnums",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -38,17 +39,18 @@ __d(
       C,
       b,
       v,
-      S = 22,
-      R = { videoMuted: !1, audioMuted: !1 },
-      L = new (r("WAWebEventEmitter"))();
-    function E() {
-      return R;
+      S,
+      R = 22,
+      L = { videoMuted: !1, audioMuted: !1 },
+      E = new (r("WAWebEventEmitter"))();
+    function k() {
+      return L;
     }
-    function k(e) {
-      ((R = { videoMuted: e.videoMuted, audioMuted: e.audioMuted }),
-        L.trigger("change", R));
+    function I(e) {
+      ((L = { videoMuted: e.videoMuted, audioMuted: e.audioMuted }),
+        E.trigger("change", L));
     }
-    function I() {
+    function T() {
       if (r("WAWebPipController").manager != null) {
         r("WAWebPipController").openVoipUiPiPForCallLink();
         return;
@@ -66,7 +68,7 @@ __d(
         };
       window.setTimeout(o, t);
     }
-    function T(e) {
+    function D(e) {
       if (
         (e.audioDeviceId != null &&
           o("WAWebUserPrefsVoip").setSelectedAudioInputDevice(e.audioDeviceId),
@@ -83,17 +85,17 @@ __d(
       e.colorIndex != null &&
         o("WAWebUserPrefsVoip").saveLandingPageColorIndex(e.colorIndex);
     }
-    async function D(t, n) {
+    async function x(t, n) {
       var a = t.data,
         i = a.audioDeviceId,
         l = a.audioMuted,
-        g = a.autoJoin,
-        h = a.callType,
-        y = a.colorIndex,
-        C = a.speakerDeviceId,
-        b = a.token,
-        v = a.videoDeviceId,
-        L = a.videoMuted;
+        h = a.autoJoin,
+        y = a.callType,
+        C = a.colorIndex,
+        b = a.speakerDeviceId,
+        v = a.token,
+        S = a.videoDeviceId,
+        E = a.videoMuted;
       if (
         (n === void 0 && (n = 0),
         o("WALogger").LOG(
@@ -104,8 +106,8 @@ __d(
               " lobby=",
               "",
             ])),
-          b,
-          h,
+          v,
+          y,
           n,
         ),
         !o("WAWebVoipGatingUtils").isCallingEnabled())
@@ -117,19 +119,19 @@ __d(
             ])),
         ),
           o("WAWebCallLinkAutoJoinConsent").dropAutoJoinConsentRefusedByGate(
-            g,
-            b,
+            h,
+            v,
           ),
-          x());
+          $());
         return;
       }
-      if ($(b)) {
+      if (P(v)) {
         o(
           "WAWebCallLinkAutoJoinConsent",
-        ).dropAutoJoinConsentRefusedByExistingCall(g, b);
+        ).dropAutoJoinConsentRefusedByExistingCall(h, v);
         return;
       }
-      var E = o("WAWebCallLinkAutoJoinConsent").consumeAutoJoinConsent(g, b);
+      var k = o("WAWebCallLinkAutoJoinConsent").consumeAutoJoinConsent(h, v);
       if (
         await o("WAWebVoipCallBlockedModals").showCallBlockedModalIfNeeded()
       ) {
@@ -141,21 +143,21 @@ __d(
         );
         return;
       }
-      ((R.videoMuted = L != null ? L : !1),
-        (R.audioMuted = l != null ? l : !1));
-      var k = h === "video";
-      (E &&
-        T({
+      ((L.videoMuted = E != null ? E : !1),
+        (L.audioMuted = l != null ? l : !1));
+      var I = y === "video";
+      (k &&
+        D({
           audioDeviceId: i,
-          colorIndex: y,
-          speakerDeviceId: C,
-          videoDeviceId: v,
+          colorIndex: C,
+          speakerDeviceId: b,
+          videoDeviceId: S,
         }),
         o("WAWebVoipCallLinkBundlePreloader").preloadCallLinkBundles());
-      var D = o(
+      var x = o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getIsVoipInited();
-      D || (r("WAWebCallCollection").setPendingCallLink({ isVideo: k }), I());
+      x || (r("WAWebCallCollection").setPendingCallLink({ isVideo: I }), T());
       try {
         await o("WAWebEnsureVoipInited").ensureVoipInitialized();
       } catch (e) {
@@ -173,9 +175,9 @@ __d(
             o("WAWebVoipCallBlockedModals").showCouldNotPlaceCallModal());
         return;
       }
-      var P = o("WAWebFrontendContactGetters").getMyUsername(),
-        N = await o("WAWebVoipStackInterface").getVoipStackInterface();
-      if (N == null) {
+      var N = o("WAWebFrontendContactGetters").getMyUsername(),
+        M = await o("WAWebVoipStackInterface").getVoipStackInterface();
+      if (M == null) {
         (o("WALogger").LOG(
           m ||
             (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -194,9 +196,9 @@ __d(
               "voip: handleClickCallLink hasVoipStack=true isVideo=",
               "",
             ])),
-          k,
+          I,
         ),
-        b.length !== S)
+        v.length !== R)
       ) {
         (o("WALogger").LOG(
           _ ||
@@ -205,72 +207,86 @@ __d(
               ", expected ",
               "",
             ])),
-          b.length,
-          S,
+          v.length,
+          R,
         ),
           r("WAWebCallCollection").setPendingCallLink(null),
           r("WAWebPipController").closePiP(),
           o("WAWebVoipNackHandlers").showErrorDialog(s._(/*BTDS*/ "")));
         return;
       }
-      var M = await N.previewCallLink(b, k, n, P, L === !0);
-      (l === !0 && N.type === "web" && (await N.setCallMute(!0)),
-        E &&
-          N.type === "web" &&
-          (M === 0
-            ? (o("WAWebCallLinkAutoJoinConsent").reportAutoJoinAttempted(),
-              await N.joinCallLink())
-            : o("WALogger").LOG(
+      var w = await M.previewCallLink(v, I, n, N, E === !0);
+      if (
+        (l === !0 && M.type === "web" && (await M.setCallMute(!0)),
+        k && M.type === "web")
+      )
+        if (w === 0) {
+          o("WAWebCallLinkAutoJoinConsent").reportAutoJoinAttempted();
+          try {
+            await M.joinCallLink();
+          } catch (e) {
+            o("WALogger")
+              .WARN(
                 f ||
                   (f = babelHelpers.taggedTemplateLiteralLoose([
-                    "voip: handleClickCallLink previewCallLink failed, skip join ",
-                    "",
+                    "voip: handleClickCallLink auto-join failed",
                   ])),
-                String(M),
-              )));
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("voip-call-link-auto-join-failed");
+          }
+        } else
+          o("WALogger").LOG(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: handleClickCallLink previewCallLink failed, skip join ",
+                "",
+              ])),
+            String(w),
+          );
     }
-    function x() {
+    function $() {
       o("WAWebVoipNackHandlers").showErrorDialog(
         s._(/*BTDS*/ ""),
         void 0,
         s._(/*BTDS*/ ""),
       );
     }
-    function $(e) {
+    function P(e) {
       var t = r("WAWebCallCollection").activeCall;
       if (t == null) return !1;
       var n = t.getState();
       return n == null || o("WAWebVoipCallStateUtils").isCallTerminal(n)
         ? !1
-        : t.isCallLink && t.callLinkToken === e && P(t)
+        : t.isCallLink && t.callLinkToken === e && N(t)
           ? !0
           : o("WAWebVoipCallStateUtils").isCallIncoming(n) && t.msg != null
             ? (o("WALogger").LOG(
-                g ||
-                  (g = babelHelpers.taggedTemplateLiteralLoose([
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: handleClickCallLink \u2014 incoming call ringing, opening miniplayer",
                   ])),
               ),
               r("WAWebPipController").openVoipUiPiP(t.msg),
               !0)
             : (o("WALogger").LOG(
-                h ||
-                  (h = babelHelpers.taggedTemplateLiteralLoose([
+                y ||
+                  (y = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: handleClickCallLink blocked \u2014 already in a different active call",
                   ])),
               ),
               o("WAWebVoipCallBlockedModals").showEndCurrentCallToast(),
               !0);
     }
-    function P(e) {
+    function N(e) {
       if (
         o("WAWebVoipPopoutWindowState").getIsCallActiveInPopoutWindow() ||
         o("WAWebVoipUiDocPipPortalContainer.react").getIsDocPipWindowOpen()
       )
         return (
           o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleClickCallLink \u2014 already in this call link, pulling call back to this window",
               ])),
           ),
@@ -280,8 +296,8 @@ __d(
       var t = e.callLinkState;
       return t != null && t !== o("WAWebVoipWaCallEnums").CallLinkState.None
         ? (o("WALogger").LOG(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleClickCallLink \u2014 already in this call link, reopening call-link UI",
               ])),
           ),
@@ -289,26 +305,26 @@ __d(
           !0)
         : e.msg != null
           ? (o("WALogger").LOG(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: handleClickCallLink \u2014 already in this call link, opening miniplayer",
                 ])),
             ),
             r("WAWebPipController").openVoipUiPiP(e.msg),
             !0)
           : (o("WALogger").LOG(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: handleClickCallLink \u2014 same call link but no UI to reopen",
                 ])),
             ),
             !1);
     }
-    ((l.LandingPageMutePrefsEmitter = L),
-      (l.getLandingPageMutePrefs = E),
-      (l.updateLandingPageMutePrefs = k),
-      (l.applyCallLinkDevicePrefs = T),
-      (l.handleClickCallLink = D));
+    ((l.LandingPageMutePrefsEmitter = E),
+      (l.getLandingPageMutePrefs = k),
+      (l.updateLandingPageMutePrefs = I),
+      (l.applyCallLinkDevicePrefs = D),
+      (l.handleClickCallLink = x));
   },
   226,
 );

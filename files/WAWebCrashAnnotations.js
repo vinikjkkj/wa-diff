@@ -8,6 +8,7 @@ __d(
     "WAWebBuildConstants",
     "WAWebEnvironment",
     "WAWebHeapCrashAnnotations",
+    "WAWebLocalStorage",
     "WAWebLogForCrash",
     "WAWebNetworkCrashAnnotations",
     "WAWebReloadCrashAnnotations",
@@ -43,16 +44,22 @@ __d(
         ["130604", "rollout_test"],
         ["130605", "stage_test"],
       ]),
-      S = /^([A-Za-z]{1,40})\.([A-Za-z]{1,40})\.(-?\d{1,11})\.(\d{1,11})$/,
-      R = null,
-      L = null,
-      E = new Map();
-    function k() {
+      S = new Set(v.values()),
+      R = "wa_crash_qe_group",
+      L = "wa_crash_arms",
+      E = /^(-|\d{1,6}=[\w.]{1,20}(,\d{1,6}=[\w.]{1,20}){0,19})$/,
+      k = /^([A-Za-z]{1,40})\.([A-Za-z]{1,40})\.(-?\d{1,11})\.(\d{1,11})$/,
+      I = null,
+      T = null,
+      D = null,
+      x = null,
+      $ = new Map();
+    function P() {
       o("WAWebLogForCrash").onLogForCrashReady(function () {
-        x();
+        O();
       });
     }
-    function I() {
+    function N() {
       (o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
         "subplatform",
         function () {
@@ -65,7 +72,7 @@ __d(
               },
             );
           }),
-            E.set("subplatform", e));
+            $.set("subplatform", e));
         },
       ),
         o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
@@ -88,7 +95,7 @@ __d(
                   },
                 );
               }),
-                E.set("wa:windowsBuild", t));
+                $.set("wa:windowsBuild", t));
             }
           },
         ),
@@ -96,7 +103,7 @@ __d(
           "wa:prevFail",
           function () {
             if (r("WAWebEnvironment").isWindows) {
-              var e = T();
+              var e = A();
               e != null &&
                 (o("WAWebLogForCrash").onLogForCrashReady(function () {
                   return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
@@ -109,12 +116,58 @@ __d(
                     },
                   );
                 }),
-                E.set("wa:prevFail", e));
+                $.set("wa:prevFail", e));
             }
           },
         ));
     }
-    function T() {
+    function M() {
+      o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
+        "wa:qeGroup",
+        function () {
+          var e =
+            r("WAWebLocalStorage") == null
+              ? void 0
+              : r("WAWebLocalStorage").getItem(R);
+          e == null ||
+            !S.has(e) ||
+            (o("WAWebLogForCrash").onLogForCrashReady(function () {
+              return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
+                "wa:qeGroup",
+                function () {
+                  return o("WAWebLogForCrash").logForCrash("wa:qeGroup", e);
+                },
+              );
+            }),
+            $.set("wa:qeGroup", e),
+            (D = e));
+        },
+      );
+    }
+    function w() {
+      o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
+        "wa:crashArms",
+        function () {
+          var e =
+            r("WAWebLocalStorage") == null
+              ? void 0
+              : r("WAWebLocalStorage").getItem(L);
+          e == null ||
+            !E.test(e) ||
+            (o("WAWebLogForCrash").onLogForCrashReady(function () {
+              return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
+                "wa:crashArms",
+                function () {
+                  return o("WAWebLogForCrash").logForCrash("wa:crashArms", e);
+                },
+              );
+            }),
+            $.set("wa:crashArms", e),
+            (x = e));
+        },
+      );
+    }
+    function A() {
       var e,
         t,
         n =
@@ -127,7 +180,7 @@ __d(
             ? e
             : "";
       if (n === "") return null;
-      var r = S.exec(n);
+      var r = k.exec(n);
       return r == null
         ? JSON.stringify({ bad: 1 })
         : JSON.stringify({
@@ -137,12 +190,12 @@ __d(
             age: Math.round(Date.now() / 1e3) - Number(r[4]),
           });
     }
-    function D() {
+    function F() {
       var e;
       ((e = o("WAWebAICrashAnnotationGate")).runAICrashAnnotation(
         "wa:loadCount",
         function () {
-          var e = B();
+          var e = K();
           (o("WAWebLogForCrash").onLogForCrashReady(function () {
             return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
               "wa:loadCount",
@@ -151,11 +204,11 @@ __d(
               },
             );
           }),
-            E.set("wa:loadCount", e));
+            $.set("wa:loadCount", e));
         },
       ),
         e.runAICrashAnnotation("wa:loadsHr", function () {
-          var e = W();
+          var e = Q();
           e <= 1 ||
             (o("WAWebLogForCrash").onLogForCrashReady(function () {
               return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
@@ -165,10 +218,10 @@ __d(
                 },
               );
             }),
-            E.set("wa:loadsHr", e));
+            $.set("wa:loadsHr", e));
         }),
         e.runAICrashAnnotation("wa:vis0", function () {
-          var e = O();
+          var e = j();
           (o("WAWebLogForCrash").onLogForCrashReady(function () {
             return o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
               "wa:vis0",
@@ -177,7 +230,7 @@ __d(
               },
             );
           }),
-            E.set("wa:vis0", e));
+            $.set("wa:vis0", e));
         }),
         e.runAICrashAnnotation("wa:reloadReason", function () {
           var e = o("WAWebReloadCrashAnnotations").takeReloadReasonForCrash();
@@ -193,11 +246,11 @@ __d(
                 },
               );
             }),
-            E.set("wa:reloadReason", e));
+            $.set("wa:reloadReason", e));
         }));
     }
-    function x() {
-      (E.forEach(function (e, t) {
+    function O() {
+      ($.forEach(function (e, t) {
         return (
           t === "subplatform"
             ? o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely
@@ -209,56 +262,79 @@ __d(
         o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
           "wa:nav",
           function () {
-            (F(),
-              document.addEventListener("prerenderingchange", F, { once: !0 }));
+            (z(),
+              document.addEventListener("prerenderingchange", z, { once: !0 }));
           },
         ),
         o("WAWebNetworkCrashAnnotations").rewriteNetworkStateForCrash(),
-        (R = null),
-        (L = null),
-        $(),
-        self.setInterval($, h));
+        (I = x),
+        (T = D),
+        B(),
+        self.setInterval(B, h));
     }
-    function $() {
-      (w(),
-        P(),
-        N(),
+    function B() {
+      (H(),
+        W(),
+        q(),
         o("WAWebSuspendCrashAnnotations").annotateCrashWithRefreshTick(h));
     }
-    function P() {
+    function W() {
       o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
         "wa:crashArms",
         function () {
-          var e =
-            b
-              .flatMap(function (e) {
-                var t = o("WAWebABPropsConfigs").ABPropConfigs[e],
-                  n = t[0],
-                  r = t[2],
-                  a = o("WAWebABPropsCache").peekABPropConfigValue(e),
-                  i = a.value;
-                return i === r
-                  ? []
-                  : [n + "=" + (typeof i == "boolean" ? Number(i) : String(i))];
-              })
-              .join(",") || "-";
-          e !== R &&
-            (o("WAWebLogForCrash").logForCrash("wa:crashArms", e), (R = e));
+          var e = o("WAWebABPropsCache").isABPropConfigsReady();
+          if (!(!e && x != null)) {
+            var t =
+              b
+                .flatMap(function (e) {
+                  var t = o("WAWebABPropsConfigs").ABPropConfigs[e],
+                    n = t[0],
+                    r = t[2],
+                    a = o("WAWebABPropsCache").peekABPropConfigValue(e),
+                    i = a.value;
+                  return i === r
+                    ? []
+                    : [
+                        n +
+                          "=" +
+                          (typeof i == "boolean" ? Number(i) : String(i)),
+                      ];
+                })
+                .join(",") || "-";
+            (t !== I &&
+              (o("WAWebLogForCrash").logForCrash("wa:crashArms", t), (I = t)),
+              e &&
+                t !== x &&
+                ((x = t),
+                r("WAWebLocalStorage") == null ||
+                  r("WAWebLocalStorage").setItem(L, t)));
+          }
         },
       );
     }
-    function N() {
+    function q() {
       o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
         "wa:qeGroup",
         function () {
-          var e = M();
-          e == null ||
-            e === L ||
-            (o("WAWebLogForCrash").logForCrash("wa:qeGroup", e), (L = e));
+          if (o("WAWebABPropsCache").isABPropConfigsReady()) {
+            var e = V();
+            e !== T &&
+              (e == null
+                ? o("WAWebLogForCrash").clearCrashLog("wa:qeGroup")
+                : o("WAWebLogForCrash").logForCrash("wa:qeGroup", e),
+              (T = e),
+              U(e));
+          }
         },
       );
     }
-    function M() {
+    function U(e) {
+      e == null
+        ? r("WAWebLocalStorage") == null || r("WAWebLocalStorage").removeItem(R)
+        : r("WAWebLocalStorage") == null ||
+          r("WAWebLocalStorage").setItem(R, e);
+    }
+    function V() {
       for (var e of o("WAWebABPropsCache").getAllABPropsMap().values()) {
         var t = e.configExpoKey,
           n = t == null ? null : v.get(t);
@@ -266,25 +342,25 @@ __d(
       }
       return null;
     }
-    function w() {
+    function H() {
       o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
         "used_js_heap_size",
         function () {
-          var e = V(self.performance, "memory");
-          (A("used_js_heap_size", V(e, "usedJSHeapSize")),
-            A("js_heap_size_limit", V(e, "jsHeapSizeLimit")));
-          var t = V(navigator, "deviceMemory");
-          (A("device_memory", typeof t == "number" ? t * C : void 0),
+          var e = J(self.performance, "memory");
+          (G("used_js_heap_size", J(e, "usedJSHeapSize")),
+            G("js_heap_size_limit", J(e, "jsHeapSizeLimit")));
+          var t = J(navigator, "deviceMemory");
+          (G("device_memory", typeof t == "number" ? t * C : void 0),
             o("WAWebHeapCrashAnnotations").noteUsedHeapMBForCrash(
               o("WAWebHeapCrashAnnotations").readUsedHeapMB(),
             ));
         },
       );
     }
-    function A(e, t) {
+    function G(e, t) {
       typeof t == "number" && o("WAWebLogForCrash").logForCrash(e, t, y);
     }
-    function F() {
+    function z() {
       o("WAWebSafeCrashAnnotation").runCrashAnnotationSafely(
         "wa:nav",
         function () {
@@ -296,21 +372,21 @@ __d(
                 ? void 0
                 : e[0],
             n = document,
-            r = V(t, "activationStart");
+            r = J(t, "activationStart");
           o("WAWebLogForCrash").logForCrash(
             "wa:nav",
             JSON.stringify({
-              type: V(t, "type"),
+              type: J(t, "type"),
               act: typeof r == "number" && r > 0 ? Math.round(r) : void 0,
-              pre: V(n, "prerendering") === !0 ? 1 : void 0,
-              disc: V(n, "wasDiscarded") === !0 ? 1 : void 0,
+              pre: J(n, "prerendering") === !0 ? 1 : void 0,
+              disc: J(n, "wasDiscarded") === !0 ? 1 : void 0,
               vis: document.visibilityState,
             }),
           );
         },
       );
     }
-    function O() {
+    function j() {
       var e,
         t =
           (e = self.PerformanceObserver) == null
@@ -320,7 +396,7 @@ __d(
           Array.isArray(t) && t.includes("visibility-state")
             ? self.performance.getEntriesByType("visibility-state")[0]
             : void 0,
-        r = V(n, "name");
+        r = J(n, "name");
       return JSON.stringify({
         n: typeof r == "string" ? r.charAt(0) : void 0,
         v: document.visibilityState.charAt(0),
@@ -328,10 +404,10 @@ __d(
         ms: Math.round(self.performance.now()),
       });
     }
-    function B() {
+    function K() {
       var t = Date.now(),
         n = []
-          .concat(U(), [t])
+          .concat(Y(), [t])
           .filter(function (e) {
             return e <= t && t - e < m;
           })
@@ -350,9 +426,9 @@ __d(
       }
       return n.length;
     }
-    function W() {
+    function Q() {
       var e = Math.floor(Date.now() / g),
-        t = q().filter(function (t) {
+        t = X().filter(function (t) {
           var n = t[0];
           return n <= e && e - n < f;
         }),
@@ -378,7 +454,7 @@ __d(
         return e + n;
       }, 0);
     }
-    function q() {
+    function X() {
       try {
         var e,
           t = JSON.parse(
@@ -407,7 +483,7 @@ __d(
         );
       }
     }
-    function U() {
+    function Y() {
       try {
         var e,
           t = JSON.parse(
@@ -432,10 +508,10 @@ __d(
         );
       }
     }
-    function V(e, t) {
+    function J(e, t) {
       return e != null && typeof e == "object" ? e[t] : void 0;
     }
-    function H(e) {
+    function Z(e) {
       o("WAWebLogForCrash").onLogForCrashReady(function () {
         o("WAWebLogForCrash").logForCrash(
           "wa:voipBootstrapMode",
@@ -443,10 +519,12 @@ __d(
         );
       });
     }
-    ((l.initCrashAnnotations = k),
-      (l.annotateCrashWithPlatform = I),
-      (l.annotateCrashWithRecentLoads = D),
-      (l.logVoipWorkerBootstrapModeForCrash = H));
+    ((l.initCrashAnnotations = P),
+      (l.annotateCrashWithPlatform = N),
+      (l.annotateCrashWithSavedQeGroup = M),
+      (l.annotateCrashWithSavedCrashArms = w),
+      (l.annotateCrashWithRecentLoads = F),
+      (l.logVoipWorkerBootstrapModeForCrash = Z));
   },
   98,
 );

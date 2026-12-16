@@ -378,7 +378,17 @@ __d(
                         kind: "LinkedField",
                         name: "ad_account",
                         plural: !1,
-                        selections: [p, r],
+                        selections: [
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "legacy_account_id",
+                            storageKey: null,
+                          },
+                          p,
+                          r,
+                        ],
                         storageKey: null,
                       },
                       {
@@ -1666,7 +1676,7 @@ __d(
           ],
         },
         params: {
-          id: "28609723318706887",
+          id: "29769305559420037",
           metadata: {},
           name: "AdsSplitTestCommonReportingPaneContainerAllStudiesQuery",
           operationKind: "query",

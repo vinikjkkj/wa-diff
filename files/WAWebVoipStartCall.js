@@ -61,6 +61,7 @@ __d(
     "WAWebVoipUiVideoGroupCallLoadable",
     "WAWebWamEnumLobbyEntryPointType",
     "WAWebWindowsHybridBridgeInitiator",
+    "WDSToastImperativeHost",
     "cr:17219",
     "getErrorSafe",
     "nullthrows",
@@ -1170,9 +1171,12 @@ __d(
               e.length,
             )
             .sendLogs("voip-group-call-no-callable-participants"),
-          o("WAWebToastManager").ToastManager.open(
-            j.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          ),
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: s._(/*BTDS*/ ""),
+          }),
           null)
         : r;
     }

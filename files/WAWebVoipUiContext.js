@@ -19,6 +19,7 @@ __d(
         toggleEffectsDrawer: null,
         canOpenEffectsPopover: !1,
         recoverEffectsFocus: void 0,
+        pinButtonFocusRecovery: void 0,
       });
     l.default = u;
   },

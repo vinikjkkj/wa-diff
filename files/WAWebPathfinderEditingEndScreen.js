@@ -17,28 +17,28 @@ __d(
       ((e = null), (s = null));
     }
     function d(t, n, r) {
-      var o = t.screenName,
-        a = f();
-      !r ||
-        t.targetTrackingId !== e ||
-        o == null ||
-        n == null ||
-        a == null ||
-        (s = { screenName: o, surfaceId: n, sessionId: a });
+      r && t.targetTrackingId === e && (s = m(t.screenName, n, h()));
     }
-    function m(e) {
-      var t = o("WAWebPathfinderScreenName").getEditingScreenName(),
-        n = s;
-      return e != null ||
-        n == null ||
-        !p(n.surfaceId) ||
-        n.sessionId !== f() ||
-        _(t) ||
-        _(n.screenName)
-        ? t
-        : n.screenName;
+    function m(e, t, n) {
+      return e != null && t != null && n != null
+        ? { screenName: e, surfaceId: t, sessionId: n }
+        : null;
     }
     function p(e) {
+      return _(s, e);
+    }
+    function _(e, t) {
+      var n = o("WAWebPathfinderScreenName").getEditingScreenName();
+      return t != null ||
+        e == null ||
+        !f(e.surfaceId) ||
+        e.sessionId !== h() ||
+        g(n) ||
+        g(e.screenName)
+        ? n
+        : e.screenName;
+    }
+    function f(e) {
       var t = o("WAWebPathfinderTopSurface").getTopSurfaceId();
       return (
         t != null &&
@@ -46,7 +46,7 @@ __d(
         o("WAWebPathfinderTopSurface").isSurfaceVisible(e)
       );
     }
-    function _(e) {
+    function g(e) {
       return (
         e == null ||
         o("WAWebPathfinderHeldBackSurface").isHeldBackScreen(e) ||
@@ -54,14 +54,16 @@ __d(
         o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(e) != null
       );
     }
-    function f() {
+    function h() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
     ((l.beginEditStart = u),
       (l.clearEditStart = c),
       (l.recordEditStart = d),
-      (l.getEditingEndScreenName = m));
+      (l.stampScreen = m),
+      (l.getEditingEndScreenName = p),
+      (l.getCoveredScreenName = _));
   },
   98,
 );

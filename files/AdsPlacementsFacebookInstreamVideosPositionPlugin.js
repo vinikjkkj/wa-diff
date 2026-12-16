@@ -46,8 +46,8 @@ __d(
     var e = {
       type: "placements/position",
       key: "facebook/instream_video",
-      name: d(),
-      nameWithPlatform: m(),
+      name: m(),
+      nameWithPlatform: p(),
       apiPosition: "instream_video",
       mediaRecommendation: {
         copy: o(
@@ -111,7 +111,7 @@ __d(
             r("AdsAPIObjectives").CONVERSIONS,
             r("AdsAPIObjectives").WILDCARD_INTERNAL_ONLY,
           ]),
-          d = r("AdsAccountStore").getSelectedAccount().getValue();
+          m = r("AdsAccountStore").getSelectedAccount().getValue();
         if (
           n.spec &&
           o("AdsPlacementAPISpecReaderUtils").isOnlyActiveDevicePlatform(
@@ -135,12 +135,12 @@ __d(
           );
         if (r("AdsAppUrlUtils").isFacebookDesktopURL(n.objectStoreURL))
           return o("AdsPlacementIneligibilityReason").createGenericReason();
-        var m = o("AdsPlacementAPISpecReaderUtils").isOnlyActiveDevicePlatform(
+        var p = o("AdsPlacementAPISpecReaderUtils").isOnlyActiveDevicePlatform(
             n.spec,
             r("AdsAPIDevicePlatform").MOBILE,
           ),
-          p = c(n, i, m);
-        if (p) return p;
+          _ = c(n, i, p);
+        if (_) return _;
         if (
           o(
             "adsIGLoginPlacementUtils",
@@ -163,14 +163,14 @@ __d(
           ).getUnifiedProfileVisitsAdsPlacementIneligibilityReason(
             n.destinationType,
           );
-        var _ = n.objectStoreURL;
+        var f = n.objectStoreURL;
         if (
           i === r("AdsAPIObjectives").APP_INSTALLS &&
-          r("isTruthy")(_) &&
-          typeof _ == "string" &&
+          r("isTruthy")(f) &&
+          typeof f == "string" &&
           !(
-            r("AdsAppUrlUtils").isItunesURL(_) ||
-            r("AdsAppUrlUtils").isGooglePlayURL(_)
+            r("AdsAppUrlUtils").isItunesURL(f) ||
+            r("AdsAppUrlUtils").isGooglePlayURL(f)
           )
         )
           return o("AdsPlacementIneligibilityReason").createGenericReason();
@@ -184,13 +184,13 @@ __d(
           return o(
             "AdsPlacementIneligibilityReason",
           ).createDevicePlatformReason(r("AdsAPIDevicePlatform").DESKTOP);
-        var f = o(
+        var g = o(
           "AdsReachFrequencyPlacementUtils",
         ).getReachFrequencyDisabledReason(
           e.key,
           babelHelpers.extends({}, n, { objective: i }),
         );
-        if (f !== null) return f;
+        if (g !== null) return g;
         if (n.promotedObjectType === r("AdsPromotedObjectTypes").INSTAGRAM)
           return o(
             "AdsPlacementIneligibilityReason",
@@ -209,39 +209,13 @@ __d(
           return o(
             "AdsPlacementIneligibilityReason",
           ).createInstagramLeadGenReason(n.objective);
-        if (
-          !o(
-            "AdsVideoBuyingStoreUtils",
-          ).checkIfPlacementPositionValidForBuyingOption(
-            babelHelpers.extends({}, n, { objective: i }),
-            "instream_video",
-          ) ||
-          (i === r("AdsAPIObjectives").PRODUCT_CATALOG_SALES &&
-            (n.optimizationGoal === r("AdsAPIOptimizationGoals").REPLIES ||
-              n.optimizationGoal ===
-                r("AdsAPIOptimizationGoals").CONVERSATIONS)) ||
-          (n.optimizationGoal ===
-            r("AdsAPIOptimizationGoals").INCREMENTAL_OFFSITE_CONVERSIONS &&
-            i !== r("AdsAPIObjectives").CONVERSIONS)
-        )
-          return o(
-            "AdsPlacementIneligibilityReason",
-          ).createOptimizationGoalReason();
-        if (
-          !o(
-            "AdsVideoBuyingStoreUtils",
-          ).checkIfDevicePlatformValidForBuyingOption(
-            babelHelpers.extends({}, n, { objective: i }),
-          )
-        )
-          return o(
-            "AdsPlacementIneligibilityReason",
-          ).createDevicePlatformReason(r("AdsAPIDevicePlatform").DESKTOP);
+        var h = d(n, i);
+        if (h) return h;
         if (
           o("AdsWhatsAppPlacementUtils").isIneligibleForFBInstreamVideos(
-            d,
-            babelHelpers.extends({}, n, { objective: i }),
             m,
+            babelHelpers.extends({}, n, { objective: i }),
+            p,
           )
         )
           return o("AdsPlacementIneligibilityReason").createWhatsAppReason(
@@ -253,21 +227,21 @@ __d(
           ).createDirectInstallReason();
         if (r("AdsAppUrlUtils").isInstantGameURL(n.objectStoreURL))
           return o("AdsPlacementIneligibilityReason").createInstantGameReason();
-        var g = u(n.promotedObjectType);
-        if (g) return g;
+        var y = u(n.promotedObjectType);
+        if (y) return y;
         if (n.destinationType === r("AdCampaignDestination").FACEBOOK_LIVE)
           return o(
             "AdsPlacementIneligibilityReason",
           ).createFacebookLiveReason();
         if ((t = n.isClickToMPAds) != null && t)
           return o("AdsPlacementIneligibilityReason").createGenericReason();
-        var h = o("AdsInstreamVideoValidationUtils").getIsInstreamOnlyAllowed(
+        var C = o("AdsInstreamVideoValidationUtils").getIsInstreamOnlyAllowed(
             n,
           ),
-          y = o(
+          b = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
           ).getSOOBundleParentIneligibilityReason(e, n);
-        return !h && y != null ? y : null;
+        return !C && b != null ? b : null;
       },
       isActive: function (t) {
         return r("adsPlacementAPISpecReaderIsActiveFacebookPosition")(
@@ -489,16 +463,41 @@ __d(
               ).createPhoneCallConversionsOrSalesReason()
             : null;
     }
-    function d() {
-      return o("FacebookReelsOverlayStoreUtils").getReelInstreamPositionFbt();
+    function d(e, t) {
+      return !o(
+        "AdsVideoBuyingStoreUtils",
+      ).checkIfPlacementPositionValidForBuyingOption(
+        babelHelpers.extends({}, e, { objective: t }),
+        "instream_video",
+      ) ||
+        (t === r("AdsAPIObjectives").PRODUCT_CATALOG_SALES &&
+          (e.optimizationGoal === r("AdsAPIOptimizationGoals").REPLIES ||
+            e.optimizationGoal ===
+              r("AdsAPIOptimizationGoals").CONVERSATIONS)) ||
+        (e.optimizationGoal ===
+          r("AdsAPIOptimizationGoals").INCREMENTAL_OFFSITE_CONVERSIONS &&
+          t !== r("AdsAPIObjectives").CONVERSIONS)
+        ? o("AdsPlacementIneligibilityReason").createOptimizationGoalReason()
+        : o(
+              "AdsVideoBuyingStoreUtils",
+            ).checkIfDevicePlatformValidForBuyingOption(
+              babelHelpers.extends({}, e, { objective: t }),
+            )
+          ? null
+          : o("AdsPlacementIneligibilityReason").createDevicePlatformReason(
+              r("AdsAPIDevicePlatform").DESKTOP,
+            );
     }
     function m() {
+      return o("FacebookReelsOverlayStoreUtils").getReelInstreamPositionFbt();
+    }
+    function p() {
       return o(
         "FacebookReelsOverlayStoreUtils",
       ).getReelInstreamPlatformPositionFbt();
     }
-    var p = e;
-    l.default = p;
+    var _ = e;
+    l.default = _;
   },
   98,
 );

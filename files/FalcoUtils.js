@@ -6,16 +6,21 @@ __d(
     var e,
       s,
       u = "ods_web_batch",
-      c = f(33),
+      c = g(33),
       d = "h:";
     function m(e) {
       return e.startsWith(d);
     }
     function p(e) {
       var t;
-      return ((e.tags = g((t = e.tags) != null ? t : [0, 0], c)), e);
+      return ((e.tags = h((t = e.tags) != null ? t : [0, 0], c)), e);
     }
-    function _(e) {
+    function _() {
+      return (s || (s = r("AnalyticsCoreData"))).binds_identity_at_upload === !0
+        ? null
+        : (s || (s = r("AnalyticsCoreData"))).identity;
+    }
+    function f(e) {
       if (e) {
         var t = e.appScopedIdentity,
           n = e.fbIdentity,
@@ -31,34 +36,34 @@ __d(
       }
       return "";
     }
-    function f(e) {
+    function g(e) {
       return e > 30 ? [0, 1 << (e - 30)] : [1 << e, 0];
     }
-    function g(e, t) {
+    function h(e, t) {
       return [e[0] | t[0], e[1] | t[1]];
     }
-    function h(t, n, a) {
+    function y(t, n, a) {
       var i;
       t !== u &&
-        (s || (s = o("ODS"))).bumpEntityKey(
+        (e || (e = o("ODS"))).bumpEntityKey(
           7173,
           "entities.ff_js_web." +
             t +
             "." +
-            (e || (e = r("AnalyticsCoreData"))).app_id +
+            (s || (s = r("AnalyticsCoreData"))).app_id +
             "." +
-            ((i = (e || (e = r("AnalyticsCoreData"))).app_version) != null
+            ((i = (s || (s = r("AnalyticsCoreData"))).app_version) != null
               ? i
               : "0"
             ).split(".")[0] +
             "." +
-            e.push_phase,
+            s.push_phase,
           n,
           a,
         );
     }
-    function y(e, t, n) {
-      var o = _(t),
+    function C(e, t, n) {
+      var o = f(t),
         a = e + "^$" + o;
       n.has(a) ||
         n.set(
@@ -83,11 +88,12 @@ __d(
       return r("nullthrows")(n.get(a));
     }
     ((l.isHashedIdentityString = m),
-      (l.identityToString = _),
-      (l.getTaggedBitmap = f),
-      (l.xorBitmap = g),
-      (l.bumpODSMetrics = h),
-      (l.createQueue = y));
+      (l.getEarlyBoundIdentity = _),
+      (l.identityToString = f),
+      (l.getTaggedBitmap = g),
+      (l.xorBitmap = h),
+      (l.bumpODSMetrics = y),
+      (l.createQueue = C));
   },
   98,
 );

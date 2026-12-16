@@ -64,7 +64,6 @@ __d(
         Favorites: "favorites",
         MerchantPaymentPartner: "merchant_payment_partner",
         AvatarUpdated: "avatar_updated_action",
-        AiThreadRename: "ai_thread_rename",
         AiThreadDelete: "ai_thread_delete",
         VoipRelayAllCalls: "setting_relayAllCalls",
         CallLog: "call_log",

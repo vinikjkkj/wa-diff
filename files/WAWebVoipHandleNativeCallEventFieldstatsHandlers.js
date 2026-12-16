@@ -26,6 +26,7 @@ __d(
     "WAWebVoipCrashRecovery",
     "WAWebVoipDeviceClassUtils",
     "WAWebVoipErrorLogUpload",
+    "WAWebVoipFieldstatsRows",
     "WAWebVoipFocusTracker",
     "WAWebVoipGatingUtils",
     "WAWebVoipHardwareInfo",
@@ -47,6 +48,7 @@ __d(
     "WAWebVoipRecentRpcMethods",
     "WAWebVoipStackInterface",
     "WAWebVoipTabStateAtOfferStore",
+    "WAWebVoipVideoEffectsFieldstats",
     "WAWebVoipVideoEncoderFieldstats",
     "WAWebVoipVideoEncoderType",
     "WAWebVoipWaCallEnums",
@@ -202,7 +204,7 @@ __d(
       }
     }
     async function fe(t) {
-      var n = Te(t);
+      var n = o("WAWebVoipFieldstatsRows").isVideoCallStats(t);
       (delete t.micPermission, delete t.cameraPermission);
       var r = await Promise.all([
           ge(
@@ -332,9 +334,9 @@ __d(
             "WAWebVoipVideoEncoderType",
           ).getActiveVideoEncoderType(),
         });
-      ((ue = i), a != null && ie.set(i, a), We(i));
+      ((ue = i), a != null && ie.set(i, a), Oe(i));
       var l = _e(e);
-      l && Fe(i);
+      l && we(i);
       var s = await o("WAWebVoipStackInterface").getVoipStackInterface();
       if (s == null || s.type !== "web") {
         o("WALogger").WARN(
@@ -369,18 +371,22 @@ __d(
             i.unifiedSessionIdAtCallStart,
           ),
           r("WAWebODS").incr("web.call.fieldstats.final_received"),
-          l || Fe(i),
+          l || we(i),
           u.eventType ===
             o("WAWebVoipJsonParserPayloads").FieldstatsPayloadType.Call &&
-            (xe(u.stats), Pe(u.stats)),
+            (Te(u.stats), xe(u.stats)),
           ue === i &&
             (o("WAWebVoipVideoEncoderFieldstats").snapshotVideoEncoderCallStats(
               i,
             ),
-            await Ge(i),
+            o("WAWebVoipVideoEffectsFieldstats").snapshotVideoEffectsCallStats(
+              i,
+              u.eventType,
+            ),
+            await Ve(i),
             u.eventType ===
               o("WAWebVoipJsonParserPayloads").FieldstatsPayloadType.Call &&
-              (await je(i))),
+              (await Ge(i))),
           o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -389,8 +395,8 @@ __d(
           ));
         return;
       }
-      (l && Be(i), await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-      var f = De(p)
+      (l && Fe(i), await o("WAWebReleaseToEventLoop").releaseToEventLoop());
+      var f = o("WAWebVoipFieldstatsRows").isSelfOrBothRowType(p)
         ? await ce(u.stats, (n = ie.get(i)) != null ? n : null)
         : babelHelpers.extends({}, u.stats);
       u.eventType ===
@@ -418,6 +424,9 @@ __d(
             f,
             i.callReachability,
           ),
+          o("WAWebVoipVideoEffectsFieldstats").stampVideoEffectsSegmentFields(
+            f,
+          ),
           o("WAWebVoipTabStateAtOfferStore").maybeStampTabStateAtOffer(
             f,
             i.tabStateAtOffer,
@@ -440,7 +449,7 @@ __d(
         u.eventType ===
         o("WAWebVoipJsonParserPayloads").FieldstatsPayloadType.Call
           ? new (o("WAWebCallWamEvent").CallWamEvent)(f)
-          : Ne(f);
+          : $e(f);
       C.commit();
     }
     function ye(e, t) {
@@ -465,7 +474,7 @@ __d(
     }
     function ve(e, t) {
       t != null &&
-        De(e.fieldStatsRowType) &&
+        o("WAWebVoipFieldstatsRows").isSelfOrBothRowType(e.fieldStatsRowType) &&
         o("WAWebCallUserJourneyGating").isCallUserJourneyLoggingEnabled() &&
         (e.isAppInBgWhenCallStarts = t);
     }
@@ -497,20 +506,11 @@ __d(
     }
     function Ie(e, t) {
       t != null &&
-        De(e.fieldStatsRowType) &&
+        o("WAWebVoipFieldstatsRows").isSelfOrBothRowType(e.fieldStatsRowType) &&
         o("WAWebCallUserJourneyGating").isCallUserJourneyLoggingEnabled() &&
         (e.callEnterPipModeCount = t);
     }
     function Te(e) {
-      return e.videoEnabled === !0 || e.videoEnabledAtCallStart === !0;
-    }
-    function De(e) {
-      return (
-        e === o("WAWebWamEnumFieldStatsRowType").FIELD_STATS_ROW_TYPE.SELF ||
-        e === o("WAWebWamEnumFieldStatsRowType").FIELD_STATS_ROW_TYPE.BOTH
-      );
-    }
-    function xe(e) {
       var t = e.callEndReconnecting,
         n = e.callResult,
         r = e.groupCallIsLastSegment,
@@ -539,14 +539,14 @@ __d(
         });
       }
     }
-    function $e(e, t) {
+    function De(e, t) {
       return e === j
         ? "anc"
         : e === z && (t === K || t === Q)
           ? "relay_bind"
           : null;
     }
-    function Pe(e) {
+    function xe(e) {
       var t = typeof e.callId == "string" ? e.callId : null,
         n = o("WAWebVoipWebTransportCallSummary").getWtCallSummaryForCall(t);
       if (n != null) {
@@ -560,7 +560,7 @@ __d(
             typeof l != "number"
           )
         ) {
-          var s = $e(a, i);
+          var s = De(a, i);
           s != null &&
             (r("WAWebODS").incr("web.call.webtransport.group_call_anc"),
             o("WALogger")
@@ -590,7 +590,7 @@ __d(
         }
       }
     }
-    function Ne(e) {
+    function $e(e) {
       var t = new (o("WAWebJoinableCallWamEvent").JoinableCallWamEvent)();
       return (
         t.set(
@@ -601,7 +601,7 @@ __d(
         t
       );
     }
-    function Me(e) {
+    function Pe(e) {
       var t = o("WAWebVoipCallRatingStore").getPendingFieldstats();
       return t == null
         ? (o("WALogger").LOG(
@@ -611,12 +611,12 @@ __d(
               ])),
           ),
           Promise.resolve())
-        : we(t, e);
+        : Ne(t, e);
     }
-    function we(e, t) {
+    function Ne(e, t) {
       var n = le.get(e);
       if (n != null) return n;
-      var r = Xe(e, t);
+      var r = Ke(e, t);
       return (
         le.set(e, r),
         r.then(
@@ -630,8 +630,8 @@ __d(
         r
       );
     }
-    function Ae(e) {
-      Me(e).catch(function (e) {
+    function Me(e) {
+      Pe(e).catch(function (e) {
         o("WALogger")
           .WARN(
             f ||
@@ -642,7 +642,7 @@ __d(
           .catching(r("getErrorSafe")(e));
       });
     }
-    function Fe(e) {
+    function we(e) {
       if (!ae.has(e)) {
         se != null && window.clearTimeout(se.timeoutId);
         var t = window.setTimeout(function () {
@@ -652,12 +652,12 @@ __d(
             var n = le.get(e);
             if (n != null) {
               n.catch(function () {
-                Oe(e);
+                Ae(e);
               });
               return;
             }
             (r("WAWebODS").incr("web.call.fieldstats.watchdog_send"),
-              we(e).catch(function (t) {
+              Ne(e).catch(function (t) {
                 (o("WALogger")
                   .WARN(
                     g ||
@@ -666,55 +666,55 @@ __d(
                       ])),
                   )
                   .catching(r("getErrorSafe")(t)),
-                  Oe(e));
+                  Ae(e));
               }));
           }
         }, oe());
         se = { fieldstats: e, timeoutId: t };
       }
     }
-    function Oe(e) {
+    function Ae(e) {
       !ae.has(e) &&
         o("WAWebVoipCallRatingStore").getPendingFieldstats() === e &&
-        Fe(e);
+        we(e);
     }
-    function Be(e) {
+    function Fe(e) {
       var t = se;
       t != null &&
         t.fieldstats === e &&
         (window.clearTimeout(t.timeoutId), (se = null));
     }
-    function We(e) {
+    function Oe(e) {
       var t = se;
       t != null &&
         t.fieldstats !== e &&
         (window.clearTimeout(t.timeoutId), (se = null));
     }
-    var qe = new WeakMap(),
-      Ue = new WeakMap(),
-      Ve = new WeakMap(),
-      He = new WeakMap();
-    function Ge(e) {
-      var t = Ue.get(e);
+    var Be = new WeakMap(),
+      We = new WeakMap(),
+      qe = new WeakMap(),
+      Ue = new WeakMap();
+    function Ve(e) {
+      var t = We.get(e);
       if (t != null) return t;
-      var n = ze(e);
-      Ue.set(e, n);
+      var n = He(e);
+      We.set(e, n);
       var r = function () {
-        Ue.get(e) === n && Ue.delete(e);
+        We.get(e) === n && We.delete(e);
       };
       return (n.then(r, r), n);
     }
-    async function ze(e) {
-      var t = qe.get(e);
+    async function He(e) {
+      var t = Be.get(e);
       if (t == null) {
         var n = {};
-        (qe.set(e, n), (t = n));
+        (Be.set(e, n), (t = n));
       }
       var r = t;
       return (
         await Promise.all([
           r.avSyncMetrics === void 0
-            ? Qe(
+            ? je(
                 o("WAWebBackendApi").frontendSendAndReceive(
                   "consumeAVSyncMetrics",
                 ),
@@ -724,7 +724,7 @@ __d(
               })
             : null,
           r.webCodecsFatalErrors === void 0
-            ? Qe(
+            ? je(
                 o("WAWebBackendApi").frontendSendAndReceive(
                   "consumeWebCodecsFatalErrorCount",
                 ),
@@ -734,7 +734,7 @@ __d(
               })
             : null,
           r.decodeOrderMetrics === void 0
-            ? Qe(
+            ? je(
                 o("WAWebBackendApi").frontendSendAndReceive(
                   "consumeWebCodecsDecodeOrderMetrics",
                 ),
@@ -747,32 +747,34 @@ __d(
         r
       );
     }
-    async function je(e) {
-      if (!Ve.has(e)) {
+    async function Ge(e) {
+      if (!qe.has(e)) {
         var t = o(
             "WAWebVoipIncomingOfferReceivedWallClockStore",
           ).consumeIncomingOfferReceivedWallMs(),
-          n = await Qe(
+          n = await je(
             o("WAWebBackendApi").frontendSendAndReceive(
               "consumeIncomingCallWindowShownMs",
             ),
             "consumeIncomingCallWindowShownMs",
           ),
           r = t != null && n != null && n > t ? Math.round(n - t) : null;
-        Ve.set(e, r);
+        qe.set(e, r);
       }
     }
-    async function Ke(e, t) {
+    async function ze(e, t) {
       var n = t.oneToOneOfferCallId;
       if (
         !(
           n == null ||
           e.callSide !== o("WAWebWamEnumCallSide").CALL_SIDE.CALLEE ||
-          !De(e.fieldStatsRowType) ||
+          !o("WAWebVoipFieldstatsRows").isSelfOrBothRowType(
+            e.fieldStatsRowType,
+          ) ||
           e.isPendingCall === !0
         )
       ) {
-        var r = He.get(t);
+        var r = Ue.get(t);
         r == null &&
           ((r = o("WAPromiseDelays").withTimeout(
             o("WAWebVoipClosedTabCallRingFields").takeClosedTabCallRingFields(
@@ -791,7 +793,7 @@ __d(
               );
             },
           )),
-          He.set(t, r));
+          Ue.set(t, r));
         for (var a of Object.entries(await r)) {
           var i = a[0],
             l = a[1];
@@ -799,7 +801,7 @@ __d(
         }
       }
     }
-    function Qe(e, t) {
+    function je(e, t) {
       return o("WAPromiseDelays").withTimeout(
         e.then(
           function (e) {
@@ -834,7 +836,7 @@ __d(
         },
       );
     }
-    async function Xe(e, t) {
+    async function Ke(e, t) {
       var n = e.jsonDataStr;
       o("WALogger").LOG(
         b ||
@@ -854,7 +856,7 @@ __d(
                 "voip: [Fieldstats] web stack unavailable, skipping pending fieldstats",
               ])),
           ),
-            Oe(e));
+            Ae(e));
           return;
         }
         var l = i.parsers.parseFieldstatsData(n),
@@ -886,7 +888,7 @@ __d(
         var p =
             l.eventType ===
             o("WAWebVoipJsonParserPayloads").FieldstatsPayloadType.Call,
-          _ = p ? await Ge(e) : {},
+          _ = p ? await Ve(e) : {},
           f = _.avSyncMetrics,
           g = _.decodeOrderMetrics,
           h = _.webCodecsFatalErrors;
@@ -939,7 +941,8 @@ __d(
               ])),
             C.videoCaptureAvgFps,
           )),
-          o("WAWebVoipVideoEncoderFieldstats").stampVideoEncoderFields(
+          o("WAWebVoipVideoEncoderFieldstats").stampVideoEncoderFields(c, e, p),
+          o("WAWebVoipVideoEffectsFieldstats").stampVideoEffectsFields(
             c,
             e,
             p,
@@ -997,7 +1000,7 @@ __d(
               c,
               e.incomingCallNotificationState,
             ),
-            await Ke(c, e),
+            await ze(c, e),
             o("WAWebVoipCallReachabilityStore").maybeStampCallReachability(
               c,
               e.callReachability,
@@ -1018,7 +1021,7 @@ __d(
                 ])),
               B,
             )),
-            Le(c, Ve.get(e)));
+            Le(c, qe.get(e)));
         }
         var W =
           await o("WAWebBackendApi").frontendSendAndReceive("consumeAnrCount");
@@ -1110,7 +1113,7 @@ __d(
               G != null ? G : "null",
             )),
             (Q = X));
-        } else Q = Ne(c);
+        } else Q = $e(c);
         await Q.commitAndWaitForFlush(l.uploadInRealtime);
         var Y = p
           ? babelHelpers.extends({}, c, K)
@@ -1120,7 +1123,7 @@ __d(
           o("WAWebVoipCallRatingStore").markPersistedFieldstatsHandedOff(n),
           o("WAWebVoipCrashRecovery").clearCallRandomIdMarker(e.callRandomId),
           ae.add(e),
-          Be(e),
+          Fe(e),
           o("WAWebVoipCallRatingStore").clearPendingFieldstats(e),
           r("WAWebODS").incr("web.call.fieldstats.wam_handoff_completed"),
           o("WALogger").LOG(
@@ -1131,7 +1134,7 @@ __d(
               ])),
             t != null ? t : "none",
           ),
-          await Ye(i));
+          await Qe(i));
       } catch (e) {
         throw (
           r("WAWebODS").incr("web.call.fieldstats.wam_handoff_failed"),
@@ -1152,17 +1155,17 @@ __d(
         );
       }
     }
-    async function Ye(e) {
+    async function Qe(e) {
       var t =
         o("WAWebVoipMainThreadLockFixes").readMainThreadLockFix("fs_cleanup") &&
         !r("justknobx")._("7005");
       if (t) {
-        Ze(e);
+        Ye(e);
         return;
       }
-      await Je();
+      await Xe();
     }
-    async function Je() {
+    async function Xe() {
       try {
         var e =
             await o("WAWebBackendApi").frontendSendAndReceive(
@@ -1204,12 +1207,12 @@ __d(
             }));
       }
     }
-    async function Ze(e) {
-      var t = window.setTimeout(rt, J),
+    async function Ye(e) {
+      var t = window.setTimeout(tt, J),
         n = o(
           "WAWebVoipOffloadedCleanupQueue",
         ).startOffloadedCleanupQueueTracking(),
-        a = et(n),
+        a = Je(n),
         i = !0;
       try {
         var l = await e.cleanupUnfinishedCallStats();
@@ -1265,11 +1268,11 @@ __d(
         window.clearTimeout(t);
       }
     }
-    function et(e) {
+    function Je(e) {
       var t = !1,
         n = null,
         r = window.setTimeout(function () {
-          ((t = !0), ee++, (n = tt(e)));
+          ((t = !0), ee++, (n = Ze(e)));
         }, Z);
       return {
         clearAfterReply: function () {
@@ -1280,7 +1283,7 @@ __d(
               o("WAWebVoipMainThreadLockODS").logMainThreadLockOffloadEvent(
                 "late_reply",
               ),
-              ee === 0 && nt()));
+              ee === 0 && et()));
         },
         keepAfterNoReply: function () {
           (window.clearTimeout(r),
@@ -1290,7 +1293,7 @@ __d(
                 o(
                   "WAWebVoipInitEventEmitter",
                 ).VoipInitEventEmitter.markVoipStackUnresponsive())
-              : (n = tt(e)),
+              : (n = Ze(e)),
             o("WAWebVoipMainThreadLockODS").logMainThreadLockOffloadEvent(
               "no_reply",
             ));
@@ -1308,7 +1311,7 @@ __d(
         },
       };
     }
-    function tt(e) {
+    function Ze(e) {
       (o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.markVoipStackUnresponsive(),
@@ -1352,7 +1355,7 @@ __d(
         t
       );
     }
-    function nt() {
+    function et() {
       (o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.clearVoipStackUnresponsive(),
@@ -1363,7 +1366,7 @@ __d(
             ])),
         ));
     }
-    function rt() {
+    function tt() {
       (o("WAWebVoipMainThreadLockODS").logMainThreadLockOffloadEvent("slow_5s"),
         o("WALogger")
           .WARN(
@@ -1387,7 +1390,7 @@ __d(
             sendLogsType: o("WALogger").SendLogsType.INVESTIGATION,
           }));
     }
-    function ot() {
+    function nt() {
       o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
         var e = Date.now();
         o("WAWebBackendApi")
@@ -1422,9 +1425,9 @@ __d(
       (l.FRONTEND_VIDEO_SNAPSHOT_TIMEOUT_MS = ne),
       (l.CLOSED_TAB_CALL_RING_LOOKUP_TIMEOUT_MS = re),
       (l.handleFieldstatsReady = he),
-      (l.sendStoredFieldstats = Me),
-      (l.requestStoredFieldstatsSend = Ae),
-      (l.syncVoipPersistentFSWithIdleCallback = ot));
+      (l.sendStoredFieldstats = Pe),
+      (l.requestStoredFieldstatsSend = Me),
+      (l.syncVoipPersistentFSWithIdleCallback = nt));
   },
   98,
 );

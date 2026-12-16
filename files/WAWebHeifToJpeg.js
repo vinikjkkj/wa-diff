@@ -13,6 +13,7 @@ __d(
     "WAWebImageGeometry",
     "WAWebMediaGatingUtils",
     "WAWebNoop",
+    "WAWebNullFunc",
     "WAWebPromiseQueue",
     "err",
     "getErrorSafe",
@@ -174,9 +175,7 @@ __d(
           o("WAWebCanvasUtils").fillBackgroundWithGray(n));
         var i = await o("WAWebCanvasUtils")
           .canvasToBlob(n)
-          .catch(function () {
-            return null;
-          });
+          .catch(o("WAWebNullFunc").returnNull);
         if ((i == null ? void 0 : i.type) !== "image/jpeg")
           throw r("err")("HEIF conversion: JPEG encoding failed");
         return i;

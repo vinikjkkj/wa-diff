@@ -1059,13 +1059,12 @@ __d(
         });
     }
     async function ye(e) {
-      var t;
-      return o("WAWebAeaSendRules").isNonE2eeBusinessPrivacyMode(
-        (t = await o(
+      var t = await o(
           "WAWebApiVerifiedBusinessName",
-        ).getVerifiedBusinessNameRecordLidAware(e)) == null
-          ? void 0
-          : t.privacyMode,
+        ).bulkGetVerifiedBusinessNameRecordsLidAware([e]),
+        n = t[0];
+      return o("WAWebAeaSendRules").isNonE2eeBusinessPrivacyMode(
+        n == null ? void 0 : n.privacyMode,
       );
     }
     function Ce(e, t) {

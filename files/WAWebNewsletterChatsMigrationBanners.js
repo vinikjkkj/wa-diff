@@ -43,9 +43,9 @@ __d(
           (n.rolledBack === !1 &&
           e.rolledBack === !0 &&
           e.effectiveMigrated !== !0
-            ? O("rollback", f)
+            ? B("rollback", f)
             : (e.rolledBack === !1 || e.effectiveMigrated === !0) &&
-              F("rollback")));
+              O("rollback")));
     }
     function y(e) {
       if (
@@ -81,14 +81,14 @@ __d(
         var r = D(n);
         r == null ||
           r.firstImpressionAtMs != null ||
-          O(n, babelHelpers.extends({}, r, { firstImpressionAtMs: t }));
+          B(n, babelHelpers.extends({}, r, { firstImpressionAtMs: t }));
       }
     }
     function b(e) {
       var t = S(e);
       if (t != null) {
         var n = D(t);
-        n != null && O(t, babelHelpers.extends({}, n, { dismissed: !0 }));
+        n != null && B(t, babelHelpers.extends({}, n, { dismissed: !0 }));
         return;
       }
       (r("WAWebUserPrefsStore").setUser(c, !0, { shouldWriteToIdb: !0 }),
@@ -231,7 +231,7 @@ __d(
         g.trigger("change"));
     }
     function $(e, t, n) {
-      if (t.channelsFolder === !0) {
+      if ((A(e), t.channelsFolder === !0)) {
         o("WAWebABPropsReadyState").isABPropConfigsReady() ? w(t, n) : M(n);
         return;
       }
@@ -240,8 +240,8 @@ __d(
         t.effectiveMigrated === !0 &&
         n &&
         D("day0") == null
-          ? O("day0", f)
-          : t.rolledBack === !0 && F("day0"));
+          ? B("day0", f)
+          : t.rolledBack === !0 && O("day0"));
     }
     var P = null,
       N = null;
@@ -266,25 +266,34 @@ __d(
     }
     function w(e, t) {
       ((P = null), (N = null));
-      var n = A(),
+      var n = F(),
         a = o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled();
       if (
-        (r("WAWebUserPrefsStore").setUser(d, a, { shouldWriteToIdb: !0 }),
+        (n !== a &&
+          r("WAWebUserPrefsStore").setUser(d, a, { shouldWriteToIdb: !0 }),
         e.channelsFolder === !0)
       ) {
-        n === !1 && a && t ? (O("day0", f), F("rollback")) : a || F("day0");
+        n === !1 && a && t ? (B("day0", f), O("rollback")) : a || O("day0");
         return;
       }
-      n === !0 && !a && F("day0");
+      n === !0 && !a && O("day0");
     }
-    function A() {
+    function A(e) {
+      F() == null &&
+        e.channelsFolder !== !0 &&
+        (e.channelsFolder === !1 ||
+          e.effectiveMigrated != null ||
+          e.rolledBack != null) &&
+        r("WAWebUserPrefsStore").setUser(d, !1, { shouldWriteToIdb: !0 });
+    }
+    function F() {
       var e = r("WAWebUserPrefsStore").getUser(d);
       return typeof e == "boolean" ? e : null;
     }
-    function F(e) {
-      D(e) != null && O(e, null);
+    function O(e) {
+      D(e) != null && B(e, null);
     }
-    function O(e, t) {
+    function B(e, t) {
       (r("WAWebUserPrefsStore").setUser(m[e], t, { shouldWriteToIdb: !0 }),
         g.trigger("change"));
     }

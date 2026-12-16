@@ -11,6 +11,7 @@ __d(
     "WAWebApiParticipantStore",
     "WAWebBackendJobs.flow",
     "WAWebBackendJobsCommon",
+    "WAWebBoolFunc",
     "WAWebBotBaseGating",
     "WAWebBotGroupGatingUtils",
     "WAWebBotTos",
@@ -366,9 +367,7 @@ __d(
         ),
         ee = o("WAWebMsgGetters").getIsBotFeedbackMessage(q),
         te,
-        ne = function (t) {
-          return !1;
-        };
+        ne = o("WAWebBoolFunc").returnFalse;
       if (X) {
         var re,
           oe = await T({

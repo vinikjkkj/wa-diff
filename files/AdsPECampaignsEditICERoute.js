@@ -835,6 +835,12 @@ __d(
           customType: "String",
           required: !1,
         },
+        maiba_creation: {
+          type: "String",
+          flowType: "?string",
+          customType: "String",
+          required: !1,
+        },
         reviewMode: {
           type: "String",
           flowType: "?boolean",

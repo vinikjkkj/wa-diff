@@ -279,7 +279,7 @@ __d(
           },
           [b],
         ),
-        Q = M.slice(0, y),
+        Q = (M != null ? M : "").slice(0, y),
         X = g(
           function () {
             return o("WAWebPollsUseResults").getOptionWithCount(b);

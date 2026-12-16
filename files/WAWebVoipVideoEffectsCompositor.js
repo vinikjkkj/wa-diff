@@ -15,10 +15,11 @@ __d(
       d = 3.48,
       m = 2,
       p = 40,
-      _ = Math.pow(2.5, 2),
-      f = 8 * _,
-      g = 1280;
-    function h(e, t) {
+      _ = Math.pow(4, 2),
+      f = 50,
+      g = f / 4,
+      h = 1280;
+    function y(e, t) {
       for (var n = (t - 1) * 2, r = [], o = 0; o <= n; o++)
         r.push(Math.exp(-(o * o) / (2 * e * e)));
       for (var a = r[0], i = 1; i <= n; i++) a += 2 * r[i];
@@ -34,53 +35,59 @@ __d(
       }
       return { offsets: l, weights: s };
     }
-    function y(e) {
+    function C(e) {
       var t = f * Math.pow(4, (e - 75) / 25),
-        n = t > f ? "eighth" : "quarter",
-        r = n === "eighth" ? t / 4 : t,
-        o = Math.ceil(r / _);
+        n = "quarter",
+        r = t;
+      r > g &&
+        ((r /= 4), (n = "eighth"), r > g && ((r /= 4), (n = "sixteenth")));
+      var o = Math.ceil(r / _);
       return { rounds: o, scale: n, sigma: Math.sqrt(r / o) };
     }
-    function C(e) {
-      var t = y(e),
+    function b(e) {
+      var t = C(e),
         n = t.rounds,
         r = t.scale,
         a = t.sigma;
       return {
         rounds: n,
         scale: r,
-        taps: h(a, o("WAWebVoipVideoEffectsShaders").GAUSSIAN_TAP_COUNT),
+        taps: y(a, o("WAWebVoipVideoEffectsShaders").GAUSSIAN_TAP_COUNT),
       };
     }
-    function b(e, t, n, r) {
+    function v(e, t, n, r) {
       var o = e / t,
         a = n / r;
       return a > o ? [o / a, 1] : [1, a / o];
     }
-    function v(e, t) {
+    function S(e, t) {
       return Math.max(1, Math.round(e * t));
     }
-    var S = (function () {
+    var R = (function () {
       function t(e, t) {
         var n;
         ((this.$5 = null),
-          (this.$17 = C(
+          (this.$19 = b(
             o("WAWebVoipBackgroundBlurStrength").getBlurLevelStrength(
               o("WAWebVoipBackgroundBlurLevel").DEFAULT_BACKGROUND_BLUR_LEVEL,
             ),
           )),
-          (this.$18 = null),
-          (this.$19 = null),
-          (this.$20 = !1),
-          (this.$22 = null),
-          (this.$23 = null),
+          (this.$20 = null),
+          (this.$21 = null),
+          (this.$22 = !1),
           (this.$24 = null),
           (this.$25 = null),
-          (this.$26 = !1),
+          (this.$26 = null),
           (this.$27 = null),
           (this.$28 = !1),
-          (this.$29 = 0),
-          (this.$30 = 0),
+          (this.$29 = null),
+          (this.$30 = null),
+          (this.$31 = null),
+          (this.$32 = null),
+          (this.$33 = null),
+          (this.$34 = !1),
+          (this.$35 = 0),
+          (this.$36 = 0),
           (this.$1 = e),
           (this.$2 = t),
           (this.$3 = P(t.createVertexArray(), "vertex array")),
@@ -97,9 +104,11 @@ __d(
           (this.$12 = L(t, n.IMAGE_COMPOSITE_FRAGMENT_SHADER)),
           (this.$13 = L(t, n.IMAGE_COVER_FRAGMENT_SHADER)),
           (this.$14 = L(t, n.IMAGE_SHRINK_FRAGMENT_SHADER)),
-          (this.$15 = k(t, t.LINEAR)),
-          (this.$16 = k(t, t.NEAREST)),
-          (this.$21 =
+          (this.$15 = L(t, n.MASK_TILE_BOUNDS_H_FRAGMENT_SHADER)),
+          (this.$16 = L(t, n.MASK_TILE_BOUNDS_V_FRAGMENT_SHADER)),
+          (this.$17 = k(t, t.LINEAR)),
+          (this.$18 = k(t, t.NEAREST)),
+          (this.$23 =
             t.getExtension("EXT_color_buffer_float") != null
               ? { internal: t.RGBA16F, type: t.HALF_FLOAT }
               : { internal: t.RGBA8, type: t.UNSIGNED_BYTE }));
@@ -107,22 +116,22 @@ __d(
       var n = t.prototype;
       return (
         (n.hasMaskFor = function (t, n) {
-          return this.$28 && t === this.$29 && n === this.$30;
+          return this.$34 && t === this.$35 && n === this.$36;
         }),
         (n.setFrame = function (t) {
           var e = this.$2,
             n = t.displayWidth,
             r = t.displayHeight;
-          ((n !== this.$29 || r !== this.$30) && this.$31(n, r),
+          ((n !== this.$35 || r !== this.$36) && this.$37(n, r),
             e.activeTexture(e.TEXTURE0),
-            e.bindTexture(e.TEXTURE_2D, this.$15),
+            e.bindTexture(e.TEXTURE_2D, this.$17),
             e.texImage2D(e.TEXTURE_2D, 0, e.RGBA8, e.RGBA, e.UNSIGNED_BYTE, t));
         }),
         (n.setBlurStrength = function (t) {
-          ((this.$17 = C(t)), this.$32());
+          ((this.$19 = b(t)), this.$38());
         }),
         (n.setImageBlur = function (t) {
-          ((this.$19 = t > 0 ? C(t) : null), (this.$20 = !1));
+          ((this.$21 = t > 0 ? b(t) : null), (this.$22 = !1));
         }),
         (n.setBackgroundImage = function (t) {
           var e,
@@ -131,12 +140,12 @@ __d(
             o = t.rows,
             a = t.tiles,
             i = this.$2;
-          this.$20 = !1;
+          this.$22 = !1;
           var l = a[0],
             s = l.height,
             u = l.width,
             c =
-              (e = (n = this.$18) == null ? void 0 : n.texture) != null
+              (e = (n = this.$20) == null ? void 0 : n.texture) != null
                 ? e
                 : k(i, i.LINEAR);
           (i.activeTexture(i.TEXTURE0),
@@ -165,20 +174,20 @@ __d(
             }),
             I(i, c));
           var d = { height: s * o, texture: c, width: u * r };
-          this.$18 = d;
-          var m = g / Math.min(d.width, d.height);
-          m < 1 && (this.$18 = this.$33(d, m));
+          this.$20 = d;
+          var m = h / Math.min(d.width, d.height);
+          m < 1 && (this.$20 = this.$39(d, m));
         }),
         (n.readModelInput = function (t, n) {
           var e = this.$2,
-            r = this.$34(t.width, t.height),
+            r = this.$40(t.width, t.height),
             o = r.pixels,
             a = r.target,
-            i = n > 0 ? this.$35() : this.$4;
+            i = n > 0 ? this.$41() : this.$4;
           return (
             x(e, a),
             e.useProgram(i.program),
-            $(e, 0, this.$15, i.uniform("u_frame")),
+            $(e, 0, this.$17, i.uniform("u_frame")),
             e.uniform2f(i.uniform("u_inputSize"), t.width, t.height),
             e.uniform2f(i.uniform("u_contentOffset"), t.offsetX, t.offsetY),
             e.uniform2f(
@@ -187,16 +196,16 @@ __d(
               t.contentHeight,
             ),
             n > 0 && e.uniform1i(i.uniform("u_taps"), n),
-            this.$36(),
+            this.$42(),
             e.readPixels(0, 0, t.width, t.height, e.RGBA, e.UNSIGNED_BYTE, o),
             o
           );
         }),
         (n.prepareModelInputBox = function () {
-          this.$35();
+          this.$41();
         }),
         (n.dropMask = function () {
-          this.$28 = !1;
+          this.$34 = !1;
         }),
         (n.updateMask = function (t, n, o) {
           if (t.length !== n * o)
@@ -204,9 +213,9 @@ __d(
               "video effects: " + t.length + " mask values for " + n + "x" + o,
             );
           var e = this.$2,
-            a = this.$37();
-          (e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, this.$16));
-          var i = this.$23;
+            a = this.$43();
+          (e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, this.$18));
+          var i = this.$25;
           i != null && i[0] === n && i[1] === o
             ? e.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, n, o, e.RED, e.FLOAT, t)
             : (e.texImage2D(
@@ -220,50 +229,56 @@ __d(
                 e.FLOAT,
                 t,
               ),
-              (this.$23 = [n, o]));
+              (this.$25 = [n, o]));
           var l = this.$6;
           (x(e, a),
             e.useProgram(l.program),
-            $(e, 0, this.$16, l.uniform("u_personMask")),
-            this.$36(),
-            (this.$28 = !0),
-            (this.$26 = !1));
+            $(e, 0, this.$18, l.uniform("u_personMask")),
+            this.$42(),
+            (this.$34 = !0),
+            (this.$28 = !1),
+            (this.$30 = null));
         }),
         (n.render = function () {
+          if (this.$35 === 0 || this.$36 === 0)
+            throw r("err")(
+              "video effects: setFrame() must run before render()",
+            );
           var e = this.$2,
-            t = this.$38(),
-            n = this.$18,
-            r = n != null ? this.$39() : this.$37(),
-            o = n != null ? this.$40(n, t) : this.$41(r, t),
-            a = n != null ? this.$12 : this.$11;
+            t = this.$20,
+            n = t != null ? this.$44() : this.$43(),
+            o = this.$45(n, t != null ? "image" : "blur"),
+            a = t != null ? this.$46(t) : this.$47(n),
+            i = t != null ? this.$12 : this.$11;
           (e.bindFramebuffer(e.FRAMEBUFFER, null),
-            e.viewport(0, 0, this.$29, this.$30),
-            e.useProgram(a.program),
-            $(e, 0, this.$15, a.uniform("u_frame")),
-            $(e, 1, r.texture, a.uniform("u_mask")),
-            n != null
-              ? ($(e, 2, o.texture, a.uniform("u_image")),
-                e.uniform2f(a.uniform("u_imageScale"), o.scaleX, o.scaleY))
-              : $(e, 2, o.texture, a.uniform("u_background")),
+            e.viewport(0, 0, this.$35, this.$36),
+            e.useProgram(i.program),
+            $(e, 0, this.$17, i.uniform("u_frame")),
+            $(e, 1, n.texture, i.uniform("u_mask")),
+            t != null
+              ? ($(e, 2, a.texture, i.uniform("u_image")),
+                e.uniform2f(i.uniform("u_imageScale"), a.scaleX, a.scaleY))
+              : $(e, 2, a.texture, i.uniform("u_background")),
+            $(e, 3, o.texture, i.uniform("u_maskBounds")),
             e.uniform2f(
-              a.uniform("u_maskTexelSize"),
-              1 / r.width,
-              1 / r.height,
+              i.uniform("u_maskTexelSize"),
+              1 / n.width,
+              1 / n.height,
             ));
-          var i = n != null ? c : u,
-            l = i[0],
-            s = i[1];
-          (e.uniform2f(a.uniform("u_maskEdges"), l, s),
-            e.uniform1f(a.uniform("u_rangeSharpness"), p),
-            this.$36());
+          var l = t != null ? c : u,
+            s = l[0],
+            d = l[1];
+          (e.uniform2f(i.uniform("u_maskEdges"), s, d),
+            e.uniform1f(i.uniform("u_rangeSharpness"), p),
+            this.$42());
         }),
         (n.dispose = function () {
           var e = this.$2;
-          (this.$42(),
-            this.$43(),
-            this.$32(),
-            e.deleteTexture(this.$15),
-            e.deleteTexture(this.$16));
+          (this.$48(),
+            this.$49(),
+            this.$38(),
+            e.deleteTexture(this.$17),
+            e.deleteTexture(this.$18));
           var t = this.$5;
           ((this.$5 = null), t != null && e.deleteProgram(t.program));
           for (var n of [
@@ -277,86 +292,94 @@ __d(
             this.$12,
             this.$13,
             this.$14,
+            this.$15,
+            this.$16,
           ])
             e.deleteProgram(n.program);
           e.deleteVertexArray(this.$3);
         }),
-        (n.$39 = function () {
-          var e = this.$37(),
-            t = this.$25;
-          if (t == null)
-            throw r("err")(
-              "video effects: setFrame() must run before render()",
-            );
-          var n = t[0],
-            o = t[1];
+        (n.$44 = function () {
+          var e = this.$43(),
+            t = this.$50(),
+            n = t[0],
+            r = t[1];
           return (
-            this.$26 ||
-              (this.$44(this.$7, e, n, d),
-              this.$44(this.$8, n, o, m),
-              (this.$26 = !0)),
-            o
+            this.$28 ||
+              (this.$51(this.$7, e, n, d),
+              this.$51(this.$8, n, r, m),
+              (this.$28 = !0)),
+            r
           );
         }),
-        (n.$44 = function (t, n, r, o) {
+        (n.$51 = function (t, n, r, o) {
           var e = this.$2;
           (x(e, r),
             e.useProgram(t.program),
             $(e, 0, n.texture, t.uniform("u_mask")),
-            e.uniform2f(t.uniform("u_offset"), o / this.$29, o / this.$30),
-            this.$36());
+            e.uniform2f(t.uniform("u_offset"), o / this.$35, o / this.$36),
+            this.$42());
         }),
-        (n.$40 = function (t, n) {
-          var e = b(this.$29, this.$30, t.width, t.height),
-            r = e[0],
-            o = e[1],
-            a = this.$19;
-          if (a == null) return { scaleX: r, scaleY: o, texture: t.texture };
-          var i = R(n, a),
-            l = i[0];
-          if (!this.$20) {
-            var s = this.$2,
-              u = this.$13;
-            (x(s, l),
-              s.useProgram(u.program),
-              $(s, 0, t.texture, u.uniform("u_image")),
-              s.uniform2f(u.uniform("u_imageScale"), r, o),
-              this.$36(),
-              this.$45(i, a),
-              (this.$20 = !0));
-          }
-          return { scaleX: 1, scaleY: 1, texture: l.texture };
-        }),
-        (n.$41 = function (t, n) {
-          var e = this.$2,
-            r = this.$9,
-            o = n.quarter[0];
-          (x(e, o),
-            e.useProgram(r.program),
-            $(e, 0, this.$15, r.uniform("u_frame")),
-            $(e, 1, t.texture, r.uniform("u_mask")),
-            e.uniform2f(
-              r.uniform("u_frameTexelSize"),
-              1 / this.$29,
-              1 / this.$30,
-            ),
-            e.uniform2f(r.uniform("u_maskEdges"), u[0], u[1]),
-            this.$36());
-          var a = R(n, this.$17),
+        (n.$46 = function (t) {
+          var e = v(this.$35, this.$36, t.width, t.height),
+            n = e[0],
+            r = e[1],
+            o = this.$21;
+          if (o == null) return { scaleX: n, scaleY: r, texture: t.texture };
+          var a = this.$52(o.scale),
             i = a[0];
-          if (i !== o) {
-            var l = this.$14;
-            (x(e, i),
-              e.useProgram(l.program),
-              $(e, 0, o.texture, l.uniform("u_image")),
-              this.$36());
+          if (!this.$22) {
+            var l = this.$2,
+              s = this.$13;
+            (x(l, i),
+              l.useProgram(s.program),
+              $(l, 0, t.texture, s.uniform("u_image")),
+              l.uniform2f(s.uniform("u_imageScale"), n, r),
+              this.$42(),
+              this.$53(a, o),
+              (this.$22 = !0));
+          }
+          return { scaleX: 1, scaleY: 1, texture: i.texture };
+        }),
+        (n.$47 = function (t) {
+          var e = this.$2,
+            n = this.$9,
+            r = this.$54(),
+            o = r[0];
+          (x(e, o),
+            e.useProgram(n.program),
+            $(e, 0, this.$17, n.uniform("u_frame")),
+            $(e, 1, t.texture, n.uniform("u_mask")),
+            e.uniform2f(
+              n.uniform("u_frameTexelSize"),
+              1 / this.$35,
+              1 / this.$36,
+            ),
+            e.uniform2f(n.uniform("u_maskEdges"), u[0], u[1]),
+            this.$42());
+          var a = this.$19.scale,
+            i = r;
+          if (a === "eighth" || a === "sixteenth") {
+            var l = this.$55();
+            (this.$56(o, l[0]), (i = l));
+          }
+          if (a === "sixteenth") {
+            var s = this.$57();
+            (this.$56(i[0], s[0]), (i = s));
           }
           return (
-            this.$45(a, this.$17),
-            { scaleX: 1, scaleY: 1, texture: i.texture }
+            this.$53(i, this.$19),
+            { scaleX: 1, scaleY: 1, texture: i[0].texture }
           );
         }),
-        (n.$45 = function (t, n) {
+        (n.$56 = function (t, n) {
+          var e = this.$2,
+            r = this.$14;
+          (x(e, n),
+            e.useProgram(r.program),
+            $(e, 0, t.texture, r.uniform("u_image")),
+            this.$42());
+        }),
+        (n.$53 = function (t, n) {
           var e = t[0],
             r = t[1],
             o = n.rounds,
@@ -367,11 +390,11 @@ __d(
             i.uniform1fv(l.uniform("u_offsets"), a.offsets),
             i.uniform1fv(l.uniform("u_weights"), a.weights));
           for (var s = 0; s < o; s++)
-            (this.$46(r, e, 1 / e.width, 0), this.$46(e, r, 0, 1 / e.height));
+            (this.$58(r, e, 1 / e.width, 0), this.$58(e, r, 0, 1 / e.height));
         }),
-        (n.$33 = function (t, n) {
+        (n.$39 = function (t, n) {
           var e = this.$2,
-            r = T(e, v(t.width, n), v(t.height, n), {
+            r = T(e, S(t.width, n), S(t.height, n), {
               format: e.RGBA,
               internal: e.RGBA8,
               type: e.UNSIGNED_BYTE,
@@ -381,87 +404,62 @@ __d(
             x(e, r),
             e.useProgram(o.program),
             $(e, 0, t.texture, o.uniform("u_image")),
-            this.$36(),
+            this.$42(),
             e.deleteFramebuffer(r.framebuffer),
             I(e, r.texture),
             e.deleteTexture(t.texture),
             { height: r.height, texture: r.texture, width: r.width }
           );
         }),
-        (n.$32 = function () {
-          ((this.$20 = !1),
-            this.$18 != null &&
-              (this.$2.deleteTexture(this.$18.texture), (this.$18 = null)));
+        (n.$38 = function () {
+          ((this.$22 = !1),
+            this.$20 != null &&
+              (this.$2.deleteTexture(this.$20.texture), (this.$20 = null)));
         }),
-        (n.$46 = function (t, n, r, o) {
+        (n.$58 = function (t, n, r, o) {
           var e = this.$2,
             a = this.$10;
           (x(e, t),
             $(e, 0, n.texture, a.uniform("u_source")),
             e.uniform2f(a.uniform("u_direction"), r, o),
-            this.$36());
-        }),
-        (n.$36 = function () {
-          var e = this.$2;
-          (e.bindVertexArray(this.$3), e.drawArrays(e.TRIANGLES, 0, 3));
-        }),
-        (n.$31 = function (n, r) {
-          var t = this.$2;
-          (this.$42(),
-            (this.$29 = 0),
-            (this.$30 = 0),
-            (this.$28 = !1),
-            (this.$26 = !1),
-            (this.$20 = !1));
-          var o = [],
-            a = function (n, r, a) {
-              var e = T(t, n, r, a);
-              return (o.push(e), e);
-            };
-          try {
-            var i = v(n, e),
-              l = v(r, e),
-              u = { format: t.RED, internal: t.R8, type: t.UNSIGNED_BYTE },
-              c = v(n, s),
-              d = v(r, s),
-              m = babelHelpers.extends({}, this.$21, { format: t.RGBA });
-            ((this.$24 = a(i, l, u)), (this.$25 = [a(i, l, u), a(i, l, u)]));
-            var p = v(c, 0.5),
-              _ = v(d, 0.5);
-            this.$27 = {
-              eighth: [a(p, _, m), a(p, _, m)],
-              quarter: [a(c, d, m), a(c, d, m)],
-            };
-          } catch (e) {
-            throw (
-              o.forEach(function (e) {
-                return D(t, e);
-              }),
-              (this.$24 = null),
-              (this.$25 = null),
-              (this.$27 = null),
-              e
-            );
-          }
-          ((this.$1.width = n),
-            (this.$1.height = r),
-            (this.$29 = n),
-            (this.$30 = r));
+            this.$42());
         }),
         (n.$42 = function () {
           var e = this.$2;
+          (e.bindVertexArray(this.$3), e.drawArrays(e.TRIANGLES, 0, 3));
+        }),
+        (n.$37 = function (t, n) {
+          (this.$48(),
+            (this.$34 = !1),
+            (this.$28 = !1),
+            (this.$22 = !1),
+            (this.$1.width = t),
+            (this.$1.height = n),
+            (this.$35 = t),
+            (this.$36 = n));
+        }),
+        (n.$48 = function () {
+          var e = this.$2;
           for (var t of [].concat(
-            this.$24 != null ? [this.$24] : [],
-            (n = this.$25) != null ? n : [],
-            (r = (o = this.$27) == null ? void 0 : o.quarter) != null ? r : [],
-            (a = (i = this.$27) == null ? void 0 : i.eighth) != null ? a : [],
+            this.$26 != null ? [this.$26] : [],
+            (n = this.$27) != null ? n : [],
+            (r = this.$29) != null ? r : [],
+            (o = this.$31) != null ? o : [],
+            (a = this.$32) != null ? a : [],
+            (i = this.$33) != null ? i : [],
           )) {
             var n, r, o, a, i;
             D(e, t);
           }
-          ((this.$24 = null), (this.$25 = null), (this.$27 = null));
+          ((this.$26 = null),
+            (this.$27 = null),
+            (this.$29 = null),
+            (this.$30 = null),
+            (this.$31 = null),
+            (this.$32 = null),
+            (this.$33 = null));
         }),
-        (n.$35 = function () {
+        (n.$41 = function () {
           var e = this.$5;
           return (
             e == null &&
@@ -474,11 +472,11 @@ __d(
             e
           );
         }),
-        (n.$34 = function (t, n) {
-          var e = this.$22;
+        (n.$40 = function (t, n) {
+          var e = this.$24;
           if (e != null && e.target.width === t && e.target.height === n)
             return e;
-          this.$43();
+          this.$49();
           var r = this.$2,
             o = T(r, t, n, {
               format: r.RGBA,
@@ -486,34 +484,134 @@ __d(
               type: r.UNSIGNED_BYTE,
             }),
             a = { pixels: new Uint8Array(t * n * 4), target: o };
-          return ((this.$22 = a), a);
+          return ((this.$24 = a), a);
+        }),
+        (n.$49 = function () {
+          var e = this.$24;
+          ((this.$24 = null), e != null && D(this.$2, e.target));
+        }),
+        (n.$59 = function () {
+          var e = this.$2;
+          return { format: e.RED, internal: e.R8, type: e.UNSIGNED_BYTE };
+        }),
+        (n.$60 = function () {
+          return babelHelpers.extends({}, this.$23, { format: this.$2.RGBA });
+        }),
+        (n.$61 = function (t, n, r) {
+          var e = this.$2,
+            o = T(e, t, n, r);
+          try {
+            return [o, T(e, t, n, r)];
+          } catch (t) {
+            throw (D(e, o), t);
+          }
         }),
         (n.$43 = function () {
-          var e = this.$22;
-          ((this.$22 = null), e != null && D(this.$2, e.target));
-        }),
-        (n.$37 = function () {
-          var e = this.$24;
-          if (e == null)
+          if (this.$35 === 0 || this.$36 === 0)
             throw r("err")(
               "video effects: setFrame() must run before the mask is used",
             );
+          var t = this.$26;
+          return (
+            t == null &&
+              ((t = T(this.$2, S(this.$35, e), S(this.$36, e), this.$59())),
+              (this.$26 = t)),
+            t
+          );
+        }),
+        (n.$45 = function (t, n) {
+          var e = this.$62(t.width, t.height),
+            r = e[0],
+            o = e[1];
+          if (this.$30 !== n) {
+            var a = this.$2;
+            (x(a, r),
+              a.useProgram(this.$15.program),
+              $(a, 0, t.texture, this.$15.uniform("u_mask")),
+              a.uniform2f(
+                this.$15.uniform("u_maskTexelSize"),
+                1 / t.width,
+                1 / t.height,
+              ),
+              a.uniform2f(this.$15.uniform("u_tileSize"), o.width, o.height),
+              this.$42(),
+              x(a, o),
+              a.useProgram(this.$16.program),
+              $(a, 0, r.texture, this.$16.uniform("u_boundsH")),
+              a.uniform2f(
+                this.$16.uniform("u_maskTexelSize"),
+                1 / t.width,
+                1 / t.height,
+              ),
+              a.uniform2f(this.$16.uniform("u_tileSize"), o.width, o.height),
+              this.$42(),
+              (this.$30 = n));
+          }
+          return o;
+        }),
+        (n.$62 = function (t, n) {
+          var e = this.$29;
+          if (e == null) {
+            var r = this.$2,
+              o = Math.max(1, Math.ceil(t / 4)),
+              a = Math.max(1, Math.ceil(n / 4)),
+              i = { format: r.RG, internal: r.RG8, type: r.UNSIGNED_BYTE },
+              l = T(r, o, n, i, r.NEAREST);
+            try {
+              e = [l, T(r, o, a, i, r.NEAREST)];
+            } catch (e) {
+              throw (D(r, l), e);
+            }
+            this.$29 = e;
+          }
           return e;
         }),
-        (n.$38 = function () {
-          var e = this.$27;
-          if (e == null)
-            throw r("err")(
-              "video effects: setFrame() must run before render()",
-            );
+        (n.$50 = function () {
+          var t = this.$27;
+          return (
+            t == null &&
+              ((t = this.$61(S(this.$35, e), S(this.$36, e), this.$59())),
+              (this.$27 = t)),
+            t
+          );
+        }),
+        (n.$54 = function () {
+          var e = this.$31;
+          return (
+            e == null &&
+              ((e = this.$61(S(this.$35, s), S(this.$36, s), this.$60())),
+              (this.$31 = e)),
+            e
+          );
+        }),
+        (n.$55 = function () {
+          var e = this.$32;
+          if (e == null) {
+            var t = S(this.$35, s),
+              n = S(this.$36, s);
+            ((e = this.$61(S(t, 0.5), S(n, 0.5), this.$60())), (this.$32 = e));
+          }
           return e;
+        }),
+        (n.$57 = function () {
+          var e = this.$33;
+          if (e == null) {
+            var t = S(S(this.$35, s), 0.5),
+              n = S(S(this.$36, s), 0.5);
+            ((e = this.$61(S(t, 0.5), S(n, 0.5), this.$60())), (this.$33 = e));
+          }
+          return e;
+        }),
+        (n.$52 = function (t) {
+          return t === "sixteenth"
+            ? this.$57()
+            : t === "eighth"
+              ? this.$55()
+              : this.$54();
         }),
         t
       );
     })();
-    function R(e, t) {
-      return t.scale === "eighth" ? e.eighth : e.quarter;
-    }
     function L(e, t) {
       var n = P(e.createProgram(), "program"),
         a = E(
@@ -587,12 +685,13 @@ __d(
           e.LINEAR_MIPMAP_LINEAR,
         ));
     }
-    function T(e, t, n, o) {
-      var a = k(e, e.LINEAR),
-        i = e.createFramebuffer();
-      if (i == null)
+    function T(e, t, n, o, a) {
+      a === void 0 && (a = e.LINEAR);
+      var i = k(e, a),
+        l = e.createFramebuffer();
+      if (l == null)
         throw (
-          e.deleteTexture(a),
+          e.deleteTexture(i),
           r("err")("video effects: could not create framebuffer")
         );
       (e.texImage2D(
@@ -606,22 +705,22 @@ __d(
         o.type,
         null,
       ),
-        e.bindFramebuffer(e.FRAMEBUFFER, i),
+        e.bindFramebuffer(e.FRAMEBUFFER, l),
         e.framebufferTexture2D(
           e.FRAMEBUFFER,
           e.COLOR_ATTACHMENT0,
           e.TEXTURE_2D,
-          a,
+          i,
           0,
         ));
-      var l = { framebuffer: i, height: n, texture: a, width: t },
-        s = e.checkFramebufferStatus(e.FRAMEBUFFER);
-      if (s !== e.FRAMEBUFFER_COMPLETE)
+      var s = { framebuffer: l, height: n, texture: i, width: t },
+        u = e.checkFramebufferStatus(e.FRAMEBUFFER);
+      if (u !== e.FRAMEBUFFER_COMPLETE)
         throw (
-          D(e, l),
-          r("err")("video effects: framebuffer incomplete: " + s)
+          D(e, s),
+          r("err")("video effects: framebuffer incomplete: " + u)
         );
-      return l;
+      return s;
     }
     function D(e, t) {
       (e.deleteFramebuffer(t.framebuffer), e.deleteTexture(t.texture));
@@ -639,11 +738,11 @@ __d(
       if (e == null) throw r("err")("video effects: could not create " + t);
       return e;
     }
-    ((l.computeGaussianTaps = h),
-      (l.getBlurSettings = y),
-      (l.coverScale = b),
-      (l.scaledSize = v),
-      (l.WAWebVoipVideoEffectsCompositor = S));
+    ((l.computeGaussianTaps = y),
+      (l.getBlurSettings = C),
+      (l.coverScale = v),
+      (l.scaledSize = S),
+      (l.WAWebVoipVideoEffectsCompositor = R));
   },
   98,
 );

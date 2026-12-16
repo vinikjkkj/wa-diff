@@ -6,6 +6,7 @@ __d(
     "WAWebVoipBackgroundBlurLevel",
     "WAWebVoipBackgroundBlurStrength",
     "WAWebVoipColorBackground",
+    "WAWebVoipVideoEffectsCallStats",
     "WAWebVoipVideoEffectsODS",
     "getErrorSafe",
   ],
@@ -165,6 +166,7 @@ __d(
               .catching(r("getErrorSafe")(e)));
         }
         ((C = { atMs: self.performance.now(), keptChoice: d, reason: t }),
+          o("WAWebVoipVideoEffectsCallStats").recordVideoEffectsCallStop(),
           Y(babelHelpers.extends({}, c, { requested: !1, status: "off" })),
           L.forEach(function (e) {
             return J(function () {
@@ -359,6 +361,11 @@ __d(
           ? (b = self.performance.now())
           : n.status === "on" && t.status !== "on" && X(),
         (y = t),
+        o("WAWebVoipVideoEffectsCallStats").recordVideoEffectsCallState(
+          t.requested,
+          t.status,
+          self.performance.now(),
+        ),
         R.forEach(function (e) {
           return J(e);
         }));

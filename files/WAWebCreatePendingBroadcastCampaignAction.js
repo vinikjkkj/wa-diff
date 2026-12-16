@@ -11,9 +11,9 @@ __d(
     "WAWebCmd",
     "WAWebCreateMarketingCampaignAction",
     "WAWebPendingBusinessBroadcastAPI",
+    "WAWebPendingCampaignRecipientSnapshot",
     "WAWebPonyfillsCryptoRandomUUID",
     "WAWebSchemaBusinessBroadcastCampaign",
-    "WAWebSchemaPendingBusinessBroadcastMessage",
     "WAWebUserUtils",
   ],
   function (t, n, r, o, a, i, l) {
@@ -33,7 +33,7 @@ __d(
         f = null,
         g = null,
         h = u.selectedMediaFile;
-      (h != null
+      h != null
         ? ((f = await h.arrayBuffer()),
           (g = JSON.stringify({
             lastModified: h.lastModified,
@@ -45,20 +45,20 @@ __d(
             catalogWid: u.catalogWid,
             productId: u.productId,
             productImageUrl: u.productImageUrl,
-          })),
-        await o("WAWebSchemaPendingBusinessBroadcastMessage")
-          .getPendingBusinessBroadcastMessageTable()
-          .create({
-            ctaButtonJson: u.ctaButtonJson,
-            mediaData: f,
-            mediaMetadata: g,
-            messageBody: u.body,
-            pendingBroadcastMessageId: _,
           }));
-      var y = Date.now(),
-        C = {
+      var y = await o(
+          "WAWebPendingCampaignRecipientSnapshot",
+        ).persistPendingCampaignMessage({
+          ctaButtonJson: u.ctaButtonJson,
+          mediaData: f,
+          mediaMetadata: g,
+          messageBody: u.body,
+          pendingBroadcastMessageId: _,
+        }),
+        C = Date.now(),
+        b = {
           broadcastJid: a,
-          createTimestamp: y,
+          createTimestamp: C,
           deviceId: p,
           name: i,
           reservedQuota: l != null ? l : void 0,
@@ -66,7 +66,7 @@ __d(
           status: o("WAWebSchemaBusinessBroadcastCampaign")
             .BusinessBroadcastCampaignStatus.PROCESSING,
         },
-        b = r("WAWebBroadcastCampaignSync").getCampaignMutation(m, C, y);
+        v = r("WAWebBroadcastCampaignSync").getCampaignMutation(m, b, C);
       return (
         await o("WAWebBizBroadcastCampaignStorageUtils").updateCampaignWithSync(
           m,
@@ -76,18 +76,18 @@ __d(
             broadcastJid: a,
             campaignId: m,
             campaignName: i,
-            createdTimestamp: y,
+            createdTimestamp: C,
             deviceId: p,
             isDuplicate: s != null ? s : null,
             msgId: null,
-            pendingBroadcastMessageId: _,
+            pendingBroadcastMessageId: y,
             reservedQuota: l != null ? l : null,
             scheduledTimestamp: c != null ? c : null,
             sourceCampaignId: d != null ? d : null,
             status: o("WAWebSchemaBusinessBroadcastCampaign")
               .BusinessBroadcastCampaignStatus.PROCESSING,
           },
-          [b],
+          [v],
         ),
         r("WAWebBizBroadcastCampaignCollection").add(
           {
@@ -95,12 +95,12 @@ __d(
             adId: null,
             broadcastJid: a,
             campaignName: i,
-            createdTimestamp: y,
+            createdTimestamp: C,
             deviceId: p,
             id: m,
             isDuplicate: s != null ? s : null,
             msgId: null,
-            pendingBroadcastMessageId: _,
+            pendingBroadcastMessageId: y,
             reservedQuota: l != null ? l : null,
             scheduledTimestamp: c != null ? c : null,
             sourceCampaignId: d != null ? d : null,

@@ -14,6 +14,7 @@ __d(
     "WAWebBackendApi",
     "WAWebBotStaticProfiles",
     "WAWebBotTypes",
+    "WAWebBusinessHoldoutsNewChatPrefetch",
     "WAWebChatOpeningNotice",
     "WAWebChatTrustReason",
     "WAWebChatViewMode.flow",
@@ -332,10 +333,15 @@ __d(
                 : n("cr:17538").settleNewChatNonE2eeState(he))
             : null;
       if (
+        ((W || B) &&
+          he != null &&
+          o(
+            "WAWebBusinessHoldoutsNewChatPrefetch",
+          ).prefetchBusinessHoldoutsForNewChat(he),
         ie != null &&
-        !W &&
-        !B &&
-        o("WAWebFMXGatingUtils").isExpandFmxMexEnabled()
+          !W &&
+          !B &&
+          o("WAWebFMXGatingUtils").isExpandFmxMexEnabled())
       ) {
         var Ce = o(
           "WAWebFetchAndSetIntegritySignals",

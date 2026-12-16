@@ -14,20 +14,10 @@ __d(
           a = o ? o[n] : null;
         switch (t.type) {
           case "audience_reducer.load_lwi_audiences":
-            s(e, t);
+            u(e, t);
             break;
           case "audience_reducer.select_audience":
-            if (
-              ((e.audienceData = t.audienceData),
-              t.audienceData.audienceOption === "SAVED_AUDIENCE")
-            ) {
-              var i,
-                l = (i = e.savedAudiences) != null ? i : [],
-                u = l.some(function (e) {
-                  return e.audienceID === t.audienceData.audienceID;
-                });
-              u || (e.savedAudiences = [t.audienceData].concat(l));
-            }
+            s(e, t);
             break;
           case "audience_reducer.set_lwi_audience_name":
             if (o == null) {
@@ -62,11 +52,24 @@ __d(
       return [n];
     }
     function s(e, t) {
+      if (
+        ((e.audienceData = t.audienceData),
+        t.audienceData.audienceOption === "SAVED_AUDIENCE")
+      ) {
+        var n,
+          r = (n = e.savedAudiences) != null ? n : [],
+          o = r.some(function (e) {
+            return e.audienceID === t.audienceData.audienceID;
+          });
+        o || (e.savedAudiences = [t.audienceData].concat(r));
+      }
+    }
+    function u(e, t) {
       var n = e.audienceData.audienceOption,
         r = n !== "SAVED_AUDIENCE" ? t.lwiAudiences[n] : void 0;
       if (r != null) {
         if (t.keepSelectedTargeting === !0) {
-          u(e, t, r);
+          c(e, t, r);
           return;
         }
         if (e.lwiAudiences == null) e.audienceData.targetSpec = r.targetSpec;
@@ -81,17 +84,17 @@ __d(
       ((e.lwiAudiences = t.lwiAudiences),
         (e.savedAudiences = t.savedAudiences));
     }
-    function u(e, t, n) {
+    function c(e, t, n) {
       var r = e.audienceData.audienceOption,
         o = babelHelpers.extends({}, n, {
           subjectToDSA: e.audienceData.subjectToDSA,
-          targetSpec: c(r, e.audienceData.targetSpec),
+          targetSpec: d(r, e.audienceData.targetSpec),
         });
       e.audienceData = o;
       var a = babelHelpers.extends({}, t.lwiAudiences);
       ((a[r] = o), (e.lwiAudiences = a), (e.savedAudiences = t.savedAudiences));
     }
-    function c(e, t) {
+    function d(e, t) {
       var n;
       if (
         e !== "NCPP" ||

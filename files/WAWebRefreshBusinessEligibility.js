@@ -74,11 +74,9 @@ __d(
     async function _(t) {
       var n = o("WAWebBizBroadcastEligibilityCache").readCache();
       if (
-        (!t &&
-          n != null &&
-          o("WAWebBizBroadcastEligibilityCache").isCacheFresh(n)) ||
-        (!t &&
-          n != null &&
+        !t &&
+        n != null &&
+        (o("WAWebBizBroadcastEligibilityCache").isCacheFresh(n) ||
           o("WAWebBizBroadcastEligibilityCache").isInFailureBackoff(n))
       )
         return (d(n.result), n.result);
@@ -90,10 +88,9 @@ __d(
           r
         );
       } catch (t) {
-        var a;
         throw (
           o("WAWebBizBroadcastEligibilityCache").writeCacheFailure(),
-          m((a = n == null ? void 0 : n.result) != null ? a : null),
+          m(n == null ? void 0 : n.result),
           o("WALogger")
             .ERROR(
               e ||

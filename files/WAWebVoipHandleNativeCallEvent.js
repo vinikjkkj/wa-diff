@@ -58,6 +58,7 @@ __d(
     "WAWebVoipVideoCameraCapture",
     "WAWebVoipVideoCaptureAndRendering",
     "WAWebVoipVideoCodecFallback",
+    "WAWebVoipVideoEffectsCallStats",
     "WAWebVoipWaCallEnums",
     "WAWebVoipWasmHeapMonitor",
     "WAWebVoipWebCodecsEncoderCallStats",
@@ -1173,6 +1174,9 @@ __d(
         o(
           "WAWebVoipWebCodecsEncoderCallStats",
         ).resetWebCodecsEncoderCallStatsForNewCall(),
+        o(
+          "WAWebVoipVideoEffectsCallStats",
+        ).resetVideoEffectsCallStatsForNewCall(self.performance.now()),
         o("WAWebVoipTransportFallbackTracker").resetFallbackTracker(),
         o(
           "WAWebVoipSctpFallbackFamilyOutcome",

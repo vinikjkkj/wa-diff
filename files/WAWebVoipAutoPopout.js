@@ -223,7 +223,7 @@ __d(
         }, T)));
       var n = r("WAWebCallCollection").activeCall;
       if (n != null) {
-        H(n);
+        (t == null || t(), H(n));
         return;
       }
       if ((t == null ? void 0 : t()) !== !1) {

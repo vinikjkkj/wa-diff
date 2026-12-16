@@ -1,1 +1,17 @@
-__d("WAWebBizQuickReplyBridge",["Promise","WAWebSchemaQuickReply"],function(t,n,r,o,a,i,l){var e;function s(t){var r=(e||(e=n("Promise"))).resolve(),a=t.count,i=t.id,l=t.keywords,s=t.message,u=t.shortcut,c={id:i,shortcut:u,count:a,message:s,keywords:l};return r=o("WAWebSchemaQuickReply").getQuickReplyTable().createOrReplace(c),r}l.updateQuickReply=s},98);
+__d(
+  "WAWebBizQuickReplyBridge",
+  ["WAWebSchemaQuickReply"],
+  function (t, n, r, o, a, i, l) {
+    function e(e) {
+      var t = e.count,
+        n = e.id,
+        r = e.keywords,
+        a = e.message,
+        i = e.shortcut,
+        l = { id: n, shortcut: i, count: t, message: a, keywords: r };
+      return o("WAWebSchemaQuickReply").getQuickReplyTable().createOrReplace(l);
+    }
+    l.updateQuickReply = e;
+  },
+  98,
+);

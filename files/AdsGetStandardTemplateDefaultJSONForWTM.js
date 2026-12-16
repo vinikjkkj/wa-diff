@@ -12,7 +12,7 @@ __d(
         "messenger",
         null,
         t,
-        !1,
+        !0,
       )
         ? r("AdsGetStandardTemplateDefaultJSONWithDestination")(
             e,

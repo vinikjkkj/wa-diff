@@ -102,25 +102,25 @@ __d(
             a = t.createStreamDeferred,
             i = t.createStreamResult,
             l = t.loggerProviderWithStreamContext,
-            s = t.loggingPayloads,
-            u = this.$1.getPromise(),
-            c = r("oz-player/shims/OzPerformance").now(),
-            d = (this.$1 = new (r("oz-player/shims/OzDeferred"))(
+            c = t.loggingPayloads,
+            d = this.$1.getPromise(),
+            m = r("oz-player/shims/OzPerformance").now(),
+            p = (this.$1 = new (r("oz-player/shims/OzDeferred"))(
               r("oz-player/shims/OzMaybeNativePromise"),
             ));
-          (d.getPromise().catch(function () {}),
-            u
+          (p.getPromise().catch(function () {}),
+            d
               .then(function () {
                 if (i) {
                   var t = i.pausableStream;
-                  (i.loggingPayloads && (s = i.loggingPayloads),
+                  (i.loggingPayloads && (c = i.loggingPayloads),
                     a.resolve(t.getStream()),
                     (e.$4 = t));
                   var n = r("oz-player/shims/OzPerformance").now(),
-                    u = e.$11(t.startStream());
+                    s = e.$11(t.startStream());
                   if (l) {
-                    var d = function (a) {
-                      var r = s;
+                    var u = function (a) {
+                      var r = c;
                       if (r) {
                         o(
                           "oz-player/utils/OzNetworkRequestLoggingUtils",
@@ -128,7 +128,7 @@ __d(
                           a,
                           r.getRequestUrl(),
                           r.segments,
-                          n - c,
+                          n - m,
                           t.getBytesStreamed(),
                           r.getResponse(),
                         );
@@ -138,26 +138,39 @@ __d(
                     };
                     o(
                       "oz-player/loggings/OzLoggingUtils",
-                    ).monitorPromiseAndLogOperation(u, l, "fetch_stream", d, d);
+                    ).monitorPromiseAndLogOperation(s, l, "fetch_stream", u, u);
                   }
-                  return u;
+                  return s;
                 }
                 return null;
               })
               .then(function (t) {
-                ((e.$4 = null), d.resolve(), n.resolve(t || "cancelled"));
+                ((e.$4 = null), p.resolve(), n.resolve(t || "cancelled"));
               })
               .catch(function (t) {
+                var r, a, i;
                 e.$4 = null;
-                var r = o("oz-player/utils/OzErrorUtils").isOzError(t)
+                var l = o("oz-player/utils/OzErrorUtils").isOzError(t)
                   ? t
                   : o(
                       "oz-player/utils/OzErrorUtils",
                     ).convertPromiseRejectionReasonToOzError(t, {
-                      type: "OZ_STREAMING_TASK",
+                      type: "OZ_NETWORK",
                       description: "OzStreamingTask stream rejection",
+                      extra: {
+                        code: s(t),
+                        url:
+                          (r =
+                            (a = u(t)) != null
+                              ? a
+                              : (i = c) == null
+                                ? void 0
+                                : i.getRequestUrl()) != null
+                            ? r
+                            : void 0,
+                      },
                     });
-                (e.$3.reject(r), d.reject(r), n.reject(r));
+                (e.$3.reject(l), p.reject(l), n.reject(l));
               }));
         }),
         (t.$11 = function (t) {
@@ -171,6 +184,14 @@ __d(
         e
       );
     })();
+    function s(e) {
+      var t = typeof e == "object" && e != null ? e.status : null;
+      return t != null && t !== "" ? String(t) : "0";
+    }
+    function u(e) {
+      var t = typeof e == "object" && e != null ? e.url : null;
+      return typeof t == "string" ? t : null;
+    }
     l.default = e;
   },
   98,

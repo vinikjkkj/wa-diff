@@ -11,7 +11,7 @@ __d(
       return e == null || typeof e != "object"
         ? null
         : e.type === "init"
-          ? u(e.assets)
+          ? u(e.assets, e.maxShortSide)
           : e.type === "processFrame"
             ? c(e.id, e.frame)
             : e.type === "setEffect"
@@ -30,7 +30,7 @@ __d(
           for (var n of t.tiles) n instanceof ImageBitmap && n.close();
       }
     }
-    function u(e) {
+    function u(e, t) {
       return e != null &&
         typeof e == "object" &&
         typeof e.modelUrl == "string" &&
@@ -43,6 +43,13 @@ __d(
               wasmBinaryUrl: e.wasmBinaryUrl,
               wasmLoaderUrl: e.wasmLoaderUrl,
             },
+            maxShortSide:
+              typeof t == "number" &&
+              o("WAWebVoipBackgroundSegmentationSize").isValidSegmentationSize(
+                t,
+              )
+                ? t
+                : void 0,
           }
         : null;
     }

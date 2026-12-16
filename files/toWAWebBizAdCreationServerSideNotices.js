@@ -32,12 +32,13 @@ __d(
                 h = i == null ? void 0 : i.uri;
               g != null && h != null && (f = { label: g, url: h });
               var y = babelHelpers.extends({}, c(f, l), {
-                noticeName: p,
-                severity: u,
-                title: (r = m == null ? void 0 : m.text) != null ? r : "",
-                zeroOutcomeBudget: _,
-              });
-              d in t ? (t[d] = [].concat(t[d], [y])) : (t[d] = [y]);
+                  noticeName: p,
+                  severity: u,
+                  title: (r = m == null ? void 0 : m.text) != null ? r : "",
+                  zeroOutcomeBudget: _,
+                }),
+                C = t[d];
+              C != null ? (t[d] = [].concat(C, [y])) : (t[d] = [y]);
             }
           }),
         t

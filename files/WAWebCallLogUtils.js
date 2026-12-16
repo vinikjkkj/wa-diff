@@ -78,9 +78,26 @@ __d(
                       ? s._(/*BTDS*/ "")
                       : e == null
                         ? s._(/*BTDS*/ "")
-                        : e != null
-                          ? o("WAWebVoipWaCallEnums").CallState.getName(e)
-                          : "unknown";
+                        : e === o("WAWebVoipWaCallEnums").CallState.None ||
+                            e ===
+                              o("WAWebVoipWaCallEnums").CallState
+                                .CallActiveElseWhere ||
+                            e === o("WAWebVoipWaCallEnums").CallState.Link ||
+                            e ===
+                              o("WAWebVoipWaCallEnums").CallState.PreCalling ||
+                            e ===
+                              o("WAWebVoipWaCallEnums").CallState
+                                .CallStateEnding ||
+                            e ===
+                              o("WAWebVoipWaCallEnums").CallState
+                                .CallBCallStarting
+                          ? null
+                          : (function () {
+                              throw Error(
+                                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                  e,
+                              );
+                            })();
     }
     p.displayName = p.name + " [from " + i.id + "]";
     function _(e) {

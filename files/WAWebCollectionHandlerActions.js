@@ -3,7 +3,6 @@ __d(
   [
     "WAWebAgentSync",
     "WAWebAiThreadDeleteSync",
-    "WAWebAiThreadRenameSync",
     "WAWebAndroidUnsupportedActionsSync",
     "WAWebArchiveChatSync",
     "WAWebArchiveSettingSync",
@@ -136,7 +135,6 @@ __d(
       r("WAWebInteractiveMessageSync"),
       r("WAWebCtwaPerCustomerDataSharingSync"),
       r("WAWebCustomerDataSync"),
-      r("WAWebAiThreadRenameSync"),
       r("WAWebAiThreadDeleteSync"),
       r("WAWebSettingsSync"),
       r("WAWebNctSaltSync"),

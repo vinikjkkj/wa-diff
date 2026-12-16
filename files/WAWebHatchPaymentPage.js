@@ -6,6 +6,7 @@ __d(
     var e = /^[A-Za-z0-9_-]{1,128}$/,
       s = new Set([
         "online-pay.kakaopay.com",
+        "online-payment.kakaopay.com",
         "sandbox-online-payment.kakaopay.com",
       ]);
     function u(t) {

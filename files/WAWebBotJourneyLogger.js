@@ -105,38 +105,42 @@ __d(
               a = n.actionType,
               i = n.additionalCategory,
               l = n.aiSessionId,
-              s = n.chatId,
-              u = n.conversationStarterIndex,
-              d = n.conversationStarterName,
-              m = n.entryPoint,
-              p = n.eventTsMs,
-              _ = n.originEntryPoint,
-              f = n.uiSurface,
-              g =
+              s = n.botPersonaId,
+              u = n.chatId,
+              d = n.conversationStarterIndex,
+              m = n.conversationStarterName,
+              p = n.entryPoint,
+              _ = n.eventTsMs,
+              f = n.originEntryPoint,
+              g = n.uiSurface,
+              h =
                 (t =
-                  m != null
-                    ? m
-                    : s != null
-                      ? this.getChatEntryPoint(s)
+                  p != null
+                    ? p
+                    : u != null
+                      ? this.getChatEntryPoint(u)
                       : null) != null
                   ? t
                   : void 0,
-              h = c(_ !== void 0 ? _ : g),
-              y = new (o("WAWebBotJourneyWamEvent").BotJourneyWamEvent)({
+              y = c(f !== void 0 ? f : h),
+              C = new (o("WAWebBotJourneyWamEvent").BotJourneyWamEvent)({
                 appSessionId: o("WAWebGetSharedSessionId").getSharedSessionId(),
                 actionType: a,
-                botEntryPoint: g,
-                rawBotEntryPoint: h != null ? h : void 0,
-                botPersonaId: (r = this.$6) != null ? r : void 0,
-                uiSurface: f,
+                botEntryPoint: h,
+                rawBotEntryPoint: y != null ? y : void 0,
+                botPersonaId:
+                  (r = s !== void 0 ? s : this.$6) != null ? r : void 0,
+                isMetaAiAssistant:
+                  u != null ? o("WAWebBotUtils").isMetaAiBot(u) : void 0,
+                uiSurface: g,
                 aiSessionId: l,
-                eventTsMs: p,
+                eventTsMs: _,
                 additionalCategory: i,
-                conversationStarterName: d,
-                conversationStarterIndex: u,
+                conversationStarterName: m,
+                conversationStarterIndex: d,
               }),
-              C = o("WAWebBotLoggingUtils").getBotEntryPointTypeName(g),
-              b = o("WAWebBotLoggingUtils").getChatFilterActionTypeName(a);
+              b = o("WAWebBotLoggingUtils").getBotEntryPointTypeName(h),
+              v = o("WAWebBotLoggingUtils").getChatFilterActionTypeName(a);
             (o("WALogger").LOG(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -144,10 +148,10 @@ __d(
                   " actionType=",
                   "",
                 ])),
-              C,
               b,
+              v,
             ),
-              y.commit());
+              C.commit());
           }),
           (n.logAiChatClick = function (t) {
             this.log({
@@ -169,7 +173,7 @@ __d(
                 botEntryPoint: i,
                 rawBotEntryPoint: (a = c(i)) != null ? a : void 0,
                 isMetaAiAssistant: n,
-                metaData: p({ fabAction: e, isMetaAiAssistant: n }),
+                metaData: _({ fabAction: e, isMetaAiAssistant: n }),
                 museChannelStatus: r(
                   "WAWebHatchLinkedStatusManager",
                 ).getMuseChannelStatusForLogging(),
@@ -218,6 +222,23 @@ __d(
               } catch (e) {}
             }
           }),
+          (n.logImpression = function (t) {
+            var e = t.botPersonaId,
+              n = t.chatId,
+              r = t.entryPoint;
+            this.log(
+              babelHelpers.extends(
+                {
+                  actionType: o("WAWebWamEnumChatFilterActionTypes")
+                    .CHAT_FILTER_ACTION_TYPES.IMPRESSION,
+                  chatId: n,
+                  entryPoint: r != null ? r : void 0,
+                  eventTsMs: Date.now(),
+                },
+                p(n, e, "meta_ai_entry"),
+              ),
+            );
+          }),
           (n.logTosView = function (t) {
             this.log({
               actionType: o("WAWebWamEnumChatFilterActionTypes")
@@ -257,6 +278,7 @@ __d(
               this.log({
                 actionType: o("WAWebWamEnumChatFilterActionTypes")
                   .CHAT_FILTER_ACTION_TYPES.AI_NULL_STATE_PROMPT_SEND,
+                chatId: t,
                 entryPoint: o("WAWebWamEnumBotEntryPointType")
                   .BOT_ENTRY_POINT_TYPE.AI_NULL_STATE,
                 originEntryPoint: this.getChatEntryPoint(t),
@@ -306,7 +328,23 @@ __d(
         );
       })(),
       m = new d();
-    function p(e) {
+    function p(e, t, n) {
+      return o("WAWebBotUtils").isMetaAiBot(e)
+        ? {
+            aiSessionId: o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(n),
+            botPersonaId: null,
+            uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT,
+          }
+        : {
+            botPersonaId: o("WAWebBotUtils").isHatchBot(e)
+              ? o("WAWebBotUtils").HATCH_BOT_FBID_WID.user
+              : t != null
+                ? t
+                : null,
+            uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.MUSE_CHAT,
+          };
+    }
+    function _(e) {
       var t = e.fabAction,
         n = e.isMetaAiAssistant;
       if (!(n || t == null)) return JSON.stringify({ fab_action: "muse:" + t });

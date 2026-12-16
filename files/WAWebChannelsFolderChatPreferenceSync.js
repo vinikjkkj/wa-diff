@@ -161,13 +161,20 @@ __d(
               var s = e[l],
                 u = a[l];
               if (u == null) {
-                t[s.resultIndex] = {
-                  actionState: o("WAWebSyncdConst").SyncActionState.Orphan,
-                  orphanModel: {
-                    modelId: s.channelWid.toString(),
-                    modelType: o("WAWebSyncdConst").SyncModelType.Chat,
-                  },
-                };
+                s.shownInAll
+                  ? (t[s.resultIndex] = {
+                      actionState: o("WAWebSyncdConst").SyncActionState.Orphan,
+                      orphanModel: {
+                        modelId: s.channelWid.toString(),
+                        modelType: o("WAWebSyncdConst").SyncModelType.Chat,
+                      },
+                    })
+                  : n.push({
+                      id: o("WAWebWidFactory").asNewsletterWidOrThrow(
+                        s.channelWid,
+                      ),
+                      newsletterShowInAll: void 0,
+                    });
                 continue;
               }
               var c = s.shownInAll ? !0 : void 0;

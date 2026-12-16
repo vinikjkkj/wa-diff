@@ -113,25 +113,28 @@ __d(
         : n.status === "IN"
           ? t.lid == null
             ? { type: "withheld", normalizedPhone: n.normalizedPhone }
-            : g(e, t.lid, n)
+            : g(e, t.lid, n, t.non_e2ee_account_type)
           : n.status === "OUT"
             ? { type: "not_on_whatsapp" }
             : n.status === "INVALID"
               ? { type: "invalid" }
               : { type: "failed" };
     }
-    function g(e, t, n) {
-      var r = o("WAWebWidFactory").asUserLidOrThrow(
+    function g(e, t, n, r) {
+      var a = o("WAWebWidFactory").asUserLidOrThrow(
           o("WAWebWidFactory").createUserWidOrThrow(t, "lid"),
         ),
-        a = e.cachedLid;
-      return {
-        type: "resolved",
-        lid: r,
-        lidChanged: a != null && !a.equals(r),
-        normalizedPhone: n.normalizedPhone,
-        displayUsername: n.displayUsername,
-      };
+        i = e.cachedLid;
+      return babelHelpers.extends(
+        {
+          type: "resolved",
+          lid: a,
+          lidChanged: i != null && !i.equals(a),
+          normalizedPhone: n.normalizedPhone,
+          displayUsername: n.displayUsername,
+        },
+        r === "WORK" ? { isWorkAccount: !0 } : {},
+      );
     }
     function h(e) {
       return e === "PIN_REQUIRED"

@@ -294,10 +294,10 @@ __d(
                 ? Promise.resolve(null)
                 : new Promise(function (t) {
                     var n = r("WAWebIndexedDB").open(e.$3().getDbName());
-                    ((n.onsuccess = function (e) {
-                      var n = e.target.result,
-                        r = n.version;
-                      if ((n.close(), r <= 1)) {
+                    ((n.onsuccess = function () {
+                      var e = n.result,
+                        r = e.version;
+                      if ((e.close(), r <= 1)) {
                         t(null);
                         return;
                       }

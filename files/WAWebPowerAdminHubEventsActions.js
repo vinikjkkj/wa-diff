@@ -2,14 +2,20 @@ __d(
   "WAWebPowerAdminHubEventsActions",
   [
     "fbt",
+    "WATimeUtils",
     "WAWebContactCollection",
     "WAWebCopyToClipboard",
     "WAWebCreateSharableEventAction",
     "WAWebInviteSharableEventGuestsAction",
+    "WAWebOpenSharableEventCreateFlowAction",
     "WAWebOpenSharableEventLinkDialogAction",
+    "WAWebOpenSharableEventPageAction",
     "WAWebPowerAdminHubEventsGating",
+    "WAWebSharableEventCollection",
     "WAWebSharableEventCredentials",
     "WAWebSharableEventInviteLinkAction",
+    "WAWebSharableEventPageSource",
+    "WAWebSharableEventViewerState",
     "WAWebToast.react",
     "WAWebToastManager",
     "WAWebWamEnumEventV2LinkSharingEntryPoint",
@@ -99,12 +105,49 @@ __d(
           !0)
         : !1;
     }
+    function h(e) {
+      if (!o("WAWebPowerAdminHubEventsGating").isPowerAdminHubEventsEnabled())
+        return !1;
+      var t = o("WAWebSharableEventCollection").SharableEventCollection.get(e);
+      return t == null ||
+        !o("WAWebSharableEventViewerState").getSharableEventViewerState(
+          t,
+          null,
+          o("WATimeUtils").unixTime(),
+          !1,
+        ).canEdit
+        ? !1
+        : (o(
+            "WAWebOpenSharableEventCreateFlowAction",
+          ).openSharableEventEditDialog(
+            e,
+            o("WAWebSharableEventPageSource").SharableEventPageSource.EventList,
+          ),
+          !0);
+    }
+    function y(e) {
+      return !o(
+        "WAWebPowerAdminHubEventsGating",
+      ).isPowerAdminHubEventsEnabled() ||
+        o("WAWebSharableEventCollection").SharableEventCollection.get(e) == null
+        ? !1
+        : (o("WAWebOpenSharableEventPageAction").openSharableEventInEventsHome(
+            e,
+            {
+              source: o("WAWebSharableEventPageSource").SharableEventPageSource
+                .EventList,
+            },
+          ),
+          !0);
+    }
     ((l.createPowerAdminHubEvent = c),
       (l.invitePowerAdminHubEventGuests = d),
       (l.loadPowerAdminHubEventInviteLink = m),
       (l.canCreatePowerAdminHubEventNow = p),
       (l.copyPowerAdminHubEventInviteLink = _),
-      (l.openPowerAdminHubEventInviteLink = g));
+      (l.openPowerAdminHubEventInviteLink = g),
+      (l.openPowerAdminHubEventEdit = h),
+      (l.openPowerAdminHubEvent = y));
   },
   226,
 );

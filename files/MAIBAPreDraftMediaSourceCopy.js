@@ -1,6 +1,6 @@
 __d(
   "MAIBAPreDraftMediaSourceCopy",
-  ["fbt", "MAIBASelectableCardsCreationConfirmation"],
+  ["fbt", "MAIBAMediaSourceCopy", "MAIBASelectableCardsCreationConfirmation"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "pre_draft_media_source",
@@ -10,31 +10,31 @@ __d(
     }
     function d() {
       return {
-        heading: String(s._(/*BTDS*/ "")),
+        heading: o("MAIBAMediaSourceCopy").getMediaSourceSectionHeading(),
         introduction: String(s._(/*BTDS*/ "")),
-        menuHeading: String(s._(/*BTDS*/ "")),
+        menuHeading: o("MAIBAMediaSourceCopy").getMediaSourceMenuHeading(),
       };
     }
-    function m(e) {
+    function m(e, t) {
       if (e == null) return null;
       switch (
         o("MAIBASelectableCardsCreationConfirmation").normalizeOptionID(e)
       ) {
         case "pre_draft_media_recommend":
-          return {
-            subtitle: String(s._(/*BTDS*/ "")),
-            title: String(s._(/*BTDS*/ "")),
-          };
+          return o("MAIBAMediaSourceCopy").getMediaSourceOptionCopy(
+            "recommend",
+            t,
+          );
         case "pre_draft_media_website":
-          return {
-            subtitle: String(s._(/*BTDS*/ "")),
-            title: String(s._(/*BTDS*/ "")),
-          };
+          return o("MAIBAMediaSourceCopy").getMediaSourceOptionCopy(
+            "website",
+            t,
+          );
         case "pre_draft_media_upload":
-          return {
-            subtitle: String(s._(/*BTDS*/ "")),
-            title: String(s._(/*BTDS*/ "")),
-          };
+          return o("MAIBAMediaSourceCopy").getMediaSourceOptionCopy(
+            "upload",
+            t,
+          );
         case "pre_draft_media_skip":
           return {
             subtitle: String(s._(/*BTDS*/ "")),

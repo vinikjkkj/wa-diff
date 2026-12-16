@@ -27,6 +27,15 @@ __d(
     "ClientAdsCreativeDestinationSpecType____relay_model_instance.graphql",
     "ClientAdsCreativeDestinationSpecType-resolvers",
     "relay-runtime/experimental",
+    "ClientAdsCreativeDestinationSpecType____relay_model_instance.graphql",
+    "ClientAdsCreativeDestinationSpecType-resolvers",
+    "relay-runtime/experimental",
+    "ClientAdsCreativeNativeCommerceExperienceSpec____relay_model_instance.graphql",
+    "ClientAdsCreativeNativeCommerceExperienceSpec-resolver",
+    "relay-runtime/experimental",
+    "ClientAdsCreativeDestinationProductBrowsingSpec____relay_model_instance.graphql",
+    "ClientAdsCreativeDestinationProductBrowsingSpec-resolvers",
+    "relay-runtime/experimental",
     "ClientAdsCreativeNativeCommerceExperienceSpec____relay_model_instance.graphql",
     "ClientAdsCreativeNativeCommerceExperienceSpec-resolver",
     "relay-runtime/experimental",
@@ -52,14 +61,24 @@ __d(
           name: "ClientAdCreative____relay_model_instance",
         },
         o = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "ClientAdsCreativeDestinationSpecType____relay_model_instance",
+        },
+        a = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "ClientAdsCreativeNativeCommerceExperienceSpec____relay_model_instance",
+        },
+        i = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        a = [o],
-        i = [
+        l = [i],
+        s = [
           {
             alias: null,
             args: null,
@@ -68,10 +87,22 @@ __d(
             storageKey: null,
           },
         ],
-        l = {
+        u = {
           kind: "InlineFragment",
-          selections: i,
+          selections: s,
           type: "ClientAdCreative",
+          abstractKey: null,
+        },
+        c = {
+          kind: "InlineFragment",
+          selections: s,
+          type: "ClientAdsCreativeDestinationSpecType",
+          abstractKey: null,
+        },
+        d = {
+          kind: "InlineFragment",
+          selections: s,
+          type: "ClientAdsCreativeNativeCommerceExperienceSpec",
           abstractKey: null,
         };
       return {
@@ -328,6 +359,26 @@ __d(
                                   plural: !1,
                                   selections: [
                                     {
+                                      alias: null,
+                                      args: null,
+                                      fragment: o,
+                                      kind: "RelayResolver",
+                                      name: "destination_type",
+                                      resolverModule: n(
+                                        "relay-runtime/experimental",
+                                      ).resolverDataInjector(
+                                        n(
+                                          "ClientAdsCreativeDestinationSpecType____relay_model_instance.graphql",
+                                        ),
+                                        n(
+                                          "ClientAdsCreativeDestinationSpecType-resolvers",
+                                        ).destination_type,
+                                        "__relay_model_instance",
+                                        !0,
+                                      ),
+                                      path: "selected_ad_account.combined_adgroups.creative.destination_spec.destination_type",
+                                    },
+                                    {
                                       kind: "ClientEdgeToClientObject",
                                       concreteType:
                                         "ClientAdsCreativeNativeCommerceExperienceSpec",
@@ -336,11 +387,7 @@ __d(
                                       backingField: {
                                         alias: null,
                                         args: null,
-                                        fragment: {
-                                          args: null,
-                                          kind: "FragmentSpread",
-                                          name: "ClientAdsCreativeDestinationSpecType____relay_model_instance",
-                                        },
+                                        fragment: o,
                                         kind: "RelayResolver",
                                         name: "native_commerce_experience",
                                         resolverModule: n(
@@ -375,17 +422,82 @@ __d(
                                           {
                                             kind: "ClientEdgeToClientObject",
                                             concreteType:
+                                              "ClientAdsCreativeDestinationProductBrowsingSpec",
+                                            modelResolvers: null,
+                                            serverObjectOperations: null,
+                                            backingField: {
+                                              alias: null,
+                                              args: null,
+                                              fragment: a,
+                                              kind: "RelayResolver",
+                                              name: "product_browsing",
+                                              resolverModule: n(
+                                                "relay-runtime/experimental",
+                                              ).resolverDataInjector(
+                                                n(
+                                                  "ClientAdsCreativeNativeCommerceExperienceSpec____relay_model_instance.graphql",
+                                                ),
+                                                n(
+                                                  "ClientAdsCreativeNativeCommerceExperienceSpec-resolver",
+                                                ).product_browsing,
+                                                "__relay_model_instance",
+                                                !0,
+                                              ),
+                                              path: "selected_ad_account.combined_adgroups.creative.destination_spec.native_commerce_experience.product_browsing",
+                                              normalizationInfo: {
+                                                kind: "WeakModel",
+                                                concreteType:
+                                                  "ClientAdsCreativeDestinationProductBrowsingSpec",
+                                                plural: !1,
+                                              },
+                                            },
+                                            linkedField: {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "ClientAdsCreativeDestinationProductBrowsingSpec",
+                                              kind: "LinkedField",
+                                              name: "product_browsing",
+                                              plural: !1,
+                                              selections: [
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  fragment: {
+                                                    args: null,
+                                                    kind: "FragmentSpread",
+                                                    name: "ClientAdsCreativeDestinationProductBrowsingSpec____relay_model_instance",
+                                                  },
+                                                  kind: "RelayResolver",
+                                                  name: "enroll_status",
+                                                  resolverModule: n(
+                                                    "relay-runtime/experimental",
+                                                  ).resolverDataInjector(
+                                                    n(
+                                                      "ClientAdsCreativeDestinationProductBrowsingSpec____relay_model_instance.graphql",
+                                                    ),
+                                                    n(
+                                                      "ClientAdsCreativeDestinationProductBrowsingSpec-resolvers",
+                                                    ).enroll_status,
+                                                    "__relay_model_instance",
+                                                    !0,
+                                                  ),
+                                                  path: "selected_ad_account.combined_adgroups.creative.destination_spec.native_commerce_experience.product_browsing.enroll_status",
+                                                },
+                                              ],
+                                              storageKey: null,
+                                            },
+                                          },
+                                          {
+                                            kind: "ClientEdgeToClientObject",
+                                            concreteType:
                                               "ClientAdsCreativeNativeCommerceShoppingExperienceSpec",
                                             modelResolvers: null,
                                             serverObjectOperations: null,
                                             backingField: {
                                               alias: null,
                                               args: null,
-                                              fragment: {
-                                                args: null,
-                                                kind: "FragmentSpread",
-                                                name: "ClientAdsCreativeNativeCommerceExperienceSpec____relay_model_instance",
-                                              },
+                                              fragment: a,
                                               kind: "RelayResolver",
                                               name: "shopping_experience",
                                               resolverModule: n(
@@ -506,7 +618,7 @@ __d(
                             args: null,
                             fragment: {
                               kind: "InlineFragment",
-                              selections: a,
+                              selections: l,
                               type: "ClientAdAccount",
                               abstractKey: null,
                             },
@@ -543,7 +655,7 @@ __d(
                                   args: null,
                                   fragment: {
                                     kind: "InlineFragment",
-                                    selections: a,
+                                    selections: l,
                                     type: "CombinedAdgroup",
                                     abstractKey: null,
                                   },
@@ -572,7 +684,7 @@ __d(
                                 backingField: {
                                   name: "creative_sourcing_spec",
                                   args: null,
-                                  fragment: l,
+                                  fragment: u,
                                   kind: "RelayResolver",
                                   storageKey: null,
                                   isOutputType: !0,
@@ -591,7 +703,7 @@ __d(
                                       args: null,
                                       fragment: {
                                         kind: "InlineFragment",
-                                        selections: i,
+                                        selections: s,
                                         type: "ClientAdsCreativeSourcingSpecType",
                                         abstractKey: null,
                                       },
@@ -608,7 +720,7 @@ __d(
                                 backingField: {
                                   name: "destination_spec",
                                   args: null,
-                                  fragment: l,
+                                  fragment: u,
                                   kind: "RelayResolver",
                                   storageKey: null,
                                   isOutputType: !0,
@@ -623,16 +735,19 @@ __d(
                                   plural: !1,
                                   selections: [
                                     {
+                                      name: "destination_type",
+                                      args: null,
+                                      fragment: c,
+                                      kind: "RelayResolver",
+                                      storageKey: null,
+                                      isOutputType: !0,
+                                    },
+                                    {
                                       kind: "ClientEdgeToClientObject",
                                       backingField: {
                                         name: "native_commerce_experience",
                                         args: null,
-                                        fragment: {
-                                          kind: "InlineFragment",
-                                          selections: i,
-                                          type: "ClientAdsCreativeDestinationSpecType",
-                                          abstractKey: null,
-                                        },
+                                        fragment: c,
                                         kind: "RelayResolver",
                                         storageKey: null,
                                         isOutputType: !0,
@@ -649,14 +764,45 @@ __d(
                                           {
                                             kind: "ClientEdgeToClientObject",
                                             backingField: {
+                                              name: "product_browsing",
+                                              args: null,
+                                              fragment: d,
+                                              kind: "RelayResolver",
+                                              storageKey: null,
+                                              isOutputType: !0,
+                                            },
+                                            linkedField: {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "ClientAdsCreativeDestinationProductBrowsingSpec",
+                                              kind: "LinkedField",
+                                              name: "product_browsing",
+                                              plural: !1,
+                                              selections: [
+                                                {
+                                                  name: "enroll_status",
+                                                  args: null,
+                                                  fragment: {
+                                                    kind: "InlineFragment",
+                                                    selections: s,
+                                                    type: "ClientAdsCreativeDestinationProductBrowsingSpec",
+                                                    abstractKey: null,
+                                                  },
+                                                  kind: "RelayResolver",
+                                                  storageKey: null,
+                                                  isOutputType: !0,
+                                                },
+                                              ],
+                                              storageKey: null,
+                                            },
+                                          },
+                                          {
+                                            kind: "ClientEdgeToClientObject",
+                                            backingField: {
                                               name: "shopping_experience",
                                               args: null,
-                                              fragment: {
-                                                kind: "InlineFragment",
-                                                selections: i,
-                                                type: "ClientAdsCreativeNativeCommerceExperienceSpec",
-                                                abstractKey: null,
-                                              },
+                                              fragment: d,
                                               kind: "RelayResolver",
                                               storageKey: null,
                                               isOutputType: !0,
@@ -675,7 +821,7 @@ __d(
                                                   args: null,
                                                   fragment: {
                                                     kind: "InlineFragment",
-                                                    selections: i,
+                                                    selections: s,
                                                     type: "ClientAdsCreativeNativeCommerceShoppingExperienceSpec",
                                                     abstractKey: null,
                                                   },
@@ -699,12 +845,12 @@ __d(
                             storageKey: null,
                           },
                         },
-                        o,
+                        i,
                       ],
                       storageKey: null,
                     },
                   },
-                  o,
+                  i,
                 ],
                 storageKey: null,
               },

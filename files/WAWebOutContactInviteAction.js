@@ -25,6 +25,7 @@ __d(
     "WAWebToastManager",
     "WAWebWidFactory",
     "WAWebWidToJid",
+    "WDSIconIcSend.react",
     "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
@@ -275,9 +276,13 @@ __d(
         );
       }
       return (
-        o("WAWebToastManager").ToastManager.open(
-          $.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-        ),
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "default",
+          Icon: r("WDSIconIcSend.react"),
+          message: s._(/*BTDS*/ ""),
+        }),
         o("WALogger").LOG(
           f ||
             (f = babelHelpers.taggedTemplateLiteralLoose([

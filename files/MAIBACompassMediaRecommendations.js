@@ -214,10 +214,12 @@ __d(
           ? {
               broad: e.fit_broad,
               engagement: e.fit_engagement,
+              pastAd: e.fit_past_ad,
               position: (n = e.rank_position) != null ? n : null,
               product: e.fit_product,
               reason: e.fit_reason,
               total: (r = e.rank_total) != null ? r : null,
+              written: e.fit_written === !0 ? !0 : void 0,
             }
           : null,
         sourceDescription: e.source_description,

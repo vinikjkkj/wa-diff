@@ -7,6 +7,7 @@ __d(
     "GuidedFixLoggingUtils",
     "IdsIssueDetectionFalcoEvent",
     "MAIBAActionabilityBannerImpressionDedup",
+    "Random",
     "adsHelpTrayBizSitePageTypeFromButtonSelector",
     "adsHelpTrayCurrentContentCaseIDSelector",
     "adsHelpTrayCurrentContentSelector",
@@ -15,6 +16,7 @@ __d(
     "adsHelpTrayOpenModalSourceSelector",
     "adsHelpTrayOpenModalTypeSelector",
     "isStringNullOrEmpty",
+    "justknobx",
     "performanceNow",
   ],
   function (t, n, r, o, a, i, l) {
@@ -946,26 +948,39 @@ __d(
         surface: i != null ? i : "",
       });
     }
-    function Ot() {
+    function Ot(e, t) {
+      try {
+        var n =
+          e === "x1" ? r("justknobx")._("3885") : r("justknobx")._("3915");
+        if (!n || r("Random").random() >= 0.05) return;
+        u("general", {
+          checkpoint: e,
+          event_type: "maiba_mbs_notification_exposure_diagnostic",
+          outcome: t,
+          platform: "web",
+        });
+      } catch (e) {}
+    }
+    function Bt() {
       var e, t;
       return (e =
         (t = globalThis.Notification) == null ? void 0 : t.permission) != null
         ? e
         : "unsupported";
     }
-    function Bt(e, t) {
+    function Wt(e, t) {
       u("general", {
         ad_account_id: e != null ? e : "",
         event_type: "maiba_subscription_lifecycle",
         lifecycle_event: "subscribe",
-        notification_permission: Ot(),
+        notification_permission: Bt(),
         platform: "web",
         source: "use_maiba_async_message_subscription",
         subscription_name: "maiba_async_message",
         surface: t != null ? t : "",
       });
     }
-    function Wt(e, t, n, r, o, a, i) {
+    function qt(e, t, n, r, o, a, i) {
       n === void 0 && (n = !1);
       var l = {
         botResponseId: t,
@@ -978,18 +993,18 @@ __d(
         i != null && (l.trigger = i),
         u("help_tray_ads_ai_notification_toast_click", l));
     }
-    function qt(e, t) {
+    function Ut(e, t) {
       var n = { channel: "browser_opt_in", conversationId: e };
       (t != null && (n.surface = t),
         u("help_tray_ads_ai_notification_toast_impression", n));
     }
-    function Ut(e, t, n, r) {
+    function Vt(e, t, n, r) {
       var o = { action: t, channel: "browser_opt_in", conversationId: e };
       (n != null && (o.permission = n),
         r != null && (o.surface = r),
         u("help_tray_ads_ai_notification_toast_click", o));
     }
-    function Vt(e, t, n) {
+    function Ht(e, t, n) {
       u("maiba_mini_inbox_open", {
         ad_account_id: e != null ? e : "",
         channel: "mini_inbox",
@@ -997,7 +1012,7 @@ __d(
         surface: n != null ? n : "",
       });
     }
-    function Ht(e, t, n, r, o) {
+    function Gt(e, t, n, r, o) {
       var a = {
         ad_account_id: e != null ? e : "",
         channel: "mini_inbox",
@@ -1007,7 +1022,7 @@ __d(
       };
       (o != null && (a.conversation_id = o), u("maiba_mini_inbox_click", a));
     }
-    function Gt(e, t, n, r, o, a) {
+    function zt(e, t, n, r, o, a) {
       r === void 0 && (r = !1);
       var i = {
         botResponseId: t,
@@ -1019,25 +1034,25 @@ __d(
         a != null && (i.surface = a),
         u("maiba_open_chat_thread_success", i));
     }
-    function zt(e) {
+    function jt(e) {
       u("maiba_async_thread_marked_read", { conversationId: e });
     }
-    function jt(e) {
+    function Kt(e) {
       u("maiba_async_unread_badge_impression", { conversationId: e });
     }
-    function Kt(e) {
+    function Qt(e) {
       u("maiba_async_unread_count_badge_impression", {
         unreadCount: String(e),
       });
     }
-    function Qt(e, t) {
+    function Xt(e, t) {
       u("maiba_bot_response_impression", {
         botResponseId: e,
         conversationId: t,
         isHumanAgent: "false",
       });
     }
-    function Xt(e, t, n, r, a, i) {
+    function Yt(e, t, n, r, a, i) {
       o("MAIBAActionabilityBannerImpressionDedup").claimBannerImpression(
         a,
         r,
@@ -1052,7 +1067,7 @@ __d(
           conversationId: a != null ? a : "",
         });
     }
-    function Yt(e) {
+    function Jt(e) {
       var t, n, r, o, a, i, l;
       u(
         "maiba_workspace_canvas_lifecycle",
@@ -1070,13 +1085,13 @@ __d(
         }),
       );
     }
-    function Jt(e, t) {
+    function Zt(e, t) {
       u("maiba_copy_content_click", { botResponseId: e, conversationId: t });
     }
-    function Zt(e) {
+    function en(e) {
       u("maiba_dictation_impression", { locale: e });
     }
-    function en(e, t, n, r) {
+    function tn(e, t, n, r) {
       u("maiba_dictation_button_click", {
         action: e,
         attemptId: r != null ? r : "",
@@ -1084,17 +1099,17 @@ __d(
         locale: n,
       });
     }
-    function tn(e, t, n) {
+    function nn(e, t, n) {
       u("maiba_dictation_used_on_send", {
         externalConversationId: t,
         isOnlyDictation: e.toString(),
         userMessageOTID: n != null ? n : "",
       });
     }
-    function nn(e) {
+    function rn(e) {
       u("maiba_dictation_recording_started", { attemptId: e != null ? e : "" });
     }
-    function rn(e, t, n) {
+    function on(e, t, n) {
       u(
         "maiba_dictation_error",
         babelHelpers.extends(
@@ -1103,7 +1118,7 @@ __d(
         ),
       );
     }
-    function on(e) {
+    function an(e) {
       var t,
         n,
         r,
@@ -1174,10 +1189,10 @@ __d(
         }),
       );
     }
-    function an(e, t) {
+    function ln(e, t) {
       u("maiba_generate_pdf_click", { botResponseId: e, conversationId: t });
     }
-    function ln(e, t, n, r, o) {
+    function sn(e, t, n, r, o) {
       u("maiba_message_dwell_time", {
         botResponseId: e,
         conversationId: t,
@@ -1186,7 +1201,7 @@ __d(
         postStreamingDwellTimeMs: String(o),
       });
     }
-    function sn(e, t, n, r) {
+    function un(e, t, n, r) {
       u("maiba_message_fully_read", {
         botResponseId: e,
         conversationId: t,
@@ -1194,24 +1209,24 @@ __d(
         viewportHeight: String(r),
       });
     }
-    function un(e, t) {
+    function cn(e, t) {
       u("maiba_user_bubble_collapsed_impression", {
         messageLength: String(e),
         naturalHeight: String(t),
       });
     }
-    function cn(e, t, n) {
+    function dn(e, t, n) {
       u("maiba_user_bubble_toggle_click", {
         action: e,
         messageLength: String(t),
         naturalHeight: String(n),
       });
     }
-    var dn = "TOP_ISSUE";
-    function mn(e, t, n, r, o) {
+    var mn = "TOP_ISSUE";
+    function pn(e, t, n, r, o) {
       (r === void 0 && (r = ""), o === void 0 && (o = []));
       var a = o.filter(function (e) {
-        return e.type === dn;
+        return e.type === mn;
       });
       u(
         "maiba_mid_chat_prompts",
@@ -1236,7 +1251,7 @@ __d(
         ),
       );
     }
-    function pn(e, t, n, r) {
+    function _n(e, t, n, r) {
       u("maiba_comparison_preference_selected", {
         comparisonConversationId: r != null ? r : "",
         externalConversationId: e,
@@ -1244,47 +1259,47 @@ __d(
         selectedButton: n,
       });
     }
-    function _n(e, t) {
+    function fn(e, t) {
       u("maiba_comparison_view_impression", {
         comparisonConversationId: t != null ? t : "",
         externalConversationId: e,
       });
     }
-    function fn(e, t) {
+    function gn(e, t) {
       u("maiba_proactive_summary_card_impression", {
         adAccountId: e,
         externalConversationId: t,
       });
     }
-    function gn(e, t) {
+    function hn(e, t) {
       u("maiba_proactive_summary_card_click", {
         adAccountId: e,
         externalConversationId: t,
       });
     }
-    function hn(e, t) {
+    function yn(e, t) {
       u("maiba_proactive_summary_card_dismissed", {
         adAccountId: e,
         externalConversationId: t,
       });
     }
-    function yn(e, t) {
+    function Cn(e, t) {
       u("maiba_proactive_summary_thread_opened", {
         adAccountId: e,
         externalConversationId: t,
       });
     }
-    function Cn(e) {
+    function bn(e) {
       u("maiba_proactive_summary_card_lookup_miss", { adAccountId: e });
     }
-    function bn(e, t, n) {
+    function vn(e, t, n) {
       u("maiba_proactive_badge_impression", {
         adAccountId: e,
         proactiveCount: String(t),
         totalUnreadCount: String(n),
       });
     }
-    function vn(e) {
+    function Sn(e) {
       var t, n;
       u("maiba_outcome_forecaster_impression", {
         adAccountId: e.adAccountID,
@@ -1302,7 +1317,7 @@ __d(
         resultsLabel: e.resultsLabel,
       });
     }
-    function Sn(e) {
+    function Rn(e) {
       var t = {};
       if (e == null) return t;
       for (var n of Object.keys(e))
@@ -1313,10 +1328,10 @@ __d(
           (t[n] = e[n]);
       return t;
     }
-    function Rn(e, t, n, r, o, a, i, l, s, c, d) {
+    function Ln(e, t, n, r, o, a, i, l, s, c, d) {
       u(
         "maiba_scorecard_report_impression",
-        babelHelpers.extends({}, Sn(d), {
+        babelHelpers.extends({}, Rn(d), {
           adAccountId: e,
           entrypoint: i,
           externalConversationId: t,
@@ -1330,14 +1345,14 @@ __d(
         }),
       );
     }
-    function Ln(e, t, n) {
+    function En(e, t, n) {
       u("maiba_scorecard_funnel_chart_click", {
         adAccountId: e,
         externalConversationId: t,
         selectedMetric: n,
       });
     }
-    function En(e, t, n, r, o, a) {
+    function kn(e, t, n, r, o, a) {
       u("maiba_scorecard_cta_click", {
         adAccountId: e,
         ctaLabel: n,
@@ -1347,7 +1362,7 @@ __d(
         renderer: a,
       });
     }
-    function kn(e, t, n, r, o) {
+    function In(e, t, n, r, o) {
       u("maiba_scorecard_issue_card_toggle", {
         adAccountId: e,
         expanded: r ? "1" : "0",
@@ -1356,24 +1371,10 @@ __d(
         renderer: o,
       });
     }
-    function In(e, t, n, r, o, a, i, l) {
-      u(
-        "maiba_scorecard_report_breakdown_tab_content_impression",
-        babelHelpers.extends({}, Sn(l), {
-          adAccountId: e,
-          componentId: n,
-          externalConversationId: t,
-          renderer: i,
-          surfaceId: r,
-          tabIndex: String(o),
-          tabTitle: a,
-        }),
-      );
-    }
     function Tn(e, t, n, r, o, a, i, l) {
       u(
-        "maiba_scorecard_report_breakdown_tab_click",
-        babelHelpers.extends({}, Sn(l), {
+        "maiba_scorecard_report_breakdown_tab_content_impression",
+        babelHelpers.extends({}, Rn(l), {
           adAccountId: e,
           componentId: n,
           externalConversationId: t,
@@ -1384,11 +1385,25 @@ __d(
         }),
       );
     }
-    function Dn(e, t) {
+    function Dn(e, t, n, r, o, a, i, l) {
+      u(
+        "maiba_scorecard_report_breakdown_tab_click",
+        babelHelpers.extends({}, Rn(l), {
+          adAccountId: e,
+          componentId: n,
+          externalConversationId: t,
+          renderer: i,
+          surfaceId: r,
+          tabIndex: String(o),
+          tabTitle: a,
+        }),
+      );
+    }
+    function xn(e, t) {
       var n, r, o, a, i, l, s, c;
       u(
         e,
-        babelHelpers.extends({}, Sn(t.extraData), {
+        babelHelpers.extends({}, Rn(t.extraData), {
           adAccountId: t.adAccountId,
           adObjectIds: (n = t.adObjectIds) != null ? n : "",
           adObjectType: (r = t.adObjectType) != null ? r : "",
@@ -1408,13 +1423,13 @@ __d(
         }),
       );
     }
-    function xn(e) {
-      Dn("maiba_scorecard_report_recommendation_cta_impression", e);
-    }
     function $n(e) {
-      Dn("maiba_scorecard_report_recommendation_cta_click", e);
+      xn("maiba_scorecard_report_recommendation_cta_impression", e);
     }
-    function Pn(e, t, n, r, o, a) {
+    function Pn(e) {
+      xn("maiba_scorecard_report_recommendation_cta_click", e);
+    }
+    function Nn(e, t, n, r, o, a) {
       u("maiba_scorecard_parse_error", {
         errorMessage: n,
         errorName: r != null ? r : "",
@@ -1424,7 +1439,7 @@ __d(
         surface: e,
       });
     }
-    function Nn(e, t, n, r, o) {
+    function Mn(e, t, n, r, o) {
       u("maiba_scorecard_render_error", {
         errorMessage: t,
         errorName: n != null ? n : "",
@@ -1433,7 +1448,7 @@ __d(
         surface: e,
       });
     }
-    function Mn(e, t, n, r, o, a) {
+    function wn(e, t, n, r, o, a) {
       u(
         e,
         babelHelpers.extends(
@@ -1447,43 +1462,43 @@ __d(
         ),
       );
     }
-    function wn(e, t, n) {
+    function An(e, t, n) {
       u("maiba_a2ui_pipeline_checkpoint", {
         checkpointData: n != null ? n : "",
         checkpointStage: t,
         surfaceId: e != null ? e : "",
       });
     }
-    function An(e, t) {
+    function Fn(e, t) {
       u("maiba_a2ui_action_success", {
         eventData: t != null ? t : "",
         surfaceId: e != null ? e : "",
       });
     }
-    function Fn(e, t) {
+    function On(e, t) {
       u("maiba_a2ui_deeplink_click", {
         eventData: t != null ? t : "",
         surfaceId: e != null ? e : "",
       });
     }
-    function On(e, t) {
+    function Bn(e, t) {
       u("maiba_a2ui_impression", {
         eventData: t != null ? t : "",
         surfaceId: e != null ? e : "",
       });
     }
-    function Bn(e, t, n, r, o) {
-      Mn("maiba_a2ui_pipeline_checkpoint_error", e, t, n, r, o);
-    }
     function Wn(e, t, n, r, o) {
-      Mn("maiba_scorecard_report_a2ui_render_error", e, t, n, r, o);
+      wn("maiba_a2ui_pipeline_checkpoint_error", e, t, n, r, o);
     }
     function qn(e, t, n, r, o) {
+      wn("maiba_scorecard_report_a2ui_render_error", e, t, n, r, o);
+    }
+    function Un(e, t, n, r, o) {
       var a =
         e != null && e.startsWith("scorecard-")
           ? "maiba_scorecard_report_a2ui_render_error"
           : "maiba_a2ui_render_error";
-      Mn(a, e, t, n, r, o);
+      wn(a, e, t, n, r, o);
     }
     ((l.logSupportTreatmentShown = d),
       (l.logSupportFormAssetSelect = m),
@@ -1612,59 +1627,60 @@ __d(
       (l.logCreativeCompassSeeWhyRenderError = Mt),
       (l.logMAIBANotificationToastImpression = At),
       (l.logMAIBAAsyncNotificationDecision = Ft),
-      (l.logMAIBAAsyncMessageSubscriptionSubscribe = Bt),
-      (l.logMAIBANotificationToastClick = Wt),
-      (l.logMAIBABrowserNotificationOptInImpression = qt),
-      (l.logMAIBABrowserNotificationOptInAction = Ut),
-      (l.logMAIBAMiniInboxOpen = Vt),
-      (l.logMAIBAMiniInboxClick = Ht),
-      (l.logMAIBAOpenChatThreadSuccess = Gt),
-      (l.logMAIBAAsyncThreadMarkedRead = zt),
-      (l.logMAIBAAsyncUnreadBadgeImpression = jt),
-      (l.logMAIBAAsyncUnreadCountBadgeImpression = Kt),
-      (l.logMAIBABotResponseImpression = Qt),
-      (l.logMAIBAActionabilityBannerImpression = Xt),
-      (l.logMAIBAWorkspaceCanvasLifecycle = Yt),
-      (l.logMAIBACopyContentClick = Jt),
-      (l.logMAIBADictationImpression = Zt),
-      (l.logMAIBADictationButtonClick = en),
-      (l.logMAIBADictationUsedOnSend = tn),
-      (l.logMAIBADictationRecordingStarted = nn),
-      (l.logMAIBADictationError = rn),
-      (l.logMAIBADictationSession = on),
-      (l.logMAIBAGeneratePdfClick = an),
-      (l.logMAIBAMessageDwellTime = ln),
-      (l.logMAIBAMessageFullyRead = sn),
-      (l.logMAIBAUserBubbleCollapsedImpression = un),
-      (l.logMAIBAUserBubbleToggleClick = cn),
-      (l.MAIBA_TOP_ISSUE_PROMPT_TYPE = dn),
-      (l.logMAIBAMidChatPrompts = mn),
-      (l.logMAIBAComparisonPreferenceSelected = pn),
-      (l.logMAIBAComparisonViewImpression = _n),
-      (l.logMAIBAProactiveSummaryCardImpression = fn),
-      (l.logMAIBAProactiveSummaryCardClick = gn),
-      (l.logMAIBAProactiveSummaryCardDismissed = hn),
-      (l.logMAIBAProactiveSummaryThreadOpened = yn),
-      (l.logMAIBAProactiveSummaryCardLookupMiss = Cn),
-      (l.logMAIBAProactiveBadgeImpression = bn),
-      (l.logMAIBAOutcomeForecasterImpression = vn),
-      (l.logMAIBAScorecardReportImpression = Rn),
-      (l.logMAIBAScorecardFunnelChartClick = Ln),
-      (l.logMAIBAScorecardCTAClick = En),
-      (l.logMAIBAScorecardIssueCardToggle = kn),
-      (l.logMAIBAScorecardReportBreakdownTabContentImpression = In),
-      (l.logMAIBAScorecardReportBreakdownTabClick = Tn),
-      (l.logMAIBAScorecardReportRecommendationCTAImpression = xn),
-      (l.logMAIBAScorecardReportRecommendationCTAClick = $n),
-      (l.logMAIBAScorecardParseError = Pn),
-      (l.logMAIBAScorecardRenderError = Nn),
-      (l.logMAIBAA2UIPipelineCheckpoint = wn),
-      (l.logMAIBAA2UIActionSuccess = An),
-      (l.logMAIBAA2UIDeeplinkClick = Fn),
-      (l.logMAIBAA2UIImpression = On),
-      (l.logMAIBAA2UIPipelineCheckpointError = Bn),
-      (l.logMAIBAA2UIScorecardRenderError = Wn),
-      (l.logMAIBAA2UIRenderError = qn));
+      (l.logMAIBAMBSNotificationExposureDiagnostic = Ot),
+      (l.logMAIBAAsyncMessageSubscriptionSubscribe = Wt),
+      (l.logMAIBANotificationToastClick = qt),
+      (l.logMAIBABrowserNotificationOptInImpression = Ut),
+      (l.logMAIBABrowserNotificationOptInAction = Vt),
+      (l.logMAIBAMiniInboxOpen = Ht),
+      (l.logMAIBAMiniInboxClick = Gt),
+      (l.logMAIBAOpenChatThreadSuccess = zt),
+      (l.logMAIBAAsyncThreadMarkedRead = jt),
+      (l.logMAIBAAsyncUnreadBadgeImpression = Kt),
+      (l.logMAIBAAsyncUnreadCountBadgeImpression = Qt),
+      (l.logMAIBABotResponseImpression = Xt),
+      (l.logMAIBAActionabilityBannerImpression = Yt),
+      (l.logMAIBAWorkspaceCanvasLifecycle = Jt),
+      (l.logMAIBACopyContentClick = Zt),
+      (l.logMAIBADictationImpression = en),
+      (l.logMAIBADictationButtonClick = tn),
+      (l.logMAIBADictationUsedOnSend = nn),
+      (l.logMAIBADictationRecordingStarted = rn),
+      (l.logMAIBADictationError = on),
+      (l.logMAIBADictationSession = an),
+      (l.logMAIBAGeneratePdfClick = ln),
+      (l.logMAIBAMessageDwellTime = sn),
+      (l.logMAIBAMessageFullyRead = un),
+      (l.logMAIBAUserBubbleCollapsedImpression = cn),
+      (l.logMAIBAUserBubbleToggleClick = dn),
+      (l.MAIBA_TOP_ISSUE_PROMPT_TYPE = mn),
+      (l.logMAIBAMidChatPrompts = pn),
+      (l.logMAIBAComparisonPreferenceSelected = _n),
+      (l.logMAIBAComparisonViewImpression = fn),
+      (l.logMAIBAProactiveSummaryCardImpression = gn),
+      (l.logMAIBAProactiveSummaryCardClick = hn),
+      (l.logMAIBAProactiveSummaryCardDismissed = yn),
+      (l.logMAIBAProactiveSummaryThreadOpened = Cn),
+      (l.logMAIBAProactiveSummaryCardLookupMiss = bn),
+      (l.logMAIBAProactiveBadgeImpression = vn),
+      (l.logMAIBAOutcomeForecasterImpression = Sn),
+      (l.logMAIBAScorecardReportImpression = Ln),
+      (l.logMAIBAScorecardFunnelChartClick = En),
+      (l.logMAIBAScorecardCTAClick = kn),
+      (l.logMAIBAScorecardIssueCardToggle = In),
+      (l.logMAIBAScorecardReportBreakdownTabContentImpression = Tn),
+      (l.logMAIBAScorecardReportBreakdownTabClick = Dn),
+      (l.logMAIBAScorecardReportRecommendationCTAImpression = $n),
+      (l.logMAIBAScorecardReportRecommendationCTAClick = Pn),
+      (l.logMAIBAScorecardParseError = Nn),
+      (l.logMAIBAScorecardRenderError = Mn),
+      (l.logMAIBAA2UIPipelineCheckpoint = An),
+      (l.logMAIBAA2UIActionSuccess = Fn),
+      (l.logMAIBAA2UIDeeplinkClick = On),
+      (l.logMAIBAA2UIImpression = Bn),
+      (l.logMAIBAA2UIPipelineCheckpointError = Wn),
+      (l.logMAIBAA2UIScorecardRenderError = qn),
+      (l.logMAIBAA2UIRenderError = Un));
   },
   98,
 );

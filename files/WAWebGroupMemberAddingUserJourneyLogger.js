@@ -21,13 +21,14 @@ __d(
           (this.$4 = o(
             "WAWebGroupMemberSuggestions",
           ).NO_GROUP_MEMBER_SUGGESTIONS),
+          (this.$5 = !1),
           (this.$2 = t),
           (this.$3 = n));
       }
       var t = e.prototype;
       return (
         (t.contactsPickerOpened = function () {
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE.CONTACTS_PICKER_OPENED,
@@ -35,9 +36,11 @@ __d(
         }),
         (t.contactsLoaded = function (t) {
           var e = t.offersOwnMuseAgent,
-            n = t.suggestions;
+            n = t.suggestions,
+            r = t.suggestionsEnabled;
           ((this.$4 = n),
-            this.$5({
+            (this.$5 = r),
+            this.$6({
               groupMemberAddingActionType: o(
                 "WAWebWamEnumGroupMemberAddingActionType",
               ).GROUP_MEMBER_ADDING_ACTION_TYPE.CONTACTS_LOADED,
@@ -52,25 +55,28 @@ __d(
           var e = t.contact,
             n = t.selected,
             r = this.$4,
-            o = r.contacts,
-            a = r.frequentContacts,
-            i = r.recentContacts,
-            l = o.indexOf(e);
-          this.$5({
+            a = r.contacts,
+            i = r.frequentContacts,
+            l = r.recentContacts,
+            d = a.indexOf(e),
+            m =
+              this.$5 &&
+              o("WAWebGroupAgentProfileRouting").isViewerOwnLiveMuseAgent(e.id);
+          this.$6({
             groupMemberAddingActionType: s({
-              isSuggested: l !== -1,
+              isSuggested: d !== -1 || m,
               selected: n,
             }),
-            frequentlyContactedIndex: u(a, e),
+            frequentlyContactedIndex: u(i, e),
             groupMemberAddingMemberType: c([e]),
-            recentlyContactedIndex: u(i, e),
-            suggestedContactsCount: o.length,
-            suggestedContactsIndex: l,
+            recentlyContactedIndex: u(l, e),
+            suggestedContactsCount: a.length,
+            suggestedContactsIndex: d,
           });
         }),
         (t.addButtonClicked = function (t) {
           var e = t.selectedContacts;
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE.GROUP_MEMBER_ADD_BUTTON_CLICKED,
@@ -80,7 +86,7 @@ __d(
         }),
         (t.backButtonClicked = function (t) {
           var e = t.selectedContacts;
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -89,7 +95,7 @@ __d(
           });
         }),
         (t.discardDialogShown = function () {
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -97,7 +103,7 @@ __d(
           });
         }),
         (t.discardDialogDiscardClicked = function () {
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -105,14 +111,14 @@ __d(
           });
         }),
         (t.discardDialogCancelClicked = function () {
-          this.$5({
+          this.$6({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
               .MEMBER_SELECTOR_BACK_DISCARD_CONFIRM_DIALOG_CANCEL_CLICKED,
           });
         }),
-        (t.$5 = function (t) {
+        (t.$6 = function (t) {
           var e;
           new (o(
             "WAWebGroupMemberAddingUserJourneyWamEvent",

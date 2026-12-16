@@ -82,21 +82,6 @@ __d(
               t === r("WAWebNotificationMuteReason").OfflineResumeInProgress
             );
           }),
-          (a.buildKey = function () {
-            throw r("err")(
-              "WABaseNotification: must implement `buildKey` method",
-            );
-          }),
-          (a.getBannerOptions = function () {
-            throw r("err")(
-              "WABaseNotification: must implement `getBannerOptions` method",
-            );
-          }),
-          (a.getIcon = async function () {
-            throw r("err")(
-              "WABaseNotification: must implement `getIcon` method",
-            );
-          }),
           (a.matchesChat = function (t) {
             return !1;
           }),

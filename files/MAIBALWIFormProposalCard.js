@@ -812,11 +812,20 @@ __d(
                     conversationID: C,
                     extra_data: nt,
                   }),
-                ));
+                ),
+                e.gateway.form === Z &&
+                  (e.gateway.recordCopilotSuggestion == null ||
+                    e.gateway.recordCopilotSuggestion(J, {
+                      from: Ze,
+                      requested: [].concat(
+                        et == null ? [] : [et],
+                        tt == null || tt === "" ? [] : tt.split(","),
+                      ),
+                    })));
             }
           }
         },
-        [C, Z, Ke, Qe, nt],
+        [C, J, Z, Ke, Qe, nt, tt, Ze, et],
       );
       var rt = function () {
           var e = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),

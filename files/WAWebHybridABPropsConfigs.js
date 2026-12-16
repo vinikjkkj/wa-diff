@@ -358,6 +358,7 @@ __d(
       guest_calling_discoverability_awareness: [42722, "int", 0, 0],
       guest_calling_discoverability_dialer_flows: [43625, "int", 0, 0],
       guest_calling_discoverability_invite_flows: [43168, "int", 0, 0],
+      guest_calling_discoverability_logging_enabled: [47368, "bool", !1, !1],
       hand_raise_receiver_enabled: [13540, "bool", !1, !1],
       heartbeat_interval_s: [1430, "int", 10, 5],
       hide_silent_system_message_enabled: [24268, "bool", !1, !1],

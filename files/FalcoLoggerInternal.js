@@ -95,6 +95,10 @@ __d(
           ));
         return;
       }
+      if ((s || (s = r("AnalyticsCoreData"))).identity == null) {
+        o("FalcoUtils").bumpODSMetrics(e, "event.filters.identity_missing", 1);
+        return;
+      }
       var u = o("FalcoUtils").xorBitmap([0, 0], c);
       u = o("FalcoUtils").xorBitmap(u, d);
       var p = {

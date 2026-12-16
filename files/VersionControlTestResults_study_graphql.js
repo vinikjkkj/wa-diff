@@ -69,6 +69,13 @@ __d(
               {
                 alias: null,
                 args: null,
+                kind: "ScalarField",
+                name: "legacy_account_id",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
                 concreteType: "TimezoneInfo",
                 kind: "LinkedField",
                 name: "timezone_info",

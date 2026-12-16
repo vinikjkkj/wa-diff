@@ -651,20 +651,20 @@ __d(
             this.$OzMediaStream$p_22 = 0;
             var c = this.$OzMediaStream$p_58(i, { fetchSingleSegment: a });
             if (c.length === 0) {
-              var d, m;
+              var p, _;
               return (
                 this.$OzMediaStream$p_18
                   .cloneContext()
                   .getOperationLogger("media_loop_end")
                   .setInitiator("no_stream_segments")
                   .setReason(
-                    ((d = this.$OzMediaStream$p_9) == null
+                    ((p = this.$OzMediaStream$p_9) == null
                       ? void 0
-                      : d.getSequenceNumber()) != null
+                      : p.getSequenceNumber()) != null
                       ? String(
-                          (m = this.$OzMediaStream$p_9) == null
+                          (_ = this.$OzMediaStream$p_9) == null
                             ? void 0
-                            : m.getSequenceNumber(),
+                            : _.getSequenceNumber(),
                         )
                       : null,
                   )
@@ -674,41 +674,41 @@ __d(
               );
             }
             this.$OzMediaStream$p_15 = !0;
-            var p = c[c.length - 1] || null,
-              _ = this.$OzMediaStream$p_8,
-              f = function () {
-                return _.isEndingSegment(p);
+            var f = c[c.length - 1] || null,
+              g = this.$OzMediaStream$p_8,
+              h = function () {
+                return g.isEndingSegment(f);
               };
             c.length !== 0 || r("oz-player/shims/ozvariant")(0, 23148);
-            var g = c[0],
-              h = g.getTimeRange().startTime,
-              y = p.getTimeRange().endTime,
-              C = {
-                startTime: h,
-                endTime: y,
+            var y = c[0],
+              C = y.getTimeRange().startTime,
+              b = f.getTimeRange().endTime,
+              v = {
+                startTime: C,
+                endTime: b,
                 tag: { id: this.$OzMediaStream$p_8.getID() },
               },
-              b = function (n) {
-                (k.setAppendedBufferMs(Math.round(n.appendedSec * 1e3)),
-                  k.log(),
+              S = function (n) {
+                (T.setAppendedBufferMs(Math.round(n.appendedSec * 1e3)),
+                  T.log(),
                   t.$OzMediaStream$p_26.handleEvent("append_succeeded"),
                   c.forEach(function (e) {
-                    t.emit("SegmentAppended", t.$OzMediaStream$p_60(e, C));
+                    t.emit("SegmentAppended", t.$OzMediaStream$p_60(e, v));
                   }),
-                  f() && t.endStream("appended_ending_segment"),
-                  t.$OzMediaStream$p_61(C, n));
+                  h() && t.endStream("appended_ending_segment"),
+                  t.$OzMediaStream$p_61(v, n));
               },
-              v = function (n) {
-                k.setError(n).log();
-                var e = L || R;
+              R = function (n) {
+                T.setError(n).log();
+                var e = k || E;
                 (e && e.cancel(), t.$OzMediaStream$p_51(n));
               },
-              S = this.$OzMediaStream$p_18.cloneContext();
-            (S.setRepresentationID(this.$OzMediaStream$p_8.getID()),
-              S.setSegmentStartTime(h).setSegmentEndTime(y));
-            var R, L;
+              L = this.$OzMediaStream$p_18.cloneContext();
+            (L.setRepresentationID(this.$OzMediaStream$p_8.getID()),
+              L.setSegmentStartTime(C).setSegmentEndTime(b));
+            var E, k;
             (a
-              ? ((R = this.$OzMediaStream$p_12.request({
+              ? ((E = this.$OzMediaStream$p_12.request({
                   debugName:
                     "OzMediaStream/streamableSegments/" +
                     this.$OzMediaStream$p_44 +
@@ -722,14 +722,14 @@ __d(
                       this.$OzMediaStream$p_12.getBandwidthEstimator(),
                     ),
                   ],
-                  loggerProvider: S.cloneContext(),
+                  loggerProvider: L.cloneContext(),
                   requestOptions: null,
                   mediaStreamType: this.$OzMediaStream$p_44,
-                  dataAppendedCallback: b,
-                  dataAppendedErrorCallback: v,
+                  dataAppendedCallback: S,
+                  dataAppendedErrorCallback: R,
                 })),
-                (this.$OzMediaStream$p_13 = R))
-              : ((L = this.$OzMediaStream$p_30.startStreamDeferred({
+                (this.$OzMediaStream$p_13 = E))
+              : ((k = this.$OzMediaStream$p_30.startStreamDeferred({
                   debugName:
                     "OzMediaStream/streamableSegments/" +
                     this.$OzMediaStream$p_44,
@@ -737,37 +737,38 @@ __d(
                   networkManager: this.$OzMediaStream$p_12,
                   sourceBufferState: n,
                   playbackState: this.$OzMediaStream$p_7,
-                  segmentsLoggerProvider: S.cloneContext(),
+                  segmentsLoggerProvider: L.cloneContext(),
                   mediaStreamType: this.$OzMediaStream$p_44,
-                  dataAppendedCallback: b,
-                  dataAppendedErrorCallback: v,
+                  dataAppendedCallback: S,
+                  dataAppendedErrorCallback: R,
                 })),
-                (this.$OzMediaStream$p_13 = R)),
+                (this.$OzMediaStream$p_13 = E)),
               (this.$OzMediaStream$p_31 = !0));
-            var E = this.$OzMediaStream$p_62(g, p, c.length),
-              k = S.getOperationLogger("queued_append");
-            k.start().setReason(
+            var I = this.$OzMediaStream$p_62(y, f, c.length),
+              T = L.getOperationLogger("queued_append");
+            T.start().setReason(
               this.$OzMediaStream$p_16 &&
                 this.$OzMediaStream$p_16.getLastEvaluationReason(),
             );
-            var I = function (n, r) {
+            var D = function (n, r) {
                 t.$OzMediaStream$p_52({
                   data: n,
                   mimeCodecs: r,
                   clearSourceBufferRange: null,
-                  dataAppendedCallback: b,
-                  dataAppendedErrorCallback: v,
-                  loggerProvider: S.cloneContext(),
-                  appendTarget: E,
+                  dataAppendedCallback: S,
+                  dataAppendedErrorCallback: R,
+                  loggerProvider: L.cloneContext(),
+                  appendTarget: I,
                 });
               },
-              T;
-            L || R || r("oz-player/shims/ozvariant")(0, 23147);
-            var D = this.$OzMediaStream$p_8.getMimeCodecs();
-            (L
-              ? (L.genStream()
+              x;
+            k || E || r("oz-player/shims/ozvariant")(0, 23147);
+            var $ = this.$OzMediaStream$p_8.getMimeCodecs();
+            (k
+              ? (k
+                  .genStream()
                   .then(function (e) {
-                    return I(e, D);
+                    return D(e, $);
                   })
                   .catch(function (e) {
                     t.$OzMediaStream$p_33.emitError(
@@ -781,31 +782,38 @@ __d(
                           }),
                     );
                   }),
-                (T = L.getStatusChangePromise()))
-              : R && (I(R.getStream(), D), (T = R.getStatusChangePromise())),
-              T || r("oz-player/shims/ozvariant")(0, 51928));
-            var x = T.then(function (e) {
-              return (t.$OzMediaStream$p_63(e, p), t.$OzMediaStream$p_64());
-            }).then(function () {
-              t.$OzMediaStream$p_2 = 0;
-            });
-            return x.catch(function (e) {
+                (x = k.getStatusChangePromise()))
+              : E && (D(E.getStream(), $), (x = E.getStatusChangePromise())),
+              x || r("oz-player/shims/ozvariant")(0, 51928));
+            var P = x
+              .then(function (e) {
+                return (t.$OzMediaStream$p_63(e, f), t.$OzMediaStream$p_64());
+              })
+              .then(function () {
+                t.$OzMediaStream$p_2 = 0;
+              });
+            return P.catch(function (e) {
               var n,
-                r =
+                r,
+                a =
                   e instanceof Error
                     ? e
                     : o(
                         "oz-player/utils/OzErrorUtils",
                       ).convertPromiseRejectionReasonToOzError(e, {
-                        type: "OZ_STREAM",
+                        type: "OZ_NETWORK",
                         description: "OzMediaStream resumeStreaming rejection",
+                        extra: {
+                          code: d(e),
+                          url: (n = m(e)) != null ? n : y.getURI().toString(),
+                        },
                       }),
-                a = t.$OzMediaStream$p_9;
+                i = t.$OzMediaStream$p_9;
               return (
-                t.$OzMediaStream$p_65(p),
-                (n = t.$OzMediaStream$p_40) == null ||
-                  n.handleError(_.getID(), r),
-                t.$OzMediaStream$p_66(r, p, a)
+                t.$OzMediaStream$p_65(f),
+                (r = t.$OzMediaStream$p_40) == null ||
+                  r.handleError(g.getID(), a),
+                t.$OzMediaStream$p_66(a, f, i)
               );
             });
           }),
@@ -1221,6 +1229,14 @@ __d(
           n
         );
       })(r("oz-player/shims/OzEventEmitter"));
+    function d(e) {
+      var t = typeof e == "object" && e != null ? e.status : null;
+      return t != null && t !== "" ? String(t) : "0";
+    }
+    function m(e) {
+      var t = typeof e == "object" && e != null ? e.url : null;
+      return typeof t == "string" ? t : null;
+    }
     l.default = c;
   },
   98,

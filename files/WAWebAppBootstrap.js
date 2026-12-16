@@ -136,6 +136,8 @@ __d(
         ).initialiseFatalErrorMetricUploading(),
         o("WAWebCrashAnnotations").annotateCrashWithRecentLoads(),
         o("WAWebCrashAnnotations").annotateCrashWithPlatform(),
+        o("WAWebCrashAnnotations").annotateCrashWithSavedQeGroup(),
+        o("WAWebCrashAnnotations").annotateCrashWithSavedCrashArms(),
         o("WAWebNetworkCrashAnnotations").annotateCrashWithNetworkState(),
         await o(
           "WAWebDeleteGuestSessionOnWebLoad",

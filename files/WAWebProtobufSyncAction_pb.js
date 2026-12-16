@@ -117,6 +117,7 @@ __d(
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION: 102,
         TEE_CLUSTER_ASSIGNMENT_ACTION: 103,
         CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION: 104,
+        LABEL_SCHEDULE_ACTION: 105,
         SHARE_OWN_PN: 10001,
         BUSINESS_BROADCAST_ACTION: 10002,
         AI_THREAD_DELETE_ACTION: 10003,
@@ -394,6 +395,7 @@ __d(
         TEE_CLUSTER_ASSIGNMENT_ACTION: "tee_cluster_assignment",
         CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION:
           "channels_folder_chat_preference",
+        LABEL_SCHEDULE_ACTION: "label_schedule",
         SHARE_OWN_PN: "shareOwnPn",
         BUSINESS_BROADCAST_ACTION: "broadcast",
         AI_THREAD_DELETE_ACTION: "ai_thread_delete",
@@ -624,6 +626,8 @@ __d(
                                                                                                                                 c.CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION
                                                                                                                               ? u.REGULAR_LOW
                                                                                                                               : e ===
+                                                                                                                                    c.LABEL_SCHEDULE_ACTION ||
+                                                                                                                                  e ===
                                                                                                                                     c.SHARE_OWN_PN ||
                                                                                                                                   e ===
                                                                                                                                     c.BUSINESS_BROADCAST_ACTION
@@ -754,7 +758,9 @@ __d(
       Vt = {},
       Ht = {},
       Gt = {},
-      zt = {};
+      zt = {},
+      jt = {},
+      Kt = {};
     ((G.name = "RecentEmojiWeight"),
       (G.internalSpec = {
         emoji: [1, (e = o("WAProtoConst")).TYPES.STRING],
@@ -802,8 +808,8 @@ __d(
       (X.name = "SyncActionValue"),
       (X.internalSpec = {
         timestamp: [1, e.TYPES.INT64],
-        starAction: [2, e.TYPES.MESSAGE, Ht],
-        contactAction: [3, e.TYPES.MESSAGE, Vt],
+        starAction: [2, e.TYPES.MESSAGE, zt],
+        contactAction: [3, e.TYPES.MESSAGE, Gt],
         muteAction: [4, e.TYPES.MESSAGE, Wt],
         pinAction: [5, e.TYPES.MESSAGE, Bt],
         pushNameSetting: [7, e.TYPES.MESSAGE, Ot],
@@ -901,17 +907,18 @@ __d(
           o("WAWebProtobufsDeviceCapabilities.pb").DeviceCapabilitiesSpec,
         ],
         ctwaMessageReceivedAction: [93, e.TYPES.MESSAGE, oe],
-        sharedDeviceAllowlistAction: [94, e.TYPES.MESSAGE, Ut],
+        sharedDeviceAllowlistAction: [94, e.TYPES.MESSAGE, Ht],
         contactManagerMetadataAction: [95, e.TYPES.MESSAGE, me],
         businessFolderActivationAction: [96, e.TYPES.MESSAGE, re],
         groupHistoryToggleAction: [97, e.TYPES.MESSAGE, ne],
         bbProPendingCustomerBaseAction: [98, e.TYPES.MESSAGE, J],
         communityNestingStateAction: [99, e.TYPES.MESSAGE, Y],
-        sharedDeviceSecretAction: [100, e.TYPES.MESSAGE, qt],
+        sharedDeviceSecretAction: [100, e.TYPES.MESSAGE, Vt],
         hatchCvmSecretAction: [101, e.TYPES.MESSAGE, ae],
         businessFolderChatPreferenceAction: [102, e.TYPES.MESSAGE, te],
         teeClusterAssignmentAction: [103, e.TYPES.MESSAGE, ee],
         channelsFolderChatPreferenceAction: [104, e.TYPES.MESSAGE, Z],
+        labelScheduleAction: [105, e.TYPES.MESSAGE, qt],
       }),
       (Y.name = "SyncActionValue$CommunityNestingStateAction"),
       (Y.internalSpec = { nestingState: [1, e.TYPES.ENUM, _] }),
@@ -1370,15 +1377,30 @@ __d(
         autoMuted: [3, e.TYPES.BOOL],
         muteEveryoneMentionEndTimestamp: [4, e.TYPES.INT64],
       }),
-      (qt.name = "SyncActionValue$SharedDeviceSecretAction"),
+      (qt.name = "SyncActionValue$LabelScheduleAction"),
       (qt.internalSpec = {
+        notificationScheduleEnabled: [1, e.TYPES.BOOL],
+        windows: [2, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Ut],
+        muteOutside: [3, e.TYPES.BOOL],
+        hideOutside: [4, e.TYPES.BOOL],
+        unmutedUntilMs: [5, e.TYPES.INT64],
+        unhiddenUntilMs: [6, e.TYPES.INT64],
+      }),
+      (Ut.name = "SyncActionValue$LabelScheduleAction$ScheduleWindow"),
+      (Ut.internalSpec = {
+        days: [1, e.TYPES.INT32],
+        startMinutes: [2, e.TYPES.INT32],
+        endMinutes: [3, e.TYPES.INT32],
+      }),
+      (Vt.name = "SyncActionValue$SharedDeviceSecretAction"),
+      (Vt.internalSpec = {
         secret: [1, e.TYPES.BYTES],
         ttlMs: [2, e.TYPES.INT64],
       }),
-      (Ut.name = "SyncActionValue$SharedDeviceAllowlistAction"),
-      (Ut.internalSpec = { allowed: [1, e.TYPES.BOOL] }),
-      (Vt.name = "SyncActionValue$ContactAction"),
-      (Vt.internalSpec = {
+      (Ht.name = "SyncActionValue$SharedDeviceAllowlistAction"),
+      (Ht.internalSpec = { allowed: [1, e.TYPES.BOOL] }),
+      (Gt.name = "SyncActionValue$ContactAction"),
+      (Gt.internalSpec = {
         fullName: [1, e.TYPES.STRING],
         firstName: [2, e.TYPES.STRING],
         lidJid: [3, e.TYPES.STRING],
@@ -1388,17 +1410,17 @@ __d(
         birthday: [7, e.TYPES.STRING],
         nonE2EeType: [8, e.TYPES.INT32],
       }),
-      (Ht.name = "SyncActionValue$StarAction"),
-      (Ht.internalSpec = { starred: [1, e.TYPES.BOOL] }),
-      (Gt.name = "SyncActionData"),
-      (Gt.internalSpec = {
+      (zt.name = "SyncActionValue$StarAction"),
+      (zt.internalSpec = { starred: [1, e.TYPES.BOOL] }),
+      (jt.name = "SyncActionData"),
+      (jt.internalSpec = {
         index: [1, e.TYPES.BYTES],
         value: [2, e.TYPES.MESSAGE, X],
         padding: [3, e.TYPES.BYTES],
         version: [4, e.TYPES.INT32],
       }),
-      (zt.name = "PatchDebugData"),
-      (zt.internalSpec = {
+      (Kt.name = "PatchDebugData"),
+      (Kt.internalSpec = {
         currentLthash: [1, e.TYPES.BYTES],
         newLthash: [2, e.TYPES.BYTES],
         patchVersion: [3, e.TYPES.BYTES],
@@ -1559,12 +1581,14 @@ __d(
       (l.SyncActionValue$PushNameSettingSpec = Ot),
       (l.SyncActionValue$PinActionSpec = Bt),
       (l.SyncActionValue$MuteActionSpec = Wt),
-      (l.SyncActionValue$SharedDeviceSecretActionSpec = qt),
-      (l.SyncActionValue$SharedDeviceAllowlistActionSpec = Ut),
-      (l.SyncActionValue$ContactActionSpec = Vt),
-      (l.SyncActionValue$StarActionSpec = Ht),
-      (l.SyncActionDataSpec = Gt),
-      (l.PatchDebugDataSpec = zt));
+      (l.SyncActionValue$LabelScheduleActionSpec = qt),
+      (l.SyncActionValue$LabelScheduleAction$ScheduleWindowSpec = Ut),
+      (l.SyncActionValue$SharedDeviceSecretActionSpec = Vt),
+      (l.SyncActionValue$SharedDeviceAllowlistActionSpec = Ht),
+      (l.SyncActionValue$ContactActionSpec = Gt),
+      (l.SyncActionValue$StarActionSpec = zt),
+      (l.SyncActionDataSpec = jt),
+      (l.PatchDebugDataSpec = Kt));
   },
   98,
 );

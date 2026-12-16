@@ -11,6 +11,7 @@ __d(
     "WAWebUsyncUser",
     "WAWebWid",
     "WAWebWidFactory",
+    "WAWebWorkAccountContactAction",
     "compactMap",
   ],
   function (t, n, r, o, a, i, l) {
@@ -80,6 +81,11 @@ __d(
           new (o("WAWebBackendErrors").ServerStatusCodeError)(s, l.type)
         );
       return (
+        l.type === "resolved" &&
+          l.isWorkAccount === !0 &&
+          (await o(
+            "WAWebWorkAccountContactAction",
+          ).rememberWorkAccountsFromContactSync([l.lid])),
         o("WAWebContactSyncLogger").contactSyncLogger.logMexSuccess(
           a,
           l.type === "resolved" ? 1 : 0,

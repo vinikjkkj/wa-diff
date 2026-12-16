@@ -27,6 +27,7 @@ __d(
     "AgenticCheckoutAdsUtils",
     "NativeCommerceExperienceAdsUtils",
     "NativeCommerceExperienceLoggingUtils",
+    "ShoppingExperienceAccountStoreUtils",
     "adsCampaignGetOfferStateType",
     "catalogEnrollTypesToIgnoreForPE",
     "gkx",
@@ -537,7 +538,9 @@ __d(
     function q(e, t, n, a, i, l, s) {
       if (
         !r("gkx")("18849") ||
-        (r("gkx")("8978") &&
+        (o(
+          "ShoppingExperienceAccountStoreUtils",
+        ).isShoppingExperienceAccount() &&
           !o("NativeCommerceExperienceAdsUtils").hasLegacyNCESpec(e))
       )
         return e;
@@ -545,19 +548,23 @@ __d(
         c = u.ctaExistingPost,
         d = u.eligibility,
         m = u.logContext;
-      return W(
-        e,
-        d,
-        t,
-        n,
-        a,
-        r("AdsAdgroupRecordAccessors").creative.destination_spec
-          .native_commerce_experience.product_browsing,
-        o("NativeCommerceExperienceLoggingUtils").NativeCommerceExperienceType
-          .PRODUCT_BROWSING,
-        c,
-        m,
-      );
+      return o(
+        "ShoppingExperienceAccountStoreUtils",
+      ).isShoppingExperienceAccount() && d.isEligible
+        ? e
+        : W(
+            e,
+            d,
+            t,
+            n,
+            a,
+            r("AdsAdgroupRecordAccessors").creative.destination_spec
+              .native_commerce_experience.product_browsing,
+            o("NativeCommerceExperienceLoggingUtils")
+              .NativeCommerceExperienceType.PRODUCT_BROWSING,
+            c,
+            m,
+          );
     }
     function U(e, t, n, r, a, i) {
       var l = o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e),

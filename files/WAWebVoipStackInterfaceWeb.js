@@ -951,29 +951,33 @@ __d(
           }
         },
         joinCallLink: async function () {
-          if (!o("WAWebVoipGatingUtils").isCallingEnabled()) {
-            o("WALogger").ERROR(
-              D ||
-                (D = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: joinCallLink: Call link feature is not enabled",
-                ])),
+          if (!o("WAWebVoipGatingUtils").isCallingEnabled())
+            return (
+              o("WALogger").ERROR(
+                D ||
+                  (D = babelHelpers.taggedTemplateLiteralLoose([
+                    "voip: joinCallLink: Call link feature is not enabled",
+                  ])),
+              ),
+              -1
             );
-            return;
-          }
           var e = await l;
           try {
             var t = e.joinCallLink();
-            t !== 0 &&
-              o("WALogger")
-                .ERROR(
-                  x ||
-                    (x = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: joinCallLink: failed with status ",
-                      "",
-                    ])),
-                  t,
-                )
-                .sendLogs("voip-join-call-link-failed");
+            return (
+              t !== 0 &&
+                o("WALogger")
+                  .ERROR(
+                    x ||
+                      (x = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: joinCallLink: failed with status ",
+                        "",
+                      ])),
+                    t,
+                  )
+                  .sendLogs("voip-join-call-link-failed"),
+              t
+            );
           } catch (t) {
             throw (
               o("WAWebVoipNativeStackTraceLogger").logNativeStackTrace(e, t),

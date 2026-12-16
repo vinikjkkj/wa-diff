@@ -43,19 +43,18 @@ __d(
           : p.candidate != null &&
             u.push({ candidate: p.candidate, result: p.result });
       if (m.length === s.length) throw m[0];
-      d(m, s.length);
-      var _ = u.length === 1 ? u[0] : null;
-      return _ == null
-        ? { result: t, separator: null }
-        : {
-            result: a
-              ? _.result
-              : await o("WAWebContactImportCSVParsingUtils").loadPapaParse(
-                  e,
-                  _.candidate.delimiter,
-                ),
-            separator: _.candidate.separator,
-          };
+      if ((d(m, s.length), u.length !== 1))
+        return { result: t, separator: null };
+      var _ = u[0];
+      return {
+        result: a
+          ? _.result
+          : await o("WAWebContactImportCSVParsingUtils").loadPapaParse(
+              e,
+              _.candidate.delimiter,
+            ),
+        separator: _.candidate.separator,
+      };
     }
     async function c(e, t, n, r) {
       try {

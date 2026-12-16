@@ -1,23 +1,27 @@
 __d(
   "MAIBAPreDraftMediaPickerUtils",
-  ["MAIBACompassMediaRecommendations", "MAIBACompassMediaSelectionUtils"],
-  function (t, n, r, o, a, i, l) {
+  [
+    "fbt",
+    "MAIBACompassMediaRecommendations",
+    "MAIBACompassMediaSelectionUtils",
+  ],
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = /^[A-Za-z][A-Za-z0-9_-]{0,79}$/,
-      s = /^[A-Za-z0-9_-]{1,256}$/,
-      u = /^[1-9][0-9]{0,18}$/,
-      c = /^[a-f0-9]{64}$/,
-      d = /^[a-f0-9]{32}$/i;
-    function m(e, t) {
+      u = /^[A-Za-z0-9_-]{1,256}$/,
+      c = /^[1-9][0-9]{0,18}$/,
+      d = /^[a-f0-9]{64}$/,
+      m = /^[a-f0-9]{32}$/i;
+    function p(e, t) {
       return typeof e == "string" && t.test(e);
     }
-    function p(e) {
+    function _(e) {
       return typeof e == "number" && Number.isSafeInteger(e) && e > 0;
     }
-    function _(e) {
+    function f(e) {
       return "pre_draft_binding" in e || "planned_ad_key" in e;
     }
-    function f(t) {
+    function g(t) {
       if (t == null || typeof t != "object" || Array.isArray(t)) return null;
       var n = t,
         r = n.media_revision,
@@ -25,18 +29,18 @@ __d(
         a = n.proposed_step_id,
         i = n.strategy_digest,
         l = n.strategy_id,
-        d = n.strategy_revision,
-        _ = n.trusted_ad_account_id,
+        s = n.strategy_revision,
+        m = n.trusted_ad_account_id,
         f = n.version;
       if (
         Object.keys(n).length !== 8 ||
         f !== 1 ||
-        !p(r) ||
-        !p(d) ||
-        !m(a, s) ||
-        !m(l, s) ||
-        !m(i, c) ||
-        !m(_, u) ||
+        !_(r) ||
+        !_(s) ||
+        !p(a, u) ||
+        !p(l, u) ||
+        !p(i, d) ||
+        !p(m, c) ||
         !Array.isArray(o) ||
         o.length === 0 ||
         o.length > 100
@@ -44,7 +48,7 @@ __d(
         return null;
       var g = new Set();
       for (var h of o) {
-        if (!m(h, e) || g.has(h)) return null;
+        if (!p(h, e) || g.has(h)) return null;
         g.add(h);
       }
       return {
@@ -53,151 +57,199 @@ __d(
         proposed_step_id: a,
         strategy_digest: i,
         strategy_id: l,
-        strategy_revision: d,
-        trusted_ad_account_id: _,
+        strategy_revision: s,
+        trusted_ad_account_id: m,
       };
     }
-    function g(e) {
+    function h(e) {
       if (e.reuse_status === "preview_only") return null;
       if (e.reuse_status === "needs_import" || e.kind === "pending_import") {
         var t = e.candidate_id;
-        return m(t, s) ? { id: t, kind: "pending_import" } : null;
+        return p(t, u) ? { id: t, kind: "pending_import" } : null;
       }
       if (e.kind === "generated_image") {
         var n = e.image_hash;
-        return m(n, d) ? { id: n, kind: "generated_image" } : null;
+        return p(n, m) ? { id: n, kind: "generated_image" } : null;
       }
       if (e.kind == null || e.kind === "video") {
         var r = e.video_id;
-        if (m(r, u) && e.image_hash == null) return { id: r, kind: "video" };
+        if (p(r, c) && e.image_hash == null) return { id: r, kind: "video" };
       }
       if (e.kind == null || e.kind === "image") {
         var o = e.image_hash;
-        if (m(o, d) && e.video_id == null) return { id: o, kind: "image" };
+        if (p(o, m) && e.video_id == null) return { id: o, kind: "image" };
       }
       return null;
     }
-    function h(e) {
+    function y(e) {
       if (e.compassCreativeID != null) return null;
       var t = e.imageHash,
         n = e.videoID;
-      return m(n, u) && t == null
+      return p(n, c) && t == null
         ? { id: n, kind: "video" }
-        : n == null && m(t, d)
+        : n == null && p(t, m)
           ? { id: t, kind: "image" }
           : null;
     }
-    function y(e) {
+    function C(e) {
       return e.kind === "image" ? e.id : e.kind + ":" + e.id;
     }
-    function C(e, t, n) {
-      var r;
+    function b(e) {
+      switch (e) {
+        case "single_image":
+          return String(s._(/*BTDS*/ ""));
+        case "single_image_or_video":
+          return String(s._(/*BTDS*/ ""));
+        case "video":
+          return String(s._(/*BTDS*/ ""));
+        case "carousel":
+          return String(s._(/*BTDS*/ ""));
+        default:
+          return null;
+      }
+    }
+    function v(e) {
+      var t = new Map();
+      if (e != null) for (var n of Object.keys(e)) t.set(n, e[n]);
+      return t;
+    }
+    function S(e, t, n) {
+      var r, a, i;
       n === void 0 && (n = !1);
-      var a = f((r = e[0]) == null ? void 0 : r.pre_draft_binding);
-      if (a == null || e.length > 1e3) return null;
-      var i = JSON.stringify(a),
-        l = new Set(a.planned_ad_keys),
-        u = new Map(),
-        c = null;
-      for (var d of e) {
-        var p,
-          _ = d.planned_ad_key;
+      var l = g((r = e[0]) == null ? void 0 : r.pre_draft_binding);
+      if (l == null || e.length > 1e3) return null;
+      var s = JSON.stringify(l),
+        c = new Set(l.planned_ad_keys),
+        d = new Map(),
+        m = null;
+      for (var _ of e) {
+        var f,
+          y = _.planned_ad_key;
         if (
-          _ == null ||
-          !l.has(_) ||
-          !m(d.id, s) ||
-          d.target_ad_id != null ||
-          d.target_adset_id != null ||
-          JSON.stringify(f(d.pre_draft_binding)) !== i
+          y == null ||
+          !c.has(y) ||
+          !p(_.id, u) ||
+          _.target_ad_id != null ||
+          _.target_adset_id != null ||
+          JSON.stringify(g(_.pre_draft_binding)) !== s
         )
           return null;
-        var h = (p = u.get(_)) != null ? p : [];
-        if (t != null && h.length !== 0) return null;
+        var S = (f = d.get(y)) != null ? f : [];
+        if (t != null && S.length !== 0) return null;
         if (
-          (h.push(d), u.set(_, h), t === "website" && d.website_url != null)
+          (S.push(_), d.set(y, S), t === "website" && _.website_url != null)
         ) {
-          if (c != null && c !== d.website_url) return null;
-          c = d.website_url;
+          if (m != null && m !== _.website_url) return null;
+          m = _.website_url;
         }
       }
-      var C = [],
-        b = new Map(),
-        v = null,
-        S = e.some(function (e) {
+      var R = [],
+        L = new Map(),
+        E = v(
+          (a = e.find(function (e) {
+            return e.planned_ad_formats != null;
+          })) == null
+            ? void 0
+            : a.planned_ad_formats,
+        ),
+        k = v(
+          (i = e.find(function (e) {
+            return e.planned_ad_names != null;
+          })) == null
+            ? void 0
+            : i.planned_ad_names,
+        ),
+        I = null,
+        T = e.some(function (e) {
           return e.kind === "generated_image";
         });
-      for (var R of a.planned_ad_keys) {
-        var L,
-          E,
-          k,
-          I = (L = u.get(R)) != null ? L : [];
-        if (!(I.length === 0 && (t != null || S))) {
-          var T = "planned:" + R,
-            D = new Map(),
-            x = new Set(),
-            $ = [];
-          for (var P of I)
+      for (var D of l.planned_ad_keys) {
+        var x,
+          $,
+          P,
+          N,
+          M,
+          w,
+          A = (x = d.get(D)) != null ? x : [];
+        if (!(A.length === 0 && (t != null || T))) {
+          var F = "planned:" + D,
+            O = new Map(),
+            B = new Set(),
+            W = [];
+          for (var q of A)
             if (t == null) {
-              var N = g(P);
-              if (N == null || P.image_url == null || P.image_url === "")
+              var U = h(q);
+              if (U == null || q.image_url == null || q.image_url === "")
                 return null;
-              var M = N.kind === "generated_image";
-              if (v != null && v !== M) return null;
-              v = M;
-              var w = y(N);
-              if (D.has(P.id) || x.has(w)) return null;
-              (x.add(w),
-                D.set(P.id, N),
-                $.push(
+              var V = U.kind === "generated_image";
+              if (I != null && I !== V) return null;
+              I = V;
+              var H = C(U);
+              if (O.has(q.id) || B.has(H)) return null;
+              (B.add(H),
+                O.set(q.id, U),
+                W.push(
                   babelHelpers.extends(
                     {},
                     o(
                       "MAIBACompassMediaRecommendations",
-                    ).getMediaRecommendationTileMetadata(P, n),
+                    ).getMediaRecommendationTileMetadata(q, n),
                     {
-                      coverImageURL: P.image_url,
+                      coverImageURL: q.image_url,
                       coverVideoURL: null,
-                      description: P.description,
-                      isAIGenerated: M,
-                      isVideo: N.kind === "video",
+                      description: q.description,
+                      isAIGenerated: V,
+                      isVideo: U.kind === "video",
                       previewReuseStatus:
-                        N.kind === "pending_import" ? "needs_import" : null,
-                      previewVideoURL: N.kind === "video" ? P.video_url : null,
-                      reuseKey: w,
-                      tileID: P.id,
-                      title: P.label,
-                      videoID: N.kind === "video" ? N.id : null,
+                        U.kind === "pending_import" ? "needs_import" : null,
+                      previewVideoURL: U.kind === "video" ? q.video_url : null,
+                      reuseKey: H,
+                      tileID: q.id,
+                      title: q.label,
+                      videoID: U.kind === "video" ? U.id : null,
                     },
                   ),
                 ));
             }
-          (C.push({
-            adID: T,
+          (R.push({
+            adFormat: b(
+              ($ = E.get(D)) != null
+                ? $
+                : (P = A[0]) == null
+                  ? void 0
+                  : P.planned_ad_format,
+            ),
+            adID: F,
             adName:
-              (E = (k = I[0]) == null ? void 0 : k.planned_ad_name) != null
-                ? E
-                : R,
+              (N =
+                (M = k.get(D)) != null
+                  ? M
+                  : (w = A[0]) == null
+                    ? void 0
+                    : w.planned_ad_name) != null
+                ? N
+                : D,
             imageGenerationEligible:
-              I.some(function (e) {
+              A.some(function (e) {
                 return e.planned_ad_image_generation_eligible === !0;
               }) &&
-              I.every(function (e) {
+              A.every(function (e) {
                 return e.planned_ad_image_generation_eligible !== !1;
               }),
-            tiles: $,
+            tiles: W,
           }),
-            b.set(T, { mediaByTile: D, plannedAdKey: R }));
+            L.set(F, { mediaByTile: O, plannedAdKey: D }));
         }
       }
       return {
-        adGroups: C,
-        adsByPickerID: b,
-        binding: a,
-        mode: t != null ? t : v === !0 ? "variants" : "tiles",
-        websiteURL: c,
+        adGroups: R,
+        adsByPickerID: L,
+        binding: l,
+        mode: t != null ? t : I === !0 ? "variants" : "tiles",
+        websiteURL: m,
       };
     }
-    function b(e, t, n, r) {
+    function R(e, t, n, r) {
       var a = e.binding,
         i = e.mode;
       if (i === "website")
@@ -220,25 +272,25 @@ __d(
         s.add(d.adID);
         var p = new Map();
         for (var _ of d.addedMedia) {
-          var f = h(_);
+          var f = y(_);
           if (f == null || i === "variants") return null;
           p.set(
-            o("MAIBACompassMediaSelectionUtils").LIBRARY_TILE_ID_PREFIX + y(f),
+            o("MAIBACompassMediaSelectionUtils").LIBRARY_TILE_ID_PREFIX + C(f),
             f,
           );
         }
         var g = [],
-          C = new Set();
+          h = new Set();
         for (var b of d.selectedTileIDs) {
           var v,
             S = (v = m.mediaByTile.get(b)) != null ? v : p.get(b);
           if (
             S == null ||
-            C.has(y(S)) ||
+            h.has(C(S)) ||
             g.length === o("MAIBACompassMediaSelectionUtils").MAX_MEDIA_PER_AD
           )
             return null;
-          (C.add(y(S)),
+          (h.add(C(S)),
             (c = c || S.kind === "pending_import"),
             S.kind === "image" && u.add(d.adID),
             g.push(S));
@@ -274,9 +326,9 @@ __d(
         })
       );
     }
-    ((l.isPlannedMediaOption = _),
-      (l.buildPlannedMediaPicker = C),
-      (l.buildPlannedMediaPostback = b));
+    ((l.isPlannedMediaOption = f),
+      (l.buildPlannedMediaPicker = S),
+      (l.buildPlannedMediaPostback = R));
   },
-  98,
+  226,
 );

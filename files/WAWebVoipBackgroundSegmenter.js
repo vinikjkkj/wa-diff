@@ -15,8 +15,15 @@ __d(
       g = 4,
       h = 12,
       y = 0.12,
-      C = 0.37;
-    function b(e, t, n) {
+      C = 0.37,
+      b = 3,
+      v = 15,
+      S = 1e3,
+      R = 50,
+      L = 96,
+      E = 0.0075,
+      k = 6;
+    function I(e, t, n) {
       var r = Math.max(1, e),
         o = Math.max(1, t);
       (o >= r && r > n
@@ -35,25 +42,25 @@ __d(
         width: a,
       };
     }
-    function v(e, t, n) {
+    function T(e, t, n) {
       (e.copyWithin(0, t, 2 * t),
         e.copyWithin((n - 1) * t, (n - 2) * t, (n - 1) * t));
       for (var r = 0; r < e.length; r += t)
         ((e[r] = e[r + 1]), (e[r + t - 1] = e[r + t - 2]));
     }
-    function S(e, t, n) {
+    function D(e, t, n) {
       for (var r = t.length, o = 0, a = 0; o < r; o++, a += 4)
         ((n[o] = e[a] / 255),
           (n[r + o] = (e[a + 1] / 255 - 0.5) * c),
           (n[2 * r + o] = (e[a + 2] / 255 - 0.5) * d));
       n.set(t, 3 * r);
     }
-    var R = (function () {
+    var x = (function () {
       function e(e, t) {
-        ((this.$3 = null), (this.$1 = e), (this.$2 = t));
+        ((this.$3 = null), (this.$4 = !1), (this.$1 = e), (this.$2 = t));
       }
       e.create = async function (n, r) {
-        var t = await Promise.all([P(n.modelUrl), N(n, r)]),
+        var t = await Promise.all([U(n.modelUrl), V(n, r)]),
           o = t[0],
           a = t[1];
         return new e(a, a.Module.load(o));
@@ -61,10 +68,10 @@ __d(
       var t = e.prototype;
       return (
         (t.warmUp = function (t, n) {
-          if (t < 1)
+          if (((this.$4 = !1), t < 1))
             throw r("err")("background segmenter: a warm-up needs a timed run");
           for (
-            var e = this.$4(b(1280, 720, n)),
+            var e = this.$5(I(1280, 720, n)),
               o = e.framing,
               a = e.tensor,
               i = 1 / 0,
@@ -92,12 +99,21 @@ __d(
           return i;
         }),
         (t.resetTracking = function () {
+          this.$4 = !1;
           var e = this.$3;
           e != null &&
-            (e.tracking.fill(0), (e.hasHistory = !1), (e.steadyAtMs = null));
+            (e.tracking.fill(0),
+            (e.hasHistory = !1),
+            (e.steadyAtMs = null),
+            (e.consecStillSkips = 0),
+            (e.settledFrames = 0));
+        }),
+        (t.didLastSegmentSkip = function () {
+          return this.$4;
         }),
         (t.segment = function (t, n) {
-          var e = this.$4(n),
+          this.$4 = !1;
+          var e = this.$5(n),
             o = n.height,
             a = n.width,
             i = a * o;
@@ -110,37 +126,47 @@ __d(
                 "x" +
                 o,
             );
-          S(t, e.tracking, e.tensor.data);
-          var l = this.$2.forward([e.tensor]);
+          var l = self.performance.now(),
+            s = e.steadyAtMs != null && !M(e, t);
+          if (!s && $(e, l))
+            return (e.consecStillSkips++, (this.$4 = !0), e.steadyMask);
+          D(t, e.tracking, e.tensor.data);
+          var u = this.$2.forward([e.tensor]);
           try {
-            var s,
-              u = (s = l[0]) == null ? void 0 : s.data;
-            if (u == null || u.length !== i) {
-              var c;
+            var c,
+              d = (c = u[0]) == null ? void 0 : c.data;
+            if (d == null || d.length !== i) {
+              var m;
               throw r("err")(
                 "background segmenter: " +
-                  ((c = u == null ? void 0 : u.length) != null ? c : 0) +
+                  ((m = d == null ? void 0 : d.length) != null ? m : 0) +
                   " mask values for " +
                   a +
                   "x" +
                   o,
               );
             }
-            e.tracking.set(u);
+            e.tracking.set(d);
           } finally {
-            l.forEach(function (e) {
+            u.forEach(function (e) {
               return e.delete();
             });
           }
-          return (E(e), k(e, t, self.performance.now()));
+          var p = e.consecStillSkips > 0;
+          return (
+            (e.consecStillSkips = 0),
+            (e.settledFrames = s ? 0 : e.settledFrames + 1),
+            w(e),
+            A(e, t, l, p, p && !s)
+          );
         }),
         (t.close = function () {
-          (this.$5(), this.$2.delete());
+          (this.$6(), this.$2.delete());
         }),
-        (t.$4 = function (t) {
+        (t.$5 = function (t) {
           var e = this.$3;
-          if (e != null && L(e.framing, t)) return e;
-          this.$5();
+          if (e != null && P(e.framing, t)) return e;
+          this.$6();
           var n = t.contentHeight,
             r = t.contentWidth,
             o = t.height,
@@ -149,6 +175,7 @@ __d(
             l = {
               change: new Float32Array(i),
               changeRowSums: new Float32Array(i),
+              consecStillSkips: 0,
               framing: t,
               hasHistory: !1,
               mask: new Float32Array(r * n),
@@ -159,6 +186,7 @@ __d(
                 new Float32Array(i),
               ],
               previousPixels: new Uint8Array(4 * i),
+              settledFrames: 0,
               steadyAtMs: null,
               steadyMask: new Float32Array(r * n),
               tensor: this.$1.Tensor.zeros([1, 4, o, a]),
@@ -166,14 +194,21 @@ __d(
             };
           return ((this.$3 = l), l);
         }),
-        (t.$5 = function () {
+        (t.$6 = function () {
+          this.$4 = !1;
           var e = this.$3;
           ((this.$3 = null), e == null || e.tensor.delete());
         }),
         e
       );
     })();
-    function L(e, t) {
+    function $(e, t) {
+      var n = e.steadyAtMs;
+      return (
+        n != null && e.settledFrames >= b && e.consecStillSkips < v && t - n < S
+      );
+    }
+    function P(e, t) {
       return (
         e.width === t.width &&
         e.height === t.height &&
@@ -183,7 +218,173 @@ __d(
         e.offsetY === t.offsetY
       );
     }
-    function E(e) {
+    function N(e, t) {
+      for (
+        var n = e.framing,
+          r = e.previousPixels,
+          o = n.contentHeight,
+          a = n.contentWidth,
+          i = n.offsetX,
+          l = n.offsetY,
+          s = n.width,
+          u = Math.floor(o / 4) * 4,
+          c = Math.floor(a / 4) * 4,
+          d = 0,
+          m = 0,
+          p = 2;
+        p < u;
+        p += 4
+      )
+        for (var _ = (p + l) * s + i, f = 2; f < c; f += 4) {
+          var g = (_ + f) * 4;
+          ((d += t[g] - r[g]), m++);
+        }
+      var h = m > 0 ? Math.round(d / m) : 0;
+      return Math.max(-k, Math.min(k, h));
+    }
+    function M(e, t) {
+      var n = e.framing,
+        r = e.previousPixels,
+        o = n.contentHeight,
+        a = n.contentWidth,
+        i = n.offsetX,
+        l = n.offsetY,
+        s = n.width,
+        u = Math.floor(a / 4),
+        c = Math.floor(o / 4),
+        d = u * c;
+      if (d === 0) return !1;
+      for (
+        var m = N(e, t) * 16,
+          p = Math.max(1, Math.floor(d * E)),
+          _ = s * 4,
+          f = 0,
+          g = 0;
+        g < c * 4;
+        g += 4
+      )
+        for (
+          var h = ((g + l) * s + i) * 4, y = h + _, C = y + _, b = C + _, v = 0;
+          v < u * 4;
+          v += 4
+        ) {
+          var S = v * 4,
+            R = h + S,
+            k = y + S,
+            I = C + S,
+            T = b + S,
+            D =
+              t[R] +
+              t[R + 4] +
+              t[R + 8] +
+              t[R + 12] +
+              t[k] +
+              t[k + 4] +
+              t[k + 8] +
+              t[k + 12] +
+              t[I] +
+              t[I + 4] +
+              t[I + 8] +
+              t[I + 12] +
+              t[T] +
+              t[T + 4] +
+              t[T + 8] +
+              t[T + 12] -
+              (r[R] +
+                r[R + 4] +
+                r[R + 8] +
+                r[R + 12] +
+                r[k] +
+                r[k + 4] +
+                r[k + 8] +
+                r[k + 12] +
+                r[I] +
+                r[I + 4] +
+                r[I + 8] +
+                r[I + 12] +
+                r[T] +
+                r[T + 4] +
+                r[T + 8] +
+                r[T + 12]);
+          if (Math.abs(D - m) > L) {
+            if ((f++, f >= p)) return !1;
+            continue;
+          }
+          var x =
+            t[R + 1] +
+            t[R + 5] +
+            t[R + 9] +
+            t[R + 13] +
+            t[k + 1] +
+            t[k + 5] +
+            t[k + 9] +
+            t[k + 13] +
+            t[I + 1] +
+            t[I + 5] +
+            t[I + 9] +
+            t[I + 13] +
+            t[T + 1] +
+            t[T + 5] +
+            t[T + 9] +
+            t[T + 13] -
+            (r[R + 1] +
+              r[R + 5] +
+              r[R + 9] +
+              r[R + 13] +
+              r[k + 1] +
+              r[k + 5] +
+              r[k + 9] +
+              r[k + 13] +
+              r[I + 1] +
+              r[I + 5] +
+              r[I + 9] +
+              r[I + 13] +
+              r[T + 1] +
+              r[T + 5] +
+              r[T + 9] +
+              r[T + 13]);
+          if (Math.abs(x) > L) {
+            if ((f++, f >= p)) return !1;
+            continue;
+          }
+          var $ =
+            t[R + 2] +
+            t[R + 6] +
+            t[R + 10] +
+            t[R + 14] +
+            t[k + 2] +
+            t[k + 6] +
+            t[k + 10] +
+            t[k + 14] +
+            t[I + 2] +
+            t[I + 6] +
+            t[I + 10] +
+            t[I + 14] +
+            t[T + 2] +
+            t[T + 6] +
+            t[T + 10] +
+            t[T + 14] -
+            (r[R + 2] +
+              r[R + 6] +
+              r[R + 10] +
+              r[R + 14] +
+              r[k + 2] +
+              r[k + 6] +
+              r[k + 10] +
+              r[k + 14] +
+              r[I + 2] +
+              r[I + 6] +
+              r[I + 10] +
+              r[I + 14] +
+              r[T + 2] +
+              r[T + 6] +
+              r[T + 10] +
+              r[T + 14]);
+          if (Math.abs($) > L && (f++, f >= p)) return !1;
+        }
+      return !0;
+    }
+    function w(e) {
       var t = e.framing,
         n = e.mask,
         r = e.recent,
@@ -197,105 +398,115 @@ __d(
         d = (e.newest + 1) % 3,
         f = r[d];
       (f.set(o),
-        v(f, c, l),
+        T(f, c, l),
         e.hasHistory ||
           (r[(d + 1) % 3].set(f), r[(d + 2) % 3].set(f), (e.hasHistory = !0)),
         (e.newest = d));
       for (var g = r[(d + 2) % 3], h = r[(d + 1) % 3], y = 0; y < a; y++)
-        for (var C = (y + u) * c + s, b = y * i, S = 0; S < i; S++) {
-          var R = C + S;
-          n[b + S] = m * f[R] + p * g[R] + _ * h[R];
+        for (var C = (y + u) * c + s, b = y * i, v = 0; v < i; v++) {
+          var S = C + v;
+          n[b + v] = m * f[S] + p * g[S] + _ * h[S];
         }
       return n;
     }
-    function k(e, t, n) {
-      var r = e.change,
-        o = e.framing,
-        a = e.mask,
-        i = e.previousPixels,
-        l = e.steadyMask,
-        s = e.steadyAtMs;
-      if (((e.steadyAtMs = n), s == null)) return (l.set(a), i.set(t), l);
-      var u = o.contentHeight,
-        c = o.contentWidth,
-        d = o.offsetX,
-        m = o.offsetY,
-        p = o.width;
-      (T(e, t), i.set(t));
-      for (var _ = 1 - Math.exp(-Math.max(0, n - s) / f), b = 0; b < u; b++)
-        for (var v = (b + m) * p + d, S = b * c, R = 0; R < c; R++) {
-          var L = S + R,
-            E = a[L] - l[L],
-            k = Math.max(I(r[v + R], g, h), I(Math.abs(E), y, C));
-          l[L] += (_ + (1 - _) * k) * E;
+    function A(e, t, n, r, o) {
+      var a = e.change,
+        i = e.framing,
+        l = e.mask,
+        s = e.previousPixels,
+        u = e.steadyMask,
+        c = e.steadyAtMs;
+      if (((e.steadyAtMs = n), c == null)) return (u.set(l), s.set(t), u);
+      var d = i.contentHeight,
+        m = i.contentWidth,
+        p = i.offsetX,
+        _ = i.offsetY,
+        b = i.width,
+        v = o ? N(e, t) : 0;
+      (O(e, t, v), s.set(t));
+      for (
+        var S = Math.max(0, n - c),
+          L = r ? Math.min(S, R) : S,
+          E = 1 - Math.exp(-L / f),
+          k = 0;
+        k < d;
+        k++
+      )
+        for (var I = (k + _) * b + p, T = k * m, D = 0; D < m; D++) {
+          var x = T + D,
+            $ = l[x] - u[x],
+            P = Math.max(F(a[I + D], g, h), F(Math.abs($), y, C));
+          u[x] += (E + (1 - E) * P) * $;
         }
-      return l;
+      return u;
     }
-    function I(e, t, n) {
+    function F(e, t, n) {
       return Math.min(1, Math.max(0, (e - t) / (n - t)));
     }
-    function T(e, t) {
+    function O(e, t, n) {
       for (
-        var n = e.change,
-          r = e.changeRowSums,
-          o = e.framing,
-          a = e.previousPixels,
-          i = o.height,
-          l = o.width,
-          s = 0,
-          u = 0;
-        s < n.length;
-        s++, u += 4
-      )
-        n[s] = Math.max(
-          Math.abs(t[u] - a[u]),
-          Math.abs(t[u + 1] - a[u + 1]),
-          Math.abs(t[u + 2] - a[u + 2]),
+        var r = e.change,
+          o = e.changeRowSums,
+          a = e.framing,
+          i = e.previousPixels,
+          l = a.height,
+          s = a.width,
+          u = 0,
+          c = 0;
+        u < r.length;
+        u++, c += 4
+      ) {
+        var d = Math.min(255, Math.max(0, i[c] + n));
+        r[u] = Math.max(
+          Math.abs(t[c] - d),
+          Math.abs(t[c + 1] - i[c + 1]),
+          Math.abs(t[c + 2] - i[c + 2]),
         );
-      for (var c = 0; c < i; c++)
-        for (var d = c * l, m = 0; m < l; m++)
-          r[d + m] =
-            n[d + Math.max(m - 1, 0)] +
-            n[d + m] +
-            n[d + Math.min(m + 1, l - 1)];
-      for (var p = 0; p < i; p++)
+      }
+      for (var m = 0; m < l; m++)
+        for (var p = m * s, _ = 0; _ < s; _++)
+          o[p + _] =
+            r[p + Math.max(_ - 1, 0)] +
+            r[p + _] +
+            r[p + Math.min(_ + 1, s - 1)];
+      for (var f = 0; f < l; f++)
         for (
-          var _ = Math.max(p - 1, 0) * l,
-            f = p * l,
-            g = Math.min(p + 1, i - 1) * l,
-            h = 0;
-          h < l;
-          h++
+          var g = Math.max(f - 1, 0) * s,
+            h = f * s,
+            y = Math.min(f + 1, l - 1) * s,
+            C = 0;
+          C < s;
+          C++
         )
-          n[f + h] = (r[_ + h] + r[f + h] + r[g + h]) / 9;
+          r[h + C] = (o[g + C] + o[h + C] + o[y + C]) / 9;
     }
-    var D = 500;
-    function x() {
+    var B = 500;
+    function W() {
       return new Promise(function (e) {
-        self.setTimeout(e, D);
+        self.setTimeout(e, B);
       });
     }
-    async function $(e, t) {
+    async function q(e, t) {
       var n;
       try {
         n = await self.fetch(e);
       } catch (n) {
         if (!t) throw n;
-        return (await x(), $(e, !1));
+        return (await W(), q(e, !1));
       }
       if (!n.ok) {
-        if (n.status >= 500 && t) return (await x(), $(e, !1));
+        if (n.status >= 500 && t) return (await W(), q(e, !1));
         throw r("err")("background segmenter: model fetch failed: " + n.status);
       }
       try {
         return await n.arrayBuffer();
       } catch (n) {
         if (!t) throw n;
-        return (await x(), $(e, !1));
+        return (await W(), q(e, !1));
       }
     }
-    async function P(t) {
-      var n = await $(t, !0),
+    async function U(t) {
+      var n = await q(t, !0),
         o = new Uint8Array(await self.crypto.subtle.digest("SHA-256", n)),
         a = Array.from(o, function (e) {
           return e.toString(16).padStart(2, "0");
@@ -304,12 +515,12 @@ __d(
         throw r("err")("background segmenter: unexpected model SHA-256 " + a);
       return new Uint8Array(n);
     }
-    async function N(e, t) {
+    async function V(e, t) {
       if (self.createWAWebVoipSegmentationRuntime == null)
         try {
           self.importScripts(e.wasmLoaderUrl);
         } catch (t) {
-          (await x(), self.importScripts(e.wasmLoaderUrl));
+          (await W(), self.importScripts(e.wasmLoaderUrl));
         }
       var n = self.createWAWebVoipSegmentationRuntime;
       if (typeof n != "function")
@@ -324,10 +535,10 @@ __d(
       });
     }
     ((l.MODEL_SHA256 = e),
-      (l.getModelFraming = b),
-      (l.fixBorder = v),
-      (l.fillModelInput = S),
-      (l.WAWebVoipBackgroundSegmenter = R));
+      (l.getModelFraming = I),
+      (l.fixBorder = T),
+      (l.fillModelInput = D),
+      (l.WAWebVoipBackgroundSegmenter = x));
   },
   98,
 );

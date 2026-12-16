@@ -1255,6 +1255,22 @@ __d(
       BOOSTED_UNPUBLISHED_CONTENT_PUBLISHED:
         "boosted_unpublished_content_published",
       GENERIC_EXPERIMENT_EVENT: "generic_experiment_event",
+      SNAPDRAGON_INITIAL_GOAL_PICKER_VIEW:
+        "snapdragon_initial_goal_picker_view",
+      SNAPDRAGON_INITIAL_MESSAGES_CARD_AVAILABLE:
+        "snapdragon_initial_messages_card_available",
+      SNAPDRAGON_INITIAL_MERGED_CARD_IMPRESSION:
+        "snapdragon_initial_merged_card_impression",
+      SNAPDRAGON_INITIAL_LOCATION_PICKER_OPENED:
+        "snapdragon_initial_location_picker_opened",
+      SNAPDRAGON_INITIAL_LOCATION_OPTION_SELECTED:
+        "snapdragon_initial_location_option_selected",
+      SNAPDRAGON_INITIAL_LOCATION_CONFIRMED:
+        "snapdragon_initial_location_confirmed",
+      SNAPDRAGON_INITIAL_LOCATION_PICKER_DISMISSED:
+        "snapdragon_initial_location_picker_dismissed",
+      SNAPDRAGON_INITIAL_EDITOR_HANDOFF: "snapdragon_initial_editor_handoff",
+      SNAPDRAGON_INITIAL_EDITOR_READY: "snapdragon_initial_editor_ready",
       HBT4_LTV_EXPOSURE_EVENT_SABR: "hbt4_ltv_exposure_event_sabr",
       VIEW_ADS_SCREEN_DATA: "view_ads_screen_data",
       HEC_POLICY_PRECHECK_NOTICE_CARD_IMPRESSION:

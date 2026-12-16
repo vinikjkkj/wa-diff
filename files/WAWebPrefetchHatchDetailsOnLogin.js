@@ -14,38 +14,42 @@ __d(
     "use strict";
     var e = 3e4,
       s = !1,
-      u = !1,
-      c = !1,
-      d = !1;
-    function m() {
+      u = !1;
+    function c() {
       (o("WAWebHatchFirstFeatureListWait").initHatchFirstFeatureListWait({
         waitMs: e,
       }),
         !s &&
           ((s = !0),
-          (u = o("WAWebCmd").Cmd.isMainStreamReadyMd === !0),
-          u
+          o("WAWebCmd").Cmd.isMainStreamReadyMd === !0
             ? p()
-            : o("WAWebCmd").Cmd.on(
-                "main_stream_mode_ready_from_bridge",
-                function () {
-                  ((u = !0), p(), f());
-                },
-              ),
-          o("WAWebPrimaryFeaturesModel").PrimaryFeatures.on(
-            "change:aiHatchIntegrationEnabled",
-            function () {
-              f();
-            },
-          ),
-          o("WAWebCmd").Cmd.on("on_ab_props_update_from_bridge", function () {
-            f();
-          }),
-          f()));
+            : o("WAWebCmd").Cmd.on("main_stream_mode_ready_from_bridge", p),
+          o("WAWebCmd").Cmd.hasReceivedInitialChatHistory
+            ? d()
+            : o("WAWebCmd").Cmd.once("on_initial_chat_synced_from_bridge", d)));
+    }
+    function d() {
+      (o("WAWebPrimaryFeaturesModel").PrimaryFeatures.on(
+        "change:aiHatchIntegrationEnabled",
+        m,
+      ),
+        o("WAWebCmd").Cmd.on("ab_props_loaded_from_bridge", m),
+        o("WAWebCmd").Cmd.on("on_ab_props_update_from_bridge", m),
+        m());
+    }
+    function m() {
+      o("WAWebHatchFrontendGating").isHatchIntegrationEnabled() &&
+        (o("WAWebPrimaryFeaturesModel").PrimaryFeatures.off(
+          "change:aiHatchIntegrationEnabled",
+          m,
+        ),
+        o("WAWebCmd").Cmd.off("ab_props_loaded_from_bridge", m),
+        o("WAWebCmd").Cmd.off("on_ab_props_update_from_bridge", m),
+        o("WAWebHatchChannelBootstrap").bootstrapHatchWhenLinked());
     }
     function p() {
-      d ||
-        ((d = !0),
+      u ||
+        ((u = !0),
         r(
           "WAWebHatchLinkedStatusManager",
         ).getKnownConfirmedLinkedStatusState() === "unlinked" &&
@@ -69,13 +73,7 @@ __d(
         }
       });
     }
-    function f() {
-      c ||
-        !u ||
-        !o("WAWebHatchFrontendGating").isHatchIntegrationEnabled() ||
-        ((c = !0), o("WAWebHatchChannelBootstrap").bootstrapHatchWhenLinked());
-    }
-    l.initHatchDetailsPrefetchOnLogin = m;
+    l.initHatchDetailsPrefetchOnLogin = c;
   },
   98,
 );

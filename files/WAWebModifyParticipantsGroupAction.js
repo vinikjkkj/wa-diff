@@ -29,7 +29,6 @@ __d(
     "WAWebOutContactInviteUtils",
     "WAWebSentGroupAgentRequests",
     "WAWebStateUtils",
-    "WAWebToast.react",
     "WAWebToastManager",
     "WAWebUserUtils",
     "WAWebWamEnumCompanionInviteOriginType",
@@ -411,13 +410,14 @@ __d(
     }
     function T(e) {
       e !== 0 &&
-        o("WAWebToastManager").ToastManager.open(
-          h.jsx(o("WAWebToast.react").Toast, {
-            msg: o(
-              "WAWebOutContactInviteUtils",
-            ).getGroupInviteAddFailedToastText(e),
-          }),
-        );
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "error",
+          message: o(
+            "WAWebOutContactInviteUtils",
+          ).getGroupInviteAddFailedToastText(e),
+        });
     }
     function D(e, t) {
       var n = o(

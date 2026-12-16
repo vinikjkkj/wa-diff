@@ -39,6 +39,13 @@ __d(
                   {
                     alias: null,
                     args: null,
+                    kind: "ScalarField",
+                    name: "non_e2ee_account_type",
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
                     concreteType: null,
                     kind: "LinkedField",
                     name: "detail",
@@ -149,7 +156,7 @@ __d(
           selections: t,
         },
         params: {
-          id: "30099113899677332",
+          id: "29259231387032955",
           metadata: {},
           name: "WAWebMexContactDiscoveryJobQuery",
           operationKind: "query",

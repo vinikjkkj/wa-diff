@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebBotGroupGatingUtils",
+    "WAWebDisplayType",
     "WAWebDrawerManagerGlobalContext",
     "WAWebGroupAgentProfileRouting",
     "WAWebHatchUserJourneyWamEvent",
@@ -16,20 +17,20 @@ __d(
       s,
       u = new WeakMap(),
       c = null;
-    function d(t, n, a, i) {
+    function d(t, n, a, i, l) {
       try {
         if (!o("WAWebBotGroupGatingUtils").isMuseProductSupported()) return;
-        var l = b(a),
-          s = g(n, l, i),
-          u = l + ":" + n.id.toString() + ":" + t.toString();
-        if (s.has(u)) return;
-        (s.add(u),
+        var s = b(a, i),
+          u = g(n, s, l),
+          c = s + ":" + n.id.toString() + ":" + t.toString();
+        if (u.has(c)) return;
+        (u.add(c),
           f(
             o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
               .MUSE_GROUP_MEMBER_CARD_IMPRESSION,
             t,
             n,
-            a,
+            s,
           ));
       } catch (t) {
         o("WALogger")
@@ -43,14 +44,14 @@ __d(
           .sendLogs("muse-group-card-impression-log-failed");
       }
     }
-    function m(e, t, n) {
+    function m(e, t, n, a) {
       try {
         f(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .MUSE_GROUP_REMOVE_TAP,
           e,
           t,
-          n,
+          b(n, a),
         );
       } catch (e) {
         o("WALogger")
@@ -86,7 +87,7 @@ __d(
       o("WAWebBotGroupGatingUtils").isMuseProductSupported() &&
         new (o("WAWebHatchUserJourneyWamEvent").HatchUserJourneyWamEvent)({
           hatchActionType: e,
-          hatchSurface: b(r),
+          hatchSurface: r,
           hatchUserJourneyMetadata: JSON.stringify({ viewer_role: C(t, n) }),
           unifiedSessionId:
             (a = o(
@@ -128,7 +129,27 @@ __d(
           ? "admin"
           : "member";
     }
-    function b(e) {
+    function b(e, t) {
+      var n;
+      return (n = v(t)) != null ? n : S(e);
+    }
+    function v(e) {
+      return e === o("WAWebDisplayType").DISPLAY_TYPE.STARRED_MSGS
+        ? o("WAWebWamEnumTsSurface").TS_SURFACE.STARRED_MESSAGES_TAB
+        : e === o("WAWebDisplayType").DISPLAY_TYPE.MSG_INFO
+          ? o("WAWebWamEnumTsSurface").TS_SURFACE.GROUP_MESSAGE_INFO
+          : e === o("WAWebDisplayType").DISPLAY_TYPE.MEDIA_VIEWER
+            ? o("WAWebWamEnumTsSurface").TS_SURFACE.MEDIA_VIEWER
+            : e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY ||
+                e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY_LINKS
+              ? o("WAWebWamEnumTsSurface").TS_SURFACE.ALL_MEDIA
+              : e === o("WAWebDisplayType").DISPLAY_TYPE.KEPT_MSGS ||
+                  e === o("WAWebDisplayType").DISPLAY_TYPE.REPORTED_MSG ||
+                  e === o("WAWebDisplayType").DISPLAY_TYPE.SCHEDULED_MSGS
+                ? o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
+                : null;
+    }
+    function S(e) {
       return e === "formatParticipantNames" ||
         e === "groupChatProfilePicture" ||
         e === "messageAuthor" ||

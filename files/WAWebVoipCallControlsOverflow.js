@@ -32,21 +32,21 @@ __d(
         r = n === void 0 ? !1 : n,
         o = e.hasLayoutToggleAction,
         a = e.hasParticipantsAction,
-        i = e.isGroupCall,
-        l = e.level;
-      if (l < 1) return [];
-      if (l >= 6) return [];
-      var s = [];
+        i = e.hasReturnToWhatsAppAction,
+        l = e.isGroupCall,
+        s = e.level;
+      if (s < 1) return [];
+      var u = [];
       return (
-        l >= 2 && s.push("screen-share"),
-        l >= 3 && i && s.push("raise-hand"),
-        l >= 4 &&
-          (a && s.push("participants"),
-          t && s.push("add-people"),
-          r && s.push("chat")),
-        s.push("return-to-whatsapp"),
-        o && s.push("layout-toggle"),
-        s
+        s >= 2 && u.push("screen-share"),
+        s >= 3 && l && u.push("raise-hand"),
+        s >= 4 &&
+          (a && u.push("participants"),
+          t && u.push("add-people"),
+          r && u.push("chat")),
+        i && u.push("return-to-whatsapp"),
+        o && u.push("layout-toggle"),
+        u
       );
     }
     var _ = 16,
