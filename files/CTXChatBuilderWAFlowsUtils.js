@@ -23,6 +23,7 @@ __d(
     "adsMessengerDataModelSetInThreadCarouselProducts",
     "adsMessengerDataModelSetLandingScreenType",
     "adsMessengerDataModelSetWelcomeMessage",
+    "gkx",
     "nullthrows",
     "react",
     "setByPath",
@@ -206,10 +207,7 @@ __d(
     function p() {
       var e = null;
       function t(t) {
-        return !o(
-          "ClickToWhatsAppFeatureGating",
-        ).enableCTWAFlowsDefaultNameForBlankTemplate() ||
-          (t != null && t.trim() !== "")
+        return !r("gkx")("30380") || (t != null && t.trim() !== "")
           ? t
           : (e == null &&
               (e = o(

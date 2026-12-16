@@ -12,8 +12,9 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 500;
-    async function u(e) {
+      s,
+      u = 500;
+    async function c(e) {
       var t,
         n,
         a,
@@ -21,88 +22,100 @@ __d(
         l,
         s = e.ackParticipant,
         u = e.additionalBotBody,
-        d = e.additionalBotShouldHaveIdentity,
-        m = e.deviceList,
-        p = e.groupData,
-        _ = e.metricReporter,
-        f = e.msgProtobuf,
-        g = e.msgRecord,
-        h = e.option,
-        y = e.scheduledMsgMetadata,
-        C = g.data,
-        b = C.id,
-        v = C.to,
-        S = g.data.to,
-        R = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza({
+        c = e.additionalBotShouldHaveIdentity,
+        m = e.canResendToAgent,
+        p = e.deviceList,
+        _ = e.groupData,
+        f = e.metricReporter,
+        g = e.msgProtobuf,
+        h = e.msgRecord,
+        y = e.option,
+        C = e.scheduledMsgMetadata,
+        b = h.data,
+        v = b.id,
+        S = b.to,
+        R = h.data.to,
+        L = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza({
           additionalBotBody: u,
-          additionalBotShouldHaveIdentity: d,
-          chatId: S,
-          deviceList: m,
-          groupData: p,
-          metricReporter: _,
-          msgProtobuf: f,
-          msgRecord: g,
-          option: h,
-          scheduledMsgMetadata: y,
+          additionalBotShouldHaveIdentity: c,
+          chatId: R,
+          deviceList: p,
+          groupData: _,
+          metricReporter: f,
+          msgProtobuf: g,
+          msgRecord: h,
+          option: y,
+          scheduledMsgMetadata: C,
         }),
-        L = R.stanza;
+        E = L.stanza;
       (await o("WAWebSignalProtocolStore")
         .getSignalProtocolStore()
         .flushBufferToDiskIfNotMemOnlyMode(),
-        (t = _.sendPerfReporter) == null || t.postReadyToSendStage(),
-        (n = _.sendPerfReporter) == null || n.startWrittenWireStage());
-      var E = await c(
-          L,
+        (t = f.sendPerfReporter) == null || t.postReadyToSendStage(),
+        (n = f.sendPerfReporter) == null || n.startWrittenWireStage());
+      var k = await d(
+          E,
           o("WAWebCommsAckParser").toCoreAckTemplate({
-            id: b.id,
+            id: v.id,
             class: "message",
-            from: v,
+            from: S,
             participant: s,
           }),
           s,
+          m,
         ),
-        k = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(E);
-      return k.error
+        I = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(k);
+      return I.error
         ? Promise.reject(
             r("err")(
               "[messaging] encryptAndSendGroupDirectMsg: Invalid ack from server",
             ),
           )
-        : ((a = _.sendReporter) == null ||
+        : ((a = f.sendReporter) == null ||
             a.setMessageDistributionType(
               o("WAWebWamEnumMessageDistributionEnumType")
                 .MESSAGE_DISTRIBUTION_ENUM_TYPE.DIRECT_MESSAGE,
             ),
-          (i = _.sendPerfReporter) == null || i.postWrittenWireStage(),
-          (_.sendPerfReporter = null),
-          (l = _.sendReporter) == null || l.postSuccess(),
-          (_.sendReporter = null),
-          k.success);
+          (i = f.sendPerfReporter) == null || i.postWrittenWireStage(),
+          (f.sendPerfReporter = null),
+          (l = f.sendReporter) == null || l.postSuccess(),
+          (f.sendReporter = null),
+          I.success);
     }
-    async function c(t, n, r) {
-      var a = await d(t, n);
-      return r == null || m(a) !== s
-        ? a
-        : (o("WALogger").LOG(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "[messaging] sendDirectMsgToDeviceList: resending ",
-                " after a 500 nack",
-              ])),
-            n.id,
-          ),
-          d(t, n));
+    async function d(t, n, r, a) {
+      var i = await m(t, n);
+      return r == null || p(i) !== u
+        ? i
+        : (a == null ? void 0 : a()) !== !0
+          ? (o("WALogger").LOG(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[messaging] sendDirectMsgToDeviceList: no resend of ",
+                  " after a 500 nack",
+                ])),
+              n.id,
+            ),
+            i)
+          : (o("WALogger").LOG(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "[messaging] sendDirectMsgToDeviceList: resending ",
+                  " after a 500 nack",
+                ])),
+              n.id,
+            ),
+            m(t, n));
     }
-    function d(e, t) {
+    function m(e, t) {
       return o(
         "WAWebDeprecatedSendIqWorkerCompatible",
       ).deprecatedSendStanzaAndReturnAck(e, t);
     }
-    function m(e) {
+    function p(e) {
       var t = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(e);
       return t.error ? null : t.success.error;
     }
-    l.sendDirectMsgToDeviceList = u;
+    l.sendDirectMsgToDeviceList = c;
   },
   98,
 );

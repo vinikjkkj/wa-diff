@@ -3,6 +3,7 @@ __d(
   [
     "WATimeUtils",
     "WAWebApiFilterAndReplaceMessages",
+    "WAWebNewsletterDBRevokedQuotes",
     "WAWebNewsletterDBUtils",
     "WAWebNewsletterGatingUtils",
     "WAWebNewsletterMsgUtils",
@@ -56,8 +57,11 @@ __d(
           "WAWebApiFilterAndReplaceMessages",
         ).filterAndReplaceMessages([p]),
         f = _.newMsgs,
-        g = f[0];
-      return { msgData: g, isOrphan: l };
+        g = await o(
+          "WAWebNewsletterDBRevokedQuotes",
+        ).replaceRevokedNewsletterQuotes(f),
+        h = g[0];
+      return { msgData: h, isOrphan: l };
     }
     function s(e) {
       switch (e) {

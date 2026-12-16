@@ -8,7 +8,8 @@ __d(
     "AdsWebToWhatsAppBudgetRecommendationUtils",
     "AdsWhatsAppStrings",
     "ClickToMessageCTMAdoptionFeatureGating",
-    "WebToXFeatureGating",
+    "WebToXSABRBudgetGating",
+    "WebToXZeroOutcomeBudgetGating",
     "isFalsey",
     "isTruthy",
   ],
@@ -132,14 +133,15 @@ __d(
           r("isTruthy")(y) &&
           (r("isFalsey")(h) || (r("isTruthy")(h) && y > h)) &&
           c < y,
-        b = C && o("WebToXFeatureGating").enableWTWASABRBudgeInNonCBOFlowQE(!0);
+        b =
+          C &&
+          o("WebToXSABRBudgetGating").enableWTWASABRBudgeInNonCBOFlowQE(!0);
       return r("isTruthy")(h) &&
         f &&
         c < h &&
-        o("WebToXFeatureGating").enableWTWAZOBudgetDefaultInNonCBOFlowQE(
-          !0,
-          "inline_guidance",
-        )
+        o(
+          "WebToXZeroOutcomeBudgetGating",
+        ).enableWTWAZOBudgetDefaultInNonCBOFlowQE(!0, "inline_guidance")
         ? b
           ? o("AdsWhatsAppStrings").getWtwaZoSabrBudgetWarningContent()
           : o("AdsWhatsAppStrings").getZOBudgetWarningContentForWTWA(h, d)

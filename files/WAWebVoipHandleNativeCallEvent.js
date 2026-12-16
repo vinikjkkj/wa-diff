@@ -33,6 +33,7 @@ __d(
     "WAWebVoipHandleNativeCallEventMediaHandlers",
     "WAWebVoipHandleNativeCallEventVoiceChatHandlers",
     "WAWebVoipHardwareInfo",
+    "WAWebVoipHeldCallMicrophone",
     "WAWebVoipIncomingCallNotificationStateStore",
     "WAWebVoipIncomingCallUiActionStore",
     "WAWebVoipInitEventEmitter",
@@ -1562,6 +1563,9 @@ __d(
           o(
             "WAWebVoipVideoCameraCapture",
           ).WAWebVoipVideoCameraCapture.scheduleCallEndCameraRelease(),
+          o(
+            "WAWebVoipHeldCallMicrophone",
+          ).releaseMicrophoneKeptForNextCapture(),
           o("WAWebVoipAudioCaptureBase").scheduleCallEndMicRelease(),
           o("WAWebVoipVideoCaptureAndRendering").releaseDesktopStreamJS(),
           a.type === "web" &&

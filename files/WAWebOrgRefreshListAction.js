@@ -2,7 +2,6 @@ __d(
   "WAWebOrgRefreshListAction",
   [
     "WALogger",
-    "WAWebABProps",
     "WAWebCanonicalGating",
     "WAWebCanonicalUtils",
     "WAWebGraphQLConstants",
@@ -28,57 +27,58 @@ __d(
       p,
       _,
       f = { error: null, liveOrgIds: null, status: "idle" },
-      g = 1e3,
-      h = 0,
-      y = new Set([
+      g = 0,
+      h = new Set([
         o("WAWebGraphQLConstants").WHATSAPP_GRAPHQL_UNAUTHORIZED_ERROR_CODE,
-        h,
+        g,
       ]),
-      C = "Bootloading module",
-      b = [
+      y = "Bootloading module",
+      C = [
         "Failed to fetch",
         "Load failed",
         "NetworkError when attempting to fetch resource.",
         "The network connection was lost.",
       ],
-      v = f,
+      b = f,
+      v = null,
       S = null,
       R = null,
-      L = null,
+      L = !1,
       E = 0,
       k = K(),
       I = new Set();
     function T() {
-      return (S != null || (S = w()), S);
+      return (v != null || (v = w()), v);
     }
     function D(t) {
-      var n = t.bypassCooldown;
-      if (R != null) return R;
-      if (!o("WAWebCanonicalUtils").isCanonicalPresent())
-        return (U(), Promise.resolve({ status: "skipped" }));
-      if (!n && o("WAWebOrgCollection").OrgCollection.length > 0 && z())
+      var n = t.force;
+      if (S != null) return S;
+      if (!n && z())
         return (
           o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
-                "[org-list] refresh skipped within the cooldown",
+                "[org-list] refresh skipped: the stored list is current",
               ])),
           ),
+          k.resolve(),
           Promise.resolve({ status: "skipped" })
         );
+      if (!o("WAWebCanonicalUtils").isCanonicalPresent())
+        return (U(), Promise.resolve({ status: "skipped" }));
       var r = A().finally(function () {
-        R === r && (R = null);
+        S === r && (S = null);
       });
-      return ((R = r), r);
+      return ((S = r), r);
     }
     function x() {
       return k.promise;
     }
     function $() {
-      return R == null ? Promise.resolve() : R.then(r("WAWebNoop"));
+      return S == null ? Promise.resolve() : S.then(r("WAWebNoop"));
     }
     function P() {
-      return v;
+      return b;
     }
     function N(e) {
       return (
@@ -90,17 +90,18 @@ __d(
     }
     function M() {
       (E++,
-        (v = f),
+        (b = f),
+        (v = null),
         (S = null),
         (R = null),
-        (L = null),
+        (L = !1),
         (k = K()),
         I.forEach(function (e) {
           return e();
         }));
     }
     async function w() {
-      v.status === "idle" && j({ status: "loading" });
+      b.status === "idle" && j({ status: "loading" });
       try {
         var e = await o("WAWebOrgListSyncJob").loadStoredOrgs();
         (o("WALogger").LOG(
@@ -112,9 +113,10 @@ __d(
           e.length,
         ),
           o("WAWebOrgBridgeApi").applyOrgRows({ isFullList: !0, rows: e }),
+          (L = !0),
           e.length > 0 && k.resolve(),
-          v.status === "loading" &&
-            R == null &&
+          b.status === "loading" &&
+            S == null &&
             j({ error: null, status: "ready" }));
       } catch (e) {
         var t = r("getErrorSafe")(e);
@@ -127,8 +129,8 @@ __d(
           )
           .catching(t)
           .sendLogs("org-list-cache-read-failed"),
-          v.status === "loading" &&
-            R == null &&
+          b.status === "loading" &&
+            S == null &&
             j({ error: t, status: "error" }));
       }
     }
@@ -160,6 +162,7 @@ __d(
           ? { status: "skipped" }
           : (H(t),
             o("WAWebOrgBridgeApi").applyOrgRows({ isFullList: !0, rows: t }),
+            (L = !0),
             G(),
             j({
               liveOrgIds: new Set(
@@ -214,13 +217,13 @@ __d(
     function B(e) {
       return (
         e.name === "TypeError" &&
-        b.some(function (t) {
+        C.some(function (t) {
           return e.message.includes(t);
         })
       );
     }
     function W(e) {
-      return e.message.includes(C);
+      return e.message.includes(y);
     }
     function q(e) {
       var t, n;
@@ -231,12 +234,12 @@ __d(
         r.length > 0 &&
         r.every(function (e) {
           var t = e.code;
-          return y.has(t);
+          return h.has(t);
         })
       );
     }
     function U() {
-      if (!(L != null || !o("WAWebCanonicalGating").isCanonicalEnabled())) {
+      if (!(R != null || !o("WAWebCanonicalGating").isCanonicalEnabled())) {
         o("WALogger").LOG(
           m ||
             (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -246,9 +249,9 @@ __d(
         var e = o("WAWebCanonicalUtils")
           .waitForCanonicalPresent()
           .then(function () {
-            L === e && ((L = null), D({ bypassCooldown: !0 }));
+            R === e && ((R = null), D({ force: !0 }));
           });
-        L = e;
+        R = e;
       }
     }
     async function V(e) {
@@ -331,20 +334,10 @@ __d(
         });
     }
     function z() {
-      var e = o("WAWebUserPrefsOrgs").getOrgListFetchedTs();
-      if (e == null) return !1;
-      var t = Date.now() - e;
-      return (
-        t >= 0 &&
-        t <
-          o("WAWebABProps").getABPropConfigValue(
-            "whatsapp_orgs_fetch_cooldown_secs",
-          ) *
-            g
-      );
+      return L && o("WAWebUserPrefsOrgs").getOrgListFetchedTs() != null;
     }
     function j(e) {
-      ((v = babelHelpers.extends({}, v, e)),
+      ((b = babelHelpers.extends({}, b, e)),
         I.forEach(function (e) {
           return e();
         }));

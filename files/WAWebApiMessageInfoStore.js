@@ -110,9 +110,22 @@ __d(
       }
       var g = ((n = _) == null ? void 0 : n.hasAdditionalRetryTargets) === !0;
       if (_) {
-        if (_.deviceNotDelivered.includes(m))
+        if (_.deviceNotDelivered.includes(m)) {
+          var h,
+            y,
+            C = {
+              hasAdditionalRetryTargets: g,
+              retryEligibility: p.ELIGIBLE,
+              primaryWithoutDelivery:
+                m === o("WAJids").DEFAULT_DEVICE_ID &&
+                _.delivery == null &&
+                ((h = (y = _.deviceDelivered) == null ? void 0 : y.length) !=
+                null
+                  ? h
+                  : 0) === 0,
+            };
           return r != null && a >= r
-            ? { hasAdditionalRetryTargets: g, retryEligibility: p.ELIGIBLE }
+            ? C
             : l.device != null && l.device !== o("WAJids").DEFAULT_DEVICE_ID
               ? (o("WALogger").LOG(
                   s ||
@@ -147,10 +160,8 @@ __d(
                     hasAdditionalRetryTargets: g,
                     retryEligibility: p.INELIGIBLE_CHANGED_IDENTITY,
                   })
-                : {
-                    hasAdditionalRetryTargets: g,
-                    retryEligibility: p.ELIGIBLE,
-                  };
+                : C;
+        }
       } else
         return (
           o("WALogger").LOG(

@@ -38,7 +38,6 @@ __d(
     "WAWebThreadModelResolver",
     "WAWebWid",
     "err",
-    "justknobx",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -49,9 +48,8 @@ __d(
       d,
       m,
       p,
-      _,
-      f = 50,
-      g = (function (t) {
+      _ = 50,
+      f = (function (t) {
         function n() {
           var n;
           return (
@@ -624,20 +622,7 @@ __d(
           }),
           (a.processMultipleMessages = function (t, n, a, i, l, s) {
             var e = this;
-            (s === void 0 && (s = !0),
-              t != null &&
-                t.isRegularUser() &&
-                !y() &&
-                o("WALogger")
-                  .LOG(
-                    _ ||
-                      (_ = babelHelpers.taggedTemplateLiteralLoose([
-                        "processMultipleMessages. processMessageOrigin: ",
-                        "",
-                      ])),
-                    i,
-                  )
-                  .tags("missing-lid"));
+            s === void 0 && (s = !0);
             var u = function () {
               return o(
                 "WAWebProcessMultipleMsgsAction",
@@ -693,16 +678,9 @@ __d(
           n
         );
       })(o("WAWebBaseCollection").BaseCollection);
-    g.model = o("WAWebMsgModel").Msg;
-    var h = new g();
-    function y() {
-      try {
-        return r("justknobx")._("8692");
-      } catch (e) {
-        return !1;
-      }
-    }
-    ((l.MEDIA_QUERY_LIMIT = f), (l.MsgCollection = h));
+    f.model = o("WAWebMsgModel").Msg;
+    var g = new f();
+    ((l.MEDIA_QUERY_LIMIT = _), (l.MsgCollection = g));
   },
   98,
 );

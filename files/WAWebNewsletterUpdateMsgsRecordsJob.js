@@ -7,89 +7,184 @@ __d(
     "WAWebDBMessageUtils",
     "WAWebFrontendMsgGetters",
     "WAWebMessageProcessorCache",
+    "WAWebModelStorageUtils",
     "WAWebMsgDataFromModel",
     "WAWebMsgGetters",
+    "WAWebMsgType",
+    "WAWebNewsletterDBRevokedQuotes",
     "WAWebNewsletterDBUtils",
+    "WAWebNewsletterGatingUtils",
     "WAWebOrchestratorNonPersistedJob",
     "WAWebSchemaMessage",
     "getErrorSafe",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u;
-    function c(e) {
-      return d(e).waitUntilCompleted();
-    }
+    var e, s, u, c;
     function d(e) {
+      return m(e).waitUntilCompleted();
+    }
+    function m(e) {
       return o("WAWebOrchestratorNonPersistedJob").createNonPersistedJob(
         "addNewsletterMsgsRecords",
         function () {
           return e.length === 0
             ? Promise.resolve()
-            : f(e).then(function (e) {
-                return o(
+            : C(e).then(async function (e) {
+                var t = await p(e),
+                  n = t.newRevokes,
+                  r = t.storedKeys;
+                (await o(
                   "WAWebMessageProcessorCache",
                 ).messageProcessorCache.addMessages(
                   e.map(function (e) {
                     return { msg: e };
                   }),
                   !0,
-                );
+                ),
+                  o(
+                    "WAWebNewsletterDBRevokedQuotes",
+                  ).scheduleStoredNewsletterQuoteRepair(n),
+                  o(
+                    "WAWebNewsletterDBRevokedQuotes",
+                  ).scheduleParkedHistoryRepairRecheck(r));
               });
         },
         { priority: o("WAJobOrchestratorTypes").JobPriority.UI_ACTION },
       );
     }
-    function m(t) {
+    async function p(t) {
+      var n = t.filter(function (e) {
+        return e.kind === o("WAWebMsgType").MsgKind.RevokedMessage;
+      });
+      if (
+        n.length === 0 ||
+        !o(
+          "WAWebNewsletterGatingUtils",
+        ).isNewsletterReceivingAdminRepliesEnabled()
+      )
+        return { newRevokes: [], storedKeys: [] };
+      try {
+        var a = await o("WAWebSchemaMessage")
+          .getMessageTable()
+          .bulkGet(
+            n.map(function (e) {
+              return e.id.toString();
+            }),
+            !1,
+          );
+        return {
+          newRevokes: n.flatMap(function (e, t) {
+            var n,
+              r = e.id,
+              i = e.serverId;
+            return ((n = a[t]) == null ? void 0 : n.type) ===
+              o("WAWebMsgType").MSG_TYPE.REVOKED
+              ? []
+              : [{ key: r, serverId: i }];
+          }),
+          storedKeys: n.flatMap(function (e, t) {
+            var n,
+              r = e.id;
+            return ((n = a[t]) == null ? void 0 : n.type) ===
+              o("WAWebMsgType").MSG_TYPE.REVOKED
+              ? [r]
+              : [];
+          }),
+        };
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[newsletter] could not check existing history tombstones",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("newsletter-history-tombstone-check-failed"),
+          {
+            newRevokes: n.map(function (e) {
+              var t = e.id,
+                n = e.serverId;
+              return { key: t, serverId: n };
+            }),
+            storedKeys: [],
+          }
+        );
+      }
+    }
+    function _(e) {
       return o("WAWebOrchestratorNonPersistedJob")
         .createNonPersistedJob(
           "updateNewsletterMsgRecord",
           async function () {
-            if (!o("WAWebMsgGetters").getIsNewsletterMsg(t)) {
+            if (!o("WAWebMsgGetters").getIsNewsletterMsg(e)) {
               o("WALogger").ERROR(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[updateNewsletterMsgRecord] Called on a non-newsletter msg",
                   ])),
               );
               return;
             }
-            if (
-              (await o("WAWebSchemaMessage")
-                .getMessageTable()
-                .get(t.id.toString())) == null
-            ) {
-              o("WALogger").WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "[updateNewsletterMsgRecord] Msg not found, skipping",
-                  ])),
-              );
-              return;
-            }
-            var n = t.serverId,
-              r = o("WAWebFrontendMsgGetters").getChat(t),
-              a = _(o("WAWebMsgDataFromModel").msgDataFromMsgModel(t)),
-              i = o("WAWebDBMessageSerialization").dbRowFromMessage(a),
-              l = o("WAWebDBMessageUtils").getPrefixForInternalId({
-                isGroupStatus: a.isGroupStatus,
-                isNewsletterStatus: a.isNewsletterStatus,
-              });
-            (n != null &&
-              (i.internalId = o("WAWebDBMessageUtils").craftInternalId({
-                chatId: r.id.toJid(),
-                inChatMsgId: n,
-                internalIdPrefix: l,
-              })),
-              await o("WAWebSchemaMessage")
-                .getMessageTable()
-                .merge(t.id.toString(), i));
+            await f(e);
           },
           { priority: o("WAJobOrchestratorTypes").JobPriority.UI_ACTION },
         )
         .waitUntilCompleted();
     }
-    function p(e) {
+    async function f(e) {
+      var t = e.id.toString(),
+        n = e.serverId,
+        r = y(o("WAWebMsgDataFromModel").msgDataFromMsgModel(e)),
+        a =
+          n == null
+            ? void 0
+            : o("WAWebDBMessageUtils").craftInternalId({
+                chatId: o("WAWebFrontendMsgGetters").getChat(e).id.toJid(),
+                inChatMsgId: n,
+                internalIdPrefix: o(
+                  "WAWebDBMessageUtils",
+                ).getPrefixForInternalId({
+                  isGroupStatus: r.isGroupStatus,
+                  isNewsletterStatus: r.isNewsletterStatus,
+                }),
+              });
+      await o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["message"],
+          async function (e) {
+            var n = e[0],
+              i = await n.get(t);
+            if (i == null) {
+              o("WALogger").WARN(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[updateNewsletterMsgRecord] Msg not found, skipping",
+                  ])),
+              );
+              return;
+            }
+            var l = g(r, i),
+              s = o("WAWebDBMessageSerialization").dbRowFromMessage(l);
+            (a != null && (s.internalId = a), await n.merge(t, s));
+          },
+          "updateNewsletterMsgRecord",
+        );
+    }
+    function g(e, t) {
+      var n;
+      return ((n = t.quotedMsg) == null ? void 0 : n.type) !==
+        o("WAWebMsgType").MSG_TYPE.REVOKED
+        ? e
+        : babelHelpers.extends({}, e, {
+            quotedMsg: o("WAWebDBMessageSerialization").messageFromDbRow(t)
+              .quotedMsg,
+          });
+    }
+    function h(e) {
       return o("WAWebOrchestratorNonPersistedJob")
         .createNonPersistedJob(
           "getNewsletterMsgAckValues",
@@ -104,10 +199,10 @@ __d(
         )
         .waitUntilCompleted();
     }
-    function _(e) {
+    function y(e) {
       return (delete e.serverId, delete e.rowId, delete e.messageRangeIndex, e);
     }
-    async function f(e) {
+    async function C(e) {
       if (!r("justknobx")._("8912")) return e;
       var t = await o("WAWebNewsletterDBUtils")
         .getGuestNewsletterJids(
@@ -119,8 +214,8 @@ __d(
           return (
             o("WALogger")
               .WARN(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
                     "markGuestChannelPostsRead: newsletter membership lookup failed",
                   ])),
               )
@@ -134,10 +229,10 @@ __d(
           : e;
       });
     }
-    ((l.addNewsletterMsgsRecords = c),
-      (l.addNewsletterMsgsRecordsJob = d),
-      (l.updateNewsletterMsgRecord = m),
-      (l.getNewsletterMsgAckValues = p));
+    ((l.addNewsletterMsgsRecords = d),
+      (l.addNewsletterMsgsRecordsJob = m),
+      (l.updateNewsletterMsgRecord = _),
+      (l.getNewsletterMsgAckValues = h));
   },
   98,
 );

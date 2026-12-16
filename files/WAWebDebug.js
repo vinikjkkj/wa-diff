@@ -355,17 +355,11 @@ __d(
       );
     }
     function I(e) {
-      return (
-        r("vulture")("xtkbWLMD3ZZZYDKUBe6nbfCujRs="),
-        o("WAWebUserPrefsMultiDeviceDebug").setDebugEnableOfflineMock(e)
-      );
+      return o("WAWebUserPrefsMultiDeviceDebug").setDebugEnableOfflineMock(e);
     }
     I.doc = "Enable/disable offline simulator.";
     function T(e) {
-      return (
-        r("vulture")("YIWTIZBDzzu_qWjP9KTd9wQ77Rk="),
-        o("WAWebUserPrefsMultiDeviceDebug").setDebugOfflineMockTraffic(e)
-      );
+      return o("WAWebUserPrefsMultiDeviceDebug").setDebugOfflineMockTraffic(e);
     }
     T.doc = "Override incoming mock traffic (traffic.js).";
     function D() {

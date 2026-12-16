@@ -530,7 +530,8 @@ __d(
                 ? n
                 : "",
           verifyTrackableLink:
-            d == null && o("WAWebMsgGetters").getIsMarketingMessage(c),
+            d == null &&
+            o("WAWebMsgGetters").isBizSourceFromMarketingMessage(c.bizSource),
           onOkClick: function () {
             (d == null || d.logSignupStarted(), P(i, c));
             var e = c.unsafe();
@@ -838,7 +839,7 @@ __d(
     }
     function P(e, t) {
       var n;
-      o("WAWebMsgGetters").getIsMarketingMessage(t) &&
+      o("WAWebMsgGetters").isBizSourceFromMarketingMessage(t.bizSource) &&
         new (o(
           "WAWebSmbPaidMessagesButtonLoggerWamEvent",
         ).SmbPaidMessagesButtonLoggerWamEvent)({

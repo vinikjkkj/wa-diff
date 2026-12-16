@@ -19,6 +19,7 @@ __d(
     "WAWebMessageQueueTimeout",
     "WAWebMsgType",
     "WAWebNewsletterCommonGatingUtils",
+    "WAWebNewsletterDBRevokedQuotes",
     "WAWebNewsletterMsgParser",
     "WAWebNewsletterMsgProcessor",
     "WAWebOfflineHandler",
@@ -103,7 +104,10 @@ __d(
                           msgProcessStartTsMillis: t,
                           serverAddressingMode: null,
                           localAddressingMode: null,
-                        }));
+                        }),
+                        o(
+                          "WAWebNewsletterDBRevokedQuotes",
+                        ).repairQuotesAfterNewsletterMessageStored(s));
                     })
                     .catch(function (t) {
                       o("WALogger")

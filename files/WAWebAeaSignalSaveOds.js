@@ -170,6 +170,12 @@ __d(
           );
           break e;
         }
+        if (e === "identity_lookup") {
+          r("WAWebODS").incr(
+            "web.aea.signal_save.field_only.identity_lookup.persisted",
+          );
+          break e;
+        }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
@@ -191,6 +197,12 @@ __d(
         if (e === "backfill") {
           r("WAWebODS").incr(
             "web.aea.signal_save.field_only.backfill.not_saved",
+          );
+          break e;
+        }
+        if (e === "identity_lookup") {
+          r("WAWebODS").incr(
+            "web.aea.signal_save.field_only.identity_lookup.not_saved",
           );
           break e;
         }

@@ -7,6 +7,7 @@ __d(
     "WAWebContactsAndGroupsMyGroups",
     "WAWebContactsAndGroupsSenderName",
     "WAWebContactsAndGroupsShownText",
+    "WAWebContactsAndGroupsTypoSearch",
     "WAWebFrontendChatGetters",
     "WAWebGroupAdminGroupSort",
     "WAWebUserUtils",
@@ -18,39 +19,44 @@ __d(
         r = t.query,
         a = t.recentRanks,
         i = t.sort,
-        l = o("WAWebContactsAndGroupsMyGroups").createGroupSearch(r),
-        s = e.filter(function (e) {
-          return y(e, n) && l(e);
-        });
+        l = o("WAWebContactsAndGroupsTypoSearch").filterWithTypoFallback(
+          e,
+          r,
+          function (e) {
+            return y(e, n);
+          },
+          o("WAWebContactsAndGroupsMyGroups").createGroupSearch(r),
+          o("WAWebContactsAndGroupsTypoSearch").matchesChatWithTypos,
+        );
       return i === "recent"
-        ? d(o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "recent"), a)
+        ? d(o("WAWebGroupAdminGroupSort").sortAdminGroups(l, "recent"), a)
         : i === "recentAscending"
           ? m(
-              d(o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "recent"), a),
+              d(o("WAWebGroupAdminGroupSort").sortAdminGroups(l, "recent"), a),
               a,
             )
           : i === "name"
-            ? o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "name")
+            ? o("WAWebGroupAdminGroupSort").sortAdminGroups(l, "name")
             : i === "nameDescending"
               ? o("WAWebGroupAdminGroupSort")
-                  .sortAdminGroups(s, "name")
+                  .sortAdminGroups(l, "name")
                   .reverse()
               : i === "members"
-                ? I(s, !1)
+                ? I(l, !1)
                 : i === "membersAscending"
-                  ? I(s, !0)
+                  ? I(l, !0)
                   : i === "newest"
-                    ? g(s, !1)
+                    ? g(l, !1)
                     : i === "newestAscending"
-                      ? g(s, !0)
+                      ? g(l, !0)
                       : i === "role"
-                        ? L(s, !1)
+                        ? L(l, !1)
                         : i === "roleAscending"
-                          ? L(s, !0)
+                          ? L(l, !0)
                           : i === "addedBy"
-                            ? E(s, !1)
+                            ? E(l, !1)
                             : i === "addedByDescending"
-                              ? E(s, !0)
+                              ? E(l, !0)
                               : (function () {
                                   throw Error(
                                     "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +

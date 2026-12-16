@@ -24,7 +24,7 @@ __d(
     ((l.startFileDropLatchAndDrawerFreeze = o(
       "WAWebFileDropRecipientLatch",
     ).startFileDropLatchAndDrawerFreeze),
-      (l.renderConversationPanelFileDrop = u),
+      (l.renderConversationPanelFileDropTarget = u),
       (l.decideConversationFileDrop = c));
   },
   98,

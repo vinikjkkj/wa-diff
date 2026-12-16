@@ -5,6 +5,7 @@ __d(
     "WAWebDBProcessEditProtocolMsgs",
     "WAWebModelStorageUtils",
     "WAWebMsgType",
+    "WAWebNewsletterDBRevokedQuotes",
     "WAWebNewsletterMapMsgAndAddOns",
     "WAWebNewsletterMsgEditUtils",
     "WAWebNewsletterPollsUtils",
@@ -86,7 +87,16 @@ __d(
                 return t.toString();
               }),
             ),
-          await o("WAWebStoreMsgs").storeMsgs(_));
+          await o("WAWebStoreMsgs").storeMsgs(_),
+          o(
+            "WAWebNewsletterDBRevokedQuotes",
+          ).scheduleStoredNewsletterQuoteRepair(
+            _.map(function (e) {
+              var t = e.id,
+                n = e.serverId;
+              return { key: t, serverId: n };
+            }),
+          ));
       }
       n.length > 0 &&
         (await o("WAWebModelStorageUtils")
@@ -147,8 +157,8 @@ __d(
           forwardsCounts: new Map(),
         }));
     }
-    function u(e, t, n) {
-      return e.reduce(
+    async function u(e, t, n) {
+      var r = await e.reduce(
         async function (e, r) {
           var a = await e,
             i = await o("WAWebNewsletterMapMsgAndAddOns").mapMsgAndAddOns(
@@ -193,6 +203,11 @@ __d(
           forwardsCounts: new Map(),
         }),
       );
+      return babelHelpers.extends({}, r, {
+        msgs: await o(
+          "WAWebNewsletterDBRevokedQuotes",
+        ).replaceRevokedNewsletterQuotes(r.msgs),
+      });
     }
     ((l.updateAddOnDbRecords = e),
       (l.persistNewsletterStatusInteractions = s),

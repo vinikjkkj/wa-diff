@@ -3,9 +3,9 @@ __d(
   [
     "WAWebBizAiAgentStatusUtils",
     "WAWebChatAssignmentUtils",
+    "WAWebChatlistWDSRowsGate",
     "WAWebFeatureFlagCollection",
     "WAWebFeatureFlagName",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -23,7 +23,9 @@ __d(
         t.hasTertiary,
         t.showChatAssignmentIcon,
       ];
-      return n.some(Boolean) ? !1 : r("gkx")("22829");
+      return n.some(Boolean)
+        ? !1
+        : o("WAWebChatlistWDSRowsGate").isChatlistWDSRowsEnabled();
     }
     function u(e, t) {
       return s({

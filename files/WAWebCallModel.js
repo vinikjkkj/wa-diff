@@ -449,7 +449,11 @@ __d(
                   o("WAWebVoipEventConstants").VoipCallModelEvents
                     .REACTION_STATES,
                 ),
-              ));
+              ),
+              this.trigger("participantReactionDisplayed", {
+                participantJid: t,
+                reaction: n,
+              }));
           }),
           (a.clearReactionForParticipant = function (t) {
             var e = t.toString();

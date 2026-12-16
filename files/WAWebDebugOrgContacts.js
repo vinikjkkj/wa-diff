@@ -141,7 +141,7 @@ __d(
       "Restore contacts and memberships changed by populateOrgContactsForPhoneNumberFallback.";
     async function p(e) {
       var t = await o("WAWebOrgRefreshListAction").refreshOrgList({
-        bypassCooldown: !0,
+        force: !0,
       });
       if (t.status === "failed") throw t.error;
       var n =

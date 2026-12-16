@@ -15,6 +15,7 @@ __d(
     "WAWebFileUtils",
     "WAWebHDMediaUtils",
     "WAWebHeifFileType",
+    "WAWebImageGeometry",
     "WAWebMediaDataUtils",
     "WAWebMediaEditorData",
     "WAWebMediaFileErrors",
@@ -36,6 +37,7 @@ __d(
     "WAWebStickerConstants",
     "WAWebSystemProvenanceGating",
     "err",
+    "gkx",
     "isNonZeroNumber",
     "justknobx",
   ],
@@ -148,22 +150,18 @@ __d(
             (e.hasSetFromPrefs = o("WAWebBaseModel").prop(!1)),
             (e.$AttachMediaImpl$p_24 = r("WAMemoizeConcurrent")(
               function () {
-                return "hd-eligible";
+                return "original-photo-size";
               },
               async function (e) {
-                var t = await e.attachmentPromise,
-                  n = t.file,
-                  r = window.URL.createObjectURL(n);
+                var t = e.file,
+                  n = window.URL.createObjectURL(t);
                 try {
-                  var a = await o("WAWebMediaLoad").loadImage(r);
-                  return o("WAWebHDMediaUtils").isHdPhoto(
-                    a.naturalHeight,
-                    a.naturalWidth,
-                  );
+                  var r = await o("WAWebMediaLoad").loadImage(n);
+                  return { height: r.naturalHeight, width: r.naturalWidth };
                 } finally {
                   o("WAWebABProps").getABPropConfigValue(
                     "web_memlab_fixes_5",
-                  ) && window.URL.revokeObjectURL(r);
+                  ) && window.URL.revokeObjectURL(n);
                 }
               },
             )),
@@ -406,31 +404,47 @@ __d(
               : this.supportedTypes.has(t);
           }),
           (a.$AttachMediaImpl$p_23 = async function (t) {
-            this.metadataByQuality = new Map(
-              o("WAWebPREGatingUtils").isPREMediaUploadCacheEnabled()
-                ? [
-                    [
-                      this.quality,
-                      await o("WAWebMediaDataUtils").getImageMetadata(t, {
-                        maxDimension: this.$AttachMediaImpl$p_21(this.quality),
-                      }),
-                    ],
-                  ]
-                : [
-                    [
-                      y.Standard,
-                      await o("WAWebMediaDataUtils").getImageMetadata(t, {
-                        maxDimension: this.$AttachMediaImpl$p_21(y.Standard),
-                      }),
-                    ],
-                    [
-                      y.HD,
-                      await o("WAWebMediaDataUtils").getImageMetadata(t, {
-                        maxDimension: this.$AttachMediaImpl$p_21(y.HD),
-                      }),
-                    ],
-                  ],
-            );
+            var e = await this.$AttachMediaImpl$p_24({
+                file: t,
+                signal: new AbortController().signal,
+              }),
+              n = e.height,
+              r = e.width;
+            ((this.hdEligible = o("WAWebHDMediaUtils").isHdPhoto(n, r)),
+              this.hdEligible &&
+                (await this.$AttachMediaImpl$p_25(t, { height: n, width: r })));
+          }),
+          (a.$AttachMediaImpl$p_25 = async function (t, n) {
+            var e = this,
+              a = n.height,
+              i = n.width,
+              l = o("WAWebPREGatingUtils").isPREMediaUploadCacheEnabled(),
+              s =
+                r("gkx")("30856") &&
+                o("WAWebABProps").getABPropConfigValue(
+                  "web_sticky_hd_photo_setting_enabled",
+                  { suppressExposure: !0 },
+                ),
+              u = async function (r) {
+                var n = e.$AttachMediaImpl$p_21(r);
+                if (!s) {
+                  var l = await o("WAWebMediaDataUtils").getImageMetadata(t, {
+                      maxDimension: n,
+                    }),
+                    u = l.height,
+                    c = l.size,
+                    d = l.width;
+                  return { height: u, width: d, size: c };
+                }
+                var m = o("WAWebImageGeometry").boundHeightWidth(a, i, n);
+                return {
+                  height: Math.trunc(m.height),
+                  width: Math.trunc(m.width),
+                };
+              },
+              c = l ? this.quality : y.Standard,
+              d = new Map([[c, await u(c)]]);
+            (l || d.set(y.HD, await u(y.HD)), (this.metadataByQuality = d));
           }),
           (a.$AttachMediaImpl$p_12 = function (t) {
             var e = this,
@@ -560,12 +574,7 @@ __d(
                   C.type === o("WAWebMsgType").MSG_TYPE.IMAGE &&
                     ((S.preview = v),
                     (e.originalAttachment = t),
-                    C.isGif ||
-                      ((e.hdEligible = await e.$AttachMediaImpl$p_24({
-                        attachmentPromise: t,
-                        signal: new AbortController().signal,
-                      })),
-                      e.hdEligible && (await e.$AttachMediaImpl$p_23(u)))),
+                    C.isGif || (await e.$AttachMediaImpl$p_23(u))),
                   C.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
                     b &&
                     ((S.fullPreview = b.url),
@@ -663,12 +672,12 @@ __d(
                       n.addEvenWhilePreparing !== !0)
                   ? Promise.reject(r("err")("Media still processing"))
                   : (this.startProvenanceDetection(e, n),
-                    this.$AttachMediaImpl$p_25(n),
+                    this.$AttachMediaImpl$p_26(n),
                     (n.fileOrigin = this.fileOrigin),
-                    this.$AttachMediaImpl$p_26({ chat: e, options: n }))
+                    this.$AttachMediaImpl$p_27({ chat: e, options: n }))
               : Promise.reject(r("err")("MediaPrep not available"));
           }),
-          (a.$AttachMediaImpl$p_25 = function (t) {
+          (a.$AttachMediaImpl$p_26 = function (t) {
             if (
               t.provenanceDetectionPromise != null &&
               o("WAWebAttachMediaGetters").getPreviewable(this) === !0 &&
@@ -689,7 +698,7 @@ __d(
               type: this.type,
             });
           }),
-          (a.$AttachMediaImpl$p_26 = function (t) {
+          (a.$AttachMediaImpl$p_27 = function (t) {
             var e = t.chat,
               n = t.options;
             if (n.addEvenWhilePreparing !== !0)

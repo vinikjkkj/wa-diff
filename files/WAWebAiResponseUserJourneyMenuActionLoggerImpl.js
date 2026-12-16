@@ -13,7 +13,7 @@ __d(
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
       ).aiResponseUserJourneyFrontendLogger.logAction({
-        actionType: d(t),
+        actionType: m(t),
         response: n,
       });
     }
@@ -23,7 +23,7 @@ __d(
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
       ).aiResponseUserJourneyFrontendLogger.logActions({
-        actionType: d(t),
+        actionType: m(t),
         responses: n,
       });
     }
@@ -37,13 +37,23 @@ __d(
         responses: n,
       });
     }
-    async function c(t) {
+    async function c(e) {
+      var t = e.responses;
+      await o(
+        "WAWebAiResponseUserJourneyFrontendLogger",
+      ).aiResponseUserJourneyFrontendLogger.logActions({
+        actionType: o("WAWebWamEnumAiResponseActionTypes")
+          .AI_RESPONSE_ACTION_TYPES.REPLY_SUCCESS,
+        responses: t,
+      });
+    }
+    async function d(t) {
       var n = t.emoji,
         r = t.response;
       n !== o("WAWebReactionsBEUtils").REVOKED_REACTION_TEXT &&
         (await e({ action: "react", response: r }));
     }
-    function d(e) {
+    function m(e) {
       return e === "askMetaAi"
         ? o("WAWebWamEnumAiResponseActionTypes").AI_RESPONSE_ACTION_TYPES
             .TAP_ASK_META_AI
@@ -81,7 +91,8 @@ __d(
     ((l.logAiResponseMenuAction = e),
       (l.logAiResponseMenuActions = s),
       (l.logAiResponseForwardSuccess = u),
-      (l.logAiResponseReaction = c));
+      (l.logAiResponseReplySuccess = c),
+      (l.logAiResponseReaction = d));
   },
   98,
 );

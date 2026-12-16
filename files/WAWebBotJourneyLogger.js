@@ -239,6 +239,23 @@ __d(
               ),
             );
           }),
+          (n.logComposerTap = function (t) {
+            var e = t.botPersonaId,
+              n = t.chatId,
+              r = t.entryPoint;
+            this.log(
+              babelHelpers.extends(
+                {
+                  actionType: o("WAWebWamEnumChatFilterActionTypes")
+                    .CHAT_FILTER_ACTION_TYPES.COMPOSER_TAP,
+                  chatId: n,
+                  entryPoint: r != null ? r : void 0,
+                  eventTsMs: Date.now(),
+                },
+                p(n, e, "bot_journey"),
+              ),
+            );
+          }),
           (n.logTosView = function (t) {
             this.log({
               actionType: o("WAWebWamEnumChatFilterActionTypes")

@@ -125,12 +125,12 @@ __d(
             : null;
       return (o == null
         ? void 0
-        : o.is_ctwa_purchase_optimization_goal_eligible_with_group2_one_plus) ===
+        : o.is_ctwa_purchase_optimization_goal_eligible_with_group2_one_plus) !==
         !0
-        ? t
-          ? r("qex")._("2010") === !0
-          : r("qex")._("2043") === !0
-        : !1;
+        ? !1
+        : t
+          ? r("gkx")("10069")
+          : r("gkx")("15248");
     }
     function c(e, t) {
       var n,

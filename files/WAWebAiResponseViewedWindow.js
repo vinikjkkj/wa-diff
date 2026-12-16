@@ -5,49 +5,56 @@ __d(
     "WAExponentialBackoff",
     "WALogger",
     "WATimeUtils",
+    "WAWebWamEnumAiResponseViewedMomentType",
     "err",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = 1e3,
-      c = 3,
-      d = r("JSResourceForInteraction")("WAWebAiResponseViewedLogger").__setRef(
+      u,
+      c = 1e3,
+      d = 3,
+      m = r("JSResourceForInteraction")("WAWebAiResponseViewedLogger").__setRef(
         "WAWebAiResponseViewedWindow",
       );
-    function m(e) {
+    function p(e) {
       return { responseId: e, complete: !1, exhausted: !1, run: null };
     }
-    function p(e) {
+    function _(e) {
       return e.run == null && !e.complete && !e.exhausted;
     }
-    function _(e) {
+    function f(e) {
       var t;
       ((t = e.run) == null || t.controller.abort(),
         (e.run = null),
         (e.exhausted = !1));
     }
-    function f(t) {
+    function g(t) {
       var n = t.canAttempt,
         a = t.isViewable,
-        i = t.msg,
-        l = t.state,
-        d = new AbortController(),
-        m = {
-          attempting: !1,
-          controller: d,
-          visibleTime: o("WATimeUtils").unixTimeMs(),
-        };
-      l.run = m;
-      var p = !1,
-        _ = function () {
-          return !d.signal.aborted && a();
+        i = t.moment,
+        l =
+          i === void 0
+            ? o("WAWebWamEnumAiResponseViewedMomentType")
+                .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED
+            : i,
+        u = t.msg,
+        m = t.onComplete,
+        p = t.state,
+        _ = t.visibleTime,
+        f = _ === void 0 ? o("WATimeUtils").unixTimeMs() : _,
+        g = new AbortController(),
+        b = { attempting: !1, controller: g, visibleTime: f };
+      p.run = b;
+      var v = !1,
+        S = function () {
+          return !g.signal.aborted && a();
         },
-        f = function (n) {
-          !p &&
-            !d.signal.aborted &&
-            ((p = !0),
+        R = function (n) {
+          !v &&
+            !g.signal.aborted &&
+            ((v = !0),
             o("WALogger")
               .WARN(
                 e ||
@@ -61,26 +68,31 @@ __d(
       o("WAExponentialBackoff")
         .exponentialBackoff(
           {
-            minTimeout: u,
-            retries: c,
-            signal: d.signal,
+            minTimeout: c,
+            retries: d,
+            signal: g.signal,
             timeoutIncludesTaskDuration: !1,
           },
           async function (e) {
             try {
-              if (!(await n(d.signal))) return "ended";
+              if (!(await n(g.signal))) return "ended";
             } catch (e) {
-              return (f(r("getErrorSafe")(e)), "failed");
+              return (R(r("getErrorSafe")(e)), "failed");
             }
-            m.attempting = !0;
+            b.attempting = !0;
             var t;
             try {
-              t = await h(i, m.visibleTime, _);
+              t = await C({
+                isViewable: S,
+                moment: l,
+                msg: u,
+                visibleTime: b.visibleTime,
+              });
             } catch (t) {
               var o = r("getErrorSafe")(t);
-              return (f(o), a() ? e(o) : "ended");
+              return (R(o), a() ? e(o) : "ended");
             } finally {
-              m.attempting = !1;
+              b.attempting = !1;
             }
             return t !== "retryable"
               ? t
@@ -90,13 +102,13 @@ __d(
           },
         )
         .then(function (e) {
-          return g(l, m, e);
+          h(p, b, e) && e === "complete" && y(m);
         })
         .catch(function (e) {
-          l.run !== m ||
-            d.signal.aborted ||
-            ((l.run = null),
-            (l.exhausted = !0),
+          p.run !== b ||
+            g.signal.aborted ||
+            ((p.run = null),
+            (p.exhausted = !0),
             o("WALogger")
               .WARN(
                 s ||
@@ -108,21 +120,38 @@ __d(
               .sendLogs("ai-response-viewed-hook-retries-exhausted"));
         });
     }
-    function g(e, t, n) {
-      e.run === t &&
-        ((e.run = null),
-        (e.complete = n === "complete" || n === "ineligible"),
-        (e.exhausted = n === "failed"));
+    function h(e, t, n) {
+      return e.run !== t
+        ? !1
+        : ((e.run = null),
+          (e.complete = n === "complete" || n === "ineligible"),
+          (e.exhausted = n === "failed"),
+          e.complete);
     }
-    async function h(e, t, n) {
-      var r = await d.load(),
-        o = r.aiResponseViewedLogger;
-      return o.logResponseViewed({ msg: e, visibleTime: t, isViewable: n });
+    function y(e) {
+      try {
+        e == null || e();
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[ai response viewed] completion callback failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .sendLogs("ai-response-viewed-hook-completion-failed");
+      }
     }
-    ((l.createViewWindowState = m),
-      (l.canStartViewWindow = p),
-      (l.endViewWindow = _),
-      (l.startViewWindow = f));
+    async function C(e) {
+      var t = await m.load(),
+        n = t.aiResponseViewedLogger;
+      return n.logResponseViewed(e);
+    }
+    ((l.createViewWindowState = p),
+      (l.canStartViewWindow = _),
+      (l.endViewWindow = f),
+      (l.startViewWindow = g));
   },
   98,
 );

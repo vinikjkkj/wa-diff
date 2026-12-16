@@ -42,7 +42,7 @@ __d(
         var a = o("WAWebAeaOfflineResumeTiming").startAeaOfflineTimer(n);
         try {
           var i,
-            l = await b(t),
+            l = await v(t),
             u = l.stored,
             c = u.accountState,
             d = u.identityKey,
@@ -55,8 +55,8 @@ __d(
             return;
           var p = await o("WAWebSignalProtocolStore")
               .getPersistSignalProtocolStore()
-              .getIdentityWithRowId(N(t)),
-            _ = P();
+              .getIdentityWithRowId(w(t)),
+            _ = M();
           (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
             o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS
               .AEA_IDENTITY_CHANGE_BASELINES,
@@ -64,7 +64,7 @@ __d(
               {},
               _,
               ((i = {}),
-              (i[N(t)] = {
+              (i[w(t)] = {
                 identityKey: d,
                 accountState: m,
                 rowId: p == null ? void 0 : p.rowId,
@@ -101,14 +101,15 @@ __d(
         }
       }
     }
-    var C = new WeakMap();
-    async function b(e, t) {
+    var C = new WeakMap(),
+      b = new WeakMap();
+    async function v(e, t) {
       var n = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(e),
-        r = D(e);
+        r = x(e);
       return r == null
         ? { stored: n, baseline: null }
-        : S(t, n, r)
-          ? (await R(e, r))
+        : R(t, n, r)
+          ? (await L(e, r))
             ? { stored: r, baseline: null }
             : (o("WALogger").LOG(
                 u ||
@@ -118,36 +119,33 @@ __d(
                   ])),
                 e.toLogString(),
               ),
-              b(e))
-          : v(e, n, r);
+              v(e))
+          : S(e, n, r);
     }
-    async function v(e, t, n) {
-      if (t.identityKey == null) return { stored: t, baseline: n };
-      var a = t.identityKey === n.identityKey,
-        i = a && t.rawAccountState == null;
+    async function S(e, t, n) {
+      var a = t.identityKey;
+      if (a == null) return { stored: t, baseline: n };
+      var i = w(e),
+        l = a === n.identityKey,
+        s = l && t.rawAccountState == null;
       try {
-        var l = "superseded";
-        if (i) {
-          var s = await o(
+        var u = "superseded";
+        if (s) {
+          var m = await o(
               "WAWebAeaAccountStateStore",
-            ).compareAndSetAeaAccountState(
-              e,
-              t.identityKey,
-              null,
-              n.accountState,
-            ),
-            u = s.applied;
-          l = u ? "restored" : "superseded";
+            ).compareAndSetAeaAccountState(e, a, null, n.accountState),
+            p = m.applied;
+          u = p ? "restored" : "superseded";
         }
         return (
-          a && (await $(e)),
+          l && (await N(i, n)),
           o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds(
             "baseline_restore",
           ),
           await o("WAWebSignalProtocolStore")
             .getPersistSignalProtocolStore()
             .flushBufferToDiskIfNotMemOnlyMode(),
-          await x(e),
+          await P(i, n),
           o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -157,7 +155,7 @@ __d(
                 "",
               ])),
             e.toLogString(),
-            l,
+            u,
             n.accountState,
           ),
           {
@@ -178,15 +176,15 @@ __d(
                   "",
                 ])),
               e.toLogString(),
-              String(i),
+              String(s),
             )
             .catching(r("getErrorSafe")(a))
             .sendLogs("aea-identity-change-baseline-fail"),
-          { stored: t, baseline: i ? n : null }
+          { stored: t, baseline: s ? n : null }
         );
       }
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       return (
         e === n.accountState &&
         t.identityKey === n.identityKey &&
@@ -199,9 +197,9 @@ __d(
           .isPersistingIdentityMetadata()
       );
     }
-    async function R(e, t) {
-      var n = N(e),
-        a = P()[n];
+    async function L(e, t) {
+      var n = w(e),
+        a = M()[n];
       if (
         a == null ||
         a.identityKey !== t.identityKey ||
@@ -209,14 +207,14 @@ __d(
       )
         return !1;
       var i = function () {
-        return P()[n] === a;
+        return M()[n] === a;
       };
       try {
         var l = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore(),
-          s = C.get(a);
+          s = b.get(a);
         if (s != null && (await l.getIdentityWithRowId(n)) === s)
           return i() && l.isPersistingIdentityMetadata();
-        if (!(await L(n, a))) return !1;
+        if (!(await E(n, a))) return !1;
         var u = {
           identityKey: a.identityKey,
           accountEncryptionState: a.accountState,
@@ -226,7 +224,7 @@ __d(
         var c = await l.restoreRetainedIdentityMetadataInCache(n, u, i);
         return c == null || !i()
           ? !1
-          : (C.set(a, c),
+          : (b.set(a, c),
             o("WAWebAeaSignalSaveOds").incrAeaCacheOnlyRestoreOds(),
             o("WALogger").LOG(
               m ||
@@ -254,7 +252,7 @@ __d(
         );
       }
     }
-    async function L(e, t) {
+    async function E(e, t) {
       var n,
         r,
         a,
@@ -288,22 +286,22 @@ __d(
               ? void 0
               : s.value) === t.sentAddonRowId;
     }
-    function E(e) {
+    function k(e) {
       var t;
       return o("WAWebSignalCommonUtils").createSignalAddress(e).toString() ===
-        N(e)
-        ? (t = P()[N(e)]) == null
+        w(e)
+        ? (t = M()[w(e)]) == null
           ? void 0
           : t.identityKey
         : null;
     }
-    function k(e) {
-      return T(N(e));
+    function I(e) {
+      return D(w(e));
     }
-    async function I() {
-      await Promise.all(Object.keys(P()).map(T));
+    async function T() {
+      await Promise.all(Object.keys(M()).map(D));
     }
-    async function T(e) {
+    async function D(e) {
       var t;
       try {
         t = o("WAWebWidFromSignalAddress").widFromSignalAddress(e);
@@ -317,7 +315,7 @@ __d(
           )
           .catching(r("getErrorSafe")(t))
           .sendLogs("aea-identity-change-baseline-fail");
-        var n = P(),
+        var n = M(),
           a = n[e],
           i = babelHelpers.objectWithoutPropertiesLoose(n, [e].map(g));
         await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
@@ -328,7 +326,7 @@ __d(
         return;
       }
       try {
-        await b(t);
+        await v(t);
       } catch (e) {
         o("WALogger")
           .WARN(
@@ -341,56 +339,63 @@ __d(
           .sendLogs("aea-identity-change-baseline-fail");
       }
     }
-    function D(e) {
-      var t = P()[N(e)];
+    function x(e) {
+      var t = M()[w(e)];
       if (t == null) return null;
       var n = o("WAWebAeaAccountState").AeaAccountState.cast(t.accountState);
-      return n == null
-        ? null
-        : {
-            identityKey: t.identityKey,
-            accountState: n,
-            rawAccountState: t.accountState,
-          };
+      if (n == null) return null;
+      var r = {
+        identityKey: t.identityKey,
+        accountState: n,
+        rawAccountState: t.accountState,
+      };
+      return (C.set(r, t), r);
     }
-    async function x(e, t) {
-      var n;
-      t != null &&
-        ((n = P()[N(e)]) == null ? void 0 : n.identityKey) === t &&
-        (await $(e),
-        o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("baseline_clear"),
-        await o("WAWebSignalProtocolStore")
-          .getPersistSignalProtocolStore()
-          .flushBufferToDiskIfNotMemOnlyMode());
-      var r = P(),
-        a = N(e),
-        i = r[a],
-        l = babelHelpers.objectWithoutPropertiesLoose(r, [a].map(g));
-      await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-        o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.AEA_IDENTITY_CHANGE_BASELINES,
-        l,
-      );
+    async function $(e, t, n) {
+      var r = w(e),
+        a = C.get(n);
+      a == null ||
+        M()[r] !== a ||
+        (a.identityKey === t &&
+          (await N(r, n),
+          o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("baseline_clear"),
+          await o("WAWebSignalProtocolStore")
+            .getPersistSignalProtocolStore()
+            .flushBufferToDiskIfNotMemOnlyMode()),
+        await P(r, n));
     }
-    async function $(e) {
-      var t = P()[N(e)];
-      if (t != null) {
-        var n = t.identityKey,
-          r = t.rowId,
-          a = t.sentAddonRowId,
-          i = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore(),
-          l = [N(e)];
-        (r != null &&
-          (await i.updateIdentityRangeAfterEncryption("rowId", r, l, n)),
-          a != null &&
-            (await i.updateIdentityRangeAfterEncryption(
+    async function P(e, t) {
+      var n = M(),
+        r = n[e],
+        a = babelHelpers.objectWithoutPropertiesLoose(n, [e].map(g));
+      r != null &&
+        r === C.get(t) &&
+        (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+          o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS
+            .AEA_IDENTITY_CHANGE_BASELINES,
+          a,
+        ));
+    }
+    async function N(e, t) {
+      var n = C.get(t);
+      if (!(n == null || M()[e] !== n)) {
+        var r = n.identityKey,
+          a = n.rowId,
+          i = n.sentAddonRowId,
+          l = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore(),
+          s = [e];
+        (a != null &&
+          (await l.updateIdentityRangeAfterEncryption("rowId", a, s, r)),
+          i != null &&
+            (await l.updateIdentityRangeAfterEncryption(
               "sentAddonRowId",
-              a,
-              l,
-              n,
+              i,
+              s,
+              r,
             )));
       }
     }
-    function P() {
+    function M() {
       var e;
       return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
         o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.AEA_IDENTITY_CHANGE_BASELINES,
@@ -398,18 +403,18 @@ __d(
         ? e
         : {};
     }
-    function N(e) {
+    function w(e) {
       return o("WAWebSignalCommonUtils")
         .createSignalAddress(o("WAWebWidFactory").asUserWidOrThrow(e))
         .toString();
     }
     ((l.saveAeaIdentityChangeBaseline = y),
-      (l.readAeaStoredAccountAfterIdentityChange = b),
-      (l.readAeaIdentityChangeBaselineKey = E),
-      (l.restoreAeaIdentityChangeBaseline = k),
-      (l.restoreAeaIdentityChangeBaselines = I),
-      (l.readAeaIdentityChangeBaseline = D),
-      (l.clearAeaIdentityChangeBaseline = x));
+      (l.readAeaStoredAccountAfterIdentityChange = v),
+      (l.readAeaIdentityChangeBaselineKey = k),
+      (l.restoreAeaIdentityChangeBaseline = I),
+      (l.restoreAeaIdentityChangeBaselines = T),
+      (l.readAeaIdentityChangeBaseline = x),
+      (l.clearAeaIdentityChangeBaseline = $));
   },
   98,
 );

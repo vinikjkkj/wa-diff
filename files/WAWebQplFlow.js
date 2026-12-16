@@ -60,7 +60,7 @@ __d(
             });
         },
         endCancel: function (t, n, r) {
-          p(4, n, r == null ? void 0 : r.timestamp);
+          p(t != null ? t : 4, n, r == null ? void 0 : r.timestamp);
         },
         endFail: function (t, n, r) {
           if (u) {

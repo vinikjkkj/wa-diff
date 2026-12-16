@@ -162,104 +162,14 @@ __d(
             },
       )(e);
     }
-    function f(e, t) {
-      return t === "OPT_IN"
-        ? e
-        : o("AdsMutators").chain(
-            r(
-              "AdsAdgroupRecordAccessors",
-            ).creative.creative_sourcing_spec.website_media_spec.media.set(
-              r("immutable").List(),
-            ),
-            r(
-              "AdsAdgroupRecordAccessors",
-            ).creative.creative_sourcing_spec.website_media_spec.image_clusters.set(
-              r("immutable").List(),
-            ),
-          )(e);
-    }
-    function g(e) {
-      var t,
-        n,
-        a = m(e),
-        i = (t = a == null ? void 0 : a.enroll_status) != null ? t : "OPT_OUT",
-        l =
-          (a == null ? void 0 : a.enroll_status) != null
-            ? a == null || (n = a.action_metadata) == null
-              ? void 0
-              : n.type
-            : null;
-      return f(
-        o("AdsMutators").chain(
-          r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.website_media_spec.scope.set(
-            "HAS_DATA",
-          ),
-          r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
-            .website_media_spec.adex_had_data.delete,
-          r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.website_media_spec.enroll_status.set(
-            i,
-          ),
-          r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.website_media_spec.action_metadata.type.set(
-            l != null ? l : "DEFAULT",
-          ),
-        )(e),
-        i,
-      );
-    }
-    function h(e, t, n) {
-      var a = m(e);
-      return a == null ||
-        a.scope === "DATA_UNAVAILABLE" ||
-        a.scope === "NEVER_FETCHED"
-        ? e
-        : f(
-            o("AdsMutators").chain(
-              r(
-                "AdsAdgroupRecordAccessors",
-              ).creative.creative_sourcing_spec.website_media_spec.enroll_status.set(
-                t,
-              ),
-              r(
-                "AdsAdgroupRecordAccessors",
-              ).creative.creative_sourcing_spec.website_media_spec.action_metadata.type.set(
-                n,
-              ),
-              r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
-                .website_media_spec.adex_had_data.delete,
-            )(e),
-            t,
-          );
-    }
-    function y(t, n) {
-      return n == null
-        ? r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.website_media_spec.delete(t)
-        : n === "HAS_DATA"
-          ? g(
-              r(
-                "AdsAdgroupRecordAccessors",
-              ).creative.creative_sourcing_spec.website_media_spec.delete(t),
-            )
-          : e(t, n);
-    }
-    var C = {
+    var f = {
       buildDataAvailableSpec: p,
       buildDataUnavailable: u,
       buildIneligibleSpec: d,
       buildNeverFetchedSpec: c,
       buildSpec__WITH_EXCEPTION: _,
-      markDataAvailable: g,
-      resetToScope: y,
-      withEnrollment: h,
     };
-    l.WebsiteMediaSpecBuilder = C;
+    l.WebsiteMediaSpecBuilder = f;
   },
   98,
 );

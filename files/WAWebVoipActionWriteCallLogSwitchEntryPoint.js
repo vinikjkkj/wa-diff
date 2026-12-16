@@ -15,6 +15,7 @@ __d(
     "WAWebVoipActionWriteCallLogImpl",
     "WAWebVoipBackendCallLogTargetResolver",
     "WAWebVoipCallLogWriteMutex",
+    "WAWebVoipCallTransferEntryPointStore",
     "WAWebVoipOngoingCallCollection",
     "WAWebVoipTransferredCallRegistry",
     "WAWebVoipUnresolvedPlaceholderLoadable",
@@ -65,7 +66,7 @@ __d(
       }
     }
     async function p(e) {
-      var t = await v(e),
+      var t = await S(e),
         n = t.callCreatorUserWid,
         r = t.chatId,
         a = t.id,
@@ -127,16 +128,29 @@ __d(
         "WAWebVoipCallLogWriteMutex",
       ).WACallLogWriteMutex.acquire();
       try {
-        !C(e.rootCallId) &&
+        !b(e.rootCallId) &&
           o(
             "WAWebVoipOngoingCallCollection",
           ).WAWebVoipOngoingCallCollection.getByCallId(e.rootCallId) == null &&
-          (await y(e));
+          !f(e) &&
+          (await C(e));
       } finally {
         t.release();
       }
     }
-    async function f(e) {
+    function f(e) {
+      var t,
+        n = e.rootCallCreatorJid,
+        r = e.rootCallId;
+      return (
+        ((t = o(
+          "WAWebVoipCallTransferEntryPointStore",
+        ).WAWebVoipCallTransferEntryPointStore.getForRootCallId(r)) == null
+          ? void 0
+          : t.rootCallCreatorJid) === n
+      );
+    }
+    async function g(e) {
       var t,
         n = await o("WAWebModelStorageUtils")
           .getStorage()
@@ -147,7 +161,7 @@ __d(
                 r = await n.get(e.toString(), !1);
               return r == null
                 ? null
-                : (await n.merge(r.id, g(r)),
+                : (await n.merge(r.id, h(r)),
                   {
                     switchEntryEnded: r.switchEntryEnded,
                     finalCallOutcome: r.finalCallOutcome,
@@ -161,12 +175,12 @@ __d(
             return Promise.resolve();
           }
         : ((t = o("WAWebMsgCollection").MsgCollection.get(e)) == null ||
-            t.set(g(n)),
+            t.set(h(n)),
           function () {
-            return h(e, n);
+            return y(e, n);
           });
     }
-    function g(e) {
+    function h(e) {
       return babelHelpers.extends(
         { switchEntryEnded: void 0, finalCallOutcome: void 0 },
         e.viewMode ===
@@ -175,7 +189,7 @@ __d(
           : null,
       );
     }
-    async function h(e, t) {
+    async function y(e, t) {
       var n;
       (await o("WAWebModelStorageUtils")
         .getStorage()
@@ -189,8 +203,8 @@ __d(
         ),
         (n = o("WAWebMsgCollection").MsgCollection.get(e)) == null || n.set(t));
     }
-    async function y(e) {
-      var t = await v(e),
+    async function C(e) {
+      var t = await S(e),
         n = t.chatId,
         r = t.id;
       (o("WALogger").LOG(
@@ -211,12 +225,12 @@ __d(
             },
           },
         ),
-        await b(r),
+        await v(r),
         o(
           "WAWebVoipUnresolvedPlaceholderLoadable",
         ).scheduleSwitchEntryCallLogRepair(r, null));
     }
-    function C(e) {
+    function b(e) {
       var t;
       return (
         o("WAWebVoipTransferredCallRegistry").getLiveTransferredCallRootId(
@@ -224,7 +238,7 @@ __d(
         ) === e
       );
     }
-    async function b(e) {
+    async function v(e) {
       var t = await o("WAWebModelStorageUtils")
         .getStorage()
         .lock(
@@ -233,7 +247,7 @@ __d(
             var n = t[0],
               r = await n.get(e.toString(), !1);
             return (r == null ? void 0 : r.switchEntryCallLogTime) == null ||
-              C(e.id)
+              b(e.id)
               ? !1
               : (r.switchEntryEnded !== !0 &&
                   (await n.merge(r.id, { switchEntryEnded: !0 })),
@@ -247,7 +261,7 @@ __d(
           n.set({ switchEntryEnded: !0 });
       }
     }
-    async function v(e) {
+    async function S(e) {
       var t = e.peerWid,
         n = e.rootCallCreatorJid,
         a = e.rootCallId,
@@ -280,10 +294,10 @@ __d(
       };
     }
     ((l.writeCallLogForSwitchEntryPoint = d),
-      (l.reopenSwitchEntryCallLog = f),
-      (l.isSwitchEntryRootCallLiveHere = C),
-      (l.markSwitchEntryCallLogEnded = b),
-      (l.resolveRootCallLogTarget = v));
+      (l.reopenSwitchEntryCallLog = g),
+      (l.isSwitchEntryRootCallLiveHere = b),
+      (l.markSwitchEntryCallLogEnded = v),
+      (l.resolveRootCallLogTarget = S));
   },
   98,
 );

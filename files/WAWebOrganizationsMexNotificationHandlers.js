@@ -9,21 +9,34 @@ __d(
           .__setRef("WAWebOrganizationsMexNotificationHandlers")
           .load();
       }, "OrgMemberUpdateNotificationHandler"),
-      s = {
-        NotificationOrgMemberPnLidChange: u,
-        NotificationOrgMemberUpdate: c,
+      s = r("WAWebLazyLoadedRetriable")(async function () {
+        return r("JSResourceForInteraction")(
+          "WAWebMexOrgUpdateNotificationHandler",
+        )
+          .__setRef("WAWebOrganizationsMexNotificationHandlers")
+          .load();
+      }, "OrgUpdateNotificationHandler"),
+      u = {
+        NotificationOrgMemberPnLidChange: c,
+        NotificationOrgMemberUpdate: d,
+        NotificationOrgUpdate: m,
       };
-    async function u(t, n) {
+    async function c(t, n) {
       var r = await e(),
         o = r.mexHandleOrgMemberPnLidChange;
       return o(t, n);
     }
-    async function c(t, n) {
+    async function d(t, n) {
       var r = await e(),
         o = r.mexHandleOrgMemberUpdate;
       return o(t, n);
     }
-    l.default = s;
+    async function m(e, t) {
+      var n = await s(),
+        r = n.mexHandleOrgUpdate;
+      return r(e, t);
+    }
+    l.default = u;
   },
   98,
 );

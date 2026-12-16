@@ -1,11 +1,11 @@
 __d(
   "WAWebAddContactToGroupEligibility",
-  ["WAWebContactGetters", "WAWebLidMigrationUtils"],
+  ["WAWebChatGetters", "WAWebLidMigrationUtils"],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       var n = t.groupMetadata;
       if (
-        !o("WAWebContactGetters").getIsGroup(t) ||
+        !o("WAWebChatGetters").getIsGroup(t) ||
         n == null ||
         !n.participants.canAdd()
       )

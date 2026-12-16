@@ -8,6 +8,7 @@ __d(
     "WAWebEnvironment",
     "WAWebUA",
     "getErrorSafe",
+    "gkx",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -304,79 +305,74 @@ __d(
       );
     }
     function O() {
+      return r("gkx")("30883");
+    }
+    function B() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_voip_mic_health_experience",
       );
     }
-    function B() {
+    function W() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_calling_in_call_chat_enabled",
       );
     }
-    function W() {
+    function q() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_voip_mic_health_compact_affordance",
       );
     }
-    function q() {
+    function U() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_voip_mic_input_level",
       );
     }
-    function U() {
+    function V() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_voip_speaker_menu_split",
       );
     }
-    var V = 250;
-    function H() {
+    var H = 250;
+    function G() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "wa_web_voip_device_menu_animation_stagger_ms",
       );
-      return !Number.isFinite(e) || e <= 0 ? 0 : Math.min(e, V);
+      return !Number.isFinite(e) || e <= 0 ? 0 : Math.min(e, H);
     }
-    function G(e) {
+    function z(e) {
       return (
         e.group_jid != null ||
         (e.group_info_updates != null && e.group_info_updates.length > 0)
       );
     }
-    function z() {
+    function j() {
       return (
         !r("WAWebEnvironment").isWindows &&
         !D() &&
         o("WAWebABProps").getABPropConfigValue("enable_web_calling")
       );
     }
-    var j = 2;
-    function K() {
-      var e = r("WAWebEnvironment").isWindows ? me() : z();
+    var K = 2;
+    function Q() {
+      var e = r("WAWebEnvironment").isWindows ? me() : j();
       return (
         e &&
         o("WAWebABProps").getABPropConfigValue(
           "voice_chat_companion_experience_version",
-        ) >= j
+        ) >= K
       );
     }
-    function Q() {
+    function X() {
       return (
-        z() &&
+        j() &&
         o("WAWebABProps").getABPropConfigValue(
           "wa_web_calling_chat_empty_state_update_enabled",
         )
       );
     }
-    function X() {
-      return (
-        z() &&
-        o("WAWebABProps").getABPropConfigValue(
-          "wa_web_calling_whats_new_modal_update_enabled",
-        )
-      );
-    }
     function Y() {
       return (
-        z() &&
+        j() &&
         o("WAWebABProps").getABPropConfigValue(
           "wa_web_calling_chatlist_activation_banner_enabled",
         )
@@ -637,17 +633,17 @@ __d(
       (l.isGuestCallingWaitingRoomAdminXpEnabled = w),
       (l.isGuestViewer = A),
       (l.isSmoothCallLinkLobbyEnabled = F),
-      (l.isMicrophoneHealthExperienceEnabled = O),
-      (l.isChatBesideCallEnabled = B),
-      (l.isMicrophoneHealthCompactAffordanceEnabled = W),
-      (l.isMicrophoneDeviceMenuLevelEnabled = q),
-      (l.isAudioDeviceMenuSplitEnabled = U),
-      (l.getDeviceMenuAnimationStaggerMs = H),
-      (l.isGroupCallMessage = G),
-      (l.isWebGroupCallingUsable = z),
-      (l.isWebVoiceChatEnabled = K),
-      (l.isWebIntroPanelCallingChangeEnabled = Q),
-      (l.isWhatsNewCallingHighlightEnabled = X),
+      (l.isInCallExpressiveReactionsEnabled = O),
+      (l.isMicrophoneHealthExperienceEnabled = B),
+      (l.isChatBesideCallEnabled = W),
+      (l.isMicrophoneHealthCompactAffordanceEnabled = q),
+      (l.isMicrophoneDeviceMenuLevelEnabled = U),
+      (l.isAudioDeviceMenuSplitEnabled = V),
+      (l.getDeviceMenuAnimationStaggerMs = G),
+      (l.isGroupCallMessage = z),
+      (l.isWebGroupCallingUsable = j),
+      (l.isWebVoiceChatEnabled = Q),
+      (l.isWebIntroPanelCallingChangeEnabled = X),
       (l.isChatlistCallingBannerEnabled = Y),
       (l.getChatlistMissedCallCallbackWindowSeconds = J),
       (l.isChatlistMissedCallCallbackDismissEnabled = Z),

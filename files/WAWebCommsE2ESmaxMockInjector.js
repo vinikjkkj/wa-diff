@@ -139,7 +139,10 @@ __d(
                   A.subscribe(function (t) {
                     if ((e.$8([t]), t.type === "Injection")) {
                       var n = o("WAWap").decodeStanzaDebug(t.data);
-                      e.$2++;
+                      (e.$2++,
+                        Promise.resolve().then(function () {
+                          return E.cancelDeadSocketTimer();
+                        }));
                       var a = Promise.resolve(
                         E.handleStanza(n, E.socketId, t.data.byteLength),
                       )
@@ -198,6 +201,7 @@ __d(
               throw r("err")(
                 "cannot inject an E2EE stanza (<enc>) from XML: it needs a real Signal session, so it must go through `runMock`. Via the CLI, `receive-stanza --xml` routes <enc> there automatically -- reaching this from the CLI means the payload was not recognised as E2EE",
               );
+            e.cancelDeadSocketTimer();
             var l = await e.handleStanza(i, e.socketId, a.byteLength);
             if (l === "CLOSE_SOCKET")
               throw r("err")(

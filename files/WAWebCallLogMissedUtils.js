@@ -20,15 +20,20 @@ __d(
             );
           });
     }
-    function s(e, t, n, r, a) {
+    function s(e) {
+      var t = e.callOutcome,
+        n = e.finalCallOutcome,
+        r = e.isMissedCall,
+        a = e.isSelfConnected,
+        i = e.isSentByMe;
       return (
-        (e || !t) &&
-        !n &&
-        r !== o("WAWebCallLogMsgData.flow").CallOutcome.AcceptedElsewhere &&
-        (a == null ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Missed ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Rejected ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Canceled)
+        (r || !a) &&
+        !i &&
+        t !== o("WAWebCallLogMsgData.flow").CallOutcome.AcceptedElsewhere &&
+        (n == null ||
+          n === o("WAWebCallLogMsgData.flow").CallOutcome.Missed ||
+          n === o("WAWebCallLogMsgData.flow").CallOutcome.Rejected ||
+          n === o("WAWebCallLogMsgData.flow").CallOutcome.Canceled)
       );
     }
     function u(t) {
@@ -39,13 +44,13 @@ __d(
           r !== o("WAWebCallLogMsgData.flow").CallOutcome.Completed;
       return (
         !a &&
-        s(
-          o("WAWebMsgGetters").getIsMissedCall(t),
-          e(o("WAWebMsgGetters").getCallParticipants(t)),
-          o("WAWebMsgGetters").getIsSentByMe(t),
-          n,
-          r,
-        )
+        s({
+          callOutcome: n,
+          finalCallOutcome: r,
+          isMissedCall: o("WAWebMsgGetters").getIsMissedCall(t),
+          isSelfConnected: e(o("WAWebMsgGetters").getCallParticipants(t)),
+          isSentByMe: o("WAWebMsgGetters").getIsSentByMe(t),
+        })
       );
     }
     ((l.getIsSelfConnected = e),

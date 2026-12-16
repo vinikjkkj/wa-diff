@@ -54,8 +54,8 @@ __d(
               ])),
           ),
             o("WAWebBackendApi").frontendFireAndForget("syncOrgsInBackground", {
-              bypassCooldown: !0,
-              forceDirectory: !1,
+              forceDirectories: !1,
+              forceList: !0,
             }));
           return;
         }
@@ -121,8 +121,8 @@ __d(
                 ])),
             ),
             o("WAWebBackendApi").frontendFireAndForget("syncOrgsInBackground", {
-              bypassCooldown: !0,
-              forceDirectory: !1,
+              forceDirectories: !1,
+              forceList: !0,
             })),
           y.org.directoryIsComplete === !0 && (await k(i, a.phash, l)));
       }
@@ -160,7 +160,7 @@ __d(
             ),
               o("WAWebBackendApi").frontendFireAndForget(
                 "syncOrgsInBackground",
-                { bypassCooldown: !0, forceDirectory: !1 },
+                { forceDirectories: !1, forceList: !0 },
               ));
             return;
           }

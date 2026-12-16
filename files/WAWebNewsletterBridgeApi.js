@@ -25,6 +25,7 @@ __d(
     "WAWebNewsletterValidationUtils",
     "WAWebProfilePicThumbCollection",
     "WAWebQueryAndUpdateNewslettersMetadataAction",
+    "WAWebQuotedMsgModelUtils",
     "WAWebShouldUpdateLastAddOnPreview",
     "WAWebShowNewsletterMetadataUpdateNotification",
     "WAWebShowNewsletterMilestoneNotification",
@@ -110,6 +111,13 @@ __d(
         e == null || (r = e.starredMsgs) == null || r.remove(i));
     }
     function E(e) {
+      var t = e.quotedMsgKey,
+        n = t != null ? o("WAWebMsgCollection").MsgCollection.get(t) : null;
+      n != null &&
+        o("WAWebQuotedMsgModelUtils").isQuotePreview(n) &&
+        o("WAWebMsgCollection").MsgCollection.remove(n);
+    }
+    function k(e) {
       o("WALogger")
         .ERROR(
           p ||
@@ -119,7 +127,7 @@ __d(
         )
         .sendLogs("newsletter-route-bridge-load-failed");
     }
-    var k = {
+    var I = {
       updateNewsletterMessageUI: function (t) {
         var e = t.chatID,
           n = t.isOrphan,
@@ -424,6 +432,15 @@ __d(
             "updateNewsletterMessages",
           ));
       },
+      updateReplyQuotes: function (t) {
+        var e = t.updates;
+        e.forEach(function (e) {
+          var t = e.id,
+            n = e.quotedMsg,
+            r = o("WAWebMsgCollection").MsgCollection.get(t);
+          r != null && (E(r), r.set({ quotedMsg: n }));
+        });
+      },
       updateNewsletterMessageDeliveryUpdate: function (t) {
         var e,
           n,
@@ -533,7 +550,7 @@ __d(
                     t,
                   );
                 })
-                .catch(E)
+                .catch(k)
             : Promise.resolve()
         );
       },
@@ -764,14 +781,14 @@ __d(
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterReports(t);
           })
-          .catch(E);
+          .catch(k);
       },
       updateNewsletterReport: function (t) {
         C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterReport(t);
           })
-          .catch(E);
+          .catch(k);
       },
       updateNewsletterEnforcementAlerts: function (t) {
         C.load()
@@ -780,7 +797,7 @@ __d(
               t,
             );
           })
-          .catch(E);
+          .catch(k);
       },
       updateNewsletterQuestionResponses: function (t) {
         C.load()
@@ -789,14 +806,14 @@ __d(
               t,
             );
           })
-          .catch(E);
+          .catch(k);
       },
       hideNewsletterQuestionResponse: function (t) {
         C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.hideNewsletterQuestionResponse(t);
           })
-          .catch(E);
+          .catch(k);
       },
       updateNewsletterQuestionResponseStarredState: function (t) {
         C.load()
@@ -805,7 +822,7 @@ __d(
               t,
             );
           })
-          .catch(E);
+          .catch(k);
       },
       updateMyNewsletterMembershipRole: async function (t) {
         var e = t.newRole,
@@ -905,7 +922,7 @@ __d(
         }
       },
     };
-    l.NewsletterBridgeApi = k;
+    l.NewsletterBridgeApi = I;
   },
   98,
 );

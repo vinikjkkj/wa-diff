@@ -184,6 +184,41 @@ __d(
                 "writeAccountEncryptionState",
               );
           }),
+          (n.writeAccountEncryptionStates = function (t) {
+            return o("WAWebSignalStorageUtils")
+              .getStorage()
+              .lock(
+                ["identity-store"],
+                async function () {
+                  var e = o("WAWebSchemaIdentity").getTable(),
+                    n = await e.bulkGet(
+                      t.map(function (e) {
+                        return e.identifier;
+                      }),
+                    ),
+                    r = [],
+                    a = t.map(function (e, t) {
+                      var o,
+                        a,
+                        i = n[t];
+                      if (i == null) return "not_stored";
+                      if (i.identityKey !== e.identityKey) return "other_key";
+                      var l = (o = i.accountEncryptionState) != null ? o : null;
+                      return l === e.nextState
+                        ? "stored"
+                        : l !== ((a = e.expectedState) != null ? a : null)
+                          ? "conflict"
+                          : (r.push({
+                              identifier: e.identifier,
+                              accountEncryptionState: e.nextState,
+                            }),
+                            "stored");
+                    });
+                  return (await e.bulkMergeOnly(r), a);
+                },
+                "writeAccountEncryptionStates",
+              );
+          }),
           (n.bulkGetIdentityKeyWithRowId = function (t) {
             var e = o("WAWebSchemaIdentity").getTable();
             return e.bulkGet(t).then(function (e) {

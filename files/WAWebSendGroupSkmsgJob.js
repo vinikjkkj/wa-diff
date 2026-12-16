@@ -23,6 +23,7 @@ __d(
     "WAWebE2EProtoUtils",
     "WAWebEncryptMsgProtobuf",
     "WAWebGetGroupKeyDistributionMsg",
+    "WAWebGroupAgentStanzaBotProduct",
     "WAWebGroupHandleAddressingModeMismatch",
     "WAWebGroupQueryBridge",
     "WAWebHandleMsgCommon",
@@ -877,7 +878,7 @@ __d(
         p = await o(
           "WAWebResolveGroupAgentParticipants",
         ).hasMuseNoticeGroupAgent(t),
-        _ = B({
+        _ = W({
           configuredGroupAgentParticipants: t,
           groupAgentParticipants: r,
           isBotFeedbackMessage: d,
@@ -892,8 +893,8 @@ __d(
       var g = _.some(function (e) {
           return e.equals(o("WAWebBotUtils").META_BOT_FBID_WID);
         }),
-        h = F(s, _, r),
-        y = O(_, r, d, m),
+        h = O(s, _, r),
+        y = B(_, r, d, m),
         C = !g && !h && y,
         b = i && p;
       (await o("WAWebApiMessageInfoStore").createOrMergeReceiptRecords(
@@ -949,40 +950,46 @@ __d(
           },
           R,
         ),
-        I =
-          _.length === 1
-            ? [
-                o("WAWap").wap(
-                  "to",
-                  { jid: o("WAWebCommsWapMd").DEVICE_JID(f) },
-                  k,
-                ),
-              ]
-            : [].concat(
-                _.map(function (e) {
-                  return o("WAWap").wap("to", {
-                    jid: o("WAWebCommsWapMd").DEVICE_JID(e),
-                  });
-                }),
-                [k],
-              ),
+        I = await A(_, k),
         T = o("WAWap").wap(
           "bot",
           {
             type: d ? "feedback" : o("WAWap").DROP_ATTR,
-            agent_engagement_type: A(i || C, a, s),
+            agent_engagement_type: F(i || C, a, s),
           },
           I,
         );
       return [T, L === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg];
     }
-    function A(e, t, n) {
+    async function A(e, t) {
+      var n = await o(
+        "WAWebGroupAgentStanzaBotProduct",
+      ).getGroupAgentBotProductAttrs(e);
+      return e.length === 1
+        ? [
+            o("WAWap").wap(
+              "to",
+              { jid: o("WAWebCommsWapMd").DEVICE_JID(e[0]), bot_product: n[0] },
+              t,
+            ),
+          ]
+        : [].concat(
+            e.map(function (e, t) {
+              return o("WAWap").wap("to", {
+                jid: o("WAWebCommsWapMd").DEVICE_JID(e),
+                bot_product: n[t],
+              });
+            }),
+            [t],
+          );
+    }
+    function F(e, t, n) {
       if (t) return o("WAWap").DROP_ATTR;
       var r = o("WAWebSendMsgBotStanza").getBotAgentEngagementType(e, null, n);
       return r != null ? o("WAWap").CUSTOM_STRING(r) : o("WAWap").DROP_ATTR;
     }
-    function F(e, t, n) {
-      var r = V(e.invokedBotWid);
+    function O(e, t, n) {
+      var r = H(e.invokedBotWid);
       return (
         r != null &&
         !r.equals(o("WAWebBotUtils").META_BOT_FBID_WID) &&
@@ -994,7 +1001,7 @@ __d(
         })
       );
     }
-    function O(e, t, n, r) {
+    function B(e, t, n, r) {
       return (
         !n &&
         !r &&
@@ -1005,7 +1012,7 @@ __d(
         })
       );
     }
-    function B(e) {
+    function W(e) {
       var t = e.configuredGroupAgentParticipants,
         n = e.groupAgentParticipants,
         r = e.isBotFeedbackMessage,
@@ -1015,12 +1022,12 @@ __d(
         s = e.omitNonParticipantInvokedBot,
         u = e.shouldGateInvokedBot;
       if (r) {
-        var c = q(l, r, a);
+        var c = U(l, r, a);
         return c == null ? [] : [c];
       }
       var d = new Map();
       if (a) {
-        var m = q(l, r, a);
+        var m = U(l, r, a);
         return (
           m != null && d.set(m.toString(), m),
           n.forEach(function (e) {
@@ -1030,14 +1037,14 @@ __d(
         );
       }
       var p = o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() && i,
-        _ = !p || W(l),
+        _ = !p || q(l),
         f = p && _;
       f &&
         d.set(
           o("WAWebBotUtils").META_BOT_FBID_WID.toString(),
           o("WAWebBotUtils").META_BOT_FBID_WID,
         );
-      var g = U({
+      var g = V({
         configuredGroupAgentParticipants: t,
         groupAgentParticipants: n,
         isOpenBotGroupSend: i,
@@ -1059,7 +1066,7 @@ __d(
         Array.from(d.values())
       );
     }
-    function W(e) {
+    function q(e) {
       return o("WAWebMsgGetters").getIsRevoke(e) ||
         o("WAWebBotTos").hasAcceptedMetaAiOpenGroupNotice()
         ? !0
@@ -1078,21 +1085,21 @@ __d(
             }),
           !1);
     }
-    function q(e, t, n) {
+    function U(e, t, n) {
       if (t) {
         var r;
-        return V((r = e.protocolMessageKey) == null ? void 0 : r.participant);
+        return H((r = e.protocolMessageKey) == null ? void 0 : r.participant);
       }
-      return n ? V(e.botRespOrInvocationRevokeBotWid) : null;
+      return n ? H(e.botRespOrInvocationRevokeBotWid) : null;
     }
-    function U(e) {
+    function V(e) {
       var t = e.configuredGroupAgentParticipants,
         n = e.groupAgentParticipants,
         r = e.isOpenBotGroupSend,
         a = e.msg,
         i = e.omitNonParticipantInvokedBot,
         l = e.shouldGateInvokedBot,
-        s = V(a.invokedBotWid);
+        s = H(a.invokedBotWid);
       return s == null
         ? null
         : n.some(function (e) {
@@ -1107,7 +1114,7 @@ __d(
             ? null
             : s;
     }
-    function V(e) {
+    function H(e) {
       return e != null && e.isBot() ? e : null;
     }
     ((l.encryptAndSendSenderKeyMsg = S), (l.createBotFanoutNode = w));

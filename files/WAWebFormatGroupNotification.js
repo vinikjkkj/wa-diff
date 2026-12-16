@@ -17,6 +17,7 @@ __d(
     "WAWebFormatEphemeralSetting",
     "WAWebFormatLeaveNotification",
     "WAWebFormatLinkNotification",
+    "WAWebFormatManyJoinedViaInviteNotification",
     "WAWebFormatMembershipApprovalNotification",
     "WAWebFormatParticipantNames",
     "WAWebFormatPictureNotification",
@@ -154,7 +155,7 @@ __d(
           });
           break;
         case "invite":
-          a = d(o("WAWebUserUtils").isMeAccount(v), R);
+          a = d(C, R);
           break;
         case "revoke_invite":
           a = o("WAWebUserUtils").isMeAccount(_)
@@ -377,7 +378,20 @@ __d(
       return s._(/*BTDS*/ "", [s._param("name", e), s._param("new_number", t)]);
     }
     function d(e, t) {
-      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "", [s._param("name", t)]);
+      return e.some(function (e) {
+        return o("WAWebUserUtils").isMeAccount(e);
+      })
+        ? s._(/*BTDS*/ "")
+        : e.length > 1
+          ? o(
+              "WAWebFormatManyJoinedViaInviteNotification",
+            ).formatManyJoinedViaInviteNotification({
+              participantsClickable: o(
+                "WAWebFormatParticipantNames",
+              ).getFormattedNamesAsText(e),
+              participantsCount: e.length,
+            })
+          : s._(/*BTDS*/ "", [s._param("name", t)]);
     }
     function m(e) {
       return s._(/*BTDS*/ "", [s._param("participants", e)]).toString();

@@ -18,6 +18,7 @@ __d(
     "WAWebFormatEphemeralSetting",
     "WAWebFormatLeaveNotification",
     "WAWebFormatLinkNotification",
+    "WAWebFormatManyJoinedViaInviteNotification",
     "WAWebFormatMemberAddModeNotification",
     "WAWebFormatMemberLinkModeNotification",
     "WAWebFormatMembershipApprovalNotification",
@@ -90,69 +91,69 @@ __d(
         l = t.msg,
         c = l.author,
         _ = l.body,
-        f = l.subtype,
-        g = l.templateParams,
-        h = ((n = l.recipients) != null ? n : []).filter(function (e) {
+        g = l.subtype,
+        h = l.templateParams,
+        y = ((n = l.recipients) != null ? n : []).filter(function (e) {
           return e instanceof r("WAWebWid");
         }),
-        y = o("WAWebFrontendMsgGetters").getChat(l.unsafe()),
-        C = o("WAWebMsgModelUtils").getMsgDisplayName(l.unsafe()),
-        b = a ? "group_system_message" : void 0,
-        v =
+        C = o("WAWebFrontendMsgGetters").getChat(l.unsafe()),
+        b = o("WAWebMsgModelUtils").getMsgDisplayName(l.unsafe()),
+        v = a ? "group_system_message" : void 0,
+        S =
           c instanceof r("WAWebWid")
             ? o("WAWebFormatParticipantNames").getFormattedName({
-                clickable: p({ chat: y, clickable: a, id: c }),
+                clickable: p({ chat: C, clickable: a, id: c }),
                 jid: c,
                 tabIndex: "0",
-                unknownUserLogContext: b,
+                unknownUserLogContext: v,
               })
             : null,
-        S = h[0],
-        R = S
+        R = y[0],
+        L = R
           ? o("WAWebFormatParticipantNames").getFormattedName({
-              clickable: p({ chat: y, clickable: a, id: S }),
-              jid: S,
+              clickable: p({ chat: C, clickable: a, id: R }),
+              jid: R,
               tabIndex: "0",
-              unknownUserLogContext: b,
+              unknownUserLogContext: v,
             })
           : null,
-        L = o("WAWebFormatParticipantNames").getFormattedNames(
-          h,
+        E = o("WAWebFormatParticipantNames").getFormattedNames(
+          y,
           a &&
-            h.length === 1 &&
+            y.length === 1 &&
             !(
-              y.groupMetadata != null &&
-              o("WAWebGroupMetadataGetters").getIsCag(y.groupMetadata)
+              C.groupMetadata != null &&
+              o("WAWebGroupMetadataGetters").getIsCag(C.groupMetadata)
             ) &&
             (!o(
               "WAWebBotGroupGatingUtils",
             ).isOpenGroupBotParticipantAddEnabled() ||
-              !h[0].isBot()) &&
+              !y[0].isBot()) &&
             o("WAWebGroupAgentProfileRouting").getGroupAgentProfileDestination(
-              h[0],
-              y,
+              y[0],
+              C,
             ) == null,
           void 0,
           "0",
-          b,
+          v,
         );
-      switch (f) {
+      switch (g) {
         case "add":
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatAddNotification",
             ).formatAddNotification({
               author: c,
-              authorClickable: v,
+              authorClickable: S,
               museAgentAddAttribution: o(
                 "WAWebGroupAgentAddAttribution",
               ).groupAgentAddAttributionFromBody(_),
-              subject: S,
-              subjectClickable: R,
-              participantsClickable: L,
-              recipients: h,
+              subject: R,
+              subjectClickable: L,
+              participantsClickable: E,
+              recipients: y,
             }),
-            isBodyTextClickable: !!v || !!R || !!L,
+            isBodyTextClickable: !!S || !!L || !!E,
           };
         case "remove":
           return {
@@ -160,10 +161,10 @@ __d(
               "WAWebFormatRemoveNotification",
             ).formatRemoveNotification({
               author: c,
-              authorClickable: v,
-              subject: S,
-              subjectClickable: R,
-              participantsClickable: L,
+              authorClickable: S,
+              subject: R,
+              subjectClickable: L,
+              participantsClickable: E,
             }),
           };
         case "leave":
@@ -172,8 +173,8 @@ __d(
               "WAWebFormatLeaveNotification",
             ).formatLeaveNotification({
               body: _,
-              subject: S,
-              participantsClickable: L,
+              subject: R,
+              participantsClickable: E,
             }),
           };
         case "picture":
@@ -182,12 +183,12 @@ __d(
               "WAWebFormatPictureNotification",
             ).formatPictureNotification({
               author: c,
-              authorClickable: v,
+              authorClickable: S,
               body: _,
             }),
           };
         case "subject": {
-          var E = d.jsx(o("WAWebSystemMessagesUtils").FormattedText, {
+          var k = d.jsx(o("WAWebSystemMessagesUtils").FormattedText, {
             text: _,
           });
           return {
@@ -195,32 +196,32 @@ __d(
               "WAWebFormatSubjectNotification",
             ).formatSubjectNotification({
               author: c,
-              authorClickable: v,
-              chat: y,
-              subjectValue: E,
+              authorClickable: S,
+              chat: C,
+              subjectValue: k,
             }),
           };
         }
         case "modify": {
-          var k = o("WAWebWidFormat").widToFormattedUser(c),
-            I = o("WAWebWidFormat").widToFormattedUser(S);
-          return k === C
+          var I = o("WAWebWidFormat").widToFormattedUser(c),
+            T = o("WAWebWidFormat").widToFormattedUser(R);
+          return I === b
             ? {
                 l10nBodyTextInstance: s._(/*BTDS*/ "", [
-                  s._param("name", C),
-                  s._param("new_number", I),
+                  s._param("name", b),
+                  s._param("new_number", T),
                 ]),
               }
-            : { l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", C)]) };
+            : { l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", b)]) };
         }
         case "create":
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatCreateNotification",
             ).formatCreateNotification({
-              chat: y,
+              chat: C,
               author: c,
-              authorClickable: v,
+              authorClickable: S,
               groupSubject: _,
               groupSubjectAsString: !1,
             }),
@@ -229,7 +230,7 @@ __d(
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatDeleteNotification",
-            ).formatDeleteNotification({ chat: y }),
+            ).formatDeleteNotification({ chat: C }),
           };
         case "promote":
         case "demote":
@@ -239,30 +240,34 @@ __d(
             l10nBodyTextInstance: o(
               "WAWebFormatPromoteDemoteNotification",
             ).formatPromoteDemoteNotification({
-              subtype: f,
-              subject: S,
-              subjectClickable: R,
-              participantsClickable: L,
-              participantsCount: h.length,
+              subtype: g,
+              subject: R,
+              subjectClickable: L,
+              participantsClickable: E,
+              participantsCount: y.length,
             }),
           };
         case "invite":
-          return o("WAWebSystemMessagesUtils").isMe(S)
-            ? { l10nBodyTextInstance: s._(/*BTDS*/ "") }
-            : { l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", R)]) };
+          return {
+            l10nBodyTextInstance: f({
+              participantsClickable: E,
+              recipients: y,
+              subjectClickable: L,
+            }),
+          };
         case "revoke_invite":
           return o("WAWebSystemMessagesUtils").isMe(c)
             ? { l10nBodyTextInstance: m ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "") }
             : {
                 l10nBodyTextInstance: m
-                  ? s._(/*BTDS*/ "", [s._param("name", v)])
-                  : s._(/*BTDS*/ "", [s._param("name", v)]),
+                  ? s._(/*BTDS*/ "", [s._param("name", S)])
+                  : s._(/*BTDS*/ "", [s._param("name", S)]),
               };
         case "description":
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatDescriptionNotification",
-            ).formatDescriptionNotification({ author: c, authorClickable: v }),
+            ).formatDescriptionNotification({ author: c, authorClickable: S }),
           };
         case "parent_group_description":
           return {
@@ -270,7 +275,7 @@ __d(
               "WAWebFormatDescriptionNotification",
             ).formatDescriptionNotification({
               author: c,
-              authorClickable: v,
+              authorClickable: S,
               isParentGroup: !0,
             }),
           };
@@ -280,7 +285,7 @@ __d(
               "WAWebFormatAnnounceNotification",
             ).formatAnnounceNotification({
               author: c,
-              authorClickable: v,
+              authorClickable: S,
               body: _,
             }),
           };
@@ -290,8 +295,8 @@ __d(
               "WAWebFormatRestrictNotification",
             ).formatRestrictNotification({
               author: c,
-              authorClickable: v,
-              templateParams: g,
+              authorClickable: S,
+              templateParams: h,
             }),
           };
         case "no_frequently_forwarded":
@@ -299,25 +304,25 @@ __d(
             ? o("WAWebSystemMessagesUtils").isMe(c)
               ? { l10nBodyTextInstance: s._(/*BTDS*/ "") }
               : {
-                  l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", v)]),
+                  l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", S)]),
                 }
             : o("WAWebSystemMessagesUtils").isMe(c)
               ? { l10nBodyTextInstance: s._(/*BTDS*/ "") }
               : {
-                  l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", v)]),
+                  l10nBodyTextInstance: s._(/*BTDS*/ "", [s._param("name", S)]),
                 };
         case "announce_msg_bounce":
           return { l10nBodyTextInstance: s._(/*BTDS*/ "") };
         case "v4_add_invite_sent":
           return {
             l10nBodyTextInstance: s._(/*BTDS*/ "", [
-              s._param("participants", L),
+              s._param("participants", E),
             ]),
           };
         case "v4_add_invite_join":
           return {
             l10nBodyTextInstance: s._(/*BTDS*/ "", [
-              s._param("participants", L),
+              s._param("participants", E),
             ]),
           };
         case "ephemeral":
@@ -329,7 +334,7 @@ __d(
         case "initial_pHash_mismatch":
         case "default_sub_group_promote":
         case "default_sub_group_demote":
-          return o("WAWebChatGroupUtils").isCommunityAnnouncementGroup(y)
+          return o("WAWebChatGroupUtils").isCommunityAnnouncementGroup(C)
             ? { l10nBodyTextInstance: m ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "") }
             : { l10nBodyTextInstance: m ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "") };
         case "growth_locked":
@@ -360,9 +365,9 @@ __d(
               asString: !1,
               author: c,
               clickable: a,
-              subject: S,
-              subtype: f,
-              templateParams: g,
+              subject: R,
+              subtype: g,
+              templateParams: h,
             }),
           };
         case "community_create":
@@ -372,13 +377,13 @@ __d(
                   "WAWebMessageCommunityWelcomeAdminTitle.react",
                 ).communityWelcomeAdminTitle({
                   author: c,
-                  groupMetadata: y.groupMetadata,
-                  templateParams: g,
+                  groupMetadata: C.groupMetadata,
+                  templateParams: h,
                 })
               : d.jsx(
                   o("WAWebMessageCommunityWelcomeAdmin.react")
                     .MessageCommunityWelcomeAdmin,
-                  { author: c, chatId: y.id, templateParams: g },
+                  { author: c, chatId: C.id, templateParams: h },
                 ),
           };
         case "community_participant_add_rich":
@@ -392,7 +397,7 @@ __d(
               : d.jsx(
                   o("WAWebMessageCommunityWelcomeMember.react")
                     .MessageCommunityWelcomeMember,
-                  { templateParams: g, clickable: a, author: c, chatId: y.id },
+                  { templateParams: h, clickable: a, author: c, chatId: C.id },
                 ),
           };
         case "subgroup_admin_triggered_auto_add":
@@ -403,7 +408,7 @@ __d(
                   "WAWebMessageCommunityWelcomeMemberTitle.react",
                 ).communityWelcomeMemberTitle()
               : d.jsx(r("WAWebMessageCommunityWelcomeSubgroup.react"), {
-                  templateParams: g,
+                  templateParams: h,
                 }),
           };
         case "sub_group_participant_add_rich":
@@ -413,14 +418,14 @@ __d(
               ? o(
                   "WAWebMessageCommunitySubgroupWelcomeTitle.react",
                 ).communitySubgroupWelcomeTitle({
-                  templateParams: g,
+                  templateParams: h,
                   clickable: a,
                   author: c,
                 })
               : d.jsx(
                   o("WAWebMessageCommunitySubgroupWelcome.react")
                     .MessageCommunitySubgroupWelcome,
-                  { chatId: y.id, author: c, templateParams: g, clickable: a },
+                  { chatId: C.id, author: c, templateParams: h, clickable: a },
                 ),
           };
         case "community_link_parent_group_rich":
@@ -429,14 +434,14 @@ __d(
               ? o(
                   "WAWebMessageCommunityLinkGroupTitle.react",
                 ).communityLinkGroupTitle({
-                  templateParams: g,
+                  templateParams: h,
                   clickable: a,
                   author: c,
                 })
               : d.jsx(
                   o("WAWebMessageCommunityLinkGroup.react")
                     .MessageCommunityLinkGroup,
-                  { chatId: y.id, author: c, templateParams: g, clickable: a },
+                  { chatId: C.id, author: c, templateParams: h, clickable: a },
                 ),
           };
         case "ephemeral_keep_in_chat":
@@ -449,57 +454,57 @@ __d(
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatMembershipApprovalNotification",
-            ).formatMembershipApprovalNotification(f, c, g),
+            ).formatMembershipApprovalNotification(g, c, h),
           };
         case "allow_admin_reports":
           return {
             l10nBodyTextInstance: o(
               "WAWebFormatReportToAdminNotification",
-            ).formatReportToAdminNotification(c, g),
+            ).formatReportToAdminNotification(c, h),
           };
         case "allow_non_admin_sub_group_creation":
           return {
             l10nBodyTextInstance: r(
               "WAWebFormatAllowNonAdminSubGroupCreationNotification",
-            )(y, g),
+            )(C, h),
           };
         case "empty_subgroup_create":
           return {
             l10nBodyTextInstance: i
               ? o(
                   "WAWebMessageCommunityEmptySubgroupWelcomeTitle.react",
-                ).communityEmptySubgroupWelcomeTitle(y.formattedTitle)
+                ).communityEmptySubgroupWelcomeTitle(C.formattedTitle)
               : d.jsx(r("WAWebMessageCommunityEmptySubgroupWelcome.react"), {
-                  templateParams: g,
-                  subgroupChatId: y.id,
+                  templateParams: h,
+                  subgroupChatId: C.id,
                 }),
           };
         case "member_add_mode": {
-          var T,
-            D = !!((T = y.groupMetadata) != null && T.participants.iAmAdmin());
+          var D,
+            x = !!((D = C.groupMetadata) != null && D.participants.iAmAdmin());
           return {
             l10nBodyTextInstance: r("WAWebFormatMemberAddModeNotification")(
               c,
-              D,
-              g,
+              x,
+              h,
             ),
           };
         }
         case "member_link_mode": {
-          var x,
-            $ = !!((x = y.groupMetadata) != null && x.participants.iAmAdmin());
+          var $,
+            P = !!(($ = C.groupMetadata) != null && $.participants.iAmAdmin());
           return {
             l10nBodyTextInstance: r("WAWebFormatMemberLinkModeNotification")(
               c,
-              $,
-              g,
+              P,
+              h,
             ),
           };
         }
         case "join_flood_notification": {
-          var P,
-            N = !!((P = y.groupMetadata) != null && P.participants.iAmAdmin());
-          return N
+          var N,
+            M = !!((N = C.groupMetadata) != null && N.participants.iAmAdmin());
+          return M
             ? { l10nBodyTextInstance: s._(/*BTDS*/ "") }
             : { l10nBodyTextInstance: null };
         }
@@ -507,17 +512,17 @@ __d(
           return {
             l10nBodyTextInstance: r(
               "WAWebFormatCreatedSubgroupSuggestionNotification",
-            )(c, g, a),
+            )(c, h, a),
           };
         case "general_chat_add":
           return {
             l10nBodyTextInstance: i
               ? o(
                   "WAWebMessageCommunityGeneralChatWelcomeTitle.react",
-                ).communityGeneralChatWelcomeTitle(y.formattedTitle)
+                ).communityGeneralChatWelcomeTitle(C.formattedTitle)
               : d.jsx(r("WAWebMessageCommunityGeneralChatWelcome.react"), {
-                  templateParams: g,
-                  subgroupChatId: y.id,
+                  templateParams: h,
+                  subgroupChatId: C.id,
                   author: c,
                 }),
           };
@@ -526,8 +531,8 @@ __d(
             l10nBodyTextInstance: o(
               "WAWebMessageCommunityGeneralChatAutoAddDisabledNotification.react",
             ).communityGeneralChatAutoAddDisabledNotification(
-              y.formattedTitle,
-              g,
+              C.formattedTitle,
+              h,
             ),
           };
         case "community_owner_update":
@@ -536,13 +541,13 @@ __d(
               "WAWebFormatCommunityOwnerUpdateNotification",
             ).formatCommunityOwnerUpdateNotification({
               author: c,
-              templateParams: g,
+              templateParams: h,
               clickable: a,
             }),
           };
         case "is_capi_hosted_group": {
-          var M;
-          if (((M = y.groupMetadata) == null ? void 0 : M.hasCapi) === !0)
+          var w;
+          if (((w = C.groupMetadata) == null ? void 0 : w.hasCapi) === !0)
             return {
               l10nBodyTextInstance: "Test capi notification for group chat",
             };
@@ -583,13 +588,31 @@ __d(
                 "wa:groupNotification:unknown message subtype: ",
                 "",
               ])),
-            f,
+            g,
           );
           break;
       }
       return { l10nBodyTextInstance: null };
     }
-    l.getMsgTypeAndGroupBodyText = _;
+    function f(e) {
+      var t = e.participantsClickable,
+        n = e.recipients,
+        r = e.subjectClickable;
+      return n.some(function (e) {
+        return o("WAWebSystemMessagesUtils").isMe(e);
+      })
+        ? s._(/*BTDS*/ "")
+        : n.length > 1
+          ? o(
+              "WAWebFormatManyJoinedViaInviteNotification",
+            ).formatManyJoinedViaInviteNotification({
+              participantsClickable: t,
+              participantsCount: n.length,
+            })
+          : s._(/*BTDS*/ "", [s._param("name", r)]);
+    }
+    ((f.displayName = f.name + " [from " + i.id + "]"),
+      (l.getMsgTypeAndGroupBodyText = _));
   },
   226,
 );

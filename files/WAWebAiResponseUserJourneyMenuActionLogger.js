@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebBotBaseGating",
     "WAWebMsgGetters",
+    "WAWebNoop",
     "WAWebSendReactionsTrayConstants",
     "getErrorSafe",
   ],
@@ -15,56 +16,72 @@ __d(
         "WAWebAiResponseUserJourneyMenuActionLoggerImpl",
       ).__setRef("WAWebAiResponseUserJourneyMenuActionLogger");
     function u(e, t) {
-      p([t], function (n) {
+      f([t], function (n) {
         return n.logAiResponseMenuAction({ action: e, response: t });
       });
     }
     function c(e, t) {
-      p(t, function (t, n) {
+      f(t, function (t, n) {
         return t.logAiResponseMenuActions({ action: e, responses: n });
       });
     }
-    function d(e, t) {
+    function d(e) {
+      f([e], function (e, t) {
+        return e.logAiResponseReplySuccess({ responses: t });
+      });
+    }
+    function m(e, t, n) {
+      if (t != null) {
+        var o = t.id.remote.equals(n);
+        e.then(function (e) {
+          e && o && d(t);
+        }, r("WAWebNoop")).catch(g);
+      }
+    }
+    function p(e, t) {
       t.length !== 0 &&
-        p(e, function (e, n) {
+        f(e, function (e, n) {
           return e.logAiResponseForwardSuccess({
             destinationChatIds: t,
             responses: n,
           });
         });
     }
-    function m(e, t) {
+    function _(e, t) {
       e !== o("WAWebSendReactionsTrayConstants").MORE_REACTIONS &&
-        p([t], function (n) {
+        f([t], function (n) {
           return n.logAiResponseReaction({ emoji: e, response: t });
         });
     }
-    function p(t, n) {
+    function f(e, t) {
       if (!o("WAWebBotBaseGating").isAiResponseLoggingKilled()) {
-        var a = t.filter(o("WAWebMsgGetters").getIsMetaBotResponse);
-        a.length !== 0 &&
+        var n = e.filter(o("WAWebMsgGetters").getIsMetaBotResponse);
+        n.length !== 0 &&
           s
             .load()
             .then(function (e) {
-              return n(e, a);
+              return t(e, n);
             })
-            .catch(function (t) {
-              o("WALogger")
-                .WARN(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "[ai response user journey] menu action logging failed",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(t))
-                .sendLogs("ai-response-menu-action-log-failed");
-            });
+            .catch(g);
       }
+    }
+    function g(t) {
+      o("WALogger")
+        .WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "[ai response user journey] menu action logging failed",
+            ])),
+        )
+        .catching(r("getErrorSafe")(t))
+        .sendLogs("ai-response-menu-action-log-failed");
     }
     ((l.logAiResponseMenuActionTap = u),
       (l.logAiResponseMenuActionTaps = c),
-      (l.logAiResponseForwardSuccess = d),
-      (l.logAiResponseReactionTap = m));
+      (l.logAiResponseReplySuccess = d),
+      (l.logAiResponseReplySuccessAfterSend = m),
+      (l.logAiResponseForwardSuccess = p),
+      (l.logAiResponseReactionTap = _));
   },
   98,
 );

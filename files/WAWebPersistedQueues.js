@@ -30,8 +30,8 @@ __d(
       p = !1;
     function _(e) {
       if (m != null) return m;
-      var t = h().then(function (t) {
-        t && f(e);
+      var t = y().then(function (n) {
+        return f(n, e, t);
       });
       return (
         (m = t),
@@ -41,21 +41,24 @@ __d(
         t
       );
     }
-    function f(e) {
+    function f(e, t, n) {
+      e ? g(t) : r("WAWebIndexedDB") != null && m === n && (m = null);
+    }
+    function g(e) {
       if (o("WAWebJobsMigrationGating").isPersistedQueuesEnabled()) {
         if (
           e ||
           o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd
         ) {
-          g();
+          h();
           return;
         }
         o("WAWebEventsWaitForOfflineDeliveryEnd")
           .waitForOfflineDeliveryEnd({ ignoreInit: !0 })
-          .finally(g);
+          .finally(h);
       }
     }
-    function g() {
+    function h() {
       (o("WAWebAddonDeletionQueue").startAddonDeletionQueueDrain(),
         o("WAWebKeyShareQueue").startKeyShareQueue(),
         o(
@@ -63,8 +66,8 @@ __d(
         ).startMetaAiThreadServerDeleteQueue(),
         o("WAWebResendMsgQueue").startResendQueues());
     }
-    async function h() {
-      var t = await y();
+    async function y() {
+      var t = await C();
       return t == null
         ? (r("WAWebODS").incr("web.persisted_queues.error.unpersisted"), !1)
         : (o("WAWebPersistedQueuesRegistry").bindPersistedQueues(t),
@@ -86,7 +89,7 @@ __d(
             }),
           !0);
     }
-    async function y() {
+    async function C() {
       if (r("WAWebIndexedDB") == null) return null;
       try {
         return (
@@ -109,11 +112,11 @@ __d(
                     ])),
                   t,
                 ),
-                  b(t));
+                  v(t));
               },
             },
             onBlockingError: function (t) {
-              (r("WAWebODS").incr("web.persisted_queues.error.blocking"), C(t));
+              (r("WAWebODS").incr("web.persisted_queues.error.blocking"), b(t));
             },
             qplEvent: r("qpl")._(891432473, "3638"),
             schema: o("WAWebPersistedQueuesRegistry").persistedQueueStores,
@@ -129,7 +132,7 @@ __d(
         );
       }
     }
-    function C(e) {
+    function b(e) {
       p ||
         ((p = !0),
         o("WALogger")
@@ -143,7 +146,7 @@ __d(
           )
           .sendLogs("persisted-queues-unrecoverable"));
     }
-    function b(e) {
+    function v(e) {
       var t = o("WAWebPersistedQueuesRegistry").PERSISTED_QUEUES_DB_ALIAS + ".",
         n = e.startsWith(t) ? e.slice(t.length) : e;
       e: {

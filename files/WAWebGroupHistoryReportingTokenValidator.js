@@ -136,10 +136,10 @@ __d(
             : o("WAWebMessagingGatingUtils").getSenderReportingTokenVersion(),
         s = await C(t, n, a, l, i);
       if (!h(s == null ? void 0 : s.match)) {
-        var m = v(e, t, i, n);
+        var m = S(e, t, i, n);
         if (m != null)
           return {
-            row: b({ ctx: n, parsedMsg: e, receivedInfo: m, stanzaId: a }),
+            row: v({ ctx: n, parsedMsg: e, receivedInfo: m, stanzaId: a }),
             failureReason: null,
           };
       }
@@ -168,10 +168,10 @@ __d(
         );
       }
       var g = s.computedInfo,
-        S = s.match,
-        R = S.failureReason,
-        L = S.isValid,
-        E = S.receivedInfo;
+        b = s.match,
+        R = b.failureReason,
+        L = b.isValid,
+        E = b.receivedInfo;
       if (E == null) return { row: null, failureReason: R };
       var k =
         R != null &&
@@ -205,7 +205,7 @@ __d(
             validationPolicy: E.validationPolicy,
           })),
         {
-          row: b({
+          row: v({
             computedInfo: g,
             ctx: n,
             isValid: L,
@@ -244,32 +244,61 @@ __d(
       );
     }
     async function C(e, t, n, r, a) {
-      if (t.bundleMessageSecret == null) return null;
-      var i = await o(
+      var i,
+        l,
+        s = t.bundleMessageSecret;
+      if (s == null) return null;
+      var u = new Set([r]);
+      for (var c of a) {
+        var d = c.version;
+        d != null &&
+          d > 0 &&
+          o("WAWebReportingTokenUtils").isSupportedReceiveVersion(d) &&
+          u.add(d);
+      }
+      var m = await Promise.all(
+        Array.from(u, function (r) {
+          return b(e, t, s, n, r, a);
+        }),
+      );
+      return (i =
+        (l = m.find(function (e) {
+          return h(e.match);
+        })) != null
+          ? l
+          : m[0]) != null
+        ? i
+        : null;
+    }
+    async function b(e, t, n, r, a, i) {
+      var l = await o(
           "WAWebGroupHistoryReportingTokenGenerator",
         ).computeReportingTokenForMessage({
-          bundleMessageSecret: t.bundleMessageSecret,
+          bundleMessageSecret: n,
           groupJid: t.groupJid,
           msgInfo: e,
-          reportingTokenVersion: r,
+          reportingTokenVersion: a,
           senderJid: t.senderJid,
-          stanzaId: n,
+          stanzaId: r,
         }),
-        l = i.info,
-        s = i.isSupportedReceiveVersion,
-        u = R(l, a);
-      return u.failureReason != null && !s
+        s = l.info,
+        u = l.isSupportedReceiveVersion,
+        c = i.filter(function (e) {
+          return e.version == null || e.version === a;
+        }),
+        d = L(s, c);
+      return d.failureReason != null && !u
         ? {
-            computedInfo: l,
-            match: babelHelpers.extends({}, u, {
+            computedInfo: s,
+            match: babelHelpers.extends({}, d, {
               failureReason: o(
                 "WAWebWamEnumReportingTokenValidationFailureReason",
               ).REPORTING_TOKEN_VALIDATION_FAILURE_REASON.UNSUPPORTED_VERSION,
             }),
           }
-        : { computedInfo: l, match: u };
+        : { computedInfo: s, match: d };
     }
-    function b(e) {
+    function v(e) {
       var t = e.computedInfo,
         n = t === void 0 ? null : t,
         r = e.ctx,
@@ -305,7 +334,7 @@ __d(
         d
       );
     }
-    function v(e, t, n, r) {
+    function S(e, t, n, r) {
       var a = n.find(function (e) {
         return (
           e.reportingToken == null &&
@@ -323,7 +352,7 @@ __d(
         ).isMissingReportingTokenDetectionEnabled()
       )
         return null;
-      var i = S(t);
+      var i = R(t);
       return i == null
         ? null
         : (o("WALogger")
@@ -357,7 +386,7 @@ __d(
           }),
           a);
     }
-    function S(e) {
+    function R(e) {
       var t;
       return (t = o(
         "WAWebGroupHistoryReportingTokenGenerator",
@@ -371,7 +400,7 @@ __d(
         ? void 0
         : t.version;
     }
-    function R(e, t) {
+    function L(e, t) {
       var n;
       if (
         (e == null ? void 0 : e.reportingToken) == null ||

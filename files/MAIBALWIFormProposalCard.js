@@ -306,7 +306,9 @@ __d(
           w(a).length === 0 &&
           o("MAIBALWIFormProposalForm").getLWIApplySideEffectBudgetToMinor(a) ==
             null &&
-          i == null,
+          (i == null ||
+            i.from === "AUTO_TARGETING" ||
+            i.to === "AUTO_TARGETING"),
         isTaken: !0,
         value: (r = l == null ? void 0 : l.to) != null ? r : null,
       };

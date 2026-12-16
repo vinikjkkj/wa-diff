@@ -47,9 +47,10 @@ __d(
               a = r ? d : d - 1;
             }
           } else return;
-          (t.preventDefault(), t.stopPropagation());
-          var m = o[a];
-          m instanceof HTMLElement && m.focus();
+          if ((t.preventDefault(), t.stopPropagation(), o.length !== 0)) {
+            var m = o[(a + o.length) % o.length];
+            m instanceof HTMLElement && m.focus();
+          }
         }
       }
     }

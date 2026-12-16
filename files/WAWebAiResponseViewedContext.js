@@ -15,6 +15,7 @@ __d(
     "WAWebMsgType",
     "WAWebThreadUtils",
     "WAWebUnifiedResponseUtils",
+    "WAWebWamEnumAiResponseViewedMomentType",
     "WAWebWamEnumBotPromptType",
     "WAWebWamEnumBotResponseType",
     "WAWebWamEnumBotType",
@@ -26,27 +27,34 @@ __d(
       s = 1e3,
       u = 60 * s,
       c = { loadPrompt: h, getRawBotEntryPoint: v };
-    async function d(e, t, n) {
-      var r;
-      if ((n === void 0 && (n = c), !p(e) || !m(e))) return null;
-      var a = o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(e),
-        i = n.getRawBotEntryPoint(e),
-        l = await n.loadPrompt(e),
-        s = o("WAWebMsgGetters").getSender(e);
-      if (l == null || l.id.fromMe !== !0 || s == null) return null;
-      var u = y(l.t, t);
-      return u == null || !p(e)
+    async function d(e, t, n, r) {
+      var a;
+      if (
+        (n === void 0 && (n = c),
+        r === void 0 &&
+          (r = o("WAWebWamEnumAiResponseViewedMomentType")
+            .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED),
+        !p(e, r) || !m(e))
+      )
+        return null;
+      var i = o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(e),
+        l = n.getRawBotEntryPoint(e),
+        s = await n.loadPrompt(e),
+        u = o("WAWebMsgGetters").getSender(e);
+      if (s == null || s.id.fromMe !== !0 || u == null) return null;
+      var d = y(s.t, t);
+      return d == null || !p(e, r)
         ? null
         : {
-            botPromptType: C(l.type),
-            botResponseId: a,
+            botPromptType: C(s.type),
+            botResponseId: i,
             botResponseType: f(e),
-            botType: _(e, s),
+            botType: _(e, u),
             chatId: e.id.remote,
-            legacyThreadId: (r = b(e.threadIds)) != null ? r : b(l.threadIds),
-            msElapsedSincePrompt: u,
-            rawBotEntryPoint: i,
-            rawPromptEntryPoint: S(l),
+            legacyThreadId: (a = b(e.threadIds)) != null ? a : b(s.threadIds),
+            msElapsedSincePrompt: d,
+            rawBotEntryPoint: l,
+            rawPromptEntryPoint: S(s),
           };
     }
     function m(e) {
@@ -55,12 +63,18 @@ __d(
         o("WAWebMsgGetters").getIsHatchBotResponse(e)
       );
     }
-    function p(e) {
-      if (e.id.fromMe || o("WAWebMsgGetters").getIsCoexV2Relay(e)) return !1;
-      var t =
+    function p(e, t) {
+      if (
+        (t === void 0 &&
+          (t = o("WAWebWamEnumAiResponseViewedMomentType")
+            .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED),
+        e.id.fromMe || o("WAWebMsgGetters").getIsCoexV2Relay(e))
+      )
+        return !1;
+      var n =
         o("WAWebMsgGetters").getIsMetaBotResponse(e) ||
         o("WAWebMsgGetters").getIsHatchBotResponse(e);
-      return t && g(e) && e.isForwarded !== !0;
+      return n && g(e, t);
     }
     function _(e, t) {
       return o("WAWebBotUtils").isTeeBotWid(t)
@@ -78,13 +92,18 @@ __d(
         ? o("WAWebWamEnumBotResponseType").BOT_RESPONSE_TYPE.IMAGE
         : o("WAWebWamEnumBotResponseType").BOT_RESPONSE_TYPE.TEXT;
     }
-    function g(e) {
-      var t;
+    function g(e, t) {
+      var n;
       return (
-        ((t = e.aiThreadInfo) == null ? void 0 : t.aiThreadType) !==
+        ((n = e.aiThreadInfo) == null ? void 0 : n.aiThreadType) !==
           o("WAWebAiThreadTypeUtils").AiThreadType.Incognito &&
         e.forwardedAiBotMessageInfo == null &&
-        o("WAWebAiResponseUserJourneyMsgUtils").isFinalBotResponse(e)
+        e.isForwarded !== !0 &&
+        e.type !== o("WAWebMsgType").MSG_TYPE.REVOKED &&
+        (t ===
+          o("WAWebWamEnumAiResponseViewedMomentType")
+            .AI_RESPONSE_VIEWED_MOMENT_TYPE.FIRST_RESPONSE_TOKEN_VIEWED ||
+          o("WAWebAiResponseUserJourneyMsgUtils").isFinalBotResponse(e))
       );
     }
     async function h(t) {

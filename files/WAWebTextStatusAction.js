@@ -81,6 +81,14 @@ __d(
       }
     }
     async function f(e) {
+      var t = g(e);
+      if (t != null) {
+        var n = await t.pendingAction;
+        if (!(await t.accepted)) throw n != null ? n : t.failedAction;
+        return n;
+      }
+    }
+    function g(e) {
       var t = e.duration,
         n = e.emoji,
         r = e.isUndoAction,
@@ -89,77 +97,91 @@ __d(
         l = e.toastId,
         c = l === void 0 ? o("WAWebActionToast.react").genId() : l,
         d = o("WAWebContactCollection").ContactCollection.getMeContact();
-      if (d) {
-        var m = !i && !n,
-          p = o("WAWebContactTextStatusBridge").setTextStatus(i, n, t),
-          _ = s._(/*BTDS*/ ""),
-          g = s._(/*BTDS*/ ""),
-          h = new (o("WAWebActionToast.react").ActionType)(_),
-          C = y(d),
-          b = p
-            .then(function (e) {
-              if (e.result === "SUCCESS") {
-                o("WAWebUpdateTextStatusForContact").updateTextStatusForContact(
-                  {
-                    contactId: d.id,
-                    textString: i,
-                    emoji: n,
-                    ephemeralDuration: t,
-                    newUpdateTime: m ? 0 : o("WATimeUtils").unixTime(),
-                    source: "set-self",
-                  },
-                );
-                var r = a
-                  ? void 0
-                  : {
-                      actionText: s._(/*BTDS*/ ""),
-                      actionHandler: function () {
-                        return f(
-                          babelHelpers.extends({}, C, {
-                            isUndoAction: !0,
-                            toastId: c,
-                          }),
-                        );
-                      },
-                    };
-                return new (o("WAWebActionToast.react").ActionType)(_, r);
-              } else if (e.result === "FAILURE")
-                return new (o("WAWebActionToast.react").ActionType)(g);
-            })
-            .catch(function (e) {
-              throw new (o("WAWebActionToast.react").ActionType)(g, {
-                actionText: s._(/*BTDS*/ ""),
-                actionHandler: function () {
-                  return f({
-                    duration: t,
-                    emoji: n,
-                    isUndoAction: a,
-                    text: i,
-                    toastId: c,
-                  });
-                },
+      if (!d) return null;
+      var m = !i && !n,
+        p = o("WAWebContactTextStatusBridge").setTextStatus(i, n, t),
+        _ = s._(/*BTDS*/ ""),
+        f = s._(/*BTDS*/ ""),
+        h = new (o("WAWebActionToast.react").ActionType)(_),
+        y = C(d),
+        b = p
+          .then(function (e) {
+            if (e.result === "SUCCESS") {
+              o("WAWebUpdateTextStatusForContact").updateTextStatusForContact({
+                contactId: d.id,
+                textString: i,
+                emoji: n,
+                ephemeralDuration: t,
+                newUpdateTime: m ? 0 : o("WATimeUtils").unixTime(),
+                source: "set-self",
               });
+              var r = a
+                ? void 0
+                : {
+                    actionText: s._(/*BTDS*/ ""),
+                    actionHandler: async function () {
+                      var e;
+                      return (e = g(
+                        babelHelpers.extends({}, y, {
+                          isUndoAction: !0,
+                          toastId: c,
+                        }),
+                      )) == null
+                        ? void 0
+                        : e.pendingAction;
+                    },
+                  };
+              return new (o("WAWebActionToast.react").ActionType)(_, r);
+            } else if (e.result === "FAILURE")
+              return new (o("WAWebActionToast.react").ActionType)(f);
+          })
+          .catch(function (e) {
+            throw new (o("WAWebActionToast.react").ActionType)(f, {
+              actionText: s._(/*BTDS*/ ""),
+              actionHandler: async function () {
+                var e;
+                return (e = g({
+                  duration: t,
+                  emoji: n,
+                  isUndoAction: a,
+                  text: i,
+                  toastId: c,
+                })) == null
+                  ? void 0
+                  : e.pendingAction;
+              },
             });
-        return (
-          o("WAWebToastManager").ToastManager.open(
-            u.jsx(o("WAWebActionToast.react").ActionToast, {
-              id: c,
-              initialAction: h,
-              pendingAction: b,
-            }),
+          });
+      return (
+        o("WAWebToastManager").ToastManager.open(
+          u.jsx(o("WAWebActionToast.react").ActionToast, {
+            id: c,
+            initialAction: h,
+            pendingAction: b,
+          }),
+        ),
+        {
+          accepted: p.then(
+            function (e) {
+              return e.result === "SUCCESS";
+            },
+            function () {
+              return !1;
+            },
           ),
-          b
-        );
-      }
+          failedAction: new (o("WAWebActionToast.react").ActionType)(f),
+          pendingAction: b,
+        }
+      );
     }
-    async function g() {
+    async function h() {
       return o("WAWebApiTextStatusSuggestions").getTextStatusSuggestions();
     }
-    async function h(e) {
+    async function y(e) {
       var t = e.slice(0, o("WAWebTextStatusUtils").SUGGESTIONS_MAX_COUNT);
       return o("WAWebApiTextStatusSuggestions").setTextStatusSuggestions(t);
     }
-    function y(e) {
+    function C(e) {
       var t;
       return o("WAWebTextStatusUtils").hasTextStatusSet({
         textStatusEmoji: e.textStatusEmoji,
@@ -186,8 +208,8 @@ __d(
     }
     ((l.getTextStatus = _),
       (l.setMyTextStatus = f),
-      (l.getSuggestions = g),
-      (l.setSuggestions = h));
+      (l.getSuggestions = h),
+      (l.setSuggestions = y));
   },
   226,
 );

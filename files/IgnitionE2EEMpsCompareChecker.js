@@ -273,12 +273,14 @@ __d(
       var d = o("WATimeUtils").castToMillisTime(o("WATimeUtils").unixTimeMs());
       try {
         if (
+          (t === "DNPP" &&
+            o("EBMinosServerOriginGating").logServerOriginPaymentsXmaExposure(),
           !o("WAE2EEIgnitionGating").isE2EEIgnitionSyncEnabled() ||
-          !c(a) ||
-          (n === "admin_message" &&
-            !o("WAE2EEIgnitionGating").isE2EEIgnitionAdminCompareEnabled()) ||
-          (n === "payment_message" &&
-            !o("WAE2EEIgnitionGating").isE2EEIgnitionPaymentCompareEnabled())
+            !c(a) ||
+            (n === "admin_message" &&
+              !o("WAE2EEIgnitionGating").isE2EEIgnitionAdminCompareEnabled()) ||
+            (n === "payment_message" &&
+              !o("WAE2EEIgnitionGating").isE2EEIgnitionPaymentCompareEnabled()))
         )
           return;
         var _ = r("MAWEBLSInWorkerSwitch").isEnabled();

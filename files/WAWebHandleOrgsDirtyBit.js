@@ -24,7 +24,7 @@ __d(
       try {
         var t = await o("WAWebBackendApi").frontendSendAndReceive(
           "syncOrgsInBackground",
-          { bypassCooldown: !0, forceDirectory: !0 },
+          { forceDirectories: !0, forceList: !0 },
         );
         return (
           t ||

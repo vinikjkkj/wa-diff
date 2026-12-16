@@ -67,6 +67,10 @@ __d(
               )
               .sendLogs("group-history-bundle-send-failed"),
             { bundleAcked: !1, noticeAcked: !1 });
+      l != null &&
+        o(
+          "WAWebGroupHistorySenderUserJourneyLogger",
+        ).GroupHistorySenderUserJourneyLogger.bundleMessageAcked(l);
       var v = d.groupHistoryBundleMetadata;
       if (v == null)
         return (

@@ -29,7 +29,7 @@ __d(
               },
             },
             encryptMedia: r("WAWebCryptoEncryptMedia"),
-            encryptMediaFromBlob: u,
+            encryptMediaFromBlob: c,
           }) || this
         );
       }
@@ -37,7 +37,8 @@ __d(
       var n = t.prototype;
       return (
         (n.encryptAndUpload = async function (t, n) {
-          var e = t.blob;
+          var e = t.blob,
+            a = s(n);
           t.uploadQpl.addAnnotations({
             bool: {
               worker_bridge_ready: o(
@@ -45,21 +46,21 @@ __d(
               ).isBackendWorkerBridgeReady(),
             },
           });
-          var a = await r("WAPromiseRaceAbort")(
+          var i = await r("WAPromiseRaceAbort")(
             o("WAWebBackendWorkerClient").getBackendWorkerBridge(),
             t.signal,
           ).catch(function (e) {
-            throw (s(t.uploadQpl, e), e);
+            throw (u(t.uploadQpl, e), a.reportUnreportedFailure(e), e);
           });
           t.uploadQpl.addPoint("worker_bridge_acquired");
-          var i = o("WAWebUploadManagerBase").getNextUploadId();
+          var l = o("WAWebUploadManagerBase").getNextUploadId();
           if (t.signal.aborted) {
-            var l = new (o("WAAbortError").AbortError)();
-            throw (s(t.uploadQpl, l), l);
+            var c = new (o("WAAbortError").AbortError)();
+            throw (u(t.uploadQpl, c), a.reportUnreportedFailure(c), c);
           }
           o("WAWebMainThreadUploadManagerHandler").registerUploadCallbacks(
-            i,
-            babelHelpers.extends({}, n, {
+            l,
+            babelHelpers.extends({}, a.callbacks, {
               handleUploadProgress: function (r) {
                 (n.handleUploadProgress(r),
                   t.onProgress == null ||
@@ -70,17 +71,17 @@ __d(
               },
             }),
           );
-          var u = function () {
-            a.fireAndForget("media", "abortUpload", { uploadId: i });
+          var d = function () {
+            i.fireAndForget("media", "abortUpload", { uploadId: l });
           };
-          t.signal.addEventListener("abort", u, { once: !0 });
-          var c = function () {
+          t.signal.addEventListener("abort", d, { once: !0 });
+          var m = function () {
             return o(
               "WAWebMainThreadUploadManagerHandler",
-            ).unregisterUploadCallbacks(i);
+            ).unregisterUploadCallbacks(l);
           };
           try {
-            var d = a.sendAndReceive("media", "encryptAndUpload", {
+            var p = i.sendAndReceive("media", "encryptAndUpload", {
               blob: e,
               type: t.type,
               mediaKey: t.mediaKey,
@@ -91,28 +92,50 @@ __d(
               isViewOnce: t.isViewOnce,
               isHdPhoto: t.isHdPhoto,
               token: t.token,
-              uploadId: i,
+              uploadId: l,
               mediaId: n.mediaId,
               serializedUploadQpl: o(
                 "WAWebMainThreadQplHandler",
               ).serializeQplForBridge(t.uploadQpl),
             });
-            d.then(c, function (e) {
-              (c(), s(t.uploadQpl, e));
+            p.then(m, function (e) {
+              (m(), u(t.uploadQpl, e), a.reportUnreportedFailure(e));
             });
-            var m = await r("WAPromiseRaceAbort")(d, t.signal);
-            if (m.success) return m.value;
+            var _ = await r("WAPromiseRaceAbort")(p, t.signal);
+            if (_.success) return _.value;
             throw o("WAWebDeserializeBridgedError").deserializeBridgedError(
-              m.error,
+              _.error,
             );
           } finally {
-            t.signal.removeEventListener("abort", u);
+            t.signal.removeEventListener("abort", d);
           }
         }),
         t
       );
     })(o("WAWebUploadManagerBase").UploadManagerBase);
-    function s(e, t) {
+    function s(e) {
+      var t = !1,
+        n = function () {
+          return t ? !1 : ((t = !0), !0);
+        };
+      return {
+        callbacks: babelHelpers.extends({}, e, {
+          handleCheckExistingSuccess: function () {
+            n() && e.handleCheckExistingSuccess();
+          },
+          handleUploadSuccess: function () {
+            n() && e.handleUploadSuccess();
+          },
+          handleUploadError: function (r) {
+            n() && e.handleUploadError(r);
+          },
+        }),
+        reportUnreportedFailure: function (o) {
+          n() && e.handleUploadError(r("getErrorSafe")(o));
+        },
+      };
+    }
+    function u(e, t) {
       if (e.isActive()) {
         var n = r("getErrorSafe")(t);
         n.name === o("WAAbortError").ABORT_ERROR
@@ -120,15 +143,15 @@ __d(
           : e.endFailWithError("upload_failed", n.message);
       }
     }
-    var u = function (t) {
+    var c = function (t) {
         return o("WAWebCryptoEncryptMediaFromBlobLoadable")
           .requireEncryptMediaFromBlob()
           .then(function (e) {
             return e(t);
           });
       },
-      c = new e();
-    l.default = c;
+      d = new e();
+    l.default = d;
   },
   98,
 );

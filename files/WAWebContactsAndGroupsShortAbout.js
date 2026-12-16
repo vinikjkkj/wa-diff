@@ -6,7 +6,6 @@ __d(
     "WAWebContactsAndGroupsGroupInteractions",
     "WAWebContactsAndGroupsSampleData",
     "WAWebFrontendContactGetters",
-    "WAWebTextStatusGatingUtils",
     "WAWebTextStatusUtils",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -22,10 +21,7 @@ __d(
       d = [],
       m = null;
     function p(e) {
-      return (
-        e.isRegularUser() &&
-        o("WAWebTextStatusGatingUtils").receiveTextStatusForNewSurfacesEnabled()
-      );
+      return e.isRegularUser();
     }
     function _(e) {
       var t;

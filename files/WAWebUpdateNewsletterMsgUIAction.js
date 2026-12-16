@@ -15,6 +15,7 @@ __d(
     "WAWebNewsletterPollVotesModelCollection",
     "WAWebNewsletterReactionCollection",
     "WAWebQueryAndUpdateNewslettersMetadataAction",
+    "WAWebQuotedMsgModelUtils",
     "WAWebReactionsMsgAction",
     "WAWebRevokeMsgAction",
     "WAWebUpdateLastAddOnPreviewChatAction",
@@ -44,7 +45,7 @@ __d(
       if (t.type === "reaction") return u(t);
       if (t.type === "poll_update")
         return t.subtype === "poll_vote" ? c(t) : void 0;
-      if (t.subtype === "admin_revoke") return d(t, n);
+      if (t.subtype === "admin_revoke") return d(t);
       t.type !== o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
         (await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
           i.id,
@@ -111,25 +112,21 @@ __d(
         }
       }
     }
-    async function d(e, t) {
-      var n,
-        a =
-          (n = r("WAWebNewsletterCollection").get(t)) == null
-            ? void 0
-            : n.msgs.get(e.protocolMessageKey);
-      return a == null
+    async function d(e) {
+      var t = o("WAWebMsgCollection").MsgCollection.get(e.protocolMessageKey);
+      return t == null || o("WAWebQuotedMsgModelUtils").isQuotePreview(t)
         ? Promise.resolve()
         : (o(
             "WAWebUpdateLastAddOnPreviewChatAction",
-          ).deleteModelsForLastAddOnPreview([a.id.toString()]),
+          ).deleteModelsForLastAddOnPreview([t.id.toString()]),
           await o(
             "WAWebNewsletterMessageDeliveryUpdateAction",
           ).removeMessageDeliveryUpdates(
-            o("WAWebFrontendMsgGetters").getChat(a),
-            [a],
+            o("WAWebFrontendMsgGetters").getChat(t),
+            [t],
           ),
           Promise.resolve(
-            o("WAWebRevokeMsgAction").revoke(a, {
+            o("WAWebRevokeMsgAction").revoke(t, {
               subtype: e.subtype,
               msgKey: e.id,
               sender: o("WAWebMsgGetters").getIsSentByMe(e)

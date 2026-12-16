@@ -15,6 +15,7 @@ __d(
     "WAWebContactsAndGroupsPresence",
     "WAWebContactsAndGroupsShownText",
     "WAWebContactsAndGroupsThisWeek",
+    "WAWebContactsAndGroupsTypoSearch",
     "WAWebFavoriteCollection",
     "WAWebFormatConfiguration",
     "WAWebFrontendChatGetters",
@@ -52,32 +53,37 @@ __d(
         m = d === void 0 ? c : d,
         p = t.query,
         _ = t.sort,
-        f = S(p),
-        y = e.filter(function (e) {
-          return f(e) && L(e, a, u, m);
-        });
+        f = o("WAWebContactsAndGroupsTypoSearch").filterWithTypoFallback(
+          e,
+          p,
+          function (e) {
+            return L(e, a, u, m);
+          },
+          S(p),
+          o("WAWebContactsAndGroupsTypoSearch").matchesContactWithTypos,
+        );
       return _ === "recent"
-        ? h(y, l, u, !1)
+        ? h(f, l, u, !1)
         : _ === "recentAscending"
-          ? h(y, l, u, !0)
+          ? h(f, l, u, !0)
           : _ === "nameAscending"
-            ? y
+            ? f
             : _ === "nameDescending"
-              ? y.reverse()
+              ? f.reverse()
               : _ === "groupsInCommon"
-                ? g(y, r, !1)
+                ? g(f, r, !1)
                 : _ === "groupsInCommonAscending"
-                  ? g(y, r, !0)
+                  ? g(f, r, !0)
                   : _ === "phone"
                     ? o("WAWebContactsAndGroupsShownText").sortByShownText(
-                        y,
+                        f,
                         o("WAWebContactsAndGroupsContactDisplay")
                           .getContactsAndGroupsPhoneOrUsername,
                         !1,
                       )
                     : _ === "phoneDescending"
                       ? o("WAWebContactsAndGroupsShownText").sortByShownText(
-                          y,
+                          f,
                           o("WAWebContactsAndGroupsContactDisplay")
                             .getContactsAndGroupsPhoneOrUsername,
                           !0,

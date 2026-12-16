@@ -12,36 +12,38 @@ __d(
     "WAWebWamEnumGroupHistorySenderActionType",
     "WAWebWamEnumGroupHistorySystemMessageType",
     "WAWebWamEnumGroupHistoryToggleMode",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
-      u = {
-        add: (s = o("WAWebWamEnumGroupHistorySystemMessageType"))
+      u,
+      c = {
+        add: (u = o("WAWebWamEnumGroupHistorySystemMessageType"))
           .GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.MANUALLY_ADD,
-        auto_add: s.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_AUTO_ADD,
-        invite: s.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_ACCEPT,
-        invite_auto_add: s.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_AUTO_ADD,
-        linked_group_join: s.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.COMMUNITY,
-        v4_add_invite_join: s.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_LINK,
+        auto_add: u.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_AUTO_ADD,
+        invite: u.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_ACCEPT,
+        invite_auto_add: u.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_AUTO_ADD,
+        linked_group_join: u.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.COMMUNITY,
+        v4_add_invite_join: u.GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.INVITE_LINK,
       };
-    function c(e) {
+    function d(e) {
       var t;
       return e == null
         ? o("WAWebWamEnumGroupHistorySystemMessageType")
             .GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.UNKNOWN
-        : (t = u[e]) != null
+        : (t = c[e]) != null
           ? t
           : o("WAWebWamEnumGroupHistorySystemMessageType")
               .GROUP_HISTORY_SYSTEM_MESSAGE_TYPE.UNKNOWN;
     }
-    function d(e) {
+    function m(e) {
       return o("WAWebGroupHistoryAgentBundleFilter").isAgentHistoryBundle(e)
         ? o("WAWebWamEnumBundleRecipientType").BUNDLE_RECIPIENT_TYPE.MUSE_AGENT
         : o("WAWebWamEnumBundleRecipientType").BUNDLE_RECIPIENT_TYPE.PEOPLE;
     }
-    function m(e) {
+    function p(e) {
       return e == null
         ? o("WAWebWamEnumGroupHistoryIneligibilityReason")
             .GROUP_HISTORY_INELIGIBILITY_REASON.UNKNOWN
@@ -72,29 +74,26 @@ __d(
                         );
                       })();
     }
-    var p = (function () {
+    var _ = (function () {
       function t() {}
       var n = t.prototype;
       return (
         (n.$1 = function (n) {
-          var t = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
-          if (t == null) {
-            o("WALogger").WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[group-history][M2] Unified session ID is null",
-                ])),
-            );
-            return;
+          try {
+            f(n);
+          } catch (t) {
+            o("WALogger")
+              .WARN(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "[group-history][M2] sender user journey row ",
+                    " failed",
+                  ])),
+                String(n.groupHistorySenderActionType),
+              )
+              .catching(r("getErrorSafe")(t))
+              .sendLogs("group-history-sender-journey-log-failed");
           }
-          new (o(
-            "WAWebGroupHistorySenderUserJourneyWamEvent",
-          ).GroupHistorySenderUserJourneyWamEvent)(
-            babelHelpers.extends({}, n, {
-              userJourneyTs: o("WATimeUtils").unixTimeMs(),
-              unifiedSessionId: t,
-            }),
-          ).commit();
         }),
         (n.$2 = function (t, n) {
           var e = n.groupHistorySystemMessageType,
@@ -304,7 +303,7 @@ __d(
         (n.sendAcked = function (t, n) {
           var e = n.bundleAcked,
             r = n.noticeAcked;
-          e && (this.bundleMessageAcked(t), r && this.noticeMessageAcked(t));
+          e && r && this.noticeMessageAcked(t);
         }),
         (n.$5 = function (t, n) {
           var e = n.ineligibleReason,
@@ -383,7 +382,7 @@ __d(
             groupHistorySenderActionType: o(
               "WAWebWamEnumGroupHistorySenderActionType",
             ).GROUP_HISTORY_SENDER_ACTION_TYPE.GROUP_HISTORY_FOOTER_DISPLAYED,
-            groupHistoryToggleMode: _(a),
+            groupHistoryToggleMode: g(a),
             isGroupHistoryToggledOn: r,
             toggleDefaultOn: i.toggleDefaultOn,
             togglePerGroupUsageActivated: i.togglePerGroupUsageActivated,
@@ -470,7 +469,27 @@ __d(
         t
       );
     })();
-    function _(e) {
+    function f(e) {
+      var t = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
+      if (t == null) {
+        o("WALogger").WARN(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[group-history][M2] Unified session ID is null",
+            ])),
+        );
+        return;
+      }
+      new (o(
+        "WAWebGroupHistorySenderUserJourneyWamEvent",
+      ).GroupHistorySenderUserJourneyWamEvent)(
+        babelHelpers.extends({}, e, {
+          userJourneyTs: o("WATimeUtils").unixTimeMs(),
+          unifiedSessionId: t,
+        }),
+      ).commit();
+    }
+    function g(e) {
       return e === !0
         ? o("WAWebWamEnumGroupHistoryToggleMode").GROUP_HISTORY_TOGGLE_MODE.ON
         : e === !1
@@ -479,11 +498,11 @@ __d(
           : o("WAWebWamEnumGroupHistoryToggleMode").GROUP_HISTORY_TOGGLE_MODE
               .DEFAULT;
     }
-    var f = new p();
-    ((l.getGroupHistorySystemMessageType = c),
-      (l.getBundleRecipientType = d),
-      (l.mapEligibilityResultToIneligibleReason = m),
-      (l.GroupHistorySenderUserJourneyLogger = f));
+    var h = new _();
+    ((l.getGroupHistorySystemMessageType = d),
+      (l.getBundleRecipientType = m),
+      (l.mapEligibilityResultToIneligibleReason = p),
+      (l.GroupHistorySenderUserJourneyLogger = h));
   },
   98,
 );

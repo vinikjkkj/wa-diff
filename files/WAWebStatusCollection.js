@@ -8,7 +8,6 @@ __d(
     "WAWebBackendRuntime",
     "WAWebBaseCollection",
     "WAWebChatCollection",
-    "WAWebChatGetters",
     "WAWebContactGetters",
     "WAWebContactStatusBridge",
     "WAWebCrosspostingMsgHydration",
@@ -393,7 +392,7 @@ __d(
               )
                 return !0;
             }
-            if (o("WAWebChatGetters").getIsNewsletter(e.contact)) {
+            if (o("WAWebContactGetters").getIsNewsletter(e.contact)) {
               var i =
                 r("WAWebNewsletterMetadataCollection") == null
                   ? void 0

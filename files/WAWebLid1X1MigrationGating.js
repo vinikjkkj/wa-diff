@@ -7,29 +7,19 @@ __d(
         function t() {}
         var n = t.prototype;
         return (
-          (n.setIsLidMigrated = async function (n, r) {
+          (n.setIsPureLidSyncDSession = async function (n) {
             (o("WALogger").LOG(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "lid: setIsLidMigrated: ",
-                  ", isPureLidSyncDSession: ",
+                  "lid: setIsPureLidSyncDSession: ",
                   "",
                 ])),
               n,
-              r,
             ),
-              await Promise.all([
-                o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-                  "WAIsAccountLidFieldMigrated",
-                  n,
-                ),
-                r == null
-                  ? Promise.resolve()
-                  : o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-                      "WAIsPureLidSyncDSession",
-                      r,
-                    ),
-              ]));
+              await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+                "WAIsPureLidSyncDSession",
+                n,
+              ));
           }),
           (n.isPureLidSyncDSession = function () {
             return o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(

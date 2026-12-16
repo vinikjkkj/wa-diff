@@ -12,23 +12,26 @@ __d(
         a = t.profileRevision,
         i = t.showMemberLabel,
         l = t.textStatusDisplayableContacts,
-        s = o("WAWebBotProfileCollection").BotProfileCollection.get(e.id),
-        u = o("WAWebGroupAgentOwnerLabel.react").getGroupAgentAttribution(
+        s = t.workAccountContactIds,
+        u = o("WAWebBotProfileCollection").BotProfileCollection.get(e.id),
+        c = o("WAWebGroupAgentOwnerLabel.react").getGroupAgentAttribution(
           e.id,
           n,
-          s == null ? null : { creatorLid: s.creatorLid, product: s.product },
-        );
+          u == null ? null : { creatorLid: u.creatorLid, product: u.product },
+        ),
+        d = (s == null ? void 0 : s.has(e.contact.id)) === !0;
       return {
         itemKey: e.id.toString(),
         id: e.id,
-        groupAgentAttribution: u,
+        groupAgentAttribution: c,
+        isWorkAccount: d,
         profileRevision: a,
         height: o("WAWebChatParticipantUtils.react").getParticipantItemHeight({
           contact: e.contact,
           showMemberLabel: i,
           chatId: n.id,
           groupMetadata: r,
-          secondaryProp: u == null ? null : !0,
+          secondaryProp: c == null && !d ? null : !0,
           isTextStatusDisplayable: l.has(e.contact.id),
         }),
       };

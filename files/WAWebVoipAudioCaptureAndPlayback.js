@@ -9,12 +9,15 @@ __d(
     "WAWebAudioDeviceSelectedState",
     "WAWebAudioUtility",
     "WAWebBoolFunc",
+    "WAWebODS",
     "WAWebUA",
     "WAWebVoipAudioCaptureBase",
+    "WAWebVoipAudioContextKeepAlive",
     "WAWebVoipAudioContextResume",
     "WAWebVoipAudioPlaybackBase",
     "WAWebVoipAudioPlaybackState",
     "WAWebVoipAvDriverInitQpl",
+    "WAWebVoipHeldCallMicrophone",
     "WAWebVoipOperationQueue",
     "WAWebVoipPopoutWindowState",
     "WAWebVoipSharedCallAudioContext",
@@ -132,7 +135,7 @@ __d(
         n,
       );
       try {
-        var a = await He(n, r, !0, !0);
+        var a = await Ge(n, r, !0, !0);
         a
           ? o("WALogger").LOG(
               u ||
@@ -205,9 +208,9 @@ __d(
               U == null &&
                 (U = new (o(
                   "WAWebVoipAudioCaptureBase",
-                ).WAWebVoipAudioCaptureBase)(Ee));
+                ).WAWebVoipAudioCaptureBase)(ke, _e));
               var r = U;
-              $e = null;
+              Pe = null;
               var a = o("WAWebVoipAvDriverInitQpl").startVoipAvDriverInitQpl();
               o("WAWebVoipAvDriverInitQpl").voipAvDriverInitQplAddPoint(
                 a,
@@ -237,7 +240,23 @@ __d(
           }, "initCaptureDriver"));
       }
     }
-    async function _e(e) {
+    function _e(e, t) {
+      Promise.all([
+        e.catch(function () {
+          return null;
+        }),
+        Je(e, t),
+      ]).then(function (e) {
+        var t = e[0],
+          n = e[1];
+        t == null
+          ? r("WAWebODS").incr("web.call.audio.capture.late_mic.not_opened")
+          : n
+            ? r("WAWebODS").incr("web.call.audio.capture.late_mic.adopted")
+            : r("WAWebODS").incr("web.call.audio.capture.late_mic.not_adopted");
+      });
+    }
+    async function fe(e) {
       if (
         (e == null ? void 0 : e.device_type) !==
         o("WAWebAudioUtility").AudioCaptureDevType.kInternalAudio
@@ -268,6 +287,7 @@ __d(
               ),
               !(t && n !== V))
             ) {
+              Ke(U);
               var a = (e = G) == null ? void 0 : e.playbackAudioContext;
               if (
                 !(
@@ -283,7 +303,7 @@ __d(
                       "WAWebVoipAudioContextResume",
                     ).resumeAudioContextWithinV2Wait(a, "startCaptureJS");
                     if (!i || (t && n !== V)) return;
-                    (ye(a),
+                    (Ce(a),
                       o("WALogger").LOG(
                         p ||
                           (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -301,15 +321,15 @@ __d(
                       e,
                     );
                   }
-                else a != null && a.state === "running" && he() && Ce(a);
+                else a != null && a.state === "running" && ye() && be(a);
             }
           }
         }, "startCapture");
       }
     }
-    var fe = 2e3,
-      ge = new WeakSet();
-    function he() {
+    var ge = 2e3,
+      he = new WeakSet();
+    function ye() {
       return (
         o("WAWebUA").UA.isBlink &&
         o(
@@ -320,29 +340,29 @@ __d(
         ) === 1
       );
     }
-    function ye(e) {
-      ue() && ge.add(e);
-    }
     function Ce(e) {
-      re.enqueue(async function () {
-        be(e) && (await ve(e)) && ge.add(e);
-      }, "restartPlaybackOutput");
+      ue() && he.add(e);
     }
     function be(e) {
+      re.enqueue(async function () {
+        ve(e) && (await Se(e)) && he.add(e);
+      }, "restartPlaybackOutput");
+    }
+    function ve(e) {
       var t = G;
       return (
         t != null &&
         t.playbackAudioContext === e &&
         t.getAudioElement() == null &&
         e.state === "running" &&
-        !ge.has(e) &&
+        !he.has(e) &&
         ue()
       );
     }
-    async function ve(e) {
+    async function Se(e) {
       var t;
-      return (await Se(e.suspend(), "suspend"))
-        ? (await Se(e.resume(), "resume"))
+      return (await Re(e.suspend(), "suspend"))
+        ? (await Re(e.resume(), "resume"))
           ? (o("WALogger").LOG(
               g ||
                 (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -352,7 +372,7 @@ __d(
             !0)
           : ((t = G) == null ? void 0 : t.playbackAudioContext) !== e
             ? !1
-            : (await Se(e.resume(), "resume"))
+            : (await Re(e.resume(), "resume"))
               ? (o("WALogger").WARN(
                   h ||
                     (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -360,7 +380,7 @@ __d(
                     ])),
                 ),
                 !0)
-              : (Re(e),
+              : (Le(e),
                 o("WALogger")
                   .ERROR(
                     y ||
@@ -372,7 +392,7 @@ __d(
                   )
                   .sendLogs("voip: playback output restart did not resume"),
                 !1)
-        : (Re(e),
+        : (Le(e),
           o("WALogger")
             .ERROR(
               f ||
@@ -385,11 +405,11 @@ __d(
             .sendLogs("voip: playback output restart did not suspend"),
           !1);
     }
-    async function Se(e, t) {
+    async function Re(e, t) {
       try {
         return await o("WAPromiseDelays").withTimeout(
           e.then(o("WAWebBoolFunc").returnTrue),
-          fe,
+          ge,
           function () {
             return (
               o("WALogger").WARN(
@@ -420,7 +440,7 @@ __d(
         );
       }
     }
-    function Re(e) {
+    function Le(e) {
       e.resume().catch(function (e) {
         o("WALogger").WARN(
           v ||
@@ -432,14 +452,14 @@ __d(
         );
       });
     }
-    var Le = 300;
-    function Ee() {
+    var Ee = 300;
+    function ke() {
       o("WAWebUA").UA.isWebkit &&
         re.enqueue(async function () {
           var e,
             t = (e = G) == null ? void 0 : e.getAudioElement();
-          if (!(t == null || t.paused || !Te(t) || !De())) {
-            if ((t.pause(), (await xe(t)) || (await xe(t)))) {
+          if (!(t == null || t.paused || !De(t) || !xe())) {
+            if ((t.pause(), (await $e(t)) || (await $e(t)))) {
               o("WALogger").LOG(
                 S ||
                   (S = babelHelpers.taggedTemplateLiteralLoose([
@@ -456,16 +476,16 @@ __d(
                   ])),
               )
               .sendLogs("voip-playback-element-restart-did-not-resume"),
-              Ie(t));
+              Te(t));
           }
         }, "restartPlaybackElement");
     }
-    var ke = null;
-    function Ie(e) {
-      ke == null || ke();
+    var Ie = null;
+    function Te(e) {
+      Ie == null || Ie();
       var t = e.ownerDocument,
         n = function () {
-          (ke == null || ke(),
+          (Ie == null || Ie(),
             e.paused &&
               e.play().catch(function (e) {
                 o("WALogger").WARN(
@@ -480,16 +500,16 @@ __d(
         };
       (t.addEventListener("pointerdown", n, !0),
         t.addEventListener("keydown", n, !0),
-        (ke = function () {
+        (Ie = function () {
           (t.removeEventListener("pointerdown", n, !0),
             t.removeEventListener("keydown", n, !0),
-            (ke = null));
+            (Ie = null));
         }));
     }
-    function Te(e) {
+    function De(e) {
       return e.sinkId == null || e.sinkId === "" || e.sinkId === "default";
     }
-    function De() {
+    function xe() {
       var e,
         t =
           (e = U) == null || (e = e.audioStream) == null
@@ -499,12 +519,12 @@ __d(
         t instanceof MediaStreamTrack && t.readyState === "live" && !t.muted
       );
     }
-    async function xe(e) {
-      await o("WAPromiseDelays").delayMs(Le);
+    async function $e(e) {
+      await o("WAPromiseDelays").delayMs(Ee);
       try {
         return await o("WAPromiseDelays").withTimeout(
           e.play().then(o("WAWebBoolFunc").returnTrue),
-          fe,
+          ge,
           function () {
             return !e.paused;
           },
@@ -523,16 +543,16 @@ __d(
         );
       }
     }
-    var $e = null;
-    function Pe() {
+    var Pe = null;
+    function Ne() {
       if (U != null) return U.consumeAudioCaptureMetrics();
-      var e = $e;
-      return (($e = null), e);
+      var e = Pe;
+      return ((Pe = null), e);
     }
-    async function Ne(e, t) {
+    async function Me(e, t) {
       (e == null ? void 0 : e.device_type) !==
         o("WAWebAudioUtility").AudioCaptureDevType.kInternalAudio &&
-        (Me(),
+        (we(),
         ae() && H(),
         ne.enqueue(async function () {
           var e = U;
@@ -545,12 +565,14 @@ __d(
             );
             return;
           }
-          (($e = e.consumeAudioCaptureMetrics()),
+          ((Pe = e.consumeAudioCaptureMetrics()),
+            Ke(null),
+            o("WAWebVoipHeldCallMicrophone").keepMicrophoneForNextCapture(e),
             await e.stopCapture(t == null ? void 0 : t.nativeStopped),
             (U = null));
         }, "stopCapture"));
     }
-    function Me() {
+    function we() {
       try {
         var e,
           t = U;
@@ -568,9 +590,9 @@ __d(
           (e = t == null ? void 0 : t.audioCaptureInitState) != null
             ? e
             : "none",
-          we(t),
-          Ae(t == null ? void 0 : t.audioContext),
-          Oe(t == null ? void 0 : t.audioStream),
+          Ae(t),
+          Fe(t == null ? void 0 : t.audioContext),
+          Be(t == null ? void 0 : t.audioStream),
         );
       } catch (e) {
         o("WALogger").WARN(
@@ -583,14 +605,14 @@ __d(
         );
       }
     }
-    function we(e) {
+    function Ae(e) {
       return (e == null ? void 0 : e.mediaStreamSource) != null
         ? "microphone"
         : (e == null ? void 0 : e.silentSource) != null
           ? "silence"
           : "none";
     }
-    function Ae(e) {
+    function Fe(e) {
       if (e == null) return "none";
       var t = o("WAWebVoipSharedCallAudioContext").isSharedCallAudioContext(e)
         ? "shared call context"
@@ -604,11 +626,11 @@ __d(
         "Hz, " +
         t +
         ", " +
-        Fe(e) +
+        Oe(e) +
         " output"
       );
     }
-    function Fe(e) {
+    function Oe(e) {
       var t = Reflect.get(e, "sinkId");
       return t === "" || t === "default"
         ? "default"
@@ -618,7 +640,7 @@ __d(
             ? "unknown"
             : "no";
     }
-    function Oe(e) {
+    function Be(e) {
       var t = e == null ? void 0 : e.getAudioTracks()[0];
       return t == null
         ? "none"
@@ -627,7 +649,7 @@ __d(
             (t.muted ? " muted" : "") +
             (t.enabled ? "" : " disabled");
     }
-    async function Be(e) {
+    async function We(e) {
       var t = Y();
       re.enqueue(async function () {
         if (t === j) {
@@ -636,7 +658,7 @@ __d(
               "WAWebVoipAudioPlaybackBase",
             ).WAWebVoipAudioPlaybackBase)());
           var n = G;
-          qe = null;
+          Ue = null;
           var r = o("WAWebVoipAvDriverInitQpl").startVoipAvDriverInitQpl();
           o("WAWebVoipAvDriverInitQpl").voipAvDriverInitQplAddPoint(
             r,
@@ -667,7 +689,7 @@ __d(
         }
       }, "initPlaybackDriver");
     }
-    async function We() {
+    async function qe() {
       var e = ae(),
         t = j;
       re.enqueue(async function () {
@@ -685,27 +707,36 @@ __d(
             return;
           }
           try {
-            (await G.startPlayback(
-              e
-                ? function () {
-                    return t !== j;
-                  }
-                : void 0,
-            ),
-              X(!0, t));
+            if (
+              (await G.startPlayback(
+                e
+                  ? function () {
+                      return t !== j;
+                    }
+                  : void 0,
+              ),
+              t === j)
+            ) {
+              var n;
+              o("WAWebVoipAudioContextKeepAlive").keepCallAudioContextRunning(
+                "playback",
+                (n = G) == null ? void 0 : n.playbackAudioContext,
+              );
+            }
+            X(!0, t);
           } catch (e) {
             throw (X(!1, t), e);
           }
         }
       }, "startPlayback");
     }
-    var qe = null;
-    function Ue() {
+    var Ue = null;
+    function Ve() {
       if (G != null) return G.consumeAudioPlaybackMetrics();
-      var e = qe;
-      return ((qe = null), e);
+      var e = Ue;
+      return ((Ue = null), e);
     }
-    async function Ve(e) {
+    async function He(e) {
       var t = ae(),
         n = t ? null : j;
       (t && Y(),
@@ -721,18 +752,22 @@ __d(
               ));
             return;
           }
-          qe = t.consumeAudioPlaybackMetrics();
+          ((Ue = t.consumeAudioPlaybackMetrics()),
+            o("WAWebVoipAudioContextKeepAlive").keepCallAudioContextRunning(
+              "playback",
+              null,
+            ));
           try {
             await t.stopPlayback(e);
           } finally {
             (n != null && J(n),
               (G = null),
               o("WAWebVoipAudioPlaybackState").updatePlaybackSampleRate(null),
-              ke == null || ke());
+              Ie == null || Ie());
           }
         }, "stopPlayback"));
     }
-    async function He(e, t, n, r) {
+    async function Ge(e, t, n, r) {
       var a = new (o("WAResolvable").Resolvable)();
       return (
         ne.enqueue(async function () {
@@ -748,11 +783,11 @@ __d(
                 a.resolve(!1));
               return;
             }
-            if (Ge(i, e, n, r)) {
+            if (Qe(i, e, n, r)) {
               a.resolve(!0);
               return;
             }
-            var l = await i.switchDevice(e, t, n, r);
+            var l = await ze(i, e, t, n, r);
             a.resolve(l);
           } catch (e) {
             (o("WALogger")
@@ -771,14 +806,30 @@ __d(
         a.promise
       );
     }
-    function Ge(e, t, n, r) {
+    async function ze(e, t, n, r, o) {
+      var a = e.audioContext;
+      try {
+        return await e.switchDevice(t, n, r, o);
+      } finally {
+        je === e && e.audioContext !== a && Ke(e);
+      }
+    }
+    var je = null;
+    function Ke(e) {
+      ((je = e),
+        o("WAWebVoipAudioContextKeepAlive").keepCallAudioContextRunning(
+          "capture",
+          e == null ? void 0 : e.audioContext,
+        ));
+    }
+    function Qe(e, t, n, r) {
       return (
         r === !0 &&
         n !== !0 &&
         o("WAWebVoipSilentCapture").isLiveOnGrantedMicrophone(e, t)
       );
     }
-    async function ze(e) {
+    async function Xe(e) {
       var t = e.isRecoveryCurrent,
         n = e.targetWindow,
         a = U;
@@ -800,7 +851,7 @@ __d(
               i.resolve(!1);
               return;
             }
-            if (await je(a)) {
+            if (await Ye(a)) {
               i.resolve(U === a && t());
               return;
             }
@@ -818,7 +869,7 @@ __d(
               return;
             }
             var l = await o("WAPromiseDelays").withTimeout(
-              a.switchDevice(e, n, void 0, !0),
+              ze(a, e, n, void 0, !0),
               te,
               o("WAWebBoolFunc").returnFalse,
             );
@@ -839,7 +890,7 @@ __d(
         i.promise
       );
     }
-    async function je(e) {
+    async function Ye(e) {
       var t = e.automaticDeviceChangePromise;
       return t == null ||
         (await t.catch(o("WAWebBoolFunc").returnFalse), !e.hasLiveAudioTrack())
@@ -852,10 +903,10 @@ __d(
           ),
           !0);
     }
-    function Ke(e, t) {
+    function Je(e, t) {
       var n = e
         .then(function (e) {
-          return e == null ? !1 : Qe(e, t);
+          return e == null ? !1 : Ze(e, t);
         })
         .catch(o("WAWebBoolFunc").returnFalse);
       return (
@@ -871,13 +922,13 @@ __d(
         n
       );
     }
-    function Qe(e, t) {
+    function Ze(e, t) {
       var n = new (o("WAResolvable").Resolvable)();
       return (
         ne.enqueue(async function () {
           var a = !1;
           try {
-            a = await Xe(e, t);
+            a = await et(e, t);
           } catch (e) {
             o("WALogger")
               .ERROR(
@@ -898,7 +949,7 @@ __d(
         n.promise
       );
     }
-    async function Xe(e, t) {
+    async function et(e, t) {
       var n,
         r = U,
         a =
@@ -924,7 +975,7 @@ __d(
           o("WAWebVoipSilentCapture").markGrantedMicrophoneStream(e, a),
           r.switchDevice(a, void 0, void 0, !0, e));
     }
-    async function Ye(e) {
+    async function tt(e) {
       var t = new (o("WAResolvable").Resolvable)();
       return (
         re.enqueue(async function () {
@@ -973,17 +1024,17 @@ __d(
       (l.hasAudioCapture = de),
       (l.hasAudioPlayback = me),
       (l.initCaptureDriverJS = pe),
-      (l.startCaptureJS = _e),
-      (l.consumeAudioCaptureMetrics = Pe),
-      (l.stopCaptureJS = Ne),
-      (l.initPlaybackDriverJS = Be),
-      (l.startPlaybackJS = We),
-      (l.consumeAudioPlaybackMetrics = Ue),
-      (l.stopPlaybackJS = Ve),
-      (l.switchAudioInputDevice = He),
-      (l.reacquireCurrentAudioInputDevice = ze),
-      (l.adoptGrantedMicrophoneStream = Ke),
-      (l.switchAudioOutputDevice = Ye));
+      (l.startCaptureJS = fe),
+      (l.consumeAudioCaptureMetrics = Ne),
+      (l.stopCaptureJS = Me),
+      (l.initPlaybackDriverJS = We),
+      (l.startPlaybackJS = qe),
+      (l.consumeAudioPlaybackMetrics = Ve),
+      (l.stopPlaybackJS = He),
+      (l.switchAudioInputDevice = Ge),
+      (l.reacquireCurrentAudioInputDevice = Xe),
+      (l.adoptGrantedMicrophoneStream = Je),
+      (l.switchAudioOutputDevice = tt));
   },
   98,
 );

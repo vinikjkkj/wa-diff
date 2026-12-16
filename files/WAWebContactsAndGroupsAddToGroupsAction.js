@@ -4,6 +4,7 @@ __d(
     "fbt",
     "WAConcurrentIterate",
     "WALogger",
+    "WAWebABProps",
     "WAWebBackendErrors",
     "WAWebBackendRuntime",
     "WAWebContactsAndGroupsContactName",
@@ -14,6 +15,7 @@ __d(
     "WAWebGroupMutationParticipantUtils",
     "WAWebGroupParticipantsService",
     "WAWebModalManager",
+    "WAWebModifyParticipantsRateLimitText",
     "WAWebReachoutTimelockRestrictedModalLoadable",
     "WAWebReachoutTimelockUtils",
     "WDSIconIcGroupAdd.react",
@@ -45,9 +47,21 @@ __d(
           { errorCode: g, failedCount: e.length }
         );
       n();
-      var i = await y(e, t),
-        l = i.failedGroupCount + i.unavailableGroupCount,
-        u = S(i, t);
+      var i = await b(e, t);
+      if (y(i))
+        return (
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: o(
+              "WAWebContactsAndGroupsSelectionActions",
+            ).getNotAddedPeopleText(i.notAddablePeople),
+          }),
+          { errorCode: g, failedCount: e.length }
+        );
+      var l = i.failedGroupCount + i.unavailableGroupCount,
+        u = E(i, t);
       return (
         l === 0 && i.inviteResults.length === 0
           ? o("WDSToastImperativeHost").showWDSToast({
@@ -67,7 +81,7 @@ __d(
                   ? {
                       label: s._(/*BTDS*/ ""),
                       onPress: function () {
-                        return b(i.inviteResults, 0);
+                        return S(i.inviteResults, 0);
                       },
                     }
                   : void 0,
@@ -84,33 +98,58 @@ __d(
         }
       );
     }
-    async function y(t, n) {
+    function y(e) {
+      return (
+        e.notAddablePeople.length > 0 &&
+        e.addedGroupCount === 0 &&
+        e.failedGroupCount === 0 &&
+        e.unavailableGroupCount === 0 &&
+        e.inviteResults.length === 0
+      );
+    }
+    function C(e) {
+      return (
+        e.addedGroupCount === 0 &&
+        e.isOnlyRateLimited &&
+        e.unavailableGroupCount === 0 &&
+        e.inviteResults.length === 0
+      );
+    }
+    async function b(t, n) {
       var a = !1,
         i = null,
-        l = [];
+        l = null,
+        s = [];
       await o("WAConcurrentIterate").concurrentIterate(
         t.length,
-        async function (s) {
-          var u = t[s];
+        async function (u) {
+          var c = t[u];
           try {
-            l.push(
+            s.push(
               a
-                ? { addedPeople: [], chat: u, failed: !0, needsInvite: [] }
-                : await C(u, n),
+                ? {
+                    addedPeople: [],
+                    chat: c,
+                    failed: !0,
+                    isRateLimited: !0,
+                    needsInvite: [],
+                  }
+                : await v(c, n),
             );
           } catch (t) {
-            (a ||
-              (a =
-                t instanceof
-                  o("WAWebBackendErrors")
-                    .GroupAddParticipantTimeRateLimitServerError ||
-                t instanceof
-                  o("WAWebBackendErrors")
-                    .GroupAddParticipantCountRateLimitServerError ||
-                (t instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
-                  t.status === m)),
-              i != null ||
-                (i = o("WAWebContactsAndGroupsOneByOne").getBulkErrorCode(t)),
+            var d =
+              t instanceof
+                o("WAWebBackendErrors")
+                  .GroupAddParticipantTimeRateLimitServerError ||
+              t instanceof
+                o("WAWebBackendErrors")
+                  .GroupAddParticipantCountRateLimitServerError ||
+              (t instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
+                t.status === m);
+            (a || (a = d),
+              i != null || (i = L(t)),
+              l != null ||
+                (l = o("WAWebContactsAndGroupsOneByOne").getBulkErrorCode(t)),
               o("WALogger")
                 .WARN(
                   e ||
@@ -119,36 +158,59 @@ __d(
                     ])),
                 )
                 .catching(r("getErrorSafe")(t)),
-              l.push({
+              s.push({
                 addedPeople: [],
-                chat: u,
+                chat: c,
                 failed: !0,
+                isRateLimited: d,
                 needsInvite: [],
               }));
           }
         },
         d,
       );
-      var s = l.filter(function (e) {
-        return e.needsInvite.length > 0;
-      });
-      return {
-        addedGroupCount: l.filter(function (e) {
-          return e.addedPeople.length > 0;
-        }).length,
-        addedPeopleCount: new Set(
-          l.flatMap(function (e) {
+      var u = s.filter(function (e) {
+          return e.needsInvite.length > 0;
+        }),
+        c = new Set(
+          s.flatMap(function (e) {
             return e.addedPeople;
           }),
-        ).size,
-        errorCode: i,
-        failedGroupCount: l.filter(function (e) {
+        );
+      return {
+        addedGroupCount: s.filter(function (e) {
+          return e.addedPeople.length > 0;
+        }).length,
+        addedPeopleCount: c.size,
+        errorCode: l,
+        failedGroupCount: s.filter(function (e) {
           return e.failed;
         }).length,
-        inviteResults: s,
+        inviteResults: u,
+        isOnlyRateLimited: s.every(function (e) {
+          return !e.failed || e.isRateLimited === !0;
+        }),
         isRateLimited: a,
+        notAddablePeople: Array.from(
+          new Set(
+            s.flatMap(function (e) {
+              var t;
+              return (t = e.notAddable) != null ? t : [];
+            }),
+          ),
+        ).filter(function (e) {
+          var t;
+          return !c.has(
+            (t = o("WAWebContactsAndGroupsGroupInteractions").getPersonKey(
+              e.id,
+            )) != null
+              ? t
+              : e.id.toString(),
+          );
+        }),
+        rateLimitText: i,
         privacyPeopleCount: new Set(
-          s.flatMap(function (e) {
+          u.flatMap(function (e) {
             return e.needsInvite.map(function (e) {
               var t,
                 n = e.userWid;
@@ -161,19 +223,34 @@ __d(
           }),
         ).size,
         totalGroupCount: t.length,
-        unavailableGroupCount: l.filter(function (e) {
+        unavailableGroupCount: s.filter(function (e) {
           return e.unavailable === !0;
         }).length,
       };
     }
-    async function C(e, t) {
+    async function v(e, t) {
       var n,
-        r = o("WAWebContactsAndGroupsSelectionActions").getContactsToAdd(e, t);
-      if (r.length === 0)
-        return { addedPeople: [], chat: e, failed: !1, needsInvite: [] };
+        r =
+          ((n = e.groupMetadata) == null ? void 0 : n.isLidAddressingMode) ===
+          !0,
+        a = o("WAWebContactsAndGroupsSelectionActions").getContactsToAdd(e, t),
+        i = o("WAWebContactsAndGroupsSelectionActions").partitionAddableToGroup(
+          a,
+          r,
+        ),
+        l = i[0],
+        s = i[1];
+      if (l.length === 0)
+        return {
+          addedPeople: [],
+          chat: e,
+          failed: !1,
+          needsInvite: [],
+          notAddable: s,
+        };
       if (
         !o("WAWebContactsAndGroupsSelectionActions").canAddMembers(e) ||
-        r.length > o("WAWebContactsAndGroupsSelectionActions").getRoomLeft(e)
+        l.length > o("WAWebContactsAndGroupsSelectionActions").getRoomLeft(e)
       )
         return {
           addedPeople: [],
@@ -182,10 +259,7 @@ __d(
           needsInvite: [],
           unavailable: !0,
         };
-      var a =
-          ((n = e.groupMetadata) == null ? void 0 : n.isLidAddressingMode) ===
-          !0,
-        i = await (
+      var u = await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupParticipantsService").GroupParticipantsService,
@@ -193,14 +267,14 @@ __d(
             : o("WAWebGroupModifyParticipantsJob").addGroupParticipants
         )(
           e.id,
-          r.map(function (e) {
+          l.map(function (e) {
             return o(
               "WAWebGroupMutationParticipantUtils",
-            ).getGroupAddParticipant(e, a, "addParticipants");
+            ).getGroupAddParticipant(e, r, "addParticipants");
           }),
         ),
-        l = i.participants,
-        s = l
+        c = u.participants,
+        d = c
           .filter(function (e) {
             return e.code === p;
           })
@@ -213,35 +287,36 @@ __d(
               ? t
               : n.toString();
           }),
-        u = l.filter(function (e) {
+        m = c.filter(function (e) {
           return e.code === _;
         }),
-        c = l.some(function (e) {
+        g = c.some(function (e) {
           var t = e.code;
           return t !== f;
         });
       return {
-        addedPeople: s,
+        addedPeople: d,
         chat: e,
-        failed: s.length === 0 && u.length === 0 && c,
-        needsInvite: u,
+        failed: d.length === 0 && m.length === 0 && g,
+        needsInvite: m,
+        notAddable: s,
       };
     }
-    function b(e, t) {
+    function S(e, t) {
       var n,
         r = e[t];
       if (r != null) {
         var o = (n = r.chat.groupMetadata) == null ? void 0 : n.participants;
         if (o == null) {
-          b(e, t + 1);
+          S(e, t + 1);
           return;
         }
         o.sendForNeededAddRequest([].concat(r.needsInvite), function () {
-          return b(e, t + 1);
+          return S(e, t + 1);
         });
       }
     }
-    function v(e) {
+    function R(e) {
       var t = e.addedGroupCount,
         n = e.failedGroupCount,
         r = e.totalGroupCount,
@@ -263,25 +338,50 @@ __d(
               ])
             : null;
     }
-    function S(e, t) {
-      var n = e.failedGroupCount + e.unavailableGroupCount;
-      if (n > 0 && e.inviteResults.length > 0)
+    function L(e) {
+      return o("WAWebABProps").getABPropConfigValue(
+        "enable_group_create_or_add_rate_limiting_error_ux",
+      )
+        ? e instanceof
+          o("WAWebBackendErrors").GroupAddParticipantTimeRateLimitServerError
+          ? o(
+              "WAWebModifyParticipantsRateLimitText",
+            ).WAWebModifyParticipantsTimeRateLimitText(e)
+          : e instanceof
+              o("WAWebBackendErrors")
+                .GroupAddParticipantCountRateLimitServerError
+            ? o(
+                "WAWebModifyParticipantsRateLimitText",
+              ).WAWebModifyParticipantsCountRateLimitText(e)
+            : null
+        : null;
+    }
+    function E(e, t) {
+      var n = e.rateLimitText;
+      if (n != null && C(e)) return n;
+      var r = e.failedGroupCount + e.unavailableGroupCount;
+      if (r > 0 && e.inviteResults.length > 0)
         return s._(/*BTDS*/ "", [
           s._param("addedCount", e.addedGroupCount),
           s._param("totalCount", e.totalGroupCount),
         ]);
-      var r = v(e);
-      if (r != null) return r;
-      if (e.inviteResults.length > 0) return R(e, t);
-      var a = t[0];
-      return t.length === 1 && a != null
+      var a = R(e);
+      if (a != null) return a;
+      if (e.inviteResults.length > 0) return k(e, t);
+      if (e.notAddablePeople.length > 0)
+        return s._(/*BTDS*/ "", [
+          s._plural(e.addedGroupCount, "groupCount"),
+          s._plural(e.notAddablePeople.length, "peopleCount"),
+        ]);
+      var i = t[0];
+      return t.length === 1 && i != null
         ? s._(/*BTDS*/ "", [
             s._plural(e.addedGroupCount, "number"),
             s._param(
               "name",
               o(
                 "WAWebContactsAndGroupsContactName",
-              ).getContactsAndGroupsShortName(a),
+              ).getContactsAndGroupsShortName(i),
             ),
           ])
         : s._(/*BTDS*/ "", [
@@ -289,7 +389,7 @@ __d(
             s._plural(e.addedGroupCount, "groupCount"),
           ]);
     }
-    function R(e, t) {
+    function k(e, t) {
       var n = t[0];
       return t.length === 1 && n != null
         ? s._(/*BTDS*/ "", [

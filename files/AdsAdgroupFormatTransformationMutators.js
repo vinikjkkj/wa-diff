@@ -850,17 +850,18 @@ __d(
         u
       );
     }
-    function W() {
+    function W(e) {
       try {
-        var e = [];
+        var t = [];
         return (
-          o("AdsSiteLinksSharedCooldownGK").isSEDisableDefaultOn(!0) &&
-            e.push("GK_BLOCKED"),
+          !e &&
+            o("AdsSiteLinksSharedCooldownGK").isSEDisableDefaultOn(!0) &&
+            t.push("GK_BLOCKED"),
           o("AdsSiteLinksSharedCooldownGK").isSESourcingBlocklisted(!0) &&
-            e.push("SE_SOURCING_BLOCKLISTED"),
+            t.push("SE_SOURCING_BLOCKLISTED"),
           o("PEDefaultOnExclusions").isExcludedBySaefSensitiveVerticals() &&
-            e.push("SENSITIVE_VERTICAL"),
-          e
+            t.push("SENSITIVE_VERTICAL"),
+          t
         );
       } catch (e) {
         return (
@@ -897,72 +898,73 @@ __d(
         ? void 0
         : i.status;
     }
-    function U(e, t, n, r, a, i, l, s, u, c, d, m, p) {
-      var _;
+    function U(e, t, n, r, a, i, l, s, u, c, d, m, p, _) {
+      var f;
       (s === void 0 && (s = !0),
         u === void 0 && (u = !1),
         d === void 0 && (d = !1),
-        p === void 0 && (p = !1));
-      var f =
-          (e == null || (_ = e.metadata) == null
+        p === void 0 && (p = !1),
+        _ === void 0 && (_ = !1));
+      var g =
+          (e == null || (f = e.metadata) == null
             ? void 0
-            : _.is_pca_unified_format_ad) === !0,
-        g = r
+            : f.is_pca_unified_format_ad) === !0,
+        h = r
           .filter(function (e) {
             return e.includes(t);
           })
           .keySeq()
           .toArray(),
-        h = e;
+        y = e;
       return (
-        (i != null ? i : g).forEach(function (i) {
-          var _ = o("AdsMetadataConnectedSourcesUtils").countL1SpecImageUrl(h),
-            g =
+        (i != null ? i : h).forEach(function (i) {
+          var f = o("AdsMetadataConnectedSourcesUtils").countL1SpecImageUrl(y),
+            h =
               u === !0 &&
               t === "site_links" &&
               (i === "carousel" ||
                 o("AdsFlexibleFormatAdexUtils").passGKForModalUX(!0)),
-            y = g ? c : l,
-            C = q(h, t, i, s === !0, a),
-            b = n && (i !== "carousel" || t !== "site_links" || V(e, u, _)),
-            v = C,
-            S = y,
-            R = null,
-            L =
+            C = h ? c : l,
+            b = q(y, t, i, s === !0, a),
+            v = n && (i !== "carousel" || t !== "site_links" || V(e, u, f)),
+            S = b,
+            R = C,
+            L = null,
+            E =
               t === "site_links" &&
               o("AdsSiteLinksSharedCooldownUtils").SE_A_PLUS_C_FORMATS.includes(
                 i,
               ) &&
-              !g;
-          if (L) {
-            var E =
+              !h;
+          if (E) {
+            var k =
                 o(
                   "AdsMetadataConnectedSourcesUtils",
                 ).sitelinkShouldStickyOptOutUnderAlphaPause(
-                  h.account_id,
+                  y.account_id,
                   o(
                     "AdsMetadataConnectedSourcesUtils",
                   ).readAdsUserSettingsDuringDispatch(),
                 ) &&
                 !o(
                   "AdsSiteLinksSharedCooldownUtils",
-                ).isSiteLinksPauseExemptByDataConsent(h),
-              k = o(
+                ).isSiteLinksPauseExemptByDataConsent(y),
+              I = o(
                 "AdsSiteLinksSharedCooldownUtils",
-              ).isSEFormatDefaultOnBlocklisted(),
-              I =
-                C === "OPT_OUT" &&
-                !z(h, i, t) &&
+              ).isSEFormatDefaultOnBlocklisted(_ === !0),
+              T =
+                b === "OPT_OUT" &&
+                !z(y, i, t) &&
                 (d === !0 ||
                   (o(
                     "AdsAdgroupSiteLinksAdvertiserFormatOffMutators",
-                  ).isNewUncopiedAd(h) &&
-                    !H(h, i, t))),
-              T =
-                I &&
-                !k &&
-                y !== !0 &&
-                b &&
+                  ).isNewUncopiedAd(y) &&
+                    !H(y, i, t))),
+              D =
+                T &&
+                !I &&
+                C !== !0 &&
+                v &&
                 o(
                   "AdsSiteLinksFormatConsentRefresh",
                 ).isSEFormatConsentRefreshCutoffPassed() &&
@@ -984,20 +986,20 @@ __d(
                       i,
                       t,
                     ));
-            (E || k || I) &&
+            (k || I || T) &&
             o("AdsSiteLinksSharedCooldownGK").isSEAlphaPauseEnabled()
-              ? ((v = E ? "OPT_OUT" : I ? null : C),
-                (S = l === !0 || k),
-                (R = {
-                  blocklistReasons: k && m != null ? W() : [],
+              ? ((S = k ? "OPT_OUT" : T ? null : b),
+                (R = l === !0 || I),
+                (L = {
+                  blocklistReasons: I && m != null ? W(_ === !0) : [],
                   callerBlockedDefaultOn: l === !0,
-                  formatStickyOptOutBlocks: C === "OPT_OUT" && !I,
-                  formatStickyOptOutSetAside: I && !E,
-                  pauseActive: E,
+                  formatStickyOptOutBlocks: b === "OPT_OUT" && !T,
+                  formatStickyOptOutSetAside: T && !k,
+                  pauseActive: k,
                 }))
-              : T &&
-                ((v = null),
-                (R = {
+              : D &&
+                ((S = null),
+                (L = {
                   blocklistReasons: [],
                   callerBlockedDefaultOn: l === !0,
                   formatStickyOptOutBlocks: !1,
@@ -1005,22 +1007,22 @@ __d(
                   pauseActive: !1,
                 }));
           }
-          h = ne(
-            h,
+          y = ne(
+            y,
             i,
             t,
+            S,
             v,
-            b,
             n,
             r.get(i),
-            S,
-            f && (i === "sa_collection" || i === "carousel"),
+            R,
+            g && (i === "sa_collection" || i === "carousel"),
             m,
             p,
-            R,
+            L,
           );
         }),
-        h
+        y
       );
     }
     function V(e, t, n) {

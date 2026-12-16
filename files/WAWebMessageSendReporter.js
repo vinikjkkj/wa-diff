@@ -40,7 +40,6 @@ __d(
     "WAWebWamNumberToSizeBucket",
     "WAWebWid",
     "getErrorSafe",
-    "justknobx",
     "nullthrows",
     "qpl",
   ],
@@ -48,12 +47,7 @@ __d(
     var e,
       s,
       u,
-      c,
-      d,
-      m,
-      p,
-      _,
-      f = {
+      c = {
         createPostODSCountersFn: o("WAWebCoreActionsODSMsgGetters")
           .createPostODSCountersFn,
         createPostODSErrorCountersFn: o("WAWebCoreActionsODSMsgGetters")
@@ -63,9 +57,9 @@ __d(
         logMCMigrationRegression: o("WAWebCoreActionsODSSyncd")
           .logMCMigrationRegression,
       },
-      g = (function () {
-        function t(t, n) {
-          var a, i, l, m;
+      d = (function () {
+        function t(e, t) {
+          var n, a, i, l;
           ((this.$3 = !1),
             (this.$4 = !1),
             (this.$5 = !1),
@@ -73,231 +67,190 @@ __d(
             (this.$10 = !1),
             (this.$11 = null),
             (this.$12 = null),
-            (this.$1 = t.to),
-            S(t.type) &&
-              (n == null ? void 0 : n.isResend) !== !0 &&
-              (n == null ? void 0 : n.retrySource) == null &&
+            (this.$1 = e.to),
+            h(e.type) &&
+              (t == null ? void 0 : t.isResend) !== !0 &&
+              (t == null ? void 0 : t.retrySource) == null &&
               (this.$9 = o("WAStartSendToSentQplFlow").startSendToSentQplFlow({
-                chatType: b(t.to),
+                chatType: f(e.to),
                 event: r("qpl")._(891433801, "3599"),
-                messageType: v(t.type, t.isGif),
+                messageType: g(e.type, e.isGif),
               })));
-          var p = !!t.caption;
-          t.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
-            (p = o("WAWebMsgGetters").getIsCaptionByUser(t));
-          var _ = (a = n == null ? void 0 : n.odsDeps) != null ? a : f,
-            g = n == null ? void 0 : n.frontendDeps;
-          this.$12 = n == null ? void 0 : n.retrySource;
-          var h = n == null ? void 0 : n.messageKeyHash;
-          (h != null ? (this.$11 = h) : this.$13(t, g),
-            (this.$7 = _.createPostODSCountersFn(t)),
-            (this.$8 = _.createPostODSErrorCountersFn(t)));
-          var E = r("MetaConfig")._("434"),
-            k = 0;
-          (E === 2
-            ? (_.logMCMigrationTest(), (k = 75e-7))
-            : E === 1 && (_.logMCMigrationControl(), (k = 15e-7)),
-            _.logMCMigrationRegression(E, k));
-          var I = this.$1,
-            T = o("WAWebWamMsgUtils").getWamBotTypeWid(I, t.invokedBotWid);
+          var s = !!e.caption;
+          e.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
+            (s = o("WAWebMsgGetters").getIsCaptionByUser(e));
+          var u = (n = t == null ? void 0 : t.odsDeps) != null ? n : c,
+            d = t == null ? void 0 : t.frontendDeps;
+          this.$12 = t == null ? void 0 : t.retrySource;
+          var m = t == null ? void 0 : t.messageKeyHash;
+          (m != null ? (this.$11 = m) : this.$13(e, d),
+            (this.$7 = u.createPostODSCountersFn(e)),
+            (this.$8 = u.createPostODSErrorCountersFn(e)));
+          var y = r("MetaConfig")._("434"),
+            C = 0;
+          (y === 2
+            ? (u.logMCMigrationTest(), (C = 75e-7))
+            : y === 1 && (u.logMCMigrationControl(), (C = 15e-7)),
+            u.logMCMigrationRegression(y, C));
+          var b = this.$1,
+            v = o("WAWebWamMsgUtils").getWamBotTypeWid(b, e.invokedBotWid);
           ((this.$2 = new (o("WAWebMessageSendWamEvent").MessageSendWamEvent)(
             babelHelpers.extends(
               {
-                messageType: o("WAWebWamMsgUtils").getWamMessageType(t),
-                messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(t),
+                messageType: o("WAWebWamMsgUtils").getWamMessageType(e),
+                messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(e),
                 pairedMediaType: o(
                   "WAWebPairedMediaTypeWamUtils",
-                ).pairedMediaTypeToWam(C(t)),
-                mediaCaptionPresent: p,
+                ).pairedMediaTypeToWam(_(e)),
+                mediaCaptionPresent: s,
                 fastForwardEnabled: !0,
                 messageIsFanout: !0,
-                messageIsForward: !!t.isForwarded,
-                messageIsRevoke: !!o("WAWebMsgGetters").getIsRevoke(t),
-                isViewOnce: !!t.isViewOnce,
-                isScheduled: !!o("WAWebMsgGetters").getIsScheduledMsg(t),
-                isAReply: o("WAWebMsgGetters").getIsReply(t),
-                e2eBackfill: !!(n != null && n.isResend),
+                messageIsForward: !!e.isForwarded,
+                messageIsRevoke: !!o("WAWebMsgGetters").getIsRevoke(e),
+                isViewOnce: !!e.isViewOnce,
+                isScheduled: !!o("WAWebMsgGetters").getIsScheduledMsg(e),
+                isAReply: o("WAWebMsgGetters").getIsReply(e),
+                e2eBackfill: !!(t != null && t.isResend),
                 messageDistributionType: o(
                   "WAWebWamEnumMessageDistributionEnumType",
                 ).MESSAGE_DISTRIBUTION_ENUM_TYPE.REGULAR_MESSAGE,
-                editType: o("WAWebMsgGetters").getWamEditType(t),
+                editType: o("WAWebMsgGetters").getWamEditType(e),
                 botType: o("WAWebWamMsgUtils").getWamBotType({
-                  chatId: T,
-                  bizBotType: t.bizBotType,
+                  chatId: v,
+                  bizBotType: e.bizBotType,
                   botProfile:
-                    n == null ||
-                    (i = n.frontendDeps) == null ||
-                    i.getWamBotProfile == null
+                    t == null ||
+                    (a = t.frontendDeps) == null ||
+                    a.getWamBotProfile == null
                       ? void 0
-                      : i.getWamBotProfile(T),
+                      : a.getWamBotProfile(v),
                 }),
                 isAComment:
-                  o("WAWebMsgGetters").getType(t) ===
+                  o("WAWebMsgGetters").getType(e) ===
                   o("WAWebMsgType").MSG_TYPE.COMMENT,
                 messageIsInvisible:
-                  o("WAWebWamMsgUtils").isWamInvisibleMessage(t),
+                  o("WAWebWamMsgUtils").isWamInvisibleMessage(e),
                 messageSendRetrySource:
-                  (l = n == null ? void 0 : n.retrySource) != null ? l : void 0,
+                  (i = t == null ? void 0 : t.retrySource) != null ? i : void 0,
               },
-              y(t, n),
+              p(e, t),
             ),
           )),
             this.$14());
-          var D = o("WAWebMsgGetters").getIsGroupMsg(t),
-            x = o("WAWebMsgGetters").getIsNewsletterMsg(t),
-            $ = t.to.isStatus(),
-            P = g != null ? g : {},
-            N = P.ChatCollection,
-            M = P.ContactCollection,
-            w = M == null ? void 0 : M.getMeContact(),
-            A = I.isRegularUser() ? (M == null ? void 0 : M.get(I)) : null;
+          var S = o("WAWebMsgGetters").getIsGroupMsg(e),
+            R = o("WAWebMsgGetters").getIsNewsletterMsg(e),
+            L = e.to.isStatus(),
+            E = d != null ? d : {},
+            k = E.ChatCollection,
+            I = E.ContactCollection,
+            T = I == null ? void 0 : I.getMeContact(),
+            D = b.isRegularUser() ? (I == null ? void 0 : I.get(b)) : null;
           if (
             ((this.$2.hasUsername = o("WAWebUsernameTypes").isPresentUsername(
-              w == null ? void 0 : w.username,
+              T == null ? void 0 : T.username,
             )),
             (this.$2.hasUsernamePin =
-              (w == null ? void 0 : w.usernameKey) != null),
-            A)
+              (T == null ? void 0 : T.usernameKey) != null),
+            D)
           ) {
-            var F = g == null ? void 0 : g.getFormattedUserAndType(A).type;
-            (F && (this.$2.oppositeVisibleIdentification = F),
-              A.isHosted === !0 &&
+            var x = d == null ? void 0 : d.getFormattedUserAndType(D).type;
+            (x && (this.$2.oppositeVisibleIdentification = x),
+              D.isHosted === !0 &&
                 (this.$2.encryptionType = o(
                   "WAWebWamEnumEncryptionTypeCode",
                 ).ENCRYPTION_TYPE_CODE.COEX));
           }
-          var O = o("WAWebWamMessageUtils").getVcardMsgWamData(t, "send");
-          if (O) {
-            var B = O.lidOnlyVcardCount,
-              W = O.pnAndLidVcardCount,
-              q = O.pnOnlyVcardCount;
-            ((this.$2.sharedPhoneNumberContactSize = q),
-              (this.$2.sharedUsernameContactSize = B),
-              (this.$2.sharedPhoneNumberWithUsernameContactSize = W));
+          var $ = o("WAWebWamMessageUtils").getVcardMsgWamData(e, "send");
+          if ($) {
+            var P = $.lidOnlyVcardCount,
+              N = $.pnAndLidVcardCount,
+              M = $.pnOnlyVcardCount;
+            ((this.$2.sharedPhoneNumberContactSize = M),
+              (this.$2.sharedUsernameContactSize = P),
+              (this.$2.sharedPhoneNumberWithUsernameContactSize = N));
           }
-          var U,
-            V =
-              (m = N == null ? void 0 : N.get(I)) != null
-                ? m
+          var w,
+            A =
+              (l = k == null ? void 0 : k.get(b)) != null
+                ? l
                 : {
                     lidOriginType:
                       o("WAWebUsernameTypes").LidOriginType.GENERAL,
                   };
-          if (V != null && V.lidOriginType)
-            switch (V == null ? void 0 : V.lidOriginType) {
+          if (A != null && A.lidOriginType)
+            switch (A == null ? void 0 : A.lidOriginType) {
               case o("WAWebUsernameTypes").LidOriginType.PNH_CTWA:
-                U = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.LID_CTWA;
+                w = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.LID_CTWA;
                 break;
               case o("WAWebUsernameTypes").LidOriginType.GENERAL:
-                U = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS;
+                w = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS;
                 break;
             }
           else
             this.$1.isLid()
-              ? (U = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
+              ? (w = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
                   .LID_CTWA)
-              : (U = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS);
-          (U && (this.$2.chatOrigins = U),
-            t.ephemeralDuration != null &&
-              (this.$2.ephemeralityDuration = t.ephemeralDuration));
-          var H = t.afterReadDuration;
-          H != null &&
+              : (w = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS);
+          (w && (this.$2.chatOrigins = w),
+            e.ephemeralDuration != null &&
+              (this.$2.ephemeralityDuration = e.ephemeralDuration));
+          var F = e.afterReadDuration;
+          F != null &&
             o("WAWebAfterReadUtils").isAfterReadEnabled() &&
-            ((this.$2.isAfterRead = H > 0), (this.$2.afterReadDuration = H));
-          var G = o("WAWebMsgGetters").getWamDisappearingModeTrigger(t);
-          G != null && (this.$2.ephemeralityTriggerAction = G);
-          var z = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(t);
-          z != null && (this.$2.ephemeralityInitiator = z);
-          var j = R();
-          if (!D && !x && !$) {
-            ((this.$2.isLid = I.isLid()),
-              L(j, function () {
-                o("WALogger").LOG(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "MessageSendReporter constructor before get ephemeral for me",
-                    ])),
-                );
-              }));
-            var K = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
-              M == null ? void 0 : M.getMeContact(),
+            ((this.$2.isAfterRead = F > 0), (this.$2.afterReadDuration = F));
+          var O = o("WAWebMsgGetters").getWamDisappearingModeTrigger(e);
+          O != null && (this.$2.ephemeralityTriggerAction = O);
+          var B = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(e);
+          if (
+            (B != null && (this.$2.ephemeralityInitiator = B), !S && !R && !L)
+          ) {
+            this.$2.isLid = b.isLid();
+            var W = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
+              I == null ? void 0 : I.getMeContact(),
             );
-            (L(j, function () {
-              o("WALogger").LOG(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "MessageSendReporter constructor after get ephemeral for me",
-                  ])),
-              );
-            }),
-              K != null && (this.$2.senderDefaultDisappearingDuration = K),
-              L(j, function () {
-                o("WALogger").LOG(
-                  u ||
-                    (u = babelHelpers.taggedTemplateLiteralLoose([
-                      "MessageSendReporter constructor before get ephemeral for wid",
-                    ])),
-                );
-              }));
-            var Q = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
-              M == null ? void 0 : M.get(I),
+            W != null && (this.$2.senderDefaultDisappearingDuration = W);
+            var q = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
+              I == null ? void 0 : I.get(b),
             );
-            (L(j, function () {
-              o("WALogger").LOG(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "MessageSendReporter constructor after get ephemeral for wid",
-                  ])),
-              );
-            }),
-              Q != null && (this.$2.receiverDefaultDisappearingDuration = Q));
+            q != null && (this.$2.receiverDefaultDisappearingDuration = q);
           }
-          if (o("WAWebMsgGetters").getIsRevoke(t)) {
+          if (o("WAWebMsgGetters").getIsRevoke(e)) {
             this.$2.revokeType =
-              t.subtype === "admin_revoke" || t.subtype === "admin"
+              e.subtype === "admin_revoke" || e.subtype === "admin"
                 ? o("WAWebWamEnumRevokeType").REVOKE_TYPE.ADMIN
                 : o("WAWebWamEnumRevokeType").REVOKE_TYPE.SENDER;
-            var X = o("WAWebMsgGetters").getRevokeDuration(t);
-            X != null && (this.$2.revokeDuration = X);
+            var U = o("WAWebMsgGetters").getRevokeDuration(e);
+            U != null && (this.$2.revokeDuration = U);
           }
-          if (o("WAWebMsgGetters").getIsEditProtocolMsg(t)) {
-            var Y = r("nullthrows")(
-              n == null ? void 0 : n.originalMessage,
+          if (o("WAWebMsgGetters").getIsEditProtocolMsg(e)) {
+            var V = r("nullthrows")(
+              t == null ? void 0 : t.originalMessage,
               "edit protocol msg must have an original msg",
             );
             ((this.$2.editDuration =
-              o("WAWebMsgGetters").getT(t) - o("WAWebMsgGetters").getT(Y)),
-              (this.$6 = o("WAWebWamMsgUtils").getWamMediaType(Y)));
+              o("WAWebMsgGetters").getT(e) - o("WAWebMsgGetters").getT(V)),
+              (this.$6 = o("WAWebWamMsgUtils").getWamMediaType(V)));
           }
-          var J = o("WAWebMsgGetters").getWamDisappearingModeInitiator(t);
-          J != null && (this.$2.disappearingChatInitiator = J);
-          var Z = o("WAWebWamMsgUtils").getWamAgentEngagementType(t);
-          if ((Z != null && (this.$2.agentEngagementType = Z), D)) {
-            var ee;
+          var H = o("WAWebMsgGetters").getWamDisappearingModeInitiator(e);
+          H != null && (this.$2.disappearingChatInitiator = H);
+          var G = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
+          if ((G != null && (this.$2.agentEngagementType = G), S)) {
+            var z;
             ((this.$2.isLid = !!(
-              !(n == null || (ee = n.groupData) == null) &&
-              ee.isLidAddressingMode
+              !(t == null || (z = t.groupData) == null) && z.isLidAddressingMode
             )),
-              (n == null ? void 0 : n.groupData) != null &&
-                this.setGroupData(n.groupData));
+              (t == null ? void 0 : t.groupData) != null &&
+                this.setGroupData(t.groupData));
           }
-          ($ && (this.$2.isLid = !0),
-            x &&
+          (L && (this.$2.isLid = !0),
+            R &&
               o("WAWebNewsletterGatingUtils").isWamoSubLoggingEnabled() &&
-              (this.$2.isPremium = !!t.isWamoSub),
-            o("WAWebMsgGetters").getType(t) ===
+              (this.$2.isPremium = !!e.isWamoSub),
+            o("WAWebMsgGetters").getType(e) ===
               o("WAWebMsgType").MSG_TYPE.STICKER &&
               (this.$2.stickerIsPremium =
-                t.stickerPremiumStatus ===
-                o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM),
-            L(j, function () {
-              o("WALogger").LOG(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
-                    "MessageSendReporter constructor done",
-                  ])),
-              );
-            }));
+                e.stickerPremiumStatus ===
+                o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM));
         }
         var a = t.prototype;
         return (
@@ -348,29 +301,29 @@ __d(
           (a.getMessageKeyHash = function () {
             return this.$11;
           }),
-          (a.$13 = function (t, a) {
-            var e = this,
-              i = a == null ? void 0 : a.getMessageKeyHash;
-            if (i != null) {
-              var l = t.id.toString();
-              (_ || (_ = n("Promise")))
+          (a.$13 = function (a, i) {
+            var t = this,
+              l = i == null ? void 0 : i.getMessageKeyHash;
+            if (l != null) {
+              var s = a.id.toString();
+              (u || (u = n("Promise")))
                 .resolve()
                 .then(function () {
-                  return i(l);
+                  return l(s);
                 })
                 .then(
-                  function (t) {
-                    e.$11 = t != null ? t : null;
-                  },
                   function (e) {
+                    t.$11 = e != null ? e : null;
+                  },
+                  function (t) {
                     o("WALogger")
                       .WARN(
-                        m ||
-                          (m = babelHelpers.taggedTemplateLiteralLoose([
+                        e ||
+                          (e = babelHelpers.taggedTemplateLiteralLoose([
                             "[message-send] message key hash failed",
                           ])),
                       )
-                      .catching(r("getErrorSafe")(e))
+                      .catching(r("getErrorSafe")(t))
                       .sendLogs("message-send-key-hash-failed");
                   },
                 );
@@ -460,8 +413,8 @@ __d(
           (a.$15 = function () {
             if (this.$3) {
               o("WALogger").WARN(
-                p ||
-                  (p = babelHelpers.taggedTemplateLiteralLoose([
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[MessageSendReporter] skip post, already posted",
                   ])),
               );
@@ -476,12 +429,12 @@ __d(
                   this.$2.messageSendT,
                 ),
               this.$2.commit(),
-              h(this.$2, this.$5, this.$6));
+              m(this.$2, this.$5, this.$6));
           }),
           t
         );
       })();
-    function h(e, t, n) {
+    function m(e, t, n) {
       (n === void 0 && (n = o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE),
         e.messageIsRevoke &&
           e.messageType !== o("WAWebWamEnumMessageType").MESSAGE_TYPE.STATUS &&
@@ -505,7 +458,7 @@ __d(
             mediaType: n,
           }).commit());
     }
-    function y(e, t) {
+    function p(e, t) {
       return (t == null ? void 0 : t.isResend) !== !0 ||
         o("WAWebMsgGetters").getSubtype(e) !==
           o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ScheduledMessageUnschedule
@@ -517,7 +470,7 @@ __d(
             editType: o("WAWebWamEnumEditType").EDIT_TYPE.SENDER_REVOKE,
           };
     }
-    function C(e) {
+    function _(e) {
       return e.type === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? o("WAWebPairedMediaTypeUtils").getPairedMediaTypeForMsgType({
             msgType: e.type,
@@ -525,7 +478,7 @@ __d(
           })
         : void 0;
     }
-    function b(e) {
+    function f(e) {
       return r("WAWebWid").isStatus(e)
         ? o("WAStartSendToSentQplFlow").SendToSentChatType.Status
         : r("WAWebWid").isNewsletter(e)
@@ -536,7 +489,7 @@ __d(
               ? o("WAStartSendToSentQplFlow").SendToSentChatType.Broadcast
               : o("WAStartSendToSentQplFlow").SendToSentChatType.Individual;
     }
-    function v(e, t) {
+    function g(e, t) {
       return e === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? o("WAStartSendToSentQplFlow").SendToSentMessageType.Image
         : e === o("WAWebMsgType").MSG_TYPE.VIDEO
@@ -556,7 +509,7 @@ __d(
                     : o("WAStartSendToSentQplFlow").SendToSentMessageType
                         .Unknown;
     }
-    function S(e) {
+    function h(e) {
       return (
         e === o("WAWebMsgType").MSG_TYPE.IMAGE ||
         e === o("WAWebMsgType").MSG_TYPE.VIDEO ||
@@ -566,17 +519,7 @@ __d(
         e === o("WAWebMsgType").MSG_TYPE.STICKER
       );
     }
-    function R() {
-      try {
-        return r("justknobx")._("8692");
-      } catch (e) {
-        return !1;
-      }
-    }
-    function L(e, t) {
-      e || t();
-    }
-    ((l.MessageSendReporter = g), (l.postRelatedMessageSendEvents = h));
+    ((l.MessageSendReporter = d), (l.postRelatedMessageSendEvents = m));
   },
   98,
 );

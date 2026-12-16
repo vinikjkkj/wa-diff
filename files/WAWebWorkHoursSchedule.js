@@ -130,7 +130,9 @@ __d(
     }
     ((l.isWithinWorkHours = f),
       (l.getNextWorkHoursBoundary = g),
-      (l.isKnownTimeZone = h));
+      (l.isKnownTimeZone = h),
+      (l.findOffsetTransition = C),
+      (l.getUtcOffsetMinutes = b));
   },
   98,
 );

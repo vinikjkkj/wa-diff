@@ -30,7 +30,7 @@ __d(
         i = n.chat,
         l = n.hasComposer,
         s = n.legacyOnDragEnter,
-        u = n.start,
+        u = n.mountFileDropTarget,
         c = n.threadId;
       if (
         !a ||
@@ -67,7 +67,9 @@ __d(
     function b(e) {
       var t, n;
       return (t =
-        (n = p) == null ? void 0 : n.renderConversationPanelFileDrop(e)) != null
+        (n = p) == null
+          ? void 0
+          : n.renderConversationPanelFileDropTarget(e)) != null
         ? t
         : null;
     }

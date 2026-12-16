@@ -7,13 +7,17 @@ __d(
     "WAWebAddToFavoritesAction",
     "WAWebApiContact",
     "WAWebCommunitySubgroupInviteLinkRestriction",
+    "WAWebContactsAndGroupsContactName",
     "WAWebContactsAndGroupsContacts",
     "WAWebContactsAndGroupsFavoritesText",
     "WAWebContactsAndGroupsListActions",
     "WAWebContactsAndGroupsOneByOne",
+    "WAWebFbtIntlList",
     "WAWebFrontendChatGetters",
     "WAWebFrontendContactGetters",
     "WAWebGroupMetadataTypeUtils",
+    "WAWebGroupMutationParticipantUtils",
+    "WAWebGroupStringsAction",
     "WAWebMiscGatingUtils",
     "WAWebModalManager",
     "WAWebReachoutTimelockRestrictedModalLoadable",
@@ -75,7 +79,41 @@ __d(
         );
       });
     }
-    function g() {
+    function g(e, t) {
+      return (
+        e.id.isFbidBot() ||
+        o("WAWebGroupMutationParticipantUtils").lookUpGroupMutationParticipant(
+          e,
+          t,
+        ).type === "found"
+      );
+    }
+    var h = 3,
+      y = 0;
+    function C(e) {
+      return e.length > h
+        ? o("WAWebGroupStringsAction").addPartialFailedString()
+        : o("WAWebGroupStringsAction").addFailedString({
+            _status: y,
+            memberNames: r("WAWebFbtIntlList")(
+              e.map(function (e) {
+                return o(
+                  "WAWebContactsAndGroupsContactName",
+                ).getContactsAndGroupsShortName(e);
+              }),
+              r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
+              r("WAWebFbtIntlList").DELIMITERS.COMMA,
+            ).toString(),
+            plural: e.length,
+          });
+    }
+    function b(e, t) {
+      var n = [],
+        r = [];
+      for (var o of e) g(o, t) ? n.push(o) : r.push(o);
+      return [n, r];
+    }
+    function v() {
       return o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked()
         ? (o("WAWebModalManager").ModalManager.open(
             d.jsx(
@@ -87,7 +125,7 @@ __d(
           !1)
         : !0;
     }
-    function h(e) {
+    function S(e) {
       var t = m(e);
       if (t.length !== 0) {
         o(
@@ -104,17 +142,17 @@ __d(
           });
       }
     }
-    function y(e) {
+    function R(e) {
       return (
         e.length === 0 ||
         e.some(function (e) {
-          return !b(e);
+          return !E(e);
         })
       );
     }
-    function C(t, a) {
+    function L(t, a) {
       var i = t.filter(function (e) {
-        return b(e) !== a;
+        return E(e) !== a;
       });
       if (i.length === 0)
         return (u || (u = n("Promise"))).resolve(
@@ -124,18 +162,18 @@ __d(
         .FAVORITES_UPDATE_ENTRY_POINT.CONTACT_INFO;
       return (
         a
-          ? o("WAWebAddToFavoritesAction").addToFavoritesAction(i.map(v), {
+          ? o("WAWebAddToFavoritesAction").addToFavoritesAction(i.map(k), {
               entryPoint: l,
               suppressToast: !0,
             })
           : o("WAWebRemoveFromFavoritesAction").removeFromFavoritesAction(
-              i.flatMap(S),
+              i.flatMap(I),
               { entryPoint: l, suppressToast: !0 },
             )
       )
         .then(function () {
           var e = i.filter(function (e) {
-            return b(e) !== a;
+            return E(e) !== a;
           }).length;
           return (
             e === 0 &&
@@ -177,13 +215,13 @@ __d(
           );
         });
     }
-    function b(e) {
+    function E(e) {
       var t = o("WAWebContactsAndGroupsContacts").getContactChat(e);
       return t != null
         ? o("WAWebFrontendChatGetters").getIsFavorite(t)
         : o("WAWebContactsAndGroupsContacts").isChatlessFavorite(e);
     }
-    function v(e) {
+    function k(e) {
       var t, n;
       return (t =
         (n = o("WAWebContactsAndGroupsContacts").getContactChat(e)) == null
@@ -192,17 +230,17 @@ __d(
         ? t
         : e.id;
     }
-    function S(e) {
+    function I(e) {
       var t = o("WAWebContactsAndGroupsContacts").getContactChat(e);
       return t != null
         ? [t.id]
         : o("WAWebContactsAndGroupsContacts").getStoredChatlessFavoriteIds(e);
     }
-    function R(e) {
-      return e.filter(E);
+    function T(e) {
+      return e.filter(x);
     }
-    function L(e, t) {
-      var n = R(e),
+    function D(e, t) {
+      var n = T(e),
         r = e.length - n.length;
       (r > 0 &&
         o("WAWebToastManager").ToastManager.open(
@@ -221,7 +259,7 @@ __d(
           }),
         ));
     }
-    function E(e) {
+    function x(e) {
       var t = e.id;
       return t.isRegularUserPn() ||
         (t.isLid() &&
@@ -237,12 +275,15 @@ __d(
       (l.canAddMembers = p),
       (l.getRoomLeft = _),
       (l.getContactsToAdd = f),
-      (l.canCreateGroupFromContactsAndGroups = g),
-      (l.addContactsToListFromContactsAndGroups = h),
-      (l.shouldFavoriteContacts = y),
-      (l.favoriteContactsFromContactsAndGroups = C),
-      (l.getShareableContacts = R),
-      (l.shareContactsFromContactsAndGroups = L));
+      (l.canAddToGroup = g),
+      (l.getNotAddedPeopleText = C),
+      (l.partitionAddableToGroup = b),
+      (l.canCreateGroupFromContactsAndGroups = v),
+      (l.addContactsToListFromContactsAndGroups = S),
+      (l.shouldFavoriteContacts = R),
+      (l.favoriteContactsFromContactsAndGroups = L),
+      (l.getShareableContacts = T),
+      (l.shareContactsFromContactsAndGroups = D));
   },
   226,
 );

@@ -149,81 +149,86 @@ __d(
                 )
           );
         },
-        getHasSelectedNonDefaultValue: function (t, n, a, i) {
+        getHasSelectedNonDefaultValue: function (t, n, a, i, l, s) {
+          l === void 0 && (l = !1);
           var e = o(
               "AdsBrandSafetyContentFilterLevel",
             ).getFBDefaultContextualContentFilterLevel(),
-            l = o(
+            c = o(
               "AdsBrandSafetyContentFilterLevel",
             ).getANDefaultContextualContentFilterLevel(),
-            s = o(
+            d = o(
               "AdsBrandSafetyContentFilterLevel",
             ).DEFAULT_ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL;
-          i &&
-            ((e = null),
-            (l = null),
-            (s = o("AdsBrandSafetyContentFilterLevelConstants")
-              .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_STRICT));
-          var u =
+          if (i) {
+            ((e = null), (c = null));
+            var m = o("AdsBrandSafetyContentFilterLevelConstants")
+                .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_STANDARD,
+              p = o("AdsBrandSafetyContentFilterLevelConstants")
+                .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_STRICT;
+            d = l ? u.clampFeedInventoryFilterLevel(s, m) : p;
+          }
+          var _ =
               t != null &&
               (t instanceof r("AdsMixedValue") ||
                 (t instanceof r("AdsUniformValue") && t.getValue() !== e)),
-            c =
+            f =
               n != null &&
               (n instanceof r("AdsMixedValue") ||
-                (n instanceof r("AdsUniformValue") && n.getValue() !== l)),
-            d =
+                (n instanceof r("AdsUniformValue") && n.getValue() !== c)),
+            g =
               a != null &&
               (a instanceof r("AdsMixedValue") ||
-                (a instanceof r("AdsUniformValue") && a.getValue() !== s));
-          return u || c || d;
+                (a instanceof r("AdsUniformValue") && a.getValue() !== d));
+          return _ || f || g;
         },
         getBrandSafetyContentFilterLevelsUISpec: function (t, n, a, i, l) {
+          var e;
           (i === void 0 && (i = !1), l === void 0 && (l = !1));
-          var e = t.toArray(),
-            s = u.parseBrandSafetyContentFilterInheritedLevels(n, a, i || l),
-            c = e.some(function (e) {
+          var s = t.toArray(),
+            c = u.parseBrandSafetyContentFilterInheritedLevels(n, a, i || l),
+            d = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveFacebookPosition")(
                 e.spec,
                 "instream_video",
               );
             }),
-            d = e.some(function (e) {
+            m = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActivePublisherPlatform")(
                 e.spec,
                 "audience_network",
               );
             }),
-            m = e.some(function (e) {
+            p = s.some(function (e) {
               return r(
                 "AdsPlacementsFacebookReelsOverlayPositionPlugin",
               ).isActive(e.spec);
             }),
-            p = e.some(function (e) {
+            _ = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveFacebookPosition")(
                 e.spec,
                 "feed",
               );
             }),
-            _ = e.some(function (e) {
+            f = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveInstagramPosition")(
                 e.spec,
                 "stream",
               );
             }),
-            f = e.some(function (e) {
+            g = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveFacebookPosition")(
                 e.spec,
                 "facebook_reels",
               );
             }),
-            g = e.some(function (e) {
+            h = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveInstagramPosition")(
                 e.spec,
                 "reels",
               );
             }),
-            h = e.some(function (e) {
+            y = s.some(function (e) {
               return (
                 o("AdsPlacementAPISpecReaderUtils").isActiveThreadsPosition(
                   e.spec,
@@ -235,81 +240,102 @@ __d(
                 )
               );
             }),
-            y = e.some(function (e) {
+            C = s.some(function (e) {
               return r("adsPlacementAPISpecReaderIsActiveInstagramPosition")(
                 e.spec,
                 "reels_overlay",
               );
             }),
-            C = p || _,
-            b = f || g,
-            v;
-          (c || m || y) &&
-            ((v = o("AdsBulkValueUtils").aggregate(
-              e.map(function (e) {
+            b = _ || f,
+            v = g || h,
+            S;
+          (d || p || C) &&
+            ((S = o("AdsBulkValueUtils").aggregate(
+              s.map(function (e) {
                 var t = u.getBrandSafetyContentFilterFBLevelOrDefault(
                   e.spec.brand_safety_content_filter_levels,
                 );
-                return s.fb.allowedValues.includes(t)
+                return c.fb.allowedValues.includes(t)
                   ? t
-                  : s.fb.allowedValues[0];
-              }),
-            )),
-            v instanceof r("AdsEmptyValue") && (v = null));
-          var S;
-          d &&
-            ((S = o("AdsBulkValueUtils").aggregate(
-              e.map(function (e) {
-                var t = u.getBrandSafetyContentFilterANLevelOrDefault(
-                  e.spec.brand_safety_content_filter_levels,
-                );
-                return s.an.allowedValues.includes(t)
-                  ? t
-                  : s.an.allowedValues[0];
+                  : c.fb.allowedValues[0];
               }),
             )),
             S instanceof r("AdsEmptyValue") && (S = null));
-          var R,
-            L = (C && i) || (b && i) || (h && l);
-          L &&
+          var R;
+          m &&
             ((R = o("AdsBulkValueUtils").aggregate(
-              e.map(function (e) {
-                var t = u.getBrandSafetyInventoryFilterFeedLevelOrDefault(
+              s.map(function (e) {
+                var t = u.getBrandSafetyContentFilterANLevelOrDefault(
                   e.spec.brand_safety_content_filter_levels,
                 );
-                return s.feed && !s.feed.allowedValues.includes(t)
-                  ? s.feed.allowedValues[0]
-                  : t;
+                return c.an.allowedValues.includes(t)
+                  ? t
+                  : c.an.allowedValues[0];
               }),
             )),
             R instanceof r("AdsEmptyValue") && (R = null));
-          var E =
-              S != null &&
-              (v == null ||
-                v instanceof r("AdsMixedValue") ||
-                S instanceof r("AdsMixedValue") ||
-                (v instanceof r("AdsUniformValue") &&
-                  !(v instanceof r("AdsEmptyValue")) &&
-                  S instanceof r("AdsUniformValue") &&
-                  o(
-                    "AdsBrandSafetyContentFilterLevel",
-                  ).getANEquivalentOfFBContentFilterLevel(v.getValue()) !==
-                    S.getValue())),
-            k = e.some(function (e) {
+          var L = s.some(function (e) {
               return e.isReelsTrendingAds === !0;
             }),
-            I = u.getHasSelectedNonDefaultValue(v, S, R, k);
+            E =
+              s.length > 0 &&
+              s.every(function (e) {
+                return e.isReelsTrendingAdsPublisherStandardBrandSafety === !0;
+              }),
+            k =
+              c.feed != null && L
+                ? babelHelpers.extends({}, c.feed, {
+                    allowedValues: u.getRTARestrictedFeedAllowedValues(
+                      E,
+                      c.feed.allowedValues,
+                    ),
+                  })
+                : c.feed,
+            I,
+            T = (b && i) || (v && i) || (y && l);
+          T &&
+            ((I = o("AdsBulkValueUtils").aggregate(
+              s.map(function (e) {
+                var t = u.getBrandSafetyInventoryFilterFeedLevelOrDefault(
+                  e.spec.brand_safety_content_filter_levels,
+                );
+                return c.feed && !c.feed.allowedValues.includes(t)
+                  ? c.feed.allowedValues[0]
+                  : t;
+              }),
+            )),
+            I instanceof r("AdsEmptyValue") && (I = null));
+          var D =
+              R != null &&
+              (S == null ||
+                S instanceof r("AdsMixedValue") ||
+                R instanceof r("AdsMixedValue") ||
+                (S instanceof r("AdsUniformValue") &&
+                  !(S instanceof r("AdsEmptyValue")) &&
+                  R instanceof r("AdsUniformValue") &&
+                  o(
+                    "AdsBrandSafetyContentFilterLevel",
+                  ).getANEquivalentOfFBContentFilterLevel(S.getValue()) !==
+                    R.getValue())),
+            x = u.getHasSelectedNonDefaultValue(
+              S,
+              R,
+              I,
+              L,
+              E,
+              (e = c.feed) == null ? void 0 : e.adAccountValue,
+            );
           return i || l
             ? {
                 disabled: o("AdsBulkValueUtils").aggregate(
-                  e.map(function (e) {
+                  s.map(function (e) {
                     return o("AdsPlacementUIUtils").isContentFilteringDisabled(
                       e,
                     );
                   }),
                 ),
                 feedDisabled: o("AdsBulkValueUtils").aggregate(
-                  e.map(function (e) {
+                  s.map(function (e) {
                     return o(
                       "AdsPlacementUIUtils",
                     ).isFeedInventoryFilterDisabled(e);
@@ -317,10 +343,10 @@ __d(
                 ),
                 campaignIDs: new (r("AdsMixedValue"))(t.keySeq().toArray()),
                 levelFacebook:
-                  v != null && !(v instanceof r("AdsEmptyValue"))
+                  S != null && !(S instanceof r("AdsEmptyValue"))
                     ? babelHelpers.extends(
-                        { shouldExpandByDefault: !0, isDisabled: !1, value: v },
-                        s.fb,
+                        { shouldExpandByDefault: !0, isDisabled: !1, value: S },
+                        c.fb,
                       )
                     : babelHelpers.extends(
                         {
@@ -328,32 +354,32 @@ __d(
                           isDisabled: !0,
                           value: null,
                         },
-                        s.fb,
+                        c.fb,
                       ),
                 levelAN:
-                  S != null && !(S instanceof r("AdsEmptyValue"))
+                  R != null && !(R instanceof r("AdsEmptyValue"))
                     ? babelHelpers.extends(
-                        { shouldExpandByDefault: E, isDisabled: !1, value: S },
-                        s.an,
+                        { shouldExpandByDefault: D, isDisabled: !1, value: R },
+                        c.an,
                       )
                     : babelHelpers.extends(
                         {
-                          shouldExpandByDefault: E,
+                          shouldExpandByDefault: D,
                           isDisabled: !0,
                           value: null,
                         },
-                        s.an,
+                        c.an,
                       ),
                 levelFeed:
-                  s.feed != null
-                    ? R != null && !(R instanceof r("AdsEmptyValue"))
+                  k != null
+                    ? I != null && !(I instanceof r("AdsEmptyValue"))
                       ? babelHelpers.extends(
                           {
                             shouldExpandByDefault: !0,
                             isDisabled: !1,
-                            value: R,
+                            value: I,
                           },
-                          s.feed,
+                          k,
                         )
                       : babelHelpers.extends(
                           {
@@ -361,14 +387,14 @@ __d(
                             isDisabled: !0,
                             value: null,
                           },
-                          s.feed,
+                          k,
                         )
                     : null,
-                hasSelectedNonDefaultValue: I,
+                hasSelectedNonDefaultValue: x,
               }
             : {
                 disabled: o("AdsBulkValueUtils").aggregate(
-                  e.map(function (e) {
+                  s.map(function (e) {
                     return o("AdsPlacementUIUtils").isContentFilteringDisabled(
                       e,
                     );
@@ -376,10 +402,10 @@ __d(
                 ),
                 campaignIDs: new (r("AdsMixedValue"))(t.keySeq().toArray()),
                 levelFacebook:
-                  v != null && !(v instanceof r("AdsEmptyValue"))
+                  S != null && !(S instanceof r("AdsEmptyValue"))
                     ? babelHelpers.extends(
-                        { shouldExpandByDefault: !0, isDisabled: !1, value: v },
-                        s.fb,
+                        { shouldExpandByDefault: !0, isDisabled: !1, value: S },
+                        c.fb,
                       )
                     : babelHelpers.extends(
                         {
@@ -387,24 +413,58 @@ __d(
                           isDisabled: !0,
                           value: null,
                         },
-                        s.fb,
+                        c.fb,
                       ),
                 levelAN:
-                  S != null && !(S instanceof r("AdsEmptyValue"))
+                  R != null && !(R instanceof r("AdsEmptyValue"))
                     ? babelHelpers.extends(
-                        { shouldExpandByDefault: E, isDisabled: !1, value: S },
-                        s.an,
+                        { shouldExpandByDefault: D, isDisabled: !1, value: R },
+                        c.an,
                       )
                     : babelHelpers.extends(
                         {
-                          shouldExpandByDefault: E,
+                          shouldExpandByDefault: D,
                           isDisabled: !0,
                           value: null,
                         },
-                        s.an,
+                        c.an,
                       ),
-                hasSelectedNonDefaultValue: I,
+                hasSelectedNonDefaultValue: x,
               };
+        },
+        clampFeedInventoryFilterLevel: function (t, n) {
+          var e;
+          return (e = u.getMostRestrictiveBrandSafetyContentFilterLevel(
+            o(
+              "AdsBrandSafetyContentFilterLevel",
+            ).ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVELS.slice(),
+            [t, n],
+          )) != null
+            ? e
+            : n;
+        },
+        isFeedInventoryFilterLevel: function (t) {
+          return o(
+            "AdsBrandSafetyContentFilterLevel",
+          ).ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVELS.some(function (e) {
+            return e === t;
+          });
+        },
+        getRTARestrictedFeedAllowedValues: function (t, n) {
+          var e = o("AdsBrandSafetyContentFilterLevelConstants")
+              .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_RELAXED,
+            r = o("AdsBrandSafetyContentFilterLevelConstants")
+              .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_STANDARD,
+            a = o("AdsBrandSafetyContentFilterLevelConstants")
+              .ADS_BRAND_SAFETY_INVENTORY_FILTER_FEED_LEVEL.FEED_STRICT,
+            i = n.filter(function (e) {
+              return e === a || (t && e === r);
+            });
+          if (i.length > 0) return i;
+          var l = n.filter(function (t) {
+            return t !== e;
+          });
+          return l.length > 0 ? l : [a];
         },
         parseBrandSafetyContentFilterInheritedLevels: function (t, n, r) {
           var e = u.getBrandSafetyContentFilterFBLevel(t),

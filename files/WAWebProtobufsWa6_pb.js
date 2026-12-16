@@ -1,6 +1,6 @@
 __d(
   "WAWebProtobufsWa6.pb",
-  ["$InternalEnum", "WAProtoConst"],
+  ["$InternalEnum", "WAProtoConst", "WAWebProtobufsCert.pb"],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
@@ -177,6 +177,12 @@ __d(
         simulateXxkemFs: [8, e.TYPES.BOOL],
         pqMode: [9, e.TYPES.ENUM, u],
         extendedEphemeral: [10, e.TYPES.BYTES],
+        serverAuthProfile: [
+          12,
+          e.TYPES.ENUM,
+          o("WAWebProtobufsCert.pb")
+            .CertChain$NoiseCertificate$Details$CertificateProfile,
+        ],
       }),
       (k.name = "ClientPayload"),
       (k.internalSpec = {

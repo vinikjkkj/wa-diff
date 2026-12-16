@@ -11,6 +11,7 @@ __d(
     "WebToXFeatureGating",
     "WebToXMessageTemplateGating",
     "justknobx",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -86,7 +87,11 @@ __d(
         n === void 0 && (n = !1),
         t === r("AdsAPIObjectives").OUTCOME_LEADS
           ? n === !0 && e === r("AdCampaignDestination").MESSENGER
-          : e === r("AdCampaignDestination").MESSENGER
+          : o("AdsUEditorMessagingDestinationUtils").isCTM(
+              o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(
+                e,
+              ),
+            )
       );
     }
     function m(e, t, n) {
@@ -147,10 +152,14 @@ __d(
       var a = g(e, t, !1, n);
       return a ? o("WebToXFeatureGating").enableWTDFollowUp(r) : !1;
     }
-    function b(e, t, n, a) {
+    function b(e, t, n, o) {
       if (n !== r("AdsAPIObjectives").OUTCOME_SALES) return !1;
-      var i = _(e, t, !1, n);
-      return i ? o("WebToXFeatureGating").enableWTMFollowUp(a) : !1;
+      var a = _(e, t, !1, n);
+      return a
+        ? o
+          ? r("qex")._("4803") === !0
+          : r("qex")._("5104") === !0
+        : !1;
     }
     function v(e, t) {
       return e === "instagram_message"

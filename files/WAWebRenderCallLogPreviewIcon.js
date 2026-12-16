@@ -64,7 +64,13 @@ __d(
         S = o("WAWebCallLogUtils").getIsSelfConnected(_),
         R =
           !o("WAWebCallLogUtils").getIsOngoingCallOutcome(m, p) &&
-          o("WAWebCallLogUtils").getIsMissedCallOrNotConnected(l, S, c, m, p);
+          o("WAWebCallLogUtils").getIsMissedCallOrNotConnected({
+            callOutcome: m,
+            finalCallOutcome: p,
+            isMissedCall: l,
+            isSelfConnected: S,
+            isSentByMe: c,
+          });
       return s.jsx(o("WAWebFlex.react").FlexColumn, {
         xstyle: [u.container, u.paddingEnd2],
         align: "center",

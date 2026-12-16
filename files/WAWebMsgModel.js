@@ -626,7 +626,7 @@ __d(
             (e.newType = o("WAWebBaseModel").session()),
             (e.typeOnInit = o("WAWebBaseModel").session()),
             (e.calledCiphertextDecrypted = o("WAWebBaseModel").session(!1)),
-            (e.$MsgImpl$p_24 = r("WAWebDebounce")(function (e, t) {
+            (e.$MsgImpl$p_25 = r("WAWebDebounce")(function (e, t) {
               (o("WAWebBackendRuntime").isWebDiBackendEnabled()
                 ? o("WAWebBackendRuntime").runtime(
                     o("WAWebMessageStoreService").MessageStoreService,
@@ -760,8 +760,18 @@ __d(
               ? n == null || n.trigger("insert_msgs", [this], {})
               : (this.$MsgImpl$p_19(),
                 this.$MsgImpl$p_20({ messageInHiddenViewMode: !0 }),
-                n == null || n.trigger("remove_msgs", [this], {})),
+                this.$MsgImpl$p_21(n)),
               n == null || n.triggerChangeLast(null, n, {}));
+          }),
+          (a.$MsgImpl$p_21 = function (t) {
+            if (
+              (t == null || t.trigger("remove_msgs", [this], {}),
+              this.$MsgImpl$p_1 !== t)
+            ) {
+              var e;
+              (e = this.$MsgImpl$p_1) == null ||
+                e.trigger("remove_msgs", [this], {});
+            }
           }),
           (a.$MsgImpl$p_19 = function () {
             var e = o("WAWebFrontendMsgGetters").getEventType(this),
@@ -859,7 +869,7 @@ __d(
                       this.botEditTimeoutID !== 0 &&
                       self.clearTimeout(this.botEditTimeoutID),
                     n === o("WAWebBotTypes").BotMsgEditType.LAST &&
-                      this.$MsgImpl$p_21());
+                      this.$MsgImpl$p_22());
                   return;
                 default:
                   this.botEditTimeoutID = self.setTimeout(function () {
@@ -877,7 +887,7 @@ __d(
               }
             }
           }),
-          (a.$MsgImpl$p_21 = function () {
+          (a.$MsgImpl$p_22 = function () {
             !this.recvFresh ||
               o("WAWebMsgGetters").getIsSentByMe(this) ||
               o("WAWebMsgGetters").getIsStatus(this) ||
@@ -1110,7 +1120,7 @@ __d(
                   .MSG_CLICK,
               downloadEvenIfExpensive: a,
               rmrReason: s,
-              rmrData: this.$MsgImpl$p_22(s),
+              rmrData: this.$MsgImpl$p_23(s),
               mode: l ? "manual" : "auto",
               isAutoDownload: i,
               chatWid:
@@ -1121,7 +1131,7 @@ __d(
               shouldThrowAbortError: c,
             });
           }),
-          (a.$MsgImpl$p_22 = function (t) {
+          (a.$MsgImpl$p_23 = function (t) {
             var e = { webcRmrReason: t, webcMessageT: this.t },
               n = o("WAWebFrontendMsgGetters").getMaybeChat(this);
             if (n) {
@@ -1222,7 +1232,7 @@ __d(
             return t;
           }),
           (a.$MsgImpl$p_20 = function (t) {
-            var e = this.$MsgImpl$p_23().get(this.id.remote);
+            var e = this.$MsgImpl$p_24().get(this.id.remote);
             if (e) {
               var n;
               ((this.id.remote.isBot() ||
@@ -1389,7 +1399,7 @@ __d(
             )(this.id, { galaxyFlowDisabled: t });
           }),
           (a.updateLastPlaybackProgress = function (t) {
-            ((this.lastPlaybackProgress = t), this.$MsgImpl$p_24(this.id, t));
+            ((this.lastPlaybackProgress = t), this.$MsgImpl$p_25(this.id, t));
           }),
           (a.$MsgImpl$p_14 = function () {
             if (
@@ -1428,7 +1438,7 @@ __d(
           (a.getCollection = function () {
             return o("WAWebMsgCollection").MsgCollection;
           }),
-          (a.$MsgImpl$p_23 = function () {
+          (a.$MsgImpl$p_24 = function () {
             return o("WAWebMsgGetters").getIsNewsletterMsg(this)
               ? r("WAWebNewsletterCollection")
               : o("WAWebChatCollection").ChatCollection;

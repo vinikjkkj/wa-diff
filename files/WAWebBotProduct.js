@@ -29,14 +29,22 @@ __d(
         : a;
     }
     function c(t) {
+      var n, r;
+      return t == null
+        ? null
+        : (n = (r = s.get(t)) != null ? r : e.cast(t)) != null
+          ? n
+          : null;
+    }
+    function d(t) {
       var n = u(t);
       return n === e.GROUP_MUSE ? null : n;
     }
-    var d = new Set([e.MUSE, e.GROUP_MUSE]);
-    function m(e) {
-      return d.has(u(e));
+    var m = new Set([e.MUSE, e.GROUP_MUSE]);
+    function p(e) {
+      return m.has(u(e));
     }
-    function p(t, n) {
+    function _(t, n) {
       return (
         n === e.MUSE ||
         (n === e.HATCH && !t.equals(o("WAWebBotUtils").HATCH_BOT_FBID_WID))
@@ -44,9 +52,10 @@ __d(
     }
     ((l.BotProduct = e),
       (l.botProductFromServerValue = u),
-      (l.groupAgentRenderedProduct = c),
-      (l.usesMuseGroupTosNotice = m),
-      (l.isMuseAgentProduct = p));
+      (l.ungatedBotProductFromServerValue = c),
+      (l.groupAgentRenderedProduct = d),
+      (l.usesMuseGroupTosNotice = p),
+      (l.isMuseAgentProduct = _));
   },
   98,
 );

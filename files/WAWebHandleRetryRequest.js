@@ -243,6 +243,12 @@ __d(
           k,
           T,
           f == null ? void 0 : f.identityKey,
+          S.primaryWithoutDelivery === !0
+            ? {
+                keyBeforePreparation: C,
+                rangeIndicatesKeyChange: S.isIdentityChangedSinceSend,
+              }
+            : void 0,
         ))
       ) {
         var D = {
@@ -282,7 +288,7 @@ __d(
         r !== "voip_1x1_retry"
       );
     }
-    async function L(e, t, a, i, l) {
+    async function L(e, t, a, i, l, s) {
       if (
         n("cr:627") == null ||
         (n("cr:17733") == null
@@ -292,21 +298,26 @@ __d(
       )
         return !1;
       try {
-        var s = await n("cr:627").isAeaRetryBlocked({
-          recipient: e,
-          message: o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
-            o("WAWebOutgoingMessage").OutgoingMessageOriginType.Retry,
-            a,
+        var u = await n("cr:627").isAeaRetryBlocked(
+          babelHelpers.extends(
+            {
+              recipient: e,
+              message: o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
+                o("WAWebOutgoingMessage").OutgoingMessageOriginType.Retry,
+                a,
+              ),
+              isBotFeedbackMessage: o(
+                "WAWebMsgGetters",
+              ).getIsBotFeedbackMessage(a.data),
+              isIdentityChangedSinceSend: i,
+              requester: t,
+              authorizedIdentityKey: l,
+            },
+            s != null ? { primaryRetryObservation: s } : null,
           ),
-          isBotFeedbackMessage: o("WAWebMsgGetters").getIsBotFeedbackMessage(
-            a.data,
-          ),
-          isIdentityChangedSinceSend: i,
-          requester: t,
-          authorizedIdentityKey: l,
-        });
+        );
         return (
-          s &&
+          u &&
             o("WALogger").LOG(
               d ||
                 (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -315,7 +326,7 @@ __d(
                 ])),
               t.toLogString(),
             ),
-          s
+          u
         );
       } catch (e) {
         return (

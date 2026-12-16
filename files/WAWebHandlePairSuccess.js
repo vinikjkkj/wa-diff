@@ -362,9 +362,10 @@ __d(
               .LidMigrationUnmigratedPrimary,
           )),
         u &&
-          (await o(
-            "WAWebLid1X1MigrationGating",
-          ).Lid1X1MigrationUtils.setIsLidMigrated(!0, i),
+          (i != null &&
+            (await o(
+              "WAWebLid1X1MigrationGating",
+            ).Lid1X1MigrationUtils.setIsPureLidSyncDSession(i)),
           new (o(
             "WAWebLid11MigrationLifecycleWamEvent",
           ).Lid11MigrationLifecycleWamEvent)({

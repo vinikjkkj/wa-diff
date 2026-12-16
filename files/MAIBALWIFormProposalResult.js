@@ -374,7 +374,7 @@ __d(
     }
     function N(e, t, n) {
       var r = function (n) {
-        return e === "audience_location" ? P(n) : n;
+        return Z(e, n);
       };
       return s._(/*BTDS*/ "", [s._param("from", r(t)), s._param("to", r(n))]);
     }
@@ -566,40 +566,43 @@ __d(
     }
     function V(e, t) {
       if (e == null) return null;
-      var n = e.kind,
-        r = e.name,
-        o = e.to;
-      return t === "apply" && n === "switch"
-        ? s._(/*BTDS*/ "")
-        : r == null
-          ? null
-          : n === "create"
-            ? t === "apply"
-              ? s._(/*BTDS*/ "", [s._param("audience name", r)])
-              : t === "undoOffer"
-                ? s._(/*BTDS*/ "", [s._param("audience name", r)])
-                : t === "undo"
-                  ? null
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          t,
-                      );
-                    })()
-            : n === "update"
-              ? t === "apply" || t === "undo"
-                ? s._(/*BTDS*/ "", [s._param("audience name", r)])
+      var n = e.from,
+        r = e.kind,
+        o = e.name,
+        a = e.to;
+      return n === "AUTO_TARGETING" || a === "AUTO_TARGETING"
+        ? null
+        : t === "apply" && r === "switch"
+          ? s._(/*BTDS*/ "")
+          : o == null
+            ? null
+            : r === "create"
+              ? t === "apply"
+                ? s._(/*BTDS*/ "", [s._param("audience name", o)])
                 : t === "undoOffer"
-                  ? null
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          t,
-                      );
-                    })()
-              : t === "undo" && o === "IG_PROMOTED_POST_AUTO"
-                ? s._(/*BTDS*/ "", [s._param("audience name", r)])
-                : null;
+                  ? s._(/*BTDS*/ "", [s._param("audience name", o)])
+                  : t === "undo"
+                    ? null
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            t,
+                        );
+                      })()
+              : r === "update"
+                ? t === "apply" || t === "undo"
+                  ? s._(/*BTDS*/ "", [s._param("audience name", o)])
+                  : t === "undoOffer"
+                    ? null
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            t,
+                        );
+                      })()
+                : t === "undo" && a === "IG_PROMOTED_POST_AUTO"
+                  ? s._(/*BTDS*/ "", [s._param("audience name", o)])
+                  : null;
     }
     function H(e) {
       return e === "audience_age"
@@ -682,16 +685,30 @@ __d(
         describeUndoDisclosure: q,
         describeValue: P,
       };
-    function Z(e) {
-      return e === "audience_age"
+    function Z(e, t) {
+      return e === "audience_location"
+        ? P(t)
+        : e === "audience_advantage_plus"
+          ? t === "on"
+            ? s._(/*BTDS*/ "").toString()
+            : s._(/*BTDS*/ "").toString()
+          : t;
+    }
+    function ee(e) {
+      return e === "audience_advantage_plus" ? s._(/*BTDS*/ "") : te(e);
+    }
+    function te(e) {
+      return e === "audience_advantage_plus"
         ? s._(/*BTDS*/ "")
-        : e === "audience_custom"
+        : e === "audience_age"
           ? s._(/*BTDS*/ "")
-          : e === "audience_gender"
+          : e === "audience_custom"
             ? s._(/*BTDS*/ "")
-            : e === "audience_interests"
+            : e === "audience_gender"
               ? s._(/*BTDS*/ "")
-              : s._(/*BTDS*/ "");
+              : e === "audience_interests"
+                ? s._(/*BTDS*/ "")
+                : s._(/*BTDS*/ "");
     }
     ((l.toLWIFormSyncReceipt = e),
       (l.describeLWIBudgetRefusal = c),
@@ -727,7 +744,9 @@ __d(
       (l.audienceGenderFieldCopy = X),
       (l.audienceInterestsFieldCopy = Y),
       (l.audienceLocationFieldCopy = J),
-      (l.getLWIProposalFieldTitle = Z));
+      (l.describeLWIAudienceRowValue = Z),
+      (l.getLWIProposalSettingName = ee),
+      (l.getLWIProposalFieldTitle = te));
   },
   226,
 );

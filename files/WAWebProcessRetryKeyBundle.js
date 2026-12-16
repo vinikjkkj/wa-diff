@@ -144,7 +144,11 @@ __d(
         ).getCoexV2RelayRetryEligibility(d, c),
         b =
           C != null
-            ? { hasAdditionalRetryTargets: !1, retryEligibility: C }
+            ? {
+                hasAdditionalRetryTargets: !1,
+                primaryWithoutDelivery: !1,
+                retryEligibility: C,
+              }
             : await o(
                 "WAWebApiMessageInfoStore",
               ).getRetryEligibilityWithMetadata({
@@ -154,34 +158,37 @@ __d(
                 receiver: d,
               }),
         S = b.hasAdditionalRetryTargets,
-        R = b.retryEligibility,
-        E =
-          R ===
+        R = b.primaryWithoutDelivery,
+        E = b.retryEligibility,
+        k =
+          E ===
           o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_RECORD_MISSING,
-        k = E
+        I = k
           ? o("WAWebApiContact").getAlternateDeviceWid(
               o("WAWebWidFactory").createDeviceWidFromWidOrThrow(d),
             )
           : null;
-      if (k) {
-        var I = await o(
+      if (I) {
+        var T = await o(
           "WAWebApiMessageInfoStore",
         ).getRetryEligibilityWithMetadata({
           identityRowId: y,
           messageRowId: f,
           msgKey: g,
-          receiver: k,
+          receiver: I,
         });
-        ((S = I.hasAdditionalRetryTargets), (R = I.retryEligibility));
+        ((S = T.hasAdditionalRetryTargets),
+          (R = T.primaryWithoutDelivery),
+          (E = T.retryEligibility));
       }
       (h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
         (await h.data.waitForPrep()),
-        (R = L(R, h)));
-      var T;
-      if (R === o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE) {
-        var D,
-          x = await o("WAWebSendIdentityCutoff").decideRetryIdentity(
+        (E = L(E, h)));
+      var D;
+      if (E === o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE) {
+        var x,
+          $ = await o("WAWebSendIdentityCutoff").decideRetryIdentity(
             n,
             d,
             r == null ? void 0 : r.identityKey,
@@ -191,23 +198,23 @@ __d(
                   ? "addon"
                   : "message",
               rowId:
-                (D =
+                (x =
                   h.type ===
                   o("WAWebSendMsgTypes").SendMessageRecordType.Message
                     ? o("WAWebQueuedSendGate").getClickRowId(String(h.data.id))
                     : null) != null
-                  ? D
+                  ? x
                   : f,
             },
           );
-        (x.refused &&
+        ($.refused &&
           (a !== !0 &&
             o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
               "web.e2e.identity_cutoff.retry_refused",
             ),
-          (R = o("WAWebApiMessageInfoStore").RetryEligibilityResult
+          (E = o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_CHANGED_IDENTITY)),
-          (T = x.identityPin));
+          (D = $.identityPin));
       }
       o("WALogger")
         .LOG(
@@ -220,48 +227,49 @@ __d(
             ])),
           c,
           String(d),
-          R,
+          E,
         )
         .tags("messaging");
-      var $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
-        P = !1;
+      var P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
+        N = !1;
       switch (
         (h.data.type === o("WAWebMsgType").MSG_TYPE.REVOKED &&
-          ((P = !0),
+          ((N = !0),
           (h.data.type = "protocol"),
           (h.data.subtype =
             h.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
-        R)
+        E)
       ) {
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE:
           return babelHelpers.extends(
             {
               msgRecord: h,
               retryContext: { hasAdditionalRetryTargets: S },
+              primaryWithoutDelivery: R,
               isIdentityChangedSinceSend: C == null && (y == null || f < y),
             },
-            T != null ? { identityPin: T } : null,
+            D != null ? { identityPin: D } : null,
           );
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_ALREADY_DELIVERED:
-          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DOUBLE_CHECKMARK;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_CHANGED_IDENTITY:
-          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .IDENTITY_CHANGE;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_NOT_SENDING_DEVICE:
-          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DEVICE_NOT_RECIPIENT;
           break;
         default:
-          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
+          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
           break;
       }
-      var N = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
+      var M = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
           isPq: i === !0,
           pqFallbackReason:
             i === !1
@@ -273,18 +281,18 @@ __d(
             : o("WAWebWamEnumDeviceType").DEVICE_TYPE.PRIMARY,
           messageType: o("WAWebWamMsgUtils").getWamMessageType(h.data),
           msgRetryCount: m,
-          retryRevoke: P,
-          retryRejectReason: $,
+          retryRevoke: N,
+          retryRejectReason: P,
           sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(p),
         }),
-        M = o("WAWebWamMsgUtils").getWamE2eSenderType(d);
+        w = o("WAWebWamMsgUtils").getWamE2eSenderType(d);
       return (
-        M != null && (N.e2eSenderType = M),
+        w != null && (M.e2eSenderType = w),
         d.isHosted() &&
-          (N.encryptionType = o(
+          (M.encryptionType = o(
             "WAWebWamEnumEncryptionTypeCode",
           ).ENCRYPTION_TYPE_CODE.COEX),
-        N.commit(),
+        M.commit(),
         null
       );
     }

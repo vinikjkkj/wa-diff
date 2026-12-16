@@ -1,0 +1,61 @@
+__d(
+  "WAWebProtobufsCert.pb",
+  ["$InternalEnum", "WAProtoConst"],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s = n("$InternalEnum")({
+        CERTIFICATE_PROFILE_UNSPECIFIED: 0,
+        P_384_X25519_ML_KEM_512: 1,
+        RSA_3072_X25519_ML_KEM_512: 2,
+        XED25519_ML_DSA_44_X25519_ML_KEM_512: 3,
+        XED25519_ML_DSA_65_X25519_ML_KEM_512: 4,
+        XED25519_X25519_ML_KEM_512: 5,
+      }),
+      u = {},
+      c = {},
+      d = {},
+      m = {},
+      p = {};
+    ((u.name = "NoiseCertificate"),
+      (u.internalSpec = {
+        details: [1, (e = o("WAProtoConst")).TYPES.BYTES],
+        signature: [2, e.TYPES.BYTES],
+      }),
+      (c.name = "NoiseCertificate$Details"),
+      (c.internalSpec = {
+        serial: [1, e.TYPES.UINT32],
+        issuer: [2, e.TYPES.STRING],
+        expires: [3, e.TYPES.UINT64],
+        subject: [4, e.TYPES.STRING],
+        key: [5, e.TYPES.BYTES],
+      }),
+      (d.name = "CertChain"),
+      (d.internalSpec = {
+        leaf: [1, e.TYPES.MESSAGE, m],
+        intermediate: [2, e.TYPES.MESSAGE, m],
+      }),
+      (m.name = "CertChain$NoiseCertificate"),
+      (m.internalSpec = {
+        details: [1, e.TYPES.BYTES],
+        signature: [2, e.TYPES.BYTES],
+        signatureExtra: [3, e.TYPES.BYTES],
+      }),
+      (p.name = "CertChain$NoiseCertificate$Details"),
+      (p.internalSpec = {
+        serial: [1, e.TYPES.UINT32],
+        issuerSerial: [2, e.TYPES.UINT32],
+        key: [3, e.TYPES.BYTES],
+        notBefore: [4, e.TYPES.UINT64],
+        notAfter: [5, e.TYPES.UINT64],
+        keyExtra: [6, e.TYPES.BYTES],
+        certificateProfile: [8, e.TYPES.ENUM, s],
+      }),
+      (l.CertChain$NoiseCertificate$Details$CertificateProfile = s),
+      (l.NoiseCertificateSpec = u),
+      (l.NoiseCertificate$DetailsSpec = c),
+      (l.CertChainSpec = d),
+      (l.CertChain$NoiseCertificateSpec = m),
+      (l.CertChain$NoiseCertificate$DetailsSpec = p));
+  },
+  98,
+);

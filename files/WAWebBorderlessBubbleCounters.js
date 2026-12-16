@@ -58,6 +58,14 @@ __d(
           r("WAWebODS").incr("web.borderless_bubbles.deny.group_history");
           break e;
         }
+        if (e === "content_action_row") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.content_action_row");
+          break e;
+        }
+        if (e === "legacy_link_preview") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.legacy_link_preview");
+          break e;
+        }
         if (e === "unsupported_content") {
           r("WAWebODS").incr("web.borderless_bubbles.deny.unsupported_content");
           break e;

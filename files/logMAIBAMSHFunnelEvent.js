@@ -29,6 +29,7 @@ __d(
           application_id: n.applicationId,
           business_id: n.businessId,
           conversation_id: n.conversationId,
+          user_message_otid: n.userMessageOTID,
           error_code: n.errorCode,
           error_message: n.errorMessage,
           flow_id: n.flowId,

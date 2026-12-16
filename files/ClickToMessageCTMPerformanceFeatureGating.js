@@ -82,7 +82,9 @@ __d(
     }
     function c(e, t, n) {
       return (
-        e === r("AdCampaignDestination").MESSENGER &&
+        o("AdsUEditorMessagingDestinationUtils").isCTM(
+          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+        ) &&
         r("isTruthy")(n) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
@@ -91,7 +93,9 @@ __d(
     }
     function d(e, t, n) {
       return (
-        e === r("AdCampaignDestination").MESSENGER &&
+        o("AdsUEditorMessagingDestinationUtils").isCTM(
+          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+        ) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
         ).isAdCaptionEligibleForAIGen(t) &&
@@ -107,7 +111,9 @@ __d(
       return (e = r("qex")._("1890")) != null ? e : !1;
     }
     function _(e) {
-      return e === r("AdCampaignDestination").MESSENGER;
+      return o("AdsUEditorMessagingDestinationUtils").isCTM(
+        o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+      );
     }
     function f() {
       return r("gkx")("758");
@@ -136,7 +142,9 @@ __d(
     }
     function b(e, t, n) {
       return (
-        e === r("AdCampaignDestination").MESSENGER ||
+        o("AdsUEditorMessagingDestinationUtils").isCTM(
+          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+        ) ||
         o("CTXChatBuilderFeatureGating").enableMessageTemplateForWTM(
           t,
           e,
@@ -165,12 +173,18 @@ __d(
             "AdsUEditorMessagingDestinationUtils",
           ).isMultiDestinationWithMessenger(e)
           ? !0
-          : e === r("AdCampaignDestination").MESSENGER && r("isTruthy")(n)
+          : o("AdsUEditorMessagingDestinationUtils").isCTM(
+              o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(
+                e,
+              ),
+            ) && r("isTruthy")(n)
         : !1;
     }
     function L(e, t, n) {
       return (
-        e === r("AdCampaignDestination").MESSENGER &&
+        o("AdsUEditorMessagingDestinationUtils").isCTM(
+          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+        ) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
         ).isAdCaptionEligibleForAIGen(t) &&

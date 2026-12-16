@@ -8,14 +8,24 @@ __d(
     "WAWebWid",
   ],
   function (t, n, r, o, a, i, l, s) {
-    function e(e, t) {
-      return u(e, y, C, b, t);
+    function e(e) {
+      return r("WAWebFbtIntlList")(
+        e.map(function (e) {
+          return o("WAWebFrontendContactGetters").getFormattedShortName(e);
+        }),
+        r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
+        r("WAWebFbtIntlList").DELIMITERS.COMMA,
+      ).toString();
     }
-    function u(e, t, n, a, i) {
-      var l;
-      if (e.status === 207) {
-        var s = {};
-        e.participants.forEach(function (e) {
+    function u(t, n, r) {
+      return (r === void 0 && (r = e), c(t, C, b, v, n, r));
+    }
+    function c(t, n, a, i, l, s) {
+      s === void 0 && (s = e);
+      var u;
+      if (t.status === 207) {
+        var c = {};
+        t.participants.forEach(function (e) {
           var t = e.userWid;
           if (r("WAWebWid").isWid(t)) {
             var n = e.code,
@@ -24,47 +34,41 @@ __d(
               if (n === "421") {
                 var i,
                   l,
-                  u =
+                  s =
                     (i =
                       (l = e.subCode) == null
                         ? void 0
                         : l.membershipApprovalRequestError) != null
                       ? i
                       : "";
-                a = n + ":" + u;
+                a = n + ":" + s;
               }
-              s[a] || (s[a] = []);
-              var c = o("WAWebContactCollection").ContactCollection.get(t);
-              c && s[a].push(c);
+              c[a] || (c[a] = []);
+              var u = o("WAWebContactCollection").ContactCollection.get(t);
+              u && c[a].push(u);
             }
           }
         });
-        var u = [];
-        for (var p in s) {
-          var _ = p.split(":"),
-            f = _[0],
-            g = _[1] != null && _[1] !== "" ? parseInt(_[1], 10) : void 0,
-            h = c(t, n, m, parseInt(f, 10), g, s[p]);
-          h && u.push(h);
+        var _ = [];
+        for (var f in c) {
+          var g = f.split(":"),
+            h = g[0],
+            y = g[1] != null && g[1] !== "" ? parseInt(g[1], 10) : void 0,
+            C = d(n, a, p, parseInt(h, 10), y, c[f], s);
+          C && _.push(C);
         }
-        u.length > 0 ? (l = u.join("\n")) : (l = a());
-      } else l = c(t, n, d, e.status, void 0, i);
-      return l;
+        _.length > 0 ? (u = _.join("\n")) : (u = i());
+      } else u = d(n, a, m, t.status, void 0, l, s);
+      return u;
     }
-    function c(e, t, n, a, i, l) {
-      var s = r("WAWebFbtIntlList")(
-          l.map(function (e) {
-            return o("WAWebFrontendContactGetters").getFormattedShortName(e);
-          }),
-          r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
-          r("WAWebFbtIntlList").DELIMITERS.COMMA,
-        ).toString(),
-        u = a === 200,
-        c = u ? e(s, l.length) : t(s, l.length, a),
-        d = u ? "" : n(a, i, l.length);
-      return c.toString() + d.toString();
+    function d(e, t, n, r, o, a, i) {
+      var l = i(a),
+        s = r === 200,
+        u = s ? e(l, a.length) : t(l, a.length, r),
+        c = s ? "" : n(r, o, a.length);
+      return u.toString() + c.toString();
     }
-    function d(e, t) {
+    function m(e, t) {
       var n = "";
       switch (e) {
         case 403:
@@ -82,7 +86,7 @@ __d(
       }
       return n;
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       var r = "";
       switch (e) {
         case 401:
@@ -117,28 +121,28 @@ __d(
       }
       return r;
     }
-    function p(e, t) {
-      return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
-    }
     function _(e, t) {
       return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
-    function f(e) {
+    function f(e, t) {
+      return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
+    }
+    function g(e) {
       var t = e._status,
         n = e.memberNames,
         r = e.plural;
       return s._(/*BTDS*/ "", [s._plural(r), s._param("memberNames", n)]);
     }
-    function g() {
+    function h() {
       return s._(/*BTDS*/ "");
-    }
-    function h(e, t) {
-      return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
     function y(e, t) {
       return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
-    function C(e, t, n) {
+    function C(e, t) {
+      return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
+    }
+    function b(e, t, n) {
       switch (n) {
         case 406:
           return s._(/*BTDS*/ "", [s._param("member", e)]);
@@ -146,19 +150,19 @@ __d(
           return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
       }
     }
-    function b() {
+    function v() {
       return s._(/*BTDS*/ "");
     }
-    function v(e, t) {
+    function S(e, t) {
       return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
-    function R() {
+    function L() {
       return s._(/*BTDS*/ "");
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       switch (n) {
         case 406:
           return s._(/*BTDS*/ "", [s._param("member", e)]);
@@ -166,25 +170,26 @@ __d(
           return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
       }
     }
-    function E(e, t) {
+    function k(e, t) {
       return s._(/*BTDS*/ "", [s._plural(t), s._param("memberNames", e)]);
     }
-    function k() {
+    function I() {
       return s._(/*BTDS*/ "");
     }
-    ((l.formatRemoveResult = e),
-      (l.formatResult = u),
-      (l.addingString = p),
-      (l.addSuccessString = _),
-      (l.addFailedString = f),
-      (l.addPartialFailedString = g),
-      (l.removingString = h),
-      (l.promoteSuccessString = v),
-      (l.promoteFailedString = S),
-      (l.promotePartialFailedString = R),
-      (l.demoteFailedString = L),
-      (l.demoteSuccessString = E),
-      (l.demotePartialFailedString = k));
+    ((l.formatMemberNames = e),
+      (l.formatRemoveResult = u),
+      (l.formatResult = c),
+      (l.addingString = _),
+      (l.addSuccessString = f),
+      (l.addFailedString = g),
+      (l.addPartialFailedString = h),
+      (l.removingString = y),
+      (l.promoteSuccessString = S),
+      (l.promoteFailedString = R),
+      (l.promotePartialFailedString = L),
+      (l.demoteFailedString = E),
+      (l.demoteSuccessString = k),
+      (l.demotePartialFailedString = I));
   },
   226,
 );

@@ -12,11 +12,13 @@ __d(
     "WAWebSyncdCriticalBootstrapProcessingApi",
     "WAWebSyncdDbCallbacksApi",
     "WAWebSyncdDisabled",
+    "WAWebSyncdGatingUtils",
     "WAWebSyncdMetricFatalError",
     "WAWebSyncdOrphan",
     "WAWebSyncdServerSync",
     "WAWebSyncdWamAppState",
     "WAWebWamEnumBootstrapAppStateDataStageCode",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -46,21 +48,22 @@ __d(
       x,
       $,
       P,
-      N = 1e3,
-      M = 1e3 * 60 * 60,
-      w = 2,
-      A = new Set(),
+      N,
+      M = 1e3,
+      w = 1e3 * 60 * 60,
+      A = 2,
       F = new Set(),
       O = new Set(),
-      B,
-      W = !1,
-      q = 0,
-      U = 0;
-    async function V(t, n) {
-      var a = n != null ? await H(t, n) : t,
-        i = Array.from(new Set([].concat(a, Array.from(O))));
+      B = new Set(),
+      W,
+      q = !1,
+      U = 0,
+      V = 0;
+    async function H(t, n) {
+      var a = n != null ? await G(t, n) : t,
+        i = Array.from(new Set([].concat(a, Array.from(B))));
       return (
-        (O = new Set()),
+        (B = new Set()),
         o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -86,13 +89,13 @@ __d(
                   e,
                 ])
               : t === o("WAWebSyncdConst").CollectionSyncState.Dirty &&
-                (F = new Set([].concat(Array.from(F), [e]))));
+                (O = new Set([].concat(Array.from(O), [e]))));
         }),
         await r("WAWebSyncdCollectionsStateMachine").persistToDb(),
-        Q()
+        X()
       );
     }
-    async function H(e, t) {
+    async function G(e, t) {
       o("WALogger").LOG(
         u ||
           (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -164,7 +167,7 @@ __d(
               !1);
       });
     }
-    async function G() {
+    async function z() {
       var e,
         t = await o("WAWebGetSyncAction").countSyncActionsInTransaction();
       (e = o("WAWebSyncdWamAppState")).setStoredMutationCount(t);
@@ -183,9 +186,9 @@ __d(
       var a = await o("WAWebGetMissingKey").getMissingKeyCountTransaction();
       e.setMissingKeyCount(a);
     }
-    async function z() {}
     async function j() {}
-    function K() {
+    async function K() {}
+    function Q() {
       var e = r(
         "WAWebSyncdCollectionsStateMachine",
       ).getCollectionsInStateBlocked();
@@ -199,7 +202,7 @@ __d(
           e,
         ),
         r("WAWebSyncdCollectionsStateMachine").moveCollectionsToDirty(e),
-        (F = new Set([].concat(Array.from(F), Array.from(A)))),
+        (O = new Set([].concat(Array.from(O), Array.from(F)))),
         o("WALogger").LOG(
           f ||
             (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -208,12 +211,12 @@ __d(
               "",
             ])),
           e,
-          Array.from(A),
+          Array.from(F),
         ),
-        Q()
+        X()
       );
     }
-    async function Q() {
+    async function X() {
       if (o("WAWebSyncdDisabled").isSyncdDisabled()) return Promise.resolve();
       var e = r(
         "WAWebSyncdCollectionsStateMachine",
@@ -228,7 +231,7 @@ __d(
       );
       var t = new Set(
         e.filter(function (e) {
-          return !A.has(e);
+          return !F.has(e);
         }),
       );
       if (t.size === 0)
@@ -243,7 +246,7 @@ __d(
         );
       var n = [];
       try {
-        ((A = new Set([].concat(Array.from(A), Array.from(t)))),
+        ((F = new Set([].concat(Array.from(F), Array.from(t)))),
           o("WALogger").LOG(
             y ||
               (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -260,7 +263,7 @@ __d(
         var a = n.filter(function (e) {
           return e.state === o("WAWebSyncdConst").CollectionState.ErrorRetry;
         });
-        (a.length > 0 && ((U = a[0].serverBackoff || 0), (q = 0)), te(n));
+        (a.length > 0 && ((V = a[0].serverBackoff || 0), (U = 0)), oe(n));
       } catch (e) {
         (o("WALogger").LOG(
           b ||
@@ -274,33 +277,34 @@ __d(
             Array.from(t),
           ));
       } finally {
-        (o("WALogger").LOG(
+        o("WALogger").LOG(
           v ||
             (v = babelHelpers.taggedTemplateLiteralLoose([
               "syncd: cleanup after sync()",
             ])),
-        ),
-          r("WAWebSyncdCollectionsStateMachine").persistToDb(),
-          (A = new Set(
-            Array.from(A).filter(function (e) {
-              return !t.has(e);
-            }),
-          )),
-          ee(),
-          await o("WAWebSyncdDbCallbacksApi").handleSyncCompleted(n));
+        );
+        var i = J();
+        ((F = new Set(
+          Array.from(F).filter(function (e) {
+            return !t.has(e);
+          }),
+        )),
+          re(),
+          await o("WAWebSyncdDbCallbacksApi").handleSyncCompleted(n),
+          i != null && (await i));
       }
     }
-    function X() {
+    function Y() {
       if (!o("WAWebSyncdDisabled").isSyncdDisabled()) {
         var e = new Set(
           r("WAWebSyncdCollectionsStateMachine").getCollectionsInStateRetry(),
         );
         e.size !== 0 &&
-          (B = setTimeout(
+          (W = setTimeout(
             async function () {
               try {
-                ((W = !0),
-                  (q += 1),
+                ((q = !0),
+                  (U += 1),
                   o("WALogger").LOG(
                     S ||
                       (S = babelHelpers.taggedTemplateLiteralLoose([
@@ -316,8 +320,8 @@ __d(
                       "syncd: server sync retry successful",
                     ])),
                 ),
-                  Y(t),
-                  te(t));
+                  ee(t),
+                  oe(t));
               } catch (t) {
                 (o("WALogger").LOG(
                   L ||
@@ -337,35 +341,57 @@ __d(
                       "syncd: cleanup after handleRetry()",
                     ])),
                 ),
-                  await Z(),
-                  r("WAWebSyncdCollectionsStateMachine").persistToDb(),
-                  (W = !1),
-                  ee());
+                  await ne(),
+                  J(),
+                  (q = !1),
+                  re());
               }
             },
-            J(q, U),
+            te(U, V),
           ));
       }
     }
-    function Y(e) {
+    function J() {
+      return o(
+        "WAWebSyncdGatingUtils",
+      ).isSingleFlightCollectionStatePersistEnabled()
+        ? Z()
+        : (r("WAWebSyncdCollectionsStateMachine").persistToDb(), null);
+    }
+    async function Z() {
+      try {
+        await r("WAWebSyncdCollectionsStateMachine").persistToDb();
+      } catch (e) {
+        o("WALogger")
+          .ERROR(
+            k ||
+              (k = babelHelpers.taggedTemplateLiteralLoose([
+                "syncd: persisting collection states failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .sendLogs("syncd: persist collection states failed");
+      }
+    }
+    function ee(e) {
       var t = e.find(function (e) {
         return e.state === o("WAWebSyncdConst").CollectionState.ErrorRetry;
       });
-      t != null && (U = t.serverBackoff || 0);
+      t != null && (V = t.serverBackoff || 0);
     }
-    function J(e, t) {
-      var n = Math.pow(w, e) * N;
-      return Math.min(Math.max(n, t), M);
+    function te(e, t) {
+      var n = Math.pow(A, e) * M;
+      return Math.min(Math.max(n, t), w);
     }
-    async function Z() {
+    async function ne() {
       var e = r("WAWebSyncdCollectionsStateMachine").getExpiredCollections();
       e.length > 0 &&
         (r("WAWebSyncdCollectionsStateMachine").moveCollectionsToFatal(e),
         await o("WAWebSyncdDbCallbacksApi").printSyncdLog(),
         o("WALogger")
           .ERROR(
-            k ||
-              (k = babelHelpers.taggedTemplateLiteralLoose([
+            I ||
+              (I = babelHelpers.taggedTemplateLiteralLoose([
                 "syncd: fatal error: expired collections",
               ])),
           )
@@ -376,41 +402,41 @@ __d(
           { collection: e[0] },
         ));
     }
-    function ee() {
+    function re() {
       (o("WALogger").LOG(
-        I ||
-          (I = babelHelpers.taggedTemplateLiteralLoose([
+        T ||
+          (T = babelHelpers.taggedTemplateLiteralLoose([
             "syncd: state machine tick",
           ])),
       ),
         r("WAWebSyncdCollectionsStateMachine").getCollectionsInStateDirty()
           .length > 0 &&
-          ((F = new Set(
-            Array.from(F).filter(function (e) {
-              return A.has(e);
+          ((O = new Set(
+            Array.from(O).filter(function (e) {
+              return F.has(e);
             }),
           )),
-          Q()));
+          X()));
       var e = r(
         "WAWebSyncdCollectionsStateMachine",
       ).getCollectionsInStateRetry();
       if (e.length > 0) {
-        if (W) {
+        if (q) {
           o("WALogger").LOG(
-            T ||
-              (T = babelHelpers.taggedTemplateLiteralLoose([
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose([
                 "syncd: retry is in flight",
               ])),
           );
           return;
         }
-        (B != null && clearTimeout(B),
-          (F = new Set(
-            Array.from(F).filter(function (t) {
+        (W != null && clearTimeout(W),
+          (O = new Set(
+            Array.from(O).filter(function (t) {
               return !e.includes(t);
             }),
           )),
-          X());
+          Y());
       }
       r("WAWebSyncdCollectionsStateMachine").getCollectionsInStateFatal()
         .length > 0 &&
@@ -420,11 +446,11 @@ __d(
           ).getCollectionsInStateFatal(),
         });
     }
-    function te(e) {
+    function oe(e) {
       return e.forEach(function (e) {
         if (
           e.state === o("WAWebSyncdConst").CollectionState.Success &&
-          !F.has(e.name)
+          !O.has(e.name)
         )
           return r(
             "WAWebSyncdCollectionsStateMachine",
@@ -447,15 +473,15 @@ __d(
           ]);
         if (
           e.state === o("WAWebSyncdConst").CollectionState.ErrorResourceLimit &&
-          !F.has(e.name)
+          !O.has(e.name)
         )
           return r("WAWebSyncdCollectionsStateMachine").hasFiniteFailureExpired(
             e.name,
           )
             ? (o("WALogger")
                 .ERROR(
-                  D ||
-                    (D = babelHelpers.taggedTemplateLiteralLoose([
+                  x ||
+                    (x = babelHelpers.taggedTemplateLiteralLoose([
                       "syncd: fatal error: resource limit expired for ",
                       "",
                     ])),
@@ -470,23 +496,23 @@ __d(
               r("WAWebSyncdCollectionsStateMachine").moveCollectionsToFatal([
                 e.name,
               ]))
-            : (O.add(e.name),
+            : (B.add(e.name),
               r(
                 "WAWebSyncdCollectionsStateMachine",
               ).moveCollectionsToResourceLimited([e.name]));
         if (
           e.state === o("WAWebSyncdConst").CollectionState.Blocked &&
-          !F.has(e.name)
+          !O.has(e.name)
         )
           return r(
             "WAWebSyncdCollectionsStateMachine",
           ).moveCollectionsToBlocked([e.name]);
       });
     }
-    async function ne() {
+    async function ae() {
       o("WALogger").LOG(
-        x ||
-          (x = babelHelpers.taggedTemplateLiteralLoose([
+        $ ||
+          ($ = babelHelpers.taggedTemplateLiteralLoose([
             "syncd: syncPendingMutationsAndBlockedCollections",
           ])),
       );
@@ -504,46 +530,46 @@ __d(
         .concat(t);
       n.length > 0 &&
         (o("WALogger").LOG(
-          $ ||
-            ($ = babelHelpers.taggedTemplateLiteralLoose([
+          P ||
+            (P = babelHelpers.taggedTemplateLiteralLoose([
               "syncd: syncPendingMutationsAndBlockedCollections: [",
               "]",
             ])),
           n,
         ),
-        V(n));
+        H(n));
     }
-    function re() {
+    function ie() {
       return r("WAWebSyncdCollectionsStateMachine")
         .loadStatesFromDb()
         .then(function () {
-          return ee();
+          return re();
         });
     }
-    async function oe() {
+    async function le() {
       (await o("WAWebSyncdOrphan").applyAllOrphansAndUnsupported(),
         o("WALogger").LOG(
-          P ||
-            (P = babelHelpers.taggedTemplateLiteralLoose([
+          N ||
+            (N = babelHelpers.taggedTemplateLiteralLoose([
               "syncd: sync pending mutations + blocked on app resume",
             ])),
         ),
-        await ne());
+        await ae());
     }
-    function ae() {
-      return A;
-    }
-    function ie() {
+    function se() {
       return F;
     }
-    ((l.markCollectionsForSync = V),
-      (l.reportWam = G),
-      (l.logKeysInfoInIntern = j),
-      (l.syncBlockedCollections = K),
-      (l.initializeStateMachine = re),
-      (l.processOnAppResume = oe),
-      (l.getInFlightCollections = ae),
-      (l.getPendingCollections = ie));
+    function ue() {
+      return O;
+    }
+    ((l.markCollectionsForSync = H),
+      (l.reportWam = z),
+      (l.logKeysInfoInIntern = K),
+      (l.syncBlockedCollections = Q),
+      (l.initializeStateMachine = ie),
+      (l.processOnAppResume = le),
+      (l.getInFlightCollections = se),
+      (l.getPendingCollections = ue));
   },
   98,
 );

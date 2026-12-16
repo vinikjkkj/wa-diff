@@ -33,7 +33,7 @@ __d(
     "CatalogAdoptionExperimentationUtils",
     "CatalogBusinessEventsLoggerHelper",
     "ClickToMessageCTDFeatureGating",
-    "ClickToWhatsAppFeatureGating",
+    "ClickToWhatsAppLeadsCatalogGating",
     "DateConsts",
     "DateTime",
     "DeepRecordUtils",
@@ -358,9 +358,9 @@ __d(
           function () {
             return (
               s === r("AdCampaignDestination").WHATSAPP &&
-              o("ClickToWhatsAppFeatureGating").isEligibleForLeadsCTWACatalog(
-                !a,
-              )
+              o(
+                "ClickToWhatsAppLeadsCatalogGating",
+              ).isEligibleForLeadsCTWACatalog(!a)
             );
           },
         )),
@@ -1614,7 +1614,7 @@ __d(
         i = o("AdsAPICampaignRecordUtils").getPromotedObjectType(a, e);
       return ((P.includes(a) ||
         (a === o("AdsAPIObjectives").OUTCOME_LEADS &&
-          o("ClickToWhatsAppFeatureGating").isEligibleForLeadsCTWACatalog(
+          o("ClickToWhatsAppLeadsCatalogGating").isEligibleForLeadsCTWACatalog(
             !0,
           ))) &&
         i === r("AdsPromotedObjectTypes").WHATSAPP &&

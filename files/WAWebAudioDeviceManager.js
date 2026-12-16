@@ -2,12 +2,14 @@ __d(
   "WAWebAudioDeviceManager",
   [
     "WALogger",
+    "WAPromiseTimeout",
     "WAWebAudioDeviceEvents",
     "WAWebAudioDeviceSelectedState",
     "WAWebBackendApi",
     "WAWebMediaPermissionsUtils",
     "WAWebUA",
     "WAWebUserPrefsVoip",
+    "WAWebVoipOutputDeviceListWaitGating",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -60,31 +62,33 @@ __d(
       J,
       Z,
       ee,
-      te = 200,
-      ne = new WeakMap();
-    function re(e) {
-      var t = ne.get(e);
+      te,
+      ne = 2e3,
+      re = 200,
+      oe = new WeakMap();
+    function ae(e) {
+      var t = oe.get(e);
       if (t != null) return t;
       var n = e.enumerateDevices().finally(function () {
         window.setTimeout(function () {
-          ne.get(e) === n && ne.delete(e);
-        }, te);
+          oe.get(e) === n && oe.delete(e);
+        }, re);
       });
-      return (ne.set(e, n), n);
+      return (oe.set(e, n), n);
     }
-    function oe(e) {
-      ne.delete(e);
+    function ie(e) {
+      oe.delete(e);
     }
-    function ae(e) {
+    function le(e) {
       return e.every(function (e) {
         return e.deviceId === "";
       });
     }
-    var ie = null,
-      le = null;
-    function se(t) {
-      ie !== t &&
-        ((ie = t),
+    var se = null,
+      ue = null;
+    function ce(t) {
+      se !== t &&
+        ((se = t),
         t != null &&
           (o("WAWebAudioDeviceEvents").AudioDeviceEvents.trigger(
             "speakerDeviceSelectionChanged",
@@ -99,12 +103,15 @@ __d(
             t,
           )));
     }
-    function ue() {
-      return ie != null
-        ? ie
+    function de() {
+      return se != null
+        ? se
         : o("WAWebUserPrefsVoip").getSelectedAudioOutputDevice();
     }
-    function ce(e, t) {
+    function me() {
+      ((se = null), (ue = null));
+    }
+    function pe(e, t) {
       (o("WAWebUserPrefsVoip").setSelectedAudioOutputDevice(e),
         o("WALogger").LOG(
           s ||
@@ -117,12 +124,12 @@ __d(
           e.slice(0, 8),
         ));
     }
-    function de(e, t) {
-      (ce(e, t), se(e));
+    function _e(e, t) {
+      (pe(e, t), ce(e));
     }
-    async function me(e) {
+    async function fe(e) {
       try {
-        var t = await ge(e);
+        var t = await Ce(e);
         if (t.length === 0)
           return (
             o("WALogger").ERROR(
@@ -133,7 +140,7 @@ __d(
             ),
             null
           );
-        if (ae(t))
+        if (le(t))
           return (
             o("WALogger").LOG(
               c ||
@@ -141,9 +148,9 @@ __d(
                   "voip: [AV] Output device list is anonymized, keeping current selection",
                 ])),
             ),
-            ie != null ? ie : null
+            se != null ? se : null
           );
-        var n = ie;
+        var n = se;
         if (n != null) {
           var r = t.find(function (e) {
             return e.deviceId === n;
@@ -158,7 +165,7 @@ __d(
               n,
             ),
             (n = null),
-            se(null));
+            ce(null));
         }
         var a = o("WAWebUserPrefsVoip").getSelectedAudioOutputDevice();
         if (a != null && n !== a) {
@@ -167,9 +174,9 @@ __d(
           });
           i && (n = a);
         }
-        if ((n != null && n !== ie && se(n), ie == null && t.length > 0)) {
+        if ((n != null && n !== se && ce(n), se == null && t.length > 0)) {
           var l;
-          (se(t[0].deviceId),
+          (ce(t[0].deviceId),
             o("WALogger").LOG(
               m ||
                 (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -179,7 +186,7 @@ __d(
               (l = t[0].label) != null ? l : "unknown",
             ));
         }
-        return ie != null ? ie : null;
+        return se != null ? se : null;
       } catch (e) {
         return (
           o("WALogger")
@@ -196,9 +203,9 @@ __d(
         );
       }
     }
-    async function pe(e, t, n, r) {
+    async function ge(e, t, n, r) {
       try {
-        var a = await fe({
+        var a = await ye({
           allowPermissionPrompt: r,
           isInActiveCall: n,
           skipPermissionRequest: t,
@@ -214,7 +221,7 @@ __d(
             ),
             null
           );
-        if (ae(a)) {
+        if (le(a)) {
           var i;
           return (
             o("WALogger").LOG(
@@ -319,14 +326,14 @@ __d(
         );
       }
     }
-    function _e(e) {
+    function he(e) {
       return e.sort(function (e, t) {
         var n = e.deviceId === "default",
           r = t.deviceId === "default";
         return n && !r ? -1 : !n && r ? 1 : 0;
       });
     }
-    async function fe(e) {
+    async function ye(e) {
       var t = e === void 0 ? {} : e,
         n = t.allowPermissionPrompt,
         a = t.isInActiveCall,
@@ -384,14 +391,14 @@ __d(
                 );
             }
         }
-        var C = await re(d),
-          L = _e(
+        var C = await ae(d),
+          L = he(
             C.filter(function (e) {
               return e.kind === "audioinput";
             }).map(function (e) {
               return {
                 deviceId: e.deviceId,
-                groupId: Ce(e),
+                groupId: Se(e),
                 label: e.label || "Microphone " + e.deviceId.slice(0, 8),
               };
             }),
@@ -405,7 +412,7 @@ __d(
                 "",
               ])),
             L.length,
-            L.map(he),
+            L.map(be),
           ),
           L
         );
@@ -425,7 +432,7 @@ __d(
         );
       }
     }
-    async function ge(e, t) {
+    async function Ce(e, t) {
       try {
         var n,
           r,
@@ -448,7 +455,7 @@ __d(
             ),
             []
           );
-        var l = await re(i);
+        var l = await ae(i);
         o("WALogger").LOG(
           E ||
             (E = babelHelpers.taggedTemplateLiteralLoose([
@@ -465,7 +472,7 @@ __d(
               return n.indexOf(e) === t;
             }),
         );
-        var s = _e(
+        var s = he(
           l
             .filter(function (e) {
               return e.kind === "audiooutput";
@@ -473,7 +480,7 @@ __d(
             .map(function (e) {
               return {
                 deviceId: e.deviceId,
-                groupId: Ce(e),
+                groupId: Se(e),
                 label: e.label || "Speaker " + e.deviceId.slice(0, 8),
               };
             }),
@@ -487,7 +494,7 @@ __d(
                 "",
               ])),
             s.length,
-            s.map(he),
+            s.map(be),
           ),
           s
         );
@@ -505,26 +512,26 @@ __d(
         );
       }
     }
-    function he(e) {
+    function be(e) {
       var t = e.groupId == null ? "none" : e.groupId.slice(0, 8);
       return e.label + " (" + e.deviceId.slice(0, 8) + ", group " + t + ")";
     }
-    function ye(e, t, n) {
+    function ve(e, t, n) {
       return e != null
         ? (e.label || "unlabeled") + " (" + e.deviceId.slice(0, 8) + ")"
         : t != null
           ? "(not in device list: " + t.slice(0, 8) + ")"
           : n;
     }
-    function Ce(e) {
+    function Se(e) {
       var t = e == null ? void 0 : e.groupId;
       return t != null && t !== "" ? t : null;
     }
-    async function be(e, t, n, r) {
+    async function Re(e, t, n, r) {
       try {
         var a = navigator.mediaDevices;
         if (!(a != null && a.enumerateDevices)) return;
-        var i = await re(a),
+        var i = await ae(a),
           l = i.filter(function (e) {
             return e.kind === "audioinput";
           }),
@@ -552,11 +559,11 @@ __d(
           t,
           l.length,
           s.length,
-          ye(u, n, "(none)"),
-          ye(c, r, "(browser default)"),
+          ve(u, n, "(none)"),
+          ve(c, r, "(browser default)"),
         );
-        var d = Ce(u),
-          m = Ce(c);
+        var d = Se(u),
+          m = Se(c);
         d == null || m == null
           ? o("WALogger").LOG(
               D ||
@@ -610,7 +617,7 @@ __d(
         );
       }
     }
-    async function ve(e) {
+    async function Le(e) {
       o("WALogger").LOG(
         N ||
           (N = babelHelpers.taggedTemplateLiteralLoose([
@@ -652,11 +659,11 @@ __d(
                   "voip: [AV:switchAudioInputDeviceInternal] successfully switched to new device",
                 ])),
             ),
-            be(
+            Re(
               "AV:switchAudioInputDeviceInternal",
               "input-switch",
               e.deviceId,
-              le,
+              ue,
             ),
             !0)
           : (o("WALogger").ERROR(
@@ -682,7 +689,7 @@ __d(
         );
       }
     }
-    async function Se(e, t, n) {
+    async function Ee(e, t, n) {
       var r = e.setSinkId;
       if (typeof r != "function")
         return (
@@ -836,11 +843,11 @@ __d(
         !1
       );
     }
-    async function Re(e, t) {
-      var n = await Le(e, t);
+    async function ke(e, t) {
+      var n = await Ie(e, t);
       return (
-        n != null && (le = n),
-        be(
+        n != null && (ue = n),
+        Re(
           t,
           "call-start",
           o("WAWebAudioDeviceSelectedState").getCurrentSelectedAudioDevice(),
@@ -849,8 +856,8 @@ __d(
         n != null
       );
     }
-    async function Le(e, t) {
-      var n = ue();
+    async function Ie(e, t) {
+      var n = de();
       if (
         (o("WALogger").LOG(
           z ||
@@ -864,10 +871,10 @@ __d(
         ),
         n != null)
       ) {
-        var r = await Se(e, n, t);
+        var r = await Ee(e, n, t);
         if (r) return n;
       }
-      var a = await me();
+      var a = await Te(t);
       if (a != null && a !== n) {
         o("WALogger").LOG(
           j ||
@@ -879,17 +886,43 @@ __d(
           t,
           a.slice(0, 8),
         );
-        var i = await Se(e, a, t);
+        var i = await Ee(e, a, t);
         return i ? a : null;
       }
       return null;
     }
-    async function Ee(e, t, n, r) {
+    async function Te(e) {
+      if (
+        !o(
+          "WAWebVoipOutputDeviceListWaitGating",
+        ).isOutputDeviceListWaitLimited()
+      )
+        return fe();
+      try {
+        return await o("WAPromiseTimeout").promiseTimeout(fe(), ne);
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              K ||
+                (K = babelHelpers.taggedTemplateLiteralLoose([
+                  "voip: [",
+                  "] output device list not answered in time, leaving the output unchanged",
+                ])),
+              e,
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("voip-output-device-list-timeout"),
+          null
+        );
+      }
+    }
+    async function De(e, t, n, r) {
       var a, i, l;
       if (
         (o("WALogger").LOG(
-          K ||
-            (K = babelHelpers.taggedTemplateLiteralLoose([
+          Q ||
+            (Q = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [",
               "] switching to device: ",
               ", browser=",
@@ -907,8 +940,8 @@ __d(
       )
         return (
           o("WALogger").WARN(
-            Q ||
-              (Q = babelHelpers.taggedTemplateLiteralLoose([
+            X ||
+              (X = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [",
                 "] output sink not initialized",
                 "",
@@ -916,7 +949,7 @@ __d(
             n,
             r === !0 ? "" : ", saving preference",
           ),
-          r !== !0 && ce(e, n),
+          r !== !0 && pe(e, n),
           !1
         );
       try {
@@ -925,8 +958,8 @@ __d(
           c = (s = t.sinkId) != null ? s : "(unknown)";
         if (
           (o("WALogger").LOG(
-            X ||
-              (X = babelHelpers.taggedTemplateLiteralLoose([
+            Y ||
+              (Y = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [",
                 "] setSinkId supported=",
                 ", currentSinkId=",
@@ -940,8 +973,8 @@ __d(
         )
           return (
             o("WALogger").WARN(
-              Y ||
-                (Y = babelHelpers.taggedTemplateLiteralLoose([
+              J ||
+                (J = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [",
                   "] setSinkId not supported in this browser",
                   "",
@@ -949,28 +982,28 @@ __d(
               n,
               r === !0 ? "" : ", saving preference",
             ),
-            r !== !0 && ce(e, n),
+            r !== !0 && pe(e, n),
             !1
           );
-        if (ke(t, e, r))
+        if (xe(t, e, r))
           return (
             o("WALogger").LOG(
-              J ||
-                (J = babelHelpers.taggedTemplateLiteralLoose([
+              Z ||
+                (Z = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [",
                   "] output already on the default device, skipping setSinkId",
                 ])),
               n,
             ),
-            Ie(e, n, r),
+            $e(e, n, r),
             !0
           );
-        var d = await Se(t, e, n);
+        var d = await Ee(t, e, n);
         return (
           d &&
             (o("WALogger").LOG(
-              Z ||
-                (Z = babelHelpers.taggedTemplateLiteralLoose([
+              ee ||
+                (ee = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [",
                   "] successfully switched to device: ",
                   "",
@@ -978,7 +1011,7 @@ __d(
               n,
               e.slice(0, 8),
             ),
-            Ie(e, n, r)),
+            $e(e, n, r)),
           d
         );
       } catch (t) {
@@ -987,8 +1020,8 @@ __d(
         return (
           o("WALogger")
             .ERROR(
-              ee ||
-                (ee = babelHelpers.taggedTemplateLiteralLoose([
+              te ||
+                (te = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [",
                   "] setSinkId failed: name=",
                   ", message=",
@@ -1005,42 +1038,43 @@ __d(
         );
       }
     }
-    function ke(e, t, n) {
+    function xe(e, t, n) {
       return (
         n === !0 &&
         t === "default" &&
         (e.sinkId === "" || e.sinkId === "default")
       );
     }
-    function Ie(e, t, n) {
+    function $e(e, t, n) {
       (n !== !0 && o("WAWebUserPrefsVoip").setSelectedAudioOutputDevice(e),
-        se(e),
-        (le = e),
-        be(
+        ce(e),
+        (ue = e),
+        Re(
           t,
           "output-switch",
           o("WAWebAudioDeviceSelectedState").getCurrentSelectedAudioDevice(),
           e,
         ));
     }
-    async function Te(e, t, n) {
-      return Ee(e, t, "AV:switchAudioOutputDeviceInternal", n);
+    async function Pe(e, t, n) {
+      return De(e, t, "AV:switchAudioOutputDeviceInternal", n);
     }
-    ((l.coalescedEnumerateDevices = re),
-      (l.invalidateEnumerateDevicesCache = oe),
-      (l.isAnonymizedDeviceList = ae),
-      (l.getCurrentSelectedAudioOutputDevice = ue),
-      (l.saveAudioOutputDevicePreference = ce),
-      (l.preferAudioOutputDevice = de),
-      (l.selectAudioOutputDevice = me),
-      (l.selectAudioDevice = pe),
-      (l.getAvailableAudioDevices = fe),
-      (l.getAvailableAudioOutputDevices = ge),
-      (l.switchAudioInputDeviceInternal = ve),
-      (l.setSinkIdWithRetry = Se),
-      (l.applyPreferredAudioOutputSink = Re),
-      (l.switchAudioOutputSinkIdInternal = Ee),
-      (l.switchAudioOutputDeviceInternal = Te));
+    ((l.coalescedEnumerateDevices = ae),
+      (l.invalidateEnumerateDevicesCache = ie),
+      (l.isAnonymizedDeviceList = le),
+      (l.getCurrentSelectedAudioOutputDevice = de),
+      (l.resetAudioOutputSelectionForTesting = me),
+      (l.saveAudioOutputDevicePreference = pe),
+      (l.preferAudioOutputDevice = _e),
+      (l.selectAudioOutputDevice = fe),
+      (l.selectAudioDevice = ge),
+      (l.getAvailableAudioDevices = ye),
+      (l.getAvailableAudioOutputDevices = Ce),
+      (l.switchAudioInputDeviceInternal = Le),
+      (l.setSinkIdWithRetry = Ee),
+      (l.applyPreferredAudioOutputSink = ke),
+      (l.switchAudioOutputSinkIdInternal = De),
+      (l.switchAudioOutputDeviceInternal = Pe));
   },
   98,
 );

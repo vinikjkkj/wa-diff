@@ -96,7 +96,7 @@ __d(
         return e.join(", ");
       }
     }
-    l.formatWorkHoursSummary = p;
+    ((l.formatWorkHoursSummary = p), (l.formatHours = h));
   },
   226,
 );

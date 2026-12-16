@@ -2,7 +2,6 @@ __d(
   "WAWebSharableEventViewerState",
   [
     "WAWebSharableEventAddToCalendarAction",
-    "WAWebSharableEventGatingUtils",
     "WAWebSharableEventJoinWindow",
     "WAWebSharableEventStorageEnums",
     "WAWebSharableEventTiming",
@@ -46,8 +45,6 @@ __d(
         canAddToCalendar: o(
           "WAWebSharableEventAddToCalendarAction",
         ).canAddSharableEventToCalendar(
-          o("WAWebSharableEventGatingUtils")
-            .SharableEventAddToCalendarEntryPoint.EventDetails,
           {
             startTsSec: t.startTsSec,
             endTsSec: t.endTsSec,

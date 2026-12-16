@@ -256,9 +256,7 @@ __d(
       var d = c != null && o("WAWebChatGetters").getIsNewsletter(c);
       if (
         (d &&
-          (!o(
-            "WAWebNewsletterGatingUtils",
-          ).isNewsletterMessageForwardSendingEnabled() ||
+          (!o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled() ||
             (c != null && !g(s, c)))) ||
         (o("WAWebMsgGetters").getIsQuestion(s) &&
           !o("WAWebQuestionsGatingUtils").isQuestionForwardingEnabledForMsg(
@@ -353,10 +351,7 @@ __d(
               s.type === o("WAWebMsgType").MSG_TYPE.VIDEO ||
               s.type === o("WAWebMsgType").MSG_TYPE.PTV ||
               s.type === o("WAWebMsgType").MSG_TYPE.PTT) &&
-            (!o("WAWebMsgGetters").getIsNewsletterMsg(s) ||
-              !o(
-                "WAWebNewsletterGatingUtils",
-              ).isNewsletterQuickForwardingEnabled()))
+            !o("WAWebMsgGetters").getIsNewsletterMsg(s))
         )
           return !1;
         if (s.type === o("WAWebMsgType").MSG_TYPE.PTV) {
@@ -435,10 +430,9 @@ __d(
         o("WAWebFrontendMsgGetters").getAsPttLike(t) != null ||
         t.type === o("WAWebMsgType").MSG_TYPE.STICKER ||
         !o("WAWebMsgModelUtils").interactiveButtonsReleased(t) ||
-        (o("WAWebChatGetters").getIsNewsletter(
+        o("WAWebChatGetters").getIsNewsletter(
           o("WAWebFrontendMsgGetters").getChat(t),
-        ) &&
-          o("WAWebNewsletterGatingUtils").isNewsletterQuickForwardingEnabled())
+        )
         ? !1
         : o("WAWebFrontendMsgGetters").getAsMms(t) != null ||
             o("WAWebMsgGetters").getLinkPreview(t) ||

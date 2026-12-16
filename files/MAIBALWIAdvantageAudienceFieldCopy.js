@@ -9,17 +9,28 @@ __d(
     function u(e, t) {
       var n = e.action,
         r = e.receipt;
-      return r.status === "refused"
-        ? o("MAIBALWIFormProposalResult").describeLWIAudienceResult(e, t)
-        : r.status === "committed_unsettled"
-          ? o("MAIBALWIFormProposalResult").describeLWIAudienceUnsettled(
-              r.reason === "COMMIT_FAILED",
-            )
-          : r.status === "adjusted"
-            ? o("MAIBALWIFormProposalResult").describeLWIAudienceUnsettled(!0)
-            : n === "undo"
-              ? s._(/*BTDS*/ "")
-              : s._(/*BTDS*/ "");
+      if (r.status === "refused")
+        return o("MAIBALWIFormProposalResult").describeLWIAudienceResult(e, t);
+      if (r.status === "committed_unsettled")
+        return o("MAIBALWIFormProposalResult").describeLWIAudienceUnsettled(
+          r.reason === "COMMIT_FAILED",
+        );
+      if (r.status === "adjusted") {
+        var a,
+          i =
+            r.field === "audience_advantage_plus" && r.to === "on"
+              ? (a = r.adjusted) == null ||
+                (a = a.find(function (e) {
+                  return e.field === "audience_age";
+                })) == null
+                ? void 0
+                : a.to
+              : null;
+        return i == null
+          ? o("MAIBALWIFormProposalResult").describeLWIAudienceUnsettled(!0)
+          : s._(/*BTDS*/ "", [s._param("age range", i)]);
+      } else if (n === "undo") return s._(/*BTDS*/ "");
+      return s._(/*BTDS*/ "");
     }
     function c(e) {
       return e === "on"

@@ -8,6 +8,7 @@ __d(
     "WAWebAiResponseViewedWamEvent",
     "WAWebBotBaseGating",
     "WAWebChatThreadLogging",
+    "WAWebLidMigrationUtils",
     "WAWebMetaAiChatActionIdentity",
     "WAWebMetaAiConversationIdentity",
     "WAWebUserPrefsBot",
@@ -22,14 +23,20 @@ __d(
       c = 3,
       d = 512,
       m = {
-        getContext: o("WAWebAiResponseViewedContext")
-          .getAiResponseViewedContext,
+        getContext: function (t, n, r) {
+          return o("WAWebAiResponseViewedContext").getAiResponseViewedContext(
+            t,
+            n,
+            void 0,
+            r,
+          );
+        },
         getAiSessionId: function () {
           return o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
             "response_viewed",
           );
         },
-        getConversationIdentity: k,
+        getConversationIdentity: T,
         hashMessageId: o("WAWebChatThreadLogging").getMessageIDHMAC,
         hashThreadId: o("WAWebChatThreadLogging").getThreadIDHMAC,
         emitViewed: function (t) {
@@ -44,6 +51,8 @@ __d(
         },
         hasLoggedView: o("WAWebUserPrefsBot").hasLoggedAiResponseView,
         recordLoggedView: o("WAWebUserPrefsBot").recordLoggedAiResponseView,
+        recordLoggedViewKeys:
+          o("WAWebUserPrefsBot").recordLoggedAiResponseViewKeys,
         reportError: S,
         reportPersistenceError: R,
       },
@@ -51,6 +60,7 @@ __d(
         function e(e, t) {
           (e === void 0 && (e = m),
             t === void 0 && (t = d),
+            (this.$3 = new Set()),
             (this.$1 = e),
             (this.$2 = new (o(
               "WAWebAiResponseViewedStateStore",
@@ -63,71 +73,135 @@ __d(
               n,
               r = t.msg,
               a = t.visibleTime,
-              i = t.isViewable,
+              i = t.moment,
               l =
                 i === void 0
+                  ? o("WAWebWamEnumAiResponseViewedMomentType")
+                      .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED
+                  : i,
+              s = t.isViewable,
+              u =
+                s === void 0
                   ? function () {
                       return !0;
                     }
-                  : i,
-              s = r.unsafe(),
-              u = function () {
-                return e.$3(s);
+                  : s,
+              c = r.unsafe(),
+              d = function () {
+                return e.$4(c, l);
               };
-            if (!u()) return "ineligible";
-            var c = s.id.toString();
+            if (!d()) return "ineligible";
+            var m = k(l) ? this.$5(c) : [];
             if (
-              o(
-                "WAWebAiResponseViewedStateStore",
-              ).AI_RESPONSE_VIEWED_EVENTS.every(function (t) {
-                return e.$4(c, t);
-              })
+              m.length ===
+              o("WAWebAiResponseViewedStateStore").AI_RESPONSE_VIEWED_EVENTS
+                .length
             )
               return "complete";
-            if (!l()) return "retryable";
-            var d = this.$2.acquire(s);
-            return d == null || d.pending
+            if (!u()) return "retryable";
+            var p = this.$2.acquire(c, l);
+            return p == null || p.pending
               ? "retryable"
-              : (this.$5(d, c),
-                this.$6(d, a),
-                (n = b(d)) != null
+              : (this.$6(
+                  p,
+                  o("WAWebAiResponseViewedStateStore").getAiResponseViewKey(c),
+                  m,
+                ),
+                this.$7(p, a),
+                (n = b(p)) != null
                   ? n
-                  : this.$7({
-                      state: d,
-                      response: s,
+                  : this.$8({
+                      state: p,
+                      response: c,
                       visibleTime: a,
                       canEmit: function () {
-                        return l() && u();
+                        return u() && d();
                       },
-                      isEligible: u,
+                      isEligible: d,
                     }));
           }),
-          (t.$4 = function (t, n) {
-            return this.$1.hasLoggedView(L(t, n));
-          }),
-          (t.$5 = function (t, n) {
-            for (var e of o("WAWebAiResponseViewedStateStore")
+          (t.$5 = function (t) {
+            var e,
+              n = L(t),
+              r =
+                (e = o("WAWebLidMigrationUtils").getAlternateMsgKey(t.id)) ==
+                null
+                  ? void 0
+                  : e.toString(),
+              a = [],
+              i = [],
+              l = !1;
+            for (var s of o("WAWebAiResponseViewedStateStore")
               .AI_RESPONSE_VIEWED_EVENTS) {
-              var r = t.events[e];
-              !r.logged && this.$4(n, e) && (r.logged = !0);
+              var u = this.$9(n, r, s);
+              u != null &&
+                (a.push(s),
+                i.push.apply(i, u.keys),
+                l || (l = u.needsBackfill));
+            }
+            return (
+              l &&
+                this.$10(t.id.toString()) &&
+                this.$1
+                  .recordLoggedViewKeys(i)
+                  .catch(this.$1.reportPersistenceError),
+              a
+            );
+          }),
+          (t.$10 = function (t) {
+            if (this.$3.has(t)) return !1;
+            if (this.$3.size >= d) {
+              var e = this.$3.values().next().value;
+              e != null && this.$3.delete(e);
+            }
+            return (this.$3.add(t), !0);
+          }),
+          (t.$9 = function (t, n, r) {
+            var e = this,
+              o = t.map(function (e) {
+                return E(e, r);
+              }),
+              a = o.filter(function (t) {
+                return e.$1.hasLoggedView(t);
+              }).length;
+            if (a > 0) return { keys: o, needsBackfill: a !== o.length };
+            if (n == null) return null;
+            var i = E(n, r);
+            return this.$1.hasLoggedView(i)
+              ? { keys: [].concat(o, [i]), needsBackfill: !0 }
+              : null;
+          }),
+          (t.$6 = function (t, n, r) {
+            var e = t.viewKey !== n;
+            t.viewKey = n;
+            for (var a of o("WAWebAiResponseViewedStateStore")
+              .AI_RESPONSE_VIEWED_EVENTS) {
+              var i = t.events[a];
+              r.includes(a) ? (i.logged = !0) : i.logged && e && this.$11(t, a);
             }
           }),
-          (t.$8 = function (t, n) {
-            this.$1
-              .recordLoggedView(L(t, n))
-              .catch(this.$1.reportPersistenceError);
+          (t.$11 = function (t, n, r) {
+            (r === void 0 && (r = [t.viewKey]),
+              k(t.moment) &&
+                this.$1
+                  .recordLoggedViewKeys(
+                    r.map(function (e) {
+                      return E(e, n);
+                    }),
+                  )
+                  .catch(this.$1.reportPersistenceError));
           }),
-          (t.$3 = function (t) {
+          (t.$4 = function (t, n) {
             return (
               !o("WAWebBotBaseGating").isAiResponseLoggingKilled() &&
               o("WAWebAiResponseViewedContext").isAiResponseViewIdentifiable(
                 t,
               ) &&
               v(t) &&
-              o("WAWebAiResponseViewedContext").isEligibleAiResponseViewed(t)
+              o("WAWebAiResponseViewedContext").isEligibleAiResponseViewed(t, n)
             );
           }),
-          (t.$7 = async function (t) {
+          (t.$8 = async function (t) {
             var e = t.canEmit,
               n = t.isEligible,
               r = t.response,
@@ -135,16 +209,16 @@ __d(
               a = t.visibleTime;
             o.pending = !0;
             try {
-              var i = await this.$9(o, r, a, e);
+              var i = await this.$12(o, r, a, e);
               return i != null ? i : n() ? "retryable" : "ineligible";
             } catch (e) {
               var l;
-              return (this.$10(o, e), (l = b(o)) != null ? l : "retryable");
+              return (this.$13(o, e), (l = b(o)) != null ? l : "retryable");
             } finally {
               o.pending = !1;
             }
           }),
-          (t.$10 = function (t, n) {
+          (t.$13 = function (t, n) {
             var e = y(t),
               r = e.some(function (e) {
                 return !e.errorReported;
@@ -152,51 +226,58 @@ __d(
             for (var o of e) ((o.failures += 1), (o.errorReported = !0));
             r && this.$1.reportError(n);
           }),
-          (t.$9 = async function (t, n, r, o) {
+          (t.$12 = async function (t, n, r, o) {
             var e,
               a,
               i = this;
-            this.$6(t, r);
+            this.$7(t, r);
             var l =
-              (e = t.context) != null ? e : await this.$1.getContext(n, r);
+              (e = t.context) != null
+                ? e
+                : await this.$1.getContext(n, r, t.moment);
             if (l == null) return (g(t), b(t));
             if (!o()) return null;
             var s = (a = t.aiSessionId) != null ? a : this.$1.getAiSessionId();
+            ((t.context = l), (t.aiSessionId = s));
+            var u = t.moment;
             return (
-              (t.context = l),
-              (t.aiSessionId = s),
               await Promise.all([
-                this.$11({
+                this.$14({
                   canEmit: o,
                   emit: this.$1.emitViewed,
                   event: "viewed",
                   getData: async function (t) {
                     return babelHelpers.extends(
                       {},
-                      _({ aiSessionId: s, context: l, hashedResponseId: t }),
-                      await i.$12(l),
+                      _({
+                        aiSessionId: s,
+                        context: l,
+                        hashedResponseId: t,
+                        moment: u,
+                      }),
+                      await i.$15(l),
                     );
                   },
                   hashInput: l.botResponseId,
-                  messageKey: n.id.toString(),
+                  viewKeys: L(n),
                   state: t,
                 }),
-                this.$11({
+                this.$14({
                   canEmit: o,
                   emit: this.$1.emitGenai,
                   event: "genai",
                   getData: function (t) {
-                    return f({ context: l, hashedAiSessionId: t });
+                    return f({ context: l, hashedAiSessionId: t, moment: u });
                   },
                   hashInput: s,
-                  messageKey: n.id.toString(),
+                  viewKeys: L(n),
                   state: t,
                 }),
               ]),
               b(t)
             );
           }),
-          (t.$6 = function (t, n) {
+          (t.$7 = function (t, n) {
             if (t.contextVisibleTime !== n) {
               t.contextVisibleTime = n;
               var e = h(t);
@@ -207,32 +288,32 @@ __d(
                 r.logged || ((r.failures = 0), (r.errorReported = !1));
             }
           }),
-          (t.$11 = async function (t) {
+          (t.$14 = async function (t) {
             var e = t.canEmit,
               n = t.emit,
               r = t.event,
               o = t.getData,
               a = t.hashInput,
-              i = t.messageKey,
-              l = t.state,
-              s = l.events[r];
+              i = t.state,
+              l = t.viewKeys,
+              s = i.events[r];
             if (!C(s))
               try {
                 var u = a != null ? await this.$1.hashMessageId(a) : "";
                 if (u == null || (a != null && u === "")) {
-                  this.$13(s, r);
+                  this.$16(s, r);
                   return;
                 }
                 var c = await o(u);
                 if (!e()) return;
-                (n(c), (s.logged = !0), this.$8(i, r));
+                (n(c), (s.logged = !0), this.$11(i, r, l));
               } catch (e) {
                 ((s.failures += 1),
                   s.errorReported ||
                     ((s.errorReported = !0), this.$1.reportError(e)));
               }
           }),
-          (t.$13 = function (t, n) {
+          (t.$16 = function (t, n) {
             ((t.failures += 1),
               t.failures >= c &&
                 !t.errorReported &&
@@ -241,10 +322,10 @@ __d(
                   r("err")("AI response viewed %s hash unavailable", n),
                 )));
           }),
-          (t.$12 = async function (t) {
+          (t.$15 = async function (t) {
             var e = await Promise.all([
-                t.legacyThreadId != null ? this.$14(t.legacyThreadId) : null,
-                this.$15(t.chatId),
+                t.legacyThreadId != null ? this.$17(t.legacyThreadId) : null,
+                this.$18(t.chatId),
               ]),
               n = e[0],
               r = e[1];
@@ -254,7 +335,7 @@ __d(
               r,
             );
           }),
-          (t.$14 = async function (t) {
+          (t.$17 = async function (t) {
             try {
               var e = await this.$1.hashThreadId(t);
               return e == null || e === ""
@@ -267,7 +348,7 @@ __d(
               return (this.$1.reportError(e), null);
             }
           }),
-          (t.$15 = async function (t) {
+          (t.$18 = async function (t) {
             try {
               return await this.$1.getConversationIdentity(t);
             } catch (e) {
@@ -281,28 +362,28 @@ __d(
       var t,
         n,
         r = e.aiSessionId,
-        a = e.context,
-        i = e.hashedResponseId;
+        o = e.context,
+        a = e.hashedResponseId,
+        i = e.moment;
       return {
-        aiResponseViewedMoment: o("WAWebWamEnumAiResponseViewedMomentType")
-          .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED,
+        aiResponseViewedMoment: i,
         aiSessionId: r,
-        botPromptType: a.botPromptType,
-        botResponseType: a.botResponseType,
-        botType: a.botType,
-        hashedResponseId: i,
-        msElapsedSincePrompt: a.msElapsedSincePrompt,
-        rawBotEntryPoint: (t = a.rawBotEntryPoint) != null ? t : void 0,
-        rawPromptEntryPoint: (n = a.rawPromptEntryPoint) != null ? n : void 0,
+        botPromptType: o.botPromptType,
+        botResponseType: o.botResponseType,
+        botType: o.botType,
+        hashedResponseId: a,
+        msElapsedSincePrompt: o.msElapsedSincePrompt,
+        rawBotEntryPoint: (t = o.rawBotEntryPoint) != null ? t : void 0,
+        rawPromptEntryPoint: (n = o.rawPromptEntryPoint) != null ? n : void 0,
       };
     }
     function f(e) {
       var t,
         n = e.context,
-        r = e.hashedAiSessionId;
+        r = e.hashedAiSessionId,
+        o = e.moment;
       return {
-        aiResponseViewedMoment: o("WAWebWamEnumAiResponseViewedMomentType")
-          .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED,
+        aiResponseViewedMoment: o,
         botPromptType: n.botPromptType,
         botResponseId: (t = n.botResponseId) != null ? t : "",
         botResponseType: n.botResponseType,
@@ -367,11 +448,23 @@ __d(
         .catching(r("getErrorSafe")(e))
         .sendLogs("ai-response-viewed-persist-failed");
     }
-    function L(e, t) {
+    function L(e) {
+      var t = o("WAWebAiResponseViewedStateStore").getAiResponseViewKey(e),
+        n = e.id.toString();
+      return t === n ? [t] : [t, n];
+    }
+    function E(e, t) {
       return e + ":" + t;
     }
-    var E = new p();
-    async function k(e) {
+    function k(e) {
+      return (
+        e ===
+        o("WAWebWamEnumAiResponseViewedMomentType")
+          .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED
+      );
+    }
+    var I = new p();
+    async function T(e) {
       var t = o(
           "WAWebMetaAiConversationIdentity",
         ).getMetaAiConversationIdentity(
@@ -388,7 +481,7 @@ __d(
         a
       );
     }
-    ((l.WAWebAiResponseViewedLogger = p), (l.aiResponseViewedLogger = E));
+    ((l.WAWebAiResponseViewedLogger = p), (l.aiResponseViewedLogger = I));
   },
   98,
 );

@@ -47,8 +47,7 @@ __d(
       var o = r("err")(n);
       return ((o.cause = t), o);
     }
-    ((l.getCppException = e),
-      (l.describeCppException = s),
+    ((l.describeCppException = s),
       (l.getVoipWasmErrorMessage = u),
       (l.toVoipWasmError = c));
   },

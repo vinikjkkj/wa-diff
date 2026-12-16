@@ -26,6 +26,7 @@ __d(
     "adsCallToActionGetDefaultCallToActionType",
     "catalogEnrollTypesToIgnoreForPE",
     "getErrorSafe",
+    "getWebsiteMediaScopeHadData",
     "gkx",
     "immutable",
     "isEmpty",
@@ -669,9 +670,9 @@ __d(
           }));
     }
     function O(e, t) {
-      var n,
-        a,
-        i = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
+      var n, a;
+      if (r("justknobx")._("7643")) return B(e, t);
+      var i = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
           .website_media_spec,
         l = i.enroll_status.get(e) === "OPT_OUT";
       return t
@@ -680,7 +681,7 @@ __d(
             ? n
             : 0) === 0
           ? i.action_metadata.type.delete(i.enroll_status.delete(e))
-          : B(e, "website_media")
+          : W(e, "website_media")
         : l
           ? e
           : o("AdsMutators").chain(
@@ -689,6 +690,78 @@ __d(
             )(e);
     }
     function B(e, t) {
+      var n,
+        a,
+        i,
+        l =
+          (n = e.creative) == null || (n = n.creative_sourcing_spec) == null
+            ? void 0
+            : n.website_media_spec,
+        s = l == null ? void 0 : l.scope,
+        u = r("getWebsiteMediaScopeHadData")(s),
+        c = (l == null ? void 0 : l.enroll_status) === "OPT_OUT";
+      if (!t) {
+        var d;
+        if (c) return e;
+        if (l == null || u === !1)
+          return o(
+            "AdsMetadataSpecBuilderMutators",
+          ).WebsiteMediaSpecBuilder.buildSpec__WITH_EXCEPTION(
+            e,
+            "An uncheck of Show landing page preview opts out a spec without data, the only way to make the preview text-only (landing page preview toggle R3 exception)",
+            {
+              imageClusters: r("immutable").List(),
+              media: r("immutable").List(),
+              scope: s != null ? s : "NEVER_FETCHED",
+              status: "OPT_OUT",
+              type: "MANUAL",
+            },
+          );
+        var m = l.media;
+        return m == null || m.isEmpty()
+          ? o(
+              "AdsMetadataSpecBuilderMutators",
+            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
+              status: "OPT_OUT",
+              type: "MANUAL",
+            })
+          : o(
+              "AdsMetadataSpecBuilderMutators",
+            ).WebsiteMediaSpecBuilder.buildSpec__WITH_EXCEPTION(
+              e,
+              "An uncheck of Show landing page preview keeps the media so a re-check can grant it back without a re-crawl (landing page preview toggle R5 exception)",
+              {
+                hadImpression: l.adex_had_impression,
+                imageClusters:
+                  (d = l.image_clusters) != null ? d : r("immutable").List(),
+                media: m,
+                scope: s,
+                status: "OPT_OUT",
+                type: "MANUAL",
+              },
+            );
+      }
+      return c &&
+        ((a = l == null || (i = l.media) == null ? void 0 : i.size) != null
+          ? a
+          : 0) === 0
+        ? u === !1
+          ? s === "DATA_UNAVAILABLE"
+            ? o(
+                "AdsMetadataSpecBuilderMutators",
+              ).WebsiteMediaSpecBuilder.buildDataUnavailable(e)
+            : o(
+                "AdsMetadataSpecBuilderMutators",
+              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(e)
+          : o(
+              "AdsMetadataSpecBuilderMutators",
+            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
+              status: "OPT_OUT",
+              type: "DEFAULT",
+            })
+        : W(e, "website_media");
+    }
+    function W(e, t) {
       var n,
         a,
         i,
@@ -799,41 +872,45 @@ __d(
           return e;
       }
     }
-    function W(e) {
-      var t,
-        n,
-        a = e;
+    function q(e, t) {
+      var n,
+        a,
+        i = e;
       return (
-        ((t = e.creative) == null || (t = t.creative_sourcing_spec) == null
-          ? void 0
-          : t.featured_offering_spec) != null &&
-          ((a = r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.featured_offering_spec.media.delete(
-            a,
-          )),
-          (a = r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.featured_offering_spec.featured_offering_asset_id.delete(
-            a,
-          )),
-          (a = r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.creative_sourcing_spec.featured_offering_spec.mgenai_website_entity_id.delete(
-            a,
-          ))),
         ((n = e.creative) == null || (n = n.creative_sourcing_spec) == null
           ? void 0
-          : n.website_media_spec) != null &&
-          (a = r("justknobx")._("7643")
-            ? o(
-                "AdsMetadataSpecBuilderMutators",
-              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(a)
-            : o("AdsWebsiteMediaSpecMutators").resetWebsiteMediaSpec(a)),
-        a
+          : n.featured_offering_spec) != null &&
+          ((i = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.creative_sourcing_spec.featured_offering_spec.media.delete(
+            i,
+          )),
+          (i = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.creative_sourcing_spec.featured_offering_spec.featured_offering_asset_id.delete(
+            i,
+          )),
+          (i = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.creative_sourcing_spec.featured_offering_spec.mgenai_website_entity_id.delete(
+            i,
+          ))),
+        ((a = e.creative) == null || (a = a.creative_sourcing_spec) == null
+          ? void 0
+          : a.website_media_spec) != null &&
+          (r("justknobx")._("7643")
+            ? t
+              ? (i = o(
+                  "AdsMetadataSpecBuilderMutators",
+                ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(i))
+              : (i = o(
+                  "AdsMetadataSpecBuilderMutators",
+                ).WebsiteMediaSpecBuilder.buildIneligibleSpec(i))
+            : (i = o("AdsWebsiteMediaSpecMutators").resetWebsiteMediaSpec(i))),
+        i
       );
     }
-    function q(e) {
+    function U(e) {
       var t,
         n =
           (t = e.creative) == null ||
@@ -853,7 +930,7 @@ __d(
               .creative_features_spec.product_extensions.delete,
           )(e);
     }
-    function U(e) {
+    function V(e) {
       var t,
         n =
           (t = e.creative) == null || (t = t.creative_sourcing_spec) == null
@@ -865,7 +942,7 @@ __d(
             "AdsAdgroupRecordAccessors",
           ).creative.creative_sourcing_spec.app_info_spec.delete(e);
     }
-    function V(t, n, a, i, l) {
+    function H(t, n, a, i, l) {
       var s,
         u,
         c,
@@ -913,7 +990,7 @@ __d(
             ).creative.call_to_action.value.link.set(i),
           )(t);
     }
-    function H(t, n, a, i, l, s) {
+    function G(t, n, a, i, l, s) {
       var u;
       s === void 0 && (s = !1);
       var c =
@@ -926,7 +1003,7 @@ __d(
         ).creative.creative_sourcing_spec.source_url.set(l),
         function (t) {
           if (s && !(e || (e = r("isEmpty")))(l)) {
-            var u = V(t, n, a, l, c);
+            var u = H(t, n, a, l, c);
             if (u != null) return u;
           }
           if (
@@ -949,7 +1026,7 @@ __d(
         },
       )(t);
     }
-    function G(e, t, n, a, i, l) {
+    function z(e, t, n, a, i, l) {
       var s,
         u =
           l !== void 0
@@ -1000,12 +1077,12 @@ __d(
       (l.isSiteLinksTriggerOnWeblinkPrefillEnabled = A),
       (l.triggerSiteLinksIfEligible = F),
       (l.toggleWebsiteMediaConsentMutator = O),
-      (l.upwardGrantConnectedSourceConsentMutator = B),
-      (l.clearStaleWebsiteHighlightsMutator = W),
-      (l.clearDefaultSourcedCatalogMutator = q),
-      (l.clearStaleAppInfoMutator = U),
-      (l.setSourceUrlAndDestinationUrlMutator = H),
-      (l.setDestinationUrlAndSourceUrlMutator = G));
+      (l.upwardGrantConnectedSourceConsentMutator = W),
+      (l.clearStaleWebsiteHighlightsMutator = q),
+      (l.clearDefaultSourcedCatalogMutator = U),
+      (l.clearStaleAppInfoMutator = V),
+      (l.setSourceUrlAndDestinationUrlMutator = G),
+      (l.setDestinationUrlAndSourceUrlMutator = z));
   },
   98,
 );

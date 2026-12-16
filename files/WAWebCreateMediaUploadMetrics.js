@@ -145,7 +145,11 @@ __d(
       }
       function E(e) {
         var t = o("WAWebWamMediaMetricUtils").getMetricUploadErrorResultType(e);
-        h.set({ overallUploadResult: t, overallIsFinal: !0 });
+        h.set({
+          overallUploadResult: t,
+          overallIsFinal: !0,
+          debugMediaException: e.name,
+        });
         var n = o("WAWebWamMediaMetricUtils").getStatusCode(e);
         (n != null && ((h.uploadHttpCode = n), (h.finalizeHttpCode = n)),
           h.markOverallCumT(),
@@ -195,6 +199,7 @@ __d(
           overallRetryCount: n,
           overallLastUploadRetryPhase: r,
           finalizeHttpCode: s,
+          debugMediaException: e.name,
         }),
           l != null && (h.uploadHttpCode = l),
           h.markOverallCumT(),

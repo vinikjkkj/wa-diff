@@ -20,7 +20,6 @@ __d(
     "WAWebWidFactory",
     "cr:22371",
     "getErrorSafe",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -30,9 +29,8 @@ __d(
       d,
       m,
       p,
-      _,
-      f = 2;
-    async function g(t) {
+      _ = 2;
+    async function f(t) {
       var r = [];
       if (t.length === 0) return r;
       var a = await o(
@@ -104,39 +102,30 @@ __d(
       }
       return r;
     }
-    async function h(e, t) {
+    async function g(e, t) {
       var n = t === void 0 ? {} : t,
         a = n.waitForDanglingReceiptWrite,
         i = a === void 0 ? !0 : a,
-        l = $();
-      P(l, function () {
-        o("WALogger").LOG(
-          u ||
-            (u = babelHelpers.taggedTemplateLiteralLoose([
-              "sendAggregateOfflineReceipts",
-            ])),
-        );
-      });
-      var s = [],
-        d = [];
-      for (var m of e) {
-        var p = m.duplicateMsgReceiptInfo,
-          _ = m.receiptInfo;
-        (p != null && d.push(p), _ != null && s.push(_));
+        l = [],
+        s = [];
+      for (var c of e) {
+        var d = c.duplicateMsgReceiptInfo,
+          m = c.receiptInfo;
+        (d != null && s.push(d), m != null && l.push(m));
       }
-      var f = await g(d);
-      ((s = s.concat(f)), x(l, s.length));
-      var h = new Map(),
-        C = [],
-        b = [];
-      s.forEach(function (e) {
+      var p = await f(s);
+      ((l = l.concat(p)), D(l.length));
+      var _ = new Map(),
+        g = [],
+        y = [];
+      l.forEach(function (e) {
         var t = e.author,
           n = e.externalId,
           r = e.from,
           a = e.receiptClass,
           i = e.statusAckType;
         if (i != null) {
-          b.push({
+          y.push({
             ackClass: "status",
             ackId: n,
             to: String(r),
@@ -147,25 +136,25 @@ __d(
           });
           return;
         }
-        o("WAWebDeliveryReceiptClassUtils").addReceiptByClass(h, e);
+        o("WAWebDeliveryReceiptClassUtils").addReceiptByClass(_, e);
         var l = { from: String(r), author: String(t), externalId: n };
-        (a != null && (l.receiptClass = a), C.push(l));
+        (a != null && (l.receiptClass = a), g.push(l));
       });
-      var v = String(o("WATimeUtils").unixTime()),
-        S = [];
+      var C = String(o("WATimeUtils").unixTime()),
+        b = [];
       return (
-        h.forEach(function (e, t) {
+        _.forEach(function (e, t) {
           e.forEach(function (e, n) {
             var r = t.isUser() && o("WAWebUserUtils").isMeAccount(t),
               a = r
                 ? o("WAWebSendReceiptJobCommon").RECEIPT_TYPE.SENDER
                 : o("WAWebSendReceiptJobCommon").RECEIPT_TYPE.DELIVERY,
               i = r ? t : null;
-            S.push(
+            b.push(
               o("WAWebSendReceiptJobCommon").sendAggregateReceipts({
                 to: t,
                 type: a,
-                t: v,
+                t: C,
                 groupedReceipt: e,
                 receiptClass: n,
                 recipient: i,
@@ -173,11 +162,11 @@ __d(
             );
           });
         }),
-        Promise.all(S).catch(function (e) {
+        Promise.all(b).catch(function (e) {
           o("WALogger")
             .ERROR(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "sendAggregateOfflineReceipts: error sending receipts",
                 ])),
             )
@@ -185,32 +174,32 @@ __d(
             .sendLogs("offline-receipt-send-error");
         }),
         o("WAComms").cancelDeadSocketTimer(),
-        b.forEach(function (e) {
+        y.forEach(function (e) {
           o("WAWebOfflineResumePreAckHandler").sendOfflinePreAck(e);
         }),
-        await y({
-          danglingAcks: b,
-          danglingReceipts: C,
+        await h({
+          danglingAcks: y,
+          danglingReceipts: g,
           msgsAndReceipts: e,
           waitForDanglingReceiptWrite: i,
         }),
-        D(d, f)
+        T(s, p)
       );
     }
-    async function y(e) {
+    async function h(e) {
       var t = e.danglingAcks,
         n = e.danglingReceipts,
         a = e.msgsAndReceipts,
         i = e.waitForDanglingReceiptWrite,
-        l = await Promise.allSettled([I(n, t, i), b(a)]),
+        l = await Promise.allSettled([k(n, t, i), C(a)]),
         s = l[0],
         u = l[1];
       if (
         (u.status === "rejected" &&
           o("WALogger")
             .ERROR(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "sendAggregateOfflineReceipts: error sending buffered retries",
                 ])),
             )
@@ -220,7 +209,7 @@ __d(
       )
         throw s.reason;
     }
-    function C(e) {
+    function y(e) {
       var t = new Map(),
         n = [];
       for (var r of e) {
@@ -231,19 +220,19 @@ __d(
             n.push(a);
             continue;
           }
-          var l = E(a, i),
+          var l = L(a, i),
             s = t.get(l);
           (s == null &&
             ((s = { keyedCandidates: [], keylessEntries: [] }), t.set(l, s)),
-            k(a.decryptResult) >= f
+            E(a.decryptResult) >= _
               ? s.keyedCandidates.push(a)
               : s.keylessEntries.push(a));
         }
       }
       return { groupsBySender: t, hostedEntries: n };
     }
-    async function b(e) {
-      var t = C(e),
+    async function C(e) {
+      var t = y(e),
         n = t.groupsBySender,
         r = t.hostedEntries;
       if (!(r.length === 0 && n.size === 0)) {
@@ -251,21 +240,21 @@ __d(
           a = Promise.resolve();
         (r.forEach(function (e) {
           a = a.then(function () {
-            return R(e).then(function () {});
+            return S(e).then(function () {});
           });
         }),
           n.forEach(function (e) {
             a = a.then(async function () {
-              var t = await v(e.keyedCandidates);
+              var t = await b(e.keyedCandidates);
               o.push.apply(
                 o,
                 t
                   .map(function (e) {
-                    return R(e, { omitKeys: !0 });
+                    return S(e, { omitKeys: !0 });
                   })
                   .concat(
                     e.keylessEntries.map(function (e) {
-                      return R(e);
+                      return S(e);
                     }),
                   ),
               );
@@ -275,25 +264,25 @@ __d(
           await Promise.all(o));
       }
     }
-    async function v(e) {
+    async function b(e) {
       if (e.length === 0) return [];
       var t = [].concat(e).sort(function (e, t) {
-        return k(t.decryptResult) - k(e.decryptResult);
+        return E(t.decryptResult) - E(e.decryptResult);
       });
-      return S(t, 0);
+      return v(t, 0);
     }
-    async function S(e, t) {
+    async function v(e, t) {
       if (t >= e.length) return [];
-      var n = await R(e[t]);
-      return n ? e.slice(t + 1) : S(e, t + 1);
+      var n = await S(e[t]);
+      return n ? e.slice(t + 1) : v(e, t + 1);
     }
-    function R(e, t) {
+    function S(e, t) {
       return new Promise(function (n) {
         var r = !1,
           o = function (t) {
             r || ((r = !0), n(t));
           };
-        L(
+        R(
           e,
           babelHelpers.extends({}, t, { onRetryStanzaDispatched: o }),
         ).finally(function () {
@@ -301,7 +290,7 @@ __d(
         });
       });
     }
-    async function L(e, t) {
+    async function R(e, t) {
       var n = e.decryptResult,
         a = e.externalId,
         i = e.send;
@@ -316,8 +305,8 @@ __d(
       } catch (e) {
         o("WALogger")
           .ERROR(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
                 "sendReceipt failed",
               ])),
           )
@@ -325,7 +314,7 @@ __d(
           .sendLogs("send-receipt-error", { sampling: 0.01 });
       }
     }
-    function E(e, t) {
+    function L(e, t) {
       var n,
         r,
         a = e.decryptResult,
@@ -349,12 +338,12 @@ __d(
             : o("WAWebSessionScope").SessionScope.DEFAULT;
       return s.toString() + "|" + c + "|" + (u ? "1" : "0");
     }
-    function k(e) {
+    function E(e) {
       return e.deferReason == null && e.retryCount != null
         ? e.retryCount + 1
         : 1;
     }
-    async function I(e, t, n) {
+    async function k(e, t, n) {
       if (!(e.length === 0 && t.length === 0)) {
         var r = o("WAWebSchemaDanglingReceipt")
           .getTable()
@@ -363,21 +352,21 @@ __d(
           await r;
           return;
         }
-        r.catch(T);
+        r.catch(I);
       }
     }
-    function T(e) {
+    function I(e) {
       o("WALogger")
         .ERROR(
-          p ||
-            (p = babelHelpers.taggedTemplateLiteralLoose([
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
               "sendAggregateOfflineReceipts: dangling receipt write failed",
             ])),
         )
         .catching(r("getErrorSafe")(e))
         .sendLogs("offline-receipt-dangling-write-error", { sampling: 0.01 });
     }
-    function D(e, t) {
+    function T(e, t) {
       var n = new Set(
         t.map(function (e) {
           var t = e.externalId;
@@ -393,28 +382,18 @@ __d(
           return !n.has(e);
         });
     }
-    function x(e, t) {
-      (e && t === 0) ||
+    function D(e) {
+      e !== 0 &&
         o("WALogger").LOG(
-          _ ||
-            (_ = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "sendAggregateOfflineReceipts: ",
               " receipts are ready to be sent",
             ])),
-          t,
+          e,
         );
     }
-    function $() {
-      try {
-        return r("justknobx")._("8711");
-      } catch (e) {
-        return !1;
-      }
-    }
-    function P(e, t) {
-      e || t();
-    }
-    ((l.handleDuplicateMsgReceipts = g), (l.sendAggregateOfflineReceipts = h));
+    ((l.handleDuplicateMsgReceipts = f), (l.sendAggregateOfflineReceipts = g));
   },
   98,
 );

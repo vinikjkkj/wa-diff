@@ -63,14 +63,26 @@ __d(
         })
       );
     }
-    function C(e, t) {
-      return x(o("WAWebStateUtils").unproxy(e), t);
+    function C(e, t, n) {
+      return x(
+        o("WAWebStateUtils").unproxy(e),
+        t,
+        n == null ? void 0 : n.formatNames,
+      );
     }
-    function b(e, t) {
-      return P(o("WAWebStateUtils").unproxy(e), t);
+    function b(e, t, n) {
+      return P(
+        o("WAWebStateUtils").unproxy(e),
+        t,
+        n == null ? void 0 : n.formatNames,
+      );
     }
-    function v(e, t) {
-      return N(o("WAWebStateUtils").unproxy(e), t);
+    function v(e, t, n) {
+      return N(
+        o("WAWebStateUtils").unproxy(e),
+        t,
+        n == null ? void 0 : n.formatNames,
+      );
     }
     function S(e, t) {
       return M(o("WAWebStateUtils").unproxy(e), t);
@@ -456,9 +468,10 @@ __d(
             }),
           };
     }
-    async function x(e, t, n) {
+    async function x(e, t, n, r) {
       var a;
-      n === void 0 && (n = o("WAWebActionToast.react").genId());
+      (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
+        r === void 0 && (r = o("WAWebActionToast.react").genId()));
       var i = (a = e.groupMetadata) == null ? void 0 : a.participants;
       if (i == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
@@ -480,23 +493,19 @@ __d(
             return o("WAWebWidFactory").asUserWidOrThrow(e.id);
           }),
         ),
-        u = r("WAWebFbtIntlList")(
+        u = n(
           t.map(function (e) {
-            return o("WAWebFrontendContactGetters").getFormattedShortName(
-              e.contact,
-            );
+            return e.contact;
           }),
-          r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
-          r("WAWebFbtIntlList").DELIMITERS.COMMA,
-        ).toString(),
+        ),
         d = new (o("WAWebActionToast.react").ActionType)(
           o("WAWebGroupStringsAction").removingString(u, t.length),
         ),
         m = l
-          .then(function (n) {
-            return $(e, n, t);
+          .then(function (r) {
+            return $(e, r, t, n);
           })
-          .catch(function (r) {
+          .catch(function (a) {
             return (
               o("WALogger").WARN(
                 c ||
@@ -512,7 +521,7 @@ __d(
                 {
                   actionText: s._(/*BTDS*/ ""),
                   actionHandler: function () {
-                    return x(e, t, n);
+                    return x(e, t, n, r);
                   },
                 },
               )
@@ -521,7 +530,7 @@ __d(
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
-            id: n,
+            id: r,
             initialAction: d,
             pendingAction: m,
           }),
@@ -529,21 +538,23 @@ __d(
         l
       );
     }
-    function $(e, t, n) {
-      var a = o("WAWebGroupAgentRemoveNotFoundJob").getNotFoundGroupAgentWids(
+    function $(e, t, n, a) {
+      a === void 0 && (a = o("WAWebGroupStringsAction").formatMemberNames);
+      var i = o("WAWebGroupAgentRemoveNotFoundJob").getNotFoundGroupAgentWids(
         t,
       );
-      if (a.length === 0)
+      if (i.length === 0)
         return new (o("WAWebActionToast.react").ActionType)(
           o("WAWebGroupStringsAction").formatRemoveResult(
             t,
             n.map(function (e) {
               return e.contact;
             }),
+            a,
           ),
         );
       o("WAWebGroupAgentRemoveNotFoundJob")
-        .removeDepartedGroupAgents(e.id, a)
+        .removeDepartedGroupAgents(e.id, i)
         .catch(function (e) {
           o("WALogger")
             .WARN(
@@ -555,29 +566,31 @@ __d(
             .catching(r("getErrorSafe")(e))
             .sendLogs("group-agent-remove-404-sync-failed");
         });
-      var i = new Set(a.map(String)),
-        l = t.participants.filter(function (e) {
+      var l = new Set(i.map(String)),
+        s = t.participants.filter(function (e) {
           var t = e.userWid;
-          return !i.has(t.toString());
+          return !l.has(t.toString());
         });
-      return l.length === 0
+      return s.length === 0
         ? null
         : new (o("WAWebActionToast.react").ActionType)(
             o("WAWebGroupStringsAction").formatRemoveResult(
-              babelHelpers.extends({}, t, { participants: l }),
+              babelHelpers.extends({}, t, { participants: s }),
               n
                 .filter(function (e) {
-                  return !i.has(e.id.toString());
+                  return !l.has(e.id.toString());
                 })
                 .map(function (e) {
                   return e.contact;
                 }),
+              a,
             ),
           );
     }
-    async function P(e, t, n) {
+    async function P(e, t, n, r) {
       var a, i;
-      n === void 0 && (n = o("WAWebActionToast.react").genId());
+      (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
+        r === void 0 && (r = o("WAWebActionToast.react").genId()));
       var l = (a = e.groupMetadata) == null ? void 0 : a.participants;
       if (l == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
@@ -601,15 +614,11 @@ __d(
           ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) ===
             !0,
         ),
-        c = r("WAWebFbtIntlList")(
+        c = n(
           t.map(function (e) {
-            return o("WAWebFrontendContactGetters").getFormattedShortName(
-              e.contact,
-            );
+            return e.contact;
           }),
-          r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
-          r("WAWebFbtIntlList").DELIMITERS.COMMA,
-        ).toString(),
+        ),
         d = new (o("WAWebActionToast.react").ActionType)(
           s._(/*BTDS*/ "", [
             s._plural(t.length),
@@ -618,19 +627,20 @@ __d(
         ),
         p = u
           .then(function (e) {
-            var n,
-              r = (n = o("WAWebGroupStringsAction")).formatResult(
+            var r,
+              a = (r = o("WAWebGroupStringsAction")).formatResult(
                 e,
-                n.promoteSuccessString,
-                n.promoteFailedString,
-                n.promotePartialFailedString,
+                r.promoteSuccessString,
+                r.promoteFailedString,
+                r.promotePartialFailedString,
                 t.map(function (e) {
                   return e.contact;
                 }),
+                n,
               );
-            return new (o("WAWebActionToast.react").ActionType)(r);
+            return new (o("WAWebActionToast.react").ActionType)(a);
           })
-          .catch(function (r) {
+          .catch(function (a) {
             return (
               o("WALogger").WARN(
                 m ||
@@ -646,7 +656,7 @@ __d(
                 {
                   actionText: s._(/*BTDS*/ ""),
                   actionHandler: function () {
-                    return P(e, t, n);
+                    return P(e, t, n, r);
                   },
                 },
               )
@@ -655,7 +665,7 @@ __d(
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
-            id: n,
+            id: r,
             initialAction: d,
             pendingAction: p,
           }),
@@ -663,9 +673,10 @@ __d(
         u
       );
     }
-    async function N(e, t, n) {
+    async function N(e, t, n, r) {
       var a, i;
-      n === void 0 && (n = o("WAWebActionToast.react").genId());
+      (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
+        r === void 0 && (r = o("WAWebActionToast.react").genId()));
       var l = (a = e.groupMetadata) == null ? void 0 : a.participants;
       if (l == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
@@ -689,15 +700,11 @@ __d(
           ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) ===
             !0,
         ),
-        c = r("WAWebFbtIntlList")(
+        c = n(
           t.map(function (e) {
-            return o("WAWebFrontendContactGetters").getFormattedShortName(
-              e.contact,
-            );
+            return e.contact;
           }),
-          r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
-          r("WAWebFbtIntlList").DELIMITERS.COMMA,
-        ).toString(),
+        ),
         d = new (o("WAWebActionToast.react").ActionType)(
           s._(/*BTDS*/ "", [
             s._plural(t.length),
@@ -706,19 +713,20 @@ __d(
         ),
         m = u
           .then(function (e) {
-            var n,
-              r = (n = o("WAWebGroupStringsAction")).formatResult(
+            var r,
+              a = (r = o("WAWebGroupStringsAction")).formatResult(
                 e,
-                n.demoteSuccessString,
-                n.demoteFailedString,
-                n.demotePartialFailedString,
+                r.demoteSuccessString,
+                r.demoteFailedString,
+                r.demotePartialFailedString,
                 t.map(function (e) {
                   return e.contact;
                 }),
+                n,
               );
-            return new (o("WAWebActionToast.react").ActionType)(r);
+            return new (o("WAWebActionToast.react").ActionType)(a);
           })
-          .catch(function (r) {
+          .catch(function (a) {
             return (
               o("WALogger").WARN(
                 p ||
@@ -734,7 +742,7 @@ __d(
                 {
                   actionText: s._(/*BTDS*/ ""),
                   actionHandler: function () {
-                    return N(e, t, n);
+                    return N(e, t, n, r);
                   },
                 },
               )
@@ -743,7 +751,7 @@ __d(
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
-            id: n,
+            id: r,
             initialAction: d,
             pendingAction: m,
           }),
@@ -910,7 +918,8 @@ __d(
       (l.promoteParticipants = b),
       (l.demoteParticipants = v),
       (l.promoteCommunityParticipants = S),
-      (l.demoteCommunityParticipants = R));
+      (l.demoteCommunityParticipants = R),
+      (l.formatRemoveResultAction = $));
   },
   226,
 );

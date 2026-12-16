@@ -57,7 +57,7 @@ __d(
                 });
               },
               end: function (n, r) {
-                u(t, n, {
+                c(t, n, {
                   instanceKey: o,
                   timestamp: r == null ? void 0 : r.timestamp,
                 });
@@ -94,7 +94,7 @@ __d(
           });
         },
         markerEnd: function (t, n, r) {
-          u(t, n, r);
+          c(t, n, r);
         },
         markerDrop: function (t, n) {
           r("QPLUserFlow").endCancel(t, {
@@ -102,8 +102,12 @@ __d(
             instanceKey: n == null ? void 0 : n.instanceKey,
           });
         },
-      };
-    function u(e, t, n) {
+      },
+      u = new Map([
+        [630, 630],
+        [615, 615],
+      ]);
+    function c(e, t, n) {
       var o = n == null ? void 0 : n.instanceKey,
         a = n == null ? void 0 : n.timestamp;
       e: {
@@ -160,13 +164,17 @@ __d(
         }
         {
           r("QPLUserFlow").endCancel(e, {
-            cancelReason: 4,
+            cancelReason: d(t),
             instanceKey: o,
             timestamp: a,
           });
           break e;
         }
       }
+    }
+    function d(e) {
+      var t;
+      return (t = u.get(e)) != null ? t : 4;
     }
     l.QPL = s;
   },

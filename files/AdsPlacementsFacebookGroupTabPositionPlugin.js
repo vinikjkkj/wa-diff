@@ -81,7 +81,43 @@ __d(
                 ).createInstagramLeadGenReason(e.objective)
               : null;
     }
-    var f = {
+    function f(e, t) {
+      var n = d.filter(function (t) {
+        var n = m[t];
+        return n != null
+          ? r("AdsAccountUtils").hasCapabilityFromList(e.capabilities, n)
+          : !1;
+      });
+      return n.includes(t)
+        ? e.optimizationGoal ===
+          r("AdsAPIOptimizationGoals").INCREMENTAL_OFFSITE_CONVERSIONS
+          ? o("AdsPlacementIneligibilityReason").createOptimizationGoalReason()
+          : o(
+                "AdsClickToCallAdsUtils",
+              ).getIsClickToCallAdsUnderLeadGenObjective(
+                babelHelpers.extends({}, e, { objective: t }),
+              )
+            ? o("AdsPlacementIneligibilityReason").createPhoneCallLeadReason()
+            : o(
+                  "AdsClickToCallAdsUtils",
+                ).getIsClickToCallAdsUnderConversionsOrSalesObjective(
+                  babelHelpers.extends({}, e, { objective: t }),
+                )
+              ? o(
+                  "AdsPlacementIneligibilityReason",
+                ).createPhoneCallConversionsOrSalesReason()
+              : o(
+                    "AdsClickToCallAdsUtils",
+                  ).getIsCallAdsNewOptimizationUnderTrafficObjective(e)
+                ? o(
+                    "AdsPlacementIneligibilityReason",
+                  ).createPhoneCallTrafficReason()
+                : null
+        : o("AdsPlacementIneligibilityReason").createObjectiveReason(
+            e.objective,
+          );
+    }
+    var g = {
         type: "placements/position",
         key: "facebook/group_tab",
         name: r("AdsPlacementPositionLabelConstant").groups_feed,
@@ -107,7 +143,7 @@ __d(
           if (e) return e;
           var n = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-          ).getSOOBundleParentIneligibilityReason(f, t);
+          ).getSOOBundleParentIneligibilityReason(g, t);
           if (n != null) return n;
           if (t.isReelsTrendingAds === !0)
             return o(
@@ -149,86 +185,45 @@ __d(
             return o("AdsPlacementIneligibilityReason").createDCOReason();
           var u = p(t.promotedObjectType);
           if (u != null) return u;
-          var c = d.filter(function (e) {
-            var n = m[e];
-            return n != null
-              ? r("AdsAccountUtils").hasCapabilityFromList(t.capabilities, n)
-              : !1;
-          });
-          return c.includes(a)
-            ? t.optimizationGoal ===
-              r("AdsAPIOptimizationGoals").INCREMENTAL_OFFSITE_CONVERSIONS
-              ? o(
-                  "AdsPlacementIneligibilityReason",
-                ).createOptimizationGoalReason()
+          var c = f(t, a);
+          return c != null
+            ? c
+            : t.destinationType === r("AdCampaignDestination").INSTAGRAM_LIVE
+              ? o("AdsPlacementIneligibilityReason").createInstagramLiveReason()
               : o(
-                    "AdsClickToCallAdsUtils",
-                  ).getIsClickToCallAdsUnderLeadGenObjective(
-                    babelHelpers.extends({}, t, { objective: a }),
-                  )
-                ? o(
-                    "AdsPlacementIneligibilityReason",
-                  ).createPhoneCallLeadReason()
+                    "adsIGLoginPlacementUtils",
+                  ).getShouldDisableFBPlacementForIGLoginUsers(t.account)
+                ? o("AdsPlacementIneligibilityReason").createIGLoginReason()
                 : o(
-                      "AdsClickToCallAdsUtils",
-                    ).getIsClickToCallAdsUnderConversionsOrSalesObjective(
-                      babelHelpers.extends({}, t, { objective: a }),
+                      "AdsUnifiedProfileVisitUtils",
+                    ).getIsPositionAlwaysDisabledForProfileVisits(
+                      a,
+                      t.promotedObjectType,
                     )
                   ? o(
-                      "AdsPlacementIneligibilityReason",
-                    ).createPhoneCallConversionsOrSalesReason()
-                  : o(
-                        "AdsClickToCallAdsUtils",
-                      ).getIsCallAdsNewOptimizationUnderTrafficObjective(t)
+                      "AdsUnifiedProfileVisitUtils",
+                    ).getUnifiedProfileVisitsAdsPlacementIneligibilityReason(
+                      t.destinationType,
+                    )
+                  : t.spec &&
+                      !o(
+                        "AdsPlacementAPISpecReaderUtils",
+                      ).isActiveDevicePlatform(
+                        t.spec,
+                        r("AdsAPIDevicePlatform").MOBILE,
+                      ) &&
+                      o(
+                        "AdsPlacementAPISpecReaderUtils",
+                      ).isActiveDevicePlatform(
+                        t.spec,
+                        r("AdsAPIDevicePlatform").DESKTOP,
+                      )
                     ? o(
                         "AdsPlacementIneligibilityReason",
-                      ).createPhoneCallTrafficReason()
-                    : t.destinationType ===
-                        r("AdCampaignDestination").INSTAGRAM_LIVE
-                      ? o(
-                          "AdsPlacementIneligibilityReason",
-                        ).createInstagramLiveReason()
-                      : o(
-                            "adsIGLoginPlacementUtils",
-                          ).getShouldDisableFBPlacementForIGLoginUsers(
-                            t.account,
-                          )
-                        ? o(
-                            "AdsPlacementIneligibilityReason",
-                          ).createIGLoginReason()
-                        : o(
-                              "AdsUnifiedProfileVisitUtils",
-                            ).getIsPositionAlwaysDisabledForProfileVisits(
-                              a,
-                              t.promotedObjectType,
-                            )
-                          ? o(
-                              "AdsUnifiedProfileVisitUtils",
-                            ).getUnifiedProfileVisitsAdsPlacementIneligibilityReason(
-                              t.destinationType,
-                            )
-                          : t.spec &&
-                              !o(
-                                "AdsPlacementAPISpecReaderUtils",
-                              ).isActiveDevicePlatform(
-                                t.spec,
-                                r("AdsAPIDevicePlatform").MOBILE,
-                              ) &&
-                              o(
-                                "AdsPlacementAPISpecReaderUtils",
-                              ).isActiveDevicePlatform(
-                                t.spec,
-                                r("AdsAPIDevicePlatform").DESKTOP,
-                              )
-                            ? o(
-                                "AdsPlacementIneligibilityReason",
-                              ).createDevicePlatformReason(
-                                r("AdsAPIDevicePlatform").DESKTOP,
-                              )
-                            : null
-            : o("AdsPlacementIneligibilityReason").createObjectiveReason(
-                t.objective,
-              );
+                      ).createDevicePlatformReason(
+                        r("AdsAPIDevicePlatform").DESKTOP,
+                      )
+                    : null;
         },
         isActive: function (t) {
           return o("AdsPlacementAPISpecReaderUtils").isActivePosition(
@@ -247,7 +242,7 @@ __d(
         },
         adsetReducer: function (t, n) {
           var e = n.action;
-          if (!f.isEnabled(e.eligibilityInformation.capabilities)) return t;
+          if (!g.isEnabled(e.eligibilityInformation.capabilities)) return t;
           switch (e.type) {
             case o("AdsUEditorCampaignPlacementSetActionFlux").actionType:
               return e.removeGroups.includes("facebook/group_tab")
@@ -301,8 +296,8 @@ __d(
         parentPlacements: r("immutable").OrderedSet(["facebook/feed"]),
         childPlacements: r("immutable").OrderedSet([]),
       },
-      g = f;
-    l.default = g;
+      h = g;
+    l.default = h;
   },
   226,
 );

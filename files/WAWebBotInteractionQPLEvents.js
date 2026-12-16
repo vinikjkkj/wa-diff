@@ -22,7 +22,7 @@ __d(
       d = null,
       m = !1;
     function p(e) {
-      F(
+      O(
         e,
         function (t) {
           return t.maybeStartBotInteractionQpl(e);
@@ -31,7 +31,7 @@ __d(
       );
     }
     function _(e) {
-      F(
+      O(
         e,
         function (t) {
           return t.markBotInteractionUploadStart(e);
@@ -40,12 +40,12 @@ __d(
       );
     }
     function f(e) {
-      F(e, function (t) {
+      O(e, function (t) {
         return t.markBotInteractionUploadEnd(e);
       });
     }
     function g(e, t) {
-      F(
+      O(
         e,
         function (n) {
           return n.failBotInteractionUpload(e, t);
@@ -54,12 +54,18 @@ __d(
       );
     }
     function h(e, t) {
-      F(e, function (n) {
+      O(e, function (n) {
         return n.cancelBotInteractionUpload(e, t);
       });
     }
-    function y(e) {
-      F(
+    function y() {
+      u.size > 0 &&
+        q(function (e) {
+          return e.cancelOpenBotInteractionsForHiddenPage();
+        });
+    }
+    function C(e) {
+      O(
         e,
         function (t) {
           return t.markBotInteractionRequestSent(e);
@@ -67,44 +73,44 @@ __d(
         { canStartBotRequestTiming: !0 },
       );
     }
-    function C(e, t) {
+    function b(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.isAccepted,
         o = r === void 0 ? !0 : r;
-      F(e, function (t) {
+      O(e, function (t) {
         return t.markBotInteractionRequestAck(e, { isAccepted: o });
       });
     }
-    function b(e, t) {
-      F(e, function (n) {
+    function v(e, t) {
+      O(e, function (n) {
         return n.failBotInteractionRequest(e, t);
       });
     }
-    function v(e, t) {
+    function S(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.clientReceivedTsMillis;
       if (e.botResponseTargetId != null) {
-        var o = R(e),
-          a = A(r);
-        W(function (e) {
+        var o = L(e),
+          a = F(r);
+        q(function (e) {
           return e.recordBotInteractionResponse(o, a);
         });
       }
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.clientReceivedTsMillis,
         o = n.content,
         a = o === void 0 ? e : o;
       if (e.botResponseTargetId != null) {
-        var i = R(e, a),
-          l = A(r);
-        W(function (e) {
+        var i = L(e, a),
+          l = F(r);
+        q(function (e) {
           return e.recordUnrenderedBotInteractionResponse(i, l);
         });
       }
     }
-    function R(e, t) {
+    function L(e, t) {
       t === void 0 && (t = e);
       var n = t,
         r = n.botEditType,
@@ -115,7 +121,7 @@ __d(
         botEditType: r,
         botResponseTargetId: e.botResponseTargetId,
         id: e.id,
-        mediaType: w(e, t),
+        mediaType: A(e, t),
         reportsBotInteractionRenderEnd: o(
           "WAWebBotInteractionQPLRenderReporting",
         ).canReportBotInteractionRenderEnd(e),
@@ -124,58 +130,58 @@ __d(
         unifiedResponse: t.unifiedResponse,
       };
     }
-    function L(e, t) {
-      if ((t === void 0 && (t = {}), !!P(e))) {
-        var n = M(e, t);
-        W(function (t) {
+    function E(e, t) {
+      if ((t === void 0 && (t = {}), !!N(e))) {
+        var n = w(e, t);
+        q(function (t) {
           return t.markBotInteractionRenderEnd(e, n);
         });
       }
     }
-    function E(e, t, n) {
-      if ((n === void 0 && (n = {}), !!P(e))) {
-        var r = M(e, n);
-        W(function (n) {
+    function k(e, t, n) {
+      if ((n === void 0 && (n = {}), !!N(e))) {
+        var r = w(e, n);
+        q(function (n) {
           return n.failBotInteractionResponseRender(e, t, r);
         });
       }
     }
-    function k(e, t) {
-      if (P(e)) {
-        var n = R(e);
-        W(function (e) {
+    function I(e, t) {
+      if (N(e)) {
+        var n = L(e);
+        q(function (e) {
           return e.markBotInteractionRenderUnavailable(n, { reason: t });
         });
       }
     }
-    function I(e) {
-      N({ response: e, stage: "start" });
-    }
     function T(e) {
-      N({ response: e, stage: "end" });
+      M({ response: e, stage: "start" });
     }
     function D(e) {
-      N({ response: e, stage: "fail" });
+      M({ response: e, stage: "end" });
     }
     function x(e) {
+      M({ response: e, stage: "fail" });
+    }
+    function $(e) {
       u.delete(e);
     }
-    function $(e, t) {
+    function P(e, t) {
       return e.toString() + ":" + t;
     }
-    function P(e) {
-      var t = e.botResponseTargetId;
-      return t != null && u.has($(e.id.remote, t));
-    }
     function N(e) {
+      var t = e.botResponseTargetId;
+      return t != null && u.has(P(e.id.remote, t));
+    }
+    function M(e) {
       var t = e.response,
         n = e.stage;
-      P(t) &&
-        W(function (e) {
+      N(t) &&
+        q(function (e) {
           return e.markBotInteractionJarvisLoadPoint({ response: t, stage: n });
         });
     }
-    function M(e, t) {
+    function w(e, t) {
       var n,
         r = t.responsePhase,
         o = t.unifiedResponse,
@@ -186,7 +192,7 @@ __d(
           o !== void 0 ? o : (n = e.unifiedResponse) != null ? n : null,
       };
     }
-    function w(e, t) {
+    function A(e, t) {
       var n;
       return t === e
         ? o("WAWebWamMsgUtils").getWamMediaType(e)
@@ -212,7 +218,7 @@ __d(
                       : o("WAWebWamMsgUtils").getWamMediaType(e);
           })((n = t.type) != null ? n : e.type);
     }
-    function A(e) {
+    function F(e) {
       return {
         arrivalTimestamp:
           e != null
@@ -222,23 +228,23 @@ __d(
             : null,
       };
     }
-    function F(e, t, n) {
+    function O(e, t, n) {
       var r = n === void 0 ? {} : n,
         o = r.canStartBotRequestTiming,
         a = o === void 0 ? !1 : o;
-      if (B(e)) {
+      if (W(e)) {
         if (!a) {
-          W(t);
+          q(t);
           return;
         }
-        var i = $(e.id.remote, e.id.id);
+        var i = P(e.id.remote, e.id.id);
         (u.add(i),
-          W(function (e) {
-            return O({ manager: e, record: t, requestKey: i });
+          q(function (e) {
+            return B({ manager: e, record: t, requestKey: i });
           }));
       }
     }
-    function O(e) {
+    function B(e) {
       var t = e.manager,
         n = e.record,
         r = e.requestKey;
@@ -248,14 +254,14 @@ __d(
         t.hasBotInteraction(r) ? u.add(r) : u.delete(r);
       }
     }
-    function B(e) {
+    function W(e) {
       return (
         [e.botGroupParticipant, e.to, e.invokedBotWid].some(function (e) {
           return e != null && o("WAWebBotUtils").isAnyMetaAiBot(e);
         }) && !o("WAWebBotBaseGating").isBotInteractionQplKilled()
       );
     }
-    function W(t) {
+    function q(t) {
       if (!o("WAWebBotBaseGating").isBotInteractionQplKilled()) {
         if (
           (c.push({
@@ -266,7 +272,7 @@ __d(
           }),
           d != null)
         ) {
-          q(d);
+          U(d);
           return;
         }
         m ||
@@ -276,7 +282,7 @@ __d(
             .load()
             .then(
               function (e) {
-                ((d = e), q(e));
+                ((d = e), U(e));
               },
               function (t) {
                 (o("WALogger")
@@ -297,7 +303,7 @@ __d(
             ));
       }
     }
-    function q(e) {
+    function U(e) {
       for (
         var t = c.shift(),
           n = function () {
@@ -335,20 +341,21 @@ __d(
       (l.markBotInteractionUploadEnd = f),
       (l.failBotInteractionUpload = g),
       (l.cancelBotInteractionUpload = h),
-      (l.markBotInteractionRequestSent = y),
-      (l.markBotInteractionRequestAck = C),
-      (l.failBotInteractionRequest = b),
-      (l.recordBotInteractionResponse = v),
-      (l.recordUnrenderedBotInteractionResponse = S),
-      (l.createBotInteractionResponseSnapshot = R),
-      (l.markBotInteractionRenderEnd = L),
-      (l.failBotInteractionResponseRender = E),
-      (l.markBotInteractionRenderUnavailable = k),
-      (l.markBotInteractionJarvisLoadStart = I),
-      (l.markBotInteractionJarvisLoadEnd = T),
-      (l.markBotInteractionJarvisLoadFail = D),
-      (l.markBotInteractionRequestEnded = x),
-      (l.getBotInteractionQplCorrelationKey = $));
+      (l.cancelOpenBotInteractionsForHiddenPage = y),
+      (l.markBotInteractionRequestSent = C),
+      (l.markBotInteractionRequestAck = b),
+      (l.failBotInteractionRequest = v),
+      (l.recordBotInteractionResponse = S),
+      (l.recordUnrenderedBotInteractionResponse = R),
+      (l.createBotInteractionResponseSnapshot = L),
+      (l.markBotInteractionRenderEnd = E),
+      (l.failBotInteractionResponseRender = k),
+      (l.markBotInteractionRenderUnavailable = I),
+      (l.markBotInteractionJarvisLoadStart = T),
+      (l.markBotInteractionJarvisLoadEnd = D),
+      (l.markBotInteractionJarvisLoadFail = x),
+      (l.markBotInteractionRequestEnded = $),
+      (l.getBotInteractionQplCorrelationKey = P));
   },
   98,
 );

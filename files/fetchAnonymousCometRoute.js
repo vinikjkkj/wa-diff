@@ -94,7 +94,7 @@ __d(
       return (
         t === void 0 && (t = _),
         e().catch(function (n) {
-          if (t > 0)
+          if (t > 0 && !r("CometAsyncFetchError").shouldSkipRouteRetry(n))
             return new Promise(function (n, o) {
               r("setTimeout")(function () {
                 r("promiseDone")(L(e, t - 1), n, o);

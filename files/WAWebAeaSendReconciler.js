@@ -11,6 +11,7 @@ __d(
     "WAWebAeaAdvState",
     "WAWebAeaIdentityChangeBaseline",
     "WAWebAeaRefresh",
+    "WAWebAeaRetryOds",
     "WAWebAeaRollout",
     "WAWebAeaSendRules",
     "WAWebAeaTelemetry",
@@ -43,6 +44,7 @@ __d(
     var e = [
         "authorizedIdentityKey",
         "isIdentityChangedSinceSend",
+        "primaryRetryObservation",
         "requester",
       ],
       s,
@@ -83,7 +85,7 @@ __d(
         a = e.msgRecord,
         i = e.recipient;
       if (
-        !pe({
+        !fe({
           recipient: i,
           fanoutDevices: t,
           message: n,
@@ -219,7 +221,7 @@ __d(
       var h =
           f === x.AUTO_UPGRADE ||
           g === o("WAWebAeaAccountState").AeaAccountState.E2EE,
-        y = de(l, n, h);
+        y = pe(l, n, h);
       if (
         y.length < n.length &&
         !y.some(function (e) {
@@ -456,7 +458,7 @@ __d(
       return (await X(e)).outcome;
     }
     async function X(e, t, n) {
-      if (!pe(e))
+      if (!fe(e))
         return { outcome: x.SKIPPED_NOT_MONITORED, threadState: null };
       var r = o("WAWebWidFactory").asUserWidOrThrow(e.recipient),
         a = t;
@@ -489,7 +491,7 @@ __d(
           o("WAWebAeaAccountStateStore").readAeaStoredAccount(e),
           o("WAWebAeaThreadStateStore").readAeaThreadState(e),
           o("WAWebAeaAdvState").readAeaAdvState(e),
-          ye(e),
+          be(e),
           o("WAWebApiContact").getContactRecord(e),
         ]),
         s = l[0],
@@ -635,16 +637,16 @@ __d(
         s === o("WAWebAeaAccountState").AeaAccountState.NOT_SET &&
         n.accountState !== o("WAWebAeaAccountState").AeaAccountState.NOT_SET
       ) {
-        var u = _e(
+        var u = ge(
           r,
           a,
           n.accountState,
           o("WAWebAeaAccountState").AeaAccountState.NOT_SET,
         );
         G(t, u);
-        var c = fe(e, n, u, a, r);
+        var c = he(e, n, u, a, r);
         return (
-          await ge(e, c, n.accountState, r),
+          await ye(e, c, n.accountState, r),
           o("WALogger").LOG(
             b ||
               (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -664,7 +666,7 @@ __d(
           { outcome: c, accountState: n.accountState }
         );
       }
-      var d = _e(r, a, n.accountState, s);
+      var d = ge(r, a, n.accountState, s);
       if (
         (o("WALogger").LOG(
           v ||
@@ -710,7 +712,7 @@ __d(
         ),
         p = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(e),
         _ = a,
-        f = _e(r, a, p.accountState, s),
+        f = ge(r, a, p.accountState, s),
         g =
           f === o("WAWebAeaSendRules").AeaSendDecision.REJECT &&
           t.mayFetchBusinessAccountType === !0 &&
@@ -718,7 +720,7 @@ __d(
             ? await ee(e)
             : null;
       if (
-        (g != null && ((_ = g), (f = _e(r, g, p.accountState, s))),
+        (g != null && ((_ = g), (f = ge(r, g, p.accountState, s))),
         !l &&
           p.accountState ===
             o("WAWebAeaAccountState").AeaAccountState.NOT_SET &&
@@ -748,9 +750,9 @@ __d(
         r !== o("WAWebAeaAccountCategory").AeaAccountCategory.BOT &&
         oe(e, p, r, l),
         G(t, f));
-      var h = fe(e, p, f, _, r);
+      var h = he(e, p, f, _, r);
       return (
-        await ge(e, h, p.accountState, r),
+        await ye(e, h, p.accountState, r),
         o("WALogger").LOG(
           L ||
             (L = babelHelpers.taggedTemplateLiteralLoose([
@@ -861,57 +863,90 @@ __d(
         a,
         i = t.authorizedIdentityKey,
         l = t.isIdentityChangedSinceSend,
-        s = t.requester,
-        u = babelHelpers.objectWithoutPropertiesLoose(t, e);
+        s = t.primaryRetryObservation,
+        u = t.requester,
+        c = babelHelpers.objectWithoutPropertiesLoose(t, e);
       if (!o("WAWebAeaRollout").isAeaEnforcementEnabled()) return !1;
-      var c = await o("WAWebDBDeviceListFanout").getFanOutList({
-        wids: [u.recipient],
-        chatWidSetToIncludeHostedInFanoutOneToOneChatOnly: u.recipient,
+      var d = await o("WAWebDBDeviceListFanout").getFanOutList({
+        wids: [c.recipient],
+        chatWidSetToIncludeHostedInFanoutOneToOneChatOnly: c.recipient,
       });
       if (
         !(await o("WAWebAeaAccountCategory").isAeaEnforcementEnabledForAccount(
-          o("WAWebWidFactory").asUserWidOrThrow(u.recipient),
-          c,
+          o("WAWebWidFactory").asUserWidOrThrow(c.recipient),
+          d,
         ))
       )
         return !1;
-      var d = await Q(babelHelpers.extends({}, u, { fanoutDevices: c }));
-      if (d === x.REJECT) return !0;
-      if (!l && !(await ce(s, i))) return !1;
-      var m = o("WAWebWidFactory").asUserWidOrThrow(u.recipient),
-        p =
+      var m = ce(c.recipient, u, s),
+        p = await Q(babelHelpers.extends({}, c, { fanoutDevices: d }));
+      if (p === x.REJECT) return !0;
+      var _ = l ? null : await me(u, i);
+      if (_ === "none") return !1;
+      var f = o("WAWebWidFactory").asUserWidOrThrow(c.recipient),
+        g =
           (n =
-            (r = await o("WAWebAeaThreadStateStore").readAeaThreadState(m)) ==
+            (r = await o("WAWebAeaThreadStateStore").readAeaThreadState(f)) ==
             null
               ? void 0
               : r.state) != null
             ? n
             : o("WAWebAeaSendRules").inferAeaUserThreadStateForSend(
-                m,
-                c,
-                await o("WAWebAeaAdvState").readAeaAdvState(m),
-                await ye(m),
-                ((a = await o("WAWebApiContact").getContactRecord(m)) == null
+                f,
+                d,
+                await o("WAWebAeaAdvState").readAeaAdvState(f),
+                await be(f),
+                ((a = await o("WAWebApiContact").getContactRecord(f)) == null
                   ? void 0
                   : a.isHosted) === !0,
-              );
-      return (
-        p === o("WAWebAeaAccountState").AeaAccountState.HYBRID_E2EE ||
-        p === o("WAWebAeaAccountState").AeaAccountState.NON_E2EE
-      );
+              ),
+        h = g != null && o("WAWebAeaAccountState").isAeaNonE2eeAccountState(g);
+      return (de(m, h, i, _), h);
     }
-    async function ce(e, t) {
-      if (e == null || t == null) return !1;
+    function ce(e, t, n) {
+      return n == null ||
+        !e.isRegularUser() ||
+        t == null ||
+        !t.isRegularUser() ||
+        t.isHosted() ||
+        t.isCompanion()
+        ? null
+        : (o("WAWebAeaRetryOds").incrAeaPrimaryRetryOds("eligible"), n);
+    }
+    function de(e, t, n, r) {
+      if (!(!t || e == null)) {
+        var a = e.keyBeforePreparation,
+          i = e.rangeIndicatesKeyChange;
+        r === "observed"
+          ? o("WAWebAeaRetryOds").incrAeaPrimaryRetryOds(
+              "blocked_observed_key_change",
+            )
+          : r === "missing" || a == null || n == null
+            ? o("WAWebAeaRetryOds").incrAeaPrimaryRetryOds(
+                "blocked_identity_unknown",
+              )
+            : a !== n
+              ? o("WAWebAeaRetryOds").incrAeaPrimaryRetryOds(
+                  "blocked_observed_key_change",
+                )
+              : i &&
+                o("WAWebAeaRetryOds").incrAeaPrimaryRetryOds(
+                  "blocked_range_evidence",
+                );
+      }
+    }
+    async function me(e, t) {
+      if (e == null || t == null) return "none";
       var n = await o("WAWebSignalProtocolStore")
         .getPersistSignalProtocolStore()
         .getIdentityWithRowId(
           o("WAWebSignalCommonUtils").createSignalAddress(e),
         );
-      return (n == null ? void 0 : n.identityKey) !== t;
+      return n == null ? "missing" : n.identityKey === t ? "none" : "observed";
     }
-    function de(e, t, n) {
+    function pe(e, t, n) {
       return !t.some(function (t) {
-        return Ce(t, e);
+        return ve(t, e);
       }) || !n
         ? t
         : (o("WALogger").LOG(
@@ -923,11 +958,11 @@ __d(
             e.toLogString(),
           ),
           t.filter(function (t) {
-            return !Ce(t, e);
+            return !ve(t, e);
           }));
     }
-    async function me(e, t) {
-      var n = de(
+    async function _e(e, t) {
+      var n = pe(
         e,
         t,
         await o("WAWebAeaThreadStateStore").isAeaEnforcedE2eeChat(e),
@@ -936,7 +971,7 @@ __d(
         return !n.includes(e);
       });
     }
-    function pe(e) {
+    function fe(e) {
       var t,
         n = (t = e.message.protocolMessage) == null ? void 0 : t.type;
       return (
@@ -950,12 +985,12 @@ __d(
         o("WAWebAeaRollout").isAeaMonitoringEnabled()
       );
     }
-    function _e(e, t, n, r) {
+    function ge(e, t, n, r) {
       return e === o("WAWebAeaAccountCategory").AeaAccountCategory.BOT
         ? o("WAWebAeaSendRules").decideAeaBotSend(n)
         : o("WAWebAeaSendRules").decideAeaUserSend(t, n, r);
     }
-    function fe(e, t, n, r, a) {
+    function he(e, t, n, r, a) {
       var i = t.accountState;
       e: {
         if (n === o("WAWebAeaSendRules").AeaSendDecision.MATCH) return x.MATCH;
@@ -973,7 +1008,7 @@ __d(
               r,
               a,
             ),
-            he(e),
+            Ce(e),
             x.AUTO_UPGRADE
           );
           break e;
@@ -981,7 +1016,7 @@ __d(
         if (n === o("WAWebAeaSendRules").AeaSendDecision.AUTO_DOWNGRADE) {
           return (
             o("WAWebAeaTelemetry").reportAeaAutomaticUpdate(i, i, r, a),
-            he(e),
+            Ce(e),
             x.AUTO_DOWNGRADE
           );
           break e;
@@ -989,7 +1024,7 @@ __d(
         if (n === o("WAWebAeaSendRules").AeaSendDecision.REJECT) {
           return (
             o("WAWebAeaTelemetry").reportAeaSendReject(i, r, a),
-            he(e),
+            Ce(e),
             x.REJECT
           );
           break e;
@@ -1000,7 +1035,7 @@ __d(
         );
       }
     }
-    async function ge(e, t, n, a) {
+    async function ye(e, t, n, a) {
       var i =
         t === x.AUTO_UPGRADE
           ? o("WAWebAeaAccountState").AeaAccountState.E2EE
@@ -1036,7 +1071,7 @@ __d(
         if (!l) throw r("err")("automatic update not stored");
       }
     }
-    function he(e) {
+    function Ce(e) {
       o("WAWebSyncContactJob")
         .syncContactListJob(
           [e],
@@ -1058,7 +1093,7 @@ __d(
             .sendLogs("aea-send-contact-usync-fail");
         });
     }
-    async function ye(e) {
+    async function be(e) {
       var t = await o(
           "WAWebApiVerifiedBusinessName",
         ).bulkGetVerifiedBusinessNameRecordsLidAware([e]),
@@ -1067,7 +1102,7 @@ __d(
         n == null ? void 0 : n.privacyMode,
       );
     }
-    function Ce(e, t) {
+    function ve(e, t) {
       return e.isHosted() && e.isSameAccountAndAddressingMode(t);
     }
     ((l.AeaSendReconciliationOutcome = x),
@@ -1078,9 +1113,9 @@ __d(
       (l.releaseAeaSendDecisionTurn = B),
       (l.reconcileAeaUserSend = Q),
       (l.isAeaRetryBlocked = ue),
-      (l.getAeaSendDevices = de),
-      (l.getAeaExcludedSendDevices = me),
-      (l.isAeaSendMonitoringCandidate = pe));
+      (l.getAeaSendDevices = pe),
+      (l.getAeaExcludedSendDevices = _e),
+      (l.isAeaSendMonitoringCandidate = fe));
   },
   98,
 );

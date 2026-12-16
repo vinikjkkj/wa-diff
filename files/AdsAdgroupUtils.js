@@ -98,7 +98,7 @@ __d(
       switch (
         (o("adsObserveRuntimeType").adsObserveEnumValue(
           "enum_value:media_format_object_type",
-          "ApiAdObjectTypesType",
+          "?ApiAdObjectTypesType",
           r("ApiAdObjectTypes"),
           e,
         ),

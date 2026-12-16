@@ -140,14 +140,16 @@ __d(
           ? o("WAWebWamEnumTsSurface").TS_SURFACE.GROUP_MESSAGE_INFO
           : e === o("WAWebDisplayType").DISPLAY_TYPE.MEDIA_VIEWER
             ? o("WAWebWamEnumTsSurface").TS_SURFACE.MEDIA_VIEWER
-            : e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY ||
-                e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY_LINKS
-              ? o("WAWebWamEnumTsSurface").TS_SURFACE.ALL_MEDIA
-              : e === o("WAWebDisplayType").DISPLAY_TYPE.KEPT_MSGS ||
-                  e === o("WAWebDisplayType").DISPLAY_TYPE.REPORTED_MSG ||
-                  e === o("WAWebDisplayType").DISPLAY_TYPE.SCHEDULED_MSGS
-                ? o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
-                : null;
+            : e === o("WAWebDisplayType").DISPLAY_TYPE.MEDIA_HUB
+              ? o("WAWebWamEnumTsSurface").TS_SURFACE.MEDIA_HUB
+              : e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY ||
+                  e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY_LINKS
+                ? o("WAWebWamEnumTsSurface").TS_SURFACE.ALL_MEDIA
+                : e === o("WAWebDisplayType").DISPLAY_TYPE.KEPT_MSGS ||
+                    e === o("WAWebDisplayType").DISPLAY_TYPE.REPORTED_MSG ||
+                    e === o("WAWebDisplayType").DISPLAY_TYPE.SCHEDULED_MSGS
+                  ? o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
+                  : null;
     }
     function S(e) {
       return e === "formatParticipantNames" ||

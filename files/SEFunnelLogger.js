@@ -14,6 +14,8 @@ __d(
     "gkx",
     "guid",
     "immutable",
+    "isSEScaledAlphaEnabled",
+    "shouldServeSERelevanceSessionSiteLinks",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -252,6 +254,23 @@ __d(
       };
     }
     function A() {
+      try {
+        return {
+          se_scaled_alpha: r("isSEScaledAlphaEnabled")({ silent: !0 }),
+          site_links_loader: r("shouldServeSERelevanceSessionSiteLinks")(!0)
+            ? "revamp_sessions"
+            : "legacy_api",
+        };
+      } catch (e) {
+        return (
+          r("FBLogger")("ads_extensions")
+            .catching(r("getErrorSafe")(e))
+            .warn("Failed to read the Site links loader arm for logging"),
+          {}
+        );
+      }
+    }
+    function F() {
       var e = o("AdsSiteLinksSharedCooldownGK").isSEAlphaPauseEnabled(!0);
       return {
         cooldown_window_days: e
@@ -262,7 +281,7 @@ __d(
         is_se_shared_cooldown_enabled: e,
       };
     }
-    function F(e, t) {
+    function O(e, t) {
       var n,
         r,
         o,
@@ -310,7 +329,7 @@ __d(
           (u == null ? void 0 : u.strategyType) == null ? null : u.strategyType,
       };
     }
-    function O(e) {
+    function B(e) {
       return {
         website_highlights_enroll_status: r("getByPath")(
           e,
@@ -344,12 +363,12 @@ __d(
         ),
       };
     }
-    function B(e) {
+    function W(e) {
       var t = e instanceof r("immutable").List ? e.toJS() : e;
       return Array.isArray(t) ? t : [];
     }
-    function W(e) {
-      var t = B(
+    function q(e) {
+      var t = W(
         r("getByPath")(e, ["creative", "format_transformation_spec"], null),
       ).filter(function (e) {
         return r("getByPath")(e, ["format"], null) === "sa_collection";
@@ -357,14 +376,14 @@ __d(
       return t.length === 0
         ? "no_entry"
         : t.some(function (e) {
-              return B(r("getByPath")(e, ["data_source"], null)).includes(
+              return W(r("getByPath")(e, ["data_source"], null)).includes(
                 "site_links",
               );
             })
           ? "site_links"
           : "other";
     }
-    function q(e) {
+    function U(e) {
       var t,
         n = (t = r("getByPath"))(
           e,
@@ -382,19 +401,19 @@ __d(
           null,
         );
       return {
-        fts_sa_collection_state: W(e),
+        fts_sa_collection_state: q(e),
         se_cfs_action_type: t(o, ["action_metadata", "type"]),
         se_cfs_enroll_status: t(o, ["enroll_status"]),
         website_highlights_action_type: t(n, ["action_metadata", "type"]),
         website_highlights_enroll_status: t(n, ["enroll_status"]),
-        website_highlights_image_count: B(t(n, ["media"], null)).filter(
+        website_highlights_image_count: W(t(n, ["media"], null)).filter(
           function (e) {
             return r("getByPath")(e, ["image_url"], null) != null;
           },
         ).length,
       };
     }
-    function U(e, t) {
+    function V(e, t) {
       var n = y(e.adgroup_id, "pass", null);
       n.shouldLog &&
         D({
@@ -409,7 +428,7 @@ __d(
           ),
         });
     }
-    function V(e, t) {
+    function H(e, t) {
       var n,
         r = y(
           e.adgroup_id,
@@ -429,13 +448,13 @@ __d(
           ),
         });
     }
-    function H(e, t) {
+    function G(e, t) {
       D({
         eventName: "se_funnel_l1_site_extension_selector_impression",
         data: P(e, t),
       });
     }
-    function G(e, t, n) {
+    function z(e, t, n) {
       var r = function (r) {
           var e;
           return babelHelpers.extends(
@@ -452,13 +471,13 @@ __d(
         r(babelHelpers.extends({}, i, { duration_ms: null })),
       );
     }
-    function z(e, t) {
-      G("se_funnel_l1_site_links_api_success", e, t);
-    }
     function j(e, t) {
-      G("se_funnel_l1_site_links_api_fail", e, t);
+      z("se_funnel_l1_site_links_api_success", e, t);
     }
     function K(e, t) {
+      z("se_funnel_l1_site_links_api_fail", e, t);
+    }
+    function Q(e, t) {
       var n = P(e, t);
       T({ eventName: "se_funnel_l1_site_links_notice_impression", data: n }, [
         n.session_id,
@@ -466,7 +485,7 @@ __d(
         t.notice_type,
       ]);
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       var r = P(e, t);
       T({ eventName: "se_funnel_l1_site_links_card_open", data: r }, [
         r.session_id,
@@ -474,7 +493,7 @@ __d(
         n,
       ]);
     }
-    function X(e, t) {
+    function Y(e, t) {
       var n;
       D({
         eventName: "se_funnel_l1_modal_site_links_consumed",
@@ -485,7 +504,7 @@ __d(
         ),
       });
     }
-    function Y(e, t) {
+    function J(e, t) {
       var n,
         r = babelHelpers.extends(
           {},
@@ -498,11 +517,11 @@ __d(
         t.close_reason,
       ]);
     }
-    function J(e, t, n) {
+    function Z(e, t, n) {
       try {
         e.forEach(function (e) {
           e != null &&
-            Y({ ad_account_id: n, adgroup_id: e, object_level: "ad_level" }, t);
+            J({ ad_account_id: n, adgroup_id: e, object_level: "ad_level" }, t);
         });
       } catch (e) {
         r("FBLogger")("ads_extensions")
@@ -510,31 +529,31 @@ __d(
           .warn("Failed to log Creative setup close without Apply");
       }
     }
-    var Z = "se_existing_post_offer";
-    function ee(e, t) {
+    var ee = "se_existing_post_offer";
+    function te(e, t) {
       var n,
         r = P(e, t);
       return (t == null ? void 0 : t.decision_source) === "existing_post_offer"
-        ? babelHelpers.extends({}, r, ((n = {}), (n.action_type = Z), n))
+        ? babelHelpers.extends({}, r, ((n = {}), (n.action_type = ee), n))
         : r;
     }
-    function te(e, t) {
+    function ne(e, t) {
       var n = x(
-        { eventName: "se_funnel_l1_site_link_default_on", data: ee(e, t) },
+        { eventName: "se_funnel_l1_site_link_default_on", data: te(e, t) },
         e,
         t,
       );
       return (n && S(e, t), n);
     }
-    function ne(e, t) {
+    function re(e, t) {
       var n = x(
-        { eventName: "se_funnel_l1_site_link_default_off", data: ee(e, t) },
+        { eventName: "se_funnel_l1_site_link_default_off", data: te(e, t) },
         e,
         t,
       );
       return (n && I(e, t), n);
     }
-    function re(e) {
+    function oe(e) {
       return {
         blocking_reasons: e.blockingReasons,
         blocking_reasons_exhaustive: e.blockingReasonsExhaustive,
@@ -544,14 +563,14 @@ __d(
         skip_reason: e.reason,
       };
     }
-    function oe(e, t, n) {
+    function ae(e, t, n) {
       var r = t.outcome === "allow",
         o = T(
           {
             eventName: r
               ? "se_funnel_l1_site_link_default_on"
               : "se_funnel_l1_site_link_default_off",
-            data: P(e, babelHelpers.extends({}, n, re(t))),
+            data: P(e, babelHelpers.extends({}, n, oe(t))),
           },
           [
             e.adgroup_id,
@@ -566,7 +585,7 @@ __d(
         r ? S(e, a) : I(e, a);
       }
     }
-    function ae(e, t, n) {
+    function ie(e, t, n) {
       var r = n == null ? void 0 : n.site_links_request_id,
         a = (n == null ? void 0 : n.decision_source) === "existing_post_offer",
         i = r != null && h.has(r);
@@ -574,19 +593,19 @@ __d(
         if (a && i) return;
         h.add(r);
       }
-      var l = babelHelpers.extends({}, n, re(t)),
+      var l = babelHelpers.extends({}, n, oe(t)),
         s = t.outcome === "allow",
-        u = s ? te(e, l) : ne(e, l);
+        u = s ? ne(e, l) : re(e, l);
       r != null &&
         !a &&
         !i &&
         !u &&
-        ne(
+        re(
           e,
           babelHelpers.extends(
             {},
             n,
-            re(
+            oe(
               o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
                 "DUPLICATE_OF_LOGGED_ROW",
                 t.inputResolution,
@@ -603,45 +622,45 @@ __d(
           ),
         );
     }
-    function ie(e, t) {
+    function le(e, t) {
       D({ eventName: "se_funnel_l1_data_consent_default_on", data: P(e, t) });
     }
-    function le(e, t) {
+    function se(e, t) {
       D({ eventName: "se_funnel_l1_data_consent_default_off", data: P(e, t) });
     }
-    function se(e, t) {
+    function ue(e, t) {
       x(
         { eventName: "se_funnel_l1_data_consent_user_on", data: P(e, t) },
         e,
         t,
       );
     }
-    function ue(e, t) {
+    function ce(e, t) {
       x(
         { eventName: "se_funnel_l1_data_consent_user_off", data: P(e, t) },
         e,
         t,
       );
     }
-    function ce(e, t) {
+    function de(e, t) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_dynamic_consent_user_on",
         data: P(e, t),
       });
     }
-    function de(e, t) {
+    function me(e, t) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_dynamic_consent_user_off",
         data: P(e, t),
       });
     }
-    function me(e, t) {
+    function pe(e, t) {
       D({ eventName: "se_funnel_l1_data_consent_state", data: P(e, t) });
     }
-    function pe(e, t) {
+    function _e(e, t) {
       D({ eventName: "se_funnel_l1_format_consent_state", data: P(e, t) });
     }
-    function _e(e, t) {
+    function fe(e, t) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_format_default_decision",
         data: M(
@@ -653,22 +672,22 @@ __d(
         ),
       });
     }
-    function fe(e, t) {
+    function ge(e, t) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_format_user_intent",
         data: M(e, t),
       });
     }
-    function ge(e, t) {
+    function he(e, t) {
       D({ eventName: "se_funnel_l1_site_link_add", data: P(e, t) });
     }
-    function he(e, t) {
+    function ye(e, t) {
       D({ eventName: "se_funnel_l1_site_link_edit", data: P(e, t) });
     }
-    function ye(e, t) {
+    function Ce(e, t) {
       D({ eventName: "se_funnel_l1_site_link_remove", data: P(e, t) });
     }
-    function Ce(e) {
+    function be(e) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_site_links_off_write",
         data: P(
@@ -677,43 +696,43 @@ __d(
         ),
       });
     }
-    function be(e, t) {
+    function ve(e, t) {
       r("AdsInterfacesLogger").log({
         eventName: "se_funnel_l1_site_link_save_fail",
         data: P(e, t),
       });
     }
-    function ve(e, t) {
+    function Se(e, t) {
       D({
         eventName: "se_funnel_l1_carousel_format_default_on",
         data: P(e, t),
       });
     }
-    function Se(e, t) {
+    function Re(e, t) {
       D({
         eventName: "se_funnel_l1_carousel_format_default_off",
         data: P(e, t),
       });
     }
-    function Re(e, t) {
+    function Le(e, t) {
       D({ eventName: "se_funnel_l1_tiles_format_default_on", data: P(e, t) });
     }
-    function Le(e, t) {
+    function Ee(e, t) {
       D({ eventName: "se_funnel_l1_tiles_format_default_off", data: P(e, t) });
     }
-    function Ee(e, t) {
+    function ke(e, t) {
       D({ eventName: "se_funnel_l1_carousel_format_user_on", data: P(e, t) });
     }
-    function ke(e, t) {
+    function Ie(e, t) {
       D({ eventName: "se_funnel_l1_carousel_format_user_off", data: P(e, t) });
     }
-    function Ie(e, t) {
+    function Te(e, t) {
       D({ eventName: "se_funnel_l1_tiles_format_user_on", data: P(e, t) });
     }
-    function Te(e, t) {
+    function De(e, t) {
       D({ eventName: "se_funnel_l1_tiles_format_user_off", data: P(e, t) });
     }
-    function De(e, t, n, o, a, i) {
+    function xe(e, t, n, o, a, i) {
       var l = r("getByPath")(
           t,
           [
@@ -812,10 +831,10 @@ __d(
         c,
       );
     }
-    function xe(e, t, n, o) {
+    function $e(e, t, n, o) {
       try {
         var a = n();
-        a != null && De(e, t, "fdo_render", o, a);
+        a != null && xe(e, t, "fdo_render", o, a);
       } catch (e) {
         r("FBLogger")("ads_extensions")
           .catching(r("getErrorSafe")(e))
@@ -824,19 +843,19 @@ __d(
           );
       }
     }
-    function $e(e, t) {
+    function Pe(e, t) {
       D({ eventName: "se_funnel_l1_publish_success", data: P(e, t) });
     }
-    function Pe(e, t) {
+    function Ne(e, t) {
       D({ eventName: "se_funnel_l1_publish_fail", data: P(e, t) });
     }
-    function Ne(e, t) {
+    function Me(e, t) {
       D({ eventName: "se_funnel_l1_consent_render_skipped", data: P(e, t) });
     }
-    function Me(e, t, n) {
-      t.outcome !== "allow" && Ne(e, babelHelpers.extends({}, n, re(t)));
+    function we(e, t, n) {
+      t.outcome !== "allow" && Me(e, babelHelpers.extends({}, n, oe(t)));
     }
-    function we(e, t) {
+    function Ae(e, t) {
       var n = t.async_request_set_id,
         o = t.fragment_id,
         a = babelHelpers.objectWithoutPropertiesLoose(t, u);
@@ -846,7 +865,7 @@ __d(
         { eventName: "se_funnel_l1_publish_consent_snapshot", data: P(e, a) },
       );
     }
-    function Ae(e, t) {
+    function Fe(e, t) {
       T(
         {
           eventName: "se_funnel_l1_publish_created_from_status",
@@ -857,25 +876,25 @@ __d(
         }),
       );
     }
-    function Fe(e, t) {
+    function Oe(e, t) {
       D({ eventName: "se_funnel_prereq_pass", data: P(e, t) });
     }
-    function Oe(e, t) {
+    function Be(e, t) {
       D({ eventName: "se_funnel_prereq_fail", data: P(e, t) });
     }
-    function Be(e, t) {
+    function We(e, t) {
       D({ eventName: "se_funnel_blocklist_pass", data: P(e, t) });
     }
-    function We(e, t) {
+    function qe(e, t) {
       D({ eventName: "se_funnel_blocklist_fail", data: P(e, t) });
     }
-    var qe = new Map(),
-      Ue = new WeakMap();
-    function Ve(e) {
+    var Ue = new Map(),
+      Ve = new WeakMap();
+    function He(e) {
       var t;
-      return e == null ? null : (t = Ue.get(e)) != null ? t : null;
+      return e == null ? null : (t = Ve.get(e)) != null ? t : null;
     }
-    function He(e, t, n, o) {
+    function Ge(e, t, n, o) {
       var a,
         i = { eventName: "se_funnel_l1_plugin_initial_state", data: P(e, t) };
       if (n == null) {
@@ -893,9 +912,9 @@ __d(
               })
             : i,
         u = JSON.stringify(s),
-        c = (a = qe.get(u)) != null ? a : r("guid")();
-      (qe.set(u, c),
-        o != null && Ue.set(o, c),
+        c = (a = Ue.get(u)) != null ? a : r("guid")();
+      (Ue.set(u, c),
+        o != null && Ve.set(o, c),
         r("AdsInterfacesLogger").logOnce(
           babelHelpers.extends({}, i, {
             data: P(e, babelHelpers.extends({}, t, n, { decision_id: c })),
@@ -904,13 +923,19 @@ __d(
           s,
         ));
     }
-    function Ge(e, t) {
+    function ze(e, t) {
+      D({
+        eventName: "se_funnel_l1_creative_setup_open_without_links",
+        data: P(e, t),
+      });
+    }
+    function je(e, t) {
       D({ eventName: "se_funnel_l1_source_url_sync", data: P(e, t) });
     }
-    function ze(e, t) {
+    function Ke(e, t) {
       D({ eventName: "se_funnel_l1_defaulting_trigger", data: P(e, t) });
     }
-    function je(e) {
+    function Qe(e) {
       var t = e.accountID,
         n = e.adgroupID,
         o = e.campaignGroupID,
@@ -930,7 +955,7 @@ __d(
           },
           babelHelpers.extends(
             { cooldown_action: i, cooldown_entrypoint: l, format_key: s },
-            A(),
+            F(),
           ),
         ),
       });
@@ -941,65 +966,67 @@ __d(
       (l.noteSEPausedSiteLinksOffWrite = E),
       (l.hasSEPausedSiteLinksOffWrite = k),
       (l.getSEGKBlocklistFields = w),
-      (l.getSESharedCooldownLogFields = A),
-      (l.getSEAdRelevancyLogFields = F),
-      (l.getWHFOSLStatusFromAdgroup = O),
-      (l.getWHFormatStateFields = q),
-      (l.logL1EligibilityPass = U),
-      (l.logL1EligibilityFail = V),
-      (l.logL1SiteExtensionSelectorImpression = H),
-      (l.logL1SiteLinksAPISuccess = z),
-      (l.logL1SiteLinksAPIFail = j),
-      (l.logL1SiteLinksNoticeImpression = K),
-      (l.logL1SiteLinksCardOpen = Q),
-      (l.logL1ModalSiteLinksConsumed = X),
-      (l.logL1ModalCloseWithoutApply = Y),
-      (l.logL1ModalCloseWithoutApplyForAds = J),
-      (l.logL1SiteLinkDefaultOn = te),
-      (l.logL1SiteLinkDefaultOff = ne),
-      (l.getSEDecisionLogFields = re),
-      (l.logL1SiteLinkDefaultDecisionForSessionVersion = oe),
-      (l.logL1SiteLinkDefaultDecision = ae),
-      (l.logL1DataConsentDefaultOn = ie),
-      (l.logL1DataConsentDefaultOff = le),
-      (l.logL1DataConsentUserOn = se),
-      (l.logL1DataConsentUserOff = ue),
-      (l.logL1DynamicConsentUserOn = ce),
-      (l.logL1DynamicConsentUserOff = de),
-      (l.logL1DataConsentState = me),
-      (l.logL1FormatConsentState = pe),
-      (l.logL1FormatDefaultDecision = _e),
-      (l.logL1FormatUserIntent = fe),
-      (l.logL1SiteLinkAdd = ge),
-      (l.logL1SiteLinkEdit = he),
-      (l.logL1SiteLinkRemove = ye),
-      (l.logL1SiteLinksOffWrite = Ce),
-      (l.logL1SiteLinkSaveFail = be),
-      (l.logL1CarouselFormatDefaultOn = ve),
-      (l.logL1CarouselFormatDefaultOff = Se),
-      (l.logL1TilesFormatDefaultOn = Re),
-      (l.logL1TilesFormatDefaultOff = Le),
-      (l.logL1CarouselFormatUserOn = Ee),
-      (l.logL1CarouselFormatUserOff = ke),
-      (l.logL1TilesFormatUserOn = Ie),
-      (l.logL1TilesFormatUserOff = Te),
-      (l.logConsentDivergenceCheck = De),
-      (l.logFDOCollectionWHToggleEligibility = xe),
-      (l.logL1PublishSuccess = $e),
-      (l.logL1PublishFail = Pe),
-      (l.logConsentRenderSkipped = Ne),
-      (l.logConsentRenderDecision = Me),
-      (l.logL1PublishConsentSnapshot = we),
-      (l.logL1PublishCreatedFromStatus = Ae),
-      (l.logPrereqPass = Fe),
-      (l.logPrereqFail = Oe),
-      (l.logBlocklistPass = Be),
-      (l.logBlocklistFail = We),
-      (l.getSiteLinksDefaultDecisionID = Ve),
-      (l.logL1PluginInitialState = He),
-      (l.logL1SourceUrlSync = Ge),
-      (l.logL1DefaultingTrigger = ze),
-      (l.logSESiteLinksCooldownStateChanged = je));
+      (l.getSiteLinksLoaderLogFields = A),
+      (l.getSESharedCooldownLogFields = F),
+      (l.getSEAdRelevancyLogFields = O),
+      (l.getWHFOSLStatusFromAdgroup = B),
+      (l.getWHFormatStateFields = U),
+      (l.logL1EligibilityPass = V),
+      (l.logL1EligibilityFail = H),
+      (l.logL1SiteExtensionSelectorImpression = G),
+      (l.logL1SiteLinksAPISuccess = j),
+      (l.logL1SiteLinksAPIFail = K),
+      (l.logL1SiteLinksNoticeImpression = Q),
+      (l.logL1SiteLinksCardOpen = X),
+      (l.logL1ModalSiteLinksConsumed = Y),
+      (l.logL1ModalCloseWithoutApply = J),
+      (l.logL1ModalCloseWithoutApplyForAds = Z),
+      (l.logL1SiteLinkDefaultOn = ne),
+      (l.logL1SiteLinkDefaultOff = re),
+      (l.getSEDecisionLogFields = oe),
+      (l.logL1SiteLinkDefaultDecisionForSessionVersion = ae),
+      (l.logL1SiteLinkDefaultDecision = ie),
+      (l.logL1DataConsentDefaultOn = le),
+      (l.logL1DataConsentDefaultOff = se),
+      (l.logL1DataConsentUserOn = ue),
+      (l.logL1DataConsentUserOff = ce),
+      (l.logL1DynamicConsentUserOn = de),
+      (l.logL1DynamicConsentUserOff = me),
+      (l.logL1DataConsentState = pe),
+      (l.logL1FormatConsentState = _e),
+      (l.logL1FormatDefaultDecision = fe),
+      (l.logL1FormatUserIntent = ge),
+      (l.logL1SiteLinkAdd = he),
+      (l.logL1SiteLinkEdit = ye),
+      (l.logL1SiteLinkRemove = Ce),
+      (l.logL1SiteLinksOffWrite = be),
+      (l.logL1SiteLinkSaveFail = ve),
+      (l.logL1CarouselFormatDefaultOn = Se),
+      (l.logL1CarouselFormatDefaultOff = Re),
+      (l.logL1TilesFormatDefaultOn = Le),
+      (l.logL1TilesFormatDefaultOff = Ee),
+      (l.logL1CarouselFormatUserOn = ke),
+      (l.logL1CarouselFormatUserOff = Ie),
+      (l.logL1TilesFormatUserOn = Te),
+      (l.logL1TilesFormatUserOff = De),
+      (l.logConsentDivergenceCheck = xe),
+      (l.logFDOCollectionWHToggleEligibility = $e),
+      (l.logL1PublishSuccess = Pe),
+      (l.logL1PublishFail = Ne),
+      (l.logConsentRenderSkipped = Me),
+      (l.logConsentRenderDecision = we),
+      (l.logL1PublishConsentSnapshot = Ae),
+      (l.logL1PublishCreatedFromStatus = Fe),
+      (l.logPrereqPass = Oe),
+      (l.logPrereqFail = Be),
+      (l.logBlocklistPass = We),
+      (l.logBlocklistFail = qe),
+      (l.getSiteLinksDefaultDecisionID = He),
+      (l.logL1PluginInitialState = Ge),
+      (l.logL1CreativeSetupOpenWithoutLinks = ze),
+      (l.logL1SourceUrlSync = je),
+      (l.logL1DefaultingTrigger = Ke),
+      (l.logSESiteLinksCooldownStateChanged = Qe));
   },
   98,
 );

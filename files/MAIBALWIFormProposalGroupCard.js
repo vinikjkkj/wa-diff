@@ -421,7 +421,9 @@ __d(
                                             "field",
                                             o(
                                               "MAIBALWIFormProposalResult",
-                                            ).getLWIProposalFieldTitle(e.field),
+                                            ).getLWIProposalSettingName(
+                                              e.field,
+                                            ),
                                           ),
                                         ]),
                                       }),
@@ -430,13 +432,12 @@ __d(
                                         children:
                                           e.value == null
                                             ? ""
-                                            : e.field === "audience_location"
-                                              ? o(
-                                                  "MAIBALWIFormProposalResult",
-                                                ).formatLWIAudienceLocationList(
-                                                  e.value,
-                                                )
-                                              : e.value,
+                                            : o(
+                                                "MAIBALWIFormProposalResult",
+                                              ).describeLWIAudienceRowValue(
+                                                e.field,
+                                                e.value,
+                                              ),
                                       }),
                                     ],
                                   },

@@ -29,10 +29,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s, u, c;
     function d(e) {
-      return (
-        r("vulture")("xmzgonrhiyEeyjIYzNksSuR0Dgs="),
-        Math.floor(r("InsecureRandom").random() * e)
-      );
+      return Math.floor(r("InsecureRandom").random() * e);
     }
     ((d.doc = "Gimme a random numbuh"), (d.paramsToExecute = [100]));
     function m() {

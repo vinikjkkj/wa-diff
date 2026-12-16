@@ -33,6 +33,7 @@ __d(
         t.SendMsgEvents.on("send_failed", g),
         o("WAWebMsgCollection").MsgCollection.on("add", y),
         o("WAWebMessageEditEvents").MessageEditEvents.on("edit_applied", C),
+        document.addEventListener("visibilitychange", b),
         function () {
           var e, t;
           ((e = o("WAWebMediaUploadEvents")).MediaUploadEvents.off(
@@ -54,7 +55,8 @@ __d(
             o("WAWebMessageEditEvents").MessageEditEvents.off(
               "edit_applied",
               C,
-            ));
+            ),
+            document.removeEventListener("visibilitychange", b));
         }
       );
     }
@@ -123,7 +125,7 @@ __d(
       h(function () {
         if (!(e.recvFresh !== !0 || e.botResponseTargetId == null)) {
           var t = e.clientReceivedTsMillis;
-          b(e)
+          v(e)
             ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
                 e.unsafe(),
                 { clientReceivedTsMillis: t },
@@ -143,7 +145,7 @@ __d(
         a = t.parentMsg,
         i = e.msg;
       h(function () {
-        i != null && b(i)
+        i != null && v(i)
           ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
               i.unsafe(),
               { clientReceivedTsMillis: n },
@@ -156,7 +158,14 @@ __d(
             });
       });
     }
-    function b(e) {
+    function b() {
+      document.visibilityState === "hidden" &&
+        h(
+          o("WAWebBotInteractionQPLEvents")
+            .cancelOpenBotInteractionsForHiddenPage,
+        );
+    }
+    function v(e) {
       var t;
       return (
         ((t = o("WAWebFrontendMsgGetters").getMaybeChat(e)) == null

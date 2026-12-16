@@ -11,6 +11,7 @@ __d(
     "CTWAAdsOptimizationStoreUtils",
     "CTXAdvantageCatalogEligibilityUtils",
     "ClickToMessageAdDestinationUtils",
+    "ClickToWhatsAppLeadsCatalogGating",
     "ClickToWhatsAppPostPublishZOCardSwitch",
     "CtxAdvertiserQeHbtExposureFalcoEvent",
     "CurrentAdAccount",
@@ -43,7 +44,7 @@ __d(
       if (e !== r("AdCampaignDestination").WHATSAPP) return !1;
       var s = t;
       return (
-        s == null && (i != null ? (s = l) : (s = _(a, o))),
+        s == null && (i != null ? (s = l) : (s = p(a, o))),
         !(s == null || n === !1)
       );
     }
@@ -60,23 +61,18 @@ __d(
             : r("qex")._("2645") === !0
       );
     }
-    function d(e) {
-      return e !== r("AdCampaignDestination").WHATSAPP
-        ? !1
-        : r("gkx")("10391") === !0;
-    }
-    function m(e, t, n, o, a, i, l, u, c, d, m) {
+    function d(e, t, n, o, a, i, l, u, c, d, p) {
       if ((c === void 0 && (c = !1), n !== r("AdCampaignDestination").WHATSAPP))
         return !1;
-      var _ = s(n, d, m, e, t, a, i);
+      var _ = s(n, d, p, e, t, a, i);
       return _ === !1
         ? !1
         : o === r("AdsAPIObjectives").OUTCOME_LEADS ||
             (t == null ? void 0 : t.page_first_vertical) === "Services"
           ? !0
-          : p(u, l, c);
+          : m(u, l, c);
     }
-    function p(e, t, n) {
+    function m(e, t, n) {
       return t !== r("AdsAPIOptimizationGoals").LEAD_GENERATION ||
         !o(
           "CTWAAdsOptimizationStoreUtils",
@@ -86,7 +82,7 @@ __d(
           ? r("qex")._("2098") === !0
           : r("qex")._("3938") === !0;
     }
-    function _(e, t) {
+    function p(e, t) {
       if (e == null) return null;
       var n = null,
         r = e.whatsapp_numbers_info;
@@ -99,18 +95,18 @@ __d(
       } else r != null && r.length <= 1 && (n = e.page_whatsapp_number_waba_id);
       return n === "0" || n === "" || n === " " ? null : n;
     }
-    function f(e, t) {
+    function _(e, t) {
       return (
         e === r("AdsAPIObjectives").OUTCOME_LEADS ||
         (t == null ? void 0 : t.page_first_vertical) === "Services"
       );
     }
-    function g() {
+    function f() {
       return r("justknobx")._("9124") || r("gkx")("8288")
         ? !1
         : r("gkx")("30448") === !0;
     }
-    function h(e, t) {
+    function g(e, t) {
       var n;
       if (e == null || e.isLoading() || t == null) return null;
       var r =
@@ -121,7 +117,7 @@ __d(
             });
       return r == null ? null : r.whatsAppBusinessAccountID;
     }
-    function y(e, t, n, a, i, l) {
+    function h(e, t, n, a, i, l) {
       var s,
         u = new (r("SuggestedPostsExperimentEligibilityResult"))(
           "CTX_NEW_MODEL",
@@ -157,7 +153,7 @@ __d(
             null,
             a,
           ),
-          b(u, i),
+          C(u, i),
           u
         );
       }
@@ -202,7 +198,7 @@ __d(
           var _ = o("IGFAFeatureGating").isEligibleForIgfaSuggestedPosts(n, l);
           if (_.isEligible) u = _;
           else if (r("gkx")("11518")) {
-            var f = S(l);
+            var f = v(l);
             f != null && (u = f);
           } else u = o("LWIFeatureGating").isEligibleForLWISuggestedPosts(i);
         }
@@ -223,7 +219,7 @@ __d(
       return (
         (!u.isEligible || g) &&
           !c &&
-          v(i, {
+          b(i, {
             accountID: (s = e == null ? void 0 : e.account_id) != null ? s : "",
             destinationType: n,
             isEligible: u.isEligible,
@@ -234,11 +230,11 @@ __d(
             "CTX_AM_NEW_MODEL_2026",
             !0,
           )),
-        b(u, i),
+        C(u, i),
         u
       );
     }
-    function C(e) {
+    function y(e) {
       return (
         e !== "CTX_NEW_MODEL" &&
         e !== "CTX_AM_NEW_MODEL_2026" &&
@@ -247,10 +243,10 @@ __d(
         e !== "WEBSITE_AND_CALLS"
       );
     }
-    function b(e, t) {
-      e.isEligible && C(e.suggestedPostsAudienceType) && t && r("gkx")("12183");
+    function C(e, t) {
+      e.isEligible && y(e.suggestedPostsAudienceType) && t && r("gkx")("12183");
     }
-    function v(e, t) {
+    function b(e, t) {
       if (r("gkx")("22370") === !0) return !1;
       var n = e ? r("qex")._("557") === !0 : r("qex")._("1719") === !0;
       if (e && t != null) {
@@ -275,7 +271,7 @@ __d(
       }
       return n;
     }
-    function S(e) {
+    function v(e) {
       switch (e) {
         case r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS:
           return new (r("SuggestedPostsExperimentEligibilityResult"))(
@@ -304,13 +300,13 @@ __d(
       }
       return null;
     }
-    function R(e) {
+    function S(e) {
       return (
         e === void 0 && (e = !0),
         e ? r("qex")._("806") === !0 : r("qex")._("828") === !0
       );
     }
-    function L(e, t, n) {
+    function R(e, t, n) {
       return (
         e === r("AdCampaignDestination").WHATSAPP &&
         (t === r("AdsAPIObjectives").LEAD_GENERATION ||
@@ -318,7 +314,7 @@ __d(
         n !== r("AdsAPIOptimizationGoals").LEAD_GENERATION
       );
     }
-    function E(e, t, n) {
+    function L(e, t, n) {
       return (
         e === r("AdCampaignDestination").WHATSAPP &&
         (t === r("AdsAPIObjectives").LEAD_GENERATION ||
@@ -327,84 +323,57 @@ __d(
         n === r("AdsAPIOptimizationGoals").LEAD_GENERATION
       );
     }
-    function k(e, t) {
-      return (e !== r("AdsAPIObjectives").OUTCOME_LEADS &&
-        e !== r("AdsAPIObjectives").LEAD_GENERATION) ||
-        t !== r("AdCampaignDestination").WHATSAPP
-        ? !1
-        : r("qex")._("366") === !0;
-    }
-    function I() {
-      return r("gkx")("22397");
-    }
-    function T(e) {
-      return (
-        e === void 0 && (e = !1),
-        I() ? (e ? r("qex")._("538") === !0 : r("qex")._("615") === !0) : !1
-      );
-    }
-    function D(e) {
+    function E(e) {
       return e !== null;
     }
-    function x() {
+    function k() {
       return !r("justknobx")._("5283");
     }
-    function $() {
+    function I() {
       return !1;
     }
-    function P() {
+    function T() {
       return r("justknobx")._("5550") ? r("gkx")("12991") : !1;
     }
-    function N() {
+    function D() {
       return r("justknobx")._("3612") ? r("gkx")("13131") : !1;
     }
-    function M() {
-      return r("gkx")("11299")
-        ? !0
-        : r("gkx")("11835") === !0
-          ? r("qex")._("1620") === !0
-          : !1;
-    }
-    function w() {
-      return r("gkx")("11835") === !0;
-    }
-    function A(e, t) {
+    function x(e, t) {
       return !(
         (!r("justknobx")._("1582") &&
           !o(
             "ClickToWhatsAppPostPublishZOCardSwitch",
           ).isClickToWhatsAppPostPublishZOCardSwitchOn()) ||
-        P()
+        T()
       );
     }
-    function F() {
-      return r("gkx")("17804");
-    }
-    function O() {
-      return r("gkx")("30380");
-    }
-    function B(e, t) {
+    function $(e, t) {
       if ((e === void 0 && (e = !1), t === void 0 && (t = !1), e)) return !1;
       var n = r("gkx")("21263");
       return n ? !0 : t ? r("qex")._("5215") === !0 : r("qex")._("5990") === !0;
     }
-    function W(e) {
+    function P(e) {
       if ((e === void 0 && (e = !1), e)) return !1;
       var t = r("gkx")("21263");
       return t ? !0 : r("qex")._("5216") === !0;
     }
-    function q(e) {
+    function N(e) {
       if ((e === void 0 && (e = !1), !e)) return !1;
       var t = r("gkx")("21263");
       return t ? !0 : r("qex")._("3112") === !0;
     }
-    function U(e) {
-      return !e || !I() ? !1 : r("qex")._("4760") === !0;
+    function M(e) {
+      return !e ||
+        !o(
+          "ClickToWhatsAppLeadsCatalogGating",
+        ).isLegacyCTWAPETargetingEligible()
+        ? !1
+        : r("qex")._("4760") === !0;
     }
-    function V() {
-      if (G()) return !0;
+    function w() {
+      if (F()) return !0;
       var e = r("gkx")("25262");
-      if (N()) return e;
+      if (D()) return e;
       var t = r("gkx")("11835");
       if (t) {
         var n = r("qex")._("4882") === !0;
@@ -429,22 +398,16 @@ __d(
         a
       );
     }
-    function H() {
-      if (G()) return !0;
+    function A() {
+      if (F()) return !0;
       var e = r("gkx")("25587");
       return e;
     }
-    function G() {
+    function F() {
       return r("gkx")("14911");
     }
-    function z() {
+    function O() {
       return r("justknobx")._("7206") ? r("gkx")("11835") : !1;
-    }
-    function j() {
-      return r("qex")._("4027") === !0;
-    }
-    function K() {
-      return r("gkx")("24202");
     }
     ((l.isEligibleForCTXAdvantageCatalog = o(
       "CTXAdvantageCatalogEligibilityUtils",
@@ -452,37 +415,27 @@ __d(
       (l.enableCTWAFlows = s),
       (l.enableAutomatedGreetingMessageForCTWA = u),
       (l.isCTWAAutogenCatalogTreatmentEnabled = c),
-      (l.shouldHidePostPreviewForCTWA = d),
-      (l.shouldDefaultToWAFlows = m),
-      (l.getWabaIDForPageWANumber = _),
-      (l.isCTWAGreetingWriteFixScope = f),
-      (l.isCTWAGreetingWriteFixEnabled = g),
-      (l.getWabaIDForBusinessWANumber = h),
-      (l.shouldShowSuggestedPosts = y),
-      (l.shouldShowSuggestedPostsExpansion = v),
-      (l.shouldDefaultToCTXForSalesL2 = R),
-      (l.isCTWAConversationsInLeads = L),
-      (l.isCTWALeadOptimizationGoal = E),
-      (l.isCTWALeadExistingPostCTAFixEnabled = k),
-      (l.isLegacyCTWAPETargetingEligible = I),
-      (l.isEligibleForLeadsCTWACatalog = T),
-      (l.enablePartnerAppConnectionForCTWAInFMXFlow = D),
-      (l.shouldEnableCTXBudgetCreativeCombinedWarning = x),
-      (l.shouldEnableCTXBudgetCreativeCombinedRHRWarning = $),
-      (l.shouldShowCtxSabrDuGuidance = M),
-      (l.shouldShowCtxZoDuGuidance = w),
-      (l.shouldEnableCTXPostPublishZORecommendation = A),
-      (l.enableCTWACategorizedFormInputs = F),
-      (l.enableCTWAFlowsDefaultNameForBlankTemplate = O),
-      (l.enableCTWAFlowsAutomatedResponse = B),
-      (l.enableCTWAFlowsAutomatedResponseCTA = W),
-      (l.disableCTWAHealthcareDefaulting = q),
-      (l.enableCTWAProductExtensionsIGPlacement = U),
-      (l.shouldEnableCTXCBOPostPublishZORecommendation = V),
-      (l.isInCTXCBOPostPublishExperiment = H),
-      (l.isInCTXEditFlowZOExperiment = z),
-      (l.shouldEnableCTXEditFlowZORecommendation = j),
-      (l.isCTXEditFlowZODogfoodingEnabled = K));
+      (l.shouldDefaultToWAFlows = d),
+      (l.getWabaIDForPageWANumber = p),
+      (l.isCTWAGreetingWriteFixScope = _),
+      (l.isCTWAGreetingWriteFixEnabled = f),
+      (l.getWabaIDForBusinessWANumber = g),
+      (l.shouldShowSuggestedPosts = h),
+      (l.shouldShowSuggestedPostsExpansion = b),
+      (l.shouldDefaultToCTXForSalesL2 = S),
+      (l.isCTWAConversationsInLeads = R),
+      (l.isCTWALeadOptimizationGoal = L),
+      (l.enablePartnerAppConnectionForCTWAInFMXFlow = E),
+      (l.shouldEnableCTXBudgetCreativeCombinedWarning = k),
+      (l.shouldEnableCTXBudgetCreativeCombinedRHRWarning = I),
+      (l.shouldEnableCTXPostPublishZORecommendation = x),
+      (l.enableCTWAFlowsAutomatedResponse = $),
+      (l.enableCTWAFlowsAutomatedResponseCTA = P),
+      (l.disableCTWAHealthcareDefaulting = N),
+      (l.enableCTWAProductExtensionsIGPlacement = M),
+      (l.shouldEnableCTXCBOPostPublishZORecommendation = w),
+      (l.isInCTXCBOPostPublishExperiment = A),
+      (l.isInCTXEditFlowZOExperiment = O));
   },
   98,
 );

@@ -22,7 +22,8 @@ __d(
       u,
       c,
       d,
-      m = new (r("WADeprecatedWapParser"))("identityKeysParser", function (e) {
+      m,
+      p = new (r("WADeprecatedWapParser"))("identityKeysParser", function (e) {
         return e.child("list").mapChildren(function (e) {
           if (e.hasChild("error")) {
             var t = e.child("error"),
@@ -48,7 +49,7 @@ __d(
           }
         });
       });
-    async function p(t) {
+    async function _(t) {
       var n = await o("WAWebSignalProtocolStore")
           .getPersistSignalProtocolStore()
           .bulkLoadIdentityKey(
@@ -78,7 +79,7 @@ __d(
         r.length,
         t.length,
       );
-      var a = _(r, await f(r));
+      var a = f(r, await g(r));
       if (a.length !== 0) {
         var i = a.map(function (e) {
             var t = e.identity,
@@ -100,10 +101,10 @@ __d(
         (await o("WAWebSignalProtocolStore")
           .getPersistSignalProtocolStore()
           .bulkCreateIdentity(i),
-          await g(l));
+          await h(l));
       }
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = new Map(
           e.map(function (e) {
             return [o("WAWebSignalCommonUtils").createSignalAddress(e), e];
@@ -130,7 +131,7 @@ __d(
         r
       );
     }
-    async function f(e) {
+    async function g(e) {
       var t = new Map();
       if (
         (e.forEach(function (e) {
@@ -155,12 +156,12 @@ __d(
           },
           o("WAWap").wap("identity", null, n),
         ),
-        i = await o("WADeprecatedSendIq").deprecatedSendIq(a, m);
+        i = await o("WADeprecatedSendIq").deprecatedSendIq(a, p);
       if (!i.success)
         throw r("err")("getIdentityKeys bad response " + String(i));
       return i.result;
     }
-    async function g(e) {
+    async function h(e) {
       var t = n("cr:510");
       if (
         !(
@@ -178,6 +179,20 @@ __d(
             (await t.tryCommitInitialE2eeKeyResponse(a)) !== "not_stored"
           )
         ) {
+          try {
+            if (await t.commitAeaIdentityLookupResponses(e)) return;
+          } catch (e) {
+            o("WALogger")
+              .WARN(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                    "[aea] failed to save identity response results field-only",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("aea-get-identities-field-only-fail");
+            return;
+          }
           await Promise.all(
             e.map(async function (e) {
               if (e != null)
@@ -186,8 +201,8 @@ __d(
                 } catch (e) {
                   o("WALogger")
                     .WARN(
-                      c ||
-                        (c = babelHelpers.taggedTemplateLiteralLoose([
+                      d ||
+                        (d = babelHelpers.taggedTemplateLiteralLoose([
                           "[aea] failed to store identity response result",
                         ])),
                     )
@@ -201,8 +216,8 @@ __d(
           } catch (e) {
             o("WALogger")
               .WARN(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                m ||
+                  (m = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] failed to flush identity response results",
                   ])),
               )
@@ -212,7 +227,7 @@ __d(
         }
       }
     }
-    l.getAndStoreIdentityKeys = p;
+    l.getAndStoreIdentityKeys = _;
   },
   98,
 );

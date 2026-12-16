@@ -50,8 +50,11 @@ __d(
       T,
       D,
       x,
-      $ = 32;
-    async function P(e, t, n) {
+      $,
+      P,
+      N,
+      M = 32;
+    async function w(e, t, n) {
       var r = n === void 0 ? {} : n,
         a = r.signalSaveFollows,
         i = a === void 0 ? !1 : a;
@@ -60,11 +63,11 @@ __d(
           e.offline != null,
         );
         try {
-          var s = M(e);
+          var s = F(e);
           if (s != null) {
             s.isLid() &&
               !o("WAWebUserUtils").isMeAccount(s) &&
-              (await ee(o("WAWebWidFactory").asUserWidOrThrow(s), t));
+              (await ie(o("WAWebWidFactory").asUserWidOrThrow(s), t));
             return;
           }
           if (
@@ -72,12 +75,12 @@ __d(
             o("WAWebUserUtils").isMeAccount(e.author)
           )
             return;
-          await O(
+          await q(
             o("WAWebWidFactory").asUserWidOrThrow(e.author),
             t,
             e.offline != null,
             i,
-            A(e, i),
+            B(e, i),
             l,
           );
         } finally {
@@ -85,9 +88,9 @@ __d(
         }
       }
     }
-    function N(t, n) {
-      var r = M(t);
-      if (r == null || !r.isRegularUser() || (n != null && w(n) != null))
+    function A(t, n) {
+      var r = F(t);
+      if (r == null || !r.isRegularUser() || (n != null && O(n) != null))
         return !1;
       var a =
         (n == null ? void 0 : n.accountEncryptionAttestation) == null
@@ -113,7 +116,7 @@ __d(
       }
       return (o("WAWebAeaTelemetry").reportAeaWassWouldDrop(r, a), !1);
     }
-    function M(e) {
+    function F(e) {
       return o("WAWebCoexV2GatingUtils").isCoexV2RelayMessage(
         e.author,
         e.metaFrom,
@@ -121,16 +124,16 @@ __d(
         ? e.metaFrom
         : null;
     }
-    function w(e) {
+    function O(e) {
       var t = o("WAWebAeaGossipRules").readAeaGossipClaims(e).fromAttestation,
         n = e.associatedPrimaryIdentityKey;
       return t != null &&
         o("WAWebAeaAccountState").isAeaNonE2eeAccountState(t) &&
-        (n == null || n.byteLength === $)
+        (n == null || n.byteLength === M)
         ? t
         : null;
     }
-    function A(e, t) {
+    function B(e, t) {
       var n;
       return (
         t &&
@@ -139,12 +142,12 @@ __d(
         e.author.isRegularUser()
       );
     }
-    function F(e, t, n) {
+    function W(e, t, n) {
       return o(
         "WAWebAeaIdentityChangeBaseline",
       ).readAeaStoredAccountAfterIdentityChange(e, n ? t : void 0);
     }
-    async function O(e, t, n, r, a, i) {
+    async function q(e, t, n, r, a, i) {
       var l = e.toLogString(),
         c = o("WAWebAeaGossipRules").readAeaGossipClaims(t),
         d = c.fromAttestation,
@@ -169,7 +172,7 @@ __d(
         var _ = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(i),
           f;
         try {
-          f = await F(e, p, a);
+          f = await W(e, p, a);
         } finally {
           o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer(
             "gossipIdentity",
@@ -182,11 +185,11 @@ __d(
           C = y.identityKey != null && h != null ? h : y,
           b = C.identityKey;
         if (b == null) {
-          H(e, p) &&
+          j(e, p) &&
             (await o("WAWebAeaAccountCategory").isAeaReceiveEnabledForAccount(
               e,
             )) &&
-            (await z(e, p));
+            (await Q(e, p));
           return;
         }
         var v = o("WAWebAeaGossipRules").decideAeaGossip(
@@ -231,11 +234,11 @@ __d(
                   C.accountState,
                   p,
                 ),
-                  Q(e));
+                  te(e));
                 break e;
               }
               if (v === o("WAWebAeaGossipRules").AeaGossipDecision.STORE) {
-                await B(e, E, b, C, p, n, r, i);
+                await U(e, E, b, C, p, n, r, i);
                 break e;
               }
               throw Error(
@@ -247,11 +250,11 @@ __d(
         }
       }
     }
-    async function B(e, t, n, r, o, a, i, l) {
-      var s = await q(e, n, r, o, i, l);
-      s || (await j(e, t, n, r, o, a, l));
+    async function U(e, t, n, r, o, a, i, l) {
+      var s = await H(e, n, r, o, i, l);
+      s || (await X(e, t, n, r, o, a, i, l));
     }
-    function W(e) {
+    function V(e) {
       return (
         !o("WAWebAeaAccountCategory").isAeaBotAccount(e) &&
         o("WAWebAeaRollout").isAeaFieldOnlyReceiveSaveEnabled() &&
@@ -259,12 +262,12 @@ __d(
           null
       );
     }
-    async function q(e, t, n, r, a, i) {
+    async function H(e, t, n, r, a, i) {
       if (
         !a ||
         r !== o("WAWebAeaAccountState").AeaAccountState.E2EE ||
         n.rawAccountState != null ||
-        !W(e) ||
+        !V(e) ||
         !(await o("WAWebAeaThreadStateStore").hasNoAeaThreadState(e))
       )
         return !1;
@@ -300,7 +303,7 @@ __d(
                 l,
                 o("WAWebAeaAccountState").AeaAccountState.NOT_SET,
               ),
-              K(e));
+              ee(e));
             break e;
           }
           if (s === "stale") {
@@ -312,7 +315,7 @@ __d(
                 ])),
               e.toLogString(),
             ),
-              Q(e));
+              te(e));
             break e;
           }
           if (s === "conflict" || s === "not_stored") {
@@ -338,12 +341,12 @@ __d(
       }
       return !0;
     }
-    var U = new Set(),
-      V = new Set();
-    function H(e, t) {
+    var G = new Set(),
+      z = new Set();
+    function j(e, t) {
       return o("WAWebAeaAccountState").isAeaNonE2eeAccountState(t)
         ? o("WAWebAeaAccountCategory").isAeaBotAccount(e) ||
-          U.has(G(e, t)) ||
+          G.has(K(e, t)) ||
           !o("WAWebAeaRollout").isAeaEnforcementEnabled()
           ? (o("WALogger").LOG(
               p ||
@@ -359,14 +362,14 @@ __d(
           : !0
         : !1;
     }
-    function G(e, t) {
+    function K(e, t) {
       return e.toString() + ":" + t;
     }
-    async function z(e, t) {
+    async function Q(e, t) {
       var n = e.toLogString(),
-        a = G(e, t);
-      V.has(a) ||
-        (V.add(a),
+        a = K(e, t);
+      z.has(a) ||
+        (z.add(a),
         o("WAWebEventsWaitForOfflineDeliveryEnd")
           .waitForOfflineDeliveryEnd()
           .then(function () {
@@ -403,8 +406,8 @@ __d(
         return;
       }
       !i ||
-        U.has(a) ||
-        (U.add(a),
+        G.has(a) ||
+        (G.add(a),
         o("WALogger").LOG(
           g ||
             (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -419,32 +422,17 @@ __d(
           shouldRestartCooldown: !1,
         }));
     }
-    async function j(e, t, n, r, a, i, l) {
-      var s = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(l);
+    async function X(e, t, n, r, a, i, l, s) {
+      var u = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(s);
       try {
-        var u = await o(
-          "WAWebAeaAccountStateStore",
-        ).compareAndSetAeaAccountState(e, n, r.rawAccountState, a);
-        if (!u.applied) {
-          (o("WALogger").LOG(
-            h ||
-              (h = babelHelpers.taggedTemplateLiteralLoose([
-                "[aea] gossip account=",
-                " action=refresh reason=stale_snapshot",
-              ])),
-            e.toLogString(),
-          ),
-            Q(e));
-          return;
-        }
-        if (!u.changed) return;
-        (o("WAWebAeaOfflineResumeTiming").countAeaOfflineStateWrite(
-          s,
+        var c = Y(e) ? await J(e, n, r, a, l) : await Z(e, n, r, a);
+        if (!c) return;
+        o("WAWebAeaOfflineResumeTiming").countAeaOfflineStateWrite(
+          u,
           r.accountState,
-        ),
-          await Z());
+        );
       } finally {
-        o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", s);
+        o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", u);
       }
       (r.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
         (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
@@ -459,17 +447,112 @@ __d(
           ).isAeaNonE2eeAccountState(a),
           isReceiveEnabled: !0,
         }),
-        K(e),
-        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) && J(e));
+        ee(e),
+        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) && oe(e));
     }
-    function K(e) {
+    function Y(e) {
+      return (
+        o("WAWebAeaRollout").isAeaFieldOnlyReceiveSaveEnabled() &&
+        o("WAWebAeaIdentityChangeBaseline").readAeaIdentityChangeBaseline(e) ==
+          null
+      );
+    }
+    async function J(e, t, n, r, a) {
+      var i = n.rawAccountState == null,
+        l = await o("WAWebAeaAccountStateStore")
+          .recordAeaAccountStates(
+            [
+              {
+                user: e,
+                identityKey: t,
+                expectedRawAccountState: n.rawAccountState,
+                accountState: r,
+              },
+            ],
+            { joinPendingMissingRow: i && a },
+          )
+          .catch(function (e) {
+            throw (
+              o("WAWebAeaSignalSaveOds").incrAeaFieldOnlySaveOds(
+                "gossip",
+                "error",
+              ),
+              e
+            );
+          }),
+        s = l[0],
+        u = s.changed,
+        c = s.result;
+      return (
+        o("WAWebAeaSignalSaveOds").incrAeaFieldOnlySaveOds("gossip", c),
+        c === "persisted" || c === "cached"
+          ? (o("WALogger").LOG(
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] gossip account=",
+                  " action=store save=field_only result=",
+                  " changed=",
+                  "",
+                ])),
+              e.toLogString(),
+              c,
+              String(u),
+            ),
+            u)
+          : i && c !== "stale"
+            ? (o("WALogger").LOG(
+                y ||
+                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                    "[aea] gossip account=",
+                    " action=store save=full reason=",
+                    "",
+                  ])),
+                e.toLogString(),
+                c,
+              ),
+              Z(e, t, n, r))
+            : (o("WALogger").LOG(
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
+                    "[aea] gossip account=",
+                    " action=refresh reason=",
+                    "",
+                  ])),
+                e.toLogString(),
+                c,
+              ),
+              te(e),
+              !1)
+      );
+    }
+    async function Z(e, t, n, r) {
+      var a = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
+        e,
+        t,
+        n.rawAccountState,
+        r,
+      );
+      return a.applied
+        ? (a.changed && (await ae()), a.changed)
+        : (o("WALogger").LOG(
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
+                "[aea] gossip account=",
+                " action=refresh reason=stale_snapshot",
+              ])),
+            e.toLogString(),
+          ),
+          te(e),
+          !1);
+    }
+    function ee(e) {
       o("WAWebAeaAdvState")
         .reportAeaAdvConflictForAccount(e)
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              y ||
-                (y = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] failed to compare gossiped state with ADV state",
                 ])),
             )
@@ -477,7 +560,7 @@ __d(
             .sendLogs("aea-gossip-adv-report-fail");
         });
     }
-    function Q(e) {
+    function te(e) {
       o("WAWebAeaRefresh")
         .refreshAeaAccount(
           e,
@@ -487,8 +570,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              C ||
-                (C = babelHelpers.taggedTemplateLiteralLoose([
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] refresh after gossip failed unexpectedly",
                 ])),
             )
@@ -496,8 +579,8 @@ __d(
             .sendLogs("aea-gossip-refresh-fail");
         });
     }
-    var X = new Set();
-    function Y(e, t) {
+    var ne = new Set();
+    function re(e, t) {
       o("WAWebEventsWaitForOfflineDeliveryEnd")
         .waitForOfflineDeliveryEnd()
         .then(async function () {
@@ -508,8 +591,8 @@ __d(
           if (r !== t)
             return (
               o("WALogger").LOG(
-                b ||
-                  (b = babelHelpers.taggedTemplateLiteralLoose([
+                R ||
+                  (R = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] WASS gossip account=",
                     " action=ignore reason=rotation_resolved",
                   ])),
@@ -518,9 +601,9 @@ __d(
               null
             );
           var a = e.toString() + ":" + t,
-            i = o("WAWebAeaRollout").isAeaEnforcementEnabled() && !X.has(a);
+            i = o("WAWebAeaRollout").isAeaEnforcementEnabled() && !ne.has(a);
           return (
-            i && X.add(a),
+            i && ne.add(a),
             o("WAWebAeaRefresh").refreshAeaAccount(
               e,
               o("WAWebWamEnumPrekeysFetchContext").PREKEYS_FETCH_CONTEXT
@@ -532,8 +615,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              L ||
+                (L = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] refresh after key rotation failed unexpectedly",
                 ])),
             )
@@ -541,7 +624,7 @@ __d(
             .sendLogs("aea-gossip-refresh-fail");
         });
     }
-    function J(e) {
+    function oe(e) {
       o("WAWebEventsWaitForOfflineDeliveryEnd")
         .waitForOfflineDeliveryEnd()
         .then(function () {
@@ -550,8 +633,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              S ||
-                (S = babelHelpers.taggedTemplateLiteralLoose([
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] contact sync after gossip failed",
                 ])),
             )
@@ -559,7 +642,7 @@ __d(
             .sendLogs("aea-gossip-contact-sync-fail");
         });
     }
-    async function Z() {
+    async function ae() {
       try {
         (o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("gossip"),
           await o("WAWebSignalProtocolStore")
@@ -568,8 +651,8 @@ __d(
       } catch (e) {
         o("WALogger")
           .WARN(
-            R ||
-              (R = babelHelpers.taggedTemplateLiteralLoose([
+            k ||
+              (k = babelHelpers.taggedTemplateLiteralLoose([
                 "[aea] failed to flush gossiped state",
               ])),
           )
@@ -577,14 +660,14 @@ __d(
           .sendLogs("aea-gossip-flush-fail");
       }
     }
-    async function ee(e, t) {
+    async function ie(e, t) {
       var n = e.toLogString(),
-        r = w(t),
+        r = O(t),
         a = t.associatedPrimaryIdentityKey;
       if (r == null) {
         o("WALogger").LOG(
-          L ||
-            (L = babelHelpers.taggedTemplateLiteralLoose([
+          I ||
+            (I = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=ignore reason=invalid_evidence",
             ])),
@@ -601,8 +684,8 @@ __d(
         !o("WAWebAeaRollout").isAeaEnforcementEnabled()
       ) {
         o("WALogger").LOG(
-          E ||
-            (E = babelHelpers.taggedTemplateLiteralLoose([
+          T ||
+            (T = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=ignore reason=no_identity_key",
             ])),
@@ -612,14 +695,14 @@ __d(
       }
       if (a == null) {
         (o("WALogger").LOG(
-          k ||
-            (k = babelHelpers.taggedTemplateLiteralLoose([
+          D ||
+            (D = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=refresh reason=missing_primary_key",
             ])),
           n,
         ),
-          Q(e));
+          te(e));
         return;
       }
       if (
@@ -627,8 +710,8 @@ __d(
         !o("WAWebAeaAccountState").isAeaNonE2eeAccountState(l.accountState)
       ) {
         (o("WALogger").LOG(
-          I ||
-            (I = babelHelpers.taggedTemplateLiteralLoose([
+          x ||
+            (x = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=refresh reason=no_established_non_e2ee_state stored_state=",
               "",
@@ -636,7 +719,7 @@ __d(
           n,
           l.accountState,
         ),
-          Q(e));
+          te(e));
         return;
       }
       var s = l.identityKey;
@@ -644,20 +727,20 @@ __d(
         s !== o("WAWebAeaAccountStateStore").toAeaIdentityKey(new Uint8Array(a))
       ) {
         (o("WALogger").LOG(
-          T ||
-            (T = babelHelpers.taggedTemplateLiteralLoose([
+          $ ||
+            ($ = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=refresh reason=primary_key_changed",
             ])),
           n,
         ),
-          Y(e, s));
+          re(e, s));
         return;
       }
       if (l.accountState !== r) {
         (o("WALogger").LOG(
-          D ||
-            (D = babelHelpers.taggedTemplateLiteralLoose([
+          P ||
+            (P = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] WASS gossip account=",
               " action=refresh reason=state_conflict stored_state=",
               " claimed_state=",
@@ -668,12 +751,12 @@ __d(
           r,
         ),
           o("WAWebAeaTelemetry").reportAeaGossipMismatch(l.accountState, r),
-          Q(e));
+          te(e));
         return;
       }
       o("WALogger").LOG(
-        x ||
-          (x = babelHelpers.taggedTemplateLiteralLoose([
+        N ||
+          (N = babelHelpers.taggedTemplateLiteralLoose([
             "[aea] WASS gossip account=",
             " action=unchanged state=",
             "",
@@ -682,7 +765,7 @@ __d(
         r,
       );
     }
-    ((l.monitorAeaMessageGossip = P), (l.shouldDropAeaWassMessage = N));
+    ((l.monitorAeaMessageGossip = w), (l.shouldDropAeaWassMessage = A));
   },
   98,
 );

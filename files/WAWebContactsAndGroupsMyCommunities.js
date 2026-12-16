@@ -8,6 +8,7 @@ __d(
     "WAWebCommunityAnnouncementGroupUtils",
     "WAWebContactsAndGroupsGroupsTableRows",
     "WAWebContactsAndGroupsMyGroups",
+    "WAWebContactsAndGroupsTypoSearch",
     "WAWebFrontendChatGetters",
     "WAWebGroupMetadataTypeUtils",
     "WAWebGroupType",
@@ -67,15 +68,19 @@ __d(
       );
     }
     function c(e, t, n, r) {
-      var a = o("WAWebContactsAndGroupsMyGroups").createGroupSearch(n);
-      return e
-        .filter(function (e) {
-          return (
-            (t === "all" ||
-              o("WAWebContactsAndGroupsGroupsTableRows").isGroupAdmin(e)) &&
-            a(e)
-          );
-        })
+      return o("WAWebContactsAndGroupsTypoSearch")
+        .filterWithTypoFallback(
+          e,
+          n,
+          function (e) {
+            return (
+              t === "all" ||
+              o("WAWebContactsAndGroupsGroupsTableRows").isGroupAdmin(e)
+            );
+          },
+          o("WAWebContactsAndGroupsMyGroups").createGroupSearch(n),
+          o("WAWebContactsAndGroupsTypoSearch").matchesCommunityWithTypos,
+        )
         .sort(d(r));
     }
     function d(t) {

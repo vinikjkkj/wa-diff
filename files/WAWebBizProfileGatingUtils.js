@@ -30,17 +30,22 @@ __d(
       );
     }
     function d() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "wa_web_biz_profile_force_refetch_after_save",
+      );
+    }
+    function m() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue("wa_web_biz_profile_preload")
       );
     }
-    function m() {
+    function p() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_abprop_business_profile_refresh_linked_accounts_killswitch",
       );
     }
-    function p() {
+    function _() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -48,10 +53,10 @@ __d(
         )
       );
     }
-    function _() {
+    function f() {
       return o("WAWebABProps").getABPropConfigValue("smb_catkit_query_version");
     }
-    function f() {
+    function g() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_biz_profile_google_integration_enabled",
       );
@@ -60,11 +65,12 @@ __d(
       (l.businessProfileRefreshEnabled = s),
       (l.businessProfileRefreshV2Enabled = u),
       (l.bizProfileGraphQLMigrationEnabled = c),
-      (l.isBizProfilePreloadEnabled = d),
-      (l.bizLinkedAccountsEnabled = m),
-      (l.isUseLinkedPageForAdsSettingEnabled = p),
-      (l.getCatkitVersion = _),
-      (l.isGoogleProfileIntegrationEnabled = f));
+      (l.bizProfileForceRefetchAfterSaveEnabled = d),
+      (l.isBizProfilePreloadEnabled = m),
+      (l.bizLinkedAccountsEnabled = p),
+      (l.isUseLinkedPageForAdsSettingEnabled = _),
+      (l.getCatkitVersion = f),
+      (l.isGoogleProfileIntegrationEnabled = g));
   },
   98,
 );

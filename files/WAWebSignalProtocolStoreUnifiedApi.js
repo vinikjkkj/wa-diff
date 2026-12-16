@@ -792,6 +792,76 @@ __d(
               l.release();
             }
           }),
+          (n.recordAccountStatesWithoutSessionWrite = async function (t, n) {
+            var e = this,
+              r = n.cacheIfNotStored,
+              a = n.joinPendingMissingRow,
+              i = a === void 0 ? !1 : a,
+              l = await this.$1.Mutex.identity.acquire();
+            try {
+              await this.$13(
+                t.map(function (e) {
+                  return e.identifier;
+                }),
+              );
+              var s = t.map(function (t) {
+                  return e.$27(
+                    t.identifier,
+                    t.identityKey,
+                    t.expectedState,
+                    t.nextState,
+                  );
+                }),
+                u =
+                  this.$2 === y.Persist
+                    ? await o(
+                        "WAWebSignalStoreApi",
+                      ).waSignalStore.writeAccountEncryptionStates(
+                        t.filter(function (e, t) {
+                          return s[t] != null;
+                        }),
+                      )
+                    : [],
+                c = 0;
+              return t.map(function (t, n) {
+                var o,
+                  a = s[n];
+                return a == null
+                  ? { result: "stale", changed: !1 }
+                  : {
+                      result: e.$29(t, a, u[c++], r, i),
+                      changed:
+                        ((o = a.accountEncryptionState) != null ? o : null) !==
+                        t.nextState,
+                    };
+              });
+            } finally {
+              l.release();
+            }
+          }),
+          (n.$29 = function (t, n, r, o, a) {
+            var e = t.identifier,
+              i = t.identityKey,
+              l = t.nextState;
+            if (r === "stored") return (this.$28(e, i, l), "persisted");
+            var s =
+              r === "not_stored" &&
+              a &&
+              this.$1.Dirty.identity.has(e) &&
+              this.$1.IdentityStore.get(e) === n;
+            return r != null && !s
+              ? r === "not_stored"
+                ? "not_stored"
+                : "conflict"
+              : o
+                ? (this.$1.IdentityStore.set(
+                    e,
+                    babelHelpers.extends({}, n, { accountEncryptionState: l }),
+                  ),
+                  this.$1.Dirty.identity.add(e),
+                  "cached")
+                : "not_stored";
+          }),
           (n.$27 = function (t, n, r, o) {
             var e,
               a = this.$1.IdentityStore.get(t);
@@ -878,7 +948,7 @@ __d(
               )
               .tags("unified-store");
           }),
-          (n.$29 = async function (t, n, r, a) {
+          (n.$30 = async function (t, n, r, a) {
             var e = this;
             (o("WALogger")
               .LOG(
@@ -919,12 +989,12 @@ __d(
           (n.updateIdentityRangeAfterEncryption = async function (t, n, r, o) {
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              await this.$29(t, n, r, o);
+              await this.$30(t, n, r, o);
             } finally {
               e.release();
             }
           }),
-          (n.$30 = function (t) {
+          (n.$31 = function (t) {
             if (t == null) return Promise.resolve();
             var e = this.$1.SessionStore.get(t);
             return (
@@ -945,7 +1015,7 @@ __d(
           (n.maybeCleanUpUnconvertedSession = async function (t) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              return await this.$30(t);
+              return await this.$31(t);
             } finally {
               e.release();
             }

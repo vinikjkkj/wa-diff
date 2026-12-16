@@ -31,56 +31,34 @@ __d(
       EventDetails: 4,
       RsvpConfirmation: 8,
     });
-    function p(e) {
-      var t = Number(e),
-        n = o("WAWebABProps").getABPropConfigValue(
-          "enable_events_v2_add_to_calendar",
-        );
-      return Math.floor(n / t) % 2 === 1;
-    }
-    var _ = n("$InternalEnum")({
-      EventsList: 1,
-      IndividualChatAttachmentTray: 2,
-      GroupChatAttachmentTray: 4,
-      NewChat: 8,
-      IndividualChatDateDetector: 16,
-      GroupChatDateDetector: 32,
-    });
-    function f(e) {
-      var t = Number(e),
-        n = o("WAWebABProps").getABPropConfigValue(
-          "enable_events_v2_entry_points_creation",
-        );
-      return Math.floor(n / t) % 2 === 1;
-    }
-    function g() {
+    function p() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "events_v2_enable_notifications",
         ) === !0
       );
     }
-    function h() {
+    function _() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "enable_events_v2_on_companion",
         ) === !0
       );
     }
-    function y() {
+    function f() {
       return (
-        h() &&
+        _() &&
         o("WAWebVoipGatingUtils").isCallingEnabled() &&
         !o("WAWebVoipGatingUtils").isUnsupportedBrowserForWebCalling()
       );
     }
-    var C = new Set();
-    function b(t) {
-      var n = h();
+    var g = new Set();
+    function h(t) {
+      var n = _();
       return (
         !n &&
-          !C.has(t) &&
-          (C.add(t),
+          !g.has(t) &&
+          (g.add(t),
           o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -92,21 +70,18 @@ __d(
         n
       );
     }
-    function v() {
+    function y() {
       return !o("WAWebWorkFeature").isWork();
     }
     ((l.SharableEventInviteReceivingVersion = s),
       (l.isSharableEventInviteReceiveEnabled = c),
       (l.shouldRenderSharableEventInviteBubble = d),
       (l.SharableEventAddToCalendarEntryPoint = m),
-      (l.isSharableEventAddToCalendarEnabled = p),
-      (l.SharableEventCreationEntryPoint = _),
-      (l.isSharableEventCreationEnabled = f),
-      (l.isSharableEventNotificationsEnabled = g),
-      (l.isEventsV2OnCompanionEnabled = h),
-      (l.canScheduleSharableEventCallsInBrowser = y),
-      (l.isEventsV2OnCompanionEnabledForAction = b),
-      (l.showsSharableEventEncryptionNote = v));
+      (l.isSharableEventNotificationsEnabled = p),
+      (l.isEventsV2OnCompanionEnabled = _),
+      (l.canScheduleSharableEventCallsInBrowser = f),
+      (l.isEventsV2OnCompanionEnabledForAction = h),
+      (l.showsSharableEventEncryptionNote = y));
   },
   98,
 );
