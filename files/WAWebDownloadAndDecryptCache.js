@@ -38,22 +38,18 @@ __d(
           var i = await o("WAWebMediaStore").LruMediaStore.getName();
           try {
             t.addPoint("lru_cache_read_start");
-            var l = await o("WAWebMediaStore").LruMediaStore.get(u(a));
+            var l = await o("WAWebMediaStore").LruMediaStore.get(u(a)),
+              s = d(l);
             return (
               t.addPoint(
                 "lru_cache_read_end",
                 babelHelpers.extends(
                   {},
                   l == null ? {} : { int: { byteLength: l.byteLength } },
-                  {
-                    string: {
-                      lruCacheBackend: i,
-                      lruCacheReadResult: l != null ? "hit" : "miss",
-                    },
-                  },
+                  { string: { lruCacheBackend: i, lruCacheReadResult: s } },
                 ),
               ),
-              l
+              s === "hit" ? l : null
             );
           } catch (n) {
             return (
@@ -117,6 +113,9 @@ __d(
         t
       );
     })();
+    function d(e) {
+      return e == null ? "miss" : e.byteLength === 0 ? "empty" : "hit";
+    }
     ((l.getLRUStoreKey = u), (l.DownloadAndDecryptCache = c));
   },
   98,

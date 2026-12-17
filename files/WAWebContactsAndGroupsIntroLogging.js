@@ -1,19 +1,21 @@
 __d(
   "WAWebContactsAndGroupsIntroLogging",
-  ["WAWebContactsAndGroupsLogging"],
+  ["WATimeUtils", "WAWebContactsAndGroupsLogging"],
   function (t, n, r, o, a, i, l) {
     function e() {
-      var e = o("WAWebContactsAndGroupsLogging").getPeopleVisitContext();
+      var e = o("WAWebContactsAndGroupsLogging").getPeopleVisitContext(),
+        t = o("WATimeUtils").monotonicTime();
       return (
         o("WAWebContactsAndGroupsLogging").logPeopleImpression(
           "intro",
           "dialog",
         ),
-        function (t) {
-          return o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
-            t === "continue"
-              ? { action: "continue", surface: "intro" }
-              : { action: "close", surface: "intro", target: t },
+        function (n) {
+          var r = o("WATimeUtils").monotonicTimeSince(t);
+          o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
+            n === "continue"
+              ? { action: "continue", durationMs: r, surface: "intro" }
+              : { action: "close", durationMs: r, surface: "intro", target: n },
             e,
           );
         }

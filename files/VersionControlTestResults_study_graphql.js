@@ -252,36 +252,36 @@ __d(
                                 to: "NULL",
                               },
                               {
-                                alias: null,
-                                args: null,
-                                concreteType: "AdTargetingSentence",
-                                kind: "LinkedField",
-                                name: "targeting_sentences",
-                                plural: !0,
-                                selections: [
-                                  {
-                                    alias: null,
-                                    args: null,
-                                    kind: "ScalarField",
-                                    name: "category_string",
-                                    storageKey: null,
-                                  },
-                                  {
-                                    alias: null,
-                                    args: null,
-                                    kind: "ScalarField",
-                                    name: "meta",
-                                    storageKey: null,
-                                  },
-                                  {
-                                    alias: null,
-                                    args: null,
-                                    kind: "ScalarField",
-                                    name: "values",
-                                    storageKey: null,
-                                  },
-                                ],
-                                storageKey: null,
+                                fragment: {
+                                  kind: "InlineFragment",
+                                  selections: [
+                                    {
+                                      args: null,
+                                      kind: "FragmentSpread",
+                                      name: "VersionControlApplyResultsModal_campaign",
+                                    },
+                                  ],
+                                  type: "AdCampaign",
+                                  abstractKey: null,
+                                },
+                                kind: "AliasedInlineFragmentSpread",
+                                name: "applyResultsCampaign",
+                              },
+                              {
+                                fragment: {
+                                  kind: "InlineFragment",
+                                  selections: [
+                                    {
+                                      args: null,
+                                      kind: "FragmentSpread",
+                                      name: "VersionControlApplyPreviewModal_campaign",
+                                    },
+                                  ],
+                                  type: "AdCampaign",
+                                  abstractKey: null,
+                                },
+                                kind: "AliasedInlineFragmentSpread",
+                                name: "applyPreviewCampaign",
                               },
                             ],
                             type: "AdCampaign",

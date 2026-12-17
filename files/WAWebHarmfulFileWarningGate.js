@@ -4,6 +4,7 @@ __d(
     "JSResourceForInteraction",
     "WAAbortError",
     "WAWebActiveIntegrityHoldout",
+    "WAWebFbtCommon",
     "WAWebL10N",
     "WAWebMediaTypes",
     "WAWebSuspiciousContent",
@@ -11,14 +12,21 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     async function e(e) {
+      var t;
       if (s(e)) {
-        var t = await r("JSResourceForInteraction")(
+        var n = await r("JSResourceForInteraction")(
             "WAWebOpenHarmfulFileWarning",
           )
             .__setRef("WAWebHarmfulFileWarningGate")
             .load(),
-          n = t.openHarmfulFileWarning;
-        if (!(await n())) throw new (o("WAAbortError").AbortError)();
+          a = n.openHarmfulFileWarning;
+        if (
+          !(await a(
+            (t = e.author) != null ? t : e.from,
+            r("WAWebFbtCommon")("Continue"),
+          ))
+        )
+          throw new (o("WAAbortError").AbortError)();
         d(e);
       }
     }

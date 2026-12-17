@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebContactsAndGroupsLastSeen",
+    "WAWebL10N",
     "WAWebNux",
     "WAWebNuxSync",
     "WAWebUserPrefsNuxPreferences",
@@ -14,19 +15,20 @@ __d(
     var e,
       s,
       u = "WAContactsAndGroupsIntroSeen",
-      c = !1;
-    function d() {
-      if (!_()) return !1;
+      c = !1,
+      d = new Set(["ur_PK"]);
+    function m() {
+      if (!f()) return !1;
       var e = o("WAWebUserPrefsNuxPreferences").nuxExistsInNuxSync(
         o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO,
       );
-      e || p();
+      e || _();
       var t = r("WAWebUserPrefsStore").getUser(u) === !0;
       return (
         r("WAWebUserPrefsStore").setUser(u, !0),
-        t || e
+        t || e || d.has(r("WAWebL10N").getLocale())
           ? !1
-          : m(
+          : p(
               o(
                 "WAWebContactsAndGroupsLastSeen",
               ).getContactsAndGroupsLastSeenBeforeThisVisit() > 0,
@@ -34,10 +36,10 @@ __d(
             )
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       return t || !e;
     }
-    function p() {
+    function _() {
       r("WAWebNuxSync")
         .acknowledgeNux(o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO)
         .catch(function (t) {
@@ -51,7 +53,7 @@ __d(
             .catching(r("getErrorSafe")(t));
         });
     }
-    function _() {
+    function f() {
       try {
         return r("justknobx")._("9174");
       } catch (e) {
@@ -68,8 +70,8 @@ __d(
         );
       }
     }
-    ((l.takeContactsAndGroupsIntroTurn = d),
-      (l.shouldShowContactsAndGroupsIntro = m));
+    ((l.takeContactsAndGroupsIntroTurn = m),
+      (l.shouldShowContactsAndGroupsIntro = p));
   },
   98,
 );

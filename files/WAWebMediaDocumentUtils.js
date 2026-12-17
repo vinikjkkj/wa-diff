@@ -2,6 +2,7 @@ __d(
   "WAWebMediaDocumentUtils",
   [
     "fbt",
+    "JSResourceForInteraction",
     "WAAbortError",
     "WALogger",
     "WAWebActiveIntegrityHoldout",
@@ -13,13 +14,11 @@ __d(
     "WAWebFilenameManager",
     "WAWebFrontendMsgGetters",
     "WAWebHarmfulFileWarningGate",
-    "WAWebHarmfulFileWarningModal.react",
     "WAWebHtmlViewerGatingUtils",
     "WAWebMediaCleanFileName",
     "WAWebMediaDataGetters",
     "WAWebMediaStore",
     "WAWebMediaTypes",
-    "WAWebModalManager",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
     "WAWebNoop",
@@ -477,7 +476,7 @@ __d(
                     "WAWebHarmfulFileWarningGate",
                   ).markUserAcceptedHarmfulFileWarning(a);
               else {
-                var u = await K();
+                var u = await K(a);
                 if (!u) return;
                 o(
                   "WAWebHarmfulFileWarningGate",
@@ -759,22 +758,15 @@ __d(
         ? { onClick: null }
         : { onClick: i, title: l };
     }
-    function K() {
-      return new Promise(function (e) {
-        o("WAWebModalManager").ModalManager.open(
-          N.jsx(r("WAWebHarmfulFileWarningModal.react"), {
-            learnMoreUrl: o(
-              "WAWebHarmfulFileWarningGate",
-            ).getHarmfulFileLearnMoreUrl(),
-            onCancel: function () {
-              (o("WAWebModalManager").closeModalManager(), e(!1));
-            },
-            onOpen: function () {
-              (o("WAWebModalManager").closeModalManager(), e(!0));
-            },
-          }),
-        );
-      });
+    function K(e) {
+      return r("JSResourceForInteraction")("WAWebOpenHarmfulFileWarning")
+        .__setRef("WAWebMediaDocumentUtils")
+        .load()
+        .then(function (t) {
+          var n,
+            r = t.openHarmfulFileWarning;
+          return r((n = e.author) != null ? n : e.from);
+        });
     }
     ((l.displayDownloadingToast = W),
       (l.displayFileOpeningToast = q),

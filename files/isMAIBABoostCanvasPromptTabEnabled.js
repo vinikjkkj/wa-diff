@@ -1,14 +1,13 @@
 __d(
   "isMAIBABoostCanvasPromptTabEnabled",
-  ["gkx", "isMAIBAMBSShellRoute"],
+  ["isMAIBAMBSShellRoute", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
       return (
         e === "boost" &&
         r("isMAIBAMBSShellRoute")() &&
-        r("gkx")("20727") &&
-        r("gkx")("14762")
+        r("qex")._("2522") === !0
       );
     }
     l.default = e;

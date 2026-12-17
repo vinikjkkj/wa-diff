@@ -1,41 +1,26 @@
 __d(
   "WAWebPrewarmKaleidoscopeClassify",
-  [
-    "WAWebABPropsCache",
-    "WAWebCommsGating",
-    "WAWebMediaWorkerProxy",
-    "WAWebSocketConstants",
-    "WAWebSocketModel",
-    "justknobx",
-  ],
+  ["WAWebMediaWorkerPrewarm", "WAWebMediaWorkerProxy", "WAWebPageLoadLogging"],
   function (t, n, r, o, a, i, l) {
     function e() {
-      if (
-        !s() ||
-        o("WAWebSocketModel").Socket.state ===
-          o("WAWebSocketConstants").SOCKET_STATE.CONNECTED
-      ) {
-        o("WAWebMediaWorkerProxy").prewarmMediaWasmWorker(
-          "kaleidoscopeClassify",
-        );
+      if (o("WAWebMediaWorkerPrewarm").shouldSkipMediaWorkerPrewarm()) {
+        s();
         return;
       }
-      var e = function () {
-        o("WAWebSocketModel").Socket.state ===
-          o("WAWebSocketConstants").SOCKET_STATE.CONNECTED &&
-          (o("WAWebSocketModel").Socket.off("change:state", e),
-          o("WAWebMediaWorkerProxy").prewarmMediaWasmWorker(
-            "kaleidoscopeClassify",
-          ));
-      };
-      o("WAWebSocketModel").Socket.on("change:state", e);
+      (o("WAWebPageLoadLogging").addPageLoadQplAnnotation({
+        media_worker_start: "boot",
+      }),
+        o("WAWebMediaWorkerProxy").prewarmMediaWasmWorker(
+          "kaleidoscopeClassify",
+        ));
     }
     function s() {
-      return (
-        r("justknobx")._("1018") &&
-        o("WAWebABPropsCache").isABPropConfigsReady() &&
-        o("WAWebCommsGating").isCommsInWorker()
-      );
+      var e = o("WAWebMediaWorkerProxy").onMediaWorkerUse(function () {
+        (e(),
+          o("WAWebPageLoadLogging").addPageLoadQplAnnotation({
+            media_worker_start: "first_media",
+          }));
+      });
     }
     l.default = e;
   },

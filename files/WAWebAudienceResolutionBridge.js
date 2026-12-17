@@ -6,8 +6,10 @@ __d(
     "WADeepEquals",
     "WAJids",
     "WALongInt",
+    "WAWeb-dexie",
     "WAWebAudienceExpressionTypes",
     "WAWebBizBroadcastProListUtils",
+    "WAWebLidAwareContactsDB",
     "WAWebModelStorageUtils",
     "WAWebProtobufSyncAction.pb",
     "WAWebSchemaBroadcastMetadata",
@@ -21,6 +23,7 @@ __d(
     "WAWebUserUtils",
     "WAWebWidFactory",
     "decodeProtobuf",
+    "shallowArrayEqual",
     "tryParseJSONMixed",
   ],
   function (t, n, r, o, a, i, l) {
@@ -51,9 +54,10 @@ __d(
       c = 7,
       d = 4 * 1024 * 1024,
       m = 200,
-      p = 2e4;
-    async function _(e, t) {
-      if (!v(e, t)) return null;
+      p = 4096,
+      _ = 2e4;
+    async function f(e, t) {
+      if (!N(e, t)) return null;
       var n = o("WAWebSyncdActionUtils").buildIndex(
           o("WAWebSyncdConst").Actions.BusinessBroadcastList,
           [e],
@@ -80,18 +84,18 @@ __d(
         s = r[3];
       if (
         (a == null ? void 0 : a.id) !== e ||
-        !S(i, e, t) ||
+        !M(i, e, t) ||
         s.length !== 0 ||
         l == null ||
         l.index !== n
       )
         return null;
-      var u = A(l);
-      return u == null ? null : F(u, t);
+      var u = K(l);
+      return u == null ? null : Q(u, t);
     }
-    async function f(e, t, n) {
-      var r = g(e);
-      if (r == null || !v(e, t)) return !1;
+    async function g(e, t, n) {
+      var r = T(e);
+      if (r == null || !N(e, t)) return !1;
       var a = o("WAWebSyncdActionUtils").buildIndex(
           o("WAWebSyncdConst").Actions.BusinessBroadcastList,
           [e],
@@ -103,8 +107,8 @@ __d(
             function () {
               return Promise.all([
                 o("WAWebSchemaChat").getChatTable().get(e),
-                b(),
-                C(),
+                P(),
+                $(),
               ]);
             },
             "isCurrentCoreInboxListLink",
@@ -123,13 +127,13 @@ __d(
         (l == null ? void 0 : l.id) !== e ||
         s == null ||
         c == null ||
-        !S(s.audiences.get(a), e, t)
+        !M(s.audiences.get(a), e, t)
       )
         return !1;
       for (var d of s.audiences.values())
-        if (d.id !== e && !h(d, t, r)) return !1;
-      var m = A(c),
-        p = m == null ? null : F(m, t);
+        if (d.id !== e && !D(d, t, r)) return !1;
+      var m = K(c),
+        p = m == null ? null : Q(m, t);
       return (
         p != null &&
         p.originalRuleJson === n.originalRuleJson &&
@@ -139,14 +143,189 @@ __d(
         })
       );
     }
-    function g(e) {
+    async function h(e, t) {
+      var n = r("WAWeb-dexie").currentTransaction;
+      return (
+        n != null &&
+        typeof n == "object" &&
+        y(n) &&
+        T(e) != null &&
+        j(t) &&
+        (await C(e, t))
+      );
+    }
+    function y(e) {
+      var t = e.active,
+        n = e.db,
+        a = e.mode,
+        i = e.storeNames,
+        l = t === !0 && a === "readwrite",
+        s =
+          n instanceof r("WAWeb-dexie") &&
+          n.name === o("WAWebModelStorageUtils").DATABASE_NAME;
+      return (
+        l &&
+        s &&
+        Array.isArray(i) &&
+        i.includes("chat") &&
+        i.includes("contact") &&
+        i.includes("broadcast-metadata") &&
+        i.includes("sync-actions") &&
+        i.includes("pending-mutations")
+      );
+    }
+    async function C(e, t) {
+      var n = await Promise.all([
+          o("WAWebSchemaChat").getChatTable().get(e),
+          r("WAWebLidAwareContactsDB").get(e),
+          P("creation"),
+          b(),
+        ]),
+        a = n[0],
+        i = n[1],
+        l = n[2],
+        s = n[3];
+      return (
+        a == null &&
+        i == null &&
+        l != null &&
+        s.complete &&
+        s.listCount === l.synced.length &&
+        l.synced.length === l.audiences.size &&
+        (await v(e, t, l, s))
+      );
+    }
+    async function b() {
+      var e = o("WAWebSchemaSyncActions").getSyncActionsTable(),
+        t = o("WAWebSchemaPendingMutations").getPendingMutationsTable(),
+        n = p + 1,
+        r = o("WAWebSyncdConst").Actions.BusinessBroadcastList,
+        a = await Promise.all([
+          e.equalsPrimaryKeys(["action"], r, { limit: m + 1 }),
+          t.equalsPrimaryKeys(["action"], r, { limit: 1 }),
+          e.count(),
+          e.allKeys({ limit: n, returnKeyType: "primary_key" }),
+          t.count(),
+          t.allKeys({ index: ["index"], limit: n, returnKeyType: "keys" }),
+        ]),
+        i = a[0],
+        l = a[1],
+        s = a[2],
+        u = a[3],
+        c = a[4],
+        d = a[5],
+        _ =
+          l.length === 0 &&
+          s <= p &&
+          u.length === s &&
+          c <= p &&
+          d.length === c;
+      return { complete: _, keys: u, listCount: i.length, pendingKeys: d };
+    }
+    async function v(e, t, n, r) {
+      var a = r.keys,
+        i = r.pendingKeys,
+        l = new Set(a),
+        s = [];
+      for (var u of n.synced) {
+        var c = n.audiences.get(u.index);
+        if (c == null || c.id === e || !l.delete(u.index) || !R(c, u, t))
+          return !1;
+        s.push(c.id);
+      }
+      return (
+        Array.from(l).concat(i).every(S) &&
+        (await o("WAWebSchemaChat").getChatTable().anyOfPrimaryKeys(["id"], s))
+          .length === s.length
+      );
+    }
+    function S(e) {
+      var t = r("tryParseJSONMixed")(e);
+      return (
+        Array.isArray(t) &&
+        typeof t[0] == "string" &&
+        t[0].length > 0 &&
+        t[0].trim() === t[0] &&
+        t[0] !== String(o("WAWebSyncdConst").Actions.BusinessBroadcastList)
+      );
+    }
+    function R(e, t, n) {
+      if (
+        e.audienceExpression.type ===
+        o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT
+      )
+        return F(t, e, n);
+      var r = K(t),
+        a = r == null ? void 0 : r.audienceExpression;
+      return (
+        T(e.id) != null &&
+        r != null &&
+        a != null &&
+        L(r, e) &&
+        E(e, r, n) &&
+        k(a, e.audienceExpression)
+      );
+    }
+    function L(e, t) {
+      var n,
+        r = e.participants,
+        o = r.length === 0 || X(r) != null;
+      return (
+        o &&
+        e.deleted !== !0 &&
+        e.$$unknownFieldCount === 0 &&
+        (((n = e.customAudienceFbid) == null ? void 0 : n.trim()) || void 0) ===
+          t.customAudienceFbid
+      );
+    }
+    function E(e, t, n) {
+      var a = o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(
+        e.audienceExpression,
+      );
+      return (
+        Array.isArray(a) &&
+        !a.includes(n) &&
+        Array.isArray(e.labels) &&
+        r("shallowArrayEqual")(e.labels, a) &&
+        (t.labelIds.length === 0 || r("shallowArrayEqual")(t.labelIds, a))
+      );
+    }
+    function k(e, t) {
+      var n = r("tryParseJSONMixed")(e),
+        a = o("WAWebAudienceExpressionTypes").parseAudienceExpressionJson(e);
+      return (
+        I(t) &&
+        a != null &&
+        I(a) &&
+        V(e, n) &&
+        (o("WADeepEquals").deepEqual(n, t) ||
+          o("WADeepEquals").deepEqual(
+            n,
+            babelHelpers.extends({}, t, { excludedJids: [] }),
+          ))
+      );
+    }
+    function I(e) {
+      var t = o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(e);
+      return (
+        Array.isArray(t) &&
+        t.length > 0 &&
+        t.every(j) &&
+        new Set(t).size === t.length &&
+        o("WADeepEquals").deepEqual(
+          e,
+          o("WAWebAudienceExpressionTypes").createLabelPredicateExpression(t),
+        )
+      );
+    }
+    function T(e) {
       var t = Number(e.split("@")[0]);
       return o("WAJids").validateBroadcastJid(e) != null &&
         Number.isSafeInteger(t)
         ? t
         : null;
     }
-    function h(e, t, n) {
+    function D(e, t, n) {
       if (
         o("WAWebBizBroadcastProListUtils").isBizBroadcastProList(
           e.customAudienceFbid,
@@ -157,19 +336,19 @@ __d(
         e.audienceExpression,
       );
       if (!Array.isArray(r) || !Array.isArray(e.labels)) return !1;
-      if (!R(e.audienceExpression, t))
+      if (!w(e.audienceExpression, t))
         return r.includes(t) && new Set(r).size !== r.length
           ? !1
           : e.labels.length !== 1 || e.labels[0] !== t;
-      var a = g(e.id);
-      return a != null && a < n && L(e.labels, t);
+      var a = T(e.id);
+      return a != null && a < n && A(e.labels, t);
     }
-    function y() {
+    function x() {
       return o("WAWebSyncdActionUtils")
         .buildIndex(o("WAWebSyncdConst").Actions.BusinessBroadcastList, [])
         .slice(0, -1);
     }
-    async function C() {
+    async function $() {
       var e = o("WAWebSchemaPendingMutations").getPendingMutationsTable(),
         t = await Promise.all([
           e.equalsPrimaryKeys(
@@ -177,44 +356,45 @@ __d(
             o("WAWebSyncdConst").Actions.BusinessBroadcastList,
             { limit: 1 },
           ),
-          e.startsWithAnyOf(["index"], [y()], { limit: 1 }),
+          e.startsWithAnyOf(["index"], [x()], { limit: 1 }),
         ]),
         n = t[0],
         r = t[1];
       return n.length !== 0 || r.length !== 0;
     }
-    async function b() {
-      var e = o("WAWebSchemaBroadcastMetadata").getBroadcastMetadataTable(),
-        t = o("WAWebSchemaSyncActions").getSyncActionsTable(),
-        n = y(),
-        r = n + "\uFFFF",
-        a = m + 1,
-        i = 0,
+    async function P(e) {
+      e === void 0 && (e = "ownership");
+      var t = o("WAWebSchemaBroadcastMetadata").getBroadcastMetadataTable(),
+        n = o("WAWebSchemaSyncActions").getSyncActionsTable(),
+        r = x(),
+        a = r + "\uFFFF",
+        i = m + 1,
         l = 0,
-        s = await Promise.all([
-          e.count(),
-          e.all({ limit: a }, function (e) {
-            return ((i += e.recipients.length), i > p);
+        s = 0,
+        p = await Promise.all([
+          t.count(),
+          t.all({ limit: i }, function (e) {
+            return ((l += e.recipients.length), l > _);
           }),
-          t.betweenCount(["index"], n, r, { limit: a }),
-          t.between(["index"], n, r, { limit: a }, function (e) {
+          n.betweenCount(["index"], r, a, { limit: i }),
+          n.between(["index"], r, a, { limit: i }, function (e) {
             var t, n;
             return (
-              (l +=
+              (s +=
                 (t = (n = e.binarySyncData) == null ? void 0 : n.byteLength) !=
                 null
                   ? t
                   : d + 1),
-              l > d
+              s > d
             );
           }),
         ]),
-        c = s[0],
-        _ = s[1],
-        f = s[2],
-        g = s[3],
-        h = new Map(
-          _.map(function (e) {
+        f = p[0],
+        g = p[1],
+        h = p[2],
+        y = p[3],
+        C = new Map(
+          g.map(function (e) {
             return [
               o("WAWebSyncdActionUtils").buildIndex(
                 o("WAWebSyncdConst").Actions.BusinessBroadcastList,
@@ -224,26 +404,26 @@ __d(
             ];
           }),
         ),
-        C =
-          c <= m &&
-          c === _.length &&
-          c === h.size &&
-          i <= p &&
-          l <= d &&
+        b =
           f <= m &&
           f === g.length &&
-          g.every(function (e) {
+          f === C.size &&
+          l <= _ &&
+          s <= d &&
+          h <= m &&
+          h === y.length &&
+          y.every(function (t) {
             return (
-              h.has(e.index) &&
-              e.action === o("WAWebSyncdConst").Actions.BusinessBroadcastList &&
-              e.actionState === o("WAWebSyncdConst").SyncActionState.Success &&
-              e.collection === o("WAWebSyncdConst").CollectionName.Regular &&
-              e.version === u
+              C.has(t.index) &&
+              t.action === o("WAWebSyncdConst").Actions.BusinessBroadcastList &&
+              t.actionState === o("WAWebSyncdConst").SyncActionState.Success &&
+              t.collection === o("WAWebSyncdConst").CollectionName.Regular &&
+              (t.version === u || (e === "creation" && t.version === c))
             );
           });
-      return C ? { audiences: h, synced: g } : null;
+      return b ? { audiences: C, synced: y } : null;
     }
-    function v(e, t) {
+    function N(e, t) {
       return (
         o("WAJids").validateBroadcastJid(e) != null &&
         String(e) !== "status@broadcast" &&
@@ -252,31 +432,31 @@ __d(
         t.trim() === t
       );
     }
-    function S(e, t, n) {
+    function M(e, t, n) {
       return (
         e != null &&
         e.id === t &&
         !o("WAWebBizBroadcastProListUtils").isBizBroadcastProList(
           e.customAudienceFbid,
         ) &&
-        R(e.audienceExpression, n) &&
-        L(e.labels, n)
+        w(e.audienceExpression, n) &&
+        A(e.labels, n)
       );
     }
-    function R(e, t) {
+    function w(e, t) {
       if (e == null) return !1;
       var n = o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(e);
       return Array.isArray(n) && n.length === 1 && n[0] === t;
     }
-    function L(e, t) {
+    function A(e, t) {
       return e.length === 0 || (e.length === 1 && e[0] === t);
     }
-    function E(e, t, n) {
-      var r = A(e, "explicit"),
+    function F(e, t, n) {
+      var r = K(e, "explicit"),
         a = r == null ? void 0 : r.audienceExpression;
       return (
-        w(n) &&
-        g(t.id) != null &&
+        j(n) &&
+        T(t.id) != null &&
         e.index ===
           o("WAWebSyncdActionUtils").buildIndex(
             o("WAWebSyncdConst").Actions.BusinessBroadcastList,
@@ -284,11 +464,11 @@ __d(
           ) &&
         r != null &&
         a != null &&
-        k(r, t) &&
-        D(a, t, n)
+        O(r, t) &&
+        q(a, t, n)
       );
     }
-    function k(e, t) {
+    function O(e, t) {
       var n;
       return (
         e.deleted !== !0 &&
@@ -297,21 +477,21 @@ __d(
         o("WADeepEquals").deepEqual(t.labels, []) &&
         (((n = e.customAudienceFbid) == null ? void 0 : n.trim()) || void 0) ===
           t.customAudienceFbid &&
-        I(e.participants, t)
+        B(e.participants, t)
       );
     }
-    function I(e, t) {
+    function B(e, t) {
       var n,
         r = t.audienceExpression,
-        a = Array.from((n = O(e)) != null ? n : [], String);
+        a = Array.from((n = X(e)) != null ? n : [], String);
       return (
         r.type === o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT &&
         a.length === e.length &&
-        T(r.userJids, a) &&
-        T(t.recipients, a)
+        W(r.userJids, a) &&
+        W(t.recipients, a)
       );
     }
-    function T(e, t) {
+    function W(e, t) {
       return (
         Array.isArray(e) &&
         e.length === t.length &&
@@ -319,28 +499,28 @@ __d(
         new Set([].concat(t, e)).size === t.length
       );
     }
-    function D(e, t, n) {
+    function q(e, t, n) {
       var a = t.audienceExpression,
         i = r("tryParseJSONMixed")(e);
       return (
         a.type === o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT &&
-        $(e, i) &&
-        x(i, a) &&
-        (P(i, a) || M(i, a, n))
+        V(e, i) &&
+        U(i, a) &&
+        (H(i, a) || z(i, a, n))
       );
     }
-    function x(e, t) {
+    function U(e, t) {
       return (
         e != null &&
         typeof e == "object" &&
         "type" in e &&
         e.type === o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT &&
-        (!("userJids" in e) || T(e.userJids, t.userJids)) &&
+        (!("userJids" in e) || W(e.userJids, t.userJids)) &&
         (!("params" in e) ||
           JSON.stringify(e.params) === JSON.stringify(t.params))
       );
     }
-    function $(e, t) {
+    function V(e, t) {
       var n,
         r =
           (n = e.match(/\"(?:[^\"\\]|\\.)*\"|[^\"\t\n\r ]+/g)) == null
@@ -348,7 +528,7 @@ __d(
             : n.join("");
       return r === JSON.stringify(t);
     }
-    function P(e, t) {
+    function H(e, t) {
       var n = t.userJids,
         r = o("WAWebAudienceExpressionTypes").createExplicitExpression(n);
       return (
@@ -362,14 +542,14 @@ __d(
             o("WADeepEquals").deepEqual(e, {
               type: o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT,
             })) ||
-          N(e, n))
+          G(e, n))
       );
     }
-    function N(e, t) {
+    function G(e, t) {
       var n =
         e != null && typeof e == "object" && "user_jids" in e && e.user_jids;
       return (
-        T(n, t) &&
+        W(n, t) &&
         o("WADeepEquals").deepEqual(e, {
           excludedJids: [],
           type: o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT,
@@ -377,13 +557,13 @@ __d(
         })
       );
     }
-    function M(e, t, n) {
+    function z(e, t, n) {
       var r,
         a = (r = t.params) == null ? void 0 : r.retiredFromLabelID,
         i = { retiredFromLabelID: a };
       return (
         a != null &&
-        w(a) &&
+        j(a) &&
         a !== n &&
         o("WADeepEquals").deepEqual(
           t,
@@ -401,11 +581,11 @@ __d(
         })
       );
     }
-    function w(e) {
+    function j(e) {
       var t = Number(e);
       return t > 0 && Number.isSafeInteger(t) && String(t) === e;
     }
-    function A(t, n) {
+    function K(t, n) {
       n === void 0 && (n = "ownership");
       var r = n === "explicit" && t.version === c;
       if (
@@ -441,7 +621,7 @@ __d(
         ? s
         : null;
     }
-    function F(e, t) {
+    function Q(e, t) {
       var n,
         r,
         a = e.audienceExpression,
@@ -453,15 +633,15 @@ __d(
         null
           ? n
           : 0) > 0 ||
-        !L(e.labelIds, t) ||
+        !A(e.labelIds, t) ||
         a == null ||
-        !R(o("WAWebAudienceExpressionTypes").parseAudienceExpressionJson(a), t)
+        !w(o("WAWebAudienceExpressionTypes").parseAudienceExpressionJson(a), t)
       )
         return null;
-      var l = O(i);
+      var l = X(i);
       return l == null ? null : { originalRuleJson: a, savedRecipientLids: l };
     }
-    function O(e) {
+    function X(e) {
       var t = o("WAWebUserUtils").getMeLidUserOrThrow().toString(),
         n = new Set();
       for (var r of e) {
@@ -478,9 +658,10 @@ __d(
           });
     }
     ((l.findLargestLabelId = s),
-      (l.readCoreInboxListLink = _),
-      (l.isCurrentCoreInboxListLink = f),
-      (l.isUnrelatedExplicitBroadcastSet = E));
+      (l.readCoreInboxListLink = f),
+      (l.isCurrentCoreInboxListLink = g),
+      (l.canCreateCoreInboxListLinkInTransaction = h),
+      (l.isUnrelatedExplicitBroadcastSet = F));
   },
   98,
 );

@@ -3,51 +3,58 @@ __d(
   ["WAWebABProps", "cr:36997"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    async function e(e) {
-      return n("cr:36997").calculateFilehashInWorker(e);
-    }
-    async function s(e, t, r) {
-      return n("cr:36997").hmacSha256InWorker(e, t, r);
-    }
-    async function u(e) {
-      return n("cr:36997").transcodeToMp4InWorker(e);
-    }
-    async function c(e) {
-      return n("cr:36997").mp4RepairMuxInWorker(e);
-    }
-    async function d(e) {
-      var t;
-      return n("cr:36997").kaleidoscopeClassifyInWorker(
-        babelHelpers.extends({}, e, {
-          strictJpegScanValidationEnabled: (t =
-            o("WAWebABProps")).getABPropConfigValue(
-            "ks_jpeg_scan_strict_validation_enabled",
-          ),
-          strictOggOpusValidationEnabled: t.getABPropConfigValue(
-            "ks_ogg_opus_strict_validation_enabled",
-          ),
-          strictMp4ValidationEnabled: t.getABPropConfigValue(
-            "ks_mp4_strict_validation_enabled",
-          ),
-          zipArchiveCheckEnabled: t.getABPropConfigValue(
-            "ks_zip_archive_check_enabled",
-          ),
-          allowAv1VideoCodec: t.getABPropConfigValue(
-            "ks_allow_av1_video_codec",
-          ),
-          claimedTypeValidationEnabled: t.getABPropConfigValue(
-            "ks_claimed_type_validation_enabled",
-          ),
-          strictAacAdtsValidationEnabled: t.getABPropConfigValue(
-            "ks_aac_adts_strict_validation_enabled",
-          ),
-          strictHeifValidationEnabled: t.getABPropConfigValue(
-            "ks_heif_strict_validation_enabled",
-          ),
-        }),
+    var e = new Set();
+    async function s(e) {
+      return (
+        y("calculateFilehash"),
+        n("cr:36997").calculateFilehashInWorker(e)
       );
     }
-    function m(e) {
+    async function u(e, t, r) {
+      return (y("hmacSha256"), n("cr:36997").hmacSha256InWorker(e, t, r));
+    }
+    async function c(e) {
+      return (y("transcodeToMp4"), n("cr:36997").transcodeToMp4InWorker(e));
+    }
+    async function d(e) {
+      return (y("mp4RepairMux"), n("cr:36997").mp4RepairMuxInWorker(e));
+    }
+    async function m(e) {
+      var t;
+      return (
+        y("kaleidoscopeClassify"),
+        n("cr:36997").kaleidoscopeClassifyInWorker(
+          babelHelpers.extends({}, e, {
+            strictJpegScanValidationEnabled: (t =
+              o("WAWebABProps")).getABPropConfigValue(
+              "ks_jpeg_scan_strict_validation_enabled",
+            ),
+            strictOggOpusValidationEnabled: t.getABPropConfigValue(
+              "ks_ogg_opus_strict_validation_enabled",
+            ),
+            strictMp4ValidationEnabled: t.getABPropConfigValue(
+              "ks_mp4_strict_validation_enabled",
+            ),
+            zipArchiveCheckEnabled: t.getABPropConfigValue(
+              "ks_zip_archive_check_enabled",
+            ),
+            allowAv1VideoCodec: t.getABPropConfigValue(
+              "ks_allow_av1_video_codec",
+            ),
+            claimedTypeValidationEnabled: t.getABPropConfigValue(
+              "ks_claimed_type_validation_enabled",
+            ),
+            strictAacAdtsValidationEnabled: t.getABPropConfigValue(
+              "ks_aac_adts_strict_validation_enabled",
+            ),
+            strictHeifValidationEnabled: t.getABPropConfigValue(
+              "ks_heif_strict_validation_enabled",
+            ),
+          }),
+        )
+      );
+    }
+    function p(e) {
       if (e == null) return null;
       var t = {};
       return (
@@ -56,7 +63,8 @@ __d(
         t.iptc == null && t.c2pa == null ? null : t
       );
     }
-    async function p(e) {
+    async function _(e) {
+      y("detectAiProvenance");
       var t = await n("cr:36997").detectAiProvenanceInWorker(e),
         r = t.engineErrorCode,
         o = t.mediaFormat,
@@ -65,26 +73,43 @@ __d(
         l = t.transferredBuffer;
       return {
         transferredBuffer: l,
-        provenance: m(a),
+        provenance: p(a),
         engineErrorCode: r,
         mediaFormat: o,
         systemProvenance: i,
       };
     }
-    async function _(e) {
-      return await n("cr:36997").writeMediaMetadataInWorker(e);
+    async function f(e) {
+      return (
+        y("writeMediaMetadata"),
+        await n("cr:36997").writeMediaMetadataInWorker(e)
+      );
     }
-    function f(e) {
+    function g(e) {
       n("cr:36997").prewarmMediaWasmWorker(e);
     }
-    ((l.calculateFilehashInWorker = e),
-      (l.hmacSha256InWorker = s),
-      (l.transcodeToMp4InWorker = u),
-      (l.mp4RepairMuxInWorker = c),
-      (l.kaleidoscopeClassifyInWorker = d),
-      (l.detectAiProvenanceInWorker = p),
-      (l.writeMediaMetadataInWorker = _),
-      (l.prewarmMediaWasmWorker = f));
+    function h(t) {
+      return (
+        e.add(t),
+        function () {
+          e.delete(t);
+        }
+      );
+    }
+    function y(t) {
+      e.forEach(function (e) {
+        return e(t);
+      });
+    }
+    ((l.calculateFilehashInWorker = s),
+      (l.hmacSha256InWorker = u),
+      (l.transcodeToMp4InWorker = c),
+      (l.mp4RepairMuxInWorker = d),
+      (l.kaleidoscopeClassifyInWorker = m),
+      (l.detectAiProvenanceInWorker = _),
+      (l.writeMediaMetadataInWorker = f),
+      (l.prewarmMediaWasmWorker = g),
+      (l.onMediaWorkerUse = h));
   },
   98,
 );

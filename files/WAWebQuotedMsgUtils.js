@@ -25,6 +25,28 @@ __d(
     var e = ["conversation", "starred", "msgInfo"],
       u = { EXPLICIT: 0, AUTO: 1 };
     function c(e) {
+      return (
+        e.type === o("WAWebMsgType").MSG_TYPE.CHAT ||
+        e.type === o("WAWebMsgType").MSG_TYPE.IMAGE ||
+        e.type === o("WAWebMsgType").MSG_TYPE.VIDEO ||
+        e.type === o("WAWebMsgType").MSG_TYPE.PTT ||
+        e.isFromTemplate === !0 ||
+        e.isDynamicReplyButtonsMsg === !0
+      );
+    }
+    function d(e, t) {
+      return e.isFromTemplate &&
+        e.type === o("WAWebMsgType").MSG_TYPE.CHAT &&
+        e.title != null &&
+        e.title !== ""
+        ? "*" + e.title + "*\n" + e.body
+        : r("WAWebFormatMsgText")({
+            msg: e.unsafe(),
+            associatedMessages: t,
+            options: { unformat: !1 },
+          });
+    }
+    function m(e) {
       if (e.type === o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE) {
         var t = e.unsafe(),
           n = o("WAWebForwardedBotMaskedText").getMaskedForwardedBotCopyText(t);
@@ -40,27 +62,27 @@ __d(
       switch (e.type) {
         case o("WAWebMsgType").MSG_TYPE.DOCUMENT:
           return e.isVcardOverMmsDocument
-            ? p(e)
+            ? f(e)
             : r("WAWebFormatMsgText")({ msg: e.unsafe() });
         case o("WAWebMsgType").MSG_TYPE.MULTI_VCARD:
-          return m(e);
-        case o("WAWebMsgType").MSG_TYPE.MUSIC:
-          return d(e);
-        case o("WAWebMsgType").MSG_TYPE.PRODUCT:
           return _(e);
+        case o("WAWebMsgType").MSG_TYPE.MUSIC:
+          return p(e);
+        case o("WAWebMsgType").MSG_TYPE.PRODUCT:
+          return g(e);
         case o("WAWebMsgType").MSG_TYPE.NATIVE_FLOW:
         case o("WAWebMsgType").MSG_TYPE.INTERACTIVE:
           return e.nativeFlowName ===
             r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS ||
             e.nativeFlowName ===
               r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_INFO
-            ? f(e)
+            ? h(e)
             : r("WAWebFormatMsgText")({ msg: e.unsafe() });
         default:
           return r("WAWebFormatMsgText")({ msg: e.unsafe() });
       }
     }
-    function d(e) {
+    function p(e) {
       var t;
       return (t = o("WAWebMusicParsingUtils").getQuotedMusicTitle(
         e.musicData,
@@ -68,13 +90,13 @@ __d(
         ? t
         : r("WAWebFormatMsgText")({ msg: e.unsafe() });
     }
-    function m(e) {
+    function _(e) {
       var t = e.vcardList.length;
       return t > 0
         ? s._(/*BTDS*/ "", [s._plural(t, "count")])
         : s._(/*BTDS*/ "");
     }
-    function p(e) {
+    function f(e) {
       var t;
       if (e.mediaData.parsedVcards) {
         var n = e.mediaData.parsedVcards;
@@ -89,7 +111,7 @@ __d(
         r("fbs")._(/*BTDS*/ "").toString()
       );
     }
-    function _(e) {
+    function g(e) {
       var t = e.currencyCode,
         n = e.description,
         r = e.priceAmount1000,
@@ -123,7 +145,7 @@ __d(
         .filter(Boolean)
         .join("\n");
     }
-    function f(e) {
+    function h(e) {
       var t = o("WAWebOrderDetails").getOrderInfo(e);
       if (t == null) return "";
       var n = t.buttonName;
@@ -175,19 +197,21 @@ __d(
               ])
               .toString();
     }
-    function g(t) {
+    function y(t) {
       return t != null && e.includes(t) ? 58 : 79;
     }
-    function h(e) {
+    function C(e) {
       return o("WAWebMsgCollection").MsgCollection.byThreadId([e]).length;
     }
     ((l.QuotedType = u),
-      (l.formatQuotedMsg = c),
-      (l.formatMultiVcardText = m),
-      (l.formatVcardOverMmsText = p),
-      (l.formatProductText = _),
-      (l.getImageSize = g),
-      (l.getMessagesCountByThreadId = h));
+      (l.quotedMsgShowsFormattedText = c),
+      (l.getQuotedMsgFormattedText = d),
+      (l.formatQuotedMsg = m),
+      (l.formatMultiVcardText = _),
+      (l.formatVcardOverMmsText = f),
+      (l.formatProductText = g),
+      (l.getImageSize = y),
+      (l.getMessagesCountByThreadId = C));
   },
   226,
 );

@@ -4,6 +4,7 @@ __d(
     "MAIBAChainOfThoughtToolActivityEnabled",
     "MAIBARedesignToolActivityEnabled",
     "MAIBASurfacesUtils",
+    "cr:37471",
     "gkx",
     "justknobx",
     "qex",
@@ -52,7 +53,10 @@ __d(
       return r("qex")._("2037") === "maiba_r23_workspace_boost_v1_muse_low_cli";
     }
     function h() {
-      return r("gkx")("25056") || r("qex")._("3082") === !0;
+      var e;
+      return (e = n("cr:37471") == null ? void 0 : n("cr:37471")()) != null
+        ? e
+        : !1;
     }
     function y() {
       return r("gkx")("27140");

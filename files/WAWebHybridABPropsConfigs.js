@@ -603,6 +603,7 @@ __d(
       username_suggestions_enabled: [21984, "bool", !1, !1],
       vid_port_enable_capture_fps_median_filter: [29214, "bool", !1, !1],
       vid_port_frm_buf_mutex_fixes: [22525, "bool", !1, !1],
+      vod_enhancements_pause_when_inactive: [47578, "bool", !1, !1],
       vod_itm_approach: [38384, "int", 1, 1],
       vod_itm_max_short_edge: [38382, "int", 576, 576],
       vod_itm_min_short_edge: [38381, "int", 0, 0],

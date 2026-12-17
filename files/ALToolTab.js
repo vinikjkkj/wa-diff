@@ -315,12 +315,6 @@ __d(
           },
         },
         {
-          tab: "Licensed Music",
-          matcher: function (t) {
-            return t.pathname.includes("/latest/licensed_music");
-          },
-        },
-        {
           tab: "Live Dashboard",
           matcher: function (t) {
             return t.pathname.includes("/latest/streamer_home");

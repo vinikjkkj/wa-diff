@@ -88,8 +88,7 @@ __d(
           })
         : [];
     }
-    ((l.NewsletterSearchIndexUserPrefs = d),
-      (l.queueStoredNewsletterUpdatesForSearch = f));
+    l.queueStoredNewsletterUpdatesForSearch = f;
   },
   98,
 );

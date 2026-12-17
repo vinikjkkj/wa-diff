@@ -33,16 +33,20 @@ __d(
       );
     }
     function p(e) {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, {
-          msg: s._(/*BTDS*/ "", [s._param("maxMb", e, [0])]),
-        }),
-      );
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ "", [s._param("maxMb", e, [0])]),
+      });
     }
     function _() {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-      );
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ ""),
+      });
     }
     function f(e) {
       var t = e.hasAudio,
@@ -119,16 +123,20 @@ __d(
     }
     C.displayName = C.name + " [from " + i.id + "]";
     function b(e) {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, { msg: y(e) }),
-      );
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: y(e),
+      });
     }
     function v(e) {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, {
-          msg: s._(/*BTDS*/ "", [s._plural(e, "number")]),
-        }),
-      );
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ "", [s._plural(e, "number")]),
+      });
     }
     ((l.showUnsupportedFileFormatToast = c),
       (l.showDocumentUploadLimitExceededToast = d),

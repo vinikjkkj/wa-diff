@@ -150,7 +150,12 @@ __d(
             .sendLogs("ask-meta-ai-null-chat");
           return;
         }
-        r.composeQuotedMsg = o("WAWebMsgModelUtils").createMsgSnapshot(n);
+        (o("WAWebPathfinderQuotedMessage").recordPathfinderQuotedMessageAdded(
+          r,
+          t,
+          "ask_meta_ai",
+        ),
+          (r.composeQuotedMsg = o("WAWebMsgModelUtils").createMsgSnapshot(n)));
         var a = t.id.remote,
           i = a.isGroup(),
           l = i

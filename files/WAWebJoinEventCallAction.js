@@ -6,20 +6,16 @@ __d(
     "WALogger",
     "WAWebApiParse",
     "WAWebChatGetters",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebWamEnumLobbyEntryPointType",
+    "WDSToastImperativeHost",
     "getErrorSafe",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
       u,
       c,
-      d,
-      m = d || (d = o("react")),
-      p = 0.01;
-    async function _(t) {
+      d = 0.01;
+    async function m(t) {
       var n,
         a = o("WAWebApiParse").parseCallLink(t.callLink);
       if (a != null) {
@@ -27,29 +23,29 @@ __d(
           l = i.callType,
           s = i.token,
           c = l === "video",
-          d = (n = t.lobbyEntryPoint) != null ? n : f(t.chat),
-          m = await Promise.all([
+          m = (n = t.lobbyEntryPoint) != null ? n : p(t.chat),
+          g = await Promise.all([
             r("JSResourceForInteraction")("WAWebVoipCallBlockedModals")
               .__setRef("WAWebJoinEventCallAction")
               .load()
               .catch(function (e) {
-                return (h(e, "blocked_modals"), null);
+                return (f(e, "blocked_modals"), null);
               }),
             r("JSResourceForInteraction")("WAWebVoipPreviewCallLinkAction")
               .__setRef("WAWebJoinEventCallAction")
               .load()
               .catch(function (e) {
-                return (h(e, "preview_action"), null);
+                return (f(e, "preview_action"), null);
               }),
           ]),
-          _ = m[0],
-          y = m[1];
-        if (_ == null) {
-          g();
+          h = g[0],
+          y = g[1];
+        if (h == null) {
+          _();
           return;
         }
         try {
-          if (await _.showCallBlockedModalIfNeeded()) return;
+          if (await h.showCallBlockedModalIfNeeded()) return;
         } catch (t) {
           (o("WALogger")
             .ERROR(
@@ -60,18 +56,18 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("voip-event-call-blocked-check-failed"),
-            _.showCouldNotPlaceCallModal());
+            h.showCouldNotPlaceCallModal());
           return;
         }
         if (y == null) {
-          _.showCouldNotPlaceCallModal();
+          h.showCouldNotPlaceCallModal();
           return;
         }
         try {
           await y.previewCallLinkWithVoipInit({
             callLinkCode: s,
             isVideo: c,
-            lobbyEntryPoint: d,
+            lobbyEntryPoint: m,
           });
         } catch (e) {
           o("WALogger")
@@ -82,11 +78,11 @@ __d(
                 ])),
             )
             .catching(r("getErrorSafe")(e))
-            .sendLogs("voip-event-call-link-preview-failed", { sampling: p });
+            .sendLogs("voip-event-call-link-preview-failed", { sampling: d });
         }
       }
     }
-    function f(e) {
+    function p(e) {
       return e == null
         ? o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
             .EVENT_MESSAGE
@@ -96,12 +92,15 @@ __d(
           : o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
               .EVENT_INDIVIDUAL_CHAT;
     }
-    function g() {
-      o("WAWebToastManager").ToastManager.open(
-        m.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-      );
+    function _() {
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ ""),
+      });
     }
-    function h(e, t) {
+    function f(e, t) {
       o("WALogger")
         .ERROR(
           c ||
@@ -114,7 +113,7 @@ __d(
         .catching(r("getErrorSafe")(e))
         .sendLogs("voip-event-call-resource-load-failed");
     }
-    l.joinEventCall = _;
+    l.joinEventCall = m;
   },
   226,
 );

@@ -822,21 +822,18 @@ __d(
       return e;
     }
     function _t() {
-      var e = Pe;
-      if (e == null) return null;
-      for (var t = [], n = 0; n < De; n++) {
-        var r = ($e + n) % De;
-        xe[r] != null && t.push(e[r]);
+      var e = Pe,
+        t = [];
+      if (e == null) return t;
+      for (var n = 0; n < De; n++) {
+        var r = ($e + n) % De,
+          o = xe[r];
+        o != null && e[r] === !0 && t.push(o);
       }
       return t;
     }
     function ft() {
-      return {
-        entries: pt(),
-        headClipped: Ue > De,
-        totalRecorded: Ue,
-        pairedFlags: _t(),
-      };
+      return { entries: _t(), headClipped: Ue > De, totalRecorded: Ue };
     }
     ((l.FALCO_MAP = y),
       (l.isPathfinderLoggingEnabled = V),

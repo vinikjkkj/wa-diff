@@ -238,6 +238,7 @@ __d(
     "WDSIconIcLabelOff.react",
     "WDSIconIcLanguage.react",
     "WDSIconIcLaptop.react",
+    "WDSIconIcLifestyle.react",
     "WDSIconIcLightbulb.react",
     "WDSIconIcLightbulbFilled.react",
     "WDSIconIcLineWeight.react",
@@ -414,6 +415,7 @@ __d(
     "WDSIconIcSpaceBar.react",
     "WDSIconIcSpaceDashboard.react",
     "WDSIconIcSpaceDashboardFilled.react",
+    "WDSIconIcSports.react",
     "WDSIconIcSportsBasketball.react",
     "WDSIconIcSquareDashed.react",
     "WDSIconIcStarBookmark.react",
@@ -433,6 +435,7 @@ __d(
     "WDSIconIcSwitchAccountFill.react",
     "WDSIconIcSync.react",
     "WDSIconIcSyncAlt.react",
+    "WDSIconIcTheaterMasks.react",
     "WDSIconIcThumbDown.react",
     "WDSIconIcThumbUp.react",
     "WDSIconIcThumbsUpDown.react",
@@ -2236,6 +2239,10 @@ __d(
         { Component: r("WDSIconIcLanguage.react"), name: "WDSIconIcLanguage" },
         { Component: r("WDSIconIcLaptop.react"), name: "WDSIconIcLaptop" },
         {
+          Component: r("WDSIconIcLifestyle.react"),
+          name: "WDSIconIcLifestyle",
+        },
+        {
           Component: r("WDSIconIcLightbulb.react"),
           name: "WDSIconIcLightbulb",
         },
@@ -2756,6 +2763,7 @@ __d(
           Component: r("WDSIconIcSpaceDashboardFilled.react"),
           name: "WDSIconIcSpaceDashboardFilled",
         },
+        { Component: r("WDSIconIcSports.react"), name: "WDSIconIcSports" },
         {
           Component: r("WDSIconIcSportsBasketball.react"),
           name: "WDSIconIcSportsBasketball",
@@ -2817,6 +2825,10 @@ __d(
         },
         { Component: r("WDSIconIcSync.react"), name: "WDSIconIcSync" },
         { Component: r("WDSIconIcSyncAlt.react"), name: "WDSIconIcSyncAlt" },
+        {
+          Component: r("WDSIconIcTheaterMasks.react"),
+          name: "WDSIconIcTheaterMasks",
+        },
         {
           Component: r("WDSIconIcThumbDown.react"),
           name: "WDSIconIcThumbDown",

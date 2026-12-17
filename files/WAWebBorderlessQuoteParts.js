@@ -34,10 +34,10 @@ __d(
             (t == null || t === ""));
       return l && i > 0 ? o("WAWebClock").Clock.durationStr(i) + " " : "";
     }
-    function d(t) {
-      var n = m(t);
-      return n != null
-        ? { thumbnail: { alt: "", height: e, src: n, width: e } }
+    function d(t, n) {
+      var r = n != null ? n : m(t);
+      return r != null
+        ? { thumbnail: { alt: "", height: e, src: r, width: e } }
         : {};
     }
     function m(e) {

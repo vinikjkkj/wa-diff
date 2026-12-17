@@ -38,6 +38,8 @@ __d(
         "web_syncd_batched_orphan_apply",
         "web_filtered_contacts_coalesce_recompute",
         "web_db_upgrade_from_stored_version",
+        "web_addon_delete_batched_parent_lookup",
+        "web_contact_sort_letters_first_once_per_sort",
       ],
       v = new Map([
         ["130603", "control"],

@@ -3,6 +3,7 @@ __d(
   [
     "JSResourceForInteraction",
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebLazyLoadedRetriable",
     "WAWebSchemaGroupRootKeyState",
     "getErrorSafe",
@@ -18,10 +19,7 @@ __d(
           .load();
       }, "GroupMembershipFormGroupDataCleanup");
     async function c(t, n, a, i) {
-      (a === void 0 &&
-        (a = function () {
-          return !0;
-        }),
+      (a === void 0 && (a = o("WAWebBoolFunc").returnTrue),
         i === void 0 && (i = !1));
       try {
         var l = await u();

@@ -37,12 +37,12 @@ __d(
       });
     }
     function c(e) {
-      var t, n;
+      var t;
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: {
           accepted_ai_terms: e.acceptedAiTerms,
-          chat_history: (t = e.chatHistory) != null ? t : "unknown",
-          shares_chats: (n = e.sharesChats) != null ? n : null,
+          chat_history: e.chatHistory,
+          shares_chats: (t = e.sharesChats) != null ? t : null,
           slide: e.slide,
         },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE

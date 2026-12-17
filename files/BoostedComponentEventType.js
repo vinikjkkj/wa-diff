@@ -74,6 +74,8 @@ __d(
         "abs_migration_ent_compare_fallback_error",
       ABS_MIGRATION_CREATE_ERROR_FALLBACK:
         "abs_migration_create_error_fallback",
+      ABS_MIGRATION_CREATE_ERROR_FALLBACK_SKIPPED:
+        "abs_migration_create_error_fallback_skipped",
       ABS_MIGRATION_DEBUG: "abs_migration_debug",
       BML_ABS_MIGRATION_NOT_ENABLED: "bml_abs_migration_not_enabled",
       ABS_DELETE_L3: "abs_delete_l3",

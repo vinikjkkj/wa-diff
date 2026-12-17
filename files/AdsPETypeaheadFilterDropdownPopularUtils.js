@@ -134,39 +134,51 @@ __d(
           },
         ],
       ),
-      x = [
-        "filter_field_CONVERSION_LOCATION-STRING_SET",
-        "filter_field_HAS_PRODUCT_CATALOG_ID-STRING_SET",
-        "filter_field_adset.placement.page_types-STRING_SET",
-        "filter_field_ADGROUP_CHANGED-DATE_RANGE",
-        "filter_field_ATTRIBUTION_SETTING-STRING_SET",
-        "filter_field_SPECIAL_AD_CATEGORIES-STRING_SET",
-        "filter_field_STUDY_NAME-STRING",
-        "filter_field_LEARNING_PHASE_STATUS-STRING_SET",
-        "filter_field_SEARCH_BY_LABEL-TOKENIZED_TYPEAHEAD",
-      ].concat(
-        o(
-          "AdsMgmt2026H1ExperimentUtils",
-        ).getIsAccountInNORBITBudgetStrategyFilters()
-          ? ["filter_field_AD_CREATION_PACKAGE_ID-STRING_SET"]
-          : [],
-      ),
-      $ = function (t) {
-        return t.isGroupItem
-          ? t.group.key === "audience" || t.group.key === "budget"
-            ? !0
-            : t.group.key === "recently_changed"
-          : x.includes(t.entry.getUniqueID());
+      x = function (t) {
+        return (
+          t === void 0 && (t = !1),
+          [
+            "filter_field_CONVERSION_LOCATION-STRING_SET",
+            "filter_field_HAS_PRODUCT_CATALOG_ID-STRING_SET",
+            "filter_field_adset.placement.page_types-STRING_SET",
+            "filter_field_ADGROUP_CHANGED-DATE_RANGE",
+            "filter_field_ATTRIBUTION_SETTING-STRING_SET",
+            "filter_field_SPECIAL_AD_CATEGORIES-STRING_SET",
+            "filter_field_STUDY_NAME-STRING",
+            "filter_field_LEARNING_PHASE_STATUS-STRING_SET",
+            "filter_field_SEARCH_BY_LABEL-TOKENIZED_TYPEAHEAD",
+          ].concat(
+            t &&
+              o(
+                "AdsMgmt2026H1ExperimentUtils",
+              ).getIsAccountInNORBITBudgetStrategyFilters()
+              ? ["filter_field_AD_CREATION_PACKAGE_ID-STRING_SET"]
+              : [],
+          )
+        );
       },
-      P = function (t) {
-        return t.filter(function (e) {
-          return !$(e);
-        });
+      $ = function (t, n) {
+        return (
+          n === void 0 && (n = !1),
+          t.isGroupItem
+            ? t.group.key === "audience" || t.group.key === "budget"
+              ? !0
+              : t.group.key === "recently_changed"
+            : x(n).includes(t.entry.getUniqueID())
+        );
       },
-      N = function (t) {
-        if (t == null) return [];
+      P = function (t, n) {
+        return (
+          n === void 0 && (n = !1),
+          t.filter(function (e) {
+            return !$(e, n);
+          })
+        );
+      },
+      N = function (t, n) {
+        if ((n === void 0 && (n = !1), t == null)) return [];
         var e = t.filter(function (e) {
-          return $(e);
+          return $(e, n);
         });
         return e;
       },

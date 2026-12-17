@@ -19,6 +19,7 @@ __d(
     "WAWebNewsletterMembershipOffline",
     "WAWebNewsletterMetadataJob",
     "WAWebNewsletterQplGatingUtils",
+    "WAWebNewsletterSetChannelsFolderPlacementJob",
     "WAWebNewsletterStorageUtils",
     "WAWebNewsletterUnsubscribeJob",
     "WAWebQplFlowWrapper",
@@ -27,6 +28,7 @@ __d(
     "WAWebWamEnumBannerStatusReason",
     "WAWebWamEnumChannelEventType",
     "WAWebWamEnumChannelMembershipActionResult",
+    "WAWebWidFactory",
     "getErrorSafe",
     "qpl",
   ],
@@ -35,15 +37,17 @@ __d(
       s,
       u,
       c,
-      d = r("qpl")._(1026957851, "1164");
-    async function m(t, n) {
+      d,
+      m,
+      p = r("qpl")._(1026957851, "1164");
+    async function _(t, n) {
       var r,
         a = null;
       (o("WAWebNewsletterGatingUtils").isNewsletterQPLLoggingEnabled() &&
         !o(
           "WAWebNewsletterQplGatingUtils",
         ).isNewsletterQplLoggingEnabledForMarkerId(1026957851) &&
-        (a = o("WAWebQplFlowWrapper").QPL.markerStart(d)),
+        (a = o("WAWebQplFlowWrapper").QPL.markerStart(p)),
         (r = a) == null ||
           r.annotate({ int: { surface: n.eventSurface, unit: n.eventUnit } }));
       var i = new (o(
@@ -77,9 +81,9 @@ __d(
         var c;
         throw ((c = a) == null || c.end(3), new (o("WAErrors").Offline)());
       }
-      var m = o("WAJids").toNewsletterJid(t.id.toJid()),
-        _ = n.deleteLocalModels,
-        f = babelHelpers.objectWithoutPropertiesLoose(n, e);
+      var d = o("WAJids").toNewsletterJid(t.id.toJid()),
+        m = n.deleteLocalModels,
+        _ = babelHelpers.objectWithoutPropertiesLoose(n, e);
       o("WAWebNewsletterAttributionLogging").NewsletterCoreEventLogger.log(
         babelHelpers.extends(
           {
@@ -87,33 +91,35 @@ __d(
             channelCoreEventType: o("WAWebWamEnumChannelEventType")
               .CHANNEL_EVENT_TYPE.UNFOLLOW,
           },
-          f,
+          _,
         ),
       );
-      var g = o(
+      var y = o(
         "WAWebNewsletterAttributionLogging",
       ).NewsletterCoreEventLogger.getSimilarChannelsSessionId();
       o(
         "WAWebNewsletterAttributionLogging",
       ).NewsletterCoreEventLogger.getIsSimilarUnitMountedForChat(t.id) &&
-        g != null &&
+        y != null &&
         o("WAWebSimilarNewsletterLogging").logSimilarNewsletterDismiss({
           chat: t,
           reason: o("WAWebWamEnumBannerStatusReason").BANNER_STATUS_REASON
             .UNFOLLOW_TAP,
-          sessionId: g,
+          sessionId: y,
         });
+      var C = await g(t);
       try {
-        var h, y;
+        var b, v;
         if (
-          ((h = t.newsletterMetadata) == null || h.resetRecentlyFollowedFrom(),
-          await p(t),
+          ((b = t.newsletterMetadata) == null || b.resetRecentlyFollowedFrom(),
+          await f(t),
           i.markFetchStart(),
-          await o("WAWebNewsletterUnsubscribeJob").unsubscribeFromNewsletter(m),
+          await o("WAWebNewsletterUnsubscribeJob").unsubscribeFromNewsletter(d),
           i.markFetchEnd(),
-          _ == null || _)
+          await h({ id: t.id, shouldSync: C }),
+          m == null || m)
         )
-          (await o("WAWebNewsletterMetadataJob").deleteNewsletterMetadata(m),
+          (await o("WAWebNewsletterMetadataJob").deleteNewsletterMetadata(d),
             await o(
               "WAWebNewsletterDeleteMessageAddOns",
             ).deleteNewsletterMessageAddOns(t.id),
@@ -124,14 +130,14 @@ __d(
               newsletterDeleted: !1,
             }));
         else {
-          var C,
-            b,
-            v,
-            S =
-              (C = (b = t.newsletterMetadata) == null ? void 0 : b.size) != null
-                ? C
+          var S,
+            R,
+            L,
+            E =
+              (S = (R = t.newsletterMetadata) == null ? void 0 : R.size) != null
+                ? S
                 : 0,
-            R = Math.max(0, S - 1);
+            k = Math.max(0, E - 1);
           (await o("WAWebNewsletterMetadataJob").updateNewsletterMetadata(
             o(
               "WAWebNewsletterStorageUtils",
@@ -139,18 +145,18 @@ __d(
               id: t.id,
               membershipType: o("WAWebCommonNewsletterEnums")
                 .NewsletterMembershipType.Guest,
-              size: R,
+              size: k,
             }),
           ),
-            (v = t.newsletterMetadata) == null ||
-              v.set({
+            (L = t.newsletterMetadata) == null ||
+              L.set({
                 membershipType: o("WAWebCommonNewsletterEnums")
                   .NewsletterMembershipType.Guest,
-                size: R,
+                size: k,
               }));
         }
         (o("WAWebDeleteStatusAction").clearStatusForRemovedContact(),
-          (y = a) == null || y.end(2),
+          (v = a) == null || v.end(2),
           i.end(2),
           o(
             "WAWebNewsletterMembershipActionLogger",
@@ -160,9 +166,9 @@ __d(
               .CHANNEL_MEMBERSHIP_ACTION_RESULT.UNFOLLOW_SUCCESS,
           }));
       } catch (e) {
-        var L;
+        var I;
         throw (
-          (L = a) == null || L.end(3),
+          (I = a) == null || I.end(3),
           i.end(3),
           o("WALogger")
             .ERROR(
@@ -177,7 +183,7 @@ __d(
         );
       }
     }
-    async function p(e) {
+    async function f(e) {
       try {
         var t = await o("WAWebMsgQueryUtils").countStarred(e.id);
         if (
@@ -203,7 +209,52 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    l.unsubscribeFromNewsletterAction = m;
+    async function g(e) {
+      if (!o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled())
+        return !1;
+      try {
+        var t = await o(
+          "WAWebNewsletterSetChannelsFolderPlacementJob",
+        ).getStoredChannelShownInAll(
+          o("WAWebWidFactory").asNewsletterWidOrThrow(e.id),
+        );
+        return t != null ? t : e.newsletterShowInAll === !0;
+      } catch (e) {
+        return (
+          o("WALogger")
+            .ERROR(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "[unsubscribeFromNewsletterAction] failed to read channel placement",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e)),
+          !1
+        );
+      }
+    }
+    async function h(e) {
+      var t = e.id,
+        n = e.shouldSync;
+      if (n)
+        try {
+          await o(
+            "WAWebNewsletterSetChannelsFolderPlacementJob",
+          ).resetUnfollowedChannelFolderPlacement(
+            o("WAWebWidFactory").asNewsletterWidOrThrow(t),
+          );
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "[unsubscribeFromNewsletterAction] failed to sync folder-only placement",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e));
+        }
+    }
+    l.unsubscribeFromNewsletterAction = _;
   },
   98,
 );

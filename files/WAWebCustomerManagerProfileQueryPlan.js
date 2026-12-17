@@ -96,7 +96,9 @@ __d(
       return e.clientFilterKeys.length > 0 || g(e.query);
     }
     function b(e, t) {
-      return e == null ? !1 : t == null || e.key === "customer";
+      return e == null
+        ? !1
+        : t == null || e.key === "customer" || e.key === "email";
     }
     function v() {
       return m;

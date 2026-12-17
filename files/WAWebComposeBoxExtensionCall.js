@@ -2,8 +2,8 @@ __d(
   "WAWebComposeBoxExtensionCall",
   ["WALogger", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s(t, n) {
+    var e, s;
+    function u(t, n) {
       try {
         return t();
       } catch (t) {
@@ -21,10 +21,29 @@ __d(
         );
       }
     }
-    function u(e) {
-      return e != null && e.data.isLoading !== !0 ? e.url : null;
+    var c = new WeakSet();
+    function d(e) {
+      return e == null
+        ? null
+        : e.data == null
+          ? (c.has(e) ||
+              (c.add(e),
+              o("WALogger")
+                .WARN(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "[compose_box] link preview has no data, keys: ",
+                      "",
+                    ])),
+                  Object.keys(e).join(","),
+                )
+                .sendLogs("compose-box-link-preview-without-data")),
+            null)
+          : e.data.isLoading !== !0
+            ? e.url
+            : null;
     }
-    ((l.callComposeBoxExtension = s), (l.getReadyLinkPreviewUrl = u));
+    ((l.callComposeBoxExtension = u), (l.getReadyLinkPreviewUrl = d));
   },
   98,
 );

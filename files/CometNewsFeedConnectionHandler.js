@@ -16,113 +16,117 @@ __d(
       s = "__connection_next_edge_index",
       u = "received_edges_count",
       c = "__connection_edges_request_qid",
-      d = "__connection_edges_request_keys";
-    function m(e, t) {
+      d = "__connection_edges_request_keys",
+      m = "__connection_logged_keyless_edges",
+      p = 200;
+    function _(e, t) {
       var n,
         a,
         i,
         l = e.get(t.dataID);
       if (l) {
         var m = o("relay-runtime").ConnectionInterface.get(),
-          y = m.EDGES;
+          p = m.EDGES;
         if (t.args.before != null)
           throw r("FBLogger")("comet_feed").mustfixThrow(
             "The newsfeed connection does not support backward pagination by design",
           );
-        var C = l.getLinkedRecord(t.fieldKey);
-        if (!C) {
+        var _ = l.getLinkedRecord(t.fieldKey);
+        if (!_) {
           r("FBLogger")("comet_feed").mustfix(
             "Newsfeed connection is null in the store, this means no feed stories will be shown",
           );
           return;
         }
-        var v = o("relay-runtime").generateClientID(l.getDataID(), t.handleKey),
-          S = l.getLinkedRecord(t.handleKey),
-          R = S != null ? S : e.get(v),
-          L = (n = C.getLinkedRecords(y)) != null ? n : [],
-          E =
+        var b = o("relay-runtime").generateClientID(l.getDataID(), t.handleKey),
+          v = l.getLinkedRecord(t.handleKey),
+          S = v != null ? v : e.get(b),
+          R = (n = _.getLinkedRecords(p)) != null ? n : [],
+          L =
             t.args.after != null
               ? r("getCometNewsFeedDuplicateAdCounter")(
                   t.args.client_query_id,
-                  L,
+                  R,
                 )
               : null;
-        if (!R) {
-          var k = e.create(v, C.getType());
-          (k.setValue(0, s), k.copyFieldsFrom(C));
-          var I = L.map(function (t) {
+        if (!S) {
+          var I = e.create(b, _.getType());
+          (I.setValue(0, s), I.copyFieldsFrom(_));
+          var T = R.map(function (t) {
             return o("relay-runtime").ConnectionHandler.buildConnectionEdge(
               e,
-              k,
+              I,
               t,
             );
           });
-          (k.setLinkedRecords(I, y),
-            k.setValue(I.length, u),
-            l.setLinkedRecord(k, t.handleKey),
+          (I.setLinkedRecords(T, p),
+            I.setValue(T.length, u),
+            l.setLinkedRecord(I, t.handleKey),
             o(
               "CometNewsFeedConnectionDebugState",
             ).recordConnectionUpdateForDebugging("initial"),
-            I.length > 0 &&
+            T.length > 0 &&
               o(
                 "CometNewsFeedReuseEdgesGating",
               ).shouldReuseCometNewsFeedEdges() &&
-              (k.setValue(p(I), c), k.setValue(_(I), d)),
-            h(e, I, I, k, C));
+              (I.setValue(f(T), c), I.setValue(g(T), d)),
+            E(I, t, "initial", R),
+            C(e, T, T, I, _));
           return;
         }
-        S == null && l.setLinkedRecord(R, t.handleKey);
-        var T = R,
-          D = T.getLinkedRecords(y),
-          x;
+        v == null && l.setLinkedRecord(S, t.handleKey);
+        var D = S,
+          x = D.getLinkedRecords(p),
+          $;
         if (
           t.args.after == null &&
-          L.length > 0 &&
+          R.length > 0 &&
           o("CometNewsFeedReuseEdgesGating").shouldReuseCometNewsFeedEdges()
         ) {
-          var $ = p(L),
-            P = _(L),
-            N = $ != null && T.getValue(c) === $ && f(P, T.getValue(d));
-          (T.setValue($, c),
-            T.setValue(P, d),
-            (x = N
-              ? g(e, T, L, D)
-              : L.map(function (t) {
+          var P = f(R),
+            N = g(R),
+            M = P != null && D.getValue(c) === P && h(N, D.getValue(d));
+          (D.setValue(P, c),
+            D.setValue(N, d),
+            ($ = M
+              ? y(e, D, R, x)
+              : R.map(function (t) {
                   return o(
                     "relay-runtime",
-                  ).ConnectionHandler.buildConnectionEdge(e, T, t);
+                  ).ConnectionHandler.buildConnectionEdge(e, D, t);
                 })));
         } else
-          x = L.map(function (t) {
+          $ = R.map(function (t) {
             return o("relay-runtime").ConnectionHandler.buildConnectionEdge(
               e,
-              T,
+              D,
               t,
             );
           });
-        (T.setValue(x.length, u), T.copyFieldsFrom(C));
-        var M = [],
-          w = new Set();
+        (D.setValue($.length, u), D.copyFieldsFrom(_));
+        var w = [],
+          A = new Set();
         (t.args.after != null ||
-          ((a = (i = x) == null ? void 0 : i.length) != null ? a : 0) === 0) &&
-          b(D != null ? D : [], M, w);
-        var A = b(x != null ? x : [], M, w, E);
-        T.setLinkedRecords(M, y);
-        var F = "replace";
-        (t.args.after != null ? (F = "append") : x.length === 0 && (F = "keep"),
+          ((a = (i = $) == null ? void 0 : i.length) != null ? a : 0) === 0) &&
+          k(x != null ? x : [], w, A);
+        var F = k($ != null ? $ : [], w, A, L);
+        D.setLinkedRecords(w, p);
+        var O = "replace";
+        (t.args.after != null ? (O = "append") : $.length === 0 && (O = "keep"),
           o(
             "CometNewsFeedConnectionDebugState",
-          ).recordConnectionUpdateForDebugging(F),
-          h(
+          ).recordConnectionUpdateForDebugging(O),
+          E(D, t, O, R),
+          C(
             e,
-            o("XPlatReactEnvironment").isWeb() && r("gkx")("20836") ? A : x,
-            M,
-            T,
-            C,
+            o("XPlatReactEnvironment").isWeb() && r("gkx")("20836") ? F : $,
+            w,
+            D,
+            _,
           ));
       }
     }
-    function p(e) {
+    function f(e) {
       for (var t of e) {
         var n,
           r =
@@ -134,13 +138,13 @@ __d(
       }
       return null;
     }
-    function _(e) {
+    function g(e) {
       return e.map(function (e) {
         var t = e == null ? void 0 : e.getValue("deduplication_key");
         return typeof t == "string" ? t : null;
       });
     }
-    function f(e, t) {
+    function h(e, t) {
       return (
         Array.isArray(t) &&
         t.length > 0 &&
@@ -150,7 +154,7 @@ __d(
         })
       );
     }
-    function g(e, t, n, r) {
+    function y(e, t, n, r) {
       var a = new Map();
       for (var i of r != null ? r : []) {
         var l = i == null ? void 0 : i.getValue("deduplication_key");
@@ -167,7 +171,7 @@ __d(
             i);
       });
     }
-    function h(e, t, n, a, i) {
+    function C(e, t, n, a, i) {
       var l = o("relay-runtime").ConnectionInterface.get(),
         s = l.END_CURSOR,
         u = l.HAS_NEXT_PAGE,
@@ -199,35 +203,112 @@ __d(
       }
       _.setValue(h != null ? h : C, s);
     }
-    function y(t, n, r) {
+    function b(t, n, r) {
       var a = o("relay-runtime").getRelayHandleKey(e, n, null);
       return t.getLinkedRecord(a, r);
     }
-    function C(t, n, r) {
+    function v(t, n, r) {
       return o("RelayFBConnectionHandler").getAllConnectionsWithKey(t, n, r, e);
     }
-    function b(e, t, n, o) {
-      for (var a = [], i = 0; i < e.length; i++) {
-        var l = e[i];
-        if (l) {
-          var s = l.getValue("deduplication_key");
-          if (typeof s != "string") {
-            (r("FBLogger")("comet_feed").mustfix(
+    function S(e) {
+      return typeof e == "string" ||
+        (typeof e == "number" && Number.isFinite(e))
+        ? String(e)
+        : "";
+    }
+    function R(e) {
+      if (e == null) return "null_node";
+      var t = e.getType();
+      return /^[A-Za-z_][A-Za-z0-9_]{0,99}$/.test(t) ? t : "unknown";
+    }
+    function L(e) {
+      var t = e.split("(")[0];
+      return /^[A-Za-z0-9_]{1,128}$/.test(t) ? t : "unknown";
+    }
+    function E(e, t, n, a) {
+      try {
+        var i = o("relay-runtime").ConnectionInterface.get(),
+          l = i.NODE,
+          s = [];
+        if (
+          (a.forEach(function (e, t) {
+            var n, r;
+            if (
+              !(e == null || typeof e.getValue("deduplication_key") == "string")
+            ) {
+              var o = e.getLinkedRecord(l),
+                a = R(o),
+                i = S(e.getValue("cursor")),
+                u = (n = o == null ? void 0 : o.getDataID()) != null ? n : "",
+                c = S(
+                  (r = e.getLinkedRecord("feed_backend_data")) == null
+                    ? void 0
+                    : r.getValue("qid"),
+                ),
+                d = JSON.stringify([
+                  t,
+                  a,
+                  i,
+                  u,
+                  c,
+                  i === "" && u === "" && c === "" ? e.getDataID() : "",
+                ]);
+              s.push({ identity: d, typename: a });
+            }
+          }),
+          s.length === 0)
+        )
+          return;
+        var u = e.getValue(m),
+          c = Array.isArray(u)
+            ? u.filter(function (e) {
+                return typeof e == "string";
+              })
+            : [],
+          d = new Set(c),
+          _ = [];
+        if (
+          (s.forEach(function (e) {
+            var t = e.identity,
+              n = e.typename;
+            d.has(t) || (d.add(t), c.push(t), _.push(n));
+          }),
+          _.length === 0)
+        )
+          return;
+        e.setValue(c.slice(-p), m);
+        var f = L(t.handleKey);
+        _.forEach(function (e) {
+          r("FBLogger")("comet_feed")
+            .addMetadata("COMET_FEED", "FEED_UNIT_TYPE", e)
+            .addMetadata("RELAY", "RELAY_EVENT", n)
+            .addMetadata("COMET_FEED", "KEY", f)
+            .addToCategoryKey(e)
+            .mustfix(
               "Found edge without deduplication nodeID in comet_news_feed, this can lead to duplicate feed stories being rendered",
-            ),
-              t.push(l));
+            );
+        });
+      } catch (e) {}
+    }
+    function k(e, t, n, r) {
+      for (var o = [], a = 0; a < e.length; a++) {
+        var i = e[a];
+        if (i) {
+          var l = i.getValue("deduplication_key");
+          if (typeof l != "string") {
+            t.push(i);
             continue;
           }
-          if (n.has(s)) {
-            o == null || o(l, i);
+          if (n.has(l)) {
+            r == null || r(i, a);
             continue;
           }
-          (n.add(s), t.push(l), a.push(l));
+          (n.add(l), t.push(i), o.push(i));
         }
       }
-      return a;
+      return o;
     }
-    function v(e, t, n, a) {
+    function I(e, t, n, a) {
       if (n == null) return n;
       var i = o("relay-runtime").ConnectionInterface.get(),
         l = i.EDGES,
@@ -243,10 +324,10 @@ __d(
         d = e.create(c, n.getType());
       return (d.copyFieldsFrom(n), t.setValue(u + 1, s), d);
     }
-    ((l.update = m),
-      (l.getConnection = y),
-      (l.getAllConnectionsWithKey = C),
-      (l.buildConnectionEdge = v),
+    ((l.update = _),
+      (l.getConnection = b),
+      (l.getAllConnectionsWithKey = v),
+      (l.buildConnectionEdge = I),
       (l.insertEdgeBefore =
         o("relay-runtime").ConnectionHandler.insertEdgeBefore));
   },

@@ -9,6 +9,7 @@ __d(
     "WAJids",
     "WALogger",
     "WAResultOrError",
+    "WASignalGroupCipher",
     "WASignalKeys",
     "WASignalSessions",
     "WAWebBackendJobs.flow",
@@ -41,19 +42,22 @@ __d(
       L,
       E,
       k,
-      I = o("WAWebCryptoLibraryDbCallbacksApi").getCryptoDbCallbacks();
-    function T(e) {
+      I,
+      T,
+      D,
+      x = o("WAWebCryptoLibraryDbCallbacksApi").getCryptoDbCallbacks();
+    function $(e) {
       return {
         handleNewSession: o(
           "WAWebCryptoLibraryDbCallbacksApi",
-        ).selectHandleNewSession(I, e),
+        ).selectHandleNewSession(x, e),
         loadSession: o("WAWebCryptoLibraryDbCallbacksApi").selectLoadSession(
-          I,
+          x,
           e,
         ),
       };
     }
-    function D() {
+    function P() {
       var e;
       return {
         establishOutgoingSession: (e = o("WACryptoLibrary"))
@@ -66,7 +70,7 @@ __d(
         rotateGroupSenderKey: e.rotateGroupSenderKey,
       };
     }
-    async function x(t) {
+    async function N(t) {
       var n = t.deviceId,
         a = t.keepExistingSession,
         i = a === void 0 ? !1 : a,
@@ -80,12 +84,12 @@ __d(
           ])),
         d != null ? d : "default",
       );
-      var m = await I.getRegistrationInfo();
+      var m = await x.getRegistrationInfo();
       if (!m) throw r("err")("No registration info found");
       var p =
         d === o("WAWebSessionScope").SessionScope.STATUS
-          ? I.handleNewSessionStatusScope
-          : I.handleNewSession;
+          ? x.handleNewSessionStatusScope
+          : x.handleNewSession;
       if (
         d === o("WAWebSessionScope").SessionScope.PQ &&
         o("WACryptoLibraryConfig").getCryptoLibraryConfig()
@@ -95,7 +99,7 @@ __d(
         try {
           var _ = await o("WACryptoPQSession").createOutgoingSessionPQ(m, l);
           if (_.success) {
-            await I.handleNewSessionPqScope(
+            await x.handleNewSessionPqScope(
               o("WAWebWidToJid").widToDeviceJid(n),
               _.value.session,
               _.value.session.remote.pubKey,
@@ -124,15 +128,15 @@ __d(
             .sendLogs("createSignalSession-pqxdh-threw");
         }
       if (d !== o("WAWebSessionScope").SessionScope.PQ)
-        return D()
+        return P()
           .establishOutgoingSession(
             {
               handleNewSession: p,
               loadSession: o(
                 "WAWebCryptoLibraryDbCallbacksApi",
-              ).selectLoadSession(I, d),
+              ).selectLoadSession(x, d),
               loadSessionToKeep: i
-                ? o("WAWebCryptoLibraryDbCallbacksApi").selectLoadSession(I, d)
+                ? o("WAWebCryptoLibraryDbCallbacksApi").selectLoadSession(x, d)
                 : null,
             },
             m,
@@ -155,7 +159,7 @@ __d(
               );
           });
     }
-    async function $(e, t, n, a, i) {
+    async function M(e, t, n, a, i) {
       (a === void 0 && (a = !1),
         o("WALogger").LOG(
           d ||
@@ -170,22 +174,22 @@ __d(
             ? "pkmsg"
             : "msg",
         s,
-        u = await I.getRegistrationInfo();
+        u = await x.getRegistrationInfo();
       if (!u) return Promise.reject(r("err")("No registration info found"));
-      var c = T(i),
+      var c = $(i),
         _ = c.handleNewSession,
         f = c.loadSession;
-      return D()
+      return P()
         .decryptContent(
           {
-            deleteKyberPreKey: I.deleteKyberPreKey,
+            deleteKyberPreKey: x.deleteKyberPreKey,
             handleNewSession: function (t, n, r, o, i) {
               return _(t, n, r, o, i, a);
             },
-            loadKyberPreKey: I.loadKyberPreKey,
-            loadOneTimePreKey: I.loadOneTimePreKey,
+            loadKyberPreKey: x.loadKyberPreKey,
+            loadOneTimePreKey: x.loadOneTimePreKey,
             loadSession: f,
-            loadSignedPreKey: I.loadSignedPreKey,
+            loadSignedPreKey: x.loadSignedPreKey,
           },
           u,
           o("WAWebWidToJid").widToDeviceJid(e),
@@ -245,9 +249,9 @@ __d(
           );
         });
     }
-    async function P(e, t, n, a) {
+    async function w(e, t, n, a) {
       try {
-        var i = T(n),
+        var i = $(n),
           l = i.loadSession,
           s = await o("WACryptoLibrary").decryptMsgWithoutSaving(
             l,
@@ -281,7 +285,7 @@ __d(
         );
       }
     }
-    function N(e, t, n, a, i, l) {
+    function A(e, t, n, a, i, l) {
       (a === void 0 && (a = !1),
         o("WALogger").LOG(
           g ||
@@ -293,7 +297,7 @@ __d(
           n != null ? n : "default",
           String(a),
         ));
-      var s = T(n),
+      var s = $(n),
         u = s.handleNewSession,
         c = s.loadSession,
         d = a
@@ -301,7 +305,7 @@ __d(
               return u(e, t, n, r, o, !0);
             }
           : u;
-      return D()
+      return P()
         .encryptContent(
           { handleNewSession: d, loadSession: c },
           o("WAWebWidToJid").widToDeviceJid(e),
@@ -338,16 +342,16 @@ __d(
           );
         });
     }
-    async function M(e, t) {
+    async function F(e, t) {
       var n = o("WAWebWidToJid").widToDeviceJid(e),
-        r = T(t),
+        r = $(t),
         a = r.loadSession,
         i = await a(n);
       return i == null ? void 0 : i.remote;
     }
-    async function w(e, t, n, r, a) {
+    async function O(e, t, n, r, a) {
       var i = o("WAWebWidToJid").widToDeviceJid(e),
-        l = T(a),
+        l = $(a),
         s = l.loadSession,
         u = await s(i),
         c = u == null ? void 0 : u.initialExchangeInfo;
@@ -362,7 +366,7 @@ __d(
             c.kyberPreKeyId != null
           : !0;
     }
-    async function A(e, t, n) {
+    async function B(e, t, n) {
       var a,
         i,
         l = o("WAWebWidToJid").widToMulticastJid(e),
@@ -375,10 +379,10 @@ __d(
             : o("WAJids").validateBroadcastJid(l);
       if (s == null) throw r("err")("Invalid multicast JID");
       var u = o("WAWebWidToJid").widToDeviceJid(t),
-        c = await D().encryptGroupContent(
+        c = await P().encryptGroupContent(
           {
-            loadSenderKeySession: I.loadSenderKeySession,
-            saveSenderKeySession: I.saveSenderKeySession,
+            loadSenderKeySession: x.loadSenderKeySession,
+            saveSenderKeySession: x.saveSenderKeySession,
           },
           s,
           u,
@@ -393,16 +397,16 @@ __d(
               ])),
           ));
         var d = await o("WASignalKeys").makeKeyPair();
-        (await D().rotateGroupSenderKey(
-          { saveSenderKeySession: I.saveSenderKeySession },
+        (await P().rotateGroupSenderKey(
+          { saveSenderKeySession: x.saveSenderKeySession },
           s,
           u,
           d,
         ),
-          (c = await D().encryptGroupContent(
+          (c = await P().encryptGroupContent(
             {
-              loadSenderKeySession: I.loadSenderKeySession,
-              saveSenderKeySession: I.saveSenderKeySession,
+              loadSenderKeySession: x.loadSenderKeySession,
+              saveSenderKeySession: x.saveSenderKeySession,
             },
             s,
             u,
@@ -429,7 +433,7 @@ __d(
         r("err")(c.error)
       );
     }
-    function F(e, t, n) {
+    function W(e, t, n) {
       return (
         o("WALogger").LOG(
           b ||
@@ -437,11 +441,11 @@ __d(
               "CryptoLibrarySignal::processSenderKeyDistributionMsg",
             ])),
         ),
-        D()
+        P()
           .saveSenderKeySession(
             {
-              loadSenderKeySession: I.loadSenderKeySession,
-              saveSenderKeySession: I.saveSenderKeySession,
+              loadSenderKeySession: x.loadSenderKeySession,
+              saveSenderKeySession: x.saveSenderKeySession,
             },
             e,
             o("WAWebWidToJid").widToDeviceJid(t),
@@ -463,7 +467,7 @@ __d(
           })
       );
     }
-    function O(e) {
+    function q(e) {
       var t = e.author,
         n = e.ciphertext,
         a = e.groupId;
@@ -474,11 +478,11 @@ __d(
           ])),
       );
       var i = null;
-      return D()
+      return P()
         .decryptGroupContent(
           {
-            loadSenderKeySession: I.loadSenderKeySession,
-            saveSenderKeySession: I.saveSenderKeySession,
+            loadSenderKeySession: x.loadSenderKeySession,
+            saveSenderKeySession: x.saveSenderKeySession,
           },
           o("WAWebWidToJid").widToMulticastJid(a),
           o("WAWebWidToJid").widToDeviceJid(t),
@@ -531,10 +535,87 @@ __d(
               ));
         });
     }
-    async function B(e, t) {
+    async function U(e) {
+      var t = e.ciphertext,
+        n = e.senderKeyDistribution;
       o("WALogger").LOG(
         E ||
           (E = babelHelpers.taggedTemplateLiteralLoose([
+            "CryptoLibrarySignal::decryptGroupSignalProtoWithOneTimeSenderKey",
+          ])),
+      );
+      var a;
+      try {
+        a = await H(t, n);
+      } catch (e) {
+        throw e instanceof DOMException
+          ? new (o("WAWebSignalCommonErrors").SignalDecryptionError)(e.name)
+          : (o("WALogger")
+              .ERROR(
+                k ||
+                  (k = babelHelpers.taggedTemplateLiteralLoose([
+                    "CryptoLibrarySignal::decryptGroupSignalProtoWithOneTimeSenderKey failed to decrypt",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e)),
+            new (o("WAWebSignalCommonErrors").SignalDecryptionError)(
+              "Unexpected decryption error",
+            ));
+      }
+      if (!a.success)
+        throw (
+          o("WALogger").WARN(
+            I ||
+              (I = babelHelpers.taggedTemplateLiteralLoose([
+                "CryptoLibrarySignal::decryptGroupSignalProtoWithOneTimeSenderKey failed ",
+                "",
+              ])),
+            a.error,
+          ),
+          new (o("WAWebSignalCommonErrors").SignalDecryptionError)(
+            a.error === "errDuplicateMsg" ? "errSignalInvalidKey" : a.error,
+          )
+        );
+      return a.value;
+    }
+    async function V(e) {
+      var t, n;
+      try {
+        n = await G(e);
+      } catch (e) {
+        if (e instanceof DOMException) return null;
+        throw e;
+      }
+      return n.success
+        ? (t = n.value.senderKeyStates[0]) == null
+          ? void 0
+          : t.senderKeyId
+        : null;
+    }
+    async function H(e, t) {
+      var n = await G(t);
+      if (!n.success) return o("WAResultOrError").makeError(n.error);
+      var r = o("WASignalGroupCipher").deserializeSenderKeyMsg(e);
+      if (!r.success) return o("WAResultOrError").makeError(r.error);
+      var a = await o("WASignalGroupCipher").decryptSenderKeyMsgFromSession(
+        n.value,
+        r.value,
+      );
+      if (!a.success) return o("WAResultOrError").makeError(a.error);
+      var i = a.value,
+        l = i[1];
+      return o("WAResultOrError").makeResult(l);
+    }
+    function G(e) {
+      return o("WASignalGroupCipher").processSenderKeyDistributionMsg(
+        new Uint8Array(e),
+        null,
+      );
+    }
+    async function z(e, t) {
+      o("WALogger").LOG(
+        T ||
+          (T = babelHelpers.taggedTemplateLiteralLoose([
             "CryptoLibrarySignal::getGroupSenderKeyInfo",
           ])),
       );
@@ -543,14 +624,14 @@ __d(
       ).createSenderKeyDistributionMsg({
         author: o("WAWebWidToJid").widToDeviceJid(t),
         groupJid: o("WAJids").toGroupJid(e.toString({ legacy: !0 })),
-        loadSenderKeySession: I.loadSenderKeySession,
-        saveSenderKeySession: I.saveSenderKeySession,
+        loadSenderKeySession: x.loadSenderKeySession,
+        saveSenderKeySession: x.saveSenderKeySession,
       });
       if (n.success) return o("WAByteArray").uint8ArrayToBuffer(n.value);
       throw (
         o("WALogger").WARN(
-          k ||
-            (k = babelHelpers.taggedTemplateLiteralLoose([
+          D ||
+            (D = babelHelpers.taggedTemplateLiteralLoose([
               "CryptoLibrarySignal::getGroupSenderKeyInfo failed with error ",
               "",
             ])),
@@ -559,17 +640,19 @@ __d(
         r("err")(n.error)
       );
     }
-    ((l.getCryptoLibModule = D),
-      (l.createSignalSession = x),
-      (l.decryptSignalProto = $),
-      (l.decryptSignalMsgWithoutSaving = P),
-      (l.encryptSignalProto = N),
-      (l.getRemoteRegId = M),
-      (l.hasPendingPreKeySession = w),
-      (l.encryptSenderKeyMsgSignalProto = A),
-      (l.processSenderKeyDistributionMsg = F),
-      (l.decryptGroupSignalProto = O),
-      (l.getGroupSenderKeyInfo = B));
+    ((l.getCryptoLibModule = P),
+      (l.createSignalSession = N),
+      (l.decryptSignalProto = M),
+      (l.decryptSignalMsgWithoutSaving = w),
+      (l.encryptSignalProto = A),
+      (l.getRemoteRegId = F),
+      (l.hasPendingPreKeySession = O),
+      (l.encryptSenderKeyMsgSignalProto = B),
+      (l.processSenderKeyDistributionMsg = W),
+      (l.decryptGroupSignalProto = q),
+      (l.decryptGroupSignalProtoWithOneTimeSenderKey = U),
+      (l.getSenderKeyDistributionKeyId = V),
+      (l.getGroupSenderKeyInfo = z));
   },
   98,
 );

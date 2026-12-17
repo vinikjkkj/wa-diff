@@ -4,6 +4,7 @@ __d(
     "JSResourceForInteraction",
     "WALogger",
     "WAPromiseEach",
+    "WAWebBoolFunc",
     "WAWebGroupDataEpoch",
     "WAWebGroupGetMembershipApprovalRequestsJob",
     "WAWebGroupRootKeyParticipants",
@@ -40,10 +41,7 @@ __d(
       }
     }
     async function m(t, n, a, i) {
-      (a === void 0 &&
-        (a = function () {
-          return !0;
-        }),
+      (a === void 0 && (a = o("WAWebBoolFunc").returnTrue),
         i === void 0 && (i = !1));
       var l = async function () {
           return a() && !(i && (await _(t))) && a();

@@ -74,6 +74,8 @@ __d(
     "WAWebWamEnumMuteEntryPoint",
     "WAWebWamEnumProfileEntryPoint",
     "WDSDialogBridge",
+    "WDSIconIcNotificationsOff.react",
+    "WDSToast.react",
     "countWhere",
     "err",
     "gkx",
@@ -145,7 +147,9 @@ __d(
         i = t.activeNavBarItem,
         l = t.updateActiveNavBarItem,
         c = r("useWAWebUIM")(),
-        p = function (t) {
+        p = o("WDSToast.react").useWDSToast(),
+        f = p.showToast,
+        g = function (t) {
           var e = t.onSend,
             n = t.product;
           o("WAWebModalManager").ModalManager.open(
@@ -156,7 +160,7 @@ __d(
             { transition: "modal-flow", uim: c },
           );
         },
-        f = function (t, n) {
+        h = function (t, n) {
           o("WAWebModalManager").ModalManager.openMedia(
             d.jsx(
               o("WAWebProductCatalogProductImageViewFlowLoadable")
@@ -172,7 +176,7 @@ __d(
             { transition: "media-viewer", uim: c },
           );
         },
-        g = function (t, n, r, a, i) {
+        y = function (t, n, r, a, i) {
           o("WAWebModalManager").ModalManager.open(
             d.jsx(
               o("WAWebGroupsV4InviteFlowLoadable").GroupsV4InviteFlowLoadable,
@@ -186,7 +190,7 @@ __d(
             ),
           );
         },
-        h = function (t) {
+        C = function (t) {
           o("WAWebHeaderInfoPanelActions").openInfoPanel({
             chat: t,
             profileEntryPoint: o("WAWebWamEnumProfileEntryPoint")
@@ -194,7 +198,7 @@ __d(
             uim: c,
           });
         },
-        y = function (t, n, a, i, l, u) {
+        b = function (t, n, a, i, l, u) {
           if ((i === void 0 && (i = !0), l === void 0 && (l = !0), n)) {
             var e = function (n, r, i) {
               var e =
@@ -293,7 +297,7 @@ __d(
               }));
           }
         },
-        C = function (t, n, a) {
+        v = function (t, n, a) {
           if (t) {
             var e = s._(/*BTDS*/ "", [s._plural(t.length)]);
             if (n) {
@@ -339,10 +343,10 @@ __d(
                 a());
           }
         },
-        b = function (t, n, r, o) {
-          return y(t, n, 0, r, o);
+        S = function (t, n, r, o) {
+          return b(t, n, 0, r, o);
         },
-        v = function (t, n, r) {
+        R = function (t, n, r) {
           var e = o("WAWebMuteExpirations").calculateMuteExpiration(n);
           (o("WAWebUserPrefsGeneral").setLastChatMuteDuration(n),
             t.pendingAction++,
@@ -365,7 +369,7 @@ __d(
               threadLevelAction: "MUTE",
             }));
         },
-        S = function (t) {
+        L = function (t) {
           var e = o("WAWebABProps").getABPropConfigValue(
             "wa_web_enable_granular_notifications",
           );
@@ -380,23 +384,25 @@ __d(
               "WAWebMuteCollection",
             ).MuteCollection.setGlobalStatusNotificationReactionsEnabled(t));
         },
-        R = function (t, n, a) {
+        E = function (t, n, a) {
           a === void 0 && (a = !1);
           var e = s._(/*BTDS*/ ""),
             i = s._(/*BTDS*/ ""),
             l = s._(/*BTDS*/ "");
           if (n) {
-            var u = function (n, r) {
+            var u = function (n, a) {
               (t.mute({ expiration: n }),
-                S(!1),
-                o("WAWebToastManager").ToastManager.open(
-                  d.jsx(o("WAWebToast.react").Toast, {
-                    msg: o(
-                      "WAWebActionListenerHelpers",
-                    ).getMuteAllDurationLabel(r),
-                    id: o("WAWebToast.react").genId(),
-                  }),
-                ));
+                L(!1),
+                f({
+                  testid: "toast-body",
+                  align: "start",
+                  type: "default",
+                  Icon: r("WDSIconIcNotificationsOff.react"),
+                  message: o(
+                    "WAWebActionListenerHelpers",
+                  ).getMuteAllDurationLabel(a),
+                  dedupId: o("WAWebToast.react").genId(),
+                }));
             };
             o("WAWebModalManager").ModalManager.open(
               d.jsx(r("WAWebMutePopup.react"), {
@@ -408,12 +414,12 @@ __d(
             );
           } else {
             if (a) {
-              (t.unmute(), S(!0));
+              (t.unmute(), L(!0));
               return;
             }
             var m = function () {
               (t.unmute(),
-                S(!0),
+                L(!0),
                 o("WAWebModalManager").ModalManager.close(),
                 o("WAWebToastManager").ToastManager.open(
                   d.jsx(o("WAWebToast.react").Toast, {
@@ -433,7 +439,7 @@ __d(
             );
           }
         },
-        L = function (t, n) {
+        k = function (t, n) {
           var e = n.entryPoint,
             a = n.loggingParams,
             i = function (r) {
@@ -469,10 +475,10 @@ __d(
             }),
           );
         },
-        E = function (t) {
-          L(t, { entryPoint: 0 });
+        I = function (t) {
+          k(t, { entryPoint: 0 });
         },
-        k = function (t, n) {
+        T = function (t, n) {
           (t.pendingAction++,
             o("WAWebSetPinChatAction")
               .setPin(t, n)
@@ -481,7 +487,7 @@ __d(
                 t.pendingAction--;
               }));
         },
-        I = function (t, n, a) {
+        D = function (t, n, a) {
           (t.pendingAction++,
             n
               ? o("WAWebAddToFavoritesAction")
@@ -497,7 +503,7 @@ __d(
                     t.pendingAction--;
                   }));
         },
-        T = function (t, n) {
+        x = function (t, n) {
           var e = function () {
             o("WAWebAiChatActionLogger").logAiChatListAction(
               t.id,
@@ -512,7 +518,7 @@ __d(
             }),
           );
         },
-        D = function (t, n) {
+        $ = function (t, n) {
           o("WDSDialogBridge").openWDSDialog(
             d.jsx(
               o("WAWebClearSelectedChatsPopupLoadable")
@@ -521,7 +527,7 @@ __d(
             ),
           );
         },
-        x = function (t, n) {
+        P = function (t, n) {
           o("WDSDialogBridge").openWDSDialog(
             d.jsx(r("WAWebDeleteSelectedChatsPopup.react"), {
               chats: t,
@@ -529,7 +535,7 @@ __d(
             }),
           );
         },
-        $ = function (t) {
+        N = function (t) {
           var e = t.archive,
             n = t.chat,
             a = t.entryPoint,
@@ -563,14 +569,14 @@ __d(
                 n.pendingAction--;
               }));
         },
-        P = function (t) {
+        M = function (t) {
           var e = t.archive,
             n = t.chat,
             r = t.entryPoint,
             o = r === void 0 ? 0 : r,
             a = t.isBulkAction,
             i = t.showToast;
-          $({
+          N({
             archive: e,
             chat: n,
             entryPoint: o,
@@ -578,7 +584,7 @@ __d(
             showToast: i,
           });
         },
-        N = function (t, n) {
+        w = function (t, n) {
           (n ||
             o("WAWebQbmThreadLevelActionLogEventLazy").logQbmThreadLevelAction({
               chat: t,
@@ -592,7 +598,7 @@ __d(
                 t.pendingAction--;
               }));
         },
-        M = function (t, n) {
+        A = function (t, n) {
           if (
             !t ||
             t.some(function (e) {
@@ -610,7 +616,7 @@ __d(
             }),
           );
         },
-        w = function (t, n) {
+        F = function (t, n) {
           if (o("WAWebChatAssignmentUtils").canAssignChat(t) === !1) {
             o("WAWebModalManager").ModalManager.open(
               d.jsx(r("WAWebBizChatAssignmentAiRepliesModal.react"), {
@@ -632,7 +638,7 @@ __d(
               }),
             ));
         },
-        A = function (t, n) {
+        O = function (t, n) {
           o("WAWebBizAiAgentStatusUtils").canChangeAiReplyStatus(t) &&
             (n
               ? o("WAWebModalManager").ModalManager.open(
@@ -640,7 +646,7 @@ __d(
                 )
               : o("WAWebAIAgentAIReplyUtils").mutateAiReplyStatus(t));
         },
-        F = function (n, a, i, l, u, c) {
+        B = function (n, a, i, l, u, c) {
           u === void 0 && (u = "LEFT");
           var t = a.list;
           if (
@@ -700,7 +706,7 @@ __d(
                     a,
                     "undo",
                   ),
-                  await M(a.list, m));
+                  await A(a.list, m));
               },
             });
           } else
@@ -756,7 +762,7 @@ __d(
                       actionText: s._(/*BTDS*/ ""),
                       testid: "chat_thread_delete_msg_retry_button",
                       actionHandler: function () {
-                        return F(n, a, !1, m, u);
+                        return B(n, a, !1, m, u);
                       },
                     },
                   )
@@ -773,10 +779,10 @@ __d(
             b
           );
         },
-        O = function (t, n) {
+        W = function (t, n) {
           throw r("err")("This call is not supported");
         },
-        B = function (t, n, a) {
+        q = function (t, n, a) {
           var e,
             i,
             l = a.clearMedia,
@@ -807,7 +813,7 @@ __d(
             g = _[1];
           if (f)
             return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-          g && O(t, g);
+          g && W(t, g);
           var h = p.length,
             y = new (o("WAWebActionToast.react").ActionType)(
               o("WAWebChatGetters").getIsNewsletter(t)
@@ -873,7 +879,7 @@ __d(
             b
           );
         },
-        W = function (t, n) {
+        U = function (t, n) {
           o("WAWebModalManager").ModalManager.open(
             d.jsx(r("WAWebBizMerchantDetailsEntityTypePopup.react"), {
               legalEntityDetails: t,
@@ -882,7 +888,7 @@ __d(
             { transition: "modal", uim: c },
           );
         },
-        q = function (t, n, a, i, l, s, u) {
+        V = function (t, n, a, i, l, s, u) {
           o("WAWebModalManager").ModalManager.open(
             d.jsx(r("WAWebCountrySelectorPopup.react"), {
               title: t,
@@ -896,13 +902,13 @@ __d(
             { transition: "modal", uim: c },
           );
         },
-        U = function () {
+        H = function () {
           o("WAWebModalManager").ModalManager.open(
             d.jsx(o("WAWebCommandPalette.react").CommandPaletteModal, {}),
             { transition: "modal", uim: c },
           );
         },
-        V = function (t) {
+        G = function (t) {
           var e = t === void 0 ? {} : t,
             n = e.options,
             o = e.prefilledDescription,
@@ -919,7 +925,7 @@ __d(
               e({ options: n, prefilledDescription: o, prefilledTitle: a });
             });
         },
-        H = function (t, n, r, a) {
+        z = function (t, n, r, a) {
           o("WAWebDrawerManager").DrawerManager.openDrawerRight(
             d.jsx(
               o("WAWebEventInfoFlowLoadable").EventInfoFlowLoadable,
@@ -933,21 +939,21 @@ __d(
         (n = o("useWAWebListener")).useListener(
           (a = o("WAWebCmd")).Cmd,
           ["mute_all_reactions"],
-          R,
+          E,
         ),
-        n.useListener(a.Cmd, ["mute_chat"], b),
-        n.useListener(a.Cmd, ["mute_chat_multiselect"], C),
-        n.useListener(a.Cmd, ["mute_chat_with_duration"], v),
-        n.useListener(a.Cmd, ["mute_chat_from_entrypoint"], y),
-        n.useListener(a.Cmd, ["archive_chat"], P),
-        n.useListener(a.Cmd, ["archive_chat_from_entrypoint"], $),
-        n.useListener(a.Cmd, ["clear_chat"], T),
-        n.useListener(a.Cmd, ["clear_selected_chats"], D),
-        n.useListener(a.Cmd, ["delete_selected_chats"], x),
-        n.useListener(a.Cmd, ["mark_chat_unread"], N),
-        n.useListener(a.Cmd, ["pin_chat"], k),
-        n.useListener(a.Cmd, ["assign_chat"], w),
-        n.useListener(a.Cmd, ["favorite_chat"], I),
+        n.useListener(a.Cmd, ["mute_chat"], S),
+        n.useListener(a.Cmd, ["mute_chat_multiselect"], v),
+        n.useListener(a.Cmd, ["mute_chat_with_duration"], R),
+        n.useListener(a.Cmd, ["mute_chat_from_entrypoint"], b),
+        n.useListener(a.Cmd, ["archive_chat"], M),
+        n.useListener(a.Cmd, ["archive_chat_from_entrypoint"], N),
+        n.useListener(a.Cmd, ["clear_chat"], x),
+        n.useListener(a.Cmd, ["clear_selected_chats"], $),
+        n.useListener(a.Cmd, ["delete_selected_chats"], P),
+        n.useListener(a.Cmd, ["mark_chat_unread"], w),
+        n.useListener(a.Cmd, ["pin_chat"], T),
+        n.useListener(a.Cmd, ["assign_chat"], F),
+        n.useListener(a.Cmd, ["favorite_chat"], D),
         n.useListener(
           a.Cmd,
           ["send_star_msgs"],
@@ -958,25 +964,25 @@ __d(
           ["send_unstar_msgs"],
           o("WAWebActionListenerHelpers").handleSendUnstarMsgs,
         ),
-        n.useListener(a.Cmd, ["send_delete_msgs"], F),
-        n.useListener(a.Cmd, ["send_revoke_msgs"], B),
-        n.useListener(a.Cmd, ["delete_or_exit_chat"], E),
-        n.useListener(a.Cmd, ["delete_or_exit_chat_from_entrypoint"], L),
-        n.useListener(a.Cmd, ["product_image_viewer_modal"], f),
-        n.useListener(a.Cmd, ["mute_all_reactions"], R),
-        n.useListener(a.Cmd, ["attach_product"], p),
-        n.useListener(a.Cmd, ["show_country_selector_popup"], q),
-        n.useListener(a.Cmd, "show_merchant_details_entity_type_popup", W),
-        n.useListener(a.Cmd, ["open_groups_v4_invite_request_flow"], g),
-        n.useListener(a.Cmd, ["open_profile"], h),
-        n.useListener(a.Cmd, ["open_command_palette"], U),
+        n.useListener(a.Cmd, ["send_delete_msgs"], B),
+        n.useListener(a.Cmd, ["send_revoke_msgs"], q),
+        n.useListener(a.Cmd, ["delete_or_exit_chat"], I),
+        n.useListener(a.Cmd, ["delete_or_exit_chat_from_entrypoint"], k),
+        n.useListener(a.Cmd, ["product_image_viewer_modal"], h),
+        n.useListener(a.Cmd, ["mute_all_reactions"], E),
+        n.useListener(a.Cmd, ["attach_product"], g),
+        n.useListener(a.Cmd, ["show_country_selector_popup"], V),
+        n.useListener(a.Cmd, "show_merchant_details_entity_type_popup", U),
+        n.useListener(a.Cmd, ["open_groups_v4_invite_request_flow"], y),
+        n.useListener(a.Cmd, ["open_profile"], C),
+        n.useListener(a.Cmd, ["open_command_palette"], H),
         r("useWAWebBotActionListeners")(i, l),
         r("useWAWebCustomerManagerActionListeners")(i, l),
         r("useWAWebCommunityActionListeners")(),
         r("useWAWebNewsletterActionListeners")(),
-        n.useListener(a.Cmd, ["trigger_bugreport_v2"], V),
-        n.useListener(a.Cmd, ["open_event_info_drawer"], H),
-        n.useListener(a.Cmd, ["change_ai_reply_status"], A),
+        n.useListener(a.Cmd, ["trigger_bugreport_v2"], G),
+        n.useListener(a.Cmd, ["open_event_info_drawer"], z),
+        n.useListener(a.Cmd, ["change_ai_reply_status"], O),
         null
       );
     }

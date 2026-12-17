@@ -22,15 +22,15 @@ __d(
         t.connectionId,
       );
       return n == null
-        ? Promise.resolve(C("read-muse-agent-chat", "invalid_id"))
-        : y("read-muse-agent-chat", async function (r) {
+        ? Promise.resolve(b("read-muse-agent-chat", "invalid_id"))
+        : C("read-muse-agent-chat", async function (r) {
             var a = await r.request("GET", n, {
               responseShape: "flat-or-envelope",
             });
             if (a.kind === "Rejected" && a.statusCode === c)
               return { kind: "ok", value: null };
             if (a.kind !== "Ok")
-              return C("read-muse-agent-chat", a.kind.toLowerCase());
+              return b("read-muse-agent-chat", a.kind.toLowerCase());
             var i = o(
                 "WAWebHatchPeerConnectionsDecoder",
               ).decodeMuseAgentChatDetail(a.value),
@@ -56,34 +56,30 @@ __d(
       var t = await o(
         "WAWebHatchPeerConnectionsActions",
       ).readHatchPeerConnections();
-      if (t.kind !== "ok") return C("find-group-muse-agent-chat", t.kind);
-      var n = t.value.filter(function (t) {
-          var n;
-          return ((n = t.groupWid) == null ? void 0 : n.equals(e)) === !0;
-        }),
-        r = n[0];
-      if (r == null || g(n)) return { kind: "ok", value: null };
-      var a = await d(r);
-      return a.kind !== "ok"
-        ? a
+      if (t.kind !== "ok") return b("find-group-muse-agent-chat", t.kind);
+      var n = g(t.value, e);
+      if (n == null) return { kind: "ok", value: null };
+      var r = await d(n);
+      return r.kind !== "ok"
+        ? r
         : {
             kind: "ok",
             value:
-              a.value == null
+              r.value == null
                 ? null
-                : { museAgentChat: a.value, connections: t.value },
+                : { museAgentChat: r.value, connections: t.value },
           };
     }
     function p(e) {
-      return y("read-muse-agent-chat-members", async function (t) {
+      return C("read-muse-agent-chat-members", async function (t) {
         var n,
           r,
           a = await t.circles();
         if (a.kind !== "Ok")
-          return C("read-muse-agent-chat-members", a.kind.toLowerCase());
+          return b("read-muse-agent-chat-members", a.kind.toLowerCase());
         var i = o("WAWebMuseAgentChatDecoder").decodeMuseAgentChats(a.value);
         return i == null
-          ? C("read-muse-agent-chat-members", "malformed")
+          ? b("read-muse-agent-chat-members", "malformed")
           : {
               kind: "ok",
               value:
@@ -99,7 +95,7 @@ __d(
       });
     }
     function _() {
-      return y("read-muse-agent-chat-own-muse-id", async function (e) {
+      return C("read-muse-agent-chat-own-muse-id", async function (e) {
         var t,
           n = await e.request(
             "GET",
@@ -116,20 +112,20 @@ __d(
                   ? t
                   : null,
             }
-          : C("read-muse-agent-chat-own-muse-id", n.kind.toLowerCase());
+          : b("read-muse-agent-chat-own-muse-id", n.kind.toLowerCase());
       });
     }
     async function f(e, t) {
-      var n = await y("read-muse-agent-chat-member-avatar", async function (n) {
+      var n = await C("read-muse-agent-chat-member-avatar", async function (n) {
         var r = await n.circleMemberAvatar(e, t);
         return r.kind === "Rejected" &&
           (r.statusCode === c || r.statusCode === u)
           ? { kind: "failed" }
           : r.kind !== "Ok"
-            ? C("read-muse-agent-chat-member-avatar", r.kind.toLowerCase())
-            : h(r.value)
+            ? b("read-muse-agent-chat-member-avatar", r.kind.toLowerCase())
+            : y(r.value)
               ? { kind: "ok", value: r.value }
-              : C("read-muse-agent-chat-member-avatar", "not_jpeg");
+              : b("read-muse-agent-chat-member-avatar", "not_jpeg");
       });
       return n.kind === "ok"
         ? o("WAWebHatchPeerConnectionsActions").createHatchPeerJpegObjectUrl(
@@ -137,7 +133,15 @@ __d(
           )
         : null;
     }
-    function g(e) {
+    function g(e, t) {
+      var n = e.filter(function (e) {
+          var n;
+          return ((n = e.groupWid) == null ? void 0 : n.equals(t)) === !0;
+        }),
+        r = n[0];
+      return h(n) ? null : r;
+    }
+    function h(e) {
       return (
         new Set(
           e.map(function (e) {
@@ -150,12 +154,12 @@ __d(
         ).size > 1
       );
     }
-    function h(e) {
+    function y(e) {
       return s.every(function (t, n) {
         return e[n] === t;
       });
     }
-    async function y(e, t) {
+    async function C(e, t) {
       if (!o("WAWebHatchFrontendGating").isMuseAgentChatEnabled())
         return { kind: "failed" };
       var n = await o("WAWebHatchVmRun").runWithHatchVmApi(
@@ -177,7 +181,7 @@ __d(
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "no_vm"
         )
-          return C(e, "no_vm");
+          return b(e, "no_vm");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "stale"
@@ -189,7 +193,7 @@ __d(
         );
       })(n);
     }
-    function C(t, n) {
+    function b(t, n) {
       return (
         o("WALogger")
           .WARN(

@@ -388,7 +388,7 @@ __d(
       var u;
       try {
         u = await o("WAWebSoundStickerAudioValidation").checkSoundStickerAudio({
-          input: s,
+          input: s.slice(0),
           mimetype: e.mimetype,
           downloadQpl: l,
         });

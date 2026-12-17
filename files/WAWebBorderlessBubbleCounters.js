@@ -38,6 +38,10 @@ __d(
           r("WAWebODS").incr("web.borderless_bubbles.deny.channel_meta");
           break e;
         }
+        if (e === "received_broadcast") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.received_broadcast");
+          break e;
+        }
         if (e === "forwarded_attribution") {
           r("WAWebODS").incr(
             "web.borderless_bubbles.deny.forwarded_attribution",
@@ -64,6 +68,36 @@ __d(
         }
         if (e === "legacy_link_preview") {
           r("WAWebODS").incr("web.borderless_bubbles.deny.legacy_link_preview");
+          break e;
+        }
+        if (e === "unbubbled_sticker") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.unbubbled_sticker");
+          break e;
+        }
+        if (e === "unbubbled_round_video") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.unbubbled_round_video",
+          );
+          break e;
+        }
+        if (e === "unbubbled_instant") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.unbubbled_instant");
+          break e;
+        }
+        if (e === "unbubbled_large_emoji") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.unbubbled_large_emoji",
+          );
+          break e;
+        }
+        if (e === "unbubbled_transparent") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.unbubbled_transparent",
+          );
+          break e;
+        }
+        if (e === "bubbled_sticker") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.bubbled_sticker");
           break e;
         }
         if (e === "unsupported_content") {
@@ -140,12 +174,38 @@ __d(
           r("WAWebODS").incr("web.borderless_bubbles.fallback.media_pip");
           break e;
         }
+        if (e === "poll_no_votes") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.poll_no_votes");
+          break e;
+        }
         if (e === "render_error") {
           r("WAWebODS").incr("web.borderless_bubbles.fallback.render_error");
           break e;
         }
         if (e === "routing") {
           r("WAWebODS").incr("web.borderless_bubbles.fallback.routing");
+          break e;
+        }
+        if (e === "album_not_ready") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.album_not_ready");
+          break e;
+        }
+        if (e === "content_action_unmappable") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.content_action_unmappable",
+          );
+          break e;
+        }
+        if (e === "newsletter_actions") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.newsletter_actions",
+          );
+          break e;
+        }
+        if (e === "channel_run_sender") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.channel_run_sender",
+          );
           break e;
         }
         throw Error(

@@ -43,13 +43,28 @@ __d(
         groupId: i,
       });
     }
-    async function c(e, t, n) {
+    function c(e) {
+      var t = e.ciphertext,
+        n = e.senderKeyDistribution;
+      return o(
+        "WAWebCryptoLibrary",
+      ).decryptGroupSignalProtoWithOneTimeSenderKey({
+        ciphertext: t,
+        senderKeyDistribution: n,
+      });
+    }
+    function d(e) {
+      return o("WAWebCryptoLibrary").getSenderKeyDistributionKeyId(e);
+    }
+    async function m(e, t, n) {
       return o("WAWebCryptoLibrary").encryptSenderKeyMsgSignalProto(e, t, n);
     }
     ((l.decryptSignalProto = e),
       (l.encryptSignalProto = s),
       (l.decryptGroupSignalProto = u),
-      (l.encryptSenderKeyMsgSignalProto = c));
+      (l.decryptGroupSignalProtoWithOneTimeSenderKey = c),
+      (l.getSenderKeyDistributionKeyId = d),
+      (l.encryptSenderKeyMsgSignalProto = m));
   },
   98,
 );

@@ -746,30 +746,30 @@ __d(
         }
       }
     }
-    async function H(e, t, n, r, a, i, l, u) {
-      var c = n != null ? n : t[0].joinTime;
-      if (c != null) {
-        var d = o("WAWebGroupHistoryRestrictionHelper").filterParticipants(
+    async function H(e, t, n, a, i, l, u, c) {
+      var d = n != null ? n : t[0].joinTime;
+      if (d != null) {
+        var m = o("WAWebGroupHistoryRestrictionHelper").filterParticipants(
             [].concat(
               t.map(function (e) {
                 return e.contact.id;
               }),
-              u,
+              c,
             ),
           ),
-          m = d.historyReceivers,
-          p = d.nonHistoryReceivers;
-        if (m.length !== 0) {
-          var f = o("WAWebFrontendContactGetters").getFormattedShortName(
+          p = m.historyReceivers,
+          f = m.nonHistoryReceivers;
+        if (p.length !== 0) {
+          var g = o("WAWebFrontendContactGetters").getFormattedShortName(
               t[0].contact,
             ),
             h = t.length - 1,
             y = o("WAWebWidToJid").widToGroupJid(e),
-            C = G(a, l, m, i);
+            C = G(i, u, p, l);
           try {
             var b = await o(
                 "WAWebSendHistoryBundleAction",
-              ).sendHistoryBundleAction(y, m, p, r, c, C),
+              ).sendHistoryBundleAction(y, p, f, a, d, C),
               v = b.bundleAcked,
               S = b.noticeAcked;
             if (
@@ -790,14 +790,16 @@ __d(
                 bundleAcked: v,
                 noticeAcked: S,
               }),
-              o("WAWebToastManager").ToastManager.open(
-                g.jsx(o("WAWebToast.react").Toast, {
-                  msg: s._(/*BTDS*/ "", [
-                    s._plural(h, "number of other recipients"),
-                    s._param("firstPersonName", f),
-                  ]),
-                }),
-              ));
+              o("WDSToastImperativeHost").showWDSToast({
+                testid: "toast-body",
+                align: "start",
+                type: "default",
+                Icon: r("WDSIconIcHistory.react"),
+                message: s._(/*BTDS*/ "", [
+                  s._plural(h, "number of other recipients"),
+                  s._param("firstPersonName", g),
+                ]),
+              }));
           } catch (e) {
             o("WALogger")
               .ERROR(

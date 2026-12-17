@@ -11,7 +11,7 @@ __d(
     async function e(e) {
       if (e.length === 0) return [];
       var t = o("WAWebSchemaChat").getChatTable(),
-        n = await s(t, e);
+        n = await c(t, e);
       if (n.length === 0) return [];
       var a = o("WATimeUtils").unixTimeMs(),
         i = await Promise.all(
@@ -38,7 +38,7 @@ __d(
           },
           "setChannelsFolderPlacement",
           function () {
-            return u(t, n);
+            return d(t, n);
           },
         ),
         l.length > 0 &&
@@ -55,7 +55,31 @@ __d(
         })
       );
     }
-    async function s(e, t) {
+    async function s(e) {
+      var t = await o("WAWebSchemaChat").getChatTable().get(e.toString(), !1);
+      return t == null ? null : t.newsletterShowInAll === !0;
+    }
+    async function u(e) {
+      var t = o("WAWebSchemaChat").getChatTable(),
+        n = await r(
+          "WAWebChannelsFolderChatPreferenceSync",
+        ).getPlacementMutation(o("WATimeUtils").unixTimeMs(), !1, e);
+      (await o("WAWebSyncdCoreApi").lockForSync(
+        [],
+        [n],
+        async function () {
+          var n = await t.get(e.toString(), !1);
+          n != null &&
+            n.newsletterShowInAll === !0 &&
+            (await t.merge(n.id, { newsletterShowInAll: void 0 }));
+        },
+        "resetUnfollowedChannelFolderPlacement",
+      ),
+        o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {
+          updates: [{ id: e, newsletterShowInAll: void 0 }],
+        }));
+    }
+    async function c(e, t) {
       for (
         var n = await e.bulkGet(
             t.map(function (e) {
@@ -76,7 +100,7 @@ __d(
       }
       return r;
     }
-    async function u(e, t) {
+    async function d(e, t) {
       var n = await e.bulkGet(
         t.map(function (e) {
           return e.id.toString();
@@ -87,7 +111,9 @@ __d(
         return e != null;
       });
     }
-    l.setChannelsFolderPlacement = e;
+    ((l.setChannelsFolderPlacement = e),
+      (l.getStoredChannelShownInAll = s),
+      (l.resetUnfollowedChannelFolderPlacement = u));
   },
   98,
 );

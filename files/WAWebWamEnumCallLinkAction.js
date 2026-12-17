@@ -15,11 +15,6 @@ __d(
       SHARE_CALL_LINK_COPY: 10,
       SHARE_CALL_LINK_SHARE_SHEET: 11,
       TOGGLE_WAITING_ROOM: 12,
-      SMS_ENTRY_SHOWN: 13,
-      SMS_SHEET_OPEN: 14,
-      SMS_SEND_TAP: 15,
-      SMS_SENT: 16,
-      SMS_APP_OPENED: 17,
     });
     i.CALL_LINK_ACTION = e;
   },

@@ -83,7 +83,6 @@ __d(
       CALL_TRANSFER_NOTIFICATION: 78,
       CALL_TRANSFER_XDR_PROMPT: 79,
       CALL_TRANSFER_LOBBY: 80,
-      NEW_CALL_DRAWER: 81,
     });
     i.SUB_SURFACE = e;
   },

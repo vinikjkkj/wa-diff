@@ -180,6 +180,7 @@ __d(
                 };
         return babelHelpers.extends({}, s, {
           keyActivation: S(a, d, u),
+          onPress: i.state === "downloadable" ? d : void 0,
           onTransferPress: d,
         });
       }

@@ -11,35 +11,45 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u =
+      u,
+      c =
         e !== void 0
           ? e
           : (e = n("WAWebWorkDirectoryFetchMemberProfileJobQuery.graphql")),
-      c = { type: "not-found" },
-      d = { type: "failed" },
-      m = new Map();
-    async function p(e) {
-      var t = await _(e);
+      d = { type: "not-found" },
+      m = { type: "failed" },
+      p = new Map(),
+      _ = new Set();
+    async function f(e) {
+      var t = await g(e);
       return t.type === "found" ? t.profile : null;
     }
-    function _(e) {
+    function g(e) {
       var t = e.toString(),
-        n = m.get(t);
+        n = p.get(t);
       if (n != null) return n;
-      var r = g(e).finally(function () {
-        m.get(t) === r && m.delete(t);
+      var r = C(e).then(function (n) {
+        return (p.get(t) === r && (p.delete(t), b(e, n)), n);
       });
-      return (m.set(t, r), r);
+      return (p.set(t, r), r);
     }
-    function f(e) {
-      m.delete(e.toString());
+    function h(e) {
+      p.delete(e.toString());
     }
-    async function g(e) {
+    function y(e) {
+      return (
+        _.add(e),
+        function () {
+          _.delete(e);
+        }
+      );
+    }
+    async function C(e) {
       try {
         var t, n;
         await o("WAWebCanonicalUtils").waitForCanonicalPresent();
         var a = await o("WAWebRelayClient").fetchQuery(
-            u,
+            c,
             { lid: e.user },
             { environmentType: "whatsapp_web", fetchPolicy: "network-only" },
           ),
@@ -47,7 +57,7 @@ __d(
             a == null
               ? void 0
               : a.xwa_whatsapp_for_work_employee_directory_member;
-        if (i == null) return c;
+        if (i == null) return d;
         var l = {
           companyName: o("WAWebWorkProfileServerValues").toShownValue(
             i.company_name,
@@ -56,11 +66,11 @@ __d(
             i.designation,
           ),
           team: o("WAWebWorkProfileServerValues").toShownValue(i.team),
-          workHours: y((t = i.work_hours) == null ? void 0 : t.intervals),
+          workHours: S((t = i.work_hours) == null ? void 0 : t.intervals),
           workHoursTimeZone: o("WAWebWorkProfileServerValues").toShownValue(
             (n = i.work_hours) == null ? void 0 : n.timezone,
           ),
-          silenceOutsideWorkHours: h(i.silence_outside_work_hours),
+          silenceOutsideWorkHours: v(i.silence_outside_work_hours),
         };
         return { type: "found", profile: l };
       } catch (e) {
@@ -74,16 +84,36 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("work-directory-member-profile-fetch-failed"),
-          d
+          m
         );
       }
     }
-    function h(e) {
+    function b(e, t) {
+      if (t.type !== "failed") {
+        var n = t.type === "found" ? t.profile : null;
+        _.forEach(function (t) {
+          try {
+            t(e, n);
+          } catch (e) {
+            o("WALogger")
+              .ERROR(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[work-directory] a member profile listener failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("work-directory-member-profile-listener-failed");
+          }
+        });
+      }
+    }
+    function v(e) {
       return e == null
         ? null
         : { messages: e.messages === !0, calls: e.calls === !0 };
     }
-    function y(e) {
+    function S(e) {
       var t = (e != null ? e : []).flatMap(function (e) {
         var t = e.day_of_week,
           n = e.end_minute,
@@ -98,9 +128,10 @@ __d(
       });
       return t.length === 0 ? null : t;
     }
-    ((l.fetchWorkDirectoryMemberProfile = p),
-      (l.fetchWorkDirectoryMemberProfileResult = _),
-      (l.forgetWorkDirectoryMemberProfileRequest = f));
+    ((l.fetchWorkDirectoryMemberProfile = f),
+      (l.fetchWorkDirectoryMemberProfileResult = g),
+      (l.forgetWorkDirectoryMemberProfileRequest = h),
+      (l.subscribeToWorkDirectoryMemberProfiles = y));
   },
   98,
 );

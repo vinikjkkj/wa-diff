@@ -3,7 +3,6 @@ __d(
   [
     "WALogger",
     "WAWebApplyLeadStageSublistAction",
-    "WAWebBoolFunc",
     "WAWebCustomerManagerSaveQpl",
     "WAWebSyncLeadStageToProfile",
     "getErrorSafe",
@@ -14,30 +13,30 @@ __d(
       var s = c(n, a, i),
         u = o("WAWebCustomerManagerSaveQpl").observeCustomerManagerSave(s);
       s == null || s.point("write_start");
-      var m = [].concat(s != null ? [u.onReceipt] : [], l != null ? [l] : []);
+      var m = null,
+        p = [
+          function (e) {
+            m = e;
+          },
+        ].concat(s != null ? [u.onReceipt] : [], l != null ? [l] : []);
       return o("WAWebApplyLeadStageSublistAction")
-        .applyLeadStageSublistForProfile(
-          t,
-          n,
-          a,
-          babelHelpers.extends(
-            { logLeadSignal: !0 },
-            m.length > 0
-              ? {
-                  onLocalReceipt: function (t) {
-                    m.forEach(function (e) {
-                      d(e, t);
-                    });
-                  },
-                }
-              : null,
-          ),
-        )
-        .then(function () {
-          (u.finish(),
-            o("WAWebSyncLeadStageToProfile").syncLeadStageToProfile(t, n));
+        .applyLeadStageSublistForProfile(t, n, a, {
+          logLeadSignal: !0,
+          onLocalReceipt: function (t) {
+            p.forEach(function (e) {
+              d(e, t);
+            });
+          },
         })
-        .then(o("WAWebBoolFunc").returnTrue)
+        .then(function (e) {
+          return (
+            u.finish(),
+            !e || m === "blocked"
+              ? !1
+              : (o("WAWebSyncLeadStageToProfile").syncLeadStageToProfile(t, n),
+                !0)
+          );
+        })
         .catch(function (t) {
           return (
             u.fail("write_failed"),
