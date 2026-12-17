@@ -174,6 +174,8 @@ __d(
         SUGGESTED_AUDIENCE_CARD_ERROR: "suggested_audience_card_error",
         SUGGESTED_AUDIENCE_CARDS_IMPRESSION:
           "suggested_audience_cards_impression",
+        TOP_BROADCAST_DUPLICATE_BUTTON: "top_broadcast_duplicate_button",
+        TOP_BROADCAST_VIEW_REPORT_BUTTON: "top_broadcast_view_report_button",
         TOS_NUX_ACCEPT: "tos_nux_accept",
         TOS_NUX_ACCEPT_FAILED: "tos_nux_accept_failed",
         TOS_NUX_ACCEPT_SUCCESS: "tos_nux_accept_success",

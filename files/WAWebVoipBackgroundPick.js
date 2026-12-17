@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebVoipBackgroundImages",
+    "WAWebVoipBackgroundPickStats",
     "WAWebVoipCustomBackground",
     "WAWebVoipVideoEffectsState",
     "getErrorSafe",
@@ -23,22 +24,26 @@ __d(
         }
       );
     }
-    function m(e) {
+    function m(e, t) {
+      var n = t === void 0 ? {} : t,
+        r = n.isNewStockPick,
+        a = r === void 0 ? !1 : r;
       if (o("WAWebVoipBackgroundImages").isBackgroundImageUnusable(e)) {
-        y({ id: e, state: "unusable" });
+        (g(e, a), C({ id: e, state: "unusable" }));
         return;
       }
-      var t = { id: e, state: "loading" };
-      y(t);
-      var n = o("WAWebVoipVideoEffectsState").subscribeToVideoEffectsStop(
+      o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(e, a);
+      var i = { id: e, state: "loading" };
+      C(i);
+      var l = o("WAWebVoipVideoEffectsState").subscribeToVideoEffectsStop(
         function () {
-          s === t && y(null);
+          s === i && C(null);
         },
       );
-      g(t, n);
+      h(i, l);
     }
     function p(e) {
-      y(null);
+      (o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(), C(null));
       e: {
         if (e === "none") {
           o("WAWebVoipVideoEffectsState").chooseNoBackground();
@@ -55,11 +60,12 @@ __d(
       }
     }
     function _(e) {
+      o("WAWebVoipBackgroundPickStats").recordBackgroundChoice();
       var t = { state: "adding" };
-      y(t);
+      C(t);
       var n = o("WAWebVoipVideoEffectsState").subscribeToVideoEffectsStop(
         function () {
-          s === t && y(null);
+          s === t && C(null);
         },
       );
       o("WAWebVoipCustomBackground")
@@ -73,7 +79,7 @@ __d(
                       e.picture,
                     ),
                   )
-                : y({ state: e.status })));
+                : C({ state: e.status })));
         });
     }
     function f(e) {
@@ -87,19 +93,26 @@ __d(
         }
         return null;
       })(s);
-      (t === e && y(null),
+      (t === e && C(null),
         o("WAWebVoipCustomBackground").removeCustomBackground(e),
         o("WAWebVoipVideoEffectsState").getVideoEffectsSnapshot().image === e &&
           o("WAWebVoipVideoEffectsState").blurInsteadOfBackgroundImage());
     }
-    function g(t, n) {
+    function g(e, t) {
+      t
+        ? (o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(e, !0),
+          o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!1))
+        : o("WAWebVoipBackgroundPickStats").discardLoadingBackgroundPick();
+    }
+    function h(t, n) {
       var a = t.id;
       o("WAWebVoipBackgroundImages")
         .getBackgroundImage(a)
         .then(
           function () {
             s === t &&
-              (y(null),
+              (o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!0),
+              C(null),
               o("WAWebVoipVideoEffectsState").chooseBackgroundImage(a));
           },
           function (n) {
@@ -114,22 +127,24 @@ __d(
               )
               .catching(r("getErrorSafe")(n)),
               s === t &&
-                y({
+                (o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!1),
+                C({
                   id: a,
                   state: o(
                     "WAWebVoipBackgroundImages",
                   ).isBackgroundImageUnusable(a)
                     ? "unusable"
                     : "failed",
-                }));
+                })));
           },
         )
         .finally(n);
     }
-    function h() {
-      y(null);
+    function y() {
+      (o("WAWebVoipBackgroundPickStats").discardLoadingBackgroundPick(),
+        C(null));
     }
-    function y(e) {
+    function C(e) {
       e !== s &&
         ((s = e),
         u.forEach(function (e) {
@@ -142,7 +157,7 @@ __d(
       (l.pickRoom = p),
       (l.pickBackgroundPhoto = _),
       (l.removeBackgroundPhoto = f),
-      (l.clearBackgroundPick = h));
+      (l.clearBackgroundPick = y));
   },
   98,
 );

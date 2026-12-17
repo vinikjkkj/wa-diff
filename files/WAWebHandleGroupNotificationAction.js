@@ -2,6 +2,7 @@ __d(
   "WAWebHandleGroupNotificationAction",
   [
     "WALogger",
+    "WATimeUtils",
     "WAWebApiParticipantStore",
     "WAWebBackendApi",
     "WAWebBackendEventBus",
@@ -15,9 +16,11 @@ __d(
     "WAWebGroupAgentDeletedChat",
     "WAWebGroupAgentPrivacyNotice",
     "WAWebGroupAgentRemovalSystemMsgs",
+    "WAWebGroupDataEpoch",
     "WAWebGroupHistoryParticipantJob",
     "WAWebGroupLinkJoinUtils",
     "WAWebGroupQueryJob",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebGroupSystemMsg",
     "WAWebGroupType",
     "WAWebGroupUtils",
@@ -33,11 +36,12 @@ __d(
     "WAWebShouldTriggerQueryGroupInfo",
     "WAWebUpdateDbForGroupActionApi",
     "WAWebUserUtils",
+    "getErrorSafe",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f, g, h, y, C;
-    async function b(e) {
+    var e, s, u, c, d, m, p, _, f, g, h, y, C, b;
+    async function v(e) {
       var t = await Promise.all([
           o("WAWebDBGroupsGroupMetadata").getGroupMetadata(e),
           o("WAWebSchemaChat").getChatTable().get(e.toString(), !1),
@@ -46,7 +50,7 @@ __d(
         r = t[1];
       return !!n || (!!r && !!r.t);
     }
-    async function v(e) {
+    async function S(e) {
       var t = e.action,
         n = e.actionShouldBeHiddenFromNonAdmins,
         r = e.meta,
@@ -61,7 +65,7 @@ __d(
       }
       return t.participants;
     }
-    async function S(e, t, n) {
+    async function R(e, t, n) {
       n === void 0 && (n = !1);
       var r = await o(
         "WAWebGroupHistoryParticipantJob",
@@ -74,33 +78,51 @@ __d(
         ),
       );
     }
-    function R(e, t, n) {
+    function L(e, t, n) {
       return (
         t.actionType === o("WAWebGroupType").GROUP_ACTIONS.PROMOTE &&
         !n &&
         e.offline == null
       );
     }
-    async function L(e, t, n, r, a, i) {
-      (n === void 0 && (n = !1),
-        a === void 0 && (a = !1),
+    async function E(e, t, n, r, a, i, l) {
+      (r === void 0 && (r = !1),
         i === void 0 && (i = !1),
+        l === void 0 && (l = !1),
+        o("WAWebGroupDataEpoch").beginGroupJoin(e.chatId));
+      try {
         await o("WAWebHandleGroupCreation").handleGroupCreation({
           groupInfo: t,
-          isJoinViaInviteLink: a,
-          isOffline: n,
+          isJoinViaInviteLink: i,
+          isOffline: r,
           meta: e,
-          suppressInitialE2EENotice: i,
-        }),
-        r != null &&
+          suppressInitialE2EENotice: l,
+        });
+      } finally {
+        o("WAWebGroupDataEpoch").endGroupJoin(e.chatId);
+      }
+      var s = a != null || !n;
+      (s &&
+        e.ts != null &&
+        (await o(
+          "WAWebGroupRootKeyEntryPoints",
+        ).noteGroupRootKeyMembershipEvent(e.chatId, "joinedAtMs", e.ts * 1e3)),
+        o("WAWebGroupRootKeyEntryPoints").refreshServerGroupKeyAfterJoin(
+          e.chatId,
+          s,
+        ),
+        a != null &&
           (await o("WAWebUpdateDbForGroupActionApi").updateDBForGroupAction(
             e,
+            a,
             r,
-            n,
           ),
-          S(e, r)));
+          R(e, a)),
+        o(
+          "WAWebGroupRootKeyEntryPoints",
+        ).replayGroupRootKeyMsgsAfterMembershipSync([e.chatId]));
     }
-    function E(e, t, n) {
+    function k(e, t, n) {
       var r =
         n.defaultSubgroup === !0 || n.isLidAddressingMode === !0
           ? o("WAWebUserUtils").getMeLidUserOrThrow()
@@ -127,12 +149,12 @@ __d(
         };
       }
     }
-    async function k(e) {
-      var t = await I(e),
+    async function I(e) {
+      var t = await T(e),
         n = t.written;
       await n;
     }
-    async function I(t) {
+    async function T(t) {
       var n = t.isOffline,
         r = n === void 0 ? !1 : n,
         a = t.meta,
@@ -164,7 +186,7 @@ __d(
       var u = [],
         c = await Promise.all(
           a.actions.map(function (e) {
-            return D({
+            return x({
               action: e,
               agentChangeInDeletedChat: i,
               isOffline: r,
@@ -173,7 +195,7 @@ __d(
             });
           }),
         ),
-        d = c.includes(!0) && l != null ? T(l, r) : Promise.resolve(),
+        d = c.includes(!0) && l != null ? D(l, r) : Promise.resolve(),
         m = Promise.all(
           [].concat(
             u.map(function (e) {
@@ -197,9 +219,9 @@ __d(
         ).then(function () {});
       return (r || (await m), { written: m });
     }
-    async function T(e, t) {
+    async function D(e, t) {
       try {
-        await P([e], t);
+        await N([e], t);
       } catch (e) {
         o("WALogger")
           .LOG(
@@ -213,7 +235,7 @@ __d(
           .sendLogs("group-notification-e2ee-notice-write-error");
       }
     }
-    async function D(e) {
+    async function x(e) {
       var t = e.action,
         n = e.agentChangeInDeletedChat,
         a = e.isOffline,
@@ -237,7 +259,7 @@ __d(
           t.actionType,
         )
         .tags("groups");
-      var C = [];
+      var b = [];
       try {
         if (
           (await o(
@@ -254,25 +276,25 @@ __d(
             o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
               .CREATE)
         ) {
-          var k,
-            I,
-            T = babelHelpers.extends({}, t.groupInfo, {
+          var I,
+            T,
+            D = babelHelpers.extends({}, t.groupInfo, {
               id: l.chatId,
               isLidAddressingMode: r("justknobx")._("3188")
                 ? !0
                 : l.isLidAddressingMode,
             }),
-            D = E(l, t, T),
-            N = await b(T.id),
-            w = D == null || (t.isNewGroup === !0 && !N),
-            A = w
-              ? (k =
-                  (I = await o("WAWebGroupsParticipantsApi").getParticipants(
+            x = k(l, t, D),
+            M = await v(D.id),
+            A = x == null || (t.isNewGroup === !0 && !M),
+            F = A
+              ? (I =
+                  (T = await o("WAWebGroupsParticipantsApi").getParticipants(
                     l.chatId,
                   )) == null
                     ? void 0
-                    : I.participants) != null
-                ? k
+                    : T.participants) != null
+                ? I
                 : []
               : [];
           o("WALogger")
@@ -283,18 +305,26 @@ __d(
                   " exists in storage = ",
                   "",
                 ])),
-              T.id,
-              N,
+              D.id,
+              M,
             )
             .tags("groups");
-          var F = await o(
+          var O = await o(
             "WAWebGroupAgentPrivacyNotice",
           ).genGroupAgentNoticeMsgsForCreate({
             meta: l,
-            participants: T.participants,
+            participants: D.participants,
           });
           if (
-            (await L(l, T, i, D, t.reason === "invite", F.length > 0),
+            (await E(
+              l,
+              D,
+              t.isNewGroup !== !1,
+              i,
+              x,
+              t.reason === "invite",
+              O.length > 0,
+            ),
             o("WALogger")
               .LOG(
                 m ||
@@ -302,7 +332,7 @@ __d(
                     "handleGroupCreation done for group id ",
                     "",
                   ])),
-                T.id,
+                D.id,
               )
               .tags("groups"),
             o(
@@ -312,64 +342,99 @@ __d(
                 "WAWebBotGroupGatingUtils",
               ).isTEEGroupBotParticipantAddEnabled())
           ) {
-            var O = o(
+            var B = o(
               "WAWebBotUtils",
-            ).participantListIncludeOpenOrTeeGroupBotWid(T.participants);
-            (O.includeOpenMetabot || O.includeTeeMetabot) &&
+            ).participantListIncludeOpenOrTeeGroupBotWid(D.participants);
+            (B.includeOpenMetabot || B.includeTeeMetabot) &&
               o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById({
                 id: l.chatId,
                 actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
               });
           }
-          var B = await M(l, T, N, D, l.receivedAtMs),
-            W = w
+          var W = await w(l, D, M, x, l.receivedAtMs),
+            q = A
               ? await o(
                   "WAWebGroupAgentAddSystemMsgs",
                 ).genGroupCreateAgentAddMsgs({
                   meta: l,
-                  participants: T.participants,
-                  prevParticipantIds: A,
+                  participants: D.participants,
+                  prevParticipantIds: F,
                   reason: t.reason,
                 })
               : [];
-          C.push.apply(
-            C,
-            (N
-              ? [].concat(B.filter(Boolean), F)
-              : [].concat(F, B.filter(Boolean))
-            ).concat(W),
+          b.push.apply(
+            b,
+            (M
+              ? [].concat(W.filter(Boolean), O)
+              : [].concat(O, W.filter(Boolean))
+            ).concat(q),
           );
         } else if (t.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD) {
-          var q = await o(
+          var U = t.participants.some(function (e) {
+            var t = e.id;
+            return o("WAWebUserUtils").isMeAccount(t);
+          });
+          U && o("WAWebGroupDataEpoch").beginGroupJoin(l.chatId);
+          var V, H;
+          try {
+            ((V = await o(
               "WAWebHandleGroupNotificationConst",
-            ).notAlreadyInGroup(l.chatId, t.participants),
-            U = await o(
-              "WAWebShouldTriggerQueryGroupInfo",
-            ).shouldTriggerQueryGroupInfo({
-              groupWid: l.chatId,
-              isLidAddressingMode: l.isLidAddressingMode,
-            });
+            ).notAlreadyInGroup(l.chatId, t.participants)),
+              (H = await o(
+                "WAWebShouldTriggerQueryGroupInfo",
+              ).shouldTriggerQueryGroupInfo({
+                groupWid: l.chatId,
+                isLidAddressingMode: l.isLidAddressingMode,
+              })),
+              H
+                ? (U &&
+                    (await o(
+                      "WAWebGroupRootKeyEntryPoints",
+                    ).noteGroupRootKeyMembershipEvent(
+                      l.chatId,
+                      "joinedAtMs",
+                      o("WATimeUtils").castUnixTimeToMillisTime(l.ts),
+                    )),
+                  await o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById(
+                    {
+                      id: l.chatId,
+                      actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
+                    },
+                  ))
+                : await o(
+                    "WAWebUpdateDbForGroupActionApi",
+                  ).updateDBForGroupAction(l, t, i));
+          } finally {
+            U && o("WAWebGroupDataEpoch").endGroupJoin(l.chatId);
+          }
           if (
-            (U
-              ? await o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById({
-                  id: l.chatId,
-                  actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
-                })
-              : (await o(
-                  "WAWebUpdateDbForGroupActionApi",
-                ).updateDBForGroupAction(l, t, i),
-                S(l, t)),
+            (H ||
+              (R(l, t),
+              U &&
+                o(
+                  "WAWebGroupRootKeyEntryPoints",
+                ).replayGroupRootKeyMsgsAfterMembershipSync([l.chatId])),
             o(
               "WAWebEmailInviteGroupAddNotificationHandler",
             ).notifyEmailInviteAccepted(l.chatId, t),
-            q.length || t.reason)
+            o("WAWebGroupRootKeyEntryPoints").answerInviteLinkJoins({
+              addReason: t.reason,
+              groupWid: l.chatId,
+              isOffline: l.offline != null,
+              joinedAtMs: o("WATimeUtils").castUnixTimeToMillisTime(l.ts),
+              joiners: t.participants.map(function (e) {
+                var t = e.id;
+                return t;
+              }),
+            }),
+            V.length || t.reason)
           ) {
-            var V = await v({
+            var G = await S({
               meta: l,
               action: t,
               actionShouldBeHiddenFromNonAdmins: !0,
             });
-            if (V.length > 0) {
+            if (G.length > 0) {
               if (
                 (o("WALogger").LOG(
                   p ||
@@ -377,16 +442,16 @@ __d(
                       "[system message] eligible participants = ",
                       " - ADD",
                     ])),
-                  V.length,
+                  G.length,
                 ),
-                C.push.apply(
-                  C,
-                  await x({
+                b.push.apply(
+                  b,
+                  await $({
                     action: t,
                     meta: l,
-                    newParticipants: q,
-                    rowParticipants: V,
-                    skipPrivacyNotices: U,
+                    newParticipants: V,
+                    rowParticipants: G,
+                    skipPrivacyNotices: H,
                   }),
                 ),
                 o(
@@ -396,31 +461,31 @@ __d(
                     "WAWebBotGroupGatingUtils",
                   ).isTEEGroupBotParticipantAddEnabled())
               ) {
-                var H =
+                var z =
                   o("WAWebBotUtils").participantListIncludeOpenOrTeeGroupBotWid(
-                    V,
+                    G,
                   );
-                !U &&
-                  (H.includeOpenMetabot || H.includeTeeMetabot) &&
+                !H &&
+                  (z.includeOpenMetabot || z.includeTeeMetabot) &&
                   o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById({
                     id: l.chatId,
                     actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
                   });
               }
               if (t.reason === o("WAWebGroupType").ADD_REASON.INVITE) {
-                var G = await o(
+                var j = await o(
                   "WAWebApiParticipantStore",
                 ).isCurrentUserGroupAdmin(l.chatId.toString());
-                if (G)
+                if (j)
                   try {
-                    var z = await o(
+                    var K = await o(
                         "WAWebDBGroupsGroupMetadata",
                       ).getGroupMetadata(l.chatId),
-                      j = await o(
+                      Q = await o(
                         "WAWebGroupLinkJoinUtils",
-                      ).maybeGenerateLinkJoinNotifications(l, z, V);
-                    j.forEach(function (e) {
-                      C.push(e);
+                      ).maybeGenerateLinkJoinNotifications(l, K, G);
+                    Q.forEach(function (e) {
+                      b.push(e);
                     });
                   } catch (e) {
                     o("WALogger").LOG(
@@ -456,21 +521,21 @@ __d(
               t.reason ===
                 o("WAWebGroupType").DELETE_REASON.INTEGRITY_DELETE_PARENT
             ) {
-              var K = await o(
+              var X = await o(
                 "WAWebGroupSystemMsg",
               ).genIntegrityDeleteParentNotificationMsgs(l, t);
-              (K.forEach(function (e) {
-                C.push(e);
+              (X.forEach(function (e) {
+                b.push(e);
               }),
                 await o(
                   "WAWebUpdateDbForGroupActionApi",
                 ).updateDBForGroupAction(l, t, i),
-                S(l, t));
+                R(l, t));
             } else if (
               t.actionType === o("WAWebGroupType").GROUP_ACTIONS.DESC_ADD ||
               t.actionType === o("WAWebGroupType").GROUP_ACTIONS.DESC_REMOVE
             )
-              (C.push(
+              (b.push(
                 await o("WAWebGroupSystemMsg").genDescriptionNotificationMsg(
                   l,
                   t,
@@ -479,79 +544,88 @@ __d(
                 await o(
                   "WAWebUpdateDbForGroupActionApi",
                 ).updateDBForGroupAction(l, t, i),
-                S(l, t));
+                R(l, t));
             else if (
               t.actionType === o("WAWebGroupType").GROUP_ACTIONS.DELETE &&
               t.reason === o("WAWebGroupType").DELETE_REASON.DELETE_PARENT
             ) {
-              var Q = await o(
-                "WAWebGroupSystemMsg",
-              ).generateDeleteParentNotificationMessages(l);
-              if (Q.length === 0) return !1;
-              (Q.forEach(function (e) {
-                C.push(e);
-              }),
+              var Y = await o("WAWebGroupSystemMsg")
+                .generateDeleteParentNotificationMessages(l)
+                .catch(function (e) {
+                  return (
+                    o("WALogger")
+                      .WARN(
+                        f ||
+                          (f = babelHelpers.taggedTemplateLiteralLoose([
+                            "[groups] couldn't generate community deletion messages",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e)),
+                    []
+                  );
+                });
+              (b.push.apply(b, Y),
                 await o(
                   "WAWebUpdateDbForGroupActionApi",
                 ).updateDBForGroupAction(l, t, i),
-                S(l, t));
+                R(l, t));
             } else {
-              var X = !1;
+              var J = !1;
               if (t.actionType === o("WAWebGroupType").GROUP_ACTIONS.REMOVE) {
-                var Y = await o(
+                var Z = await o(
                   "WAWebShouldTriggerQueryGroupInfo",
                 ).shouldTriggerQueryGroupInfo({
                   groupWid: l.chatId,
                   isLidAddressingMode: l.isLidAddressingMode,
                   disableForCAGs: !0,
                 });
-                Y &&
-                  ((X = !0),
+                Z &&
+                  ((J = !0),
                   o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById({
                     id: l.chatId,
                     actionType: o("WAWebGroupType").GROUP_ACTIONS.REMOVE,
                   }));
               }
-              if (!X) {
-                var J = await o(
+              if (!J) {
+                var ee = await o(
                   "WAWebHandleGroupNotificationConst",
                 ).shouldSkipGenMsg(l, t);
                 if (
                   (await o(
                     "WAWebUpdateDbForGroupActionApi",
                   ).updateDBForGroupAction(l, t, i),
-                  S(l, t, R(l, t, i)),
-                  !J)
+                  R(l, t, L(l, t, i)),
+                  !ee)
                 ) {
-                  var Z = await o(
+                  var te = await o(
                     "WAWebApiParticipantStore",
                   ).isCurrentUserGroupAdmin(l.chatId.toString());
                   if (
                     t.actionType === o("WAWebGroupType").GROUP_ACTIONS.REMOVE
                   ) {
-                    var ee = await v({
+                    var ne = await S({
                       meta: l,
                       action: t,
                       actionShouldBeHiddenFromNonAdmins: !0,
                     });
                     if (
-                      ee.length > 0 &&
+                      ne.length > 0 &&
                       (o("WALogger").LOG(
-                        f ||
-                          (f = babelHelpers.taggedTemplateLiteralLoose([
+                        g ||
+                          (g = babelHelpers.taggedTemplateLiteralLoose([
                             "[system message] eligible participants = ",
                             " - REMOVE",
                           ])),
-                        ee.length,
+                        ne.length,
                       ),
-                      C.push.apply(
-                        C,
-                        await $({
+                      b.push.apply(
+                        b,
+                        await P({
                           action: babelHelpers.extends({}, t, {
-                            participants: ee,
+                            participants: ne,
                           }),
-                          dbIsStale: X,
-                          isAdmin: Z,
+                          dbIsStale: J,
+                          isAdmin: te,
                           meta: l,
                         }),
                       ),
@@ -562,11 +636,11 @@ __d(
                           "WAWebBotGroupGatingUtils",
                         ).isTEEGroupBotParticipantAddEnabled())
                     ) {
-                      var te =
+                      var re =
                         o(
                           "WAWebBotUtils",
-                        ).participantListIncludeOpenOrTeeGroupBotWid(ee);
-                      (te.includeOpenMetabot || te.includeTeeMetabot) &&
+                        ).participantListIncludeOpenOrTeeGroupBotWid(ne);
+                      (re.includeOpenMetabot || re.includeTeeMetabot) &&
                         o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById(
                           {
                             id: l.chatId,
@@ -580,10 +654,10 @@ __d(
                     o("WAWebGroupType").GROUP_ACTIONS
                       .CREATED_SUBGROUP_SUGGESTION
                   ) {
-                    var ne = await o(
+                    var oe = await o(
                       "WAWebGroupSystemMsg",
                     ).genCreatedSubgroupSuggestionNotificationMsg(l, t);
-                    ne && C.push(ne);
+                    oe && b.push(oe);
                   } else if (
                     t.actionType ===
                       o("WAWebGroupType").GROUP_ACTIONS.PROMOTE ||
@@ -594,34 +668,34 @@ __d(
                     t.actionType ===
                       o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_DEMOTE
                   ) {
-                    var re =
+                    var ae =
                         t.actionType ===
                           o("WAWebGroupType").GROUP_ACTIONS.DEMOTE ||
                         t.actionType ===
                           o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_DEMOTE,
-                      oe = await v({
+                      ie = await S({
                         meta: l,
                         action: t,
-                        actionShouldBeHiddenFromNonAdmins: re,
+                        actionShouldBeHiddenFromNonAdmins: ae,
                       });
-                    oe.length > 0 &&
+                    ie.length > 0 &&
                       (o("WALogger").LOG(
-                        g ||
-                          (g = babelHelpers.taggedTemplateLiteralLoose([
+                        h ||
+                          (h = babelHelpers.taggedTemplateLiteralLoose([
                             "[system message] eligible participants = ",
                             " - actionType = ",
                             "",
                           ])),
-                        oe.length,
+                        ie.length,
                         t.actionType,
                       ),
-                      C.push(
+                      b.push(
                         await o("WAWebGroupSystemMsg").genGroupNotificationMsg({
-                          meta: babelHelpers.extends({}, l, { isAdmin: Z }),
+                          meta: babelHelpers.extends({}, l, { isAdmin: te }),
                           action: babelHelpers.extends({}, t, {
-                            participants: oe,
+                            participants: ie,
                           }),
-                          dbIsStale: X,
+                          dbIsStale: J,
                         }),
                       ));
                   } else if (
@@ -629,50 +703,50 @@ __d(
                     o("WAWebGroupType").GROUP_ACTIONS
                       .ALLOW_NON_ADMIN_SUB_GROUP_CREATION
                   ) {
-                    var ae = await o(
+                    var le = await o(
                       "WAWebGroupSystemMsg",
                     ).genAllowNonAdminSubGroupCreationNotificationMsg(l, t);
-                    ae && C.push(ae);
+                    le && b.push(le);
                   } else if (
                     t.actionType ===
                     o("WAWebGroupType").GROUP_ACTIONS.COMMUNITY_OWNER_UPDATE
                   ) {
-                    var ie = await o(
+                    var se = await o(
                       "WAWebGroupSystemMsg",
                     ).genCommunityOwnerUpdateNotificationMsg(l, t);
-                    ie && C.push(ie);
+                    se && b.push(se);
                   } else
                     (o("WALogger").LOG(
-                      h ||
-                        (h = babelHelpers.taggedTemplateLiteralLoose([
+                      y ||
+                        (y = babelHelpers.taggedTemplateLiteralLoose([
                           "[system message] another action => ",
                           "",
                         ])),
                       t.actionType,
                     ),
-                      C.push(
+                      b.push(
                         await o("WAWebGroupSystemMsg").genGroupNotificationMsg({
-                          meta: babelHelpers.extends({}, l, { isAdmin: Z }),
+                          meta: babelHelpers.extends({}, l, { isAdmin: te }),
                           action: t,
-                          dbIsStale: X,
+                          dbIsStale: J,
                         }),
                       ));
                 }
               }
             }
         }
-        var le = u ? [] : C.filter(Boolean),
-          se = P(le, i);
+        var ue = u ? [] : b.filter(Boolean),
+          ce = N(ue, i);
         return (
-          i && s != null ? s.push(se) : await se,
+          i && s != null ? s.push(ce) : await ce,
           t.actionType === o("WAWebGroupType").GROUP_ACTIONS.REMOVE &&
-            le.length > 0
+            ue.length > 0
         );
       } catch (e) {
         return (
           o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "handleGroupNotification: failed with ",
                 "",
               ])),
@@ -682,7 +756,7 @@ __d(
         );
       }
     }
-    async function x(e) {
+    async function $(e) {
       var t = e.action,
         n = e.meta,
         r = e.newParticipants,
@@ -725,7 +799,7 @@ __d(
         s,
       );
     }
-    async function $(e) {
+    async function P(e) {
       var t = e.action,
         n = e.dbIsStale,
         r = e.isAdmin,
@@ -748,7 +822,7 @@ __d(
             }),
           ];
     }
-    async function P(e, t) {
+    async function N(e, t) {
       if (e.length !== 0) {
         if (t) {
           (o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd &&
@@ -781,10 +855,10 @@ __d(
           );
           return;
         }
-        await N(e);
+        await M(e);
       }
     }
-    async function N(e) {
+    async function M(e) {
       (await o("WAWebGetMessageCache")
         .getMessageCache()
         .addMessages(
@@ -802,8 +876,8 @@ __d(
               );
             } catch (t) {
               o("WALogger").WARN(
-                C ||
-                  (C = babelHelpers.taggedTemplateLiteralLoose([
+                b ||
+                  (b = babelHelpers.taggedTemplateLiteralLoose([
                     "writeOnlineSystemNotifications: updateMessageUI failed for ",
                     ": ",
                     "",
@@ -815,7 +889,7 @@ __d(
           }),
         ));
     }
-    function M(e, t, n, r, a) {
+    function w(e, t, n, r, a) {
       var i = e.chatId.toString(),
         l = o(
           "WAWebLimitSharingGatingUtils",
@@ -833,11 +907,11 @@ __d(
           : void 0;
       return o("WAWebGroupSystemMsg").genMsgsForGroupCreation(e, t, n, r, a, l);
     }
-    ((l.handleActions = k),
-      (l.handleActionsUntilQueued = I),
-      (l.handleAction = D),
-      (l.writeSystemNotifications = P),
-      (l.writeOnlineSystemNotifications = N));
+    ((l.handleActions = I),
+      (l.handleActionsUntilQueued = T),
+      (l.handleAction = x),
+      (l.writeSystemNotifications = N),
+      (l.writeOnlineSystemNotifications = M));
   },
   98,
 );

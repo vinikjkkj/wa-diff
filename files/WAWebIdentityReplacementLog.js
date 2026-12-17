@@ -146,10 +146,25 @@ __d(
             ts: Math.max(a, t.ts),
           };
     }
-    function C(e) {
-      return e <= 10 ? "le10" : e <= 100 ? "le100" : "gt100";
+    var C = [
+      [10, "le10"],
+      [100, "le100"],
+      [1e3, "le1000"],
+      [5e3, "le5000"],
+    ];
+    function b(e) {
+      var t, n;
+      return (t =
+        (n = C.find(function (t) {
+          var n = t[0];
+          return e <= n;
+        })) == null
+          ? void 0
+          : n[1]) != null
+        ? t
+        : "gt5000";
     }
-    async function b(e, t, n) {
+    async function v(e, t, n) {
       var r = 0;
       (await o("WAWebApiUserPrefs").updateUserPref(
         o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS
@@ -174,12 +189,12 @@ __d(
         },
       ),
         o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
-          "web.e2e.identity_cutoff.log_entries." + C(r),
+          "web.e2e.identity_cutoff.log_entries." + b(r),
         ));
     }
-    async function v(e, t, n) {
-      var a = o("WATimeUtils").unixTimeMs() / 1e3,
-        i = function (t) {
+    async function S(e, t, n, a) {
+      var i = o("WATimeUtils").unixTimeMs() / 1e3,
+        l = function (t) {
           return (
             o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
               "web.e2e.identity_cutoff.replacement_not_applied",
@@ -195,21 +210,24 @@ __d(
             r("err")("identity-replacement-unrecorded")
           );
         },
-        l;
+        s;
       try {
-        ((l = await _()),
-          await b(e, babelHelpers.extends({}, l, { oldKey: t, ts: a }), a));
+        ((s = await _()),
+          await v(e, babelHelpers.extends({}, s, { oldKey: t, ts: i }), i));
       } catch (e) {
-        throw i(e);
+        throw l(e);
       }
-      var s = n();
+      o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
+        "web.e2e.identity_cutoff.log_entries_path." + n,
+      );
+      var c = a();
       try {
-        var c = await _();
-        (c.afterRowId > l.afterRowId ||
-          c.afterAddonRowId > l.afterAddonRowId) &&
-          (await b(e, babelHelpers.extends({}, c, { oldKey: null, ts: a }), a));
+        var d = await _();
+        (d.afterRowId > s.afterRowId ||
+          d.afterAddonRowId > s.afterAddonRowId) &&
+          (await v(e, babelHelpers.extends({}, d, { oldKey: null, ts: i }), i));
       } catch (e) {
-        throw (s(), i(e));
+        throw (c(), l(e));
       }
     }
     ((l.REPLACEMENT_LOG_KEY =
@@ -221,7 +239,7 @@ __d(
       (l.phoneNumberAddressOfLid = p),
       (l.isReplacedAfter = g),
       (l.readIdentityReplacements = h),
-      (l.recordIdentityReplacement = v));
+      (l.recordIdentityReplacement = S));
   },
   98,
 );

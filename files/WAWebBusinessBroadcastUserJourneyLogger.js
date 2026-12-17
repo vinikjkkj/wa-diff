@@ -164,6 +164,9 @@ __d(
           (t.accountPerformanceWindowChanged = function (t, n) {
             o("WAWebBBHomeLogs").accountPerformanceWindowChanged(this.$1, t, n);
           }),
+          (t.topBroadcastCardClicked = function (t, n) {
+            o("WAWebBBHomeLogs").topBroadcastCardClicked(this.$1, t, n);
+          }),
           (t.eligibilityCheckResult = function (t, n, r) {
             o("WAWebBBHomeLogs").eligibilityCheckResult(this.$1, t, n, r);
           }),

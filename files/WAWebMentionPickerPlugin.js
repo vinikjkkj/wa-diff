@@ -335,6 +335,7 @@ __d(
                   contact: f.contact,
                   chatId: i,
                   confirmBeforeAdd: f.confirmBeforeAdd,
+                  onAddRequested: f.onAddRequested,
                   term: f.query,
                   theme: null,
                   selected: n,
@@ -680,6 +681,7 @@ __d(
               selectable: !0,
               contact: n.contact,
               confirmBeforeAdd: n.confirmBeforeAdd,
+              onAddRequested: n.onAddRequested,
               id: n.contact.id,
               height: o(
                 "WAWebTextStatusGatingUtils",

@@ -16,10 +16,10 @@ __d(
       }
       return o("WAWebCryptoLibrary").decryptSignalProto(e, t, a, i, l);
     }
-    async function s(e, t, n, r, a) {
+    async function s(e, t, n, r, a, i) {
       return (
         r === void 0 && (r = !1),
-        o("WAWebCryptoLibrary").encryptSignalProto(e, t, n, r, a)
+        o("WAWebCryptoLibrary").encryptSignalProto(e, t, n, r, a, i)
       );
     }
     async function u(e) {

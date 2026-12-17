@@ -42,57 +42,67 @@ __d(
       );
     }
     function D(e) {
-      var t = x(e) ? w(e) : e;
-      return t.includes("msg-") ? t.split("/").map(A).join("/") : t;
+      var t = $(e) ? A(e) : e;
+      return t.includes("msg-") ? t.split("/").map(F).join("/") : t;
     }
     function x(e) {
+      for (var t = 0; t < b.length; t++) {
+        var n = b[t],
+          r = e.indexOf(n);
+        if (r !== -1 && (e.includes("/") || !P(e, r + n.length))) return !0;
+      }
+      return !1;
+    }
+    function $(e) {
       for (var t = 0; t < b.length; t++)
         for (var n = b[t], r = e.indexOf(n); r !== -1; ) {
           var o = r + n.length;
-          if (!$(e, o)) return !0;
+          if (!P(e, o)) return !0;
           r = e.indexOf(n, o);
         }
       return !1;
     }
-    function $(e, t) {
-      return P(e, t) || (e.charCodeAt(t) === v && N(e, t + 1));
-    }
     function P(e, t) {
-      return t === e.length || e.charCodeAt(t) === S;
+      return N(e, t) || (e.charCodeAt(t) === v && M(e, t + 1));
     }
     function N(e, t) {
-      if (!e.startsWith(g, t)) return !1;
-      var n = t + g.length,
-        r = M(e, n) ? n + 2 : n;
-      return P(e, r);
+      return t === e.length || e.charCodeAt(t) === S;
     }
     function M(e, t) {
+      if (!e.startsWith(g, t)) return !1;
+      var n = t + g.length,
+        r = w(e, n) ? n + 2 : n;
+      return N(e, r);
+    }
+    function w(e, t) {
       var n = e.charCodeAt(t + 1);
       return e.charCodeAt(t) === R && n >= L && n <= E;
     }
-    function w(e) {
+    function A(e) {
       for (var t = e.split("/"), n = 0; n < t.length; n++)
-        if (x(t[n])) {
+        if ($(t[n])) {
           var r = h.exec(t[n]),
             o = r == null ? g : "" + r[1] + g + r[3];
           return t.slice(0, n).concat(o).join("/");
         }
       return g;
     }
-    function A(e) {
+    function F(e) {
       return m.test(e)
         ? e.replace(p, function (e) {
-            return F(e) ? g : e;
+            return O(e) ? g : e;
           })
         : e;
     }
-    function F(e) {
+    function O(e) {
       return e.length < k ? !1 : _.test(e) || (e.length >= I && !f.test(e));
     }
-    ((i.CHATLIST_MESSAGE_PREFIXES = y),
+    ((i.MESSAGE_ID_PLACEHOLDER = g),
+      (i.CHATLIST_MESSAGE_PREFIXES = y),
       (i.MASKED_CHATLIST_MESSAGE_TESTIDS = C),
       (i.hasUnsafePathfinderTrackingId = T),
-      (i.maskPathfinderMessageIds = D));
+      (i.maskPathfinderMessageIds = D),
+      (i.hasRawChatlistMessageKey = x));
   },
   66,
 );

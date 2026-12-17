@@ -151,6 +151,7 @@ __d(
         accept_mode: n == null ? void 0 : h(n),
         min_notice_minutes: t.minNoticeMinutes,
         max_advance_days: t.maxAdvanceDays,
+        slot_capacity: t.slotCapacity,
       };
     }
     function h(e) {

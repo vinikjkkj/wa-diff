@@ -63,6 +63,8 @@ __d(
         n("cr:22371") == null ||
           n("cr:22371").noteWindowsDecryptResult(y, a.result, g, f),
         a.result !== o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
+          a.result !==
+            o("WAWebHandleMsgTypes").E2EProcessResult.APPDATA_MISMATCH &&
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
             msgKey: d,
             stanzaId: y.externalId,

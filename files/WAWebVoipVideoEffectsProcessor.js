@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebVoipBackgroundBlurStrength",
     "WAWebVoipBackgroundImages",
+    "WAWebVoipBackgroundPickStats",
     "WAWebVoipBackgroundSegmentationSize",
     "WAWebVoipVideoEffectsAssetsConfig",
     "WAWebVoipVideoEffectsAvailability",
@@ -499,24 +500,28 @@ __d(
               }),
               t.addMessageListener("frameProcessed", function (n) {
                 var r = n.frame,
-                  o = n.id,
-                  a = n.processMs,
-                  i = n.segmented;
+                  a = n.id,
+                  i = n.pickResult,
+                  l = n.processMs,
+                  s = n.segmented;
                 if (e.$1 !== t) {
                   r.close();
                   return;
                 }
                 ((e.$14 = 0), e.$54());
-                var l = e.$55(o, r);
-                if (l != null) {
-                  var s = Z();
-                  e.$31.recordProcessed(s, {
-                    roundTripMs: s - l,
-                    segmented: i,
-                    workerMs: a,
-                  });
+                var u = e.$55(a, r);
+                if (u != null) {
+                  var c = Z();
+                  (o("WAWebVoipBackgroundPickStats").recordBackgroundPickFrame(
+                    i,
+                  ),
+                    e.$31.recordProcessed(c, {
+                      roundTripMs: c - u,
+                      segmented: s,
+                      workerMs: l,
+                    }));
                 }
-                (e.$46(), i && e.$32.record(a, Z()) && e.$56(t));
+                (e.$46(), s && e.$32.record(l, Z()) && e.$56(t));
               }),
               t.addMessageListener("frameFailed", function (n) {
                 var r = n.detail,
@@ -647,15 +652,19 @@ __d(
                 return e.$1 === t && e.$19 === n;
               };
             this.$20 = !0;
-            var i, l;
+            var i,
+              l,
+              s = "image_load_failed";
             try {
               ((i = await o("WAWebVoipBackgroundImages").getBackgroundImage(
                 n.id,
               )),
+                (s = "decode_failed"),
                 (l = a() ? await le(i) : []));
             } catch (e) {
               if (!a()) return;
-              ((this.$20 = !1),
+              (o("WAWebVoipBackgroundPickStats").failBackgroundPick(n.id, s),
+                (this.$20 = !1),
                 o("WAWebVoipBackgroundImages").isBackgroundImageUnusable(n.id)
                   ? (o("WALogger")
                       .WARN(
@@ -683,25 +692,32 @@ __d(
                     this.$58(t)));
               return;
             }
-            var s = function () {
+            var u = function () {
               for (var e of l) e.close();
             };
             if (!a()) {
-              s();
+              u();
               return;
             }
             this.$20 = !1;
-            var u = {
+            var c = {
               blur: z,
               columns: i.columns,
               kind: "image",
+              pickSequence: o(
+                "WAWebVoipBackgroundPickStats",
+              ).getBackgroundPickSequence(n.id),
               rows: i.rows,
               tiles: l,
             };
             try {
-              t.postMessage({ type: "setEffect", effect: u }, Array.from(l));
+              t.postMessage({ type: "setEffect", effect: c }, Array.from(l));
             } catch (e) {
-              (s(),
+              (o("WAWebVoipBackgroundPickStats").failBackgroundPick(
+                n.id,
+                "post_failed",
+              ),
+                u(),
                 o("WALogger")
                   .ERROR(
                     L ||

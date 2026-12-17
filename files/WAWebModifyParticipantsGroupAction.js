@@ -17,6 +17,7 @@ __d(
     "WAWebGroupMutationParticipantUtils",
     "WAWebGroupOutContactInvite",
     "WAWebGroupParticipantsService",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebGroupStringsAction",
     "WAWebIncompatibleAgentRequestsRejectTriggers",
     "WAWebJidToWid",
@@ -126,8 +127,20 @@ __d(
         y = m.map(function (e) {
           return o("WAWebJidToWid").userJidToUserWid(e.id);
         }),
-        C = k(l.id, c, g, y),
-        b = r("WAWebFbtIntlList")(
+        C = k(l.id, c, g, y);
+      A(
+        l,
+        C,
+        [].concat(
+          c.map(function (e) {
+            var t = e.id;
+            return t;
+          }),
+          y,
+        ),
+        "group_join",
+      );
+      var b = r("WAWebFbtIntlList")(
           c.map(function (e) {
             return o("WAWebFrontendContactGetters").getFormattedShortName(e);
           }),
@@ -601,20 +614,27 @@ __d(
       )
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
       var u = (
-          o("WAWebBackendRuntime").isWebDiBackendEnabled()
-            ? o("WAWebBackendRuntime").runtime(
-                o("WAWebGroupParticipantsService").GroupParticipantsService,
-              ).promoteGroupParticipants
-            : o("WAWebGroupModifyParticipantsJob").promoteGroupParticipants
-        )(
-          e.id,
-          t.map(function (e) {
-            return o("WAWebWidFactory").asUserWidOrThrow(e.id);
-          }),
-          ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) ===
-            !0,
-        ),
-        c = n(
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupParticipantsService").GroupParticipantsService,
+            ).promoteGroupParticipants
+          : o("WAWebGroupModifyParticipantsJob").promoteGroupParticipants
+      )(
+        e.id,
+        t.map(function (e) {
+          return o("WAWebWidFactory").asUserWidOrThrow(e.id);
+        }),
+        ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) === !0,
+      );
+      A(
+        e,
+        u,
+        t.map(function (e) {
+          return e.id;
+        }),
+        null,
+      );
+      var c = n(
           t.map(function (e) {
             return e.contact;
           }),
@@ -766,14 +786,20 @@ __d(
       if (l == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
       var u = o("WAWebGroupModifyParticipantsJob").promoteCommunityParticipants(
-          e.id,
-          t.map(function (e) {
-            return o("WAWebWidFactory").asUserWidOrThrow(e.id);
-          }),
-          ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) ===
-            !0,
-        ),
-        c = r("WAWebFbtIntlList")(
+        e.id,
+        t.map(function (e) {
+          return o("WAWebWidFactory").asUserWidOrThrow(e.id);
+        }),
+        ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) === !0,
+      );
+      A(
+        e,
+        u,
+        t.map(function (e) {
+          return e.id;
+        }),
+      );
+      var c = r("WAWebFbtIntlList")(
           t.map(function (e) {
             return o("WAWebFrontendContactGetters").getFormattedShortName(
               e.contact,
@@ -912,6 +938,18 @@ __d(
         }),
       ),
         await d);
+    }
+    function A(e, t, n, a) {
+      t.then(function (t) {
+        return o(
+          "WAWebGroupRootKeyEntryPoints",
+        ).distributeCurrentRootKeyToChangedParticipants(
+          e.id,
+          n,
+          t.participants,
+          a,
+        );
+      }, r("WAWebNoop"));
     }
     ((l.addParticipants = y),
       (l.removeParticipants = C),

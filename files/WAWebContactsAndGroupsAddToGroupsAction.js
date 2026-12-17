@@ -14,6 +14,7 @@ __d(
     "WAWebGroupModifyParticipantsJob",
     "WAWebGroupMutationParticipantUtils",
     "WAWebGroupParticipantsService",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebModalManager",
     "WAWebModifyParticipantsRateLimitText",
     "WAWebReachoutTimelockRestrictedModalLoadable",
@@ -273,8 +274,19 @@ __d(
             ).getGroupAddParticipant(e, r, "addParticipants");
           }),
         ),
-        c = u.participants,
-        d = c
+        c = u.participants;
+      o(
+        "WAWebGroupRootKeyEntryPoints",
+      ).distributeCurrentRootKeyToChangedParticipants(
+        e.id,
+        l.map(function (e) {
+          var t = e.id;
+          return t;
+        }),
+        c,
+        "group_join",
+      );
+      var d = c
           .filter(function (e) {
             return e.code === p;
           })

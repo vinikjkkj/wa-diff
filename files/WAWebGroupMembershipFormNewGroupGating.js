@@ -6,7 +6,7 @@ __d(
       return (
         o(
           "WAWebGroupMembershipFormCrypto",
-        ).getGroupMembershipFormKeyProvider() != null &&
+        ).canPrepareMembershipFormKeyForGroupCreation() &&
         o(
           "WAWebGroupMembershipFormGating",
         ).isGroupMembershipFormOnGroupCreationEnabled()

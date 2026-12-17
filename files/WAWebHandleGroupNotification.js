@@ -1,6 +1,7 @@
 __d(
   "WAWebHandleGroupNotification",
   [
+    "JSResourceForInteraction",
     "Promise",
     "WADeprecatedWapParser",
     "WALogger",
@@ -13,7 +14,9 @@ __d(
     "WAWebGroupHistoryPostJoinTypes",
     "WAWebGroupHistoryShareMode",
     "WAWebGroupMemberLinkMode",
+    "WAWebGroupMembershipFormGating",
     "WAWebGroupReactionSettings",
+    "WAWebGroupRootKeyGatingUtils",
     "WAWebGroupType",
     "WAWebGroupsQueryApi",
     "WAWebHandleGroupNotificationConst",
@@ -22,6 +25,8 @@ __d(
     "WAWebJidToWid",
     "WAWebLimitSharingGatingUtils",
     "WAWebRequestMethodType",
+    "WAWebRuntimeEnvironmentUtils",
+    "WAWebSchemaGroupMembershipFormRequest",
     "WAWebSchemaGroupMetadata",
     "WAWebUserPrefsMeUser",
     "WAWebUserPrefsNotifications",
@@ -1220,36 +1225,59 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { receivedAtMs: t });
     }
-    function F(e) {
+    var F = r("JSResourceForInteraction")(
+      "WAWebHandleMembershipFormRetryNotification",
+    ).__setRef("WAWebHandleGroupNotification");
+    function O(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         r = e.content;
       if (r != null && Array.isArray(r) && r.length > 0) {
-        var a = r[0],
-          i = a.tag;
-        if (i === "groups_dirty")
-          return (g || (g = n("Promise"))).resolve(
-            o(
-              "WAWebHandleGroupsDirtyNotification",
-            ).handleGroupsDirtyNotificationJob(e),
-          );
+        var a = B(e, r[0].tag, r.length);
+        if (a != null) return a;
       }
-      var l = M.parse(e);
-      return l.error
+      var i = M.parse(e);
+      return i.error
         ? (o("WALogger").ERROR(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
                 "Parsing Error: ",
                 "",
               ])),
-            l.error.toString(),
+            i.error.toString(),
           ),
-          (g || (g = n("Promise"))).reject(l.error))
+          (g || (g = n("Promise"))).reject(i.error))
         : o("WAWebHandleParsedGroupNotification").handleParsedGroupNotification(
-            A(l.success, t),
+            A(i.success, t),
             { dropOnDisconnect: !0 },
           );
     }
-    l.handleGroupNotification = F;
+    function B(e, t, r) {
+      return t === "groups_dirty"
+        ? (g || (g = n("Promise"))).resolve(
+            o(
+              "WAWebHandleGroupsDirtyNotification",
+            ).handleGroupsDirtyNotificationJob(e),
+          )
+        : W(t, r)
+          ? F.load().then(function (t) {
+              var n = t.handleMembershipFormRetryNotification;
+              return n(e);
+            })
+          : null;
+    }
+    function W(e, t) {
+      return (
+        e === "membership_request_retry" &&
+        t === 1 &&
+        !o("WAWebRuntimeEnvironmentUtils").isServiceWorker() &&
+        o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() &&
+        o("WAWebGroupMembershipFormGating").isGroupMembershipFormGemEnabled() &&
+        o(
+          "WAWebSchemaGroupMembershipFormRequest",
+        ).canUseGroupMembershipFormRequestTable()
+      );
+    }
+    l.handleGroupNotification = O;
   },
   98,
 );

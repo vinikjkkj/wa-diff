@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WATimeUtils",
+    "WAWebHatchConnectionsLogging",
     "WAWebHatchFrontendGating",
     "WAWebHatchJsonReaders",
     "WAWebHatchPeerRecommendationsDecoder",
@@ -37,11 +38,18 @@ __d(
                 timeoutMs: m,
               },
             );
-            if (a.kind !== "Ok") return L("contact-request-send", R(a));
+            if (a.kind !== "Ok")
+              return L(
+                "contact-request-send",
+                R(a),
+                o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(
+                  a,
+                ),
+              );
             var i = v(a.value);
             return i != null
               ? { kind: "ok", value: i }
-              : L("contact-request-send", "malformed");
+              : L("contact-request-send", "malformed", "malformed");
           })
         : { kind: "failed" };
     }
@@ -182,12 +190,12 @@ __d(
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "no_vm"
         )
-          return L(e, "no_vm");
+          return L(e, "no_vm", "no_channel");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "stale"
         )
-          return { kind: "failed" };
+          return { failureClass: "cancelled", kind: "failed" };
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             t,
@@ -200,7 +208,7 @@ __d(
         ? "rejected_" + String((t = e.statusCode) != null ? t : "none")
         : e.kind.toLowerCase();
     }
-    function L(t, n) {
+    function L(t, n, r) {
       return (
         o("WALogger")
           .WARN(
@@ -214,7 +222,7 @@ __d(
             n,
           )
           .sendLogs("hatch-peer-contact-request-failed"),
-        { kind: "failed" }
+        { failureClass: r, kind: "failed" }
       );
     }
     function E(e, t) {

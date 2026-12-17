@@ -88,7 +88,10 @@ __d(
           is_last_requested_page: e.isLastRequestedPage,
         },
         int: { load_id: y(e.loadId), returned_count: y(e.returnedCount) },
-        string: { response_completeness: e.responseCompleteness },
+        string: {
+          landing_screen: e.landingScreen,
+          response_completeness: e.responseCompleteness,
+        },
       };
     }
     function g(e, t) {

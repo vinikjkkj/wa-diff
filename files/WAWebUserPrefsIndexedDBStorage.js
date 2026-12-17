@@ -240,6 +240,16 @@ __d(
                 e.call(this, { action: "remove", key: a }),
               await y(a));
           }),
+          (t.removeOrThrow = async function (t) {
+            var e,
+              n = v(t);
+            n != null &&
+              (this.loadedUserPrefs == null && (await this.init()),
+              await o("WAWebApiUserPrefs").removeUserPref(n),
+              this.applySyncRemove(n),
+              (e = this.$1) == null ||
+                e.call(this, { action: "remove", key: n }));
+          }),
           (t.clear = async function () {
             var e;
             ((this.loadedUserPrefs = {}),

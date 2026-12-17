@@ -199,12 +199,11 @@ __d(
     }
     P.doc = "Fetch business profile shimlinks";
     var N = function () {
-      (r("vulture")("A2LYpOOVMSkaRq3LOyQM4f_2Q4I="),
-        o("WDSDialogBridge").openWDSDialog(
-          R.jsx(o("WAWebOrderRequestDrawer.react").OrderRequestEducationModal, {
-            onExit: r("WAWebNoop"),
-          }),
-        ));
+      o("WDSDialogBridge").openWDSDialog(
+        R.jsx(o("WAWebOrderRequestDrawer.react").OrderRequestEducationModal, {
+          onExit: r("WAWebNoop"),
+        }),
+      );
     };
     ((N.doc = "Opens the order request education modal"),
       (N.paramsToExecute = []));

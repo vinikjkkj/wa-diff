@@ -258,7 +258,28 @@ __d(
                                             o("WAWebProtobufsAICommon.pb")
                                               .BotMetricsEntryPoint.GROUP_MEMBER
                                           ? "group_member"
-                                          : null;
+                                          : e ===
+                                              o("WAWebProtobufsAICommon.pb")
+                                                .BotMetricsEntryPoint
+                                                .MESSAGE_QUICK_ACTION_1_ON_1_CHAT
+                                            ? "message_quick_action_1_on_1_chat"
+                                            : e ===
+                                                o("WAWebProtobufsAICommon.pb")
+                                                  .BotMetricsEntryPoint
+                                                  .ASK_META_AI_MEDIA_VIEWER_1ON1
+                                              ? "ask_meta_ai_media_viewer_1on1"
+                                              : e ===
+                                                  o("WAWebProtobufsAICommon.pb")
+                                                    .BotMetricsEntryPoint
+                                                    .ATTACHMENT_TRAY_1_ON_1_CHAT
+                                                ? "attachment_tray_1_on_1_chat"
+                                                : e ===
+                                                    o(
+                                                      "WAWebProtobufsAICommon.pb",
+                                                    ).BotMetricsEntryPoint
+                                                      .MEDIA_PICKER_1_ON_1_CHAT
+                                                  ? "media_picker_1_on_1_chat"
+                                                  : null;
     }
     function f(e) {
       var t = g(e);

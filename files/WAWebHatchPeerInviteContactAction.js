@@ -56,10 +56,10 @@ __d(
     }
     async function S(e, t) {
       var n = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
-        a = t != null ? await x(e, t, n) : "failed";
+        a = t != null ? await x(e, t, n) : { kind: "failed" };
       return (
-        a !== "sent" &&
-          a !== "stale" &&
+        a.kind !== "sent" &&
+          a.kind !== "stale" &&
           r("WAWebNetworkStatus").online &&
           n === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
           h.add(B(n, e.key)),
@@ -128,14 +128,20 @@ __d(
       return F(h);
     }
     async function x(t, n, a) {
-      if (!t.wid.isLid()) return "failed";
+      if (!t.wid.isLid()) return { kind: "failed" };
       var i = o("WAWebWidFactory").asUserLidOrThrow(t.wid),
         l = await o(
           "WAWebHatchPeerConnectionsActions",
         ).mintHatchPeerContactRequest(t.name, i, n);
-      if (l.kind !== "ok") return "failed";
+      if (l.kind !== "ok")
+        return {
+          failureClass: o(
+            "WAWebHatchConnectionsLogging",
+          ).hatchConnectionResultFailureClass(l),
+          kind: "failed",
+        };
       if (a !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
-        return "stale";
+        return { kind: "stale" };
       var s = l.value,
         u = await o("WAWebHatchPeerContactRequestActions")
           .sendHatchPeerContactRequest(i, s, n)
@@ -150,28 +156,30 @@ __d(
                 )
                 .catching(r("getErrorSafe")(t))
                 .sendLogs("hatch-peer-invite-contact-send-threw"),
-              null
+              { kind: "failed" }
             );
           });
       if (a !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
-        return "stale";
+        return { kind: "stale" };
       var c =
-        (u == null ? void 0 : u.kind) === "ok" && u.value.kind === "sent"
-          ? u.value.deliveryId
-          : null;
+        u.kind === "ok" && u.value.kind === "sent" ? u.value.deliveryId : null;
       return c == null
         ? (w(s.inviteId, a),
-          (u == null ? void 0 : u.kind) === "ok" &&
-          u.value.kind === "not_reachable"
-            ? "not_sent"
-            : "failed")
+          u.kind === "ok" && u.value.kind === "not_reachable"
+            ? { kind: "not_sent" }
+            : {
+                failureClass: o(
+                  "WAWebHatchConnectionsLogging",
+                ).hatchConnectionResultFailureClass(u),
+                kind: "failed",
+              })
         : (p.set(B(a, t.key), [s.inviteId]),
           (g += 1),
           f.set(s.inviteId, g),
           (C = { atMs: Date.now(), generation: a }),
           _.set(s.inviteId, { deliveryId: c, generation: a }),
           M(s.inviteId, c, a),
-          "sent");
+          { kind: "sent" });
     }
     function $() {
       var e = C;

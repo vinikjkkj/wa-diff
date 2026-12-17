@@ -27,14 +27,15 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d;
-    async function m(t, n, a, i, l, u, c, d, m) {
+    async function m(t, n, a, i, l, u, c, d, m, f) {
       (l === void 0 && (l = o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED),
         c === void 0 && (c = !1));
-      var f = t.isBot() ? o("WAWebWamBotProfile").getWamBotProfile(t) : null;
+      var y = t.isBot() ? o("WAWebWamBotProfile").getWamBotProfile(t) : null;
       try {
-        var y = await p({
+        var C = await p({
             omitSessionPersistence: c,
             identityKey: m,
+            onEncrypted: f,
             plaintext: o("WAWebSendMsgCommonApi").encodeAndPad(a, {
               type: i == null ? void 0 : i.type,
               subtype: i == null ? void 0 : i.subtype,
@@ -42,26 +43,26 @@ __d(
             sessionScope: u,
             to: t,
           }),
-          C = y.ciphertext,
-          b = y.type,
-          v = h(C);
+          b = C.ciphertext,
+          v = C.type,
+          S = h(b);
         return (
-          _(f, function (e) {
+          _(y, function (e) {
             return o(
               "WAWebPostE2eMessageSendMetric",
             ).postSuccessDirectE2eMessageSendMetric({
               to: t,
               retryCount: n,
-              type: b,
+              type: v,
               msg: i,
               editType: l,
               sessionScope: u,
               coexV2SelfHosted: d,
-              isPq: v,
+              isPq: S,
               botProfile: e,
             });
           }),
-          { type: b, ciphertext: C }
+          { type: v, ciphertext: b }
         );
       } catch (a) {
         (o("WALogger")
@@ -92,20 +93,20 @@ __d(
                 )
                 .tags("messaging");
             }));
-        var S = a instanceof o("WAWebSignalCommonErrors").IdentityMismatchError;
-        S &&
+        var R = a instanceof o("WAWebSignalCommonErrors").IdentityMismatchError;
+        R &&
           o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
             "web.e2e.identity_cutoff.pinned_identity_mismatch",
           );
-        var R = g(a);
+        var L = g(a);
         if (
-          (_(f, function (e) {
+          (_(y, function (e) {
             return o(
               "WAWebPostE2eMessageSendMetric",
             ).postFailureDirectE2eMessageSendMetric(
               babelHelpers.extends(
                 { to: t, retryCount: n },
-                R ===
+                L ===
                   o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                     .NO_SESSION_AVAILABLE
                   ? { type: o("WAWebBackendJobs.flow").CiphertextType.Pkmsg }
@@ -116,12 +117,12 @@ __d(
                   sessionScope: u,
                   coexV2SelfHosted: d,
                   botProfile: e,
-                  e2eFailureReason: R,
+                  e2eFailureReason: L,
                 },
               ),
             );
           }),
-          a instanceof o("WAWebHandleMsgError").MessageValidationError || S)
+          a instanceof o("WAWebHandleMsgError").MessageValidationError || R)
         )
           throw a;
         return Promise.reject(
@@ -137,12 +138,13 @@ __d(
     async function p(e) {
       var t = e.identityKey,
         n = e.omitSessionPersistence,
-        a = e.plaintext,
-        i = e.sessionScope,
-        l = e.to;
-      if (!o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(l))
-        return o("WAWebSignal").Cipher.encryptSignalProto(l, a, i, n, t);
-      var s = await o("WAWebSharedPrekeyBundle")
+        a = e.onEncrypted,
+        i = e.plaintext,
+        l = e.sessionScope,
+        s = e.to;
+      if (!o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(s))
+        return o("WAWebSignal").Cipher.encryptSignalProto(s, i, l, n, t, a);
+      var c = await o("WAWebSharedPrekeyBundle")
           .getSharedPrekeyBundle(!1)
           .catch(function (e) {
             throw (
@@ -153,7 +155,7 @@ __d(
                       "encryptMsgProtobuf: no shared prekey bundle for ",
                       "",
                     ])),
-                  l.toString(),
+                  s.toString(),
                 )
                 .catching(r("getErrorSafe")(e))
                 .tags("messaging"),
@@ -162,11 +164,11 @@ __d(
               )
             );
           }),
-        c = s.keyInfo;
+        d = c.keyInfo;
       return o("WAWebSharedPrekeyBundle").encryptWithSharedPrekeyBundle({
-        keyInfo: c,
-        plaintext: a,
-        to: l,
+        keyInfo: d,
+        plaintext: i,
+        to: s,
       });
     }
     function _(e, t) {

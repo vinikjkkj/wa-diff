@@ -10,7 +10,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "oSqr7OyYiRp6Wtk-DnhooYQ_6gs=" },
+      metadata: null,
       name: "AdsUEditorCampaignODAXConversionSectionFragment",
       selections: [
         {

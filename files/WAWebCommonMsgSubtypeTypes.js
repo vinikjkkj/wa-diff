@@ -91,6 +91,8 @@ __d(
       Device: "device",
       ChatPsa: "chat_psa",
       ErrorInDeviceList: "error_in_device_list",
+      MembershipFormSecurityCheckFailed:
+        "membership_form_security_check_failed",
       Miss: "miss",
       MissVideo: "miss_video",
       MissGroup: "miss_group",

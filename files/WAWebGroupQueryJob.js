@@ -9,6 +9,7 @@ __d(
     "WAWebApiParticipantStore",
     "WAWebBackendApi",
     "WAWebBackendErrors",
+    "WAWebGroupDataEpoch",
     "WAWebGroupDatabaseJob",
     "WAWebGroupGetMembershipApprovalRequestsJob",
     "WAWebGroupMembershipFormGating",
@@ -322,15 +323,25 @@ __d(
         },
         a = await h.load(),
         i = a.sendBatchGetGroupInfoRPC,
-        l = await i(n);
+        l = new Map(
+          e.map(function (e) {
+            return [
+              e,
+              o("WAWebGroupDataEpoch").getGroupJoinEpoch(
+                o("WAWebWidFactory").createWid(e),
+              ),
+            ];
+          }),
+        ),
+        s = await i(n);
       e: {
-        var s = l;
+        var u = s;
         if (
-          ((typeof s == "object" && s !== null) || typeof s == "function") &&
-          s.name === "BatchGetGroupInfoResponseSuccess" &&
-          "value" in s
+          ((typeof u == "object" && u !== null) || typeof u == "function") &&
+          u.name === "BatchGetGroupInfoResponseSuccess" &&
+          "value" in u
         ) {
-          var u = s.value;
+          var c = u.value;
           o("WALogger").LOG(
             p ||
               (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -339,66 +350,70 @@ __d(
               ])),
             e.length,
           );
-          var c = new Set(
+          var d = new Set(
               n.groupArgs.map(function (e) {
                 var t = e.groupJid;
                 return t;
               }),
             ),
-            d = [],
-            m = r("compactMap")(u.groupsGroup, function (e) {
+            m = [],
+            y = r("compactMap")(c.groupsGroup, function (e) {
               var t =
                   e.groupInfoOrTruncatedGroupInfoOrGroupForbiddenOrGroupNotExistMixinGroup,
                 n = o("WAWebWidFactory").createWid(t.value.id + "@g.us"),
                 r = o("WAWebWidToJid").widToGroupJid(n);
-              return c.has(r)
+              return d.has(r)
                 ? t.name === "TruncatedGroupInfo"
-                  ? (c.delete(r), t.value)
+                  ? (d.delete(r), t.value)
                   : t.name === "GroupInfo"
-                    ? (c.delete(r),
+                    ? (d.delete(r),
                       o("WAWebGroupsQueryApi").parseGroupSmax(t.value))
-                    : (d.push(t.value), null)
+                    : (m.push(t.value), null)
                 : null;
             });
           return (
             await Promise.all(
-              d.map(async function (e) {
-                var n = o("WAWebWidFactory").createWid(e.id + "@g.us");
-                try {
-                  (await o("WAWebGroupQueryGroupJob").handleGroupInfoError(
-                    n,
-                    new (o("WAWebBackendErrors").ServerStatusCodeError)(
-                      parseInt(e.error, 10),
+              m.map(async function (e) {
+                var n = o("WAWebWidFactory").createWid(e.id + "@g.us"),
+                  a = o("WAWebWidToJid").widToGroupJid(n),
+                  i = l.get(a);
+                if (i != null)
+                  try {
+                    (await o("WAWebGroupQueryGroupJob").handleGroupInfoError(
+                      n,
+                      new (o("WAWebBackendErrors").ServerStatusCodeError)(
+                        parseInt(e.error, 10),
+                      ),
+                      i,
                     ),
-                  ),
-                    c.delete(o("WAWebWidToJid").widToGroupJid(n)));
-                } catch (e) {
-                  if (t === "inactive_group_migration") throw e;
-                  o("WALogger")
-                    .WARN(
-                      _ ||
-                        (_ = babelHelpers.taggedTemplateLiteralLoose([
-                          "[batch-group-info] could not apply group denial",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e))
-                    .sendLogs("failed-to-apply-batch-group-denial");
-                }
+                      d.delete(a));
+                  } catch (e) {
+                    if (t === "inactive_group_migration") throw e;
+                    o("WALogger")
+                      .WARN(
+                        _ ||
+                          (_ = babelHelpers.taggedTemplateLiteralLoose([
+                            "[batch-group-info] could not apply group denial",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e))
+                      .sendLogs("failed-to-apply-batch-group-denial");
+                  }
               }),
             ),
-            { groupInfos: m, incompleteGroupJids: Array.from(c) }
+            { groupInfos: y, incompleteGroupJids: Array.from(d) }
           );
           break e;
         }
         if (
-          ((typeof s == "object" && s !== null) || typeof s == "function") &&
-          s.name === "BatchGetGroupInfoResponseClientError" &&
-          "value" in s
+          ((typeof u == "object" && u !== null) || typeof u == "function") &&
+          u.name === "BatchGetGroupInfoResponseClientError" &&
+          "value" in u
         ) {
-          var y = s.value,
-            C = y.errorBatchGetGroupInfoClientErrors.value,
-            b = C.code,
-            v = C.text;
+          var C = u.value,
+            b = C.errorBatchGetGroupInfoClientErrors.value,
+            v = b.code,
+            S = b.text;
           return (
             o("WALogger").LOG(
               f ||
@@ -407,24 +422,24 @@ __d(
                   ":",
                   "",
                 ])),
-              b,
               v,
+              S,
             ),
             Promise.reject(
-              new (o("WAWebBackendErrors").ServerStatusCodeError)(Number(b), v),
+              new (o("WAWebBackendErrors").ServerStatusCodeError)(Number(v), S),
             )
           );
           break e;
         }
         if (
-          ((typeof s == "object" && s !== null) || typeof s == "function") &&
-          s.name === "BatchGetGroupInfoResponseServerError" &&
-          "value" in s
+          ((typeof u == "object" && u !== null) || typeof u == "function") &&
+          u.name === "BatchGetGroupInfoResponseServerError" &&
+          "value" in u
         ) {
-          var S = s.value,
-            R = S.errorServerErrors.value,
-            L = R.code,
-            E = R.text;
+          var R = u.value,
+            L = R.errorServerErrors.value,
+            E = L.code,
+            k = L.text;
           return (
             o("WALogger").LOG(
               g ||
@@ -433,18 +448,18 @@ __d(
                   ":",
                   "",
                 ])),
-              L,
               E,
+              k,
             ),
             Promise.reject(
-              new (o("WAWebBackendErrors").ServerStatusCodeError)(Number(L), E),
+              new (o("WAWebBackendErrors").ServerStatusCodeError)(Number(E), k),
             )
           );
           break e;
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            s,
+            u,
         );
       }
     }

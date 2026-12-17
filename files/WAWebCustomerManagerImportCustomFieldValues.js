@@ -5,6 +5,7 @@ __d(
     "WAWebCustomerManagerCustomFieldTypes",
     "WAWebCustomerManagerImportDateParsingUtils",
     "WAWebCustomerManagerImportEmailWarnings",
+    "WAWebCustomerManagerLabelKey",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -64,7 +65,7 @@ __d(
       });
     }
     function c(e) {
-      return e.type === "TEXT" || e.type === "NOTES"
+      return e.type === "TEXT"
         ? function (e) {
             return e;
           }
@@ -120,21 +121,29 @@ __d(
           "y",
           "true",
           "1",
-          String(
-            o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(!0),
-          ).toLowerCase(),
+          o("WAWebCustomerManagerLabelKey").toLabelKey(
+            String(
+              o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(
+                !0,
+              ),
+            ),
+          ),
         ]),
         t = new Set([
           "no",
           "n",
           "false",
           "0",
-          String(
-            o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(!1),
-          ).toLowerCase(),
+          o("WAWebCustomerManagerLabelKey").toLabelKey(
+            String(
+              o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(
+                !1,
+              ),
+            ),
+          ),
         ]);
       return function (n) {
-        var r = n.toLowerCase();
+        var r = o("WAWebCustomerManagerLabelKey").toLabelKey(n);
         return e.has(r) ? "true" : t.has(r) ? "false" : null;
       };
     }
@@ -150,21 +159,26 @@ __d(
           r.set(t, (o = e.enumOptionKeys[n]) != null ? o : null);
         }
       });
-      var o = new Map();
+      var a = new Map();
       return (
         e.enumOptionKeys.forEach(function (e, t) {
-          var r,
-            a = (r = n[t]) == null ? void 0 : r.toLowerCase();
-          a != null && o.set(a, o.has(a) ? null : e);
+          var r = n[t];
+          if (r != null) {
+            var i = o("WAWebCustomerManagerLabelKey").toLabelKey(r);
+            a.set(i, a.has(i) ? null : e);
+          }
         }),
         function (e) {
           var n;
           if (t.has(e)) return e;
           if (r.has(e)) {
-            var a;
-            return (a = r.get(e)) != null ? a : null;
+            var i;
+            return (i = r.get(e)) != null ? i : null;
           }
-          return (n = o.get(e.toLowerCase())) != null ? n : null;
+          return (n = a.get(o("WAWebCustomerManagerLabelKey").toLabelKey(e))) !=
+            null
+            ? n
+            : null;
         }
       );
     }

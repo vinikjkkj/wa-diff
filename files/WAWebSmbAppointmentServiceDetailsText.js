@@ -55,6 +55,9 @@ __d(
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function g(e) {
+      return e == null ? null : s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    function h(e) {
       var t,
         n,
         a = e.locationTypes,
@@ -67,22 +70,22 @@ __d(
       var u = (n = e.customLocationText) == null ? void 0 : n.trim();
       return (
         a.includes("CUSTOM_LOCATION") && u != null && u !== "" && l.push(u),
-        l.length > 0 ? k(l) : null
-      );
-    }
-    function h(e) {
-      var t = [];
-      return (
-        e.acceptMode === "MANUAL" && t.push(s._(/*BTDS*/ "")),
-        t.push(v(e.minNoticeMinutes)),
-        t.push(s._(/*BTDS*/ "", [s._plural(e.maxAdvanceDays, "number")])),
-        k(t)
+        l.length > 0 ? I(l) : null
       );
     }
     function y(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+      var t = [];
+      return (
+        e.acceptMode === "MANUAL" && t.push(s._(/*BTDS*/ "")),
+        t.push(S(e.minNoticeMinutes)),
+        t.push(s._(/*BTDS*/ "", [s._plural(e.maxAdvanceDays, "number")])),
+        I(t)
+      );
     }
     function C(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    function b(e) {
       var t = e.filter(function (e) {
           return e.isEnabled;
         }),
@@ -92,7 +95,7 @@ __d(
               return t.key === e;
             });
           })
-          .map(S),
+          .map(R),
         o = t.filter(function (e) {
           return !u.some(function (t) {
             return t === e.key;
@@ -103,11 +106,11 @@ __d(
         n.length > 0 ? r("WAWebFbtIntlList")(n, "NONE", "COMMA") : null
       );
     }
-    function b(e) {
-      var t = R(e);
+    function v(e) {
+      var t = L(e);
       return t.length === 0
         ? null
-        : k(
+        : I(
             t.map(function (e) {
               return s._(/*BTDS*/ "", [
                 s._param(
@@ -119,22 +122,22 @@ __d(
                 ),
                 s._param(
                   "hours",
-                  r("WAWebFbtIntlList")(e.windows.map(E), "NONE", "COMMA"),
+                  r("WAWebFbtIntlList")(e.windows.map(k), "NONE", "COMMA"),
                 ),
               ]);
             }),
           );
     }
-    function v(e) {
+    function S(e) {
       return e === 0
         ? s._(/*BTDS*/ "")
         : e % d === 0
           ? s._(/*BTDS*/ "", [s._plural(e / d, "number")])
           : e % c === 0
             ? s._(/*BTDS*/ "", [s._plural(e / c, "number")])
-            : y(e);
+            : C(e);
     }
-    function S(e) {
+    function R(e) {
       return s._(/*BTDS*/ "", [
         s._enum(e, {
           phone_number: "Phone number",
@@ -144,7 +147,7 @@ __d(
         }),
       ]);
     }
-    function R(e) {
+    function L(e) {
       for (
         var t = [],
           n = function (r) {
@@ -157,7 +160,7 @@ __d(
               });
             if (n.length === 0) return 1;
             var o = t[t.length - 1];
-            (o == null ? void 0 : o.lastDay) === r - 1 && L(o.windows, n)
+            (o == null ? void 0 : o.lastDay) === r - 1 && E(o.windows, n)
               ? (o.lastDay = r)
               : t.push({ firstDay: r, lastDay: r, windows: n });
           },
@@ -168,7 +171,7 @@ __d(
         n(r);
       return t;
     }
-    function L(e, t) {
+    function E(e, t) {
       return (
         e.length === t.length &&
         e.every(function (e, n) {
@@ -179,7 +182,7 @@ __d(
         })
       );
     }
-    function E(e) {
+    function k(e) {
       return s._(/*BTDS*/ "", [
         s._param(
           "opens",
@@ -191,7 +194,7 @@ __d(
         ),
       ]);
     }
-    function k(e) {
+    function I(e) {
       return e.reduce(function (e, t) {
         return s._(/*BTDS*/ "", [
           s._param("earlier details", e),
@@ -201,11 +204,12 @@ __d(
     }
     ((l.getServiceColorName = _),
       (l.getServiceLengthText = f),
-      (l.getServiceLocationText = g),
-      (l.getBookingRulesText = h),
-      (l.getMinutesNoticeText = y),
-      (l.getInfoToAskForText = C),
-      (l.getAvailabilityText = b));
+      (l.getServiceCapacityText = g),
+      (l.getServiceLocationText = h),
+      (l.getBookingRulesText = y),
+      (l.getMinutesNoticeText = C),
+      (l.getInfoToAskForText = b),
+      (l.getAvailabilityText = v));
   },
   226,
 );

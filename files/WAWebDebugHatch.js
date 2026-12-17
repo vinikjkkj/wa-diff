@@ -217,10 +217,7 @@ __d(
       "Inject N (1-20, default 3) synthetic HITL approvals as pending requests \u2014 pass a count to test the single-approval path, the multi-approval review dialog, and its scrolling with a long list"),
       (E.paramsToExecute = [3]));
     function k(e) {
-      return (
-        r("vulture")("5ORDg_05NFrejpN0hf_D5QcD4Mk="),
-        o("WAWebHatchApprovalDebug").debugInjectHatchApprovalRequest(e)
-      );
+      return o("WAWebHatchApprovalDebug").debugInjectHatchApprovalRequest(e);
     }
     k.doc =
       "Inject a synthetic Hatch HITL approval request through the real decode -> store -> UI pipeline (open a Hatch chat to see the approval banner above the composer). Returns the approvalId.";

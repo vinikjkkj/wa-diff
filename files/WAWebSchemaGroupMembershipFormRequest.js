@@ -35,7 +35,10 @@ __d(
             i("answers", t.EncryptedValueType.ARRAY_BUFFER),
             i("requestId", t.EncryptedValueType.STRING),
             a("keyId"),
+            i("keyFingerprint", t.EncryptedValueType.ARRAY_BUFFER),
+            a("identityKeyHash"),
             a("createdAt"),
+            a("adminRetryNotificationIds"),
             l("inviteCode"),
           ],
         )

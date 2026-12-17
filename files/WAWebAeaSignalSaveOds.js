@@ -2,20 +2,109 @@ __d(
   "WAWebAeaSignalSaveOds",
   ["WALogger", "WATimeUtils", "WAWebODS", "WAWebSignalProtocolStore"],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s(e) {
-      f(function () {
-        var t = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore();
-        t.hasPendingPersistWrites() &&
-          (t.hasPendingSessionOrSenderKeyWrites() ? (d(e), g(e)) : h(e));
+    var e,
+      s = {
+        gossip_kept_baseline: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.gossip.kept_baseline",
+          );
+        },
+        gossip_field_only_off: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.gossip.field_only_off",
+          );
+        },
+        gossip_first_conflict: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.gossip.first_conflict",
+          );
+        },
+        gossip_first_not_stored: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.gossip.first_not_stored",
+          );
+        },
+        gossip_first_not_stored_intake: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.gossip.first_not_stored_intake",
+          );
+        },
+        identity_lookup_kept_baseline: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.identity_lookup.kept_baseline",
+          );
+        },
+        identity_lookup_no_baseline: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.identity_lookup.no_baseline",
+          );
+        },
+        baseline_clear_prekey_no_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.prekey.no_restore",
+          );
+        },
+        baseline_clear_prekey_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.prekey.restore",
+          );
+        },
+        baseline_clear_lookup_no_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.lookup.no_restore",
+          );
+        },
+        baseline_clear_lookup_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.lookup.restore",
+          );
+        },
+        baseline_clear_retry_no_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.retry.no_restore",
+          );
+        },
+        baseline_clear_retry_restore: function () {
+          return r("WAWebODS").incr(
+            "web.aea.signal_save.cause.baseline_clear.retry.restore",
+          );
+        },
+      };
+    function u(e, t) {
+      h(function () {
+        var n = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore();
+        n.hasPendingPersistWrites() &&
+          (n.hasPendingSessionOrSenderKeyWrites()
+            ? (p(e), y(e), t != null && s[t]())
+            : C(e));
       });
     }
-    var u = 1e4,
-      c = new Map();
-    function d(t) {
+    function c(e, t) {
+      return e === "prekey_fetch"
+        ? t
+          ? "baseline_clear_prekey_restore"
+          : "baseline_clear_prekey_no_restore"
+        : e === "identity_lookup"
+          ? t
+            ? "baseline_clear_lookup_restore"
+            : "baseline_clear_lookup_no_restore"
+          : e === "retry"
+            ? t
+              ? "baseline_clear_retry_restore"
+              : "baseline_clear_retry_no_restore"
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
+    }
+    var d = 1e4,
+      m = new Map();
+    function p(t) {
       var n,
-        r = c.get(t);
-      if (r != null && o("WATimeUtils").monotonicTimeSince(r.loggedAt) < u) {
+        r = m.get(t);
+      if (r != null && o("WATimeUtils").monotonicTimeSince(r.loggedAt) < d) {
         r.skipped++;
         return;
       }
@@ -29,13 +118,13 @@ __d(
         t,
         String((n = r == null ? void 0 : r.skipped) != null ? n : 0),
       ),
-        c.set(t, { loggedAt: o("WATimeUtils").monotonicTime(), skipped: 0 }));
+        m.set(t, { loggedAt: o("WATimeUtils").monotonicTime(), skipped: 0 }));
     }
-    function m(e, t) {
-      f(function () {
+    function _(e, t) {
+      h(function () {
         e: {
           if (t === "persisted") {
-            y(e);
+            b(e);
             break e;
           }
           if (t === "cached") {
@@ -48,7 +137,7 @@ __d(
             t === "not_stored" ||
             t === "error"
           ) {
-            C(e);
+            v(e);
             break e;
           }
           throw Error(
@@ -58,27 +147,27 @@ __d(
         }
       });
     }
-    function p(e, t) {
+    function f(e, t) {
       return t().then(
         function (t) {
-          return (m(e, t), t);
+          return (_(e, t), t);
         },
         function (t) {
-          throw (m(e, "error"), t);
+          throw (_(e, "error"), t);
         },
       );
     }
-    function _() {
-      f(function () {
+    function g() {
+      h(function () {
         r("WAWebODS").incr("web.aea.signal_save.cache_only.baseline_restore");
       });
     }
-    function f(e) {
+    function h(e) {
       try {
         e();
       } catch (e) {}
     }
-    function g(e) {
+    function y(e) {
       e: {
         if (e === "gossip") {
           r("WAWebODS").incr("web.aea.signal_save.full.gossip.session_changes");
@@ -114,7 +203,7 @@ __d(
         );
       }
     }
-    function h(e) {
+    function C(e) {
       e: {
         if (e === "gossip") {
           r("WAWebODS").incr(
@@ -152,7 +241,7 @@ __d(
         );
       }
     }
-    function y(e) {
+    function b(e) {
       e: {
         if (e === "gossip") {
           r("WAWebODS").incr("web.aea.signal_save.field_only.gossip.persisted");
@@ -182,7 +271,7 @@ __d(
         );
       }
     }
-    function C(e) {
+    function v(e) {
       e: {
         if (e === "gossip") {
           r("WAWebODS").incr("web.aea.signal_save.field_only.gossip.not_saved");
@@ -212,10 +301,11 @@ __d(
         );
       }
     }
-    ((l.incrAeaFullSignalSaveOds = s),
-      (l.incrAeaFieldOnlySaveOds = m),
-      (l.countAeaFieldOnlyWrite = p),
-      (l.incrAeaCacheOnlyRestoreOds = _));
+    ((l.incrAeaFullSignalSaveOds = u),
+      (l.getAeaBaselineClearCause = c),
+      (l.incrAeaFieldOnlySaveOds = _),
+      (l.countAeaFieldOnlyWrite = f),
+      (l.incrAeaCacheOnlyRestoreOds = g));
   },
   98,
 );

@@ -1,6 +1,7 @@
 __d(
   "WAWebHatchPeerContactMuseStatus",
   [
+    "WACustomError",
     "WALogger",
     "WAPromiseTimeout",
     "WATimeUtils",
@@ -44,7 +45,7 @@ __d(
           if (
             !o("WAWebHatchFrontendGating").isHatchPeerContactMuseStatusEnabled()
           )
-            return ((t = new Map()), new Map());
+            return ((t = new Map()), { kind: "answered", statuses: new Map() });
           var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
           e !== n && ((t = new Map()), (n = e));
           var a = R(r),
@@ -69,15 +70,20 @@ __d(
                   };
                 }),
               );
-            if (!i(e) || p == null) return null;
+            if (!i(e)) return { failureClass: "cancelled", kind: "failed" };
+            if (typeof p == "string")
+              return { failureClass: p, kind: "failed" };
             y(t, d, s, p, m);
           }
-          return new Map(
-            a.flatMap(function (e) {
-              var n = t.get(e);
-              return n != null ? [[e, C(n)]] : [];
-            }),
-          );
+          return {
+            kind: "answered",
+            statuses: new Map(
+              a.flatMap(function (e) {
+                var n = t.get(e);
+                return n != null ? [[e, C(n)]] : [];
+              }),
+            ),
+          };
         },
         c = function (n) {
           var t = a.then(function () {
@@ -92,13 +98,18 @@ __d(
                   )
                   .catching(r("getErrorSafe")(t))
                   .sendLogs("hatch-peer-contact-muse-status-lookup-threw"),
-                null
+                { failureClass: "other", kind: "failed" }
               );
             });
           });
           return ((a = t), t);
         },
         d = function (t) {
+          return c(t).then(function (e) {
+            return e.kind === "answered" ? e.statuses : null;
+          });
+        },
+        m = function (t) {
           var e, r;
           if (!i(n)) return null;
           var o = L([t]).get(t);
@@ -110,16 +121,17 @@ __d(
         forget: function (n) {
           t.delete(n);
         },
-        lookUp: c,
-        proof: d,
+        lookUp: d,
+        proof: m,
         renewProof: async function (t) {
           var e,
-            n = d(t);
+            n = m(t);
           if (n != null) return { hasMuse: !0, proof: n };
           var r = await c([t]);
-          if (r == null) return { hasMuse: null, proof: null };
-          var o = ((e = r.get(t)) == null ? void 0 : e.hasMuse) === !0;
-          return { hasMuse: o, proof: o ? d(t) : null };
+          if (r.kind === "failed")
+            return { failureClass: r.failureClass, hasMuse: null, proof: null };
+          var o = ((e = r.statuses.get(t)) == null ? void 0 : e.hasMuse) === !0;
+          return { hasMuse: o, proof: o ? m(t) : null };
         },
         tokenHolders: function (t) {
           return new Set(L(R(t)).keys());
@@ -159,7 +171,7 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("hatch-peer-contact-muse-status-query-failed"),
-          null
+          t instanceof o("WACustomError").TimeoutError ? "timed_out" : "other"
         );
       }
     }

@@ -9,10 +9,12 @@ __d(
     "WAWebHatchConnectionsLogging",
     "WAWebHatchFrontendGating",
     "WAWebHatchJsonReaders",
+    "WAWebHatchM2MConsent",
     "WAWebHatchPeerConnectionsDecoder",
     "WAWebHatchPeerContactRequestActions",
     "WAWebHatchPeerInvite",
     "WAWebHatchPeerInviteActions",
+    "WAWebHatchPeerInviteLocalState",
     "WAWebHatchPeerInviteUrl",
     "WAWebHatchPeerRecommendationsDecoder",
     "WAWebHatchVmConnection",
@@ -75,7 +77,7 @@ __d(
         canInvite: !1,
       };
     async function X() {
-      return Je("read-status", async function (e) {
+      return Ze("read-status", async function (e) {
         var t = await e.request(
           "GET",
           o("WAWebHatchVmTransport").JarvisPaths.PEERS_STATUS,
@@ -88,15 +90,15 @@ __d(
                 "WAWebHatchPeerConnectionsDecoder",
               ).decodeHatchPeerStatus(t.value),
             }
-          : Ze(t)
+          : et(t)
             ? { kind: "ok", value: Q }
-            : ot("read-status", t);
+            : at("read-status", t);
       });
     }
     var Y = new Map(),
       J = null;
     async function Z() {
-      var e = await Je("read-connections", function (e) {
+      var e = await Ze("read-connections", function (e) {
         return ee(e, null, 0, []);
       });
       return e.kind === "ok"
@@ -114,11 +116,11 @@ __d(
         o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTIONS(f, n),
         { responseShape: "flat-or-envelope" },
       );
-      if (i.kind !== "Ok") return ot("read-connections", i);
+      if (i.kind !== "Ok") return at("read-connections", i);
       var l = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerConnections(
         i.value,
       );
-      if (l == null) return at("read-connections", "malformed");
+      if (l == null) return it("read-connections", "malformed");
       var s = [].concat(a, l),
         u = o(
           "WAWebHatchPeerConnectionsDecoder",
@@ -142,25 +144,25 @@ __d(
           : ee(t, u, r + 1, s);
     }
     async function te(e) {
-      return Je("read-connection", async function (t) {
+      return Ze("read-connection", async function (t) {
         var n = o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTION(e);
-        if (n == null) return at("read-connection", "invalid_id");
+        if (n == null) return it("read-connection", "invalid_id");
         var r = await t.request("GET", n, {
           responseShape: "flat-or-envelope",
         });
-        if (r.kind !== "Ok") return ot("read-connection", r);
+        if (r.kind !== "Ok") return at("read-connection", r);
         var a = o(
           "WAWebHatchPeerConnectionsDecoder",
         ).decodeHatchPeerConnectionDetail(r.value);
         return a != null
           ? { kind: "ok", value: a }
-          : at("read-connection", "malformed");
+          : it("read-connection", "malformed");
       });
     }
     async function ne(e) {
-      var t = await Je("read-pending", async function (t) {
+      var t = await Ze("read-pending", async function (t) {
         var n = await Promise.all([
-            Ee(t, "read-pending-contacts", oe),
+            ke(t, "read-pending-contacts", oe),
             e ? re(t) : null,
           ]),
           r = n[0],
@@ -188,7 +190,7 @@ __d(
               value: {
                 confirmations: i,
                 requests:
-                  o.kind === "ok" ? { kind: "ok", value: ve(o.value, a) } : o,
+                  o.kind === "ok" ? { kind: "ok", value: Se(o.value, a) } : o,
               },
             };
       });
@@ -197,10 +199,10 @@ __d(
         : { confirmations: { kind: "failed" }, requests: { kind: "failed" } };
     }
     async function re(e) {
-      var t = await je(e);
+      var t = await Ke(e);
       return t != null && t.count === t.items.length
         ? { kind: "ok", value: t }
-        : Ke(e);
+        : Qe(e);
     }
     function oe(e) {
       var t = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerKnownMuseIds(
@@ -215,7 +217,7 @@ __d(
     }
     async function ae() {
       return o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
-        ? Je("read-recommendations", async function (e) {
+        ? Ze("read-recommendations", async function (e) {
             var t = await e.request(
               "GET",
               o("WAWebHatchVmTransport").JarvisPaths.PEERS_SUGGESTIONS,
@@ -226,15 +228,15 @@ __d(
             )
               return { kind: "ok", value: [] };
             if (t.kind !== "Ok")
-              return et(t)
+              return tt(t)
                 ? { kind: "ok", value: [] }
-                : ot("read-recommendations", t);
+                : at("read-recommendations", t);
             var n = o(
               "WAWebHatchPeerRecommendationsDecoder",
             ).decodeHatchPeerSuggestions(t.value);
             return n != null
               ? { kind: "ok", value: n }
-              : at("read-recommendations", "malformed");
+              : it("read-recommendations", "malformed");
           })
         : { kind: "ok", value: [] };
     }
@@ -243,7 +245,7 @@ __d(
     function se(e) {
       return he("", e, function (e) {
         var t,
-          n = "" + b + ((t = ct(e, "fragment")) != null ? t : "");
+          n = "" + b + ((t = dt(e, "fragment")) != null ? t : "");
         return o("WAWebHatchPeerInviteUrl").isHatchPeerInviteUrl(n) ? n : null;
       });
     }
@@ -252,9 +254,9 @@ __d(
         return { kind: "failed" };
       var t = String(o("WAWebHatchVmConnection").getHatchVmAccountGeneration()),
         n = t + "|person:" + e,
-        r = tt(t, n);
+        r = nt(t, n);
       try {
-        return await Je("person-invite", async function (t) {
+        return await Ze("person-invite", async function (t) {
           if (
             !o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
           )
@@ -263,15 +265,15 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PEERS_INVITES,
             {
-              body: dt({ create_request_id: r, person_id: e }),
+              body: mt({ create_request_id: r, person_id: e }),
               responseShape: "flat-or-envelope",
               timeoutMs: C,
             },
           );
           return (
-            (a.kind === "Ok" || lt(a)) && nt(n, r),
+            (a.kind === "Ok" || st(a)) && rt(n, r),
             o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
-              ? st(a)
+              ? ut(a)
               : { kind: "failed" }
           );
         });
@@ -297,7 +299,7 @@ __d(
       return n == null ||
         !o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
         ? { kind: "failed" }
-        : Je(e, async function (t) {
+        : Ze(e, async function (t) {
             if (
               !o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
             )
@@ -309,10 +311,10 @@ __d(
             return r.kind !== "Ok"
               ? pe(r)
                 ? { kind: "ok", value: null }
-                : at(e, r.kind.toLowerCase())
-              : it(r.value, "accepted")
+                : it(e, r.kind.toLowerCase())
+              : lt(r.value, "accepted")
                 ? { kind: "ok", value: null }
-                : at(e, "not_applied");
+                : it(e, "not_applied");
           });
     }
     function pe(e) {
@@ -348,9 +350,9 @@ __d(
       );
     }
     function ge(e) {
-      var t = ct(e, "invite_b64"),
+      var t = dt(e, "invite_b64"),
         n = o("WAWebHatchJsonReaders").readInteger(e, "expires_at_ms");
-      return t != null && ut(t) && n != null && Number.isSafeInteger(n) && n > 0
+      return t != null && ct(t) && n != null && Number.isSafeInteger(n) && n > 0
         ? { expiresAtMs: n, inviteB64: t }
         : null;
     }
@@ -366,14 +368,14 @@ __d(
           `
 ` +
           i,
-        s = tt(a, l);
+        s = nt(a, l);
       try {
-        return await Je("mint-invite", async function (e) {
+        return await Ze("mint-invite", async function (e) {
           var t = await e.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PEERS_INVITES,
             {
-              body: dt(
+              body: mt(
                 babelHelpers.extends({}, r, {
                   create_request_id: s,
                   label: i,
@@ -385,10 +387,10 @@ __d(
               timeoutMs: C,
             },
           );
-          if ((rt(t) && nt(l, s), t.kind !== "Ok"))
-            return Ze(t)
+          if ((ot(t) && rt(l, s), t.kind !== "Ok"))
+            return et(t)
               ? { failureClass: "rejected", kind: "failed" }
-              : ot(
+              : at(
                   "mint-invite",
                   t,
                   null,
@@ -399,7 +401,7 @@ __d(
           var a = n(t.value);
           return a != null
             ? { kind: "ok", value: a }
-            : at("mint-invite", "malformed", null, "malformed");
+            : it("mint-invite", "malformed", null, "malformed");
         });
       } finally {
         le.delete(s);
@@ -414,48 +416,54 @@ __d(
           return n() && t();
         };
       if (!t()) return { kind: "failed" };
-      var a = await Je("accept-read", async function (n) {
+      var a = await Ze("accept-read", async function (n) {
         if (!t()) return { kind: "failed" };
-        var r = await Promise.all([
-            be(n, e),
-            e.kind === "opened" ? Le(n) : null,
+        var a = await Promise.all([
+            ve(n, e),
+            e.kind === "opened" ? Ee(n) : null,
           ]),
-          a = r[0],
-          i = a.call,
-          l = a.request,
-          s = r[1];
-        if (i.kind !== "Ok")
-          return ot(
+          i = a[0],
+          l = i.call,
+          s = i.request,
+          u = a[1];
+        if (l.kind !== "Ok")
+          return at(
             "accept-read",
-            i,
-            o("WAWebHatchPeerInvite").readHatchPeerFailureReason(i),
-            o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(i),
+            l,
+            o("WAWebHatchPeerInvite").readHatchPeerFailureReason(l),
+            o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(l),
           );
-        var u = Re(i.value, l, s != null ? s : new Set());
-        return (function (e) {
-          if (
-            ((typeof e == "object" && e !== null) || typeof e == "function") &&
-            e.kind === "ok" &&
-            "url" in e
-          ) {
-            var t = e.url;
-            return { kind: "ok", value: t };
-          }
-          if (
-            ((typeof e == "object" && e !== null) || typeof e == "function") &&
-            e.kind === "gone"
-          )
-            return { kind: "gone" };
-          if (
-            ((typeof e == "object" && e !== null) || typeof e == "function") &&
-            e.kind === "malformed"
-          )
-            return at("accept-read", "malformed", null, "malformed");
-          throw Error(
-            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-              e,
-          );
-        })(u);
+        var c = Le(l.value, s, u != null ? u : new Set());
+        return (
+          await Ce(n, c, e, r),
+          (function (e) {
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.kind === "ok" &&
+              "url" in e
+            ) {
+              var t = e.url;
+              return { kind: "ok", value: t };
+            }
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.kind === "gone"
+            )
+              return { kind: "gone" };
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.kind === "malformed"
+            )
+              return it("accept-read", "malformed", null, "malformed");
+            throw Error(
+              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                e,
+            );
+          })(c)
+        );
       });
       if (a.kind !== "ok") return t() ? a : { kind: "failed" };
       if (!r()) return { kind: "failed" };
@@ -464,10 +472,45 @@ __d(
         ).acceptHatchPeerInviteWithMuseId(a.value, r),
         l = i.failureClass,
         s = i.failureReason,
-        u = i.outcome;
-      return r() ? Ce(u, s, l) : { kind: "failed" };
+        u = i.museId,
+        c = i.outcome;
+      return r()
+        ? (o("WAWebHatchPeerInviteLocalState").saveHatchPeerInviteAcceptOutcome(
+            a.value,
+            c,
+            u,
+          ),
+          be(c, s, l))
+        : { kind: "failed" };
     }
-    function Ce(e, t, n) {
+    async function Ce(e, t, n, r) {
+      var a = n.id,
+        i = n.kind,
+        l = n.museId;
+      if (
+        !(
+          t.kind !== "gone" ||
+          i !== "delivery" ||
+          l == null ||
+          !o("WAWebHatchM2MConsent").isHatchM2MConsentSatisfied()
+        )
+      ) {
+        var s = await ke(
+          e,
+          "read-contacts",
+          o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerKnownMuseIds,
+          function (e) {
+            return e.includes(l);
+          },
+          r,
+        );
+        s.complete &&
+          !s.items.includes(l) &&
+          r() &&
+          o("WAWebHatchPeerInviteLocalState").markHatchPeerDeliveryExpired(a);
+      }
+    }
+    function be(e, t, n) {
       e: {
         var r = e;
         if (r === "requested" || r === "connected" || r === "already_paired") {
@@ -488,20 +531,20 @@ __d(
         }
         if (r === "expired" || r === "invalid" || r === "no_chat") {
           var i = r;
-          return (at("accept", i), { kind: "refused", outcome: i });
+          return (it("accept", i), { kind: "refused", outcome: i });
           break e;
         }
-        if (r === "failed") return at("accept", e, t, n);
+        if (r === "failed") return it("accept", e, t, n);
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             r,
         );
       }
     }
-    async function be(e, t) {
+    async function ve(e, t) {
       var n;
-      if (t.kind === "delivery") return { call: await Qe(e), request: t };
-      var r = await Promise.all([Qe(e), Xe(e)]),
+      if (t.kind === "delivery") return { call: await Xe(e), request: t };
+      var r = await Promise.all([Xe(e), Ye(e)]),
         a = r[0],
         i = r[1];
       if (a.kind !== "Ok") return { call: a, request: t };
@@ -524,14 +567,14 @@ __d(
             ? n
             : t
         ).museId,
-        c = ve({ count: l.length, items: l }, new Set()).items.find(
+        c = Se({ count: l.length, items: l }, new Set()).items.find(
           function (e) {
             return u != null && e.museId === u;
           },
         );
       return c == null ? { call: i, request: t } : { call: a, request: c };
     }
-    function ve(e, t) {
+    function Se(e, t) {
       var n = new Set(
           e.items
             .filter(function (e) {
@@ -551,22 +594,22 @@ __d(
         }),
         o = new Map();
       for (var a of r) {
-        var i = o.get(Se(a));
-        (i == null || a.receivedAtMs > i.receivedAtMs) && o.set(Se(a), a);
+        var i = o.get(Re(a));
+        (i == null || a.receivedAtMs > i.receivedAtMs) && o.set(Re(a), a);
       }
       var l = r.filter(function (e) {
-        return o.get(Se(e)) === e;
+        return o.get(Re(e)) === e;
       });
       return {
         count: Math.max(l.length, e.count - (e.items.length - l.length)),
         items: l,
       };
     }
-    function Se(e) {
+    function Re(e) {
       var t;
       return e.kind + ":" + ((t = e.museId) != null ? t : "id:" + e.id);
     }
-    function Re(e, t, n) {
+    function Le(e, t, n) {
       var r,
         a =
           t.kind === "delivery"
@@ -575,15 +618,15 @@ __d(
                 "WAWebHatchPeerConnectionsDecoder",
               ).decodeHatchPeerOpenedInvites(e);
       if (a == null) return { kind: "malformed" };
-      var i = Se(
+      var i = Re(
           (r = a.find(function (e) {
             return e.id === t.id;
           })) != null
             ? r
             : t,
         ),
-        l = ve({ count: a.length, items: a }, n).items.find(function (e) {
-          return Se(e) === i;
+        l = Se({ count: a.length, items: a }, n).items.find(function (e) {
+          return Re(e) === i;
         });
       return l == null
         ? { kind: "gone" }
@@ -595,8 +638,8 @@ __d(
               "WAWebHatchPeerConnectionsDecoder",
             ).readHatchPeerOpenedInvitationUrl(e, l.id);
     }
-    async function Le(e) {
-      var t = await Ee(
+    async function Ee(e) {
+      var t = await ke(
           e,
           "read-contacts",
           o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerKnownMuseIds,
@@ -604,7 +647,7 @@ __d(
         n = t.items;
       return new Set(n);
     }
-    async function Ee(e, t, n, r, a, i, l, s) {
+    async function ke(e, t, n, r, a, i, l, s) {
       if (
         (r === void 0 && (r = null),
         a === void 0 &&
@@ -620,7 +663,7 @@ __d(
       var c = await e.peerContacts(f, i);
       if (c.kind !== "Ok")
         return (
-          ot(t, c),
+          at(t, c),
           {
             complete: !1,
             failed: !0,
@@ -633,7 +676,7 @@ __d(
       var d = n(c.value);
       if (d == null)
         return (
-          at(t, "malformed"),
+          it(t, "malformed"),
           { complete: !1, failed: !0, failureClass: "malformed", items: s }
         );
       var m = [].concat(s, d),
@@ -656,32 +699,32 @@ __d(
               )
               .sendLogs("hatch-peer-connections-truncated"),
             { complete: !1, failed: p === i, items: m })
-          : Ee(e, t, n, r, a, p, l + 1, m);
+          : ke(e, t, n, r, a, p, l + 1, m);
     }
-    var ke = new Map();
-    async function Ie(e, t) {
+    var Ie = new Map();
+    async function Te(e, t) {
       t === void 0 &&
         (t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration());
       var n = e.relationship.generationId,
         r = o("WAWebHatchVmTransport").JarvisPaths.PEERS_REQUEST_SAS(n),
         a = o("WAWebHatchVmTransport").JarvisPaths.PEERS_REQUEST_SAS_CONFIRM(n);
-      if (r == null || a == null) return at("confirm", "invalid_id");
+      if (r == null || a == null) return it("confirm", "invalid_id");
       if (t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
         return { failureClass: "cancelled", kind: "failed" };
       var i = o("WAWebHatchVmRun").createHatchVmCurrentCheck(
           o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled,
         ),
-        l = await Je("confirm", async function (o) {
-          var l = await De(o, r, i, 0);
+        l = await Ze("confirm", async function (o) {
+          var l = await xe(o, r, i, 0);
           if (l.kind !== "ok" || l.value.kind === "not_ready")
             return l.kind === "ok" ? { kind: "ok", value: "not_ready" } : l;
           if (l.value.kind === "open") {
             var s = l.value.ceremonyId;
             if (!i()) return { kind: "failed" };
-            var u = await xe(o, a, t + "|" + n + "|" + s, n, s);
+            var u = await $e(o, a, t + "|" + n + "|" + s, n, s);
             if (u.kind !== "ok" || u.value === "not_ready") return u;
           }
-          return $e(o, e, i);
+          return Pe(o, e, i);
         });
       return l.kind !== "ok"
         ? l
@@ -702,7 +745,7 @@ __d(
             );
           })(l.value);
     }
-    async function Te(e, t) {
+    async function De(e, t) {
       t === void 0 &&
         (t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration());
       var n = o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONTACT_REMOVE(
@@ -710,22 +753,22 @@ __d(
         e.relationship,
       );
       return n == null
-        ? at("remove", "invalid_id")
+        ? it("remove", "invalid_id")
         : t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
           ? { failureClass: "cancelled", kind: "failed" }
-          : Je("remove", async function (e) {
+          : Ze("remove", async function (e) {
               var t = await e.request("DELETE", n, {
                 responseShape: "flat-or-envelope",
                 timeoutMs: h,
               });
               return t.kind !== "Ok"
-                ? Me("remove", t)
-                : it(t.value, "accepted")
+                ? we("remove", t)
+                : lt(t.value, "accepted")
                   ? { kind: "ok", value: null }
-                  : at("remove", "not_applied");
+                  : it("remove", "not_applied");
             });
     }
-    async function De(e, t, n, r) {
+    async function xe(e, t, n, r) {
       if (!n()) return { kind: "failed" };
       var a = await e.request("GET", t, { responseShape: "flat-or-envelope" });
       if (a.kind === "Ok") {
@@ -734,45 +777,45 @@ __d(
         );
         return i != null
           ? { kind: "ok", value: { ceremonyId: i, kind: "open" } }
-          : at("confirm-read-code", "malformed", null, "malformed");
+          : it("confirm-read-code", "malformed", null, "malformed");
       }
-      return Pe(a)
+      return Ne(a)
         ? { kind: "ok", value: { kind: "confirmed" } }
-        : Ne(a)
+        : Me(a)
           ? r >= H
             ? { kind: "ok", value: { kind: "not_ready" } }
             : (await o("WAPromiseDelays").delayMs(
                 Math.min(G * Math.pow(2, r), z),
               ),
-              De(e, t, n, r + 1))
-          : Me("confirm-read-code", a);
+              xe(e, t, n, r + 1))
+          : we("confirm-read-code", a);
     }
-    async function xe(e, t, n, o, a) {
+    async function $e(e, t, n, o, a) {
       var i,
-        l = (i = ke.get(n)) != null ? i : r("WAWebPonyfillsCryptoRandomUUID")();
-      ke.set(n, l);
+        l = (i = Ie.get(n)) != null ? i : r("WAWebPonyfillsCryptoRandomUUID")();
+      Ie.set(n, l);
       var s = await e.request("POST", t, {
-        body: dt({ ceremony_id: a, confirm_request_id: l }),
+        body: mt({ ceremony_id: a, confirm_request_id: l }),
         responseShape: "flat-or-envelope",
         timeoutMs: V,
       });
       return (
-        (s.kind === "Ok" || Pe(s)) && ke.delete(n),
+        (s.kind === "Ok" || Ne(s)) && Ie.delete(n),
         s.kind !== "Ok"
-          ? Pe(s)
+          ? Ne(s)
             ? { kind: "ok", value: "confirmed" }
-            : Ne(s)
+            : Me(s)
               ? { kind: "ok", value: "not_ready" }
-              : Me("confirm", s)
-          : ct(s.value, "relationship_generation_id") === o &&
-              ct(s.value, "ceremony_id") === a
+              : we("confirm", s)
+          : dt(s.value, "relationship_generation_id") === o &&
+              dt(s.value, "ceremony_id") === a
             ? { kind: "ok", value: "confirmed" }
-            : at("confirm", "not_applied")
+            : it("confirm", "not_applied")
       );
     }
-    async function $e(e, t, n) {
+    async function Pe(e, t, n) {
       var r = t.museId,
-        a = await Ee(
+        a = await ke(
           e,
           "confirm-check",
           o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerContactStates,
@@ -803,29 +846,29 @@ __d(
                 value: i.isConfirmedLocally ? "confirmed" : "not_ready",
               };
     }
-    function Pe(e) {
+    function Ne(e) {
       return e.kind === "Rejected" && j.has(e.errorCode);
     }
-    function Ne(e) {
+    function Me(e) {
       return (
         e.kind === "Rejected" &&
         o("WAWebHatchPeerInvite").HATCH_PEER_NOT_READY_ERRORS.has(e.errorCode)
       );
     }
-    function Me(e, t) {
+    function we(e, t) {
       return t.kind === "Rejected" &&
         (t.errorCode === W ||
           t.statusCode === $ ||
           (t.statusCode === D && t.errorCode === q))
         ? { kind: "gone" }
-        : ot(
+        : at(
             e,
             t,
             o("WAWebHatchPeerInvite").readHatchPeerFailureReason(t),
             o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(t),
           );
     }
-    function we() {
+    function Ae() {
       var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
         t = Date.now(),
         n = J;
@@ -838,13 +881,13 @@ __d(
         return (r = n.fetched) != null ? r : Promise.resolve(!1);
       }
       var a = { atMs: t, fetched: null, generation: e },
-        i = Ae().finally(function () {
+        i = Fe().finally(function () {
           a.fetched = null;
         });
       return ((a.fetched = i), (J = a), i);
     }
-    async function Ae() {
-      var e = await Je("fetch-inbox", async function (e) {
+    async function Fe() {
+      var e = await Ze("fetch-inbox", async function (e) {
         var t = await e.request(
           "POST",
           o("WAWebHatchVmTransport").JarvisPaths.PEERS_INBOX_FETCH,
@@ -862,45 +905,45 @@ __d(
                 String(t.statusCode),
               ),
               { kind: "failed" })
-            : ot("fetch-inbox", t);
+            : at("fetch-inbox", t);
       });
       return e.kind === "ok";
     }
-    async function Fe(e) {
-      return Ye(
+    async function Oe(e) {
+      return Je(
         "ignore",
         function (t) {
           return t.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PEERS_INBOX_DECLINE,
             {
-              body: dt({ delivery_id: e }),
+              body: mt({ delivery_id: e }),
               responseShape: "flat-or-envelope",
               timeoutMs: h,
             },
           );
         },
         function (e) {
-          return I.has(ct(e, "status"));
+          return I.has(dt(e, "status"));
         },
       );
     }
-    async function Oe(e) {
+    async function Be(e) {
       var t = o(
         "WAWebHatchVmTransport",
       ).JarvisPaths.PEERS_CONNECTION_DISCONNECT(e);
       return t == null
-        ? at("disconnect", "invalid_id")
-        : Je("disconnect", async function (e) {
+        ? it("disconnect", "invalid_id")
+        : Ze("disconnect", async function (e) {
             var n = await e.request("POST", t, {
-              body: dt({}),
+              body: mt({}),
               responseShape: "flat-or-envelope",
               timeoutMs: h,
             });
-            return Be(n)
+            return We(n)
               ? { kind: "gone" }
               : n.kind !== "Ok"
-                ? ot(
+                ? at(
                     "disconnect",
                     n,
                     null,
@@ -908,12 +951,12 @@ __d(
                       "WAWebHatchConnectionsLogging",
                     ).hatchConnectionFailureClass(n),
                   )
-                : it(n.value, "disconnected")
+                : lt(n.value, "disconnected")
                   ? { kind: "ok", value: null }
-                  : at("disconnect", "not_applied");
+                  : it("disconnect", "not_applied");
           });
     }
-    function Be(e) {
+    function We(e) {
       return (
         e.kind === "Rejected" &&
         (e.errorCode === W ||
@@ -921,14 +964,14 @@ __d(
           (e.statusCode === $ && (e.errorCode == null || e.errorCode === U)))
       );
     }
-    async function We(e, t) {
+    async function qe(e, t) {
       var n = o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTION_RULE(
         e,
         t,
       );
       return n == null
-        ? at("remove-rule", "invalid_id")
-        : Je("remove-rule", async function (e) {
+        ? it("remove-rule", "invalid_id")
+        : Ze("remove-rule", async function (e) {
             var t = await e.request("DELETE", n, {
               responseShape: "flat-or-envelope",
               timeoutMs: h,
@@ -936,7 +979,7 @@ __d(
             return t.kind === "Rejected" && t.errorCode === B
               ? { kind: "gone" }
               : t.kind !== "Ok"
-                ? ot(
+                ? at(
                     "remove-rule",
                     t,
                     null,
@@ -944,37 +987,37 @@ __d(
                       "WAWebHatchConnectionsLogging",
                     ).hatchConnectionFailureClass(t),
                   )
-                : it(t.value, "accepted")
+                : lt(t.value, "accepted")
                   ? { kind: "ok", value: null }
-                  : at("remove-rule", "not_applied");
+                  : it("remove-rule", "not_applied");
           });
     }
-    async function qe(e, t) {
+    async function Ue(e, t) {
       t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
-      var n = await Je("read-image", async function (n) {
+      var n = await Ze("read-image", async function (n) {
         if (!t()) return { kind: "failed" };
         var r = await n.peerImage(e.museId, e.kind, e.sha256);
         return r.kind !== "Ok"
-          ? ot("read-image", r)
-          : ze("read-image", r.value, { sha256: e.sha256 });
+          ? at("read-image", r)
+          : je("read-image", r.value, { sha256: e.sha256 });
       });
-      return n.kind === "ok" ? Ue(n.value) : null;
+      return n.kind === "ok" ? Ve(n.value) : null;
     }
-    function Ue(e) {
+    function Ve(e) {
       return URL.createObjectURL(new Blob([e], { type: "image/jpeg" }));
     }
-    async function Ve() {
-      var e = await Je("read-connect-intro", He);
+    async function He() {
+      var e = await Ze("read-connect-intro", Ge);
       return e.kind === "ok" ? URL.createObjectURL(e.value) : null;
     }
-    async function He(e) {
+    async function Ge(e) {
       var t = await e.request(
         "GET",
         o("WAWebHatchVmTransport").JarvisPaths.PEERS_STATUS,
         { responseShape: "flat-or-envelope" },
       );
       if (t.kind !== "Ok")
-        return at("read-connect-intro", t.kind.toLowerCase());
+        return it("read-connect-intro", t.kind.toLowerCase());
       if (
         !o(
           "WAWebHatchPeerConnectionsDecoder",
@@ -989,19 +1032,19 @@ __d(
       if (n.kind !== "Ok")
         return n.kind === "Rejected" && n.statusCode === M
           ? { kind: "gone" }
-          : ot("read-connect-intro", n);
+          : at("read-connect-intro", n);
       var r = o(
         "WAWebHatchPeerConnectionsDecoder",
       ).decodeHatchPeerConnectIntroImage(n.value);
       if (r == null) return { kind: "gone" };
       var a = Y.get(r.sha256);
-      return a != null ? { kind: "ok", value: a } : Ge(e, r);
+      return a != null ? { kind: "ok", value: a } : ze(e, r);
     }
-    async function Ge(e, t) {
-      if (t.byteLength > E) return at("read-connect-intro-image", "size");
+    async function ze(e, t) {
+      if (t.byteLength > E) return it("read-connect-intro-image", "size");
       var n = await e.peerConnectIntroImage(t.sha256);
-      if (n.kind !== "Ok") return ot("read-connect-intro-image", n);
-      var r = await ze("read-connect-intro-image", n.value, {
+      if (n.kind !== "Ok") return at("read-connect-intro-image", n);
+      var r = await je("read-connect-intro-image", n.value, {
         byteLength: t.byteLength,
         sha256: t.sha256,
       });
@@ -1013,24 +1056,24 @@ __d(
         { kind: "ok", value: o }
       );
     }
-    async function ze(e, t, n) {
+    async function je(e, t, n) {
       if (
         t.byteLength === 0 ||
         (n.byteLength != null && t.byteLength !== n.byteLength)
       )
-        return at(e, "size");
+        return it(e, "size");
       var r;
       try {
         r = await o("WACryptoSha256").sha256(t);
       } catch (t) {
-        return at(e, "digest_unavailable");
+        return it(e, "digest_unavailable");
       }
       return o("WAWebHatchAttestationBytes").bytesToHex(new Uint8Array(r)) ===
         n.sha256
         ? { kind: "ok", value: t }
-        : at(e, "digest_mismatch");
+        : it(e, "digest_mismatch");
     }
-    async function je(e) {
+    async function Ke(e) {
       var t = await e.request(
         "GET",
         o("WAWebHatchVmTransport").JarvisPaths.PEERS_REQUEST_BANNER,
@@ -1042,48 +1085,48 @@ __d(
           )
         : null;
     }
-    async function Ke(e) {
-      var t = await Promise.all([Qe(e), Xe(e)]),
+    async function Qe(e) {
+      var t = await Promise.all([Xe(e), Ye(e)]),
         n = t[0],
         r = t[1];
-      if (n.kind !== "Ok") return ot("read-inbox", n);
+      if (n.kind !== "Ok") return at("read-inbox", n);
       var a = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerInbox(
         n.value,
       );
-      if (a == null) return at("read-inbox", "malformed");
+      if (a == null) return it("read-inbox", "malformed");
       var i = [];
       if (r.kind === "Ok")
         i = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerOpenedInvites(
           r.value,
         );
-      else if (!Ze(r)) return ot("read-opened", r);
-      if (i == null) return at("read-opened", "malformed");
+      else if (!et(r)) return at("read-opened", r);
+      if (i == null) return it("read-opened", "malformed");
       var l = [].concat(a, i).sort(function (e, t) {
         return t.receivedAtMs - e.receivedAtMs;
       });
       return { kind: "ok", value: { count: l.length, items: l } };
     }
-    function Qe(e) {
+    function Xe(e) {
       return e.request(
         "GET",
         o("WAWebHatchVmTransport").JarvisPaths.PEERS_INBOX,
         { responseShape: "flat-or-envelope" },
       );
     }
-    function Xe(e) {
+    function Ye(e) {
       return e.request(
         "GET",
         o("WAWebHatchVmTransport").JarvisPaths.PEERS_INVITES_OPENED,
         { responseShape: "flat-or-envelope" },
       );
     }
-    async function Ye(e, t, n) {
+    async function Je(e, t, n) {
       return (
         n === void 0 && (n = o("WAWebBoolFunc").returnTrue),
-        Je(e, async function (r) {
+        Ze(e, async function (r) {
           var a = await t(r);
           return a.kind !== "Ok"
-            ? ot(
+            ? at(
                 e,
                 a,
                 null,
@@ -1093,11 +1136,11 @@ __d(
               )
             : n(a.value)
               ? { kind: "ok", value: null }
-              : at(e, "not_applied");
+              : it(e, "not_applied");
         })
       );
     }
-    async function Je(e, t) {
+    async function Ze(e, t) {
       if (!o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled())
         return { kind: "failed" };
       var n = await o("WAWebHatchVmRun").runWithHatchVmApi(
@@ -1119,7 +1162,7 @@ __d(
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "no_vm"
         )
-          return at(e, "no_vm", null, "no_channel");
+          return it(e, "no_vm", null, "no_channel");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "stale"
@@ -1131,7 +1174,7 @@ __d(
         );
       })(n);
     }
-    function Ze(e) {
+    function et(e) {
       return (
         e.kind === "Rejected" &&
         (e.statusCode === $ ||
@@ -1142,31 +1185,31 @@ __d(
             )))
       );
     }
-    function et(e) {
-      return Ze(e) || (e.kind === "Rejected" && e.statusCode === x);
+    function tt(e) {
+      return et(e) || (e.kind === "Rejected" && e.statusCode === x);
     }
-    function tt(e, t) {
+    function nt(e, t) {
       for (var n of ie.keys()) n.startsWith(e + "|") || ie.delete(n);
       var o = ie.get(t),
         a = o != null && !le.has(o) ? o : r("WAWebPonyfillsCryptoRandomUUID")();
       return (ie.set(t, a), le.add(a), a);
     }
-    function nt(e, t) {
+    function rt(e, t) {
       ie.get(e) === t && ie.delete(e);
     }
-    function rt(e) {
+    function ot(e) {
       return (
         e.kind === "Ok" ||
-        Ze(e) ||
+        et(e) ||
         (e.kind === "Rejected" && (e.statusCode === D || L.has(e.errorCode)))
       );
     }
-    function ot(e, t, n, r) {
+    function at(e, t, n, r) {
       return t.kind === "Rejected" && t.statusCode === D
         ? { kind: "conflict" }
-        : at(e, t.kind.toLowerCase(), n, r);
+        : it(e, t.kind.toLowerCase(), n, r);
     }
-    function at(e, t, n, r) {
+    function it(e, t, n, r) {
       return (
         o("WALogger")
           .WARN(
@@ -1185,12 +1228,12 @@ __d(
           : { failureClass: r, kind: "failed", reason: n }
       );
     }
-    function it(e, t) {
+    function lt(e, t) {
       return (
         e != null && typeof e == "object" && !Array.isArray(e) && e[t] === !0
       );
     }
-    function lt(e) {
+    function st(e) {
       return (
         e.kind === "Rejected" &&
         e.statusCode != null &&
@@ -1198,8 +1241,8 @@ __d(
         e.statusCode < N
       );
     }
-    function st(e) {
-      if (e.kind === "Rejected" && lt(e)) {
+    function ut(e) {
+      if (e.kind === "Rejected" && st(e)) {
         var t;
         return (
           o("WALogger")
@@ -1218,13 +1261,13 @@ __d(
         );
       }
       if (e.kind !== "Ok")
-        return at(
+        return it(
           "person-invite",
           e.kind.toLowerCase(),
           null,
           o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(e),
         );
-      var n = ct(e.value, "delivery");
+      var n = dt(e.value, "delivery");
       return n == null
         ? (o("WALogger")
             .WARN(
@@ -1245,15 +1288,15 @@ __d(
             },
           };
     }
-    function ut(e) {
+    function ct(e) {
       return e.length > 0 && e.length <= S && R.test(e);
     }
-    function ct(e, t) {
+    function dt(e, t) {
       if (e == null || typeof e != "object" || Array.isArray(e)) return null;
       var n = e[t];
       return typeof n == "string" ? n : null;
     }
-    function dt(e) {
+    function mt(e) {
       return new TextEncoder().encode(JSON.stringify(e));
     }
     ((l.readHatchPeerStatus = X),
@@ -1267,15 +1310,15 @@ __d(
       (l.cancelHatchPeerContactRequest = de),
       (l.mintHatchPeerContactRequest = _e),
       (l.acceptHatchPeerRequest = ye),
-      (l.confirmHatchPeerRelationship = Ie),
-      (l.removeHatchPeerConfirmation = Te),
-      (l.fetchHatchPeerInbox = we),
-      (l.ignoreHatchPeerInboxRequest = Fe),
-      (l.disconnectHatchPeerConnection = Oe),
-      (l.removeHatchPeerConnectionRule = We),
-      (l.readHatchPeerImageUrl = qe),
-      (l.createHatchPeerJpegObjectUrl = Ue),
-      (l.readHatchPeerConnectIntroImageUrl = Ve));
+      (l.confirmHatchPeerRelationship = Te),
+      (l.removeHatchPeerConfirmation = De),
+      (l.fetchHatchPeerInbox = Ae),
+      (l.ignoreHatchPeerInboxRequest = Oe),
+      (l.disconnectHatchPeerConnection = Be),
+      (l.removeHatchPeerConnectionRule = qe),
+      (l.readHatchPeerImageUrl = Ue),
+      (l.createHatchPeerJpegObjectUrl = Ve),
+      (l.readHatchPeerConnectIntroImageUrl = He));
   },
   98,
 );

@@ -1,6 +1,11 @@
 __d(
   "WAWebHandleMsgMetaUtils",
-  ["WAWebBackendJobs.flow", "WAWebHandleMsgCommon", "WAWebMsgType"],
+  [
+    "WAWebBackendJobs.flow",
+    "WAWebGroupRootKeyGatingUtils",
+    "WAWebHandleMsgCommon",
+    "WAWebMsgType",
+  ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
       return (
@@ -71,6 +76,13 @@ __d(
       );
     }
     function h(e) {
+      return (
+        (e == null ? void 0 : e.appdata) ===
+          o("WAWebHandleMsgCommon").APPDATA.group_root_key_share &&
+        o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
+      );
+    }
+    function y(e) {
       if (e != null && u(e)) return o("WAWebMsgType").MSG_TYPE.COMMENT;
     }
     ((l.isReactionMsgMeta = e),
@@ -83,7 +95,8 @@ __d(
       (l.isMemberTagMsgMeta = _),
       (l.isGroupHistoryEncMediaType = f),
       (l.isGroupHistoryNoticeMsgMeta = g),
-      (l.getMsgTypeFromMsgMeta = h));
+      (l.shouldValidateGroupRootKeyAppdata = h),
+      (l.getMsgTypeFromMsgMeta = y));
   },
   98,
 );

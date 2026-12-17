@@ -11,6 +11,8 @@ __d(
     "WAWebCreateNackFromStanza",
     "WAWebDBReportingTokenUtils",
     "WAWebGroupHistoryReportingTokenDBUtils",
+    "WAWebHandleMsgDecryptResult",
+    "WAWebHandleMsgMetaUtils",
     "WAWebHandleMsgParser",
     "WAWebHandleMsgTypes",
     "WAWebHandleMsgUnparsableStanza",
@@ -22,6 +24,7 @@ __d(
     "WAWebMessageQueueTimeout",
     "WAWebMessageReceiveFlow",
     "WAWebMsgProcessingApiUtils",
+    "WAWebMsgProcessingDecryptionHandler",
     "WAWebNoop",
     "WAWebOfflineHandler",
     "WAWebPaymentsODS",
@@ -162,39 +165,55 @@ __d(
         );
       c.msgProcessStartTsMillis = o("WATimeUtils").unixTimeMs();
       var m = o("WAWebInboundMsgPersistedQueueAdapter").getInboundMsgIntake(),
-        p = await _(i, c, a);
-      if (p != null) return p;
-      var y = o(
+        p = o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(d);
+      if (d.isUnavailable && p)
+        return (
+          await o("WAWebHandleMsgDecryptResult").handleDecryptResult({
+            decryptResult: o(
+              "WAWebMsgProcessingDecryptionHandler",
+            ).dropGroupRootKeyAppdataMismatch(r),
+            input: r,
+            msgKey: o("WAWebMsgProcessingApiUtils").messageInfoToKey(c),
+            node: i,
+          }),
+          null
+        );
+      var y = await _(i, c, a);
+      if (y != null) return y;
+      var C = o(
           "WAWebCoexV2UsernameInfoUpdate",
         ).maybeGetCoexV2UsernameInfoUpdatePlan(c, d),
-        C = [];
-      await o("WAWebProcessMsgInfoForLid").maybeProcessMsgInfoForLid({
-        entryPoint: "pq-intake",
-        deferredWrites: m != null ? { lidMetadataUpdates: C } : void 0,
-        msgInfo: c,
-        msgMeta: d,
-      });
-      var b = o(
-        "WAWebLearnUsernamesFromIncomingMsg",
-      ).collectUsernameInfoUpdatesFromIncomingMsg(c, y);
-      b.length > 0 &&
+        b = [];
+      p ||
+        (await o("WAWebProcessMsgInfoForLid").maybeProcessMsgInfoForLid({
+          entryPoint: "pq-intake",
+          deferredWrites: m != null ? { lidMetadataUpdates: b } : void 0,
+          msgInfo: c,
+          msgMeta: d,
+        }));
+      var v = p
+        ? []
+        : o(
+            "WAWebLearnUsernamesFromIncomingMsg",
+          ).collectUsernameInfoUpdatesFromIncomingMsg(c, C);
+      v.length > 0 &&
         (await o(
           "WAWebLearnUsernamesFromIncomingMsg",
         ).storeUsernamesLearnedFromIncomingMsg(
-          b,
+          v,
           m != null
             ? function () {
                 return h(c.externalId);
               }
             : null,
         ));
-      var v = o("WAWebMsgProcessingApiUtils").messageInfoToKey(c);
+      var S = o("WAWebMsgProcessingApiUtils").messageInfoToKey(c);
       if (
         (l != null &&
           l.length > 0 &&
           (await o(
             "WAWebGroupHistoryReportingTokenDBUtils",
-          ).storeGroupHistoryReportingTokenInfos(v.toString(), l, !1),
+          ).storeGroupHistoryReportingTokenInfos(S.toString(), l, !1),
           o("WALogger")
             .LOG(
               s ||
@@ -212,14 +231,14 @@ __d(
         return (
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
             incomingMsgReportingTokenInfo: r.reportingTokenInfo,
-            msgKey: v,
+            msgKey: S,
             msgTs: c.ts,
             stanzaId: c.externalId,
           }),
           f(m, {
             input: r,
-            lidMetadataUpdates: C,
-            msgKey: v,
+            lidMetadataUpdates: b,
+            msgKey: S,
             node: i,
             placeholderType: o(
               "WAWebUnavailableFanoutPlaceholderType",
@@ -229,20 +248,20 @@ __d(
             }),
           })
         );
-      var S = g(r);
+      var R = g(r);
       return m == null
         ? o("WAWebHandleMsgV2InPlace").processMsgInPlace({
             input: r,
-            msgKey: v,
+            msgKey: S,
             node: i,
-            sessionScope: S,
+            sessionScope: R,
           })
         : m({
             input: r,
-            lidMetadataUpdates: C,
-            msgKey: v,
+            lidMetadataUpdates: b,
+            msgKey: S,
             node: i,
-            sessionScope: S,
+            sessionScope: R,
           });
     }
     async function _(e, t, n) {

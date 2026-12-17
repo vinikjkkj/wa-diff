@@ -112,7 +112,7 @@ __d(
     }
     function C(e) {
       var t, n;
-      return e.fieldType === "TEXT" || e.fieldType === "NOTES"
+      return e.fieldType === "TEXT"
         ? (t = e.textValue) != null
           ? t
           : ""

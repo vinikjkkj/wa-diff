@@ -177,15 +177,16 @@ __d(
         deprecatedSendStanzaAndReturnAck: u(
           "deprecatedSendStanzaAndReturnAck",
           async function (e) {
-            var t = e.expectedAck,
-              n = e.stanza;
+            var t = e.currentSocketDeadlineMs,
+              n = e.expectedAck,
+              r = e.stanza;
             await s;
-            var r = await o("WAWap").decodeStanza(n, d),
-              a = await o(
+            var a = await o("WAWap").decodeStanza(r, d),
+              i = await o(
                 "WADeprecatedSendIq",
-              ).deprecatedSendStanzaAndReturnAck(r, t),
-              i = o("WAWap").encodeStanza(a);
-            return o("WATransferableResult").withTransferables(i, [i.buffer]);
+              ).deprecatedSendStanzaAndReturnAck(a, n, t),
+              l = o("WAWap").encodeStanza(i);
+            return o("WATransferableResult").withTransferables(l, [l.buffer]);
           },
         ),
         createComms: u("createComms", async function (n) {

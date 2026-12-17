@@ -197,6 +197,7 @@ __d(
               await o("WAWebIdentityReplacementLog").recordIdentityReplacement(
                 t,
                 s,
+                S(n, i != null),
                 function () {
                   return (
                     l(),
@@ -1035,6 +1036,9 @@ __d(
           h,
         )
         .tags("unified-store");
+    }
+    function S(e, t) {
+      return e == null ? "remove" : t ? "replace" : "first_lid";
     }
     l.default = b;
   },

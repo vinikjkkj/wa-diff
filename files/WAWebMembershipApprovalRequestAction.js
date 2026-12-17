@@ -13,6 +13,7 @@ __d(
     "WAWebGroupMembershipRequestsActionJob",
     "WAWebGroupMembershipRequestsService",
     "WAWebGroupMutationParticipantUtils",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebIncompatibleAgentRequestsRejectTriggers",
     "WAWebLidMappingService",
     "WAWebMiscErrors",
@@ -348,14 +349,19 @@ __d(
           groupsInCommon: n,
         });
       }
-      o(
-        "WAWebIncompatibleAgentRequestsRejectTriggers",
-      ).startIncompatibleAgentRequestRejectsAfterAnswer(
+      (o("WAWebGroupRootKeyEntryPoints").distributeCurrentRootKey(
         e.id,
-        a,
         [t.id],
-        [t.id],
-      );
+        "group_join",
+      ),
+        o(
+          "WAWebIncompatibleAgentRequestsRejectTriggers",
+        ).startIncompatibleAgentRequestRejectsAfterAnswer(
+          e.id,
+          a,
+          [t.id],
+          [t.id],
+        ));
     }
     async function T(e, t, n, r, a) {
       var i = t.map(function (e) {
@@ -370,54 +376,56 @@ __d(
         s = self.performance.now(),
         u = null;
       try {
+        u = await v(
+          e,
+          t,
+          o("WAWebGroupMembershipRequestsActionJob")
+            .MembershipApprovalRequestAction.Approve,
+        );
+        var c = u
+          .filter(function (e) {
+            var t = e.error;
+            return t == null;
+          })
+          .map(function (e) {
+            var t = e.request;
+            return t.id;
+          });
         return (
-          (u = await v(
-            e,
-            t,
-            o("WAWebGroupMembershipRequestsActionJob")
-              .MembershipApprovalRequestAction.Approve,
-          )),
+          c.length > 0 &&
+            o("WAWebGroupRootKeyEntryPoints").distributeCurrentRootKey(
+              e.id,
+              c,
+              "group_join",
+            ),
           o(
             "WAWebIncompatibleAgentRequestsRejectTriggers",
-          ).startIncompatibleAgentRequestRejectsAfterAnswer(
-            e.id,
-            l,
-            i,
-            u
-              .filter(function (e) {
-                var t = e.error;
-                return t == null;
-              })
-              .map(function (e) {
-                var t = e.request;
-                return t.id;
-              }),
-          ),
+          ).startIncompatibleAgentRequestRejectsAfterAnswer(e.id, l, i, c),
           u
         );
       } catch (t) {
         throw ($(e, l, i, t), t);
       } finally {
-        var c = self.performance.now() - s,
-          d = u,
-          m = t.map(function (t, a) {
+        var d = self.performance.now() - s,
+          m = u,
+          p = t.map(function (t, a) {
             return function () {
               o("WAWebGroupJoinRequestMetricUtils").logMembershipRequestApprove(
                 {
                   entrypoint: r,
                   groupId: e.id,
-                  isSuccessful: d != null && d[a].error == null,
-                  responseTime: c,
+                  isSuccessful: m != null && m[a].error == null,
+                  responseTime: d,
                   groupsInCommon: n(t),
                 },
               );
             };
           });
         a != null
-          ? m.forEach(function (e) {
+          ? p.forEach(function (e) {
               return a(e);
             })
-          : m.forEach(function (e) {
+          : p.forEach(function (e) {
               return e();
             });
       }

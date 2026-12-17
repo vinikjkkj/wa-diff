@@ -92,37 +92,38 @@ __d(
               : l(r, _, _.remote.pubKey, null, i);
           });
     }
-    function f(e, t, n, r) {
-      var a = e.handleNewSession,
-        i = e.loadSession;
+    function f(e, t, n, r, a) {
+      var i = e.handleNewSession,
+        l = e.loadSession;
       return (
         m("encryptContent"),
         u.lock([o("WAJids").extractUserJid(t)], async function () {
           var e = null;
           do {
-            var l = await i(t, "cryptoLibraryEncryptContent");
-            if (l == null)
+            var s = await l(t, "cryptoLibraryEncryptContent");
+            if (s == null)
               return (
                 m("encryptContent: errSignalInvalidKey"),
                 o("WAResultOrError").makeError("errSignalInvalidKey")
               );
             if (
               r != null &&
-              !o("WACryptoUtils").uint8ArraysEqual(r, l.remote.pubKey)
+              !o("WACryptoUtils").uint8ArraysEqual(r, s.remote.pubKey)
             )
               return (
                 m("encryptContent: identity-mismatch"),
                 o("WAResultOrError").makeError("identity-mismatch")
               );
-            var s = await o("WASignalCipher").encryptMsg(l, n),
-              u = s[0],
-              c = s[1],
-              d = await a(t, u, u.remote.pubKey);
-            d.success
-              ? (e = o("WAResultOrError").makeResult(
-                  babelHelpers.extends({}, c, { baseKey: u.aliceBaseKey }),
-                ))
-              : d.error;
+            var u = await o("WASignalCipher").encryptMsg(s, n),
+              c = u[0],
+              d = u[1],
+              p = await i(t, c, c.remote.pubKey);
+            p.success
+              ? (a == null || a(s.remote.pubKey),
+                (e = o("WAResultOrError").makeResult(
+                  babelHelpers.extends({}, d, { baseKey: c.aliceBaseKey }),
+                )))
+              : p.error;
           } while (e == null);
           return e;
         })

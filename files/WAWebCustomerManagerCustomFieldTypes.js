@@ -3,7 +3,7 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e = ["TEXT", "NOTES", "NUMERIC", "MONEY", "DATE", "ENUM", "BOOLEAN"];
+    var e = ["TEXT", "NUMERIC", "MONEY", "DATE", "ENUM", "BOOLEAN"];
     function l(e) {
       return e === "NUMERIC"
         ? "NUMERIC"
@@ -11,15 +11,13 @@ __d(
           ? "MONEY"
           : e === "TEXT"
             ? "TEXT"
-            : e === "NOTES"
-              ? "NOTES"
-              : e === "DATE"
-                ? "DATE"
-                : e === "ENUM"
-                  ? "ENUM"
-                  : e === "BOOLEAN"
-                    ? "BOOLEAN"
-                    : null;
+            : e === "DATE"
+              ? "DATE"
+              : e === "ENUM"
+                ? "ENUM"
+                : e === "BOOLEAN"
+                  ? "BOOLEAN"
+                  : null;
     }
     function s(e, t) {
       return e.length !== t.length
@@ -38,17 +36,13 @@ __d(
       return e.startsWith(p) && e.length > p.length ? e.slice(p.length) : null;
     }
     var g = 100,
-      h = 2048,
-      y = Math.pow(2, 31) - 1,
-      C = 1e4,
-      b = 900719925474,
-      v = Math.pow(2, 53) - 1;
+      h = Math.pow(2, 31) - 1,
+      y = 1e4,
+      C = 900719925474,
+      b = Math.pow(2, 53) - 1,
+      v = /^(\d{4})-(\d{2})-(\d{2})$/;
     function S(e) {
-      return e === "NOTES" ? h : g;
-    }
-    var R = /^(\d{4})-(\d{2})-(\d{2})$/;
-    function L(e) {
-      var t = R.exec(e);
+      var t = v.exec(e);
       if (t == null) return !1;
       var n = Number(t[1]),
         r = Number(t[2]),
@@ -62,20 +56,20 @@ __d(
           a.getUTCDate() === o
       );
     }
-    var E = /^-?(\d+(\.\d*)?|\.\d+)$/;
-    function k(e) {
-      if (!E.test(e)) return null;
+    var R = /^-?(\d+(\.\d*)?|\.\d+)$/;
+    function L(e) {
+      if (!R.test(e)) return null;
       var t = Number(e);
       return t === 0 ? 0 : t;
     }
-    function I(e) {
+    function E(e) {
       if (!Number.isFinite(e)) return !1;
-      var t = e * C;
-      if (Math.abs(t) > v) return !1;
+      var t = e * y;
+      if (Math.abs(t) > b) return !1;
       var n = Math.sign(t) * Math.round(Math.abs(t));
-      return n / C === e;
+      return n / y === e;
     }
-    function T(e, t) {
+    function k(e, t) {
       var n, r;
       if (t == null) return null;
       var o = e.match(/^(\d*)(?:\.(\d*))?$/),
@@ -83,27 +77,27 @@ __d(
         i = (r = o == null ? void 0 : o[2]) != null ? r : "";
       if (o == null || (a === "" && i === "")) return null;
       var l = Number(a + i.padEnd(t, "0").slice(0, t));
-      return !Number.isSafeInteger(l) || l > y ? null : l;
+      return !Number.isSafeInteger(l) || l > h ? null : l;
     }
-    function D(e, t) {
+    function I(e, t) {
       var n = t.trim();
       if (n === "") return null;
       var r = e.id;
       e: {
-        if (e.type === "TEXT" || e.type === "NOTES")
-          return Array.from(n).length <= S(e.type)
+        if (e.type === "TEXT")
+          return Array.from(n).length <= g
             ? { custom_field_id: r, text_value: n }
             : null;
         if (e.type === "DATE")
-          return L(n) ? { custom_field_id: r, date_value: n } : null;
+          return S(n) ? { custom_field_id: r, date_value: n } : null;
         if (e.type === "NUMERIC") {
-          var o = k(n);
-          return o != null && I(o)
+          var o = L(n);
+          return o != null && E(o)
             ? { custom_field_id: r, numeric_value: o }
             : null;
         }
         if (e.type === "MONEY") {
-          var a = T(n, e.currencyDecimalPlaces);
+          var a = k(n, e.currencyDecimalPlaces);
           return a == null ? null : { custom_field_id: r, money_amount: a };
         }
         if (e.type === "ENUM")
@@ -120,19 +114,19 @@ __d(
         );
       }
     }
-    function x(e, t) {
+    function T(e, t) {
       var n = t.trim();
       if (e.type === "MONEY")
-        return w(e, n) ? null : T(n, e.currencyDecimalPlaces);
-      var r = k(n);
-      return r != null && I(r) ? r : null;
+        return N(e, n) ? null : k(n, e.currencyDecimalPlaces);
+      var r = L(n);
+      return r != null && E(r) ? r : null;
     }
-    function $(e, t) {
+    function D(e, t) {
       var n = t.min.trim() !== "",
         r = t.max.trim() !== "";
       if (!n && !r) return null;
-      var o = n ? x(e, t.min) : null,
-        a = r ? x(e, t.max) : null;
+      var o = n ? T(e, t.min) : null,
+        a = r ? T(e, t.max) : null;
       if (
         (n && o == null) ||
         (r && a == null) ||
@@ -156,8 +150,8 @@ __d(
               numeric_min: o != null ? o : void 0,
             };
     }
-    function P(e, t, n) {
-      if (e.type !== "DATE" || !L(t) || !L(n)) return null;
+    function x(e, t, n) {
+      if (e.type !== "DATE" || !S(t) || !S(n)) return null;
       var r = e.id;
       return t === n
         ? { custom_field_id: r, date_value: t }
@@ -165,16 +159,16 @@ __d(
           ? { custom_field_id: r, date_max: n, date_min: t }
           : { custom_field_id: r, date_max: t, date_min: n };
     }
-    function N(e, t) {
-      if (w(e, t)) return null;
-      var n = D(e, t),
+    function $(e, t) {
+      if (N(e, t)) return null;
+      var n = I(e, t),
         r = n == null ? void 0 : n.numeric_value;
-      return r != null && (!Number.isInteger(r) || Math.abs(r) > b) ? null : n;
+      return r != null && (!Number.isInteger(r) || Math.abs(r) > C) ? null : n;
     }
-    function M(e) {
+    function P(e) {
       return { custom_field_id: e.id };
     }
-    function w(e, t) {
+    function N(e, t) {
       var n,
         r,
         o =
@@ -196,17 +190,15 @@ __d(
       (i.customFieldKey = _),
       (i.customFieldIdFromKey = f),
       (i.MAX_CUSTOM_FIELD_TEXT_LENGTH = g),
-      (i.MAX_CUSTOM_FIELD_NOTES_LENGTH = h),
-      (i.MAX_CUSTOM_FIELD_MONEY_AMOUNT = y),
-      (i.CUSTOM_FIELD_NUMERIC_SCALE = C),
-      (i.MAX_CUSTOM_FIELD_NUMERIC_VALUE = b),
-      (i.MAX_CUSTOM_FIELD_NUMERIC_SCALED = v),
-      (i.getMaxTextLength = S),
-      (i.toServerCustomFieldFilter = D),
-      (i.toServerCustomFieldRangeFilter = $),
-      (i.toServerCustomFieldDateRangeFilter = P),
-      (i.toServerCustomFieldValue = N),
-      (i.toServerCustomFieldClear = M));
+      (i.MAX_CUSTOM_FIELD_MONEY_AMOUNT = h),
+      (i.CUSTOM_FIELD_NUMERIC_SCALE = y),
+      (i.MAX_CUSTOM_FIELD_NUMERIC_VALUE = C),
+      (i.MAX_CUSTOM_FIELD_NUMERIC_SCALED = b),
+      (i.toServerCustomFieldFilter = I),
+      (i.toServerCustomFieldRangeFilter = D),
+      (i.toServerCustomFieldDateRangeFilter = x),
+      (i.toServerCustomFieldValue = $),
+      (i.toServerCustomFieldClear = P));
   },
   66,
 );

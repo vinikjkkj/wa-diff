@@ -174,16 +174,23 @@ __d(
             }),
             I(i, c));
           var d = { height: s * o, texture: c, width: u * r };
-          this.$20 = d;
-          var m = h / Math.min(d.width, d.height);
-          m < 1 && (this.$20 = this.$39(d, m));
+          return ((this.$20 = d), this.$39(d));
+        }),
+        (n.$39 = function (t) {
+          var e = h / Math.min(t.width, t.height);
+          if (e >= 1) return null;
+          try {
+            return ((this.$20 = this.$40(t, e)), null);
+          } catch (e) {
+            return String(e);
+          }
         }),
         (n.readModelInput = function (t, n) {
           var e = this.$2,
-            r = this.$40(t.width, t.height),
+            r = this.$41(t.width, t.height),
             o = r.pixels,
             a = r.target,
-            i = n > 0 ? this.$41() : this.$4;
+            i = n > 0 ? this.$42() : this.$4;
           return (
             x(e, a),
             e.useProgram(i.program),
@@ -196,13 +203,13 @@ __d(
               t.contentHeight,
             ),
             n > 0 && e.uniform1i(i.uniform("u_taps"), n),
-            this.$42(),
+            this.$43(),
             e.readPixels(0, 0, t.width, t.height, e.RGBA, e.UNSIGNED_BYTE, o),
             o
           );
         }),
         (n.prepareModelInputBox = function () {
-          this.$41();
+          this.$42();
         }),
         (n.dropMask = function () {
           this.$34 = !1;
@@ -213,7 +220,7 @@ __d(
               "video effects: " + t.length + " mask values for " + n + "x" + o,
             );
           var e = this.$2,
-            a = this.$43();
+            a = this.$44();
           (e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, this.$18));
           var i = this.$25;
           i != null && i[0] === n && i[1] === o
@@ -234,7 +241,7 @@ __d(
           (x(e, a),
             e.useProgram(l.program),
             $(e, 0, this.$18, l.uniform("u_personMask")),
-            this.$42(),
+            this.$43(),
             (this.$34 = !0),
             (this.$28 = !1),
             (this.$30 = null));
@@ -246,9 +253,9 @@ __d(
             );
           var e = this.$2,
             t = this.$20,
-            n = t != null ? this.$44() : this.$43(),
-            o = this.$45(n, t != null ? "image" : "blur"),
-            a = t != null ? this.$46(t) : this.$47(n),
+            n = t != null ? this.$45() : this.$44(),
+            o = this.$46(n, t != null ? "image" : "blur"),
+            a = t != null ? this.$47(t) : this.$48(n),
             i = t != null ? this.$12 : this.$11;
           (e.bindFramebuffer(e.FRAMEBUFFER, null),
             e.viewport(0, 0, this.$35, this.$36),
@@ -270,12 +277,12 @@ __d(
             d = l[1];
           (e.uniform2f(i.uniform("u_maskEdges"), s, d),
             e.uniform1f(i.uniform("u_rangeSharpness"), p),
-            this.$42());
+            this.$43());
         }),
         (n.dispose = function () {
           var e = this.$2;
-          (this.$48(),
-            this.$49(),
+          (this.$49(),
+            this.$50(),
             this.$38(),
             e.deleteTexture(this.$17),
             e.deleteTexture(this.$18));
@@ -298,34 +305,34 @@ __d(
             e.deleteProgram(n.program);
           e.deleteVertexArray(this.$3);
         }),
-        (n.$44 = function () {
-          var e = this.$43(),
-            t = this.$50(),
+        (n.$45 = function () {
+          var e = this.$44(),
+            t = this.$51(),
             n = t[0],
             r = t[1];
           return (
             this.$28 ||
-              (this.$51(this.$7, e, n, d),
-              this.$51(this.$8, n, r, m),
+              (this.$52(this.$7, e, n, d),
+              this.$52(this.$8, n, r, m),
               (this.$28 = !0)),
             r
           );
         }),
-        (n.$51 = function (t, n, r, o) {
+        (n.$52 = function (t, n, r, o) {
           var e = this.$2;
           (x(e, r),
             e.useProgram(t.program),
             $(e, 0, n.texture, t.uniform("u_mask")),
             e.uniform2f(t.uniform("u_offset"), o / this.$35, o / this.$36),
-            this.$42());
+            this.$43());
         }),
-        (n.$46 = function (t) {
+        (n.$47 = function (t) {
           var e = v(this.$35, this.$36, t.width, t.height),
             n = e[0],
             r = e[1],
             o = this.$21;
           if (o == null) return { scaleX: n, scaleY: r, texture: t.texture };
-          var a = this.$52(o.scale),
+          var a = this.$53(o.scale),
             i = a[0];
           if (!this.$22) {
             var l = this.$2,
@@ -334,16 +341,16 @@ __d(
               l.useProgram(s.program),
               $(l, 0, t.texture, s.uniform("u_image")),
               l.uniform2f(s.uniform("u_imageScale"), n, r),
-              this.$42(),
-              this.$53(a, o),
+              this.$43(),
+              this.$54(a, o),
               (this.$22 = !0));
           }
           return { scaleX: 1, scaleY: 1, texture: i.texture };
         }),
-        (n.$47 = function (t) {
+        (n.$48 = function (t) {
           var e = this.$2,
             n = this.$9,
-            r = this.$54(),
+            r = this.$55(),
             o = r[0];
           (x(e, o),
             e.useProgram(n.program),
@@ -355,31 +362,31 @@ __d(
               1 / this.$36,
             ),
             e.uniform2f(n.uniform("u_maskEdges"), u[0], u[1]),
-            this.$42());
+            this.$43());
           var a = this.$19.scale,
             i = r;
           if (a === "eighth" || a === "sixteenth") {
-            var l = this.$55();
-            (this.$56(o, l[0]), (i = l));
+            var l = this.$56();
+            (this.$57(o, l[0]), (i = l));
           }
           if (a === "sixteenth") {
-            var s = this.$57();
-            (this.$56(i[0], s[0]), (i = s));
+            var s = this.$58();
+            (this.$57(i[0], s[0]), (i = s));
           }
           return (
-            this.$53(i, this.$19),
+            this.$54(i, this.$19),
             { scaleX: 1, scaleY: 1, texture: i[0].texture }
           );
         }),
-        (n.$56 = function (t, n) {
+        (n.$57 = function (t, n) {
           var e = this.$2,
             r = this.$14;
           (x(e, n),
             e.useProgram(r.program),
             $(e, 0, t.texture, r.uniform("u_image")),
-            this.$42());
+            this.$43());
         }),
-        (n.$53 = function (t, n) {
+        (n.$54 = function (t, n) {
           var e = t[0],
             r = t[1],
             o = n.rounds,
@@ -390,9 +397,9 @@ __d(
             i.uniform1fv(l.uniform("u_offsets"), a.offsets),
             i.uniform1fv(l.uniform("u_weights"), a.weights));
           for (var s = 0; s < o; s++)
-            (this.$58(r, e, 1 / e.width, 0), this.$58(e, r, 0, 1 / e.height));
+            (this.$59(r, e, 1 / e.width, 0), this.$59(e, r, 0, 1 / e.height));
         }),
-        (n.$39 = function (t, n) {
+        (n.$40 = function (t, n) {
           var e = this.$2,
             r = T(e, S(t.width, n), S(t.height, n), {
               format: e.RGBA,
@@ -404,7 +411,7 @@ __d(
             x(e, r),
             e.useProgram(o.program),
             $(e, 0, t.texture, o.uniform("u_image")),
-            this.$42(),
+            this.$43(),
             e.deleteFramebuffer(r.framebuffer),
             I(e, r.texture),
             e.deleteTexture(t.texture),
@@ -416,20 +423,20 @@ __d(
             this.$20 != null &&
               (this.$2.deleteTexture(this.$20.texture), (this.$20 = null)));
         }),
-        (n.$58 = function (t, n, r, o) {
+        (n.$59 = function (t, n, r, o) {
           var e = this.$2,
             a = this.$10;
           (x(e, t),
             $(e, 0, n.texture, a.uniform("u_source")),
             e.uniform2f(a.uniform("u_direction"), r, o),
-            this.$42());
+            this.$43());
         }),
-        (n.$42 = function () {
+        (n.$43 = function () {
           var e = this.$2;
           (e.bindVertexArray(this.$3), e.drawArrays(e.TRIANGLES, 0, 3));
         }),
         (n.$37 = function (t, n) {
-          (this.$48(),
+          (this.$49(),
             (this.$34 = !1),
             (this.$28 = !1),
             (this.$22 = !1),
@@ -438,7 +445,7 @@ __d(
             (this.$35 = t),
             (this.$36 = n));
         }),
-        (n.$48 = function () {
+        (n.$49 = function () {
           var e = this.$2;
           for (var t of [].concat(
             this.$26 != null ? [this.$26] : [],
@@ -459,7 +466,7 @@ __d(
             (this.$32 = null),
             (this.$33 = null));
         }),
-        (n.$41 = function () {
+        (n.$42 = function () {
           var e = this.$5;
           return (
             e == null &&
@@ -472,11 +479,11 @@ __d(
             e
           );
         }),
-        (n.$40 = function (t, n) {
+        (n.$41 = function (t, n) {
           var e = this.$24;
           if (e != null && e.target.width === t && e.target.height === n)
             return e;
-          this.$49();
+          this.$50();
           var r = this.$2,
             o = T(r, t, n, {
               format: r.RGBA,
@@ -486,18 +493,18 @@ __d(
             a = { pixels: new Uint8Array(t * n * 4), target: o };
           return ((this.$24 = a), a);
         }),
-        (n.$49 = function () {
+        (n.$50 = function () {
           var e = this.$24;
           ((this.$24 = null), e != null && D(this.$2, e.target));
         }),
-        (n.$59 = function () {
+        (n.$60 = function () {
           var e = this.$2;
           return { format: e.RED, internal: e.R8, type: e.UNSIGNED_BYTE };
         }),
-        (n.$60 = function () {
+        (n.$61 = function () {
           return babelHelpers.extends({}, this.$23, { format: this.$2.RGBA });
         }),
-        (n.$61 = function (t, n, r) {
+        (n.$62 = function (t, n, r) {
           var e = this.$2,
             o = T(e, t, n, r);
           try {
@@ -506,7 +513,7 @@ __d(
             throw (D(e, o), t);
           }
         }),
-        (n.$43 = function () {
+        (n.$44 = function () {
           if (this.$35 === 0 || this.$36 === 0)
             throw r("err")(
               "video effects: setFrame() must run before the mask is used",
@@ -514,13 +521,13 @@ __d(
           var t = this.$26;
           return (
             t == null &&
-              ((t = T(this.$2, S(this.$35, e), S(this.$36, e), this.$59())),
+              ((t = T(this.$2, S(this.$35, e), S(this.$36, e), this.$60())),
               (this.$26 = t)),
             t
           );
         }),
-        (n.$45 = function (t, n) {
-          var e = this.$62(t.width, t.height),
+        (n.$46 = function (t, n) {
+          var e = this.$63(t.width, t.height),
             r = e[0],
             o = e[1];
           if (this.$30 !== n) {
@@ -534,7 +541,7 @@ __d(
                 1 / t.height,
               ),
               a.uniform2f(this.$15.uniform("u_tileSize"), o.width, o.height),
-              this.$42(),
+              this.$43(),
               x(a, o),
               a.useProgram(this.$16.program),
               $(a, 0, r.texture, this.$16.uniform("u_boundsH")),
@@ -544,12 +551,12 @@ __d(
                 1 / t.height,
               ),
               a.uniform2f(this.$16.uniform("u_tileSize"), o.width, o.height),
-              this.$42(),
+              this.$43(),
               (this.$30 = n));
           }
           return o;
         }),
-        (n.$62 = function (t, n) {
+        (n.$63 = function (t, n) {
           var e = this.$29;
           if (e == null) {
             var r = this.$2,
@@ -566,48 +573,48 @@ __d(
           }
           return e;
         }),
-        (n.$50 = function () {
+        (n.$51 = function () {
           var t = this.$27;
           return (
             t == null &&
-              ((t = this.$61(S(this.$35, e), S(this.$36, e), this.$59())),
+              ((t = this.$62(S(this.$35, e), S(this.$36, e), this.$60())),
               (this.$27 = t)),
             t
           );
         }),
-        (n.$54 = function () {
+        (n.$55 = function () {
           var e = this.$31;
           return (
             e == null &&
-              ((e = this.$61(S(this.$35, s), S(this.$36, s), this.$60())),
+              ((e = this.$62(S(this.$35, s), S(this.$36, s), this.$61())),
               (this.$31 = e)),
             e
           );
         }),
-        (n.$55 = function () {
+        (n.$56 = function () {
           var e = this.$32;
           if (e == null) {
             var t = S(this.$35, s),
               n = S(this.$36, s);
-            ((e = this.$61(S(t, 0.5), S(n, 0.5), this.$60())), (this.$32 = e));
+            ((e = this.$62(S(t, 0.5), S(n, 0.5), this.$61())), (this.$32 = e));
           }
           return e;
         }),
-        (n.$57 = function () {
+        (n.$58 = function () {
           var e = this.$33;
           if (e == null) {
             var t = S(S(this.$35, s), 0.5),
               n = S(S(this.$36, s), 0.5);
-            ((e = this.$61(S(t, 0.5), S(n, 0.5), this.$60())), (this.$33 = e));
+            ((e = this.$62(S(t, 0.5), S(n, 0.5), this.$61())), (this.$33 = e));
           }
           return e;
         }),
-        (n.$52 = function (t) {
+        (n.$53 = function (t) {
           return t === "sixteenth"
-            ? this.$57()
+            ? this.$58()
             : t === "eighth"
-              ? this.$55()
-              : this.$54();
+              ? this.$56()
+              : this.$55();
         }),
         t
       );

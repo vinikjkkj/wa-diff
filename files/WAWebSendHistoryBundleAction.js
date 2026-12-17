@@ -18,8 +18,12 @@ __d(
     "WAWebSendMsgResultAction",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c;
-    async function d(t, n, r, a, i, l) {
+    var e,
+      s,
+      u,
+      c,
+      d = new Set();
+    async function m(t, n, r, a, i, l) {
       var c = await o(
           "WAWebGenerateGroupHistoryBundleMsgData",
         ).generateGroupHistoryBundleMsgData({
@@ -30,7 +34,7 @@ __d(
           targetStartMessageTime: i,
         }),
         d = c.msgData,
-        p = c.stats,
+        m = c.stats,
         _ = await o("WAWebFindChatAction").findExistingChat(
           o("WAWebJidToWid").groupJidToWid(t),
           "messageHistorySend",
@@ -41,7 +45,7 @@ __d(
       l != null &&
         o(
           "WAWebGroupHistorySenderUserJourneyLogger",
-        ).GroupHistorySenderUserJourneyLogger.bundleMessageSent(l, p);
+        ).GroupHistorySenderUserJourneyLogger.bundleMessageSent(l, m);
       var y = await h,
         C = y.ackErrorCode,
         b = y.messageSendResult;
@@ -82,10 +86,10 @@ __d(
           ),
           { bundleAcked: !0, noticeAcked: !1 }
         );
-      var S = await m(_, v, l);
+      var S = await p(_, v, l);
       return { bundleAcked: !0, noticeAcked: S };
     }
-    async function m(e, t, n) {
+    async function p(e, t, n) {
       var a = await o(
           "WAWebGenerateGroupHistoryNoticeMsgData",
         ).generateGroupHistoryNoticeMsgData({
@@ -122,35 +126,45 @@ __d(
           ),
           !0);
     }
-    async function p(e) {
+    async function _(e) {
       if (
         o("WAWebMsgGetters").getType(e) ===
-          o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_BUNDLE &&
-        o(
-          "WAWebGroupHistoryGating",
-        ).isGroupHistoryPostJoinSenderOrInternalTesterEnabled(e.id.remote)
+        o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_BUNDLE
       ) {
         var t = o("WAWebMsgGetters").getGroupHistoryBundleMetadata(e);
         if (t != null) {
           var n = t.historyReceivers;
           if (
             n.length !== 0 &&
-            !(await o(
-              "WAWebGroupHistoryNoticeHandler",
-            ).areAllReceiversNoticeSent(e.id.remote, n))
+            (f(e.id.toString(), n),
+            !!o(
+              "WAWebGroupHistoryGating",
+            ).isGroupHistoryPostJoinSenderOrInternalTesterEnabled(
+              e.id.remote,
+            ) &&
+              !(await o(
+                "WAWebGroupHistoryNoticeHandler",
+              ).areAllReceiversNoticeSent(e.id.remote, n)))
           ) {
             var r = await o("WAWebFindChatAction").findExistingChat(
               e.id.remote,
               "messageHistorySend",
             );
-            await m(r, t);
+            await p(r, t);
           }
         }
       }
     }
-    ((l.sendHistoryBundleAction = d),
-      (l.completeGroupHistorySend = m),
-      (l.completeGroupHistorySendOnBundleResend = p));
+    function f(e, t) {
+      d.has(e) ||
+        (d.add(e),
+        o(
+          "WAWebGroupHistorySenderUserJourneyLogger",
+        ).GroupHistorySenderUserJourneyLogger.bundleMessageResendAcked(t));
+    }
+    ((l.sendHistoryBundleAction = m),
+      (l.completeGroupHistorySend = p),
+      (l.completeGroupHistorySendOnBundleResend = _));
   },
   98,
 );

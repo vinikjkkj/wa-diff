@@ -27,6 +27,7 @@ __d(
     "ApiDynamicCreativeOptimizationTypes",
     "ProductBrowsingAdsUtils",
     "SEFunnelLogger",
+    "WebToIGDPageStoreUtils",
     "WebToXFeatureGating",
     "WebToXFlexibleFormatGating",
     "adsCallToActionGetDefaultCallToActionType",
@@ -1803,7 +1804,12 @@ __d(
             "WebToXFlexibleFormatGating",
           ).shouldEnableWebToWhatsAppFlexibleFormat(!1),
           S = o("WebToXFeatureGating").enableWebToM(e, t, n, !0),
-          R = o("WebToXFeatureGating").enableWebToIGD(e, t, n, !0);
+          R = o("WebToIGDPageStoreUtils").enableWebToIGDWithStorePage(
+            e,
+            t,
+            n,
+            !0,
+          );
         ((v && b === "whatsapp") ||
           (S && b === "messenger") ||
           (R && b === "instagram_message")) &&

@@ -307,19 +307,23 @@ __d(
       return ge(a);
     }
     function fe(e) {
-      if (!e.startsWith("chatlist-")) return e;
+      if (!e.includes("chatlist-")) return e;
       for (
         var t = 0;
         t < o("WAWebPathfinderPIIFilter").CHATLIST_MESSAGE_PREFIXES.length;
         t++
-      ) {
-        var n = o("WAWebPathfinderPIIFilter").CHATLIST_MESSAGE_PREFIXES[t];
-        if (e.length > n.length && e.startsWith(n))
+      )
+        if (
+          e.startsWith(
+            o("WAWebPathfinderPIIFilter").CHATLIST_MESSAGE_PREFIXES[t],
+          )
+        )
           return o("WAWebPathfinderPIIFilter").MASKED_CHATLIST_MESSAGE_TESTIDS[
             t
           ];
-      }
-      return e;
+      return o("WAWebPathfinderPIIFilter").hasRawChatlistMessageKey(e)
+        ? o("WAWebPathfinderPIIFilter").MESSAGE_ID_PLACEHOLDER
+        : e;
     }
     function ge(e) {
       for (var t = "", n = e.length - 1; n >= 0; n--) {

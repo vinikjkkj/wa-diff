@@ -40,8 +40,11 @@ __d(
           return m != null ? m.process(t) : Promise.resolve(t);
         },
         recordCallEnd: function () {
-          var e;
-          (e = m) == null || e.recordCallEnd();
+          var e, t;
+          ((e = r("JSResourceForInteraction")("WAWebVoipBackgroundPickStats")
+            .__setRef("WAWebVoipLazyVideoEffectsProcessor")
+            .getModuleIfRequired()) == null || e.endBackgroundPickObservation(),
+            (t = m) == null || t.recordCallEnd());
         },
         recordCallStart: function () {
           var e;

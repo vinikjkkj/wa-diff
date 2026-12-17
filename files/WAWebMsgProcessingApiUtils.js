@@ -46,7 +46,12 @@ __d(
     var e = ["msgProtobuf"],
       s = ["msgProtobuf"],
       u = ["msgProtobuf"],
-      c = ["decrypted", "reparsing", "signalSaveFollows"],
+      c = [
+        "decrypted",
+        "isGroupRootKeySenderKeyPart",
+        "reparsing",
+        "signalSaveFollows",
+      ],
       d = ["senderTcToken"],
       m,
       p,
@@ -311,9 +316,17 @@ __d(
           return d.isDirect &&
             o("WAWebUserUtils").isMeAccount(d.author) &&
             !G(e) &&
-            !o(
-              "WAWebGroupRootKeyProtocolMsgDetection",
-            ).isGroupRootKeyProtocolMsg(e.msgProtobuf)
+            !(o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(
+              e.meta,
+            )
+              ? (
+                  await o(
+                    "WAWebGroupRootKeyProtocolMsgDetection",
+                  ).groupRootKeyAppdataValidation.load()
+                ).isGroupRootKeyAppdataProtocolMessage(e.msgProtobuf)
+              : o(
+                  "WAWebGroupRootKeyProtocolMsgDetection",
+                ).isGroupRootKeyProtocolMsg(e.msgProtobuf))
             ? T(e)
             : x(e);
         case o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST: {
@@ -536,9 +549,17 @@ __d(
             : null,
         Y =
           S.chat.isGroup() &&
-          o("WAWebGroupRootKeyProtocolMsgDetection").isGroupRootKeyProtocolMsg(
-            e,
+          (o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(
+            I == null ? void 0 : I.msgMeta,
           )
+            ? (
+                await o(
+                  "WAWebGroupRootKeyProtocolMsgDetection",
+                ).groupRootKeyAppdataValidation.load()
+              ).isGroupRootKeyAppdataProtocolMessage(e)
+            : o(
+                "WAWebGroupRootKeyProtocolMsgDetection",
+              ).isGroupRootKeyProtocolMsg(e))
             ? e
             : null,
         J =
@@ -552,16 +573,17 @@ __d(
         ne = null;
       if (J && I != null) {
         var re = I.decrypted,
-          oe = I.reparsing,
-          ae = I.signalSaveFollows,
-          ie = babelHelpers.objectWithoutPropertiesLoose(I, c);
-        if (ie.msgMeta != null) {
-          var le = ie.msgMeta,
-            se = le.senderTcToken,
-            ue = babelHelpers.objectWithoutPropertiesLoose(le, d);
-          ie.msgMeta = ue;
+          oe = I.isGroupRootKeySenderKeyPart,
+          ae = I.reparsing,
+          ie = I.signalSaveFollows,
+          le = babelHelpers.objectWithoutPropertiesLoose(I, c);
+        if (le.msgMeta != null) {
+          var se = le.msgMeta,
+            ue = se.senderTcToken,
+            ce = babelHelpers.objectWithoutPropertiesLoose(se, d);
+          le.msgMeta = ce;
         }
-        ((x.futureproofParams = ie), (x.futureproofBuffer = re));
+        ((x.futureproofParams = le), (x.futureproofBuffer = re));
       }
       if (
         (S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.OTHER_STATUS &&
@@ -573,27 +595,27 @@ __d(
           (ne = x)),
         S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.OTHER_BROADCAST)
       ) {
-        var ce;
+        var de;
         x.broadcastId = S.chat;
-        var de = o("WAWebWidFactory").asUserWidOrThrow(
-            (ce = S.preMatChat) != null ? ce : S.author,
+        var me = o("WAWebWidFactory").asUserWidOrThrow(
+            (de = S.preMatChat) != null ? de : S.author,
           ),
-          me = S.ephSetting,
-          pe = x.ephemeralSharedSecret;
-        if (me != null && pe != null) {
-          var _e = await o(
+          pe = S.ephSetting,
+          _e = x.ephemeralSharedSecret;
+        if (pe != null && _e != null) {
+          var fe = await o(
               "WAWebEphemeralDecodeBroadcastSetting",
             ).decodeBroadcastEphemeralSetting({
               broadcastJid: S.chat,
               recipient: o("WAWebUserUtils").getMeLidUserOrThrow(),
-              sender: de,
-              ephSetting: me,
-              sharedSecret: pe,
+              sender: me,
+              ephSetting: pe,
+              sharedSecret: _e,
             }),
-            fe = _e.ephemeralDuration,
-            ge = _e.ephemeralSettingTimestamp;
-          ((x.ephemeralDuration = fe),
-            (x.ephemeralSettingTimestamp = ge),
+            ge = fe.ephemeralDuration,
+            he = fe.ephemeralSettingTimestamp;
+          ((x.ephemeralDuration = ge),
+            (x.ephemeralSettingTimestamp = he),
             o("WALogger")
               .LOG(
                 g ||
@@ -603,20 +625,20 @@ __d(
                     " ts=",
                     "",
                   ])),
-                de.toString(),
-                fe,
+                me.toString(),
                 ge,
+                he,
               )
               .tags("messaging"));
         }
       }
-      var he = [],
-        ye = x.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN,
-        Ce = Z || ee || te || (ye && C === !0 && x.futureproofType == null);
+      var ye = [],
+        Ce = x.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN,
+        be = Z || ee || te || (Ce && C === !0 && x.futureproofType == null);
       return (
-        Ce ||
+        be ||
           (S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
-            ? (he = await q(x, S.bclParticipants))
+            ? (ye = await q(x, S.bclParticipants))
             : ((x.subtype === "payment_transaction_request_cancelled" ||
                 x.subtype === "payment_action_request_declined") &&
                 x.paymentRequestMessageKey == null) ||
@@ -632,16 +654,16 @@ __d(
                 x.id.fromMe,
                 S.chat,
               )
-                ? (he = await o(
+                ? (ye = await o(
                     "WAWebMsgAGMProcessing",
                   ).generateAutomatedGreetingMsgs(x, S))
-                : (he = [x]))),
+                : (ye = [x]))),
         {
           senderKey: Q,
           rootSecretDistribute: X,
           groupRootKeyMsg: Y,
           storeMsg: ne,
-          renderableMsgs: he,
+          renderableMsgs: ye,
         }
       );
     }

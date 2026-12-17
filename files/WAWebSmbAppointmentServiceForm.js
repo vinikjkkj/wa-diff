@@ -25,9 +25,11 @@ __d(
       f = 1425,
       g = 10,
       h = 1440,
-      y = { startTimeInMin: 540, endTimeInMin: 1080 };
-    function C() {
-      var e = { isOpen: !0, sets: [y] };
+      y = 100,
+      C = 31,
+      b = { startTimeInMin: 540, endTimeInMin: 1080 };
+    function v() {
+      var e = { isOpen: !0, sets: [b] };
       return {
         title: "",
         color: "GREEN",
@@ -36,6 +38,8 @@ __d(
         customMinutes: "45",
         locationType: "IN_PERSON",
         address: "",
+        capacity: "ONE",
+        customCapacity: "2",
         week: [
           e,
           e,
@@ -54,7 +58,7 @@ __d(
         questions: [],
       };
     }
-    function b(e) {
+    function S(e) {
       var t =
         e.length === "MIN_15"
           ? 15
@@ -70,27 +74,50 @@ __d(
                         e.length,
                     );
                   })();
-      return t != null ? t : v(e) == null ? M(e) : null;
-    }
-    function v(e) {
-      var t = M(e);
-      return t == null || t < g ? "too_short" : t > h ? "too_long" : null;
-    }
-    function S(e) {
-      return e.title.trim() !== "" && e.title.length <= d;
+      return t != null ? t : R(e) == null ? B(e) : null;
     }
     function R(e) {
+      var t = B(e);
+      return t == null || t < g ? "too_short" : t > h ? "too_long" : null;
+    }
+    function L(e) {
+      if (e.capacity === "ONE") return null;
+      var t = W(e.customCapacity);
+      return t == null || t < 1
+        ? "too_small"
+        : e.locationType !== "IN_PERSON"
+          ? t > C
+            ? "too_large_for_calls"
+            : null
+          : t > y
+            ? "too_large"
+            : null;
+    }
+    function E(e) {
+      return e.capacity === "ONE"
+        ? 1
+        : L(e) == null
+          ? W(e.customCapacity)
+          : null;
+    }
+    function k(e) {
+      return E(e) != null;
+    }
+    function I(e) {
+      return e.title.trim() !== "" && e.title.length <= d;
+    }
+    function T(e) {
       return (
-        b(e) != null &&
+        S(e) != null &&
         (e.locationType !== "IN_PERSON" || e.address.trim() !== "")
       );
     }
-    function L(e) {
+    function D(e) {
       return e.week.every(function (e) {
-        return A(e) && k(e) == null;
+        return q(e) && $(e) == null;
       });
     }
-    function E(e) {
+    function x(e) {
       return (
         e.questions.length <= p &&
         e.questions.every(function (e) {
@@ -98,7 +125,7 @@ __d(
         })
       );
     }
-    function k(e) {
+    function $(e) {
       if (!e.isOpen) return null;
       if (
         e.sets.some(function (e) {
@@ -115,31 +142,32 @@ __d(
         ? "overlap"
         : null;
     }
-    function I(e, t, n) {
+    function P(e, t, n) {
       return babelHelpers.extends({}, e, {
         week: e.week.map(function (e, r) {
           return r === t ? n : e;
         }),
       });
     }
-    function T(e) {
+    function N(e) {
       return e.isOpen
         ? babelHelpers.extends({}, e, { isOpen: !1 })
-        : { isOpen: !0, sets: e.sets.length > 0 ? e.sets : [y] };
+        : { isOpen: !0, sets: e.sets.length > 0 ? e.sets : [b] };
     }
-    function D(e) {
-      return e.isOpen && e.sets.length < c && F(e) <= _;
+    function M(e) {
+      return e.isOpen && e.sets.length < c && U(e) <= _;
     }
-    function x(e) {
-      var t = Math.min(F(e) + 60, _),
+    function w(e) {
+      var t = Math.min(U(e) + 60, _),
         n = Math.min(t + 60, f);
       return babelHelpers.extends({}, e, {
         sets: [].concat(e.sets, [{ startTimeInMin: t, endTimeInMin: n }]),
       });
     }
-    function $(e, t) {
-      var n = b(e);
-      return n == null
+    function A(e, t) {
+      var n = S(e),
+        r = E(e);
+      return n == null || r == null
         ? null
         : {
             title: e.title.trim(),
@@ -148,13 +176,13 @@ __d(
             locationTypes: [e.locationType],
             location: e.locationType === "IN_PERSON" ? e.address.trim() : null,
             customLocationText: null,
-            availability: P(e.week),
+            availability: F(e.week),
             timezoneId: t,
             bookingFormFields: [
-              { label: B(), isEnabled: !0, key: "phone_number" },
-              { label: W(), isEnabled: e.askName, key: "name" },
-              { label: q(), isEnabled: e.askEmail, key: "email" },
-              { label: U(), isEnabled: e.askAddress, key: "address" },
+              { label: H(), isEnabled: !0, key: "phone_number" },
+              { label: G(), isEnabled: e.askName, key: "name" },
+              { label: z(), isEnabled: e.askEmail, key: "email" },
+              { label: j(), isEnabled: e.askAddress, key: "address" },
             ].concat(
               e.questions
                 .map(function (e) {
@@ -174,9 +202,10 @@ __d(
             acceptMode: e.acceptManually ? "MANUAL" : "AUTO",
             minNoticeMinutes: e.minNoticeMinutes,
             maxAdvanceDays: e.maxAdvanceDays,
+            slotCapacity: r,
           };
     }
-    function P(e) {
+    function F(e) {
       return e.flatMap(function (e, t) {
         return e.isOpen
           ? e.sets.map(function (e) {
@@ -189,7 +218,7 @@ __d(
           : [];
       });
     }
-    function N() {
+    function O() {
       try {
         var e = Intl.DateTimeFormat().resolvedOptions().timeZone;
         return e == null || e === "" ? "UTC" : e;
@@ -197,16 +226,16 @@ __d(
         return "UTC";
       }
     }
-    function M(e) {
-      var t = w(e.customHours),
-        n = w(e.customMinutes);
+    function B(e) {
+      var t = W(e.customHours),
+        n = W(e.customMinutes);
       return t == null || n == null ? null : t * 60 + n;
     }
-    function w(e) {
+    function W(e) {
       var t = e.trim();
       return t === "" ? 0 : /^\d+$/.test(t) ? Number(t) : null;
     }
-    function A(e) {
+    function q(e) {
       return e.isOpen
         ? e.sets.length > 0 &&
             e.sets.length <= c &&
@@ -219,23 +248,23 @@ __d(
             })
         : !0;
     }
-    function F(e) {
+    function U(e) {
       var t, n;
       return (t =
         (n = e.sets[e.sets.length - 1]) == null ? void 0 : n.endTimeInMin) !=
         null
         ? t
-        : y.startTimeInMin;
+        : b.startTimeInMin;
     }
-    function O(e) {
+    function V(e) {
       return e === "phone_number"
-        ? B()
+        ? H()
         : e === "name"
-          ? W()
+          ? G()
           : e === "email"
-            ? q()
+            ? z()
             : e === "address"
-              ? U()
+              ? j()
               : (function () {
                   throw Error(
                     "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -243,16 +272,16 @@ __d(
                   );
                 })();
     }
-    function B() {
+    function H() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
-    function W() {
+    function G() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
-    function q() {
+    function z() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
-    function U() {
+    function j() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
     ((l.SERVICE_COLORS = e),
@@ -264,22 +293,25 @@ __d(
       (l.MAX_QUESTIONS = p),
       (l.LAST_START_IN_MIN = _),
       (l.LAST_END_IN_MIN = f),
-      (l.createServiceForm = C),
-      (l.getDurationMinutes = b),
-      (l.getCustomLengthError = v),
-      (l.isTitleStepValid = S),
-      (l.isLengthStepValid = R),
-      (l.isHoursStepValid = L),
-      (l.isInfoStepValid = E),
-      (l.getDayHoursError = k),
-      (l.updateDay = I),
-      (l.toggleDay = T),
-      (l.canAddHoursSet = D),
-      (l.addHoursSet = x),
-      (l.toServiceDraft = $),
-      (l.toAvailability = P),
-      (l.getBrowserTimezoneId = N),
-      (l.getBuiltInFieldLabel = O));
+      (l.createServiceForm = v),
+      (l.getDurationMinutes = S),
+      (l.getCustomLengthError = R),
+      (l.getCapacityError = L),
+      (l.getSlotCapacity = E),
+      (l.isCapacityStepValid = k),
+      (l.isTitleStepValid = I),
+      (l.isLengthStepValid = T),
+      (l.isHoursStepValid = D),
+      (l.isInfoStepValid = x),
+      (l.getDayHoursError = $),
+      (l.updateDay = P),
+      (l.toggleDay = N),
+      (l.canAddHoursSet = M),
+      (l.addHoursSet = w),
+      (l.toServiceDraft = A),
+      (l.toAvailability = F),
+      (l.getBrowserTimezoneId = O),
+      (l.getBuiltInFieldLabel = V));
   },
   226,
 );

@@ -479,11 +479,11 @@ __d(
             },
           );
         },
-        deleteGroupMembershipFormStoredRequest: function (n) {
+        deleteGroupMembershipFormStoredRequest: function (n, r) {
           return e(
             o("WAWebGroupInviteService").GroupInviteService,
             function (e) {
-              return e.deleteGroupMembershipFormStoredRequest(n);
+              return e.deleteGroupMembershipFormStoredRequest(n, r);
             },
           );
         },

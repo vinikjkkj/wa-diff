@@ -82,9 +82,7 @@ __d(
     }
     function c(e, t, n) {
       return (
-        o("AdsUEditorMessagingDestinationUtils").isCTM(
-          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
-        ) &&
+        o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(e) &&
         r("isTruthy")(n) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
@@ -93,9 +91,7 @@ __d(
     }
     function d(e, t, n) {
       return (
-        o("AdsUEditorMessagingDestinationUtils").isCTM(
-          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
-        ) &&
+        o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(e) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
         ).isAdCaptionEligibleForAIGen(t) &&
@@ -111,8 +107,8 @@ __d(
       return (e = r("qex")._("1890")) != null ? e : !1;
     }
     function _(e) {
-      return o("AdsUEditorMessagingDestinationUtils").isCTM(
-        o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
+      return o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(
+        e,
       );
     }
     function f() {
@@ -142,9 +138,7 @@ __d(
     }
     function b(e, t, n) {
       return (
-        o("AdsUEditorMessagingDestinationUtils").isCTM(
-          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
-        ) ||
+        o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(e) ||
         o("CTXChatBuilderFeatureGating").enableMessageTemplateForWTM(
           t,
           e,
@@ -173,18 +167,14 @@ __d(
             "AdsUEditorMessagingDestinationUtils",
           ).isMultiDestinationWithMessenger(e)
           ? !0
-          : o("AdsUEditorMessagingDestinationUtils").isCTM(
-              o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(
-                e,
-              ),
+          : o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(
+              e,
             ) && r("isTruthy")(n)
         : !1;
     }
     function L(e, t, n) {
       return (
-        o("AdsUEditorMessagingDestinationUtils").isCTM(
-          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(e),
-        ) &&
+        o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(e) &&
         o(
           "ClickToMessageAdCaptionEligibilityUtils",
         ).isAdCaptionEligibleForAIGen(t) &&

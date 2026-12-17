@@ -457,6 +457,8 @@ __d(
         AEA_IDENTITY_CHANGE_BASELINES: "WAAeaIdentityChangeBaselines",
         SENDER_KEY_IDENTITY_REPLACEMENTS: "WASenderKeyIdentityReplacements",
         LAST_RCOD_REQUEST: "WALastRcodRequest",
+        GROUP_ENCRYPTION_DATA_FAILED_DELETIONS:
+          "WAGroupEncryptionDataFailedDeletions",
       }),
       _ = Object.freeze({
         USER_PRIVACY_SETTINGS: "user-privacy-settings",

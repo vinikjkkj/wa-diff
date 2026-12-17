@@ -67,7 +67,7 @@ __d(
           if (s != null) {
             s.isLid() &&
               !o("WAWebUserUtils").isMeAccount(s) &&
-              (await ie(o("WAWebWidFactory").asUserWidOrThrow(s), t));
+              (await le(o("WAWebWidFactory").asUserWidOrThrow(s), t));
             return;
           }
           if (
@@ -201,7 +201,11 @@ __d(
           var S = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(i),
             R;
           try {
-            R = await o("WAWebAeaAccountCategory").readAeaAccountGates(e);
+            R = await o("WAWebAeaAccountCategory").readAeaAccountGates(
+              e,
+              void 0,
+              S,
+            );
           } finally {
             o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer(
               "gossipEligibility",
@@ -234,7 +238,7 @@ __d(
                   C.accountState,
                   p,
                 ),
-                  te(e));
+                  ne(e));
                 break e;
               }
               if (v === o("WAWebAeaGossipRules").AeaGossipDecision.STORE) {
@@ -268,7 +272,13 @@ __d(
         r !== o("WAWebAeaAccountState").AeaAccountState.E2EE ||
         n.rawAccountState != null ||
         !V(e) ||
-        !(await o("WAWebAeaThreadStateStore").hasNoAeaThreadState(e))
+        !(await o("WAWebAeaOfflineResumeTiming").timeAeaOfflineRead(
+          "threadStateRead",
+          i,
+          function () {
+            return o("WAWebAeaThreadStateStore").hasNoAeaThreadState(e);
+          },
+        ))
       )
         return !1;
       var l = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(i);
@@ -303,7 +313,7 @@ __d(
                 l,
                 o("WAWebAeaAccountState").AeaAccountState.NOT_SET,
               ),
-              ee(e));
+              te(e));
             break e;
           }
           if (s === "stale") {
@@ -315,7 +325,7 @@ __d(
                 ])),
               e.toLogString(),
             ),
-              te(e));
+              ne(e));
             break e;
           }
           if (s === "conflict" || s === "not_stored") {
@@ -425,7 +435,17 @@ __d(
     async function X(e, t, n, r, a, i, l, s) {
       var u = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(s);
       try {
-        var c = Y(e) ? await J(e, n, r, a, l) : await Z(e, n, r, a);
+        var c = Y(e)
+          ? await J(e, n, r, a, l)
+          : await ee(
+              e,
+              n,
+              r,
+              a,
+              o("WAWebAeaRollout").isAeaFieldOnlyReceiveSaveEnabled()
+                ? "gossip_kept_baseline"
+                : "gossip_field_only_off",
+            );
         if (!c) return;
         o("WAWebAeaOfflineResumeTiming").countAeaOfflineStateWrite(
           u,
@@ -447,8 +467,8 @@ __d(
           ).isAeaNonE2eeAccountState(a),
           isReceiveEnabled: !0,
         }),
-        ee(e),
-        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) && oe(e));
+        te(e),
+        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) && ae(e));
     }
     function Y(e) {
       return (
@@ -510,7 +530,7 @@ __d(
                 e.toLogString(),
                 c,
               ),
-              Z(e, t, n, r))
+              ee(e, t, n, r, Z(c, a)))
             : (o("WALogger").LOG(
                 C ||
                   (C = babelHelpers.taggedTemplateLiteralLoose([
@@ -521,19 +541,26 @@ __d(
                 e.toLogString(),
                 c,
               ),
-              te(e),
+              ne(e),
               !1)
       );
     }
-    async function Z(e, t, n, r) {
-      var a = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
+    function Z(e, t) {
+      return e === "conflict"
+        ? "gossip_first_conflict"
+        : t
+          ? "gossip_first_not_stored"
+          : "gossip_first_not_stored_intake";
+    }
+    async function ee(e, t, n, r, a) {
+      var i = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
         e,
         t,
         n.rawAccountState,
         r,
       );
-      return a.applied
-        ? (a.changed && (await ae()), a.changed)
+      return i.applied
+        ? (i.changed && (await ie(a)), i.changed)
         : (o("WALogger").LOG(
             b ||
               (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -542,10 +569,10 @@ __d(
               ])),
             e.toLogString(),
           ),
-          te(e),
+          ne(e),
           !1);
     }
-    function ee(e) {
+    function te(e) {
       o("WAWebAeaAdvState")
         .reportAeaAdvConflictForAccount(e)
         .catch(function (e) {
@@ -560,7 +587,7 @@ __d(
             .sendLogs("aea-gossip-adv-report-fail");
         });
     }
-    function te(e) {
+    function ne(e) {
       o("WAWebAeaRefresh")
         .refreshAeaAccount(
           e,
@@ -579,8 +606,8 @@ __d(
             .sendLogs("aea-gossip-refresh-fail");
         });
     }
-    var ne = new Set();
-    function re(e, t) {
+    var re = new Set();
+    function oe(e, t) {
       o("WAWebEventsWaitForOfflineDeliveryEnd")
         .waitForOfflineDeliveryEnd()
         .then(async function () {
@@ -601,9 +628,9 @@ __d(
               null
             );
           var a = e.toString() + ":" + t,
-            i = o("WAWebAeaRollout").isAeaEnforcementEnabled() && !ne.has(a);
+            i = o("WAWebAeaRollout").isAeaEnforcementEnabled() && !re.has(a);
           return (
-            i && ne.add(a),
+            i && re.add(a),
             o("WAWebAeaRefresh").refreshAeaAccount(
               e,
               o("WAWebWamEnumPrekeysFetchContext").PREKEYS_FETCH_CONTEXT
@@ -624,7 +651,7 @@ __d(
             .sendLogs("aea-gossip-refresh-fail");
         });
     }
-    function oe(e) {
+    function ae(e) {
       o("WAWebEventsWaitForOfflineDeliveryEnd")
         .waitForOfflineDeliveryEnd()
         .then(function () {
@@ -642,9 +669,9 @@ __d(
             .sendLogs("aea-gossip-contact-sync-fail");
         });
     }
-    async function ae() {
+    async function ie(e) {
       try {
-        (o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("gossip"),
+        (o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("gossip", e),
           await o("WAWebSignalProtocolStore")
             .getPersistSignalProtocolStore()
             .flushBufferToDiskIfNotMemOnlyMode());
@@ -660,7 +687,7 @@ __d(
           .sendLogs("aea-gossip-flush-fail");
       }
     }
-    async function ie(e, t) {
+    async function le(e, t) {
       var n = e.toLogString(),
         r = O(t),
         a = t.associatedPrimaryIdentityKey;
@@ -702,7 +729,7 @@ __d(
             ])),
           n,
         ),
-          te(e));
+          ne(e));
         return;
       }
       if (
@@ -719,7 +746,7 @@ __d(
           n,
           l.accountState,
         ),
-          te(e));
+          ne(e));
         return;
       }
       var s = l.identityKey;
@@ -734,7 +761,7 @@ __d(
             ])),
           n,
         ),
-          re(e, s));
+          oe(e, s));
         return;
       }
       if (l.accountState !== r) {
@@ -751,7 +778,7 @@ __d(
           r,
         ),
           o("WAWebAeaTelemetry").reportAeaGossipMismatch(l.accountState, r),
-          te(e));
+          ne(e));
         return;
       }
       o("WALogger").LOG(

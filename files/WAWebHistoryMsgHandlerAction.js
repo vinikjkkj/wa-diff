@@ -31,6 +31,7 @@ __d(
     "WAWebDBProcessInitialHistorySyncMessage",
     "WAWebEphemeralityTypes",
     "WAWebEphemeralityUtils",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebHandleAddChats",
     "WAWebHistorySyncLidChatGating",
     "WAWebHistorySyncLogUtils",
@@ -823,6 +824,9 @@ __d(
           "WAWebWorkAccountHistoryAction",
         ).rememberWorkAccountsFromHistory(Q),
         await o("WAWebLimitSharingProtoUtils").applyAcp2HistorySyncAdoptions(O),
+        await o("WAWebGroupRootKeyEntryPoints").stageHistorySyncGroupRootKeys(
+          $.conversations,
+        ),
         await q(M, ue),
         await (n("cr:21347") == null
           ? void 0

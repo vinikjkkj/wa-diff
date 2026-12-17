@@ -165,6 +165,14 @@ __d(
         )
       );
     }
+    function k() {
+      return (
+        R() &&
+        o("WAWebABProps").getABPropConfigValue(
+          "smb_business_broadcast_pro_home_redesign_enabled",
+        )
+      );
+    }
     ((l.isBizBroadcastContactImportEnabled = s),
       (l.isBizBroadcastSendWebEnabled = u),
       (l.isBizBroadcastSendWebEnabledNoExposure = c),
@@ -181,7 +189,8 @@ __d(
       (l.isBizBroadcastForYouEnabled = S),
       (l.isBizBroadcastProUser = R),
       (l.isBizBroadcastProSmartAudiencesEnabled = L),
-      (l.isBizBroadcastProAccountInsightsEnabled = E));
+      (l.isBizBroadcastProAccountInsightsEnabled = E),
+      (l.isBizBroadcastProHomeRedesignEnabled = k));
   },
   98,
 );

@@ -14,6 +14,7 @@ __d(
         "PARSE_VALIDATION_ERROR",
         "SIGNAL_OLD_COUNTER_ERROR",
         "DEFERRED",
+        "APPDATA_MISMATCH",
       ]),
       d = e.Mirrored([
         "E2E",

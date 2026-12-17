@@ -56,6 +56,8 @@ __d(
     "WAWebSchemaGroupMembershipFormMemberAnswers",
     "WAWebSchemaGroupMembershipFormRequest",
     "WAWebSchemaGroupMetadata",
+    "WAWebSchemaGroupRootKey",
+    "WAWebSchemaGroupRootKeyState",
     "WAWebSchemaHistorySyncNotification",
     "WAWebSchemaInAppBanner",
     "WAWebSchemaInAppSignupInfo",
@@ -271,6 +273,8 @@ __d(
         o("WAWebSchemaP2PPillsThreadOrigin").addTable(),
         o("WAWebSchemaNewsletterQuestionResponses").addTable(),
         o("WAWebSchemaNewsletterAdminProfile").addTable(),
+        o("WAWebSchemaGroupRootKey").addTable(),
+        o("WAWebSchemaGroupRootKeyState").addTable(),
         o("WAWebModelStorageUtils")
           .getStorage()
           .initialize()

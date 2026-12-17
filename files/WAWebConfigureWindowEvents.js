@@ -10,6 +10,7 @@ __d(
     "WAWebBuildConstants",
     "WAWebMiscBrowserUtils",
     "WAWebOfflineSyncQplSession",
+    "WAWebPageHideCallbacks",
     "WAWebTrackBrowserTabHidden",
     "WAWebWamEnumLogType",
     "WAWebWebcMinorEventLogWamEvent",
@@ -22,9 +23,9 @@ __d(
       u = 15e3,
       c = !1;
     function d() {
-      (_(),
+      (f(),
         (window.onbeforeunload = function () {
-          c || ((c = !0), self.setTimeout(p, u));
+          c || ((c = !0), self.setTimeout(_, u));
           var t = o("WAWebApp.react").hasPendingActions();
           if (r("WAWebMiscBrowserUtils").isDownloading()) {
             r("WAWebMiscBrowserUtils").clearDownloading();
@@ -64,6 +65,13 @@ __d(
         o("WAWebTrackBrowserTabHidden").trackBrowserTabHidden());
     }
     function m(e) {
+      try {
+        o("WAWebPageHideCallbacks").runPageHideCallbacks();
+      } finally {
+        p(e);
+      }
+    }
+    function p(e) {
       e.persisted ||
         !o("WAComms").isCommsInitialized() ||
         (o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markSocketClosed(
@@ -73,7 +81,7 @@ __d(
           o("WAWebAppCommsCloseReason").AppCommsCloseReason.PageUnload,
         ));
     }
-    function p() {
+    function _() {
       c = !1;
       var e = new (o(
         "WAWebWebcMinorEventLogWamEvent",
@@ -84,7 +92,7 @@ __d(
       });
       ((e.weight = 1), e.commit());
     }
-    function _() {
+    function f() {
       ["getSelection", "open", "focus"].forEach(function (e) {
         var t = Object.getPrototypeOf(window),
           n = t[e];

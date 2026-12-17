@@ -37,6 +37,7 @@ __d(
     "WAWebInboundStanzaRowHandlers",
     "WAWebMessageProcessPlaceholder",
     "WAWebMessageQueueImpl",
+    "WAWebMessageQueuePath",
     "WAWebMsgProcessingDecryptApi",
     "WAWebMsgType",
     "WAWebNoop",
@@ -1002,12 +1003,15 @@ __d(
           !o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()
             ? babelHelpers.extends({}, e, { offline: null })
             : e;
-      return {
-        info: r,
-        flushedByCaller: !o(
-          "WAWebMessageQueueImpl",
-        ).shouldFlushMessageImmediately(r.offline != null, n),
-      };
+      return (
+        o("WAWebMessageQueuePath").copyMessageReceiveContext(e, r),
+        {
+          info: r,
+          flushedByCaller: !o(
+            "WAWebMessageQueueImpl",
+          ).shouldFlushMessageImmediately(r.offline != null, n),
+        }
+      );
     }
     function ft(e, t) {
       var n = ["errors"];
@@ -1026,6 +1030,7 @@ __d(
       var r = babelHelpers.extends({}, n.msgInfo);
       return (
         (r.msgProcessEndTsMillis = t),
+        o("WAWebMessageQueuePath").copyMessageReceiveContext(n.msgInfo, r),
         babelHelpers.extends({}, n, {
           msgInfo: r,
           prepared: n.prepared.map(function (e) {

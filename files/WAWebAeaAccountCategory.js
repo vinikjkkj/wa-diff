@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebAeaAccountState",
     "WAWebAeaAdvState",
+    "WAWebAeaOfflineResumeTiming",
     "WAWebAeaRollout",
     "WAWebApiContact",
     "WAWebApiVerifiedBusinessName",
@@ -93,18 +94,18 @@ __d(
                   })()
         : !1;
     }
-    async function p(e, t) {
+    async function p(e, t, n) {
       if (!o("WAWebAeaRollout").isAeaMonitoringEnabled())
         return { isReceiveEnabled: !1, isEnforcementEnabled: !1 };
       if (u(e)) return h(s.BOT);
-      var n = await y(e);
-      return C(n)
+      var r = await y(e, n);
+      return C(r)
         ? {
             isReceiveEnabled: !0,
             isEnforcementEnabled:
               o("WAWebAeaRollout").isAeaEnforcementEnabled(),
           }
-        : h(await d(e, t, n));
+        : h(await d(e, t, r));
     }
     async function _(e) {
       return (await p(e)).isReceiveEnabled;
@@ -135,17 +136,29 @@ __d(
     function h(e) {
       return { isReceiveEnabled: m(e), isEnforcementEnabled: f(e) };
     }
-    async function y(e) {
-      var t = await Promise.all([
-          o(
-            "WAWebApiVerifiedBusinessName",
-          ).bulkGetVerifiedBusinessNameRecordsLidAware([e]),
-          o("WAWebAeaAdvState").readAeaAdvState(e),
+    async function y(e, t) {
+      var n = await Promise.all([
+          o("WAWebAeaOfflineResumeTiming").timeAeaOfflineRead(
+            "businessRead",
+            t,
+            function () {
+              return o(
+                "WAWebApiVerifiedBusinessName",
+              ).bulkGetVerifiedBusinessNameRecordsLidAware([e]);
+            },
+          ),
+          o("WAWebAeaOfflineResumeTiming").timeAeaOfflineRead(
+            "deviceRead",
+            t,
+            function () {
+              return o("WAWebAeaAdvState").readAeaAdvState(e);
+            },
+          ),
         ]),
-        n = t[0],
         r = n[0],
-        a = t[1];
-      return { business: r, advState: a };
+        a = r[0],
+        i = n[1];
+      return { business: a, advState: i };
     }
     function C(e) {
       var t = e.advState,

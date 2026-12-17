@@ -18,8 +18,10 @@ __d(
     "WAWebGetGroupAddressingMode",
     "WAWebGetMessageCache",
     "WAWebGetPlatformFromStanzaId",
+    "WAWebGroupRootKeyProtocolMsgDetection",
     "WAWebHandleCloudApiThreadControlNotification",
     "WAWebHandleMsgError",
+    "WAWebHandleMsgMetaUtils",
     "WAWebHandleMsgProcessUtils",
     "WAWebHandleMsgTypes",
     "WAWebHandleMsgValidate",
@@ -128,11 +130,11 @@ __d(
         g = e.paymentInfo,
         h = e.reparsing === !0,
         y = o("WAWebMsgProcessingApiUtils").getFrom(_),
-        C = j(_, p, h);
+        C = K(_, p, h);
       (await $(_, t.proto, a, e.signalSaveFollows === !0),
         _.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
           p.retryCount > 0 &&
-          (await K(_)));
+          (await Q(_)));
       var b = await P(e, t, i),
         v = b.parsed,
         S = b.quarantineAction;
@@ -204,7 +206,7 @@ __d(
         E = L.loggedRenderableMsgs,
         k = L.renderableMsgs,
         I =
-          h || a || Y(k) !== "renderable"
+          h || a || J(k) !== "renderable"
             ? d
             : await o(
                 "WAWebHandleMsgValidate",
@@ -213,6 +215,7 @@ __d(
         bizInfo: m,
         decodedPlaintext: t.plaintext,
         e2eInfo: p,
+        groupRootKeyMsg: v.groupRootKeyMsg,
         info: _,
         loggedRenderableMsgs: E,
         messageOverwriteOption: C,
@@ -307,7 +310,7 @@ __d(
         s = t.info,
         u = t.msgMeta,
         c = t.reparsing;
-      await Q(e, s, a);
+      await X(e, s, a);
       var d = e.renderableMsgs,
         m = e.senderKey;
       o("WAWebHandleMsgValidate").renderableMessagesValidation({
@@ -388,35 +391,36 @@ __d(
     async function O(e, t) {
       var n = e.bizInfo,
         r = e.info,
-        o = e.messageOverwriteOption,
-        a = e.msgMeta,
-        i = e.paymentInfo,
-        l = e.renderableMsgs,
-        s = e.reparsing,
-        u = e.reportingTokenValidation,
-        c = J({
-          renderableMsgs: l,
-          reparsing: s,
+        a = e.messageOverwriteOption,
+        i = e.msgMeta,
+        l = e.paymentInfo,
+        s = e.renderableMsgs,
+        u = e.reparsing,
+        c = e.reportingTokenValidation,
+        d = Z({
+          renderableMsgs: s,
+          reparsing: u,
           bizInfo: n,
-          msgMeta: a,
-          paymentInfo: i,
+          msgMeta: i,
+          paymentInfo: l,
           info: r,
-          messageOverwriteOption: o,
+          messageOverwriteOption: a,
           callerHandles: t == null ? void 0 : t.callerHandles,
           messageWriter: t == null ? void 0 : t.messageWriter,
-          reportingTokenValidation: u,
+          reportingTokenValidation: c,
         }),
-        d = c.hasInactiveMsg,
-        m = c.tasks,
-        p = await B(l),
-        _ = Promise.all(W(e));
-      te(r, a);
-      var f = ie(r.chat),
-        g = await Promise.all([Promise.all(m), _]),
-        h = g[0];
+        m = d.hasInactiveMsg,
+        p = d.tasks,
+        _ = await B(s),
+        f = Promise.all(W(e)),
+        g = o("WAWebDeferrableProtocolMsg").handleOrDeferGroupRootKeyMsg(e);
+      ne(r, i);
+      var h = le(r.chat),
+        y = await Promise.all([Promise.all(p), f, g]),
+        C = y[0];
       return (
-        await q(e, f),
-        { receipt: { hasInactiveMsg: d, isOrphanAddon: p }, staged: h[0] }
+        await q(e, h),
+        { receipt: { hasInactiveMsg: m, isOrphanAddon: _ }, staged: C[0] }
       );
     }
     async function B(e) {
@@ -426,7 +430,7 @@ __d(
         )
       )
         return !1;
-      var t = ee(e[0]);
+      var t = te(e[0]);
       if (t == null) return !1;
       var n = await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey([t]),
         r = n.get(t.toString());
@@ -527,7 +531,7 @@ __d(
         g = d.proto,
         h = d.scheduledMsgViewMode,
         y = o("WAWebMsgProcessingApiUtils").getFrom(i),
-        C = j(i, n, !0),
+        C = K(i, n, !0),
         b = r("justknobx")._("5752")
           ? await o("WAWebQuarantineActionUtils").getQuarantineAction(g, y)
           : o("WAWebQuarantineActionUtils").QuarantineAction.NoQuarantine;
@@ -576,7 +580,7 @@ __d(
         var S = await x(e, d, { quarantineAction: b, preProcessingDone: !1 });
         return S == null ? { hasInactiveMsg: !1 } : (await O(S)).receipt;
       }
-      var R = await ae(
+      var R = await ie(
         o("WAWebConditionalRevealPreProcessor").applyScheduledMsgViewMode(
           v.renderableMsgs,
           h,
@@ -628,13 +632,13 @@ __d(
         a = e.renderableMsgs,
         i = a[0],
         l =
-          i != null && Y(a) === "renderable"
+          i != null && J(a) === "renderable"
             ? await o("WAWebHandleMsgValidate").validateReportingToken(i, {
                 dropIfRejected: !0,
               })
             : null;
       return i == null || (l == null ? void 0 : l.dropKind) == null
-        ? J(
+        ? Z(
             babelHelpers.extends({}, e, {
               reparsing: !0,
               reportingTokenValidation: l,
@@ -652,7 +656,7 @@ __d(
             failureReason: (t = l.result) == null ? void 0 : t.failureReason,
             msg: i,
           }),
-          { hasInactiveMsg: X(a), tasks: [H(n, r)] });
+          { hasInactiveMsg: Y(a), tasks: [H(n, r)] });
     }
     async function H(e, t) {
       if (t == null || e.chat.isStatus() || t.isGroupStatus === !0) return null;
@@ -672,51 +676,73 @@ __d(
     }
     async function G(e) {
       var t = e.decrypted,
-        r = e.e2eInfo,
-        a = e.info,
+        n = e.e2eInfo,
+        r = e.info,
+        a = e.isGroupRootKeySenderKeyPart,
         i = e.isPadded,
         l = i === void 0 ? !0 : i,
-        s = e.reparsing === !0,
-        u =
-          r.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Msmsg
-            ? !1
-            : l,
-        c = u
-          ? o("WACryptoPkcs7").unpadPkcs7(new Uint8Array(t))
-          : new Uint8Array(t),
-        d = o("decodeProtobuf").decodeProtobuf(
-          o("WAWebProtobufsE2E.pb").MessageSpec,
-          c,
-        );
+        s = e.msgMeta,
+        u = e.reparsing === !0,
+        c = n.e2eType !== o("WAWebBackendJobs.flow").CiphertextType.Msmsg && l,
+        d,
+        m;
       if (
-        (o("WAWebVerifyProtobufMsgObjectKeys").verifyProtobufMessageObjectKeys(
-          d,
-        ),
+        !u &&
+        o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(s)
+      ) {
+        var p = await o(
+            "WAWebGroupRootKeyProtocolMsgDetection",
+          ).groupRootKeyAppdataValidation.load(),
+          _ = await p.decodeTaggedGroupRootKeyMessage(
+            t,
+            c,
+            r,
+            function (e) {
+              return z(r, e);
+            },
+            a,
+            n.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg ||
+              n.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Msg,
+          );
+        if (_ == null) return null;
+        ((d = _.plaintext), (m = _.proto));
+      } else {
+        var f = new Uint8Array(t);
+        ((d = c ? o("WACryptoPkcs7").unpadPkcs7(f) : f),
+          (m = o("decodeProtobuf").decodeProtobuf(
+            o("WAWebProtobufsE2E.pb").MessageSpec,
+            d,
+          )));
+      }
+      (o("WAWebVerifyProtobufMsgObjectKeys").verifyProtobufMessageObjectKeys(m),
         o("WAWebMessageSecretLocationUtils").verifyTopLevelMessageSecret({
           context: o("WAWebMessageSecretLocationUtils")
             .MessageSecretCheckContext.Receiver,
-          proto: d,
-          stanzaId: a.externalId,
+          proto: m,
+          stanzaId: r.externalId,
         }),
-        !s &&
-          (n("cr:402") == null
-            ? void 0
-            : n("cr:402").shouldDropAeaWassMessage(a, d.messageContextInfo)) ===
-            !0)
+        u || z(r, m));
+      var g = o(
+        "WAWebScheduledMsgReceivePreProcess",
+      ).getIncomingConditionalRevealMessage(m);
+      return g == null
+        ? { plaintext: d, proto: m, scheduledMsgViewMode: null }
+        : j(e, { plaintext: d, proto: m, scheduledMsgViewMode: null }, g);
+    }
+    function z(e, t) {
+      if (
+        (n("cr:402") == null
+          ? void 0
+          : n("cr:402").shouldDropAeaWassMessage(e, t.messageContextInfo)) ===
+        !0
       )
         throw new (o("WAWebHandleMsgError").MessageValidationError)(
           "CoEx relay message without a valid attestation",
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
             .WASS_INVALID_ATTESTATION,
         );
-      var m = o(
-        "WAWebScheduledMsgReceivePreProcess",
-      ).getIncomingConditionalRevealMessage(d);
-      return m == null
-        ? { plaintext: c, proto: d, scheduledMsgViewMode: null }
-        : z(e, { plaintext: c, proto: d, scheduledMsgViewMode: null }, m);
     }
-    async function z(e, t, n) {
+    async function j(e, t, n) {
       var r = e.e2eInfo,
         a = e.info,
         i = e.msgMeta,
@@ -760,14 +786,14 @@ __d(
         { plaintext: u, proto: c, scheduledMsgViewMode: d }
       );
     }
-    function j(e, t, n) {
+    function K(e, t, n) {
       return (t.retryCount > 0 &&
         o("WAWebMsgProcessingApiUtils").isRevokeInfo(e)) ||
         n
         ? o("WAWebHandleMsgTypes").MessageOverwriteOption.RETRY
         : o("WAWebHandleMsgTypes").MessageOverwriteOption.NO_OVERWRITE;
     }
-    async function K(e) {
+    async function Q(e) {
       var t = await o("WAWebDBMsgUtils").getMsgByMsgKey(
         o("WAWebMsgProcessingApiUtils").messageInfoToKey(e),
       );
@@ -778,7 +804,7 @@ __d(
             return { wid: o("WAWebWidFactory").asUserWidOrThrow(e) };
           }));
     }
-    async function Q(e, t, n) {
+    async function X(e, t, n) {
       var r = !1;
       if (
         (e.deviceSent == null
@@ -802,7 +828,7 @@ __d(
           o("WAWebWamEnumDsmError").DSM_ERROR.INVALID_DSM,
         );
     }
-    function X(e) {
+    function Y(e) {
       var t = e[0];
       return t == null
         ? !1
@@ -820,7 +846,7 @@ __d(
                 t.subtype,
               );
     }
-    function Y(e) {
+    function J(e) {
       var t = e[0];
       return o("WAWebAddonGatingUtils").isUnifiedInfraEnabledForType(
         t == null ? void 0 : t.type,
@@ -842,7 +868,7 @@ __d(
                   ? "ephemeralSyncResponse"
                   : "renderable";
     }
-    function J(e) {
+    function Z(e) {
       var t = e.bizInfo,
         n = e.callerHandles,
         r = e.info,
@@ -856,7 +882,7 @@ __d(
         m = [],
         p = (n == null ? void 0 : n.has("flush")) === !0,
         _ = u[0],
-        f = Y(u),
+        f = J(u),
         R = f === "addon" ? (E == null ? void 0 : E(_)) : null;
       return (
         R != null
@@ -867,7 +893,7 @@ __d(
                 ])),
             ),
             m.push(
-              oe({
+              ae({
                 messageOverwriteOption: a,
                 messageWriter: i,
                 msg: R,
@@ -885,7 +911,7 @@ __d(
                     "processMsgs: pollVote",
                   ])),
               ),
-              m.push(re(_, r, c, p, i)))
+              m.push(oe(_, r, c, p, i)))
             : f === "keepInChat"
               ? (o("WALogger").LOG(
                   y ||
@@ -964,10 +990,10 @@ __d(
                         reportingTokenValidation: d,
                       }),
                     )),
-        { tasks: m, hasInactiveMsg: X(u) }
+        { tasks: m, hasInactiveMsg: Y(u) }
       );
     }
-    function Z(e, t, n, r, a, i, l) {
+    function ee(e, t, n, r, a, i, l) {
       return o("WAWebMessageProcessRenderable").processRenderableMessages(
         e,
         t,
@@ -978,7 +1004,7 @@ __d(
         l,
       );
     }
-    function ee(e) {
+    function te(e) {
       if (e == null) return null;
       if ((E == null ? void 0 : E(e)) != null) {
         var t;
@@ -995,7 +1021,7 @@ __d(
             ? e.protocolMessageKey
             : null;
     }
-    function te(e, t) {
+    function ne(e, t) {
       var n = e.pushname;
       if (!r("isStringNullOrEmpty")(n)) {
         var a = o("WAWebCoexV2PushnameUpdate").maybeGetCoexV2PushnameUpdatePlan(
@@ -1011,13 +1037,13 @@ __d(
           );
       }
     }
-    async function ne(e) {
+    async function re(e) {
       var t = await o(
         "WAWebMessageProcessPlaceholder",
       ).processPlaceholderMessage(e);
       return (t == null ? void 0 : t.rendered) === !0;
     }
-    async function re(e, t, n, r, a) {
+    async function oe(e, t, n, r, a) {
       a === void 0 && (a = o("WAWebGetMessageCache").getMessageCache());
       var i = t.offline != null && !n,
         l = e,
@@ -1039,7 +1065,7 @@ __d(
         { written: s }
       );
     }
-    async function oe(e) {
+    async function ae(e) {
       var t = e.flushedByCaller,
         n = e.messageOverwriteOption,
         r = e.messageWriter,
@@ -1071,7 +1097,7 @@ __d(
         { written: d }
       );
     }
-    async function ae(e) {
+    async function ie(e) {
       return Promise.all(
         e.map(async function (e) {
           var t;
@@ -1100,7 +1126,7 @@ __d(
         }),
       );
     }
-    function ie(e) {
+    function le(e) {
       return o("WAWebGetGroupAddressingMode").getGroupAddressingMode(e);
     }
     ((l.processDecryptedMessageProto = T),
@@ -1111,12 +1137,12 @@ __d(
       (l.isOrphanAddonMessage = B),
       (l.startCryptoStateInstalls = W),
       (l.decodeDecryptedProto = G),
-      (l.hasInactiveRenderableMsg = X),
-      (l.processMsgs = J),
-      (l.processRenderableMsg = Z),
-      (l.getOrphanCheckParentKey = ee),
-      (l.updateIncomingMessagePushname = te),
-      (l.processPlaceholderMsg = ne));
+      (l.hasInactiveRenderableMsg = Y),
+      (l.processMsgs = Z),
+      (l.processRenderableMsg = ee),
+      (l.getOrphanCheckParentKey = te),
+      (l.updateIncomingMessagePushname = ne),
+      (l.processPlaceholderMsg = re));
   },
   98,
 );

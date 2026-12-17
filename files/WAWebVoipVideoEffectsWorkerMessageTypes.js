@@ -76,35 +76,39 @@ __d(
       return e == null || typeof e != "object"
         ? null
         : e.kind === "blur"
-          ? g(e.level, e.strength)
+          ? h(e.level, e.strength)
           : e.kind === "image"
-            ? f(e.blur, e.columns, e.rows, e.tiles)
+            ? f(e.blur, e.columns, e.rows, e.tiles, e.pickSequence)
             : null;
     }
-    function f(e, t, n, r) {
-      var a,
-        i = h(t),
-        l = h(n);
-      if (i == null || l == null || !Array.isArray(r) || r.length !== i * l)
+    function f(e, t, n, r, a) {
+      var i,
+        l = y(t),
+        s = y(n);
+      if (l == null || s == null || !Array.isArray(r) || r.length !== l * s)
         return null;
-      var s = [];
-      for (var u of r) {
-        if (!(u instanceof ImageBitmap)) return null;
-        s.push(u);
+      var u = [];
+      for (var c of r) {
+        if (!(c instanceof ImageBitmap)) return null;
+        u.push(c);
       }
       return {
         blur:
-          (a = o("WAWebVoipBackgroundBlurStrength").parseBlurStrength(e)) !=
+          (i = o("WAWebVoipBackgroundBlurStrength").parseBlurStrength(e)) !=
           null
-            ? a
+            ? i
             : 0,
-        columns: i,
+        columns: l,
         kind: "image",
-        rows: l,
-        tiles: s,
+        rows: s,
+        pickSequence: g(a),
+        tiles: u,
       };
     }
-    function g(e, t) {
+    function g(e) {
+      return typeof e == "number" && Number.isSafeInteger(e) ? e : void 0;
+    }
+    function h(e, t) {
       var n,
         r = o("WAWebVoipBackgroundBlurLevel").parseBackgroundBlurLevel(e);
       return r == null
@@ -119,7 +123,7 @@ __d(
                 : o("WAWebVoipBackgroundBlurStrength").getBlurLevelStrength(r),
           };
     }
-    function h(e) {
+    function y(e) {
       return typeof e == "number" && Number.isInteger(e) && e > 0 ? e : null;
     }
     ((l.parseMainToWorkerMessage = e), (l.closeDroppedMessage = s));

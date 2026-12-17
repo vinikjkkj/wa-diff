@@ -29,7 +29,9 @@ __d(
     "WAWebUsernameTypes",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
     "WAWebWidFactory",
+    "WDSIconIcFavorite.react",
     "WDSIconIcInfo.react",
+    "WDSIconIcUnfavourite.react",
     "WDSToastImperativeHost",
     "compactMap",
     "getErrorSafe",
@@ -177,17 +179,21 @@ __d(
           }).length;
           return (
             e === 0 &&
-              o("WAWebToastManager").ToastManager.open(
-                d.jsx(o("WAWebToast.react").Toast, {
-                  msg: a
-                    ? o(
-                        "WAWebContactsAndGroupsFavoritesText",
-                      ).getAddedToFavoritesText()
-                    : o(
-                        "WAWebContactsAndGroupsFavoritesText",
-                      ).getRemovedFromFavoritesText(),
-                }),
-              ),
+              o("WDSToastImperativeHost").showWDSToast({
+                testid: "toast-body",
+                align: "start",
+                type: "default",
+                Icon: r(
+                  a ? "WDSIconIcFavorite.react" : "WDSIconIcUnfavourite.react",
+                ),
+                message: a
+                  ? o(
+                      "WAWebContactsAndGroupsFavoritesText",
+                    ).getAddedToFavoritesText()
+                  : o(
+                      "WAWebContactsAndGroupsFavoritesText",
+                    ).getRemovedFromFavoritesText(),
+              }),
             o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(e, null)
           );
         })
@@ -241,13 +247,15 @@ __d(
     }
     function D(e, t) {
       var n = T(e),
-        r = e.length - n.length;
-      (r > 0 &&
-        o("WAWebToastManager").ToastManager.open(
-          d.jsx(o("WAWebToast.react").Toast, {
-            msg: s._(/*BTDS*/ "", [s._plural(r, "count")]),
-          }),
-        ),
+        a = e.length - n.length;
+      (a > 0 &&
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "default",
+          Icon: r("WDSIconIcInfo.react"),
+          message: s._(/*BTDS*/ "", [s._plural(a, "count")]),
+        }),
         o("WAWebModalManager").ModalManager.open(
           d.jsx(o("WAWebSendContactsModalLoadable").SendContactsModalLoadable, {
             contactIds: n.map(function (e) {

@@ -9,6 +9,7 @@ __d(
     "WAWebGroupMembershipFormGating",
     "WAWebGroupMembershipFormHasResponse",
     "WAWebGroupMembershipRequestsService",
+    "WAWebGroupMetadataCollection",
     "WAWebWidFactory",
     "getErrorSafe",
   ],
@@ -20,8 +21,9 @@ __d(
       d = r("JSResourceForInteraction")(
         "WAWebGroupMembershipFormAnswersJob",
       ).__setRef("WAWebGroupMembershipFormResponseAction"),
-      m = new WeakMap();
-    function p(e, t) {
+      m = new WeakMap(),
+      p = new WeakMap();
+    function _(e, t) {
       if (
         !(
           t.membershipFormResponse != null ||
@@ -38,16 +40,16 @@ __d(
           t.set({ membershipFormResponse: n });
           return;
         }
-        C(e, t);
+        S(e, t);
       }
     }
-    function _(e, t) {
-      (f(t), p(e, t));
+    function f(e, t) {
+      (g(t), _(e, t));
     }
-    function f(e) {
+    function g(e) {
       (m.delete(e), e.set({ membershipFormResponse: void 0 }));
     }
-    function g(t) {
+    function h(t) {
       var n = o("WAWebBackendRuntime").isWebDiBackendEnabled()
         ? o("WAWebBackendRuntime")
             .runtime(
@@ -72,25 +74,40 @@ __d(
           .sendLogs("gmf-answers-refetch-load-failed");
       });
     }
-    function h(e, t) {
-      var n,
-        r = (n = t.membershipFormResponse) == null ? void 0 : n.type;
-      (r !== "failed" && r !== "noKey") || m.has(t) || C(e, t);
-    }
     function y(e) {
+      var t;
+      (t = r("WAWebGroupMetadataCollection").get(e)) == null ||
+        t.membershipApprovalRequests.forEach(function (t) {
+          b(e, t, ["failed", "unavailable", "noKey"]);
+        });
+    }
+    function C(e, t) {
+      b(e, t, ["failed", "noKey"]);
+    }
+    function b(e, t, n) {
+      var r;
+      if (m.has(t)) {
+        var o;
+        p.set(t, [].concat((o = p.get(t)) != null ? o : [], n));
+        return;
+      }
+      var a = (r = t.membershipFormResponse) == null ? void 0 : r.type;
+      a == null || !n.includes(a) || S(e, t);
+    }
+    function v(e) {
       var t = m.get(e);
       t != null &&
         e.membershipFormResponse === t &&
         e.set({ membershipFormResponse: void 0 });
     }
-    async function C(e, t) {
+    async function S(e, t) {
       var n = { type: "loading" };
-      (m.set(t, n), t.set({ membershipFormResponse: n }));
+      (p.delete(t), m.set(t, n), t.set({ membershipFormResponse: n }));
       var a = null,
         i = null,
         l = !1;
       try {
-        a = await b(v(e, t));
+        a = await R(L(e, t));
       } catch (e) {
         ((l = !0), (i = e));
       }
@@ -121,9 +138,12 @@ __d(
                 "WAWebGroupMembershipFormCryptoTypes",
               ).getGroupMembershipFormResponseState(a)),
           t.set({ membershipFormResponse: c }));
+        var d = p.get(t);
+        (p.delete(t),
+          (d == null ? void 0 : d.includes(c.type)) === !0 && S(e, t));
       }
     }
-    async function b(e) {
+    async function R(e) {
       var t,
         n = new Promise(function (e) {
           t = self.setTimeout(function () {
@@ -136,7 +156,7 @@ __d(
         self.clearTimeout(t);
       }
     }
-    function v(e, t) {
+    function L(e, t) {
       return o("WAWebGroupMembershipFormDevStore").isGMFDevMode()
         ? o("WAWebGroupMembershipFormDevStore")
             .loadDevMembershipFormAnswers(
@@ -163,12 +183,13 @@ __d(
               return n.decodeStoredGroupMembershipFormAnswers(e, t.id);
             });
     }
-    ((l.maybeLoadGroupMembershipFormResponse = p),
-      (l.reloadGroupMembershipFormResponse = _),
-      (l.dropGroupMembershipFormResponse = f),
-      (l.refetchGroupMembershipFormAnswers = g),
-      (l.retryGroupMembershipFormResponse = h),
-      (l.cancelGroupMembershipFormResponseLoad = y));
+    ((l.maybeLoadGroupMembershipFormResponse = _),
+      (l.reloadGroupMembershipFormResponse = f),
+      (l.dropGroupMembershipFormResponse = g),
+      (l.refetchGroupMembershipFormAnswers = h),
+      (l.retryFailedGroupMembershipFormResponses = y),
+      (l.retryGroupMembershipFormResponse = C),
+      (l.cancelGroupMembershipFormResponseLoad = v));
   },
   98,
 );

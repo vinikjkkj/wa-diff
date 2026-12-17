@@ -1,16 +1,14 @@
 __d(
   "WAWebBizBroadcastForYouNetworkSuggestionAction",
   [
-    "WALogger",
     "WAPromiseTimeout",
+    "WAWebBizBroadcastForYouFailureLog",
     "WAWebBizBroadcastForYouNetworkSuggestionJob",
     "WAWebFetchWithAdAccountToken",
-    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e,
-      s = 6e4;
-    async function u() {
+    var e = 6e4;
+    async function s() {
       try {
         return await o("WAPromiseTimeout").promiseTimeout(
           o("WAWebFetchWithAdAccountToken").fetchWithAdAccountToken(
@@ -22,25 +20,21 @@ __d(
                 : Promise.resolve({ outcome: "failed" });
             },
           ),
-          s,
+          e,
           "BB For You network suggestion timed out",
         );
-      } catch (t) {
+      } catch (e) {
         return (
-          o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You network suggestion failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("bb-for-you-network-suggestion-failed"),
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-network-suggestion-failed",
+            "BB For You network suggestion failed",
+            e,
+          ),
           { outcome: "failed" }
         );
       }
     }
-    l.fetchForYouNetworkSuggestion = u;
+    l.fetchForYouNetworkSuggestion = s;
   },
   98,
 );

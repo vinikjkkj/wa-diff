@@ -108,6 +108,12 @@ __d(
           r("WAWebODS").incr("web.borderless_bubbles.fallback.media_hd_pair");
           break e;
         }
+        if (e === "media_hd_readback_failed") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.media_hd_readback_failed",
+          );
+          break e;
+        }
         if (e === "media_no_duration") {
           r("WAWebODS").incr(
             "web.borderless_bubbles.fallback.media_no_duration",

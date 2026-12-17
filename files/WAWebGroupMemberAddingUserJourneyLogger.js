@@ -16,19 +16,26 @@ __d(
     var e = (function () {
       function e(e) {
         var t = e.entryPoint,
-          n = e.isAdmin;
+          n = e.isAdmin,
+          r = e.uiSurface,
+          a =
+            r === void 0
+              ? o("WAWebWamEnumTsSurface").TS_SURFACE
+                  .GROUP_MEMBER_ADD_EXISTING_GROUP
+              : r;
         ((this.$1 = o("WARandomHex").randomHex(16)),
           (this.$4 = o(
             "WAWebGroupMemberSuggestions",
           ).NO_GROUP_MEMBER_SUGGESTIONS),
           (this.$5 = !1),
           (this.$2 = t),
-          (this.$3 = n));
+          (this.$3 = n),
+          (this.$6 = a));
       }
       var t = e.prototype;
       return (
         (t.contactsPickerOpened = function () {
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE.CONTACTS_PICKER_OPENED,
@@ -40,7 +47,7 @@ __d(
             r = t.suggestionsEnabled;
           ((this.$4 = n),
             (this.$5 = r),
-            this.$6({
+            this.$7({
               groupMemberAddingActionType: o(
                 "WAWebWamEnumGroupMemberAddingActionType",
               ).GROUP_MEMBER_ADDING_ACTION_TYPE.CONTACTS_LOADED,
@@ -62,7 +69,7 @@ __d(
             m =
               this.$5 &&
               o("WAWebGroupAgentProfileRouting").isViewerOwnLiveMuseAgent(e.id);
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: s({
               isSuggested: d !== -1 || m,
               selected: n,
@@ -76,7 +83,7 @@ __d(
         }),
         (t.addButtonClicked = function (t) {
           var e = t.selectedContacts;
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE.GROUP_MEMBER_ADD_BUTTON_CLICKED,
@@ -86,7 +93,7 @@ __d(
         }),
         (t.backButtonClicked = function (t) {
           var e = t.selectedContacts;
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -95,7 +102,7 @@ __d(
           });
         }),
         (t.discardDialogShown = function () {
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -103,7 +110,7 @@ __d(
           });
         }),
         (t.discardDialogDiscardClicked = function () {
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
@@ -111,14 +118,14 @@ __d(
           });
         }),
         (t.discardDialogCancelClicked = function () {
-          this.$6({
+          this.$7({
             groupMemberAddingActionType: o(
               "WAWebWamEnumGroupMemberAddingActionType",
             ).GROUP_MEMBER_ADDING_ACTION_TYPE
               .MEMBER_SELECTOR_BACK_DISCARD_CONFIRM_DIALOG_CANCEL_CLICKED,
           });
         }),
-        (t.$6 = function (t) {
+        (t.$7 = function (t) {
           var e;
           new (o(
             "WAWebGroupMemberAddingUserJourneyWamEvent",
@@ -126,8 +133,7 @@ __d(
             babelHelpers.extends({}, t, {
               groupAddMemberEntryPoint: this.$2,
               isAdmin: this.$3,
-              uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
-                .GROUP_MEMBER_ADD_EXISTING_GROUP,
+              uiSurface: this.$6,
               unifiedSessionId:
                 (e = o(
                   "WAWebUnifiedSession",

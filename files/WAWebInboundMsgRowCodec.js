@@ -4,7 +4,9 @@ __d(
     "WACustomError",
     "WAWap",
     "WAWebHandleMsgParser",
+    "WAWebMessageQueuePath",
     "WAWebQuarantineActionUtils",
+    "WAWebWamEnumMessageDecryptPhaseType",
   ],
   function (t, n, r, o, a, i, l) {
     var e = (function (e) {
@@ -53,6 +55,12 @@ __d(
         t.isStatusStanza && (i.msgMeta.isStatusStanza = !0),
         (i.msgInfo.clientReceivedTsMillis = t.clientReceivedTsMillis),
         (i.msgInfo.msgProcessStartTsMillis = t.msgProcessStartTsMillis),
+        o("WAWebMessageQueuePath").setMessageQueuePath(
+          i.msgInfo,
+          "persisted_intake",
+          o("WAWebWamEnumMessageDecryptPhaseType").MESSAGE_DECRYPT_PHASE_TYPE
+            .UNKNOWN,
+        ),
         m(i.msgInfo, t.intake),
         {
           input: i,

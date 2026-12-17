@@ -844,6 +844,41 @@ __d(
           o("WAWebContactGetters").getNotifyName,
           ce,
         ],
+      ),
+      He = m(
+        function (e) {
+          var t = e[0],
+            n = e[1],
+            r = e[2],
+            o = e[3],
+            a = e[4],
+            i = e[5],
+            l = e[6],
+            s = e[7],
+            u = e[8];
+          return {
+            formattedName: i,
+            id: t,
+            isSupportAccount: a,
+            lidDisplayName: u,
+            name: n,
+            notifyName: l,
+            pushname: s,
+            verifiedLevel: o,
+            verifiedName: r,
+          };
+        },
+        [
+          o("WAWebContactGetters").getId,
+          o("WAWebContactGetters").getName,
+          o("WAWebContactGetters").getVerifiedName,
+          o("WAWebContactGetters").getVerifiedLevel,
+          o("WAWebContactGetters").getIsSupportAccount,
+          Ie,
+          o("WAWebContactGetters").getNotifyName,
+          o("WAWebContactGetters").getPushname,
+          z,
+        ],
       );
     ((l.getContactModelUnsafe = _),
       (l.getPhoneNumber = f),
@@ -910,7 +945,8 @@ __d(
       (l.getFormattedSavedNameOrPushnameWithType = Be),
       (l.shouldShowBiz3pBotVerifiedNameAsSecondary = We),
       (l.getSearchVerifiedName = Ue),
-      (l.getHeader = Ve));
+      (l.getHeader = Ve),
+      (l.getAuthorNameFields = He));
   },
   226,
 );

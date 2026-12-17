@@ -45,15 +45,24 @@ __d(
       return u == null
         ? o(
             "AdsMetadataSpecBuilderMutators",
-          ).WebsiteMediaSpecBuilder.buildIneligibleSpec(e)
+          ).WebsiteMediaSpecBuilder.buildIneligibleSpec(
+            e,
+            "saveWebsiteMediaFromModal",
+          )
         : u === "DATA_UNAVAILABLE"
           ? o(
               "AdsMetadataSpecBuilderMutators",
-            ).WebsiteMediaSpecBuilder.buildDataUnavailable(e)
+            ).WebsiteMediaSpecBuilder.buildDataUnavailable(
+              e,
+              "saveWebsiteMediaFromModal",
+            )
           : u === "NEVER_FETCHED"
             ? o(
                 "AdsMetadataSpecBuilderMutators",
-              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(e)
+              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(
+                e,
+                "saveWebsiteMediaFromModal",
+              )
             : r("getWebsiteMediaScopeHadData")(u) !== !0
               ? o(
                   "AdsMetadataSpecBuilderMutators",
@@ -68,6 +77,7 @@ __d(
                     status: null,
                     type: null,
                   },
+                  "saveWebsiteMediaFromModal",
                 )
               : a === "OPT_IN" && s.isEmpty() && n != null && n !== "DEFAULT"
                 ? o(
@@ -83,13 +93,17 @@ __d(
                       status: a,
                       type: n,
                     },
+                    "saveWebsiteMediaFromModal",
                   )
                 : o(
                     "AdsMetadataSpecBuilderMutators",
                   ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(
                     o(
                       "AdsMetadataSpecBuilderMutators",
-                    ).WebsiteMediaSpecBuilder.buildIneligibleSpec(e),
+                    ).WebsiteMediaSpecBuilder.buildIneligibleSpec(
+                      e,
+                      "saveWebsiteMediaFromModal",
+                    ),
                     {
                       hadImpression: i,
                       imageClusters: l,
@@ -100,6 +114,7 @@ __d(
                       status: a,
                       type: n,
                     },
+                    "saveWebsiteMediaFromModal",
                   );
     }
     ((l.resetWebsiteMediaSpec = e),

@@ -39,7 +39,10 @@ __d(
         (n === void 0 && (n = !1),
         !!o("WAWebAeaRollout").isAeaMonitoringEnabled())
       ) {
-        var a = o("WAWebAeaOfflineResumeTiming").startAeaOfflineTimer(n);
+        var a = o("WAWebAeaOfflineResumeTiming").startAeaOfflineTimer(
+          n,
+          "identityBaseline",
+        );
         try {
           var i,
             l = await v(t),
@@ -351,18 +354,23 @@ __d(
       };
       return (C.set(r, t), r);
     }
-    async function $(e, t, n) {
-      var r = w(e),
-        a = C.get(n);
-      a == null ||
-        M()[r] !== a ||
-        (a.identityKey === t &&
-          (await N(r, n),
-          o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("baseline_clear"),
-          await o("WAWebSignalProtocolStore")
-            .getPersistSignalProtocolStore()
-            .flushBufferToDiskIfNotMemOnlyMode()),
-        await P(r, n));
+    async function $(e, t, n, r, a) {
+      var i = w(e),
+        l = C.get(n);
+      if (!(l == null || M()[i] !== l)) {
+        if (l.identityKey === t) {
+          await N(i, n);
+          var s = a || l.rowId != null || l.sentAddonRowId != null;
+          (o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds(
+            "baseline_clear",
+            o("WAWebAeaSignalSaveOds").getAeaBaselineClearCause(r, s),
+          ),
+            await o("WAWebSignalProtocolStore")
+              .getPersistSignalProtocolStore()
+              .flushBufferToDiskIfNotMemOnlyMode());
+        }
+        await P(i, n);
+      }
     }
     async function P(e, t) {
       var n = M(),

@@ -13,6 +13,7 @@ __d(
     "WAWebChatConstants",
     "WAWebGroupDatabaseJob",
     "WAWebGroupQueryJob",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebGroupSystemMsg",
     "WAWebHandleSingleMsgWorkerCompatible",
     "WAWebLidMappingUsernameLearnUtils",
@@ -220,7 +221,26 @@ __d(
             { groupInfo: e },
           ),
             n && T(e),
-            s.push(
+            await o("WAWebReleaseToEventLoop").releaseToEventLoop());
+        }),
+          await o(
+            "WAWebLidMappingUsernameLearnUtils",
+          ).processParsedGroupInfosForLidMappingAndUsernames(l),
+          await o("WAWebGroupDatabaseJob").updateGroupMetadataTableJob(l),
+          await o(
+            "WAWebGroupDatabaseJob",
+          ).updateGroupParticipantTableWithoutDeviceSyncJob(l),
+          o(
+            "WAWebGroupRootKeyEntryPoints",
+          ).replayGroupRootKeyMsgsAfterMembershipSync(
+            l.map(function (e) {
+              var t = e.id;
+              return t;
+            }),
+          ),
+          n && (await I(l)),
+          l.forEach(function (e) {
+            (s.push(
               o("WAWebGroupQueryJob")
                 .maybeQueryAndUpdateMembershipApprovalRequests(e)
                 .catch(function (e) {
@@ -239,22 +259,11 @@ __d(
                   );
                 }),
             ),
-            await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-        }),
-          await o(
-            "WAWebLidMappingUsernameLearnUtils",
-          ).processParsedGroupInfosForLidMappingAndUsernames(l),
-          await o("WAWebGroupDatabaseJob").updateGroupMetadataTableJob(l),
-          await o(
-            "WAWebGroupDatabaseJob",
-          ).updateGroupParticipantTableWithoutDeviceSyncJob(l),
-          n && (await I(l)),
-          l.forEach(function (e) {
-            u.push(
-              o(
-                "WAWebQueryAndUpdateSubgroupSuggestionsJob",
-              ).maybeQueryAndUpdateSubgroupSuggestions(e),
-            );
+              u.push(
+                o(
+                  "WAWebQueryAndUpdateSubgroupSuggestionsJob",
+                ).maybeQueryAndUpdateSubgroupSuggestions(e),
+              ));
           }),
           await k(s, t));
       }

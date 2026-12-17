@@ -4,19 +4,24 @@ __d(
     "WAWebCustomerManagerFilterQpl",
     "WAWebCustomerManagerQplAttempt",
     "WAWebCustomerManagerUiQplEntry",
+    "WAWebCustomerManagerUiQplGeometry",
     "WAWebCustomerManagerUiQplRecord",
     "WAWebCustomerManagerUiQplStore",
     "qpl",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = 12e4;
-    function s() {
+    var e = 12e4,
+      s = {
+        locked: '[data-testid="customer_manager_locked_card"]',
+        trial_start: '[data-testid="customer_manager_trial_start_card"]',
+      };
+    function u() {
       return (
-        u(),
+        c(),
         o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.epoch
       );
     }
-    function u() {
+    function c() {
       var e = o(
         "WAWebCustomerManagerUiQplEntry",
       ).takeCustomerManagerUiQplEntryEvents();
@@ -36,7 +41,7 @@ __d(
               i = o.epoch,
               l = o.timestamp,
               s = o.wasBackgrounded;
-            h(a, i, l, s || b(e, n, i, l));
+            C(a, i, l, s || S(e, n, i, l));
             break e;
           }
           if (
@@ -47,7 +52,7 @@ __d(
           ) {
             var u = o.epoch,
               c = o.timestamp;
-            C(u, c);
+            v(u, c);
             break e;
           }
           if (
@@ -56,7 +61,7 @@ __d(
             "timestamp" in o
           ) {
             var d = o.timestamp;
-            y(d);
+            b(d);
             break e;
           }
           throw Error(
@@ -66,14 +71,14 @@ __d(
         }
       });
     }
-    function c() {
-      return v().some(function (e) {
+    function d() {
+      return R().some(function (e) {
         return (e == null ? void 0 : e.ready) === !0;
       });
     }
-    function d(e) {
+    function m(e) {
       return (
-        R(e) &&
+        E(e) &&
           o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.open !=
             null &&
           ((o(
@@ -83,59 +88,59 @@ __d(
             "WAWebCustomerManagerUiQplStore",
           ).customerManagerUiQplState.open.attempt.point("bundle_end")),
         function () {
-          return C(e);
+          return v(e);
         }
       );
     }
-    function m(e, t, n, r) {
-      if (R(e)) {
-        var a = c();
-        (L(
+    function p(e, t, n, r) {
+      if (E(e)) {
+        var a = d();
+        (k(
           o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.open,
           t,
           n,
         ),
-          L(
+          k(
             o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
               .filter,
             t,
             r,
           ),
-          L(
+          k(
             o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.view,
             t,
             r,
           ),
-          a !== c() &&
+          a !== d() &&
             o(
               "WAWebCustomerManagerUiQplStore",
             ).notifyCustomerManagerUiQplChanged());
       }
     }
-    function p(e, t, n) {
+    function _(e, t, n) {
       var r;
-      if (R(e)) {
+      if (E(e)) {
         var a = o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
           .search;
         if (a != null) {
-          var i = c(),
+          var i = d(),
             l =
               ((r = o("WAWebCustomerManagerUiQplStore")
                 .customerManagerUiQplState.context) == null
                 ? void 0
                 : r.searchOptions.query.trim()) === a.query;
-          (L(a, t, l ? n : babelHelpers.extends({}, n, { kind: "pending" })),
-            i !== c() &&
+          (k(a, t, l ? n : babelHelpers.extends({}, n, { kind: "pending" })),
+            i !== d() &&
               o(
                 "WAWebCustomerManagerUiQplStore",
               ).notifyCustomerManagerUiQplChanged());
         }
       }
     }
-    function _(e, t, n) {
-      R(e) &&
-        v().forEach(function (e) {
-          if ((e == null ? void 0 : e.ready) === !0) {
+    function f(e, t, n) {
+      E(e) &&
+        R().forEach(function (e) {
+          if ((e == null ? void 0 : e.ready) === !0 && e.cardScreen == null) {
             var r,
               a =
                 (r = o(
@@ -144,6 +149,11 @@ __d(
                   ? r
                   : Number.NaN;
             (e.attempt.point("ui_ready", a),
+              e ===
+                o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
+                  .open &&
+                (e.attempt.annotate == null ||
+                  e.attempt.annotate({ landingScreen: "list" })),
               o(
                 "WAWebCustomerManagerUiQplStore",
               ).finishCustomerManagerUiQplRecord(
@@ -151,26 +161,39 @@ __d(
                 "success",
                 void 0,
                 a,
-                S(e, t, n),
+                L(e, t, n),
               ));
           }
         });
     }
-    function f(e) {
-      R(e) &&
-        v().forEach(function (e) {
-          e != null &&
-            e !==
-              o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
-                .search &&
-            o(
-              "WAWebCustomerManagerUiQplStore",
-            ).finishCustomerManagerUiQplRecord(e, "blocked");
-        });
-    }
     function g(e) {
-      R(e) &&
-        v().forEach(function (e) {
+      if (E(e)) {
+        var t = o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
+            .open,
+          n = t == null ? void 0 : t.cardScreen;
+        (t == null ? void 0 : t.ready) === !0 && n != null && T(n) && I(t, n);
+      }
+    }
+    function h(e, t) {
+      (t === void 0 && (t = "dialog"),
+        E(e) &&
+          R().forEach(function (e) {
+            e == null ||
+              e ===
+                o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
+                  .search ||
+              e.cardScreen != null ||
+              (e ===
+              o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.open
+                ? I(e, t)
+                : o(
+                    "WAWebCustomerManagerUiQplStore",
+                  ).finishCustomerManagerUiQplRecord(e, "blocked"));
+          }));
+    }
+    function y(e) {
+      E(e) &&
+        R().forEach(function (e) {
           e != null &&
             !e.attempt.isActive() &&
             o(
@@ -178,10 +201,10 @@ __d(
             ).forgetCustomerManagerUiQplRecord(e);
         });
     }
-    function h(t, n, a, i) {
+    function C(t, n, a, i) {
       ((o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.epoch =
         n),
-        C(n, a),
+        v(n, a),
         (o(
           "WAWebCustomerManagerUiQplStore",
         ).customerManagerUiQplState.originalEntryPoint = t),
@@ -213,7 +236,7 @@ __d(
           "WAWebCustomerManagerUiQplStore",
         ).notifyCustomerManagerUiQplChanged());
     }
-    function y(e) {
+    function b(e) {
       var t = o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
         .open;
       t != null &&
@@ -226,17 +249,17 @@ __d(
           e,
         );
     }
-    function C(e, t) {
-      R(e) &&
+    function v(e, t) {
+      E(e) &&
         (o("WAWebCustomerManagerFilterQpl").resetCustomerManagerFilterQpl(),
-        v().forEach(function (e) {
+        R().forEach(function (e) {
           e != null &&
             o(
               "WAWebCustomerManagerUiQplStore",
             ).finishCustomerManagerUiQplRecord(e, "cancelled", void 0, t);
         }));
     }
-    function b(e, t, n, r) {
+    function S(e, t, n, r) {
       var a = e.slice(t + 1).find(function (e) {
         var t = e.event;
         return t.kind !== "cancel" || t.epoch === n;
@@ -247,7 +270,7 @@ __d(
           ).customerManagerUiQplLastHiddenAt() >= r || document.hidden
         : a.hiddenAt >= r;
     }
-    function v() {
+    function R() {
       var e;
       return [
         (e = o("WAWebCustomerManagerUiQplStore")).customerManagerUiQplState
@@ -257,7 +280,7 @@ __d(
         e.customerManagerUiQplState.search,
       ];
     }
-    function S(e, t, n) {
+    function L(e, t, n) {
       if (
         e === o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.view
       )
@@ -270,14 +293,14 @@ __d(
       )
         return { resultCount: n };
     }
-    function R(e) {
+    function E(e) {
       return (
-        u(),
+        c(),
         e ===
           o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState.epoch
       );
     }
-    function L(e, t, n) {
+    function k(e, t, n) {
       if (e != null) {
         var r = o(
           "WAWebCustomerManagerUiQplRecord",
@@ -286,22 +309,58 @@ __d(
           ? o(
               "WAWebCustomerManagerUiQplStore",
             ).forgetCustomerManagerUiQplRecord(e)
-          : r !== "ready" &&
-            r !== "pending" &&
-            o(
-              "WAWebCustomerManagerUiQplStore",
-            ).finishCustomerManagerUiQplRecord(e, r, n.errorCategory);
+          : r === "blocked" &&
+              e ===
+                o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
+                  .open &&
+              n.landingScreen != null
+            ? ((e.ready = !0), (e.cardScreen = n.landingScreen))
+            : r !== "ready" &&
+              r !== "pending" &&
+              o(
+                "WAWebCustomerManagerUiQplStore",
+              ).finishCustomerManagerUiQplRecord(e, r, n.errorCategory);
       }
     }
-    ((l.customerManagerUiQplEpoch = s),
-      (l.applyCustomerManagerUiQplEntryEvents = u),
-      (l.hasReadyCustomerManagerUiQpl = c),
-      (l.mountCustomerManagerUiQpl = d),
-      (l.prepareCustomerManagerUiQplFrame = m),
-      (l.prepareCustomerManagerSearchFrame = p),
-      (l.completeCustomerManagerUiQplFrame = _),
-      (l.blockCustomerManagerUiQplForDialog = f),
-      (l.forgetEndedCustomerManagerUiQpl = g));
+    function I(e, t) {
+      var n,
+        r =
+          (n = o(
+            "WAWebCustomerManagerQplAttempt",
+          ).captureCustomerManagerQplTimestamp(!1)) != null
+            ? n
+            : Number.NaN;
+      (e.attempt.point("ui_ready", r),
+        e.attempt.annotate == null || e.attempt.annotate({ landingScreen: t }),
+        o("WAWebCustomerManagerUiQplStore").finishCustomerManagerUiQplRecord(
+          e,
+          "success",
+          void 0,
+          r,
+        ));
+    }
+    function T(e) {
+      var t = document.querySelector(s[e]);
+      return (
+        t != null &&
+        o(
+          "WAWebCustomerManagerUiQplGeometry",
+        ).isCustomerManagerElementDrawReady(t) &&
+        o("WAWebCustomerManagerUiQplGeometry").isWithinViewport(
+          t.getBoundingClientRect(),
+        )
+      );
+    }
+    ((l.customerManagerUiQplEpoch = u),
+      (l.applyCustomerManagerUiQplEntryEvents = c),
+      (l.hasReadyCustomerManagerUiQpl = d),
+      (l.mountCustomerManagerUiQpl = m),
+      (l.prepareCustomerManagerUiQplFrame = p),
+      (l.prepareCustomerManagerSearchFrame = _),
+      (l.completeCustomerManagerUiQplFrame = f),
+      (l.completeCustomerManagerUiQplCardFrame = g),
+      (l.blockCustomerManagerUiQplForDialog = h),
+      (l.forgetEndedCustomerManagerUiQpl = y));
   },
   98,
 );

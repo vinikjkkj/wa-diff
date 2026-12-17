@@ -2,6 +2,7 @@ __d(
   "WAWebHandleGroupNotificationV2",
   [
     "WALogger",
+    "WATimeUtils",
     "WAWap",
     "WAWebBackendApi",
     "WAWebBackendEventBus",
@@ -15,9 +16,11 @@ __d(
     "WAWebGroupAgentDeletedChat",
     "WAWebGroupAgentPrivacyNotice",
     "WAWebGroupAgentRemovalSystemMsgs",
+    "WAWebGroupDataEpoch",
     "WAWebGroupDatabaseJob",
     "WAWebGroupHistoryParticipantJob",
     "WAWebGroupQueryJob",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebGroupSystemMsg",
     "WAWebGroupType",
     "WAWebHandleGroupNotificationAction",
@@ -29,6 +32,7 @@ __d(
     "WAWebMessageQueueTimeout",
     "WAWebShouldTriggerQueryGroupInfo",
     "WAWebUpdateDbForGroupActionApi",
+    "WAWebUserUtils",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -189,66 +193,109 @@ __d(
           );
         },
       };
-      function l(e, n) {
-        return n.actionType ===
+      function l(n, a) {
+        return a.actionType ===
           o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
             .CREATE ||
-          n.actionType ===
+          a.actionType ===
             o("WAWebGroupType").GROUP_ACTIONS.GROUP_REACTION_SETTINGS
           ? null
           : {
               writeGroupInfoUpdates: async function () {
                 if (
-                  (n.actionType ===
+                  (a.actionType ===
                     o("WAWebHandleGroupNotificationConst")
                       .GROUP_NOTIFICATION_TAG.ADD ||
-                    n.actionType ===
+                    a.actionType ===
                       o("WAWebHandleGroupNotificationConst")
                         .GROUP_NOTIFICATION_TAG.REMOVE) &&
                   (await o(
                     "WAWebShouldTriggerQueryGroupInfo",
                   ).shouldTriggerQueryGroupInfo({
-                    groupWid: e.chatId,
-                    isLidAddressingMode: e.isLidAddressingMode,
+                    groupWid: n.chatId,
+                    isLidAddressingMode: n.isLidAddressingMode,
                   }))
                 ) {
-                  (await o(
-                    "WAWebGroupDatabaseJob",
-                  ).markGroupParticipantStaleJob(e.chatId),
-                    o(
-                      "WAWebEmailInviteGroupAddNotificationHandler",
-                    ).notifyEmailInviteAccepted(e.chatId, n));
+                  var r =
+                    a.actionType ===
+                      o("WAWebHandleGroupNotificationConst")
+                        .GROUP_NOTIFICATION_TAG.ADD &&
+                    a.participants.some(function (e) {
+                      var t = e.id;
+                      return o("WAWebUserUtils").isMeAccount(t);
+                    });
+                  r && o("WAWebGroupDataEpoch").beginGroupJoin(n.chatId);
+                  try {
+                    await o(
+                      "WAWebGroupDatabaseJob",
+                    ).markGroupParticipantStaleJob(n.chatId);
+                  } finally {
+                    r && o("WAWebGroupDataEpoch").endGroupJoin(n.chatId);
+                  }
+                  (o(
+                    "WAWebEmailInviteGroupAddNotificationHandler",
+                  ).notifyEmailInviteAccepted(n.chatId, a),
+                    a.actionType ===
+                      o("WAWebHandleGroupNotificationConst")
+                        .GROUP_NOTIFICATION_TAG.ADD &&
+                      o("WAWebGroupRootKeyEntryPoints").answerInviteLinkJoins({
+                        addReason: a.reason,
+                        groupWid: n.chatId,
+                        isOffline: e.offline != null,
+                        joinedAtMs: o("WATimeUtils").castUnixTimeToMillisTime(
+                          e.ts,
+                        ),
+                        joiners: a.participants.map(function (e) {
+                          var t = e.id;
+                          return t;
+                        }),
+                      }));
                   return;
                 }
                 (await o(
                   "WAWebUpdateDbForGroupActionApi",
-                ).updateDBForGroupAction(e, n, t),
+                ).updateDBForGroupAction(n, a, t),
                   o(
                     "WAWebEmailInviteGroupAddNotificationHandler",
-                  ).notifyEmailInviteAccepted(e.chatId, n));
-                var r = await o(
+                  ).notifyEmailInviteAccepted(n.chatId, a),
+                  a.actionType ===
+                    o("WAWebHandleGroupNotificationConst")
+                      .GROUP_NOTIFICATION_TAG.ADD &&
+                    o("WAWebGroupRootKeyEntryPoints").answerInviteLinkJoins({
+                      addReason: a.reason,
+                      groupWid: n.chatId,
+                      isOffline: e.offline != null,
+                      joinedAtMs: o("WATimeUtils").castUnixTimeToMillisTime(
+                        e.ts,
+                      ),
+                      joiners: a.participants.map(function (e) {
+                        var t = e.id;
+                        return t;
+                      }),
+                    }));
+                var i = await o(
                   "WAWebGroupHistoryParticipantJob",
-                ).enrichGroupActionWithStoredHistoryState(e.chatId, n);
+                ).enrichGroupActionWithStoredHistoryState(n.chatId, a);
                 o("WAWebBackendApi").frontendFireAndForget(
                   "updateModelForGroupAction",
-                  { groupMeta: e, groupAction: r },
+                  { groupMeta: n, groupAction: i },
                 );
               },
               writeSystemMessages: async function (i) {
-                var a = await R(e, n, i),
+                var e = await R(n, a, i),
                   l = await k({
-                    chatId: e.chatId,
+                    chatId: n.chatId,
                     shouldProcessOffline: t,
                     shouldSkip: function () {
                       return o(
                         "WAWebHandleGroupNotificationConst",
-                      ).shouldSkipGenMsg(e, n);
+                      ).shouldSkipGenMsg(n, a);
                     },
-                    systemMessages: a,
+                    systemMessages: e,
                   });
                 return (
                   l.inserted &&
-                    n.actionType ===
+                    a.actionType ===
                       o("WAWebHandleGroupNotificationConst")
                         .GROUP_NOTIFICATION_TAG.REMOVE &&
                     (r = !0),

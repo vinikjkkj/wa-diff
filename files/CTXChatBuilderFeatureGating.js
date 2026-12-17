@@ -87,10 +87,8 @@ __d(
         n === void 0 && (n = !1),
         t === r("AdsAPIObjectives").OUTCOME_LEADS
           ? n === !0 && e === r("AdCampaignDestination").MESSENGER
-          : o("AdsUEditorMessagingDestinationUtils").isCTM(
-              o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(
-                e,
-              ),
+          : o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(
+              e,
             )
       );
     }

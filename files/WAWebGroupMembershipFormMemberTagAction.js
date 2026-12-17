@@ -54,7 +54,7 @@ __d(
           } finally {
             await o(
               "WAWebGroupMembershipFormStoredRequests",
-            ).clearStoredGroupMembershipFormRequest(n);
+            ).clearStoredGroupMembershipFormRequest(n, { joined: !0 });
           }
         } catch (e) {
           o("WALogger")

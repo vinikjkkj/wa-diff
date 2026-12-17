@@ -6,7 +6,6 @@ __d(
     "WAWebAlbumMessageUtils",
     "WAWebBotDisplayNameOverride",
     "WAWebClock",
-    "WAWebContactGetters",
     "WAWebDropdown.react",
     "WAWebElevatedPushNamesFlag",
     "WAWebFbtCommon",
@@ -179,7 +178,7 @@ __d(
           return t == null ? void 0 : t.revokedLabel;
         case o("WAWebMsgType").MSG_TYPE.ALBUM:
           return t
-            ? S(
+            ? R(
                 r("compactMap")(t.associatedMessages, function (e) {
                   return o("WAWebFrontendMsgGetters").getAsAlbumAsset(
                     e.unsafe(),
@@ -232,7 +231,7 @@ __d(
     function C(e, t) {
       if (e != null) {
         var n = v({
-            contact: e.senderObj,
+            contact: S(e.senderObj),
             isElevatedPushNamesEnabled: t,
             sender: e.author,
           }),
@@ -283,17 +282,16 @@ __d(
           c = r("WAWebFbtCommon")("You");
         } else if (
           d != null ||
-          o("WAWebContactGetters").getName(t) ||
-          (o("WAWebContactGetters").getVerifiedName(t) &&
-            o("WAWebContactGetters").getVerifiedLevel(t) !== 0) ||
-          o("WAWebContactGetters").getIsSupportAccount(t)
+          t.name ||
+          (t.verifiedName && t.verifiedLevel !== 0) ||
+          t.isSupportAccount
         ) {
           var m;
           c =
             d != null
               ? d
-              : o("WAWebContactGetters").getIsSupportAccount(t)
-                ? o("WAWebFrontendContactGetters").getFormattedName(t)
+              : t.isSupportAccount
+                ? t.formattedName
                 : (m = t.name) != null
                   ? m
                   : t.verifiedName;
@@ -301,14 +299,11 @@ __d(
         else if (i) {
           var _,
             f,
-            g =
-              (_ = o("WAWebContactGetters").getNotifyName(t)) != null
-                ? _
-                : t.pushname,
+            g = (_ = t.notifyName) != null ? _ : t.pushname,
             h = p(g),
             y =
               (f = t.id) != null && f.isLid()
-                ? o("WAWebFrontendContactGetters").getUserDisplayNameForLid(t)
+                ? t.lidDisplayName
                 : o("WAWebWidFormat").widToFormattedUser(t.id);
           c = s._(/*BTDS*/ "", [
             s._param("pushname-label", h),
@@ -318,9 +313,9 @@ __d(
           var C;
           c =
             (C = t.id) != null && C.isLid()
-              ? o("WAWebFrontendContactGetters").getUserDisplayNameForLid(t)
+              ? t.lidDisplayName
               : o("WAWebWidFormat").widToFormattedUser(t.id);
-          var b = o("WAWebContactGetters").getNotifyName(t),
+          var b = t.notifyName,
             v = b != null && b !== "" ? b : t.pushname;
           c = c + " " + v;
         }
@@ -328,6 +323,11 @@ __d(
       return c;
     }
     function S(e) {
+      return e != null
+        ? o("WAWebFrontendContactGetters").getAuthorNameFields(e)
+        : null;
+    }
+    function R(e) {
       return r("WAWebFbtIntlList")(
         o("WAWebAlbumMessageUtils").getAlbumPhotoAndVideoCountText(
           e.map(function (e) {
@@ -338,14 +338,14 @@ __d(
         r("WAWebFbtIntlList").DELIMITERS.COMMA,
       ).toString();
     }
-    async function R(e) {
+    async function L(e) {
       var t = e[0],
         n = o("WAWebMsgGetters").getSender(t),
         r = o("WAWebFrontendMsgGetters").getSenderObj(t.unsafe());
       if (n != null) {
         var a = o("WAWebFrontendMsgGetters").getMaybeChat(t.unsafe()),
           i = o("WAWebElevatedPushNamesFlag").elevatedPushNamesEnabled(a),
-          l = v({ contact: r, isElevatedPushNamesEnabled: i, sender: n }),
+          l = v({ contact: S(r), isElevatedPushNamesEnabled: i, sender: n }),
           u = e.map(function (e) {
             return o("WAWebReactionsCollection").ReactionsCollection.find(e.id);
           }),
@@ -356,11 +356,11 @@ __d(
           o("WAWebFrontendMsgGetters").getAsAlbumAsset(e[0].unsafe())
         ) {
           var m = s._(/*BTDS*/ ""),
-            p = S(e),
+            p = R(e),
             _ = null;
           return (
-            d.numberOfSenderReactions > 0 && (_ = E(d.numberOfSenderReactions)),
-            L({
+            d.numberOfSenderReactions > 0 && (_ = k(d.numberOfSenderReactions)),
+            E({
               authorName: l,
               messageTypeString: m,
               messageTextLocal: p,
@@ -374,7 +374,7 @@ __d(
         }
       }
     }
-    function L(e) {
+    function E(e) {
       var t = e.authorName,
         n = e.hasReactionText,
         r = e.messageEditedText,
@@ -394,11 +394,11 @@ __d(
         s._param("has-reaction", n),
       ]);
     }
-    L.displayName = L.name + " [from " + i.id + "]";
-    function E(e) {
+    E.displayName = E.name + " [from " + i.id + "]";
+    function k(e) {
       return e === 1 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function k(e) {
+    function I(e) {
       var t = e.ack,
         n = e.ariaLabelMessageType,
         r = e.asRevoked,
@@ -416,33 +416,33 @@ __d(
         g = i && !r,
         h = null,
         y = null,
-        S = null;
+        R = null;
       if (g) {
-        var R = o("WAWebStatusUtils").getMessageStatusLabel(t);
-        y = R;
+        var L = o("WAWebStatusUtils").getMessageStatusLabel(t);
+        y = L;
       }
-      d === !0 && !r && (S = o("WAWebMessageMeta.react").getEditedLabel());
-      var k = v({
-        contact: u,
+      d === !0 && !r && (R = o("WAWebMessageMeta.react").getEditedLabel());
+      var I = v({
+        contact: S(u),
         hideYou: !!r,
         isElevatedPushNamesEnabled: a,
         sender: c,
       });
       return (
-        s && (h = E(s)),
-        L({
-          authorName: k,
+        s && (h = k(s)),
+        E({
+          authorName: I,
           messageTypeString: _,
           messageTextLocal: l,
           replyMsgSummary: p,
           time: f,
           messageStatusText: y,
-          messageEditedText: S,
+          messageEditedText: R,
           hasReactionText: h,
         })
       );
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       n === void 0 && (n = document);
       var r = n.createElement("div");
       return (
@@ -455,7 +455,7 @@ __d(
         r
       );
     }
-    function T(e, t) {
+    function D(e, t) {
       t === void 0 && (t = window.innerWidth);
       var n = 300,
         r = 90,
@@ -504,10 +504,10 @@ __d(
       (l.getMessageTextLabel = y),
       (l.getMessageTypeAriaLabel = b),
       (l.getAuthorName = v),
-      (l.getLegacyAlbumRowAriaLabel = R),
-      (l.getMessageAriaLabel = k),
-      (l.createVirtualAnchor = I),
-      (l.calculateReactionTrayPosition = T));
+      (l.getLegacyAlbumRowAriaLabel = L),
+      (l.getMessageAriaLabel = I),
+      (l.createVirtualAnchor = T),
+      (l.calculateReactionTrayPosition = D));
   },
   226,
 );

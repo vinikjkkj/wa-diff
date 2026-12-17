@@ -1,6 +1,10 @@
 __d(
   "WAWebGroupMembershipFormGemSupport",
-  ["WAWebGroupMembershipFormCryptoLanded", "WAWebGroupMembershipFormGating"],
+  [
+    "WAWebGroupMembershipFormCryptoLanded",
+    "WAWebGroupMembershipFormGating",
+    "WAWebGroupRootKeyGatingUtils",
+  ],
   function (t, n, r, o, a, i, l) {
     function e() {
       return s();
@@ -10,7 +14,7 @@ __d(
         o(
           "WAWebGroupMembershipFormCryptoLanded",
         ).isWebGroupMembershipFormCryptoLanded() &&
-        o("WAWebGroupMembershipFormGating").isGroupEncKeyEnabled() &&
+        o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() &&
         o("WAWebGroupMembershipFormGating").isGroupMembershipFormGemEnabled()
       );
     }
@@ -19,7 +23,7 @@ __d(
         o(
           "WAWebGroupMembershipFormCryptoLanded",
         ).isWebGroupMembershipFormCryptoLanded() &&
-        o("WAWebGroupMembershipFormGating").isGroupEncKeyEnabled()
+        o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
       );
     }
     ((l.canSubmitGroupMembershipFormAnswers = e),

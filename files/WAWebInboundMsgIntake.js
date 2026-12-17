@@ -23,6 +23,7 @@ __d(
     "WAWebIncomingMsgReceiptPlan",
     "WAWebMessageProcessPlaceholder",
     "WAWebMessageProcessRenderable",
+    "WAWebMessageQueuePath",
     "WAWebMessageReceiveFlow",
     "WAWebMsgProcessingApiUtils",
     "WAWebMsgProcessingDecryptApi",
@@ -116,25 +117,29 @@ __d(
       var t = e.input,
         n = e.sessionScope,
         r = [],
-        a = null,
-        i = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
-          t,
-          function (e, t) {
-            return m(e, t, r);
+        a = null;
+      o("WAWebMessageQueuePath").setMessageQueuePath(
+        t.msgInfo,
+        "persisted_intake",
+      );
+      var i = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
+        t,
+        function (e, t) {
+          return m(e, t, r);
+        },
+        n != null ? n : void 0,
+        {
+          deferSignalFlush: !0,
+          writePlaceholder: function (t) {
+            return (
+              (a = o(
+                "WAWebInboundMsgRowPlaceholder",
+              ).toInboundMsgRowPlaceholder(t)),
+              o("WAWebMessageProcessPlaceholder").wouldRenderPlaceholder(t)
+            );
           },
-          n != null ? n : void 0,
-          {
-            deferSignalFlush: !0,
-            writePlaceholder: function (t) {
-              return (
-                (a = o(
-                  "WAWebInboundMsgRowPlaceholder",
-                ).toInboundMsgRowPlaceholder(t)),
-                o("WAWebMessageProcessPlaceholder").wouldRenderPlaceholder(t)
-              );
-            },
-          },
-        );
+        },
+      );
       return { decryptResult: i, parts: r, placeholder: a };
     }
     function d(e, t) {

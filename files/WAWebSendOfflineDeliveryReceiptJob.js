@@ -38,15 +38,16 @@ __d(
       ).aggregateDeliveryReceipts(t);
       for (var i of a) {
         var l = i.isInDB,
-          u = i.receipt,
-          c = u.author,
-          d = u.enc,
-          m = u.externalId,
-          p = u.from,
-          _ = u.msgBotInfo,
-          f = u.msgInfo,
-          g = u.msgMeta,
-          h = p.isUser() || p.isNewsletter() ? null : c;
+          u = i.lookup,
+          c = i.receipt,
+          d = c.author,
+          m = c.enc,
+          p = c.externalId,
+          _ = c.from,
+          f = c.msgBotInfo,
+          g = c.msgInfo,
+          h = c.msgMeta,
+          y = _.isUser() || _.isNewsletter() ? null : d;
         l
           ? (o("WALogger").LOG(
               e ||
@@ -54,23 +55,24 @@ __d(
                   "[sendAggregateOfflineReceipts] dup msg in db: ",
                   "",
                 ])),
-              m,
+              p,
             ),
             o(
               "WAWebPostIncomingMessageDropMetric",
             ).postIncomingMessageDropDuplicateMessage({
-              msgMeta: g,
-              msgInfo: f,
-              msgBotInfo: _,
-              enc: d,
+              msgMeta: h,
+              msgInfo: g,
+              msgBotInfo: f,
+              enc: m,
+              duplicateLookup: u,
             }),
             r.push({
-              externalId: m,
-              from: p,
-              author: c,
+              externalId: p,
+              from: _,
+              author: d,
               receiptClass: o(
                 "WAWebDeliveryReceiptClassUtils",
-              ).getDeliveryReceiptClass(p, g),
+              ).getDeliveryReceiptClass(_, h),
             }))
           : (o("WALogger").LOG(
               s ||
@@ -78,27 +80,28 @@ __d(
                   "[sendAggregateOfflineReceipts] dup msg not in db: ",
                   "",
                 ])),
-              m,
+              p,
             ),
             o(
               "WAWebPostIncomingMessageDropMetric",
             ).postIncomingMessageDropOldCounter({
-              msgMeta: g,
-              msgInfo: f,
-              msgBotInfo: _,
-              enc: d,
+              msgMeta: h,
+              msgInfo: g,
+              msgBotInfo: f,
+              enc: m,
+              duplicateLookup: u,
             }),
             o("WAWebHandleMsgSendAck").sendNack(
-              m,
               p,
-              g.type,
-              h,
+              _,
+              h.type,
+              y,
               o("WAWebCreateNackFromStanza").NackReason.SignalErrorOldCounter,
               void 0,
-              g.isStatusStanza === !0 ? "status" : void 0,
+              h.isStatusStanza === !0 ? "status" : void 0,
             ),
             n("cr:22371") == null ||
-              n("cr:22371").noteWindowsOldCounterDiscard(u));
+              n("cr:22371").noteWindowsOldCounterDiscard(c));
       }
       return r;
     }

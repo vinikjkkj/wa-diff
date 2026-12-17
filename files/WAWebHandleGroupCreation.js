@@ -61,16 +61,18 @@ __d(
                   ])),
                 String(e),
               );
-            }),
-        await Promise.all([
-          o("WAWebGroupDatabaseJob").updateGroupMetadataTableJob([n]),
-          o("WAWebGroupParticipantsJob").updateParticipantsJob({
-            group: v,
-            participants: R,
-            isOffline: m,
-            groupInfo: n,
-          }),
-        ]),
+            }));
+      var E = [
+        o("WAWebGroupDatabaseJob").updateGroupMetadataTableJob([n]),
+        o("WAWebGroupParticipantsJob").updateParticipantsJob({
+          group: v,
+          participants: R,
+          isOffline: m,
+          groupInfo: n,
+        }),
+      ];
+      (await Promise.allSettled(E),
+        await Promise.all(E),
         o("WALogger")
           .LOG(
             u ||

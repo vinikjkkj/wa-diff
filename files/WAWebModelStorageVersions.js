@@ -672,6 +672,12 @@ __d(
     function fr() {
       return o("WAWebModelStorageUtils").getStorage().versions.version(222);
     }
+    function gr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(223);
+    }
+    function hr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(224);
+    }
     ((l.pendingMutationsCreateTable = s),
       (l.collectionVersionCreateTable = u),
       (l.syncActionsCreateTable = c),
@@ -894,7 +900,9 @@ __d(
       (l.groupMembershipFormRequestCreateTable = mr),
       (l.commentAddProtocolMessageKeyIndex = pr),
       (l.groupMembershipFormMemberAnswersCreateTable = _r),
-      (l.newsletterAdminProfileCreateTable = fr));
+      (l.newsletterAdminProfileCreateTable = fr),
+      (l.groupRootKeyCreateTable = gr),
+      (l.groupRootKeyStateCreateTable = hr));
   },
   98,
 );

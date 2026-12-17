@@ -1,6 +1,7 @@
 __d(
   "WAWebMsgBridgeApi",
   [
+    "JSResourceForInteraction",
     "WALogger",
     "WATimeUtils",
     "WAWebAck",
@@ -39,7 +40,10 @@ __d(
     var e = ["msgKey"],
       s,
       u,
-      c = {
+      c = r("JSResourceForInteraction")(
+        "WAWebSendGroupRootKeyProtocolMsgAction",
+      ).__setRef("WAWebMsgBridgeApi"),
+      d = {
         processMultipleMessages: function (t) {
           var e = t.chatId,
             n = t.chatMsgsCollection,
@@ -59,7 +63,7 @@ __d(
         addInitialBotTypingIndicatorToChat: function (t) {
           var e = t.chatId,
             n = t.msgKey;
-          return d(e, n);
+          return m(e, n);
         },
         msgCollectionTrigger: function (t) {
           var e = t.name;
@@ -382,8 +386,16 @@ __d(
             r = o("WAWebMsgCollection").MsgCollection.get(e);
           r != null && (r.rcat = n);
         },
+        sendTransientGroupRootKeyMsg: async function (t) {
+          var e = await c.load();
+          return e.sendTransientGroupRootKeyMsg(t);
+        },
+        resendTransientGroupRootKeyMsg: async function (t) {
+          var e = await c.load();
+          return e.resendTransientGroupRootKeyMsg(t);
+        },
       };
-    async function d(e, t) {
+    async function m(e, t) {
       var n = o("WAWebChatCollection").ChatCollection.get(e);
       if (
         !(
@@ -426,7 +438,7 @@ __d(
         );
       }
     }
-    l.MsgBridgeApi = c;
+    l.MsgBridgeApi = d;
   },
   98,
 );

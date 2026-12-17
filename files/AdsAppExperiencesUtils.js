@@ -5,6 +5,7 @@ __d(
     "AdsAPIObjectives",
     "AdsAppExperiencesLoggerUtils",
     "AdsBuyingTypes",
+    "AdsDynamicAdsUtils",
     "AdsNonEcommDlpLandingPagePreviewGating",
     "AdsRegulatedCategory",
     "AdsSensitiveVerticalUtils",
@@ -29,8 +30,14 @@ __d(
     function s(e) {
       return e != null && e !== r("AdsBuyingTypes").AUCTION;
     }
-    function u(t, n, r, o, a) {
-      return !(s(n) || e(t) || o === !1 || a === !1);
+    function u(t, n, o, a, i, l) {
+      return !(
+        (l && r("justknobx")._("5038")) ||
+        s(n) ||
+        e(t) ||
+        a === !1 ||
+        i === !1
+      );
     }
     function c(e) {
       var t,
@@ -302,6 +309,7 @@ __d(
         e != null ? o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) : !1,
         null,
         null,
+        e != null && o("AdsDynamicAdsUtils").isDynamicAd(e),
       );
       return (
         n != null &&

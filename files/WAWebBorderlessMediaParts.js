@@ -43,19 +43,17 @@ __d(
     }
     function _(e) {
       var t = e.durationStr,
-        n = e.hasHdChild,
-        r = e.mediaKind,
-        o = e.mediaStage,
-        a = e.mediaTransfer,
-        i = e.previewUrl;
-      if (i == null) return "media_no_preview";
-      if (n) return "media_hd_pair";
-      var l = r === "video" ? f(t, o) : null;
-      return l != null
-        ? l
-        : r !== "photo" && L.includes(o)
+        n = e.mediaKind,
+        r = e.mediaStage,
+        o = e.mediaTransfer,
+        a = e.previewUrl;
+      if (a == null) return "media_no_preview";
+      var i = n === "video" ? f(t, r) : null;
+      return i != null
+        ? i
+        : n !== "photo" && L.includes(r)
           ? "media_not_downloaded"
-          : a == null && !E.includes(o)
+          : o == null && !E.includes(r)
             ? "media_not_ready"
             : null;
     }

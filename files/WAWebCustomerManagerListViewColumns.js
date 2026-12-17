@@ -18,6 +18,8 @@ __d(
     "WAWebFrontendContactGetters",
     "WAWebL10N",
     "WAWebNoop",
+    "WAWebUim",
+    "WAWebUimUie.react",
     "WAWebUsernameGatingUtils",
     "WDSBaseCheckbox.react",
     "WDSFocusStateStyles",
@@ -25,6 +27,7 @@ __d(
     "WDSIconIcArrowUpward.react",
     "WDSIconIcDragHandle.react",
     "WDSText.react",
+    "intlNumUtils",
     "react",
     "stylex",
     "useMergeRefs",
@@ -184,8 +187,8 @@ __d(
           g(
             s._(/*BTDS*/ "", [
               s._param("column name", t),
-              s._param("position", e + 1),
-              s._param("total", n.length),
+              s._param("position", r("intlNumUtils").formatNumber(e + 1)),
+              s._param("total", r("intlNumUtils").formatNumber(n.length)),
             ]),
           ));
       }
@@ -223,7 +226,11 @@ __d(
             ? (b(u < 0), !0)
             : (l != null &&
                 (l(e, n[u]),
-                g(s._(/*BTDS*/ "", [s._param("position", u + 1)]))),
+                g(
+                  s._(/*BTDS*/ "", [
+                    s._param("position", r("intlNumUtils").formatNumber(u + 1)),
+                  ]),
+                )),
               !0)
         );
       }
@@ -237,7 +244,10 @@ __d(
       function R() {
         c && C(n.indexOf(e));
       }
-      function L(t) {
+      function L(e) {
+        e === o("WAWebUim").DismissReason.UIM_INTERACTION && R();
+      }
+      function E(t) {
         if (!a) return !1;
         var r = n.indexOf(e);
         return r === -1
@@ -248,7 +258,12 @@ __d(
               ? (t.preventDefault(), h(r), !0)
               : !1;
       }
-      return { handleReorderBlur: R, handleReorderKeyDown: L };
+      return {
+        handleReorderBlur: R,
+        handleReorderDismiss: L,
+        handleReorderKeyDown: E,
+        isGrabbed: c,
+      };
     }
     function S(e) {
       var t = e.revealed;
@@ -328,13 +343,15 @@ __d(
         D = I.setHeaderRef,
         x = v(n, L, u, k, l, i),
         $ = x.handleReorderBlur,
-        P = x.handleReorderKeyDown,
-        N = d != null && d.key === n ? d.direction : null;
-      function M() {
+        P = x.handleReorderDismiss,
+        N = x.handleReorderKeyDown,
+        M = x.isGrabbed,
+        w = d != null && d.key === n ? d.direction : null;
+      function A() {
         s == null || s(n);
       }
-      function w(e) {
-        P(e) ||
+      function F(e) {
+        N(e) ||
           (s != null &&
             (e.key === "Enter" || e.key === " ") &&
             (e.preventDefault(), s(n)));
@@ -362,7 +379,7 @@ __d(
                 _ && g.dragging,
               ),
               {
-                "aria-label": s != null ? String(E(a, N)) : L,
+                "aria-label": s != null ? String(E(a, w)) : L,
                 role: "button",
                 tabIndex: 0,
                 "aria-roledescription": k ? String(C()) : void 0,
@@ -370,9 +387,17 @@ __d(
               b != null ? b : {},
               {
                 onBlur: $,
-                onClick: s != null ? M : void 0,
-                onKeyDown: w,
+                onClick: s != null ? A : void 0,
+                onKeyDown: F,
                 children: [
+                  M &&
+                    c.jsx(o("WAWebUimUie.react").UIE, {
+                      displayName: "CustomerManagerColumnKeyboardReorder",
+                      escapable: !0,
+                      requestDismiss: P,
+                      requestRecentFocusOnUnmount: !1,
+                      children: c.jsx("span", { hidden: !0 }),
+                    }),
                   k && c.jsx(S, { revealed: T }),
                   c.jsx(r("WDSText.react"), {
                     maxLines: 1,
@@ -380,7 +405,7 @@ __d(
                     colorName: "contentDeemphasized",
                     children: a,
                   }),
-                  s != null && c.jsx(R, { direction: N }),
+                  s != null && c.jsx(R, { direction: w }),
                 ],
               },
             ),
@@ -610,8 +635,8 @@ __d(
           return {
             cell: B(e),
             key: t,
-            renderHeader: e.type === "NOTES" ? I(n, t, a, p, _) : f(n, t),
-            sortable: e.type !== "NOTES",
+            renderHeader: f(n, t),
+            sortable: !0,
             width: o("WAWebCustomerManagerListViewColumnWidths")
               .customFieldColumnWidth,
           };

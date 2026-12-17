@@ -37,8 +37,9 @@ __d(
             "WAWebSmbAppointmentSyncStateStore",
           ).getSmbAppointmentSyncState(),
           t = e.latestAppointmentUpdateTimeSec,
-          n = t == null ? null : Math.max(0, t - _),
-          a = await g(n, null, {
+          n = e.participantsRead,
+          a = t == null || n !== !0 ? null : Math.max(0, t - _),
+          i = await g(a, null, {
             latestApplied: t,
             earliestSkipped: null,
             skippedWithoutTime: !1,
@@ -46,11 +47,11 @@ __d(
         return (
           await o(
             "WAWebSmbAppointmentSyncStateStore",
-          ).saveSmbAppointmentsFetched(h(a), Date.now()),
+          ).saveSmbAppointmentsFetched(h(i), Date.now()),
           m.Fetched
         );
       } catch (e) {
-        var i =
+        var l =
           e instanceof o("WAWebGraphQLServerError").GraphQLServerError
             ? o("WAWebGraphQLServerError").formatGraphQLServerError(e)
             : "";
@@ -62,7 +63,7 @@ __d(
                   "fetchSmbAppointments failed ",
                   "",
                 ])),
-              i,
+              l,
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("smb-appointments-fetch-failed"),
@@ -155,28 +156,63 @@ __d(
     }
     function b(e) {
       var t,
-        n = v(e);
+        n = S(e);
       if (n == null) return null;
       var r = e.booked_by,
-        a = e.customer_lid;
+        a = e.capacity,
+        i = e.customer_lid,
+        l = e.participants,
+        s = e.version;
       return babelHelpers.extends(
         {},
         n,
         {
           customerLid:
-            a == null
+            i == null
               ? void 0
-              : (t = o("WAJids").validateLidUserJid(a)) != null
+              : (t = o("WAJids").validateLidUserJid(i)) != null
                 ? t
                 : void 0,
           bookedBy: r == null ? void 0 : r,
         },
-        S(e.service),
-        R(e),
+        R(e.service),
         L(e),
+        E(e),
+        {
+          capacity: a != null ? a : void 0,
+          version: s != null ? s : void 0,
+          participants: v(l),
+        },
       );
     }
     function v(e) {
+      return e.flatMap(function (e) {
+        var t,
+          n = e.booking_form_answers_json,
+          r = e.customer_lid,
+          a = e.customer_note,
+          i = e.id;
+        if (i == null || e.status == null) return [];
+        var l = e.status;
+        return l === "DECLINED"
+          ? [{ participantId: i, status: l }]
+          : [
+              {
+                participantId: i,
+                status: l,
+                customerLid:
+                  r == null
+                    ? void 0
+                    : (t = o("WAJids").validateLidUserJid(r)) != null
+                      ? t
+                      : void 0,
+                customerNote: a != null ? a : void 0,
+                bookingFormAnswersJson: n != null ? n : void 0,
+              },
+            ];
+      });
+    }
+    function S(e) {
       var t = e.end,
         n = e.id,
         r = e.kind,
@@ -202,7 +238,7 @@ __d(
             timezoneId: i,
           };
     }
-    function S(e) {
+    function R(e) {
       if (e == null) return {};
       var t = e.color,
         n = e.id,
@@ -213,7 +249,7 @@ __d(
         serviceColor: t == null ? void 0 : t,
       };
     }
-    function R(e) {
+    function L(e) {
       var t = e.custom_location_text,
         n = e.location,
         r = e.location_type;
@@ -223,7 +259,7 @@ __d(
         customLocationText: t != null ? t : void 0,
       };
     }
-    function L(e) {
+    function E(e) {
       var t = e.booking_form_answers_json,
         n = e.business_note,
         r = e.customer_note,

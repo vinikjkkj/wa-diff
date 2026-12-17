@@ -201,7 +201,15 @@ __d(
         a != null ? a : o("WAWebSessionScope").SessionScope.DEFAULT,
       );
     }
-    async function k(e) {
+    async function k(e, t) {
+      var n = o("WAWebCryptoLibraryDbCallbacksApi").selectLoadSession(
+          o("WAWebCryptoLibraryDbCallbacksApi").getCryptoDbCallbacks(),
+          t,
+        ),
+        r = await n(o("WAJids").unsafeCoerceToDeviceJid(e.toJid()));
+      return (r == null ? void 0 : r.initialExchangeInfo) != null;
+    }
+    async function I(e) {
       o("WAWebApiContact").checkPnToLidMapping(
         [e],
         o("WAWebApiContact").CheckPnToLidMappingCaller
@@ -229,7 +237,7 @@ __d(
       );
       await Promise.all(n);
     }
-    async function I(e, t) {
+    async function T(e, t) {
       o("WAWebApiContact").checkPnToLidMapping(
         [e],
         o("WAWebApiContact").CheckPnToLidMappingCaller
@@ -256,13 +264,13 @@ __d(
           }),
         ));
     }
-    function T(e, t) {
+    function D(e, t) {
       var n = o("WAWebSignalCommonUtils").createSignalAddress(e, t).toString();
       return o("WAWebSignalProtocolStore")
         .getPersistSignalProtocolStore()
         .maybeCleanUpUnconvertedSession(n);
     }
-    async function D(e, t) {
+    async function x(e, t) {
       var n = o("WAWebCryptoLibraryDbCallbacksApi").getCryptoDbCallbacks(),
         a = o("WAJids").unsafeCoerceToDeviceJid(e.toJid()),
         i = await r("WAWebCryptoLibraryUtilsApi").getSessionAliceBaseKey(
@@ -271,14 +279,14 @@ __d(
         );
       return i.success === !0 ? i.value : null;
     }
-    async function x(e, t, n, r) {
+    async function $(e, t, n, r) {
       o("WAWebApiContact").checkPnToLidMapping(
         [e],
         o("WAWebApiContact").CheckPnToLidMappingCaller
           .WAWEB_SIGNAL_SESSION_SAVE_SESSION_BASE_KEY,
       );
       var a = o("WAWebSignalCommonUtils").createSignalAddress(e, n),
-        i = await D(e, n);
+        i = await x(e, n);
       i
         ? await o("WAWebSignalStoreApi").waSignalStore.saveBaseKey(
             a.toString(),
@@ -295,7 +303,7 @@ __d(
             t,
           );
     }
-    async function $(e, t, n, r) {
+    async function P(e, t, n, r) {
       o("WAWebApiContact").checkPnToLidMapping(
         [e],
         o("WAWebApiContact").CheckPnToLidMappingCaller
@@ -303,7 +311,7 @@ __d(
       );
       var a = o("WAWebSignalCommonUtils").createSignalAddress(e, n),
         i = await Promise.all([
-          D(e, n),
+          x(e, n),
           o("WAWebSignalStoreApi").waSignalStore.loadBaseKey(
             a.toString(),
             t,
@@ -352,7 +360,7 @@ __d(
           ),
           !1);
     }
-    async function P(e, t, n) {
+    async function N(e, t, n) {
       var r = o("WAWebSignalCommonUtils").createSignalAddress(e, n),
         a = await o("WAWebSignalStoreApi").waSignalStore.loadBaseKey(
           r.toString(),
@@ -360,47 +368,47 @@ __d(
         );
       return a != null;
     }
-    var N = new Map();
-    async function M(e, t, n) {
+    var M = new Map();
+    async function w(e, t, n) {
       var r,
         a = o("WAWebWidFactory").createWid(t),
-        i = F(a, e);
-      N.set(i, ((r = N.get(i)) != null ? r : 0) + 1);
+        i = O(a, e);
+      M.set(i, ((r = M.get(i)) != null ? r : 0) + 1);
       try {
         return await o(
           "WAWebCryptoLibrarySessionApi",
         ).createGroupSenderSignalSession(a, e, n);
       } finally {
-        A(i);
+        F(i);
       }
     }
-    function w(e, t) {
-      return N.has(F(e, t));
+    function A(e, t) {
+      return M.has(O(e, t));
     }
-    function A(e) {
+    function F(e) {
       var t,
-        n = (t = N.get(e)) != null ? t : 0;
-      n > 1 ? N.set(e, n - 1) : N.delete(e);
+        n = (t = M.get(e)) != null ? t : 0;
+      n > 1 ? M.set(e, n - 1) : M.delete(e);
     }
-    function F(e, t) {
+    function O(e, t) {
       return e.toString({ legacy: !0 }) + "::" + t.toString();
     }
-    async function O(e, t) {
+    async function B(e, t) {
       return o("WAWebCryptoLibrary").getGroupSenderKeyInfo(e, t);
     }
-    function B(e, t) {
+    function W(e, t) {
       return o("WAWebABProps").getABPropConfigValue(
         "web_sender_key_rotation_fix_enabled",
       )
-        ? W(e, t)
-        : o("WAWebSignalStoreApi").waSignalStore.removeSenderKey(q(e, t));
-    }
-    function W(e, t) {
-      return o("WAWebSignalProtocolStore")
-        .getPersistSignalProtocolStore()
-        .removeOwnSenderKey(q(e, t));
+        ? q(e, t)
+        : o("WAWebSignalStoreApi").waSignalStore.removeSenderKey(U(e, t));
     }
     function q(e, t) {
+      return o("WAWebSignalProtocolStore")
+        .getPersistSignalProtocolStore()
+        .removeOwnSenderKey(U(e, t));
+    }
+    function U(e, t) {
       o("WAWebApiContact").checkPnToLidMapping(
         [t],
         o("WAWebApiContact").CheckPnToLidMappingCaller
@@ -409,7 +417,7 @@ __d(
       var n = o("WAWebSignalCommonUtils").createSignalAddress(t);
       return e.toString({ legacy: !0 }) + "::" + n.toString();
     }
-    function U(e) {
+    function V(e) {
       o("WAWebApiContact").checkPnToLidMapping(
         [e],
         o("WAWebApiContact").CheckPnToLidMappingCaller
@@ -425,18 +433,19 @@ __d(
       (l.hasSignalSessions = R),
       (l.getRemoteRegId = L),
       (l.hasPendingPreKeySession = E),
-      (l.deleteRemoteInfo = k),
-      (l.deleteRemoteSession = I),
-      (l.maybeDeleteUnconvertedSession = T),
-      (l.saveSessionBaseKey = x),
-      (l.hasSameBaseKey = $),
-      (l.hasSavedBaseKey = P),
-      (l.createGroupSignalSession = M),
-      (l.isGroupSenderKeyInstallPending = w),
-      (l.getGroupSenderKeyInfo = O),
-      (l.deleteGroupSenderKeyInfo = B),
-      (l.deleteOwnSenderKey = W),
-      (l.deleteDeviceSenderKey = U));
+      (l.hasUnacknowledgedPreKey = k),
+      (l.deleteRemoteInfo = I),
+      (l.deleteRemoteSession = T),
+      (l.maybeDeleteUnconvertedSession = D),
+      (l.saveSessionBaseKey = $),
+      (l.hasSameBaseKey = P),
+      (l.hasSavedBaseKey = N),
+      (l.createGroupSignalSession = w),
+      (l.isGroupSenderKeyInstallPending = A),
+      (l.getGroupSenderKeyInfo = B),
+      (l.deleteGroupSenderKeyInfo = W),
+      (l.deleteOwnSenderKey = q),
+      (l.deleteDeviceSenderKey = V));
   },
   98,
 );

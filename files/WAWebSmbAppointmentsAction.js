@@ -66,13 +66,29 @@ __d(
         y(e) &&
           (n != null &&
             (o("WAWebSmbAppointmentCollection").SmbAppointmentCollection.set(
-              n.map(b),
+              n.map(function (e) {
+                return b(
+                  e,
+                  o(
+                    "WAWebSmbAppointmentCollection",
+                  ).SmbAppointmentCollection.get(e.appointmentId),
+                );
+              }),
             ),
             o("WAWebSmbAppointmentCollection").SmbAppointmentCollection.sort()),
           r != null &&
             (o(
               "WAWebSmbAppointmentCollection",
-            ).SmbAppointmentRequestCollection.set(r.map(b)),
+            ).SmbAppointmentRequestCollection.set(
+              r.map(function (e) {
+                return b(
+                  e,
+                  o(
+                    "WAWebSmbAppointmentCollection",
+                  ).SmbAppointmentRequestCollection.get(e.appointmentId),
+                );
+              }),
+            ),
             o(
               "WAWebSmbAppointmentCollection",
             ).SmbAppointmentRequestCollection.sort())),
@@ -131,7 +147,7 @@ __d(
         r = t.startSec;
       return e.startTimeSec < n && (e.endTimeSec > r || e.startTimeSec === r);
     }
-    function b(e) {
+    function b(e, t) {
       return {
         id: e.appointmentId,
         kind: e.kind,
@@ -140,21 +156,32 @@ __d(
         endTimeSec: e.endTimeSec,
         updateTimeSec: e.updateTimeSec,
         timezoneId: e.timezoneId,
-        customerLid: v(e.customerLid),
-        serviceId: v(e.serviceId),
-        serviceTitle: v(e.serviceTitle),
-        serviceColor: v(e.serviceColor),
-        locationType: v(e.locationType),
-        location: v(e.location),
-        customLocationText: v(e.customLocationText),
-        bookedBy: v(e.bookedBy),
-        title: v(e.title),
-        businessNote: v(e.businessNote),
-        customerNote: v(e.customerNote),
-        bookingFormAnswersJson: v(e.bookingFormAnswersJson),
+        customerLid: S(e.customerLid),
+        serviceId: S(e.serviceId),
+        serviceTitle: S(e.serviceTitle),
+        serviceColor: S(e.serviceColor),
+        locationType: S(e.locationType),
+        location: S(e.location),
+        customLocationText: S(e.customLocationText),
+        bookedBy: S(e.bookedBy),
+        title: S(e.title),
+        businessNote: S(e.businessNote),
+        customerNote: S(e.customerNote),
+        bookingFormAnswersJson: S(e.bookingFormAnswersJson),
+        capacity: S(e.capacity),
+        version: S(e.version),
+        participants: v(e, t),
       };
     }
-    function v(e) {
+    function v(e, t) {
+      return t != null &&
+        e.version != null &&
+        e.version === t.version &&
+        e.updateTimeSec === t.updateTimeSec
+        ? t.participants
+        : S(e.participants);
+    }
+    function S(e) {
       return e != null ? e : null;
     }
     ((l.loadSmbAppointments = d),

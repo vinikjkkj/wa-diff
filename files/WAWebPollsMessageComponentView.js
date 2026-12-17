@@ -4,11 +4,14 @@ __d(
     "fbt",
     "WALogger",
     "WAWebBizSuspiciousLabel.react",
+    "WAWebBotProfileGetters",
     "WAWebCastToPollCreationMsg",
     "WAWebClock",
+    "WAWebContactGetters",
     "WAWebDrawerManager",
     "WAWebFlex.react",
     "WAWebFrontendMsgGetters",
+    "WAWebGroupAgentAuthorName",
     "WAWebKeyboardTabUtils",
     "WAWebMessageBubbleActions.react",
     "WAWebMessageBubbleHiddenText.react",
@@ -33,8 +36,10 @@ __d(
     "WDSPaddings.stylex",
     "react",
     "stylex",
+    "useWAWebContactValues",
     "useWAWebIsChatAcp2Restricted",
     "useWAWebMsgValues",
+    "useWAWebOptionalBotProfileValues",
     "useWAWebPollEndTime",
     "useWAWebUIM",
   ],
@@ -42,17 +47,18 @@ __d(
     var e,
       u = ["msgKey"],
       c = ["msgKey"],
-      d,
+      d = ["groupAgentProduct", "groupAgentProfileName", "groupAgentPushname"],
       m,
-      p = m || (m = o("react")),
-      _ = m,
-      f = _.useCallback,
-      g = _.useMemo,
-      h = {
+      p,
+      _ = p || (p = o("react")),
+      f = p,
+      g = f.useCallback,
+      h = f.useMemo,
+      y = {
         paddingInlineStart14: { paddingInlineStart: "x1onr9mi", $$css: !0 },
       },
-      y = 500,
-      C = {
+      C = 500,
+      b = {
         invalidPollWarning: {
           alignItems: "x6s0dn4",
           borderStartStartRadius: "xbrszos",
@@ -86,7 +92,7 @@ __d(
         spanText: { fontSize: "x1pg5gke", lineHeight: "x1d3mw78", $$css: !0 },
         warningIcon: { color: "x1kt8ij1", $$css: !0 },
       };
-    function b(e) {
+    function v(e) {
       var t,
         n,
         a = e.msgKey,
@@ -108,45 +114,45 @@ __d(
         ),
         d = c[0],
         m = c[1],
-        _ = c[2],
+        p = c[2],
         f = c[3],
-        h = c[4],
+        g = c[4],
         y = c[5],
         C = c[6],
         b = o("useWAWebPollEndTime").useWAWebPollEndTime(a),
         v = b.isPollEnded,
-        R = b.pollEndTime,
-        L = o("WAWebFrontendMsgGetters").getMaybeChatByMsgKey(a, _),
+        S = b.pollEndTime,
+        L = o("WAWebFrontendMsgGetters").getMaybeChatByMsgKey(a, p),
         E = r("useWAWebIsChatAcp2Restricted")(L == null ? void 0 : L.id),
         k = v || E,
         I = r("useWAWebUIM")(),
-        D = g(
+        T = h(
           function () {
             return o("WAWebPollOptionsRenderUtils").getVotedForOptions(s);
           },
           [s],
         ),
-        x =
-          !_ ||
+        D =
+          !p ||
           (L != null &&
             o(
               "WAWebNewsletterExtendedGatingUtils",
             ).isNewsletterPollsVotersEnabledForChat(L)),
-        $ = function (t) {
+        x = function (t) {
           o("WAWebPollOptionsRenderUtils").toggleOption({
             optionLocalId: t,
-            votedForOptions: D,
+            votedForOptions: T,
             selectableOptionsCount: N,
             msgKey: a,
           });
         },
         P = function () {
-          var e = T(a);
+          var e = $(a);
           e != null &&
             (o("WAWebDrawerManager").DrawerManager.closeDrawerRight(),
             self.setTimeout(function () {
               o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-                p.jsx(
+                _.jsx(
                   r("WAWebPollsDetailsFlow"),
                   { msg: e, associatedMessages: l },
                   a.toString(),
@@ -162,32 +168,32 @@ __d(
         },
         N =
           m == null || m === 0
-            ? (t = h == null ? void 0 : h.length) != null
+            ? (t = g == null ? void 0 : g.length) != null
               ? t
               : 0
             : m;
-      return p.jsx(
-        S,
+      return _.jsx(
+        R,
         babelHelpers.extends({}, i, {
           msgKey: a,
-          onOptionToggle: k ? r("WAWebNoop") : $,
+          onOptionToggle: k ? r("WAWebNoop") : x,
           onViewVotesAction: P,
           isPollInvalid: d,
           isPollEnded: v,
-          pollEndTime: R,
+          pollEndTime: S,
           pollHideVoterNames: f === !0,
           pollSelectableOptionsCount:
             y !== o("WAWebPollCreationUtils").PollType.QUIZ || !C ? m : null,
-          votedForOptions: D,
-          showViewVotesButton: x,
+          votedForOptions: T,
+          showViewVotesButton: D,
           selectableOptionsCount: N,
           testid: "poll-bubble",
           readonly: k,
         }),
       );
     }
-    b.displayName = b.name + " [from " + i.id + "]";
-    function v(e) {
+    v.displayName = v.name + " [from " + i.id + "]";
+    function S(e) {
       var t,
         n = e.msgKey,
         a = babelHelpers.objectWithoutPropertiesLoose(e, c),
@@ -197,8 +203,8 @@ __d(
           [o("WAWebMsgGetters").getPollVotesSnapshot],
         ),
         l = i[0];
-      return p.jsx(
-        S,
+      return _.jsx(
+        R,
         babelHelpers.extends({}, a, {
           msgKey: n,
           onOptionToggle: r("WAWebNoop"),
@@ -217,101 +223,119 @@ __d(
         }),
       );
     }
-    v.displayName = v.name + " [from " + i.id + "]";
-    function S(e) {
+    S.displayName = S.name + " [from " + i.id + "]";
+    function R(e) {
       var t,
-        n = e.associatedMessages,
-        a = e.displayAuthor,
-        i = e.displayType,
-        l = e.isPollEnded,
-        u = e.isPollInvalid,
-        c = e.msgKey,
-        m = e.onOptionToggle,
-        _ = e.onViewVotesAction,
-        b = e.optionsToResults,
-        v = e.pollEndTime,
-        S = e.pollHideVoterNames,
-        R = e.pollSelectableOptionsCount,
-        L = e.quotedMsg,
-        E = e.readonly,
-        k = e.selectableOptionsCount,
-        D = e.showViewVotesButton,
-        x = e.testid,
-        $ = e.trusted,
-        P = e.votedForOptions,
-        N = o("useWAWebMsgValues").useMsgValues(c, [
-          (t = o("WAWebMsgGetters")).getPollName,
-          t.getT,
-          t.getIsSentByMe,
-          t.getForwardedNewsletterMessageInfo,
-          t.getPollCorrectOptionIndex,
-          t.getPollType,
-          t.getCtwaContext,
-          t.getIsDynamicReplyButtonsMsg,
+        n,
+        a = e.associatedMessages,
+        i = e.displayAuthor,
+        l = e.displayType,
+        u = e.isPollEnded,
+        c = e.isPollInvalid,
+        d = e.msgKey,
+        p = e.onOptionToggle,
+        f = e.onViewVotesAction,
+        v = e.optionsToResults,
+        S = e.pollEndTime,
+        R = e.pollHideVoterNames,
+        L = e.pollSelectableOptionsCount,
+        E = e.quotedMsg,
+        k = e.readonly,
+        I = e.selectableOptionsCount,
+        P = e.showViewVotesButton,
+        N = e.testid,
+        M = e.trusted,
+        w = e.votedForOptions,
+        A = o("useWAWebMsgValues").useMsgValues(d, [
+          (n = o("WAWebMsgGetters")).getPollName,
+          n.getT,
+          n.getIsSentByMe,
+          n.getForwardedNewsletterMessageInfo,
+          n.getPollCorrectOptionIndex,
+          n.getPollType,
+          n.getCtwaContext,
+          n.getIsDynamicReplyButtonsMsg,
           o("WAWebFrontendMsgGetters").getSenderObj,
-          t.getSender,
-          t.getIsPSA,
-          t.getNotifyName,
-          t.getIsNewsletterMsg,
+          n.getSender,
+          n.getIsPSA,
+          n.getNotifyName,
+          n.getIsNewsletterMsg,
         ]),
-        M = N[0],
-        w = N[1],
-        A = N[2],
-        F = N[3],
-        O = N[4],
-        B = N[5],
-        W = N[6],
-        q = N[7],
-        U = N[8],
-        V = N[9],
-        H = N[10],
-        G = N[11],
-        z = N[12],
-        j =
-          B === o("WAWebPollCreationUtils").PollType.QUIZ
+        F = A[0],
+        O = A[1],
+        B = A[2],
+        W = A[3],
+        q = A[4],
+        U = A[5],
+        V = A[6],
+        H = A[7],
+        G = A[8],
+        z = A[9],
+        j = A[10],
+        K = A[11],
+        Q = A[12],
+        X = D(z),
+        Y = o("useWAWebOptionalBotProfileValues").useOptionalBotProfileValues(
+          X,
+          [
+            o("WAWebBotProfileGetters").getProduct,
+            o("WAWebBotProfileGetters").getName,
+          ],
+        ),
+        J = Y[0],
+        Z = Y[1],
+        ee =
+          (t = o("useWAWebContactValues").useOptionalContactValues(X, [
+            o("WAWebContactGetters").getPushname,
+          ])) != null
+            ? t
+            : [null],
+        te = ee[0],
+        ne =
+          U === o("WAWebPollCreationUtils").PollType.QUIZ
             ? s._(/*BTDS*/ "")
             : s._(/*BTDS*/ ""),
-        K = g(
+        re = h(
           function () {
-            return b.values().every(function (e) {
+            return v.values().every(function (e) {
               return e.count === 0;
             });
           },
-          [b],
+          [v],
         ),
-        Q = (M != null ? M : "").slice(0, y),
-        X = g(
+        oe = (F != null ? F : "").slice(0, C),
+        ae = h(
           function () {
-            return o("WAWebPollsUseResults").getOptionWithCount(b);
+            return o("WAWebPollsUseResults").getOptionWithCount(v);
           },
-          [b],
+          [v],
         ),
-        Y = g(
+        ie = h(
           function () {
             return {
-              trusted: $,
-              isPollEnded: l,
-              isPollInvalid: u,
-              onDetailImageClick: _,
-              readonly: E,
-              associatedMessages: n,
-              correctOptionIndex: O,
+              trusted: M,
+              isPollEnded: u,
+              isPollInvalid: c,
+              onDetailImageClick: f,
+              readonly: k,
+              associatedMessages: a,
+              correctOptionIndex: q,
             };
           },
-          [$, l, u, _, E, n, O],
+          [M, u, c, f, k, a, q],
         ),
-        J = f(
+        le = g(
           function () {
             var e,
               t,
-              n = T(c);
+              n = $(d);
             n != null &&
               o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-                p.jsx(
+                _.jsx(
                   r("WAWebPollsExpandedPhotoDrawer"),
                   babelHelpers.extends(
                     {
-                      msgKey: c,
+                      msgKey: d,
                       chatName:
                         (e =
                           (t = o("WAWebFrontendMsgGetters").getChat(
@@ -321,110 +345,113 @@ __d(
                             : t.name) != null
                           ? e
                           : "",
-                      isSentByMe: A,
-                      selectableOptionsCount: k,
-                      pollName: Q,
-                      pollEndTime: v,
-                      pollHideVoterNames: S,
+                      isSentByMe: B,
+                      selectableOptionsCount: I,
+                      pollName: oe,
+                      pollEndTime: S,
+                      pollHideVoterNames: R,
                     },
-                    Y,
+                    ie,
                   ),
                 ),
                 { transition: "slide-left" },
               );
           },
-          [A, c, Q, Y, v, S, k],
+          [B, d, oe, ie, S, R, I],
         );
-      return p.jsx(r("WAWebMessageTextBubble.react"), {
-        msgKey: c,
-        displayType: i,
-        displayAuthor: a,
+      return _.jsx(r("WAWebMessageTextBubble.react"), {
+        msgKey: d,
+        displayType: l,
+        displayAuthor: i,
         authorRole: "button",
         hideMeta: !0,
-        ariaLabel: I({
-          authorDisplayName: o("WAWebMsgModelUtils").getMsgDisplayNameFor({
-            chat: o("WAWebFrontendMsgGetters").getMaybeChatByMsgKey(c, z),
-            isPSA: H,
-            notifyName: G,
-            sender: V,
-            senderObj: U,
+        ariaLabel: T({
+          authorDisplayName: x({
+            chat: o("WAWebFrontendMsgGetters").getMaybeChatByMsgKey(d, Q),
+            groupAgentProduct: J,
+            groupAgentProfileName: Z,
+            groupAgentPushname: te,
+            isPSA: j,
+            notifyName: K,
+            sender: z,
+            senderObj: G,
           }),
-          commaSeparatedOptionsAndResults: X,
-          isPollEnded: l,
-          isSentByMe: A,
-          pollEndTime: v,
-          pollHideVoterNames: S,
-          pollName: Q,
-          t: w,
+          commaSeparatedOptionsAndResults: ae,
+          isPollEnded: u,
+          isSentByMe: B,
+          pollEndTime: S,
+          pollHideVoterNames: R,
+          pollName: oe,
+          t: O,
         }),
-        useFixedWidth: q,
-        testid: x,
-        children: p.jsxs(r("WAWebMessageBubbleHiddenText.react"), {
-          contactId: U.id,
-          msgKey: c,
+        useFixedWidth: H,
+        testid: N,
+        children: _.jsxs(r("WAWebMessageBubbleHiddenText.react"), {
+          contactId: G.id,
+          msgKey: d,
           children: [
-            !W &&
-              p.jsx(o("WAWebBizSuspiciousLabel.react").SuspiciousLabel, {
-                msgKey: c,
-                displayType: i,
+            !V &&
+              _.jsx(o("WAWebBizSuspiciousLabel.react").SuspiciousLabel, {
+                msgKey: d,
+                displayType: l,
               }),
-            L,
-            p.jsx(r("WAWebPollMessageHeader"), {
-              isPollEnded: l,
-              pollSelectableOptionsCount: R,
-              pollEndTime: v,
-              pollHideVoterNames: S,
-              name: Q,
-              msgKey: c,
-              isSentByMe: A,
-              trusted: $,
+            E,
+            _.jsx(r("WAWebPollMessageHeader"), {
+              isPollEnded: u,
+              pollSelectableOptionsCount: L,
+              pollEndTime: S,
+              pollHideVoterNames: R,
+              name: oe,
+              msgKey: d,
+              isSentByMe: B,
+              trusted: M,
             }),
-            p.jsxs(
+            _.jsxs(
               "div",
               babelHelpers.extends(
                 {},
-                (d || (d = r("stylex"))).props(
+                (m || (m = r("stylex"))).props(
                   o("WDSPaddings.stylex").wdsPaddings.padding4,
                 ),
                 {
                   children: [
-                    p.jsx(
+                    _.jsx(
                       r("WAWebPollsOptions"),
                       babelHelpers.extends(
                         {
-                          msgKey: c,
-                          options: b,
-                          checkedOptionLocalIds: P,
-                          onOptionToggle: m,
-                          selectableOptionsCount: k,
-                          onPhotoThumbClick: J,
+                          msgKey: d,
+                          options: v,
+                          checkedOptionLocalIds: w,
+                          onOptionToggle: p,
+                          selectableOptionsCount: I,
+                          onPhotoThumbClick: le,
                           view: "message",
                         },
-                        Y,
+                        ie,
                       ),
                     ),
-                    u &&
-                      p.jsxs(o("WAWebFlex.react").FlexRow, {
+                    c &&
+                      _.jsxs(o("WAWebFlex.react").FlexRow, {
                         xstyle: [
-                          C.invalidPollWarning,
-                          A
-                            ? C.invalidPollWarningBorderSender
-                            : C.invalidPollWarningBorderReceiver,
+                          b.invalidPollWarning,
+                          B
+                            ? b.invalidPollWarningBorderSender
+                            : b.invalidPollWarningBorderReceiver,
                           o("WDSMargins.stylex").wdsMargins.marginBottom4,
                           o("WDSPaddings.stylex").wdsPaddings.paddingVer8,
-                          h.paddingInlineStart14,
+                          y.paddingInlineStart14,
                           o("WDSPaddings.stylex").wdsPaddings.paddingEnd12,
                         ],
                         children: [
-                          p.jsx(r("WDSIconIcWarning.react"), {
-                            iconXstyle: C.warningIcon,
+                          _.jsx(r("WDSIconIcWarning.react"), {
+                            iconXstyle: b.warningIcon,
                           }),
-                          p.jsx(
+                          _.jsx(
                             "span",
                             babelHelpers.extends(
                               {},
-                              (d || (d = r("stylex"))).props(
-                                C.spanText,
+                              (m || (m = r("stylex"))).props(
+                                b.spanText,
                                 o("WDSMargins.stylex").wdsMargins.marginStart8,
                               ),
                               {
@@ -435,45 +462,45 @@ __d(
                           ),
                         ],
                       }),
-                    F != null &&
-                      p.jsx(o("WAWebFlex.react").FlexRow, {
+                    W != null &&
+                      _.jsx(o("WAWebFlex.react").FlexRow, {
                         xstyle: [
                           o("WDSPaddings.stylex").wdsPaddings.paddingTop8,
                           o("WDSPaddings.stylex").wdsPaddings.paddingBottom12,
                         ],
-                        children: p.jsx("span", {
+                        children: _.jsx("span", {
                           className: "x1pg5gke x1d3mw78 xhslqc4",
                           "data-testid": "see-votes-in-channel",
                           children:
-                            B === o("WAWebPollCreationUtils").PollType.QUIZ
+                            U === o("WAWebPollCreationUtils").PollType.QUIZ
                               ? s._(/*BTDS*/ "")
                               : s._(/*BTDS*/ ""),
                         }),
                       }),
-                    p.jsx(o("WAWebFlex.react").FlexRow, {
+                    _.jsx(o("WAWebFlex.react").FlexRow, {
                       justify: "end",
-                      children: p.jsx(o("WAWebMessageMeta.react").Meta, {
-                        msgKey: c,
-                        associatedMessages: n,
+                      children: _.jsx(o("WAWebMessageMeta.react").Meta, {
+                        msgKey: d,
+                        associatedMessages: a,
                       }),
                     }),
                   ],
                 },
               ),
             ),
-            D &&
-              p.jsx(o("WAWebMessageBubbleActions.react").BubbleActions, {
-                theme: A
+            P &&
+              _.jsx(o("WAWebMessageBubbleActions.react").BubbleActions, {
+                theme: B
                   ? o("WAWebMessageBubbleActions.react").BubbleActionsTheme
                       .POLL_SENDER
                   : o("WAWebMessageBubbleActions.react").BubbleActionsTheme
                       .POLL_RECEIVER,
                 items: [
                   {
-                    label: j,
-                    title: j,
-                    onClick: _,
-                    disabled: K,
+                    label: ne,
+                    title: ne,
+                    onClick: f,
+                    disabled: re,
                     testid: "poll-view-votes",
                   },
                 ],
@@ -482,24 +509,24 @@ __d(
         }),
       });
     }
-    S.displayName = S.name + " [from " + i.id + "]";
-    var R = 1e3,
-      L = 3600,
-      E = 24 * L;
-    function k(e, t) {
+    R.displayName = R.name + " [from " + i.id + "]";
+    var L = 1e3,
+      E = 3600,
+      k = 24 * E;
+    function I(e, t) {
       if (t == null) return "";
       if (e) return s._(/*BTDS*/ "");
       var n = t - o("WAWebClock").Clock.getServerTimeMs(),
-        r = Math.max(0, Math.ceil(n / R));
-      if (r < L) return s._(/*BTDS*/ "");
-      if (r < E) {
-        var a = Math.floor(r / L);
+        r = Math.max(0, Math.ceil(n / L));
+      if (r < E) return s._(/*BTDS*/ "");
+      if (r < k) {
+        var a = Math.floor(r / E);
         return s._(/*BTDS*/ "", [s._param("hours", a)]);
       }
-      var i = Math.floor(r / E);
+      var i = Math.floor(r / k);
       return s._(/*BTDS*/ "", [s._plural(i), s._param("days", i)]);
     }
-    function I(e) {
+    function T(e) {
       var t = e.authorDisplayName,
         n = e.commaSeparatedOptionsAndResults,
         r = e.isPollEnded,
@@ -509,7 +536,7 @@ __d(
         u = e.pollName,
         c = e.t,
         d = l ? s._(/*BTDS*/ "") : "",
-        m = k(r, i);
+        m = I(r, i);
       return a
         ? s._(/*BTDS*/ "", [
             s._param("time", o("WAWebClock").Clock.timestampStr(c)),
@@ -527,8 +554,33 @@ __d(
             s._param("poll-results", n),
           ]);
     }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(t) {
+    T.displayName = T.name + " [from " + i.id + "]";
+    function D(e) {
+      return (e == null ? void 0 : e.isFbidBot()) === !0 ? e : null;
+    }
+    function x(e) {
+      var t = e.groupAgentProduct,
+        n = e.groupAgentProfileName,
+        r = e.groupAgentPushname,
+        a = babelHelpers.objectWithoutPropertiesLoose(e, d),
+        i = a.chat,
+        l = a.sender;
+      return l == null ||
+        !o("WAWebGroupAgentAuthorName").shouldUseGroupAgentAuthorNameFor({
+          agentWid: l,
+          chatId: i == null ? void 0 : i.id,
+          product: t,
+          profileName: n,
+        })
+        ? o("WAWebMsgModelUtils").getMsgDisplayNameFor(a)
+        : o("WAWebGroupAgentAuthorName").getGroupAgentAuthorName({
+            agentWid: l,
+            product: t,
+            profileName: n,
+            pushname: r,
+          });
+    }
+    function $(t) {
       var n,
         r =
           (n = o("WAWebMsgCollection").MsgCollection.get(t)) == null
@@ -546,8 +598,8 @@ __d(
           ? r
           : null;
     }
-    ((l.PollCreationMessageComponent = b),
-      (l.PollSnapshotMessageComponent = v));
+    ((l.PollCreationMessageComponent = v),
+      (l.PollSnapshotMessageComponent = S));
   },
   226,
 );

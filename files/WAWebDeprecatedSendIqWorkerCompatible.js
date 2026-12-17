@@ -6,8 +6,12 @@ __d(
     function s(t) {
       e = t;
     }
-    function u(t, n, r) {
-      return e.deprecatedSendStanzaAndReturnAck(t, n, r);
+    function u(t, n, r, o) {
+      return o != null
+        ? e.deprecatedSendStanzaAndReturnAck(t, n, r, o)
+        : r == null
+          ? e.deprecatedSendStanzaAndReturnAck(t, n)
+          : e.deprecatedSendStanzaAndReturnAck(t, n, r);
     }
     function c(t, n) {
       return e.deprecatedSendStanzaAndReturnAck(t, n).then(r("WAWebNoop"));

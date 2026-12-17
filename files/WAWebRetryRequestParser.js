@@ -1,6 +1,12 @@
 __d(
   "WAWebRetryRequestParser",
-  ["WADeprecatedWapParser", "WASignalPQTypes", "WAWebJidToWid", "cr:475"],
+  [
+    "WADeprecatedWapParser",
+    "WASignalPQTypes",
+    "WASmaxParseUtils",
+    "WAWebJidToWid",
+    "cr:475",
+  ],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       var n;
@@ -106,7 +112,15 @@ __d(
             });
           }
         }
-        return {
+        var E =
+            r === "retry"
+              ? o("WASmaxParseUtils").attrString(
+                  t.child("retry").getNode(),
+                  "session",
+                )
+              : null,
+          k = (E == null ? void 0 : E.success) === !0 && E.value === "new";
+        return babelHelpers.extends({}, k ? { requestNewSession: !0 } : {}, {
           stanzaId: t.attrString("id"),
           originalMsgId: d,
           ts: c(t, r),
@@ -119,7 +133,7 @@ __d(
           recipient: s,
           keyBundle: _,
           type: r,
-        };
+        });
       }),
       u = s;
     function c(e, t) {

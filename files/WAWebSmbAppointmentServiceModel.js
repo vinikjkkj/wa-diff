@@ -27,6 +27,7 @@ __d(
           (t.acceptMode = o("WAWebBaseModel").prop()),
           (t.minNoticeMinutes = o("WAWebBaseModel").prop()),
           (t.maxAdvanceDays = o("WAWebBaseModel").prop()),
+          (t.slotCapacity = o("WAWebBaseModel").prop()),
           babelHelpers.assertThisInitialized(t) ||
             babelHelpers.assertThisInitialized(t)
         );

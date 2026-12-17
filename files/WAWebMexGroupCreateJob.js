@@ -1,6 +1,7 @@
 __d(
   "WAWebMexGroupCreateJob",
   [
+    "JSResourceForInteraction",
     "WATimeUtils",
     "WAWebApiContact",
     "WAWebGroupApiConst",
@@ -25,99 +26,114 @@ __d(
       m = 2,
       p = e !== void 0 ? e : (e = n("WAWebMexGroupCreateJobMutation.graphql"));
     async function _(e) {
-      var t,
-        n,
+      if (e.membershipForm == null) return f(e);
+      var t = await r("JSResourceForInteraction")(
+        "WAWebGroupMembershipFormCreationKeys",
+      )
+        .__setRef("WAWebMexGroupCreateJob")
+        .load();
+      return t.createGroupWithMembershipFormKeys(function (t) {
+        return f(e, t);
+      });
+    }
+    async function f(e, t) {
+      var n,
         a,
-        i = await o("WAWebMexClient").fetchQueryWithoutRetry(p, {
-          input: f(e),
+        i,
+        l = await o("WAWebMexClient").fetchQueryWithoutRetry(p, {
+          input: g(e, t),
           include_username: o(
             "WAWebUsernameGatingUtils",
           ).usernameDisplayedEnabled(),
         }),
-        l = i.xwa2_group_create,
-        s = l == null ? void 0 : l.group;
-      if (s == null)
-        throw o("WAWebMexGroupNotCreatedError").getMexGroupNotCreatedError(l);
-      var u = r("compactMap")(
+        s = l.xwa2_group_create,
+        u = s == null ? void 0 : s.group;
+      if (u == null)
+        throw o("WAWebMexGroupNotCreatedError").getMexGroupNotCreatedError(s);
+      var c = r("compactMap")(
           r("compactMap")(
-            (t = l == null ? void 0 : l.participant_responses) != null ? t : [],
-            C,
+            (n = s == null ? void 0 : s.participant_responses) != null ? n : [],
+            b,
           ),
           function (t) {
-            return v(t, e);
+            return S(t, e);
           },
         ),
-        c = e.outContactPhoneNumberWids,
-        d =
-          s.creator != null
-            ? o("WAWebWidFactory").createWid(s.creator.jid)
+        d = e.outContactPhoneNumberWids,
+        m =
+          u.creator != null
+            ? o("WAWebWidFactory").createWid(u.creator.jid)
             : null;
       return {
         group: {
-          wid: o("WAWebWidFactory").createWid(s.jid),
+          wid: o("WAWebWidFactory").createWid(u.jid),
           subject:
-            (n = (a = s.subject) == null ? void 0 : a.value) != null ? n : "",
-          creator: d != null ? d : o("WAWebUserUtils").getMeUserOrThrow(),
-          ts: o("WATimeUtils").castToUnixTime(Number(s.creation_time)),
-          participants: r("compactMap")(u, function (e) {
-            return E(e, c);
+            (a = (i = u.subject) == null ? void 0 : i.value) != null ? a : "",
+          creator: m != null ? m : o("WAWebUserUtils").getMeUserOrThrow(),
+          ts: o("WATimeUtils").castToUnixTime(Number(u.creation_time)),
+          participants: r("compactMap")(c, function (e) {
+            return k(e, d);
           }),
-          invitedOutContacts: r("compactMap")(u, function (e) {
-            return I(e, c);
+          invitedOutContacts: r("compactMap")(c, function (e) {
+            return T(e, d);
           }),
         },
-        lidPnMappings: r("compactMap")(u, T),
-      };
-    }
-    function f(e) {
-      var t = e.createGroupArgs,
-        n = e.ephemeralArgs,
-        r = e.membershipForm,
-        a = e.outContactPhoneNumberWids,
-        i = e.participants,
-        l = e.permissionTokenMap,
-        s = t.announce,
-        u = t.memberAddMode,
-        c = t.memberLinkMode,
-        d = t.memberShareGroupHistoryMode,
-        m = t.membershipApprovalMode,
-        p = t.parentGroupId,
-        _ = t.restrict,
-        f = t.title;
-      return {
-        subject: f === "" ? null : f,
-        participants: [].concat(
-          i.map(function (e) {
-            return g(e, l);
-          }),
-          a.map(function (e) {
-            return {
-              user_jid: o("WAWebWidToJid").widToUserJid(e),
-              privacy_token: h(l == null ? void 0 : l.get(e)),
-            };
-          }),
-        ),
-        member_add_mode: u === !1 ? "ADMIN_ADD" : "ALL_MEMBER_ADD",
-        member_link_mode:
-          c === !0 ? "ALL_MEMBER_LINK" : c === !1 ? "ADMIN_LINK" : null,
-        member_share_group_history_mode:
-          d === !0 ? "ALL_MEMBER_SHARE" : "ADMIN_SHARE",
-        properties: {
-          announcement: !s,
-          locked: !_,
-          member_approval_mode: m === !1 ? "OFF" : "ON",
-          work: o("WAWebWorkFeature").isWork() ? !0 : null,
-          ephemeral: y(n),
-          linked_parent: p != null ? o("WAWebWidToJid").widToGroupJid(p) : null,
-          membership_form: r && {
-            questions: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
-              o("WAWebGroupMembershipFormProto").encodeGroupMembershipForm(r),
-            ),
-          },
-        },
+        lidPnMappings: r("compactMap")(c, D),
       };
     }
     function g(e, t) {
+      var n = e.createGroupArgs,
+        r = e.ephemeralArgs,
+        a = e.membershipForm,
+        i = e.outContactPhoneNumberWids,
+        l = e.participants,
+        s = e.permissionTokenMap,
+        u = n.announce,
+        c = n.memberAddMode,
+        d = n.memberLinkMode,
+        m = n.memberShareGroupHistoryMode,
+        p = n.membershipApprovalMode,
+        _ = n.parentGroupId,
+        f = n.restrict,
+        g = n.title;
+      return {
+        subject: g === "" ? null : g,
+        participants: [].concat(
+          l.map(function (e) {
+            return h(e, s);
+          }),
+          i.map(function (e) {
+            return {
+              user_jid: o("WAWebWidToJid").widToUserJid(e),
+              privacy_token: y(s == null ? void 0 : s.get(e)),
+            };
+          }),
+        ),
+        member_add_mode: c === !1 ? "ADMIN_ADD" : "ALL_MEMBER_ADD",
+        member_link_mode:
+          d === !0 ? "ALL_MEMBER_LINK" : d === !1 ? "ADMIN_LINK" : null,
+        member_share_group_history_mode:
+          m === !0 ? "ALL_MEMBER_SHARE" : "ADMIN_SHARE",
+        properties: babelHelpers.extends(
+          {
+            announcement: !u,
+            locked: !f,
+            member_approval_mode: p === !1 ? "OFF" : "ON",
+            work: o("WAWebWorkFeature").isWork() ? !0 : null,
+            ephemeral: C(r),
+            linked_parent:
+              _ != null ? o("WAWebWidToJid").widToGroupJid(_) : null,
+            membership_form: a && {
+              questions: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
+                o("WAWebGroupMembershipFormProto").encodeGroupMembershipForm(a),
+              ),
+            },
+          },
+          t != null && { encryption_keys: t },
+        ),
+      };
+    }
+    function h(e, t) {
       if (e.lid != null)
         return {
           user_lid: o("WAWebWidToJid").widToUserJid(e.lid),
@@ -126,15 +142,15 @@ __d(
               ? o("WAWebWidToJid").widToUserJid(e.phoneNumber)
               : null,
           username: e.username,
-          privacy_token: h(t == null ? void 0 : t.get(e.lid)),
+          privacy_token: y(t == null ? void 0 : t.get(e.lid)),
         };
       var n = e.phoneNumber,
-        r = h(t == null ? void 0 : t.get(n));
+        r = y(t == null ? void 0 : t.get(n));
       return n.isFbidBot()
         ? { bot_jid: o("WAWebWidToJid").widToUserJid(n), privacy_token: r }
         : { user_jid: o("WAWebWidToJid").widToUserJid(n), privacy_token: r };
     }
-    function h(e) {
+    function y(e) {
       return e != null
         ? {
             tctoken: o("WAWebTrustedContactsUtils").encodeTcTokenForMex(
@@ -143,7 +159,7 @@ __d(
           }
         : null;
     }
-    function y(e) {
+    function C(e) {
       var t = (function (e) {
         return e === d ? "CHAT_SETTING" : e === m ? "ACCOUNT_SETTING" : null;
       })(e == null ? void 0 : e.ephemeralTrigger);
@@ -151,7 +167,7 @@ __d(
         ? { expiration_time_in_sec: e.ephemeralExpiration, trigger: t }
         : null;
     }
-    function C(e) {
+    function b(e) {
       e: {
         var t = e;
         if (
@@ -164,7 +180,7 @@ __d(
           var n = t.join_time,
             r = t.participant,
             o = t.role,
-            a = b(r);
+            a = v(r);
           return a != null
             ? babelHelpers.extends({}, a, {
                 addRequestInfo: null,
@@ -184,7 +200,7 @@ __d(
           var i = t.add_request_info,
             l = t.error_code,
             s = t.participant,
-            u = b(s);
+            u = v(s);
           return u != null
             ? babelHelpers.extends({}, u, {
                 addRequestInfo: i,
@@ -197,7 +213,7 @@ __d(
         return null;
       }
     }
-    function b(e) {
+    function v(e) {
       var t;
       if (e == null) return null;
       var n = e.bot_jid,
@@ -213,7 +229,7 @@ __d(
             wid: o("WAWebWidFactory").createWid(l),
           };
     }
-    function v(e, t) {
+    function S(e, t) {
       var n,
         r,
         o = t.outContactPhoneNumberWids,
@@ -238,14 +254,14 @@ __d(
             var t;
             return (
               ((t = e.phoneNumber) == null ? void 0 : t.equals(l)) === !0 &&
-              S(e, l)
+              R(e, l)
             );
           })) != null
             ? r
             : s) != null
           ? n
           : a.find(function (e) {
-              return e.phoneNumber == null && S(e, l);
+              return e.phoneNumber == null && R(e, l);
             });
       return u == null
         ? null
@@ -253,7 +269,7 @@ __d(
           ? babelHelpers.extends({}, e, { phoneNumber: l, wid: u.lid })
           : e;
     }
-    function S(e, t) {
+    function R(e, t) {
       var n;
       return (
         e.lid != null &&
@@ -262,7 +278,7 @@ __d(
           : n.equals(t)) === !0
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = e.addRequestInfo,
         r = e.errorCode,
         o = e.phoneNumber,
@@ -278,14 +294,14 @@ __d(
         })
       );
     }
-    function L(e) {
+    function E(e) {
       var t = e.addRequestInfo,
         n = e.errorCode;
       return n === u && (t == null ? void 0 : t.code) == null;
     }
-    function E(e, t) {
+    function k(e, t) {
       var n, r;
-      if (R(e, t) || L(e)) return null;
+      if (L(e, t) || E(e)) return null;
       var o = e.addRequestInfo,
         a = e.errorCode,
         i = e.joinTime,
@@ -295,7 +311,7 @@ __d(
       return {
         wid: u,
         error: a != null ? a : null,
-        type: k(l),
+        type: I(l),
         invite_code: (n = o == null ? void 0 : o.code) != null ? n : null,
         invite_code_exp:
           (r = o == null ? void 0 : o.expiration_time_in_sec) != null
@@ -305,22 +321,22 @@ __d(
         joinTime: i != null ? i : null,
       };
     }
-    function k(e) {
+    function I(e) {
       return e === "SUPERADMIN_MEMBER"
         ? o("WAWebGroupApiConst").GROUP_PARTICIPANT_TYPES.superadmin
         : e === "ADMIN_MEMBER"
           ? o("WAWebGroupApiConst").GROUP_PARTICIPANT_TYPES.admin
           : o("WAWebGroupApiConst").GROUP_PARTICIPANT_TYPES.participant;
     }
-    function I(e, t) {
+    function T(e, t) {
       var n, r;
-      if (!R(e, t)) return null;
+      if (!L(e, t)) return null;
       var o = (n = e.phoneNumber) != null ? n : e.wid;
       return o.isUser()
         ? { phoneNumberWid: o, code: String((r = e.errorCode) != null ? r : s) }
         : null;
     }
-    function T(e) {
+    function D(e) {
       var t = e.phoneNumber,
         n = e.wid;
       return n.isLid() && t != null ? { id: n, phoneNumber: t } : null;

@@ -212,19 +212,19 @@ __d(
             var e = this,
               n = t.id;
             if (typeof n == "number") {
-              var o = this.$19(t.method, _);
-              if (o == null) {
+              var a = this.$19(t.method, _);
+              if (a == null) {
                 this.$21(n, "invalid rpc method");
                 return;
               }
-              switch (o) {
+              switch (a) {
                 case "executeResult":
                   (this.$20(t.params), this.$22(n, null));
                   return;
                 case "gapiGet":
                 case "gapiPost":
                   r("promiseDone")(
-                    this.$23(o, t.params).then(
+                    this.$23(a, t.params).then(
                       function (t) {
                         e.$22(n, t);
                       },
@@ -237,8 +237,27 @@ __d(
                     ),
                   );
                   return;
+                case "quickViewsList":
+                  r("promiseDone")(
+                    o("MAIBAUserAgentClientSandbox")
+                      .Sandbox.quickViewsList()
+                      .then(
+                        function (t) {
+                          e.$22(n, t);
+                        },
+                        function (t) {
+                          e.$21(
+                            n,
+                            t instanceof Error
+                              ? t.message
+                              : "quick views list failed",
+                          );
+                        },
+                      ),
+                  );
+                  return;
                 default:
-                  this.$21(n, 'rpc method "' + o + '" is unavailable');
+                  this.$21(n, 'rpc method "' + a + '" is unavailable');
               }
             }
           }),

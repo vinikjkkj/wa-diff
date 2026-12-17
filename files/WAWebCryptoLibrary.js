@@ -281,7 +281,7 @@ __d(
         );
       }
     }
-    function N(e, t, n, a, i) {
+    function N(e, t, n, a, i, l) {
       (a === void 0 && (a = !1),
         o("WALogger").LOG(
           g ||
@@ -293,20 +293,21 @@ __d(
           n != null ? n : "default",
           String(a),
         ));
-      var l = T(n),
-        s = l.handleNewSession,
-        u = l.loadSession,
-        c = a
+      var s = T(n),
+        u = s.handleNewSession,
+        c = s.loadSession,
+        d = a
           ? function (e, t, n, r, o) {
-              return s(e, t, n, r, o, !0);
+              return u(e, t, n, r, o, !0);
             }
-          : s;
+          : u;
       return D()
         .encryptContent(
-          { handleNewSession: c, loadSession: u },
+          { handleNewSession: d, loadSession: c },
           o("WAWebWidToJid").widToDeviceJid(e),
           t,
           i != null ? new Uint8Array(i) : null,
+          l,
         )
         .then(function (e) {
           if (e.success) {

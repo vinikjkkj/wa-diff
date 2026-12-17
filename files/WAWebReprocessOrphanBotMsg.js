@@ -165,6 +165,7 @@ __d(
     function g(e) {
       return e ===
         o("WAWebHandleMsgTypes").E2EProcessResult.PARSE_VALIDATION_ERROR ||
+        e === o("WAWebHandleMsgTypes").E2EProcessResult.APPDATA_MISMATCH ||
         e === o("WAWebHandleMsgTypes").E2EProcessResult.HSM_MISMATCH
         ? "unrecoverable"
         : "retryable";

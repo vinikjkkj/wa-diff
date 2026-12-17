@@ -1,13 +1,13 @@
 __d(
   "WAWebBizBroadcastForYouNetworkSuggestionJob",
   [
-    "WALogger",
+    "WAWebBizBroadcastForYouFailureLog",
     "WAWebBizBroadcastForYouNetworkSuggestionJobQuery.graphql",
     "WAWebRelayClient",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s;
-    async function u(t) {
+    var e;
+    async function s(t) {
       var r,
         a,
         i,
@@ -21,13 +21,13 @@ __d(
           { accessToken: t, environmentType: "facebook" },
         ),
         s = l == null ? void 0 : l.xfb_wa_bb_for_you_network_suggestion,
-        u = s == null ? void 0 : s.outcome,
+        d = s == null ? void 0 : s.outcome,
         m = s == null || (r = s.suggestion) == null ? void 0 : r.source,
-        p = m == null ? null : d(m),
+        p = m == null ? null : c(m),
         _ = s == null || (a = s.suggestion) == null ? void 0 : a.asset_id,
         f = s == null || (i = s.suggestion) == null ? void 0 : i.image_url;
-      return u == null
-        ? c("no outcome")
+      return d == null
+        ? u("no outcome")
         : (function (e) {
             if (e === "FOUND") {
               var t;
@@ -42,7 +42,7 @@ __d(
                 };
             }
             return e === "FOUND"
-              ? c(
+              ? u(
                   m != null && p == null
                     ? "unknown source"
                     : "incomplete suggestion",
@@ -51,25 +51,20 @@ __d(
                 ? { outcome: "none" }
                 : e === "UNAVAILABLE"
                   ? { outcome: "unavailable" }
-                  : c("unknown outcome");
-          })(u);
+                  : u("unknown outcome");
+          })(d);
     }
-    function c(e) {
+    function u(e) {
       return (
-        o("WALogger")
-          .WARN(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
-                "BB For You network suggestion is malformed: ",
-                "",
-              ])),
-            e,
-          )
-          .sendLogs("bb-for-you-network-suggestion-malformed"),
+        o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+          "bb-for-you-network-suggestion-malformed",
+          "BB For You network suggestion is malformed",
+          e,
+        ),
         { outcome: "failed" }
       );
     }
-    function d(e) {
+    function c(e) {
       return e === "NATIVE_AD"
         ? "native_ad"
         : e === "CATALOG"
@@ -80,7 +75,7 @@ __d(
               ? "instagram"
               : null;
     }
-    l.queryForYouNetworkSuggestion = u;
+    l.queryForYouNetworkSuggestion = s;
   },
   98,
 );

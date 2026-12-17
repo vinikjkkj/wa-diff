@@ -2,24 +2,22 @@ __d(
   "WAWebBizBroadcastForYouScheduledRefresh",
   [
     "JSResourceForInteraction",
-    "WALogger",
     "WAWebBizBroadcastDeviceCapabilityCommon",
+    "WAWebBizBroadcastForYouFailureLog",
     "WAWebBizBroadcastProOnboardingStatus",
     "WAWebBusinessBroadcastsGatingUtils",
     "WAWebCmd",
     "WAWebStatusCollection",
-    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s() {
+    async function e() {
       if (!o("WAWebCmd").Cmd.isMainStreamReadyMd) {
         o("WAWebCmd").Cmd.once == null ||
-          o("WAWebCmd").Cmd.once("main_stream_mode_ready_from_bridge", s);
+          o("WAWebCmd").Cmd.once("main_stream_mode_ready_from_bridge", e);
         return;
       }
       if (!o("WAWebStatusCollection").StatusCollection.isStartupSyncSettled()) {
-        o("WAWebStatusCollection").StatusCollection.once("sync", s);
+        o("WAWebStatusCollection").StatusCollection.once("sync", e);
         return;
       }
       if (
@@ -28,7 +26,7 @@ __d(
         ).isBizBroadcastEnabledAndDeviceSupported(!1)
       )
         try {
-          if (!(await u())) return;
+          if (!(await s())) return;
           var t = await r("JSResourceForInteraction")(
               "WAWebBizBroadcastForYouRefresh",
             )
@@ -36,19 +34,15 @@ __d(
               .load(),
             n = t.refreshScheduledForYouSuggestion;
           await n();
-        } catch (t) {
-          o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You scheduled refresh failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("bb-for-you-scheduled-refresh-failed");
+        } catch (e) {
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-scheduled-refresh-failed",
+            "BB For You scheduled refresh failed",
+            e,
+          );
         }
     }
-    async function u() {
+    async function s() {
       if (!o("WAWebBusinessBroadcastsGatingUtils").isBizBroadcastProEnabled())
         return !0;
       var e = await r("JSResourceForInteraction")(
@@ -69,7 +63,7 @@ __d(
         ).isBizBroadcastProEntrypointEnabledForStatus(n)
       );
     }
-    l.runForYouScheduledRefresh = s;
+    l.runForYouScheduledRefresh = e;
   },
   98,
 );

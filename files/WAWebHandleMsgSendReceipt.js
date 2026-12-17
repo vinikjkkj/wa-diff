@@ -215,7 +215,11 @@ __d(
             }));
           return;
         }
-        if (a.result === o("WAWebHandleMsgTypes").E2EProcessResult.BACKFILL)
+        if (
+          a.result === o("WAWebHandleMsgTypes").E2EProcessResult.BACKFILL ||
+          a.result ===
+            o("WAWebHandleMsgTypes").E2EProcessResult.APPDATA_MISMATCH
+        )
           return k();
         if (
           a.result ===

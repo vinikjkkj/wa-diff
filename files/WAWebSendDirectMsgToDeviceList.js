@@ -23,64 +23,91 @@ __d(
         s = e.ackParticipant,
         u = e.additionalBotBody,
         c = e.additionalBotShouldHaveIdentity,
-        m = e.canResendToAgent,
-        p = e.deviceList,
-        _ = e.groupData,
-        f = e.metricReporter,
-        g = e.msgProtobuf,
-        h = e.msgRecord,
-        y = e.option,
-        C = e.scheduledMsgMetadata,
-        b = h.data,
-        v = b.id,
-        S = b.to,
-        R = h.data.to,
-        L = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza({
-          additionalBotBody: u,
-          additionalBotShouldHaveIdentity: c,
-          chatId: R,
-          deviceList: p,
-          groupData: _,
-          metricReporter: f,
-          msgProtobuf: g,
-          msgRecord: h,
-          option: y,
-          scheduledMsgMetadata: C,
-        }),
-        E = L.stanza;
-      (await o("WAWebSignalProtocolStore")
-        .getSignalProtocolStore()
-        .flushBufferToDiskIfNotMemOnlyMode(),
-        (t = f.sendPerfReporter) == null || t.postReadyToSendStage(),
-        (n = f.sendPerfReporter) == null || n.startWrittenWireStage());
-      var k = await d(
-          E,
+        m = e.beforeSend,
+        p = e.canResendToAgent,
+        _ = e.deviceList,
+        f = e.groupData,
+        g = e.metricReporter,
+        h = e.msgProtobuf,
+        y = e.msgRecord,
+        C = e.option,
+        b = e.scheduledMsgMetadata,
+        v = y.data,
+        S = v.id,
+        R = v.to,
+        L = y.data.to,
+        E = new Map(),
+        k = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza(
+          babelHelpers.extends(
+            {
+              additionalBotBody: u,
+              additionalBotShouldHaveIdentity: c,
+              chatId: L,
+              deviceList: _,
+              groupData: f,
+              metricReporter: g,
+              msgProtobuf: h,
+              msgRecord: y,
+              option: C,
+              scheduledMsgMetadata: b,
+            },
+            m == null
+              ? {}
+              : {
+                  collectDeviceEncs: !0,
+                  onRecipientEncrypted: function (t, n) {
+                    E.set(t, n);
+                  },
+                },
+          ),
+        ),
+        I = k.deviceEncs,
+        T = k.stanza;
+      if (
+        (await o("WAWebSignalProtocolStore")
+          .getSignalProtocolStore()
+          .flushBufferToDiskIfNotMemOnlyMode(),
+        m != null)
+      ) {
+        var D = new Map(
+          I.flatMap(function (e) {
+            var t = e.participant,
+              n = E.get(t);
+            return n != null ? [[t, n]] : [];
+          }),
+        );
+        await m(D);
+      }
+      ((t = g.sendPerfReporter) == null || t.postReadyToSendStage(),
+        (n = g.sendPerfReporter) == null || n.startWrittenWireStage());
+      var x = await d(
+          T,
           o("WAWebCommsAckParser").toCoreAckTemplate({
-            id: v.id,
+            id: S.id,
             class: "message",
-            from: S,
+            from: R,
             participant: s,
           }),
           s,
-          m,
+          p,
         ),
-        I = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(k);
-      return I.error
+        $ = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(x);
+      return $.error
         ? Promise.reject(
             r("err")(
               "[messaging] encryptAndSendGroupDirectMsg: Invalid ack from server",
             ),
           )
-        : ((a = f.sendReporter) == null ||
+        : ((a = g.sendReporter) == null ||
             a.setMessageDistributionType(
               o("WAWebWamEnumMessageDistributionEnumType")
                 .MESSAGE_DISTRIBUTION_ENUM_TYPE.DIRECT_MESSAGE,
             ),
-          (i = f.sendPerfReporter) == null || i.postWrittenWireStage(),
-          (f.sendPerfReporter = null),
-          (l = f.sendReporter) == null || l.postSuccess(),
-          (f.sendReporter = null),
-          I.success);
+          (i = g.sendPerfReporter) == null || i.postWrittenWireStage(),
+          (g.sendPerfReporter = null),
+          (l = g.sendReporter) == null || l.postSuccess(),
+          (g.sendReporter = null),
+          $.success);
     }
     async function d(t, n, r, a) {
       var i = await m(t, n);
@@ -106,16 +133,34 @@ __d(
             ),
             m(t, n));
     }
-    function m(e, t) {
+    function m(e, t, n) {
+      var r = n == null ? [e, t] : [e, t, void 0, n];
       return o(
         "WAWebDeprecatedSendIqWorkerCompatible",
-      ).deprecatedSendStanzaAndReturnAck(e, t);
+      ).deprecatedSendStanzaAndReturnAck.apply(void 0, r);
     }
     function p(e) {
       var t = o("WAWebSendMsgCommonApi").sendMsgAckSyncParser.parse(e);
       return t.error ? null : t.success.error;
     }
-    l.sendDirectMsgToDeviceList = c;
+    function _(e) {
+      var t = e.groupId,
+        n = e.id,
+        r = e.participant,
+        a = e.socketDeadlineMs,
+        i = e.stanza;
+      return m(
+        i,
+        o("WAWebCommsAckParser").toCoreAckTemplate({
+          id: n,
+          class: "message",
+          from: t,
+          participant: r,
+        }),
+        a,
+      );
+    }
+    ((l.sendDirectMsgToDeviceList = c), (l.sendGroupDirectStanza = _));
   },
   98,
 );

@@ -292,6 +292,16 @@ __d(
             t.bundleRecipientType,
           );
         }),
+        (n.bundleMessageResendAcked = function (t) {
+          this.$1({
+            bundleRecipientType: m(t),
+            groupHistorySenderActionType: o(
+              "WAWebWamEnumGroupHistorySenderActionType",
+            ).GROUP_HISTORY_SENDER_ACTION_TYPE
+              .GROUP_HISTORY_BUNDLE_MESSAGE_ACKED,
+            recipientCount: t.length,
+          });
+        }),
         (n.noticeMessageAcked = function (t) {
           this.$4(
             o("WAWebWamEnumGroupHistorySenderActionType")

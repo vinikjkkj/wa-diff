@@ -381,6 +381,8 @@ __d(
       ios_chat_vsr_model_keep_alive_s: [45308, "int", 0, 0],
       ios_status_vsr_current_item_only_enabled: [45305, "bool", !1, !1],
       ios_status_vsr_model_keep_alive_s: [45306, "int", 0, 0],
+      ios_vod_sharpen_pause_when_inactive: [47408, "bool", !1, !1],
+      ios_vod_sharpen_reuse_texture_cache: [47407, "bool", !1, !1],
       is_guest_calling_eligible: [35115, "bool", !1, !1],
       is_meta_employee_or_internal_tester: [1777, "bool", !1, !1],
       joinable_client_poll_interval_min: [522, "int", 0, 5],
@@ -664,6 +666,7 @@ __d(
       web_anr_optimized_initial_contacts_sync_enabled: [30227, "bool", !1, !1],
       web_anr_voip_bridge_json_events_enabled: [40489, "bool", !1, !1],
       web_calling_in_call_chat_enabled: [42665, "bool", !1, !0],
+      web_calling_in_call_chat_logging_enabled: [47539, "bool", !1, !1],
       web_channel_video_server_transcode_upload: [19920, "bool", !1, !1],
       web_encryption_page_visit_logging: [41248, "bool", !0, !0],
       web_group_bulk_add_contact: [30417, "bool", !1, !1],
@@ -766,6 +769,12 @@ __d(
       windows_contacts_sync_interval: [24882, "int", 60, 5],
       windows_graceful_degradation_version: [8454, "int", 0, 0],
       windows_hybrid_offline_launch_enabled: [45182, "bool", !1, !1],
+      windows_xdr_resume_min_os_version: [
+        47476,
+        "string",
+        "10.0.26100.9550",
+        "10.0.26100.9550",
+      ],
       winrt_renderer: [10966, "bool", !0, !0],
     };
     i.ABPropConfigs = e;

@@ -15,6 +15,7 @@ __d(
           latestAppointmentUpdateTimeSec:
             e != null ? e : n.latestAppointmentUpdateTimeSec,
           lastFetchSuccessMs: t,
+          participantsRead: !0,
         }),
         { shouldWriteToIdb: !1 },
       );

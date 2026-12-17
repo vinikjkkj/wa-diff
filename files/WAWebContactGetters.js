@@ -149,12 +149,23 @@ __d(
       ),
       Y = s(
         function (e) {
+          var t = e[0],
+            n = e[1],
+            r = e[2],
+            o = e[3],
+            a = e[4];
+          return !n || r || o || a || t.isBot();
+        },
+        [m, q, W, I, X],
+      ),
+      J = s(
+        function (e) {
           var t = e[0];
           return r("WAWebWid").isCAPISupportAccount(t);
         },
         [m],
       ),
-      J = s(
+      Z = s(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -162,7 +173,7 @@ __d(
         },
         [q, L],
       ),
-      Z = s(
+      ee = s(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -170,7 +181,7 @@ __d(
         },
         [q, m],
       ),
-      ee = s(
+      te = s(
         function (e) {
           var t = e[0];
           return (
@@ -180,7 +191,7 @@ __d(
         },
         [E],
       ),
-      te = s(
+      ne = s(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -198,7 +209,7 @@ __d(
         },
         [_, C, v, b, X, m],
       ),
-      ne = s(
+      re = s(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -213,7 +224,7 @@ __d(
         },
         [_, C, v, b],
       ),
-      re = s(
+      oe = s(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -225,7 +236,7 @@ __d(
         },
         [_, C, m],
       ),
-      oe = s(
+      ae = s(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -237,7 +248,7 @@ __d(
         },
         [_, C],
       ),
-      ae = s(
+      ie = s(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -246,7 +257,7 @@ __d(
         },
         [S, R, q],
       ),
-      ie = s(
+      le = s(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -293,16 +304,17 @@ __d(
       (l.getIsIAS = K),
       (l.getIsMetaForBusiness = Q),
       (l.getIsSupportAccount = X),
-      (l.getIsCAPISupportAccount = Y),
-      (l.getIsWAContact = J),
-      (l.getUserid = Z),
-      (l.getCanRequestPhoneNumber = ee),
-      (l.getShowBusinessCheckmarkAsPrimary = te),
-      (l.getShowBusinessCheckmarkAsSecondary = ne),
-      (l.getShowBusinessCheckmarkInChatlist = re),
-      (l.getIsDisplayNameApproved = oe),
-      (l.getShouldForceBusinessUpdate = ae),
-      (l.getShowAsMetaVerified = ie));
+      (l.getIsExemptFromReachoutTimelock = Y),
+      (l.getIsCAPISupportAccount = J),
+      (l.getIsWAContact = Z),
+      (l.getUserid = ee),
+      (l.getCanRequestPhoneNumber = te),
+      (l.getShowBusinessCheckmarkAsPrimary = ne),
+      (l.getShowBusinessCheckmarkAsSecondary = re),
+      (l.getShowBusinessCheckmarkInChatlist = oe),
+      (l.getIsDisplayNameApproved = ae),
+      (l.getShouldForceBusinessUpdate = ie),
+      (l.getShowAsMetaVerified = le));
   },
   98,
 );

@@ -170,6 +170,13 @@ __d(
                     name: "max_advance_days",
                     storageKey: null,
                   },
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "slot_capacity",
+                    storageKey: null,
+                  },
                 ],
                 storageKey: null,
               },

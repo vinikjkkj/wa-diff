@@ -181,36 +181,26 @@ __d(
           i
         );
       if (!I(e.domain || ""))
-        return (
-          (i.valid = !1),
-          (i.error = "This is an unsafe domain " + String(e.domain)),
-          i
-        );
+        return ((i.valid = !1), (i.error = "This is an unsafe domain"), i);
       if (((l.port = (e.port != null && String(e.port)) || ""), e.userInfo))
         return (
           (i.valid = !1),
-          (i.error =
-            "Invalid URI: (userinfo is not allowed in a URI " +
-            String(e.userInfo) +
-            ")"),
+          (i.error = "Invalid URI: (userinfo is not allowed in a URI)"),
           i
         );
       var s = t != null && t !== "" ? t : D(l, !1);
       return l.domain === "" && l.path.indexOf("\\") !== -1
         ? ((i.valid = !1),
-          (i.error =
-            "Invalid URI: (no domain but multiple back-slashes " + s + ")"),
+          (i.error = "Invalid URI: (no domain but multiple back-slashes)"),
           i)
         : !l.protocol && y.test(s)
           ? ((i.valid = !1),
-            (i.error = "Invalid URI: (unsafe protocol-relative URI " + s + ")"),
+            (i.error = "Invalid URI: (unsafe protocol-relative URI)"),
             i)
           : l.domain !== "" && l.path !== "" && !l.path.startsWith("/")
             ? ((i.valid = !1),
               (i.error =
-                "Invalid URI: (domain and pathwhere path lacks leading slash " +
-                s +
-                ")"),
+                "Invalid URI: (domain and pathwhere path lacks leading slash)"),
               i)
             : (l.protocol !== "" &&
                 l.protocol !== "file" &&

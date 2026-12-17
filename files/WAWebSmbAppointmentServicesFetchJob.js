@@ -118,12 +118,13 @@ __d(
       return c;
     }
     function f(e) {
-      var t = e.color;
+      var t,
+        n = e.color;
       return {
         serviceId: g(e.id, "id"),
         title: g(e.title, "title"),
         durationMinutes: g(e.duration_minutes, "duration_minutes"),
-        color: t == null ? null : t,
+        color: n == null ? null : n,
         locationTypes: e.location_types.map(function (e) {
           return e;
         }),
@@ -148,6 +149,7 @@ __d(
         acceptMode: g(e.accept_mode, "accept_mode"),
         minNoticeMinutes: g(e.min_notice_minutes, "min_notice_minutes"),
         maxAdvanceDays: g(e.max_advance_days, "max_advance_days"),
+        slotCapacity: (t = e.slot_capacity) != null ? t : void 0,
       };
     }
     function g(e, t) {

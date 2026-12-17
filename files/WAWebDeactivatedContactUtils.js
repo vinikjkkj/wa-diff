@@ -3,7 +3,6 @@ __d(
   [
     "WAWebChatCollection",
     "WAWebConversationDeprecatedLidChatUtils",
-    "WAWebDeactivatedRecentMessageUtils",
     "WAWebDeactivatedVerifiedActiveStore",
     "WAWebLidMigrationUtils",
     "WAWebOutContactCollection",
@@ -29,9 +28,6 @@ __d(
           e.accountLid,
           o("WAWebSyncedNonWAContactUtils").getSyncedNonWAContactId(n),
         ) &&
-        !o(
-          "WAWebDeactivatedRecentMessageUtils",
-        ).hasRecentDeactivatedChatMessage(e) &&
         o("WAWebOutContactInviteGating").isInviteDeactivatedUserWebEnabled()
       );
     }

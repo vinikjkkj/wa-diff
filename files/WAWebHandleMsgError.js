@@ -53,6 +53,21 @@ __d(
         return (babelHelpers.inheritsLoose(t, e), t);
       })((s = o("WACustomError")).CustomError),
       d = (function (e) {
+        function t() {
+          var t;
+          return (
+            (t =
+              e.call(
+                this,
+                "Group root key appdata does not match the decrypted message",
+              ) || this),
+            (t.name = "GroupRootKeyAppdataMismatchError"),
+            t
+          );
+        }
+        return (babelHelpers.inheritsLoose(t, e), t);
+      })(s.CustomError),
+      m = (function (e) {
         function t(t) {
           var n;
           return (
@@ -63,7 +78,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      m = (function (e) {
+      p = (function (e) {
         function t(t, n, r) {
           var o, a;
           return (
@@ -80,12 +95,12 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      p = n("$InternalEnum")({
+      _ = n("$InternalEnum")({
         MessageNotAllowed: 420,
         StaleGroupAddressingMode: 421,
         NewChatMessagesCapped: 475,
       }),
-      _ = (function (e) {
+      f = (function (e) {
         function t(t) {
           var n;
           return (
@@ -103,7 +118,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      f = (function (e) {
+      g = (function (e) {
         function t() {
           var t;
           return (
@@ -114,7 +129,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      g = (function (e) {
+      h = (function (e) {
         function t() {
           var t;
           return (
@@ -125,7 +140,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      h = (function (e) {
+      y = (function (e) {
         function t(t) {
           var n;
           return (
@@ -136,7 +151,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      y = n("$InternalEnum")({
+      C = n("$InternalEnum")({
         INVALID_POLL_UPDATE_STANZA: "poll_update_message_stanza_invalid",
         INVALID_REACTION_STANZA: "reaction_message_stanza_invalid",
         INVALID_PIN_IN_CHAT_STANZA: "pin_in_chat_message_stanza_invalid",
@@ -156,7 +171,7 @@ __d(
         INVALID_INSTANT_VIDEO_STANZA: "instant_video_message_stanza_invalid",
         INVALID_SCHEDULED_MESSAGE_STANZA: "scheduled_message_stanza_invalid",
       }),
-      C = (function (e) {
+      b = (function (e) {
         function t(t) {
           var n;
           return (
@@ -172,8 +187,8 @@ __d(
           );
         }
         return (babelHelpers.inheritsLoose(t, e), t);
-      })(m),
-      b = (function (e) {
+      })(p),
+      v = (function (e) {
         function t(t) {
           var n;
           return (
@@ -189,9 +204,9 @@ __d(
           );
         }
         return (babelHelpers.inheritsLoose(t, e), t);
-      })(m),
-      v = n("$InternalEnum")({ Invalid: "invalid", Missing: "missing" }),
-      S = (function (e) {
+      })(p),
+      S = n("$InternalEnum")({ Invalid: "invalid", Missing: "missing" }),
+      R = (function (e) {
         function t(t) {
           var n;
           return (
@@ -199,10 +214,10 @@ __d(
               e.call(
                 this,
                 t + " reporting token",
-                t === v.Invalid
+                t === S.Invalid
                   ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                       .INVALID_REPORTING_TOKEN
-                  : t === v.Missing
+                  : t === S.Missing
                     ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                         .MISSING_REPORTING_TOKEN
                     : (function () {
@@ -219,20 +234,21 @@ __d(
           );
         }
         return (babelHelpers.inheritsLoose(t, e), t);
-      })(m);
+      })(p);
     ((l.DeviceSentMessageError = c),
-      (l.UnknownDeviceMessageError = d),
-      (l.MessageValidationError = m),
-      (l.MessageSentAckErrorCode = p),
-      (l.MessageSentAckError = _),
-      (l.AeaSendBlockedError = f),
-      (l.KeyChangedRecipientsError = g),
-      (l.BizNodeValidationError = h),
-      (l.MessageProtobufMismatchErrorCode = y),
-      (l.MessageProtobufMismatchError = C),
-      (l.MessageProtobufInvalidMessageTypes = b),
-      (l.ReportingTokenDropKind = v),
-      (l.ReportingTokenDropError = S));
+      (l.GroupRootKeyAppdataMismatchError = d),
+      (l.UnknownDeviceMessageError = m),
+      (l.MessageValidationError = p),
+      (l.MessageSentAckErrorCode = _),
+      (l.MessageSentAckError = f),
+      (l.AeaSendBlockedError = g),
+      (l.KeyChangedRecipientsError = h),
+      (l.BizNodeValidationError = y),
+      (l.MessageProtobufMismatchErrorCode = C),
+      (l.MessageProtobufMismatchError = b),
+      (l.MessageProtobufInvalidMessageTypes = v),
+      (l.ReportingTokenDropKind = S),
+      (l.ReportingTokenDropError = R));
   },
   98,
 );

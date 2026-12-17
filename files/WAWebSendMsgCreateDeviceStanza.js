@@ -88,12 +88,13 @@ __d(
         c = i.sessionScope,
         d = i.to;
       if (
-        (await o("WAWebManageE2ESessionsJob").ensureE2ESessions({
-          identityChanged: !1,
-          sessionScope:
-            c != null ? c : o("WAWebSessionScope").SessionScope.DEFAULT,
-          wids: [s],
-        }),
+        (i.expectedIdentityKey == null &&
+          (await o("WAWebManageE2ESessionsJob").ensureE2ESessions({
+            identityChanged: !1,
+            sessionScope:
+              c != null ? c : o("WAWebSessionScope").SessionScope.DEFAULT,
+            wids: [s],
+          })),
         l.type === u.AppStateSync)
       )
         return Promise.reject(
@@ -180,7 +181,6 @@ __d(
     }
     async function p(t) {
       var n,
-        r,
         a,
         i,
         l,
@@ -188,223 +188,237 @@ __d(
         d,
         m,
         p,
-        f = t.msgProtobuf,
-        g = t.msgRecord,
-        h = t.origin,
-        y = t.params,
-        C = g.data,
-        b = y.botMessageSecret,
-        v = y.isLidBot,
-        S = y.option,
-        R = y.to,
-        L,
-        E;
-      y.type === "user" ? (L = y.recipient) : (E = y.participant);
-      var k = E || R,
-        I = (n = S.retryCount) != null ? n : 0,
-        T = o("WAWebBackendJobsCommon").mediaTypeFromProtobuf(f),
-        D = C.id,
-        x = o("WAWebBackendJobsCommon").getMetricEditTypeFromMsg(f, C),
-        $ = !1;
-      if (I > 0) {
-        var P;
-        ((P = g.data) == null
+        f,
+        g,
+        h,
+        y = t.msgProtobuf,
+        C = t.msgRecord,
+        b = t.origin,
+        v = t.params,
+        S = C.data,
+        R = v.botMessageSecret,
+        L = v.isLidBot,
+        E = v.option,
+        k = v.to,
+        I,
+        T;
+      v.type === "user" ? (I = v.recipient) : (T = v.participant);
+      var D = T || k,
+        x = (n = E.retryCount) != null ? n : 0,
+        $ = o("WAWebBackendJobsCommon").mediaTypeFromProtobuf(y),
+        P = S.id,
+        N = o("WAWebBackendJobsCommon").getMetricEditTypeFromMsg(y, S),
+        M = !1;
+      if (x > 0) {
+        var w;
+        ((w = C.data) == null
           ? void 0
-          : P.senderOrRecipientAccountTypeHosted) === !0 && ($ = !0);
+          : w.senderOrRecipientAccountTypeHosted) === !0 && (M = !0);
       }
-      var N = R.isBot() && L != null && !L.isBot(),
-        M = !!(((r = E) != null && r.isBot()) || N),
-        w =
-          y.type === "group" &&
-          ((a = E) == null ? void 0 : a.isBot()) === !0 &&
-          ((i = y.groupData.groupAgentParticipants) == null
+      var A = k.isBot() && I != null && !I.isBot(),
+        F = !!(((a = T) != null && a.isBot()) || A),
+        O =
+          v.type === "group" &&
+          ((i = T) == null ? void 0 : i.isBot()) === !0 &&
+          ((l = v.groupData.groupAgentParticipants) == null
             ? void 0
-            : i.some(function (e) {
-                return e.equals(E);
+            : l.some(function (e) {
+                return e.equals(T);
               })) === !0,
-        A =
-          y.type === "group"
-            ? (l =
-                (c = y.groupAgentPolicyParticipants) != null
-                  ? c
-                  : y.groupData.groupAgentParticipants) != null
-              ? l
+        B =
+          v.type === "group"
+            ? (c =
+                (d = v.groupAgentPolicyParticipants) != null
+                  ? d
+                  : v.groupData.groupAgentParticipants) != null
+              ? c
               : []
             : [],
-        F =
-          ((d = E) == null ? void 0 : d.isBot()) === !0 &&
-          A.some(function (e) {
-            return e.equals(E);
+        W =
+          ((m = T) == null ? void 0 : m.isBot()) === !0 &&
+          B.some(function (e) {
+            return e.equals(T);
           }),
-        O =
-          y.type === "group" &&
-          E != null &&
-          E.equals(o("WAWebBotUtils").META_BOT_FBID_WID),
-        B = F || (O && A.length > 0),
-        W = !1;
+        q =
+          v.type === "group" &&
+          T != null &&
+          T.equals(o("WAWebBotUtils").META_BOT_FBID_WID),
+        U = W || (q && B.length > 0),
+        V = !1;
       if (
-        (m = E) != null &&
-        m.isBot() &&
+        (p = T) != null &&
+        p.isBot() &&
         o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled()
       ) {
-        var q = g.data.id.remote,
-          U = await o("WAWebGroupMsgSendUtils").getGroupData(
-            q.toString(),
+        var H = C.data.id.remote,
+          G = await o("WAWebGroupMsgSendUtils").getGroupData(
+            H.toString(),
             void 0,
           );
-        W = U.isOpenBotGroup === !0;
+        V = G.isOpenBotGroup === !0;
       }
-      var V =
-          k.isHosted() &&
+      var z =
+          D.isHosted() &&
           o("WAWebMessagingGatingUtils").isSimpleSignalEnabled(),
-        H = w || (M && b != null),
-        G = H
+        j = O || (F && R != null),
+        K = j
           ? await o(
               "WAWebE2EProtoGenerator",
             ).updateBotInvokeMsgProtoCopyForCapi({
-              message: f,
-              messageSecret: C.messageSecret,
-              botMessageSecret: b,
+              message: y,
+              messageSecret: S.messageSecret,
+              botMessageSecret: R,
               groupHasMuseAgent:
-                y.type === "group" && y.groupHasMuseAgent === !0,
-              hasGroupAgentTarget: B,
-              hasOpenBotTarget: O,
-              isGroupAgentParticipantSend: F,
-              isGroupMsg: y.type === "group",
-              isOpenBotGroup: W,
-              mentionedJidList: B && !O ? null : C.mentionedJidList,
+                v.type === "group" && v.groupHasMuseAgent === !0,
+              hasGroupAgentTarget: U,
+              hasOpenBotTarget: q,
+              isGroupAgentParticipantSend: W,
+              isGroupMsg: v.type === "group",
+              isOpenBotGroup: V,
+              mentionedJidList: U && !q ? null : S.mentionedJidList,
             })
-          : f,
-        z =
-          F && ((p = E) == null ? void 0 : p.isFbidBot()) === !0
-            ? o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(G)
-            : G,
-        j =
-          y.type === "user" &&
-          S.type === u.Retry &&
-          !M &&
-          !o("WAWebUserUtils").isMeAccount(R),
-        K =
-          y.type === "group"
-            ? y.sessionScope
-            : await o("WAWebPQSessionScope").resolvePqSendScope(k, j),
-        Q = o("WAWebWasaHatchOutboundWrapper").shouldWrapHatchOutbound(
-          C.id.remote,
-          k,
-          C.subtype,
+          : y,
+        Q =
+          W && ((f = T) == null ? void 0 : f.isFbidBot()) === !0
+            ? o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(K)
+            : K,
+        X =
+          v.type === "user" &&
+          E.type === u.Retry &&
+          !F &&
+          !o("WAWebUserUtils").isMeAccount(k),
+        Y =
+          v.type === "group"
+            ? v.sessionScope
+            : await o("WAWebPQSessionScope").resolvePqSendScope(D, X),
+        J = o("WAWebWasaHatchOutboundWrapper").shouldWrapHatchOutbound(
+          S.id.remote,
+          D,
+          S.subtype,
         )
           ? await o("WAWebWasaHatchOutboundWrapper").wrapHatchOutboundMessage({
-              currentStanzaId: C.id.id,
-              innerMessage: z,
+              currentStanzaId: S.id.id,
+              innerMessage: Q,
             })
-          : z,
-        X = await o("WAWebEncryptMsgProtobuf").encryptMsgProtobuf(
-          k,
-          I,
-          Q,
-          C,
+          : Q,
+        Z = await o("WAWebEncryptMsgProtobuf").encryptMsgProtobuf(
+          D,
           x,
-          K,
-          V,
+          J,
+          S,
+          N,
+          Y,
+          z,
           void 0,
-          y.type === "group" ? y.identityKey : void 0,
+          (g =
+            (h = v.expectedIdentityKey) == null ? void 0 : h.slice().buffer) !=
+            null
+            ? g
+            : v.type === "group"
+              ? v.identityKey
+              : void 0,
         ),
-        Y = X.ciphertext,
-        J = X.type,
-        Z = null;
-      if (J === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg) {
-        var ee = await o("WAWebAdvSignatureApi").getADVEncodedIdentity();
-        Z = o("WAWap").wap("device-identity", null, ee);
+        ee = Z.ciphertext,
+        te = Z.type;
+      if (
+        (v.requirePreKey === !0 || (v.expectedIdentityKey != null && x >= 3)) &&
+        te !== o("WAWebBackendJobs.flow").CiphertextType.Pkmsg
+      )
+        throw r("err")("[messaging] pairwise retry requires a prekey message");
+      var ne = null;
+      if (te === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg) {
+        var re = await o("WAWebAdvSignatureApi").getADVEncodedIdentity();
+        ne = o("WAWap").wap("device-identity", null, re);
       }
-      (S.type !== u.Retry &&
-        (await o("WAWebSendMsgCommonApi").updateIdentityRange(g, [k])),
+      (E.type !== u.Retry &&
+        (await o("WAWebSendMsgCommonApi").updateIdentityRange(C, [D])),
         await o("WAWebSignalProtocolStore")
           .getSignalProtocolStore()
           .flushBufferToDiskIfNotMemOnlyMode());
-      var te;
-      S.pushPriority != null
-        ? (te = o("WAWap").CUSTOM_STRING(S.pushPriority))
-        : (te = S.type === u.AppStateSync ? "high" : o("WAWap").DROP_ATTR);
-      var ne = null;
-      y.type === "group" &&
-        (ne =
-          y.groupData.isLidAddressingMode === !0
+      var oe;
+      E.pushPriority != null
+        ? (oe = o("WAWap").CUSTOM_STRING(E.pushPriority))
+        : (oe = E.type === u.AppStateSync ? "high" : o("WAWap").DROP_ATTR);
+      var ae = null;
+      v.type === "group" &&
+        (ae =
+          v.groupData.isLidAddressingMode === !0
             ? o("WAWebHandleMsgCommon").STANZA_MSG_ADDRESSING_MODE.lid
             : o("WAWebHandleMsgCommon").STANZA_MSG_ADDRESSING_MODE.pn);
-      var re = o("WAWebSendMsgMetaNode").genMetaNode({
-          chatId: R,
-          groupData: y.type === "group" ? y.groupData : void 0,
+      var ie = o("WAWebSendMsgMetaNode").genMetaNode({
+          chatId: k,
+          groupData: v.type === "group" ? v.groupData : void 0,
           includeAttributes: {
-            appendHostedSenderIntent: $,
-            hasPairwisePayload: y.type === "group",
-            isCategoryPeerMessage: S.type === u.AppStateSync,
-            origin: h,
-            sessionScope: y.type === "group" ? K : void 0,
+            appendHostedSenderIntent: M,
+            hasPairwisePayload: v.type === "group",
+            isCategoryPeerMessage: E.type === u.AppStateSync,
+            origin: b,
+            sessionScope: v.type === "group" ? Y : void 0,
           },
-          msgProtobuf: f,
-          msgRecord: g,
+          msgProtobuf: y,
+          msgRecord: C,
         }),
-        oe = L && N ? L : R,
-        ae = o("WAWap").wap(
+        le = I && A ? I : k,
+        se = o("WAWap").wap(
           "enc",
           {
             v: o("WAWap").CUSTOM_STRING(
               o("WAWebBackendJobsCommon").CIPHERTEXT_VERSION.toString(),
             ),
-            type: o("WAWap").CUSTOM_STRING(J),
-            session_type: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(Y)
+            type: o("WAWap").CUSTOM_STRING(te),
+            session_type: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(ee)
               ? o("WAWap").CUSTOM_STRING("pq")
               : o("WAWap").DROP_ATTR,
             state:
-              V && J === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg
+              z && te === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg
                 ? o("WAWap").CUSTOM_STRING("false")
                 : o("WAWap").DROP_ATTR,
-            count: I === 0 ? o("WAWap").DROP_ATTR : o("WAWap").INT(I),
-            mediatype: o("WAWebBackendJobsCommon").encodeMaybeMediaType(T),
+            count: x === 0 ? o("WAWap").DROP_ATTR : o("WAWap").INT(x),
+            mediatype: o("WAWebBackendJobsCommon").encodeMaybeMediaType($),
             "decrypt-fail": o("WAWebBackendJobsCommon").encodeMaybeDecryptFail(
-              o("WAWebE2EProtoUtils").decryptFailAttributeFromProtobuf(f),
+              o("WAWebE2EProtoUtils").decryptFailAttributeFromProtobuf(y),
             ),
           },
-          Y,
+          ee,
         );
-      if (M) {
-        var ie = R.isBot() ? R : E;
-        ((ie != null && ie.isBot()) || s(0, 75934),
-          (ae = await _(ie, ae, v, y.type === "group")));
+      if (F) {
+        var ue = k.isBot() ? k : T;
+        ((ue != null && ue.isBot()) || s(0, 75934),
+          (se = await _(ue, se, L, v.type === "group")));
       }
-      var le =
-          !o("WAWebUserUtils").isMeAccount(R) &&
-          g.data.kind !== o("WAWebMsgType").MsgKind.PeerMessage
+      var ce =
+          !o("WAWebUserUtils").isMeAccount(k) &&
+          C.data.kind !== o("WAWebMsgType").MsgKind.PeerMessage
             ? await o(
                 "WAWebReportingTokenUtils",
               ).genReportingTokenBodyForStanza(
-                g.data,
-                f,
-                D.toString(),
-                S.type === u.Retry ? "retry" : "send",
-                I,
+                C.data,
+                y,
+                P.toString(),
+                E.type === u.Retry ? "retry" : "send",
+                x,
               )
             : null,
-        se,
-        ue,
-        ce;
-      if (o("WAWebUserUtils").isMeAccount(oe) && L != null && L.isRegularUser())
-        if (L.isLid()) {
+        de,
+        me,
+        pe;
+      if (o("WAWebUserUtils").isMeAccount(le) && I != null && I.isRegularUser())
+        if (I.isLid()) {
           if (
-            ((se = o("WAWebApiContact").getPhoneNumber(L)),
+            ((de = o("WAWebApiContact").getPhoneNumber(I)),
             o("WAWebUsernameGatingUtils").usernameDisplayedEnabled())
           ) {
-            var de = await o("WAWebApiContact").getContactRecord(L);
-            (de == null ? void 0 : de.username) != null && (ce = de.username);
+            var _e = await o("WAWebApiContact").getContactRecord(I);
+            (_e == null ? void 0 : _e.username) != null && (pe = _e.username);
           }
         } else {
-          var me;
-          ((ue =
-            (me = y.peerRecipientLid) != null
-              ? me
-              : o("WAWebLidMigrationUtils").toLid(L)),
-            ue != null &&
-              !ue.isLid() &&
+          var fe;
+          ((me =
+            (fe = v.peerRecipientLid) != null
+              ? fe
+              : o("WAWebLidMigrationUtils").toLid(I)),
+            me != null &&
+              !me.isLid() &&
               o("WALogger")
                 .ERROR(
                   e ||
@@ -412,48 +426,48 @@ __d(
                       "createDeviceMsgStanza: peerRecipientLid is not a LID: ",
                       "",
                     ])),
-                  ue.toLogString(),
+                  me.toLogString(),
                 )
                 .sendLogs("peer-recipient-lid-not-lid-device"));
         }
       return o("WAWap").wap(
         "message",
         {
-          id: o("WAWap").CUSTOM_STRING(D.id),
-          to: o("WAWebCommsWapMd").JID(oe),
+          id: o("WAWap").CUSTOM_STRING(P.id),
+          to: o("WAWebCommsWapMd").JID(le),
           participant:
-            E && !M ? o("WAWebCommsWapMd").DEVICE_JID(E) : o("WAWap").DROP_ATTR,
+            T && !F ? o("WAWebCommsWapMd").DEVICE_JID(T) : o("WAWap").DROP_ATTR,
           recipient:
-            L && !M ? o("WAWebCommsWapMd").USER_JID(L) : o("WAWap").DROP_ATTR,
-          type: o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(f),
-          peer_recipient_pn: se
-            ? o("WAWebCommsWapMd").USER_JID(se)
+            I && !F ? o("WAWebCommsWapMd").USER_JID(I) : o("WAWap").DROP_ATTR,
+          type: o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(y),
+          peer_recipient_pn: de
+            ? o("WAWebCommsWapMd").USER_JID(de)
             : o("WAWap").DROP_ATTR,
-          peer_recipient_lid: ue
-            ? o("WAWebCommsWapMd").USER_JID(ue)
+          peer_recipient_lid: me
+            ? o("WAWebCommsWapMd").USER_JID(me)
             : o("WAWap").DROP_ATTR,
           peer_recipient_username:
-            ce !== void 0
+            pe !== void 0
               ? o("WAWap").CUSTOM_STRING(
-                  o("WAWebUsernameTypes").serializeUsername(ce),
+                  o("WAWebUsernameTypes").serializeUsername(pe),
                 )
               : o("WAWap").DROP_ATTR,
-          edit: o("WAWebSendMsgCommonApi").editAttribute(f, C.subtype),
-          category: S.type === u.AppStateSync ? "peer" : o("WAWap").DROP_ATTR,
-          push_priority: te,
+          edit: o("WAWebSendMsgCommonApi").editAttribute(y, S.subtype),
+          category: E.type === u.AppStateSync ? "peer" : o("WAWap").DROP_ATTR,
+          push_priority: oe,
           privacy_sensitive:
-            S.privacySensitive != null
+            E.privacySensitive != null
               ? o("WAWap").CUSTOM_STRING(
-                  S.privacySensitive.valueOf().toString(),
+                  E.privacySensitive.valueOf().toString(),
                 )
               : o("WAWap").DROP_ATTR,
           addressing_mode:
-            ne != null ? o("WAWap").CUSTOM_STRING(ne) : o("WAWap").DROP_ATTR,
+            ae != null ? o("WAWap").CUSTOM_STRING(ae) : o("WAWap").DROP_ATTR,
         },
-        ae,
-        Z,
-        re,
-        le,
+        se,
+        ne,
+        ie,
+        ce,
       );
     }
     async function _(e, t, n, r) {

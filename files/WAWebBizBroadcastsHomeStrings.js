@@ -7,6 +7,7 @@ __d(
     "WAWebFbtCommon",
     "WAWebL10N",
     "WDSTextualLink.react",
+    "intlNumUtils",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -711,14 +712,17 @@ __d(
       return s._(/*BTDS*/ "");
     }
     cn.displayName = cn.name + " [from " + i.id + "]";
-    function dn() {
-      return s._(/*BTDS*/ "");
+    function dn(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
     }
     dn.displayName = dn.name + " [from " + i.id + "]";
     function mn(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
+      return r("WAWebL10N").n(e / 100, void 0, {
+        maximumFractionDigits: 1,
+        minimumFractionDigits: 1,
+        style: "percent",
+      });
     }
-    mn.displayName = mn.name + " [from " + i.id + "]";
     function pn(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "days")]);
     }
@@ -726,7 +730,81 @@ __d(
     function _n() {
       return s._(/*BTDS*/ "");
     }
-    ((_n.displayName = _n.name + " [from " + i.id + "]"),
+    _n.displayName = _n.name + " [from " + i.id + "]";
+    function fn() {
+      return s._(/*BTDS*/ "");
+    }
+    fn.displayName = fn.name + " [from " + i.id + "]";
+    function gn() {
+      return s._(/*BTDS*/ "");
+    }
+    gn.displayName = gn.name + " [from " + i.id + "]";
+    function hn() {
+      return s._(/*BTDS*/ "");
+    }
+    hn.displayName = hn.name + " [from " + i.id + "]";
+    function yn() {
+      return s._(/*BTDS*/ "");
+    }
+    yn.displayName = yn.name + " [from " + i.id + "]";
+    function Cn(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    Cn.displayName = Cn.name + " [from " + i.id + "]";
+    function bn(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    bn.displayName = bn.name + " [from " + i.id + "]";
+    function vn(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    vn.displayName = vn.name + " [from " + i.id + "]";
+    function Sn() {
+      return s._(/*BTDS*/ "");
+    }
+    Sn.displayName = Sn.name + " [from " + i.id + "]";
+    function Rn() {
+      return s._(/*BTDS*/ "");
+    }
+    Rn.displayName = Rn.name + " [from " + i.id + "]";
+    function Ln(e) {
+      return s._(/*BTDS*/ "", [s._param("broadcast name", e)]);
+    }
+    Ln.displayName = Ln.name + " [from " + i.id + "]";
+    function En() {
+      return s._(/*BTDS*/ "");
+    }
+    En.displayName = En.name + " [from " + i.id + "]";
+    function kn() {
+      return s._(/*BTDS*/ "");
+    }
+    kn.displayName = kn.name + " [from " + i.id + "]";
+    function In(e, t) {
+      return s._(/*BTDS*/ "", [s._param("position", e), s._param("total", t)]);
+    }
+    In.displayName = In.name + " [from " + i.id + "]";
+    function Tn(e, t) {
+      return s._(/*BTDS*/ "", [s._param("metric", e), s._param("date", t)]);
+    }
+    ((Tn.displayName = Tn.name + " [from " + i.id + "]"),
       (l.getHomeForYouTitle = c),
       (l.getHomeCreateBroadcastFromTitle = d),
       (l.getBroadcastColumnHeader = m),
@@ -889,10 +967,24 @@ __d(
       (l.getForYouGenericMessage = sn),
       (l.getAccountPerformanceTitle = un),
       (l.getAccountPerformanceSubtitle = cn),
-      (l.getAccountPerformanceWindowGroupLabel = dn),
-      (l.getAccountPerformanceWindowLabel = mn),
+      (l.getAccountPerformanceWindowLabel = dn),
+      (l.getAccountPerformanceRateLabel = mn),
       (l.getAccountPerformanceEmptyLabel = pn),
-      (l.getAccountPerformanceLoadFailedMessage = _n));
+      (l.getAccountPerformanceLoadFailedMessage = _n),
+      (l.getTopBroadcastsTitle = fn),
+      (l.getMostRepliesLabel = gn),
+      (l.getMostDeliveredLabel = hn),
+      (l.getMostWebsiteClicksLabel = yn),
+      (l.getTopBroadcastRepliesCount = Cn),
+      (l.getTopBroadcastDeliveredCount = bn),
+      (l.getTopBroadcastWebsiteClicksCount = vn),
+      (l.getTopBroadcastsSubtitle = Sn),
+      (l.getResendLabel = Rn),
+      (l.getResendBroadcastAriaLabel = Ln),
+      (l.getPreviousBroadcastLabel = En),
+      (l.getNextBroadcastLabel = kn),
+      (l.getTopBroadcastPosition = In),
+      (l.getTopBroadcastMetricWithSentDate = Tn));
   },
   226,
 );

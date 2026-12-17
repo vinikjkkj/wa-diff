@@ -8,7 +8,6 @@ __d(
     "WAWebChatThreadLogging",
     "WAWebGetSharedSessionId",
     "WAWebUserPrefsBot",
-    "WAWebWamEnumMetaAiActionEntryPoint",
     "WAWebWamEnumThreadActionTypes",
   ],
   function (t, n, r, o, a, i, l) {
@@ -103,14 +102,6 @@ __d(
                 .THREAD_ACTION_TYPES.CLICK_NEW_CHAT,
             });
           }),
-          (n.logThreeDotMenuClick = function () {
-            this.log({
-              entryPoint: o("WAWebWamEnumMetaAiActionEntryPoint")
-                .META_AI_ACTION_ENTRY_POINT.THREE_DOT_MENU,
-              threadActionType: o("WAWebWamEnumThreadActionTypes")
-                .THREAD_ACTION_TYPES.THREE_DOT_MENU,
-            });
-          }),
           (n.logThreadEnter = function (t, n, r) {
             this.log({
               entryPoint: n,
@@ -119,37 +110,6 @@ __d(
               threadCreationTs: r == null ? void 0 : r.toString(),
               threadId: t,
             });
-          }),
-          (n.logThreadRename = function (t, n) {
-            this.log({
-              threadActionType: o("WAWebWamEnumThreadActionTypes")
-                .THREAD_ACTION_TYPES.RENAME,
-              threadCreationTs: n == null ? void 0 : n.toString(),
-              threadId: t,
-            });
-          }),
-          (n.logThreadDelete = function (t, n) {
-            var e = this;
-            (async function () {
-              var r = await Promise.all(
-                t.map(function (e) {
-                  return o("WAWebChatThreadLogging").getThreadIDHMAC(e);
-                }),
-              );
-              await Promise.all(
-                r.map(function (r, a) {
-                  var i;
-                  return e.log({
-                    chatId: t[a].key.remote,
-                    hashedThreadId: r,
-                    threadActionType: o("WAWebWamEnumThreadActionTypes")
-                      .THREAD_ACTION_TYPES.DELETE,
-                    threadCreationTs:
-                      n == null || (i = n[a]) == null ? void 0 : i.toString(),
-                  });
-                }),
-              );
-            })();
           }),
           (n.logSearchResultShown = function () {
             this.log({

@@ -6,6 +6,9 @@ __d(
     "WAWebBackendJobs.flow",
     "WAWebDecryptsOutsideInboundMsgRows",
     "WAWebGetMessageCache",
+    "WAWebGroupRootKeyProtocolMsgDetection",
+    "WAWebHandleMsgError",
+    "WAWebHandleMsgMetaUtils",
     "WAWebHandleMsgTypes",
     "WAWebMessageReceiveFlow",
     "WAWebMsgProcessingApiUtils",
@@ -18,43 +21,75 @@ __d(
     "WAWebSignalProtocolStore",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c;
-    async function d(t, n, r, a) {
+    var e, s, u, c, d;
+    async function m(t, n, r, a) {
       var i = t.bizInfo,
         l = t.deviceIdentity,
-        c = t.encs,
-        d = t.hsmInfo,
-        y = t.msgBotInfo,
-        C = t.msgInfo,
-        b = t.msgMeta,
-        v = t.paymentInfo,
-        S = t.rcat,
-        R = t.reportingTokenInfo,
-        L = o("WAWebMsgProcessingApiUtils").getFrom(C);
-      if ((h(c, C), C.author.device != null && C.author.device !== 0)) {
-        var E = await o("WAWebAdvSignatureApi").validateADVwithEncs({
-          author: C.author,
-          deviceIdentity: l,
-          encs: c,
-          offline: !!C.offline,
-        });
-        if (!E)
+        d = t.encs,
+        m = t.hsmInfo,
+        b = t.msgBotInfo,
+        v = t.msgInfo,
+        S = t.msgMeta,
+        R = t.paymentInfo,
+        L = t.rcat,
+        E = t.reportingTokenInfo,
+        k = o("WAWebMsgProcessingApiUtils").getFrom(v),
+        I = o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(S);
+      if (I) {
+        if (!f(d))
+          return o(
+            "WAWebMsgProcessingDecryptionHandler",
+          ).dropGroupRootKeyAppdataMismatch(t, d[0]);
+        try {
+          await o(
+            "WAWebGroupRootKeyProtocolMsgDetection",
+          ).groupRootKeyAppdataValidation.load();
+        } catch (t) {
           return (
             o("WALogger")
               .WARN(
                 e ||
                   (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "[group-root-key] could not load tagged payload validation",
+                  ])),
+              )
+              .tags("messaging"),
+            _(
+              {
+                result: o("WAWebHandleMsgTypes").E2EProcessResult.RETRY,
+                retryCount: d[0].retryCount,
+                failedEncType: d[0].e2eType,
+                placeholderCreated: !1,
+              },
+              r,
+            )
+          );
+        }
+      }
+      if ((C(d, v), v.author.device != null && v.author.device !== 0)) {
+        var T = await o("WAWebAdvSignatureApi").validateADVwithEncs({
+          author: v.author,
+          deviceIdentity: l,
+          encs: d,
+          offline: !!v.offline,
+        });
+        if (!T)
+          return (
+            o("WALogger")
+              .WARN(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "decryptE2EPayload: msgId::",
                     ", validateADVIdentity failed",
                   ])),
-                C.externalId,
+                v.externalId,
               )
               .tags("messaging"),
-            m(a),
-            p(
+            p(a),
+            _(
               {
                 result: o("WAWebHandleMsgTypes").E2EProcessResult.RETRY,
-                retryCount: c[0].retryCount,
+                retryCount: d[0].retryCount,
                 retryReason: o("WAWebSendRetryReceiptJob").RetryReason
                   .AdvFailure,
               },
@@ -62,114 +97,139 @@ __d(
             )
           );
       }
-      var k = !1,
-        I = !1,
-        T = o("WAWebMsgProcessingDecryptionHandler").createDecryptionHandler(
+      var D = !1,
+        x = !1,
+        $,
+        P = o("WAWebMsgProcessingDecryptionHandler").createDecryptionHandler(
           t,
           a == null ? void 0 : a.writePlaceholder,
         ),
-        D = o("WAWebMessageReceiveFlow").startMessageReceiveDecryptTimer(
-          C.externalId,
-          !!C.offline,
+        N = o("WAWebMessageReceiveFlow").startMessageReceiveDecryptTimer(
+          v.externalId,
+          !!v.offline,
         ),
-        x = async function () {
-          var e = P[0],
-            l = P[1],
-            c = _(C, a);
-          if (c == null) return 0;
+        M = async function () {
+          var e = A[0],
+            l = A[1],
+            s = g(v, a);
+          if (s == null) return 0;
           try {
-            if (!T.canDecryptNext(l)) return 1;
-            var m = o(
+            if (!P.canDecryptNext(l)) return 1;
+            var p = o(
                 "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
               ).msgProcessReporter.startMarker(
                 o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
                   .msgProcessReporter.stage.Decryption,
               ),
-              p = await D.timeDecrypt(function () {
+              _ = await N.timeDecrypt(function () {
                 return o("WAWebMsgProcessingDecryptEnc").decryptEnc({
                   enc: l,
-                  from: L,
+                  from: k,
                   parsedMsgPayload: t,
-                  participant: C.author,
+                  participant: v.author,
                   sessionScope: r,
                 });
               });
-            (m == null || m(),
-              o("WALogger")
-                .LOG(
-                  s ||
-                    (s = babelHelpers.taggedTemplateLiteralLoose([
-                      "decryptE2EPayload: msgId::",
-                      " e2eType:",
-                      " done",
-                    ])),
-                  C.externalId,
-                  l.e2eType,
-                )
-                .tags("messaging"));
-            var f = g(l),
-              h = await D.timeProcess(function () {
-                return n(
-                  {
-                    decrypted: p,
-                    info: C,
-                    paymentInfo: v,
-                    e2eInfo: f,
-                    bizInfo: i,
-                    hsmInfo: d,
-                    msgMeta: b,
-                    rcat: S,
-                    msgBotInfo: y,
-                    reportingTokenInfo: R,
-                    signalSaveFollows:
-                      (a == null ? void 0 : a.deferSignalFlush) !== !0,
-                  },
-                  e,
-                );
-              });
-            (o("WAWebPostE2eMessageRecvMetric").postSuccessE2eMessageRecvMetric(
-              { enc: l, from: L, msgMeta: b, msgInfo: C, msgBotInfo: y },
-            ),
-              h.hasInactiveMsg && (k = !0),
-              h.isOrphanAddon === !0 && (I = !0),
+            (p == null || p(),
               o("WALogger")
                 .LOG(
                   u ||
                     (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "decryptE2EPayload: msgId::",
+                      " e2eType:",
+                      " done",
+                    ])),
+                  v.externalId,
+                  l.e2eType,
+                )
+                .tags("messaging"));
+            var f = y(l),
+              h = await N.timeProcess(function () {
+                return n(
+                  babelHelpers.extends(
+                    {
+                      decrypted: _,
+                      info: v,
+                      paymentInfo: R,
+                      e2eInfo: f,
+                      bizInfo: i,
+                      hsmInfo: m,
+                      msgMeta: S,
+                      rcat: L,
+                      msgBotInfo: b,
+                      reportingTokenInfo: E,
+                      signalSaveFollows:
+                        (a == null ? void 0 : a.deferSignalFlush) !== !0,
+                    },
+                    I && d.length === 2 && e === 0
+                      ? { isGroupRootKeySenderKeyPart: !0 }
+                      : null,
+                  ),
+                  e,
+                );
+              });
+            (o("WAWebPostE2eMessageRecvMetric").postSuccessE2eMessageRecvMetric(
+              { enc: l, from: k, msgMeta: S, msgInfo: v, msgBotInfo: b },
+            ),
+              h.hasInactiveMsg && (D = !0),
+              h.isOrphanAddon === !0 && (x = !0),
+              o("WALogger")
+                .LOG(
+                  c ||
+                    (c = babelHelpers.taggedTemplateLiteralLoose([
                       "processDecryptedProto: msgId::",
                       " e2eType:",
                       " done",
                     ])),
-                  C.externalId,
+                  v.externalId,
                   l.e2eType,
                 )
                 .tags("messaging"));
           } catch (e) {
-            T.handleError(l, e);
+            if (
+              e instanceof
+              o("WAWebHandleMsgError").GroupRootKeyAppdataMismatchError
+            )
+              return (($ = l), 0);
+            P.handleError(l, e);
           } finally {
-            c();
+            s();
           }
         },
-        $;
-      for (var P of c.entries()) if ((($ = await x()), $ === 0)) break;
-      (await f(D, a), D.finish());
-      var N = await T.getResult(k, I);
-      return p(N, r);
+        w;
+      for (var A of d.entries()) if (((w = await M()), w === 0)) break;
+      if ((await h(N, a), N.finish(), $ != null))
+        return o(
+          "WAWebMsgProcessingDecryptionHandler",
+        ).dropGroupRootKeyAppdataMismatch(t, $);
+      var F = await P.getResult(D, x);
+      return _(F, r);
     }
-    function m(e) {
+    function p(e) {
       (e == null ? void 0 : e.deferSignalFlush) !== !0 &&
         o(
           "WAWebDecryptsOutsideInboundMsgRows",
         ).noteDecryptOutsideInboundMsgRows();
     }
-    function p(e, t) {
+    function _(e, t) {
       return e.deferReason == null &&
         e.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY &&
         t != null
         ? babelHelpers.extends({}, e, { sessionScope: t })
         : e;
     }
-    function _(e, t) {
+    function f(e) {
+      var t = e[0],
+        n = e[1];
+      return e.length === 1
+        ? !0
+        : e.length === 2
+          ? (t.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg ||
+              t.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Msg) &&
+            n.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Skmsg
+          : !1;
+    }
+    function g(e, t) {
       return (t == null ? void 0 : t.deferCheckpointUntilMessageStaged) === !0
         ? o("WAWebGetMessageCache")
             .getMessageCache()
@@ -178,7 +238,7 @@ __d(
             )
         : r("WAWebNoop");
     }
-    async function f(e, t) {
+    async function h(e, t) {
       (t == null ? void 0 : t.deferSignalFlush) !== !0 &&
         (o(
           "WAWebDecryptsOutsideInboundMsgRows",
@@ -196,7 +256,7 @@ __d(
             .flushBufferToDiskIfNotMemOnlyMode();
         }));
     }
-    function g(e) {
+    function y(e) {
       return {
         retryCount: e.retryCount,
         e2eType: e.e2eType,
@@ -205,13 +265,13 @@ __d(
         isPq: e.sessionType === "pq",
       };
     }
-    function h(e, t) {
+    function C(e, t) {
       e.length === 2 &&
         e[0].e2eType === o("WAWebBackendJobs.flow").CiphertextType.Skmsg &&
         o("WALogger")
           .ERROR(
-            c ||
-              (c = babelHelpers.taggedTemplateLiteralLoose([
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
                 "decryptE2EPayload: msgId::",
                 " skMsg is out of order",
               ])),
@@ -220,7 +280,7 @@ __d(
           .tags("messaging")
           .sendLogs("handleMsg: invalid encs order", { sampling: 0.01 });
     }
-    ((l.decryptE2EPayload = d), (l.toE2EInfo = g));
+    ((l.decryptE2EPayload = m), (l.toE2EInfo = y));
   },
   98,
 );

@@ -161,11 +161,9 @@ __d(
                   ? u.value !== ""
                     ? u.value
                     : null
-                  : u.fieldType === "NOTES"
-                    ? null
-                    : u.fieldType === "BOOLEAN" && u.booleanValue != null
-                      ? Number(u.booleanValue)
-                      : null;
+                  : u.fieldType === "BOOLEAN" && u.booleanValue != null
+                    ? Number(u.booleanValue)
+                    : null;
     }
     function b(e, t, n, r) {
       var a,

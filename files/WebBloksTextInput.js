@@ -45,339 +45,346 @@ __d(
       L = o("WebBloksModel").defineWebBloksAttributeKey("J"),
       E = o("WebBloksModel").defineWebBloksAttributeKey("#"),
       k = o("WebBloksModel").defineWebBloksAttributeKey("$"),
-      I = o("WebBloksModel").defineWebBloksAttributeKey("_"),
-      T = o("WebBloksModel").defineWebBloksAttributeKey("`"),
-      D = o("WebBloksModel").defineWebBloksAttributeKey("a"),
-      x = o("WebBloksModel").defineWebBloksAttributeKey("b"),
-      $ = o("WebBloksModel").defineWebBloksAttributeKey("("),
-      P = o("WebBloksModel").defineWebBloksAttributeKey("B"),
-      N = o("WebBloksModel").defineWebBloksAttributeKey("*"),
-      M = o("WebBloksModel").defineWebBloksAttributeKey("-"),
-      w = o("WebBloksModel").defineWebBloksAttributeKey("."),
-      A = o("WebBloksModel").defineWebBloksAttributeKey("0"),
-      F = o("WebBloksModel").defineWebBloksAttributeKey("?"),
-      O = o("WebBloksModel").defineWebBloksAttributeKey("1"),
-      B = o("WebBloksModel").defineWebBloksAttributeKey("2"),
-      W = o("WebBloksModel").defineWebBloksAttributeKey("3"),
-      q = o("WebBloksModel").defineWebBloksAttributeKey("4"),
-      U = o("WebBloksModel").defineWebBloksAttributeKey("5"),
-      V = o("WebBloksModel").defineWebBloksAttributeKey("6"),
-      H = o("WebBloksModel").defineWebBloksAttributeKey("7"),
-      G = o("WebBloksModel").defineWebBloksAttributeKey("8");
-    function z(e) {
+      I = o("WebBloksModel").defineWebBloksAttributeKey("&"),
+      T = o("WebBloksModel").defineWebBloksAttributeKey("_"),
+      D = o("WebBloksModel").defineWebBloksAttributeKey("`"),
+      x = o("WebBloksModel").defineWebBloksAttributeKey("a"),
+      $ = o("WebBloksModel").defineWebBloksAttributeKey("b"),
+      P = o("WebBloksModel").defineWebBloksAttributeKey("("),
+      N = o("WebBloksModel").defineWebBloksAttributeKey("B"),
+      M = o("WebBloksModel").defineWebBloksAttributeKey("*"),
+      w = o("WebBloksModel").defineWebBloksAttributeKey("-"),
+      A = o("WebBloksModel").defineWebBloksAttributeKey("."),
+      F = o("WebBloksModel").defineWebBloksAttributeKey("0"),
+      O = o("WebBloksModel").defineWebBloksAttributeKey("?"),
+      B = o("WebBloksModel").defineWebBloksAttributeKey("1"),
+      W = o("WebBloksModel").defineWebBloksAttributeKey("2"),
+      q = o("WebBloksModel").defineWebBloksAttributeKey("3"),
+      U = o("WebBloksModel").defineWebBloksAttributeKey("4"),
+      V = o("WebBloksModel").defineWebBloksAttributeKey("5"),
+      H = o("WebBloksModel").defineWebBloksAttributeKey("6"),
+      G = o("WebBloksModel").defineWebBloksAttributeKey("7"),
+      z = o("WebBloksModel").defineWebBloksAttributeKey("8");
+    function j(e) {
       return e.replace(/[\r\n]+/g, "");
     }
-    function j(e) {
+    function K(e) {
       var t = e.value;
       if (/[\r\n]/.test(t)) {
         var n = e.selectionEnd,
           r = e.selectionStart;
-        ((e.value = z(t)),
+        ((e.value = j(t)),
           e.setSelectionRange(
-            z(t.slice(0, r)).length,
-            z(t.slice(0, n)).length,
+            j(t.slice(0, r)).length,
+            j(t.slice(0, n)).length,
           ));
       }
     }
-    function K(e) {
+    function Q(e) {
       var t,
         n,
         a,
         i,
         l,
         u,
-        K = e.externalStyle,
-        X = e.node,
-        Y = X.get(O),
-        J = X.get(B),
-        Z = X.get(V),
-        ee = X.get(S),
-        te = X.get(U),
-        ne = X.get(W),
-        re = X.get(q),
-        oe = X.getSubNode(H),
-        ae = X.get(E),
-        ie = X.get(F),
-        le = X.getSubNode(v),
-        se = X.get(k),
-        ue = X.get(I),
-        ce = X.get(T),
-        de = X.get(D),
-        me = X.get(x),
-        pe = X.get($),
-        _e = X.get(G),
-        fe = X.get(L),
-        ge = X.getExpression(A),
-        he = X.getExpression(w),
-        ye = X.getExpression(N),
-        Ce = X.getExpression(M),
-        be = X.getExpression(b),
-        ve = o("WebBloksBooleanUtils").isTrue(ie),
-        Se = o("WebBloksBooleanUtils").isFalse(Y),
-        Re = ve && o("WebBloksBooleanUtils").isTrue(Y),
-        Le = o("WebBloksStyle").useStyle(X, K, void 0, L),
-        Ee = Le.ref,
-        ke = Le.style,
-        Ie = Le.wrapper,
-        Te = Le.wrapperProps,
-        De = o("WebBloksTheme").useTheme().getTheme(),
-        xe =
-          (re != null &&
-            o("WebBloksUtils").convertRGBArrToString(
-              o("WebBloksUtils").convertRGBOrHexStringToArr(re),
-            )) ||
-          (oe && o("WebBloksUtils").getRGBColorWithTheme(oe, De)),
-        $e =
-          le != null
-            ? o("WebBloksUtils").getRGBColorWithTheme(le, De)
-            : "transparent",
+        Q = e.externalStyle,
+        Y = e.node,
+        J = Y.get(B),
+        Z = Y.get(W),
+        ee = Y.get(H),
+        te = Y.get(S),
+        ne = Y.get(V),
+        re = Y.get(q),
+        oe = Y.get(U),
+        ae = Y.getSubNode(G),
+        ie = Y.get(E),
+        le = Y.get(O),
+        se = Y.getSubNode(v),
+        ue = Y.get(k),
+        ce = Y.getSubNode(I),
+        de = Y.get(T),
+        me = Y.get(D),
+        pe = Y.get(x),
+        _e = Y.get($),
+        fe = Y.get(P),
+        ge = Y.get(z),
+        he = Y.get(L),
+        ye = Y.getExpression(F),
+        Ce = Y.getExpression(A),
+        be = Y.getExpression(M),
+        ve = Y.getExpression(w),
+        Se = Y.getExpression(b),
+        Re = o("WebBloksBooleanUtils").isTrue(le),
+        Le = o("WebBloksBooleanUtils").isFalse(J),
+        Ee = Re && o("WebBloksBooleanUtils").isTrue(J),
+        ke = o("WebBloksStyle").useStyle(Y, Q, void 0, L),
+        Ie = ke.ref,
+        Te = ke.style,
+        De = ke.wrapper,
+        xe = ke.wrapperProps,
+        $e = o("WebBloksTheme").useTheme().getTheme(),
         Pe =
-          ee != null ? o("WebBloksUtils").getRGBColorWithTheme(ee, De) : "auto",
-        Ne = o("WebBloksComponentContext").useWebBloksContext(),
-        Me = Ne.bloksContext,
-        we = Ne.executeCatch,
-        Ae = _(!1),
-        Fe = _(null),
-        Oe = Me.initAssociatedObject_INTERNAL(
-          X,
+          (oe != null &&
+            o("WebBloksUtils").convertRGBArrToString(
+              o("WebBloksUtils").convertRGBOrHexStringToArr(oe),
+            )) ||
+          (ae && o("WebBloksUtils").getRGBColorWithTheme(ae, $e)),
+        Ne =
+          se != null
+            ? o("WebBloksUtils").getRGBColorWithTheme(se, $e)
+            : "transparent",
+        Me =
+          te != null ? o("WebBloksUtils").getRGBColorWithTheme(te, $e) : "auto",
+        we = o("WebBloksComponentContext").useWebBloksContext(),
+        Ae = we.bloksContext,
+        Fe = we.executeCatch,
+        Oe = _(!1),
+        Be = _(null),
+        We = Ae.initAssociatedObject_INTERNAL(
+          Y,
           o("WebBloksConstants").TEXT_INPUT_ASSOCIATED_OBJECT,
-          { ref: Fe, text: null },
+          { ref: Be, text: null },
         );
       p(
         function () {
-          Me.updateAssociatedObject_INTERNAL(
-            X,
+          Ae.updateAssociatedObject_INTERNAL(
+            Y,
             o("WebBloksConstants").TEXT_INPUT_ASSOCIATED_OBJECT,
-            { ref: Fe },
+            { ref: Be },
           );
         },
-        [Me, X],
+        [Ae, Y],
       );
-      var Be = c(
+      var qe = c(
           function (e) {
-            Me.updateAssociatedObject_INTERNAL(
-              X,
+            Ae.updateAssociatedObject_INTERNAL(
+              Y,
               o("WebBloksConstants").TEXT_INPUT_ASSOCIATED_OBJECT,
               { text: e },
             );
           },
-          [Me, X],
+          [Ae, Y],
         ),
-        We = o(
+        Ue = o(
           "WebBloksTextInputMaskExtensionHandlerUtils",
-        ).getTextInputMaskExtensionProps(X),
-        qe = o(
+        ).getTextInputMaskExtensionProps(Y),
+        Ve = o(
           "WebBloksTextInputDatePickerExtensionHandlerUtils",
-        ).useWebBloksTextInputDateProps(X),
-        Ue = Me.objectSet.environment.fontFamilyMappings,
-        Ve =
-          (t = We == null ? void 0 : We.typeOverride) != null
+        ).useWebBloksTextInputDateProps(Y),
+        He = Ae.objectSet.environment.fontFamilyMappings,
+        Ge =
+          (t = Ue == null ? void 0 : Ue.typeOverride) != null
             ? t
-            : qe == null
+            : Ve == null
               ? void 0
-              : qe.typeOverride,
-        He = r("useWebBloksTextInputFormatValue")(X, X.get(P), X.get(R)),
-        Ge = o(
+              : Ve.typeOverride,
+        ze = r("useWebBloksTextInputFormatValue")(Y, Y.get(N), Y.get(R)),
+        je = o(
           "WebBloksBKSTextInputFormatterHandlerUtils",
-        ).useBKSTextInputFormatter(X),
-        ze = qe == null ? void 0 : qe.onChange,
-        je = o("WebBloksBooleanUtils").isFalse(fe) || Te.disabled === !0,
-        Ke = (n = We == null ? void 0 : We.maxLength) != null ? n : pe,
-        Qe = o("WebBloksTextInputHelpers").getInputTypeProps(
-          Ve != null ? Ve : _e,
+        ).useBKSTextInputFormatter(Y),
+        Ke = Ve == null ? void 0 : Ve.onChange,
+        Qe = o("WebBloksBooleanUtils").isFalse(he) || xe.disabled === !0,
+        Xe = (n = Ue == null ? void 0 : Ue.maxLength) != null ? n : fe,
+        Ye = o("WebBloksTextInputHelpers").getInputTypeProps(
+          Ge != null ? Ge : ge,
         ),
-        Xe = qe != null && qe.initialValue ? qe.initialValue : J,
-        Ye = Oe.text,
-        Je = f((a = Ye != null ? Ye : Xe) != null ? a : ""),
-        Ze = Je[0],
-        et = Je[1],
-        tt = f(Xe),
-        nt = tt[0],
-        rt = tt[1],
-        ot = _(null);
+        Je = Ve != null && Ve.initialValue ? Ve.initialValue : Z,
+        Ze = We.text,
+        et = f((a = Ze != null ? Ze : Je) != null ? a : ""),
+        tt = et[0],
+        nt = et[1],
+        rt = f(Je),
+        ot = rt[0],
+        at = rt[1],
+        it = _(null);
       (p(
         function () {
-          Xe !== nt &&
-            (Xe !== ot.current &&
-              ((Ae.current = !1),
-              Be(Xe != null ? Xe : ""),
-              et(Xe != null ? Xe : "")),
-            rt(Xe));
+          Je !== ot &&
+            (Je !== it.current &&
+              ((Oe.current = !1),
+              qe(Je != null ? Je : ""),
+              nt(Je != null ? Je : "")),
+            at(Je));
         },
-        [X, nt, Xe, Be],
+        [Y, ot, Je, qe],
       ),
         p(
           function () {
-            if (ve && Ee.current != null && Ze !== nt) {
-              Ee.current.style.height = "0px";
-              var e = Ee.current.scrollHeight;
-              Ee.current.style.height = e + "px";
+            if (Re && Ie.current != null && tt !== ot) {
+              Ie.current.style.height = "0px";
+              var e = Ie.current.scrollHeight;
+              Ie.current.style.height = e + "px";
             }
           },
-          [nt, Ee, ve, Ze],
+          [ot, Ie, Re, tt],
         ));
-      var at = c(
+      var lt = c(
           function (e) {
-            var t = Re ? z(e) : e,
+            var t = Ee ? j(e) : e,
               n = !0;
             if (
-              (be != null &&
+              (Se != null &&
                 (n = o("WebBloksBooleanUtils").isTrue(
-                  o("WebBloksUtils").cast(we(X, be, [Ze, t])),
+                  o("WebBloksUtils").cast(Fe(Y, Se, [tt, t])),
                 )),
               n)
             ) {
-              Ae.current = !1;
-              var r = He(Ze, t);
-              ((r = Ge(r)), Be(r), et(r));
+              Oe.current = !1;
+              var r = ze(tt, t);
+              ((r = je(r)), qe(r), nt(r));
             }
           },
-          [be, we, Ge, He, Re, X, Ze, Be],
+          [Se, Fe, je, ze, Ee, Y, tt, qe],
         ),
-        it = _(!0);
+        st = _(!0);
       d(
         function () {
           var e,
-            t = (e = Oe.text) != null ? e : Ze;
-          if (it.current && ((it.current = !1), Ye == null || Xe === Ye)) {
-            ot.current = t;
+            t = (e = We.text) != null ? e : tt;
+          if (st.current && ((st.current = !1), Ze == null || Je === Ze)) {
+            it.current = t;
             return;
           }
-          t !== ot.current &&
-            ((ot.current = t),
-            ge != null && we(X, ge, [X, Me]),
-            ze != null && ze(Ze));
+          t !== it.current &&
+            ((it.current = t),
+            ye != null && Fe(Y, ye, [Y, Ae]),
+            Ke != null && Ke(tt));
         },
-        [Ze],
+        [tt],
       );
-      var lt = function (t) {
+      var ut = function (t) {
           (t.keyCode === o("WebBloksConstants").KEY_RETURN &&
-            (he != null && we(X, he, [X, Me]), Re && t.preventDefault()),
+            (Ce != null && Fe(Y, Ce, [Y, Ae]), Ee && t.preventDefault()),
             (t.keyCode === o("WebBloksConstants").KEY_RETURN ||
               t.keyCode === o("WebBloksConstants").KEY_SPACE) &&
               t.stopPropagation());
         },
-        st = function (t) {
+        ct = function (t) {
           t.keyCode === o("WebBloksConstants").KEY_SPACE && t.stopPropagation();
         },
-        ut =
-          ye != null
+        dt =
+          be != null
             ? function () {
-                we(X, ye, [X, Me]);
+                Fe(Y, be, [Y, Ae]);
               }
             : void 0,
-        ct = r("useQueuedBlurEventForWebBloks")(Ee, function () {
-          Ce != null && we(X, Ce, [X, Me]);
+        mt = r("useQueuedBlurEventForWebBloks")(Ie, function () {
+          ve != null && Fe(Y, ve, [Y, Ae]);
         }),
-        dt = Ce != null ? ct : void 0,
-        mt = g(h, y, C),
-        pt = _(mt),
-        _t = _(!1);
+        pt = ve != null ? mt : void 0,
+        _t = g(h, y, C),
+        ft = _(_t),
+        gt = _(!1);
       d(
         function () {
           if (
             window.wbloks_text_input_adopts_hydrated_value === !0 &&
-            !pt.current &&
-            !_t.current
+            !ft.current &&
+            !gt.current
           ) {
-            _t.current = !0;
-            var e = Ee.current;
+            gt.current = !0;
+            var e = Ie.current;
             (e instanceof HTMLInputElement ||
               e instanceof HTMLTextAreaElement) &&
-              (e.value !== Ze && at(e.value),
-              document.activeElement === e && ye != null && we(X, ye, [X, Me]));
+              (e.value !== tt && lt(e.value),
+              document.activeElement === e && be != null && Fe(Y, be, [Y, Ae]));
           }
         },
-        [Me, we, X, ye, at, Ee, Ze],
+        [Ae, Fe, Y, be, lt, Ie, tt],
       );
-      var ft = babelHelpers.extends(
+      var ht = babelHelpers.extends(
           {},
-          ke,
-          o("WebBloksTextStyle").getTextStyle(Z),
+          Te,
+          o("WebBloksTextStyle").getTextStyle(ee),
           {
-            background: $e,
-            color: xe != null ? xe : void 0,
+            background: Ne,
+            color: Pe != null ? Pe : void 0,
             fontFamily:
-              (i = o("WebBloksTextStyle").getFontFamily(ae, Ue)) != null
+              (i = o("WebBloksTextStyle").getFontFamily(ie, He)) != null
                 ? i
                 : void 0,
             fontVariationSettings:
               (l = o("WebBloksTextStyle").getFontVariationSettings(
-                ae,
-                Ue,
-                De,
-                ke,
+                ie,
+                He,
+                $e,
+                Te,
               )) != null
                 ? l
                 : void 0,
-            fontSize: o("WebBloksUtils").toPx(te),
+            fontSize: o("WebBloksUtils").toPx(ne),
             lineHeight: o("WebBloksTextStyle").getLineHeight(),
             outline: "none",
-            textAlign: o("WebBloksUtils").toHyphen(ne),
-            caretColor: Pe,
+            textAlign: o("WebBloksUtils").toHyphen(re),
+            caretColor: Me,
+            "--wbloks-text-input-placeholder-color":
+              ce != null
+                ? o("WebBloksUtils").getRGBColorWithTheme(ce, $e)
+                : void 0,
           },
         ),
-        gt = o("WebBloksStyle").classNames(
+        yt = o("WebBloksStyle").classNames(
           o("WebBloksStyle").WebBloksStyles.container,
-          Q.base,
+          X.base,
         ),
-        ht = babelHelpers.extends(
+        Ct = babelHelpers.extends(
           {},
-          Te,
-          Qe,
-          (u = qe == null ? void 0 : qe.minmaxProps) != null ? u : {},
+          xe,
+          { "data-wbloks-themed-placeholder": ce != null ? !0 : void 0 },
+          Ye,
+          (u = Ve == null ? void 0 : Ve.minmaxProps) != null ? u : {},
           {
-            autoCapitalize: ue,
-            autoComplete: ce,
-            autoCorrect: de,
-            disabled: je,
-            maxLength: Ke,
-            name: me,
+            autoCapitalize: de,
+            autoComplete: me,
+            autoCorrect: pe,
+            disabled: Qe,
+            maxLength: Xe,
+            name: _e,
             onChange: function (t) {
               var e = t.target;
-              (Re && e instanceof HTMLTextAreaElement && j(e), at(e.value));
+              (Ee && e instanceof HTMLTextAreaElement && K(e), lt(e.value));
             },
-            onKeyDown: lt,
-            onKeyUp: st,
-            onFocus: ut,
-            onBlur: dt,
-            placeholder: se,
-            value: Ze,
+            onKeyDown: ut,
+            onKeyUp: ct,
+            onFocus: dt,
+            onBlur: pt,
+            placeholder: ue,
+            value: tt,
             onClick: function (t) {
               t.stopPropagation();
             },
           },
         ),
-        yt = c(
+        bt = c(
           function (e) {
-            Ae.current ||
-              (at(String(e)),
-              (Ae.current = !0),
-              ge != null && we(X, ge, [X, Me]),
+            Oe.current ||
+              (lt(String(e)),
+              (Oe.current = !0),
+              ye != null && Fe(Y, ye, [Y, Ae]),
               typeof window.requestIdleCallback == "function"
                 ? window.requestIdleCallback(function () {
-                    Ae.current = !1;
+                    Oe.current = !1;
                   })
                 : window.setTimeout(function () {
-                    Ae.current = !1;
+                    Oe.current = !1;
                   }, 50));
           },
-          [Me, we, X, at, ge],
+          [Ae, Fe, Y, lt, ye],
         ),
-        Ct = c(
+        vt = c(
           function () {
-            var e = Ee.current;
+            var e = Ie.current;
             if (
               e instanceof HTMLInputElement ||
               e instanceof HTMLTextAreaElement
             )
               return { start: e.selectionStart, end: e.selectionEnd };
           },
-          [Ee],
+          [Ie],
         ),
-        bt = c(
+        St = c(
           function () {
-            var e = Ee.current;
+            var e = Ie.current;
             if (
               e instanceof HTMLInputElement &&
               e.selectionStart != null &&
@@ -393,54 +400,54 @@ __d(
             }
             e == null || e.focus();
           },
-          [Ee],
+          [Ie],
         ),
-        vt = c(
+        Rt = c(
           function () {
             var e;
-            return (e = Ee.current) == null ? void 0 : e.blur();
+            return (e = Ie.current) == null ? void 0 : e.blur();
           },
-          [Ee],
+          [Ie],
         );
       return (
         m(
-          Fe,
+          Be,
           function () {
             return {
-              onExternalUpdate: yt,
-              getSelection: Ct,
-              requestFocus: bt,
-              requestBlur: vt,
+              onExternalUpdate: bt,
+              getSelection: vt,
+              requestFocus: St,
+              requestBlur: Rt,
             };
           },
-          [Ct, yt, vt, bt],
+          [vt, bt, Rt, St],
         ),
-        Ie(
-          Se || ve
+        De(
+          Le || Re
             ? s.jsx(
                 "textarea",
-                babelHelpers.extends({}, ht, ve ? { rows: 1 } : void 0, {
-                  className: gt,
+                babelHelpers.extends({}, Ct, Re ? { rows: 1 } : void 0, {
+                  className: yt,
                   style: babelHelpers.extends(
                     {},
-                    ft,
+                    ht,
                     { resize: "none" },
-                    Re ? { overflow: "hidden", whiteSpace: "pre" } : void 0,
+                    Ee ? { overflow: "hidden", whiteSpace: "pre" } : void 0,
                   ),
                 }),
               )
             : s.jsx(
                 "input",
-                babelHelpers.extends({ dir: "auto" }, ht, {
-                  className: gt,
-                  style: ft,
+                babelHelpers.extends({ dir: "auto" }, Ct, {
+                  className: yt,
+                  style: ht,
                 }),
               ),
         )
       );
     }
-    K.displayName = K.name + " [from " + i.id + "]";
-    var Q = o("WebBloksStyle").createStyles({
+    Q.displayName = Q.name + " [from " + i.id + "]";
+    var X = o("WebBloksStyle").createStyles({
       base: function (t) {
         var e;
         return (
@@ -453,12 +460,16 @@ __d(
             outline: "none",
             width: "100%",
           }),
+          (e[t + "[data-wbloks-themed-placeholder]::placeholder"] = {
+            color: "var(--wbloks-text-input-placeholder-color)",
+            opacity: 1,
+          }),
           (e[t + "::-webkit-date-and-time-value"] = { textAlign: "inherit" }),
           e
         );
       },
     });
-    l.default = K;
+    l.default = Q;
   },
   98,
 );

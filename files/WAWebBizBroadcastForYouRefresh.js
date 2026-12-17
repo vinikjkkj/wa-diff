@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAPromiseTimeout",
     "WAWebBizBroadcastContextualEntrypointUtils",
+    "WAWebBizBroadcastForYouFailureLog",
     "WAWebBizBroadcastForYouLocalCohorts",
     "WAWebBizBroadcastForYouNetworkSuggestionAction",
     "WAWebBizBroadcastForYouStore",
@@ -12,81 +13,66 @@ __d(
     "WAWebFileUtils",
     "WAWebMediaGatingUtils",
     "err",
-    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s,
-      u,
-      c,
-      d,
-      m,
-      p,
-      _ = 3e4,
-      f = 15e3,
-      g = null;
-    function h() {
-      var e = M();
-      return e != null ? C(e) : Promise.resolve(null);
+      s = 3e4,
+      u = 15e3,
+      c = null;
+    function d() {
+      var e = T();
+      return e != null ? p(e) : Promise.resolve(null);
     }
-    async function y() {
-      await h();
-      var t = await o("WAWebBizBroadcastForYouStore")
+    async function m() {
+      await d();
+      var e = await o("WAWebBizBroadcastForYouStore")
         .readForYouSuggestion()
-        .catch(function (t) {
+        .catch(function (e) {
           return (
-            o("WALogger")
-              .WARN(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
-                    "BB For You scheduled refresh failed to read the saved suggestion",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(t))
-              .sendLogs("bb-for-you-scheduled-refresh-failed"),
+            o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+              "bb-for-you-scheduled-refresh-failed",
+              "BB For You scheduled refresh failed to read the saved suggestion",
+              e,
+            ),
             null
           );
         });
       o(
         "WAWebBusinessBroadcastUserJourneyLogger",
       ).BusinessBroadcastUserJourneyLogger.forYouCronExecuted(
-        t != null && t.record.source !== "none" ? t.record.segment : null,
+        e != null && e.record.source !== "none" ? e.record.segment : null,
       );
     }
-    function C(e) {
-      var t = g;
+    function p(e) {
+      var t = c;
       if (t != null)
         return t.ownerId === e
           ? t.promise
           : t.promise.then(function () {
-              return N(e) ? C(e) : null;
+              return I(e) ? p(e) : null;
             });
-      var n = b(e)
+      var n = _(e)
         .then(function (t) {
-          return N(e) ? t : null;
+          return I(e) ? t : null;
         })
         .catch(function (e) {
           return (
-            o("WALogger")
-              .WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "BB For You refresh failed",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("bb-for-you-refresh-failed"),
+            o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+              "bb-for-you-refresh-failed",
+              "BB For You refresh failed",
+              e,
+            ),
             null
           );
         })
         .finally(function () {
-          g = null;
+          c = null;
         });
-      return ((g = { ownerId: e, promise: n }), n);
+      return ((c = { ownerId: e, promise: n }), n);
     }
-    async function b(e) {
-      var t,
-        n = await Promise.all([
+    async function _(t) {
+      var n,
+        r = await Promise.all([
           o(
             "WAWebBizBroadcastForYouNetworkSuggestionAction",
           ).fetchForYouNetworkSuggestion(),
@@ -94,7 +80,7 @@ __d(
           o("WAPromiseTimeout")
             .promiseTimeout(
               o("WAWebBizBroadcastForYouLocalCohorts").getForYouWebsiteButton(),
-              f,
+              u,
               "For You website lookup timed out",
             )
             .then(
@@ -103,43 +89,39 @@ __d(
               },
               function (e) {
                 return (
-                  o("WALogger")
-                    .WARN(
-                      u ||
-                        (u = babelHelpers.taggedTemplateLiteralLoose([
-                          "BB For You website lookup failed",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e))
-                    .sendLogs("bb-for-you-website-lookup-failed"),
+                  o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+                    "bb-for-you-website-lookup-failed",
+                    "BB For You website lookup failed",
+                    e,
+                  ),
                   { button: null, ok: !1 }
                 );
               },
             ),
           o("WAWebBizBroadcastForYouStore").readForYouSuggestion(),
         ]),
-        a = n[0],
-        i = n[1],
-        l = n[2],
-        s = n[3],
-        d = v(a, i),
-        m = l.ok ? l.button : s == null ? void 0 : s.record.button,
-        p = await L(d, s, m, e);
+        a = r[0],
+        i = r[1],
+        l = r[2],
+        s = r[3],
+        c = f(a, i),
+        d = l.ok ? l.button : s == null ? void 0 : s.record.button,
+        m = await y(c, s, d, t);
       return (
         o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
               "BB For You refresh: ",
               " ",
               "",
             ])),
-          d.type,
-          (t = p == null ? void 0 : p.record.segment) != null ? t : "kept",
+          c.type,
+          (n = m == null ? void 0 : m.record.segment) != null ? n : "kept",
         ),
-        p
+        m
       );
     }
-    function v(e, t) {
+    function f(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -167,13 +149,13 @@ __d(
         return ((typeof e == "object" && e !== null) ||
           typeof e == "function") &&
           e.outcome === "none"
-          ? S(t)
+          ? g(t)
           : t.status === "found"
-            ? { replacesSaved: !1, type: "winner", winner: R(t.candidate) }
+            ? { replacesSaved: !1, type: "winner", winner: h(t.candidate) }
             : { type: "keep" };
       })(e);
     }
-    function S(e) {
+    function g(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -183,7 +165,7 @@ __d(
         ) {
           var t = e.candidate,
             n = e.higherUnavailable;
-          return { replacesSaved: !n, type: "winner", winner: R(t) };
+          return { replacesSaved: !n, type: "winner", winner: h(t) };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -201,7 +183,7 @@ __d(
         );
       })(e);
     }
-    function R(e) {
+    function h(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -242,7 +224,7 @@ __d(
         );
       })(e);
     }
-    function L(e, t, n, r) {
+    function y(e, t, n, r) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -253,7 +235,7 @@ __d(
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "none"
         )
-          return T(r);
+          return S(r);
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "winner" &&
@@ -261,7 +243,7 @@ __d(
           "winner" in e
         ) {
           var o = e.winner;
-          return t != null ? Promise.resolve(null) : k(o, n, r);
+          return t != null ? Promise.resolve(null) : b(o, n, r);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -270,7 +252,7 @@ __d(
           "winner" in e
         ) {
           var a = e.winner;
-          return t != null && x(t.record, a) ? E(t, a, n) : k(a, n, r);
+          return t != null && L(t.record, a) ? C(t, a, n) : b(a, n, r);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -278,63 +260,59 @@ __d(
         );
       })(e);
     }
-    async function E(e, t, n) {
+    async function C(e, t, n) {
       var r = babelHelpers.extends({}, e.record, {
         button: n,
         fetchedAtMs: Date.now(),
         text: t.text,
       });
-      return N(r.ownerId)
-        ? (await D(function () {
+      return I(r.ownerId)
+        ? (await R(function () {
             return o("WAWebBizBroadcastForYouStore").updateForYouRecord(r);
           }),
           { bytes: e.bytes, record: r })
         : null;
     }
-    async function k(e, t, n) {
-      var r = await w(e);
-      return r == null || !N(n) ? null : I($(e, t, r.mimetype, n), r.bytes);
+    async function b(e, t, n) {
+      var r = await D(e);
+      return r == null || !I(n) ? null : v(E(e, t, r.mimetype, n), r.bytes);
     }
-    async function I(e, t) {
-      return N(e.ownerId)
-        ? (await D(function () {
+    async function v(e, t) {
+      return I(e.ownerId)
+        ? (await R(function () {
             return o("WAWebBizBroadcastForYouStore").saveForYouSuggestion(e, t);
           }),
           { bytes: t, record: babelHelpers.extends({}, e, { imageKey: null }) })
         : null;
     }
-    async function T(e) {
-      return N(e)
-        ? (await D(function () {
+    async function S(e) {
+      return I(e)
+        ? (await R(function () {
             return o("WAWebBizBroadcastForYouStore").clearForYouSuggestion(e);
           }),
           {
             bytes: null,
-            record: babelHelpers.extends({}, $(null, null, null, e), {
+            record: babelHelpers.extends({}, E(null, null, null, e), {
               imageKey: null,
             }),
           })
         : null;
     }
-    async function D(e) {
+    async function R(e) {
       try {
         await e();
       } catch (e) {
-        o("WALogger")
-          .WARN(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
-                "BB For You save failed",
-              ])),
-          )
-          .catching(r("getErrorSafe")(e))
-          .sendLogs("bb-for-you-save-failed");
+        o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+          "bb-for-you-save-failed",
+          "BB For You save failed",
+          e,
+        );
       }
     }
-    function x(e, t) {
+    function L(e, t) {
       return e.source === t.source && e.assetId === t.assetId;
     }
-    function $(e, t, n, r) {
+    function E(e, t, n, r) {
       var o,
         a = (o = e == null ? void 0 : e.source) != null ? o : "none";
       return {
@@ -343,13 +321,13 @@ __d(
         fetchedAtMs: Date.now(),
         mimetype: n,
         ownerId: r,
-        segment: P(a),
+        segment: k(a),
         source: a,
         text: e == null ? void 0 : e.text,
         version: 1,
       };
     }
-    function P(e) {
+    function k(e) {
       return e === "native_ad"
         ? "native_ads"
         : e === "facebook" || e === "instagram"
@@ -368,58 +346,48 @@ __d(
                   );
                 })();
     }
-    function N(e) {
-      return M() === e;
+    function I(e) {
+      return T() === e;
     }
-    function M() {
+    function T() {
       try {
         return o("WAWebBizBroadcastForYouStore").getForYouOwnerId();
       } catch (e) {
         return (
-          o("WALogger")
-            .WARN(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You owner lookup failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("bb-for-you-owner-lookup-failed"),
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-owner-lookup-failed",
+            "BB For You owner lookup failed",
+            e,
+          ),
           null
         );
       }
     }
-    async function w(e) {
+    async function D(e) {
       var t = !1;
       try {
         return await o("WAPromiseTimeout").promiseTimeout(
-          A(e).then(async function (e) {
-            return t ? null : O(e);
+          x(e).then(async function (e) {
+            return t ? null : P(e);
           }),
-          _,
+          s,
           "For You image acquisition timed out",
         );
       } catch (t) {
         return (
-          o("WALogger")
-            .WARN(
-              p ||
-                (p = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You image download failed for ",
-                  "",
-                ])),
-              e.source,
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("bb-for-you-image-download-failed"),
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-image-download-failed",
+            "BB For You image download failed for " + e.source,
+            t,
+          ),
           null
         );
       } finally {
         t = !0;
       }
     }
-    async function A(e) {
-      if (e.image.type === "url") return F(e.image.url);
+    async function x(e) {
+      if (e.image.type === "url") return $(e.image.url);
       var t = e.image.msg,
         n = await o(
           "WAWebBizBroadcastContextualEntrypointUtils",
@@ -432,11 +400,11 @@ __d(
       if (a == null) throw r("err")("For You Status image is not available");
       return a;
     }
-    async function F(e) {
+    async function $(e) {
       var t = new AbortController(),
         n = window.setTimeout(function () {
           return t.abort();
-        }, _);
+        }, s);
       try {
         var r = await o(
             "WAWebBizBroadcastRemoteMediaFile",
@@ -452,7 +420,7 @@ __d(
         window.clearTimeout(n);
       }
     }
-    async function O(e) {
+    async function P(e) {
       if (e.size > o("WAWebMediaGatingUtils").getUploadLimit("image", null))
         throw r("err")("For You image is over the media upload limit");
       var t = await createImageBitmap(e);
@@ -464,7 +432,7 @@ __d(
         }
       );
     }
-    ((l.refreshForYouSuggestion = h), (l.refreshScheduledForYouSuggestion = y));
+    ((l.refreshForYouSuggestion = d), (l.refreshScheduledForYouSuggestion = m));
   },
   98,
 );

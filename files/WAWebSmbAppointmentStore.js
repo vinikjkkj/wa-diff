@@ -63,9 +63,11 @@ __d(
       return Array.from(t.values());
     }
     function _(e, t) {
-      return e.updateTimeSec !== t.updateTimeSec
-        ? e.updateTimeSec > t.updateTimeSec
-        : m(e) || !m(t);
+      return e.version != null && t.version != null && e.version !== t.version
+        ? e.version > t.version
+        : e.updateTimeSec !== t.updateTimeSec
+          ? e.updateTimeSec > t.updateTimeSec
+          : m(e) || !m(t);
     }
     function f(e) {
       var t = e.appointmentId,
@@ -74,7 +76,8 @@ __d(
         o = e.startTimeSec,
         a = e.status,
         i = e.timezoneId,
-        l = e.updateTimeSec;
+        l = e.updateTimeSec,
+        s = e.version;
       return {
         appointmentId: t,
         kind: r,
@@ -83,6 +86,7 @@ __d(
         endTimeSec: n,
         updateTimeSec: l,
         timezoneId: i,
+        version: s,
       };
     }
     ((l.applySmbAppointmentRows = c),

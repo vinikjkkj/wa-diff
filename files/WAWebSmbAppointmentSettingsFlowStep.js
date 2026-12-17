@@ -9,6 +9,7 @@ __d(
       EditBookingRules: "edit_booking_rules",
       EditAvailability: "edit_availability",
       EditInfo: "edit_info",
+      EditCapacity: "edit_capacity",
     });
     i.SmbAppointmentSettingsFlowStep = e;
   },

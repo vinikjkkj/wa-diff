@@ -716,15 +716,17 @@ __d(
               status: "OPT_OUT",
               type: "MANUAL",
             },
+            "toggleWebsiteMediaConsentMutator",
           );
         var m = l.media;
         return m == null || m.isEmpty()
           ? o(
               "AdsMetadataSpecBuilderMutators",
-            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
-              status: "OPT_OUT",
-              type: "MANUAL",
-            })
+            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(
+              e,
+              { status: "OPT_OUT", type: "MANUAL" },
+              "toggleWebsiteMediaConsentMutator",
+            )
           : o(
               "AdsMetadataSpecBuilderMutators",
             ).WebsiteMediaSpecBuilder.buildSpec__WITH_EXCEPTION(
@@ -739,6 +741,7 @@ __d(
                 status: "OPT_OUT",
                 type: "MANUAL",
               },
+              "toggleWebsiteMediaConsentMutator",
             );
       }
       return c &&
@@ -749,16 +752,23 @@ __d(
           ? s === "DATA_UNAVAILABLE"
             ? o(
                 "AdsMetadataSpecBuilderMutators",
-              ).WebsiteMediaSpecBuilder.buildDataUnavailable(e)
+              ).WebsiteMediaSpecBuilder.buildDataUnavailable(
+                e,
+                "toggleWebsiteMediaConsentMutator",
+              )
             : o(
                 "AdsMetadataSpecBuilderMutators",
-              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(e)
+              ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(
+                e,
+                "toggleWebsiteMediaConsentMutator",
+              )
           : o(
               "AdsMetadataSpecBuilderMutators",
-            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
-              status: "OPT_OUT",
-              type: "DEFAULT",
-            })
+            ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(
+              e,
+              { status: "OPT_OUT", type: "DEFAULT" },
+              "toggleWebsiteMediaConsentMutator",
+            )
         : W(e, "website_media");
     }
     function W(e, t) {
@@ -795,10 +805,11 @@ __d(
             : r("justknobx")._("7643")
               ? o(
                   "AdsMetadataSpecBuilderMutators",
-                ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
-                  status: "OPT_IN",
-                  type: "MANUAL",
-                })
+                ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(
+                  e,
+                  { status: "OPT_IN", type: "MANUAL" },
+                  "upwardGrantConnectedSourceConsentMutator",
+                )
               : o("AdsMutators").chain(
                   C.website_media_spec.enroll_status.set("OPT_IN"),
                   C.website_media_spec.action_metadata.type.set("MANUAL"),
@@ -902,10 +913,16 @@ __d(
             ? t
               ? (i = o(
                   "AdsMetadataSpecBuilderMutators",
-                ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(i))
+                ).WebsiteMediaSpecBuilder.buildNeverFetchedSpec(
+                  i,
+                  "clearStaleWebsiteHighlightsMutator",
+                ))
               : (i = o(
                   "AdsMetadataSpecBuilderMutators",
-                ).WebsiteMediaSpecBuilder.buildIneligibleSpec(i))
+                ).WebsiteMediaSpecBuilder.buildIneligibleSpec(
+                  i,
+                  "clearStaleWebsiteHighlightsMutator",
+                ))
             : (i = o("AdsWebsiteMediaSpecMutators").resetWebsiteMediaSpec(i))),
         i
       );

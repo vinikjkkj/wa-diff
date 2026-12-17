@@ -96,7 +96,10 @@ __d(
         );
       return t;
     }
-    async function d(t, n) {
+    async function d(e, t) {
+      return m(e, t).applied;
+    }
+    function m(t, n) {
       o("WALogger").LOG(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -104,7 +107,7 @@ __d(
           ])),
       );
       var r = (n == null ? void 0 : n.withDisappearingMode) === !0,
-        a = m(t, r),
+        a = _(t, r),
         i = o("WAWebContactSyncLogger").contactSyncLogger.createEventContext({
           syncType: o("WAWebContactSyncLogger").getSyncTypeString(
             "interactive",
@@ -115,16 +118,22 @@ __d(
           requestedCount: 1,
           protocols: a.protocols,
         }),
-        l = await o(
-          "WAWebContactSyncLogger",
-        ).contactSyncLogger.executeWithLogging(
+        l = o("WAWebContactSyncLogger").contactSyncLogger.executeWithLogging(
           i,
           function () {
             return a.execute();
           },
           o("WAWebContactSyncErrorCodes").QUERY_BUSINESS,
-        ),
-        u = l.error.all;
+        );
+      return {
+        response: l,
+        applied: l.then(function (e) {
+          return p(t, r, i, e);
+        }),
+      };
+    }
+    async function p(e, t, n, r) {
+      var a = r.error.all;
       if (
         (o("WALogger").LOG(
           s ||
@@ -132,58 +141,58 @@ __d(
               "[usync] biz info response",
             ])),
         ),
-        u)
+        a)
       )
         throw (
           o("WAWebContactSyncLogger").contactSyncLogger.logFailure(
-            i,
-            u.errorCode,
-            l,
+            n,
+            a.errorCode,
+            r,
             o("WAWebContactSyncErrorCodes").QUERY_BUSINESS,
           ),
           new (o("WAWebBackendErrors").ServerStatusCodeError)(
-            u.errorCode,
-            u.errorText,
+            a.errorCode,
+            a.errorText,
           )
         );
-      var c = l.list;
-      if (c.length !== 1)
+      var i = r.list;
+      if (i.length !== 1)
         return (
-          o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(i, l),
+          o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(n, r),
           null
         );
-      var d = c[0],
-        _ = d.business,
-        f = d.disappearing_mode,
-        g = d.id;
-      (await p(t, r ? f : null),
-        _ != null &&
+      var l = i[0],
+        u = l.business,
+        c = l.disappearing_mode,
+        d = l.id;
+      (await f(e, t ? c : null),
+        u != null &&
           (await o("WAWebBizUpdateVerifiedInfoAction").updateVerifiedInfo(
-            t,
-            _.verifiedName,
+            e,
+            u.verifiedName,
           ),
-          g != null &&
-            g.isLid() &&
-            _.pn != null &&
+          d != null &&
+            d.isLid() &&
+            u.pn != null &&
             (await o("WAWebDBCreateLidPnMappings").createLidPnMappings({
-              mappings: [{ pn: _.pn, lid: g }],
+              mappings: [{ pn: u.pn, lid: d }],
               write: "now",
               learningSource: "usync",
             }))));
-      var h = t.isRegularUserPn() ? !1 : void 0,
-        y = { wid: g, biz: _ != null, bizInfo: _, isUsernameSearch: h };
+      var m = e.isRegularUserPn() ? !1 : void 0,
+        p = { wid: d, biz: u != null, bizInfo: u, isUsernameSearch: m };
       return (
         o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(
-          i,
-          l,
+          n,
+          r,
           o("WAWebContactSyncLogger").createUpdateCounterWith({
-            businessChange: _ != null ? 1 : 0,
+            businessChange: u != null ? 1 : 0,
           }),
         ),
-        y
+        p
       );
     }
-    function m(e, t) {
+    function _(e, t) {
       var n = new (o("WAWebUsync").USyncQuery)();
       return (
         n.withUser(new (o("WAWebUsyncUser").USyncUser)().withId(e)),
@@ -192,13 +201,14 @@ __d(
         n
       );
     }
-    async function p(e, t) {
+    async function f(e, t) {
       var n = o("WAWebQueryExistsJob").toDisappearingMode(t);
       n != null && (await o("WAWebQueryExistsJob").storeDisappearingMode(e, n));
     }
     ((l.getOrQueryUsyncInfo = u),
       (l.usyncContactCached = c),
-      (l.queryUsyncBusiness = d));
+      (l.queryUsyncBusiness = d),
+      (l.startUsyncBusinessQuery = m));
   },
   98,
 );

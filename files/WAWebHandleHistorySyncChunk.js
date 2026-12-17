@@ -21,6 +21,7 @@ __d(
     "WAWebDownloadManager",
     "WAWebGetHistorySyncMetrics",
     "WAWebGetHistorySyncProgress",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebHandleHistorySyncMsg",
     "WAWebHistoryMsgHandlerAction",
     "WAWebHistorySyncClearGuard",
@@ -1188,6 +1189,12 @@ __d(
             }
           }
         }
+        t.syncType ===
+          o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
+            .INITIAL_BOOTSTRAP &&
+          (await o(
+            "WAWebGroupRootKeyEntryPoints",
+          ).waitForBootstrapKeysStaged());
         var Ut = r("WAWebMsgKey").fromString(t.msgKey),
           Vt = new Map();
         (Vt.set(Ut.remote, [Ut.id]),

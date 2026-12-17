@@ -3,7 +3,8 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     function e(e, t, n) {
-      if (((e.ready = !1), !e.attempt.isActive())) return "ended";
+      if (((e.ready = !1), (e.cardScreen = null), !e.attempt.isActive()))
+        return "ended";
       if (t !== e.view) return "cancelled";
       var r =
         n.kind === "blocked"

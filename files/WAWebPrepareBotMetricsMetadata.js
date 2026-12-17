@@ -11,7 +11,8 @@ __d(
     async function s(t) {
       var n = t.botMetricsMetadata;
       if ((n == null ? void 0 : n.hashedDestinationId) != null) return n;
-      var a = o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(t);
+      var a =
+        n != null ? n : o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(t);
       if (a == null) return a;
       try {
         var i = await o("WAWebChatThreadLogging").getMessageIDHMAC(

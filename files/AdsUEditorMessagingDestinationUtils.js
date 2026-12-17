@@ -149,32 +149,35 @@ __d(
       return r;
     }
     function N(e) {
-      return e === r("AdCampaignDestination").WEBSITE_AND_MESSAGES &&
+      return (
+        e === r("AdCampaignDestination").WEBSITE_AND_MESSAGES &&
         r("justknobx")._("761")
-        ? r("AdCampaignDestination").MESSENGER
-        : e;
+      );
     }
     var M = function (t) {
-        return t === r("AdCampaignDestination").MESSENGER;
-      },
-      w = function (t) {
+      return t === r("AdCampaignDestination").MESSENGER;
+    };
+    function w(e) {
+      return M(e) || N(e);
+    }
+    var A = function (t) {
         return t === r("AdCampaignDestination").WHATSAPP;
       },
-      A = function (t) {
+      F = function (t) {
         return t === r("AdCampaignDestination").INSTAGRAM_DIRECT;
       },
-      F = function (t) {
+      O = function (t) {
         return (
           t === r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_MESSENGER
         );
       },
-      O = function (t) {
-        return M(t) || F(t);
-      },
       B = function (t) {
+        return M(t) || O(t);
+      },
+      W = function (t) {
         return t === r("AdCampaignDestination").ON_AD;
       };
-    function W(e) {
+    function q(e) {
       return L(e)
         ? ["MESSENGER"]
         : b(e)
@@ -183,10 +186,10 @@ __d(
             ? ["INSTAGRAM_DIRECT"]
             : [];
     }
-    function q(e) {
+    function U(e) {
       return e === r("AdCampaignDestination").WHATSAPP || !b(e);
     }
-    var U = new Map([
+    var V = new Map([
       [c.WHATSAPP, (m = r("AdsPromotedObjectTypes")).WHATSAPP],
       [c.MESSAGING_INSTAGRAM_DIRECT_WHATSAPP, m.WHATSAPP],
       [c.INSTAGRAM_DIRECT, m.INSTAGRAM],
@@ -196,26 +199,26 @@ __d(
       [c.MESSAGING_INSTAGRAM_DIRECT_MESSENGER, m.MESSENGER],
       [c.MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP, m.MESSENGER],
     ]);
-    function V(e) {
-      var t = U.get(e);
+    function H(e) {
+      var t = V.get(e);
       return (t != null || s(0, 42080), t);
     }
-    var H =
+    var G =
       ((e = {}),
       (e.INSTAGRAM_MESSAGE = c.INSTAGRAM_DIRECT),
       (e.MESSAGE_PAGE = c.MESSENGER),
       (e.WHATSAPP_MESSAGE = c.WHATSAPP),
       e);
-    function G(e, t) {
+    function z(e, t) {
       if (r("isTruthy")(t) && t !== r("AdCampaignDestination").UNDEFINED)
         return t;
       if (e != null) {
-        var n = H[e];
+        var n = G[e];
         if (n != null) return n;
       }
       return t != null ? t : null;
     }
-    function z(e) {
+    function j(e) {
       return (
         (u || (u = o("ODS"))).bumpEntityKey(
           1967,
@@ -232,14 +235,14 @@ __d(
             !1)
       );
     }
-    var j = new Set([
+    var K = new Set([
       (d = r("AdsAPIObjectives")).LINK_CLICKS,
       d.OUTCOME_ENGAGEMENT,
       d.OUTCOME_SALES,
       d.OUTCOME_LEADS,
       d.OUTCOME_AWARENESS,
     ]);
-    function K(e) {
+    function Q(e) {
       var t = e.optimization_goal;
       return t === r("AdsAPIOptimizationGoals").CONVERSATIONS ||
         (t === r("AdsAPIOptimizationGoals").LINK_CLICKS &&
@@ -263,7 +266,7 @@ __d(
             ),
             !0);
     }
-    function Q(e, t) {
+    function X(e, t) {
       var n = t.campaignID,
         a = t.objectiveMap,
         i = t.previouslySelectedLocations,
@@ -298,9 +301,9 @@ __d(
             e.destination_type,
           ),
         d = a.get(n, r("AdsAPIObjectives").NONE),
-        m = j.has(d);
+        m = K.has(d);
       return (
-        u && m && z(e.destination_type)
+        u && m && j(e.destination_type)
           ? (s = r("AdsCampaignRecordAccessors").optimization_goal.set(
               r("AdsAPIOptimizationGoals").LINK_CLICKS,
               e,
@@ -308,7 +311,7 @@ __d(
           : c &&
             (d === r("AdsAPIObjectives").LINK_CLICKS ||
               d === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT) &&
-            K(e) &&
+            Q(e) &&
             (s = r("AdsCampaignRecordAccessors").optimization_goal.set(
               r("AdsAPIOptimizationGoals").CONVERSATIONS,
               e,
@@ -316,7 +319,7 @@ __d(
         s
       );
     }
-    function X(e, t) {
+    function Y(e, t) {
       return o("AdsBulkValueUtils").getUniformValueOrDefault(
         o("AdsBulkValueUtils").aggregate(
           e.flatMap(function (e) {
@@ -351,20 +354,21 @@ __d(
       (l.getDestinationTypeForCheckboxStatus = x),
       (l.shouldAddWhatsAppCTAField = $),
       (l.isCTMAd = P),
-      (l.getMessagingDestination = N),
+      (l.isWebsiteAndMessagesCTM = N),
       (l.isCTM = M),
-      (l.isWA = w),
-      (l.isIGDirect = A),
-      (l.isMessengerAndIGDirect = F),
-      (l.isGenAINudgeEligibleDestination = O),
-      (l.isOnAd = B),
-      (l.getAppDestinationsFromCampaignDestination = W),
-      (l.shouldRenderAdvancedSetup = q),
-      (l.getPromotedObjectTypeForDestination = V),
-      (l.getDestinationForCallToActionType = G),
-      (l.shouldSwitchToLinkClicksForEPDTargeting = z),
-      (l.mayBeUpdateCampaignOptimizationGoalForCTXTargetingEPD = Q),
-      (l.getUniformErrorAtPath = X));
+      (l.isCTMOrWebsiteAndMessages = w),
+      (l.isWA = A),
+      (l.isIGDirect = F),
+      (l.isMessengerAndIGDirect = O),
+      (l.isGenAINudgeEligibleDestination = B),
+      (l.isOnAd = W),
+      (l.getAppDestinationsFromCampaignDestination = q),
+      (l.shouldRenderAdvancedSetup = U),
+      (l.getPromotedObjectTypeForDestination = H),
+      (l.getDestinationForCallToActionType = z),
+      (l.shouldSwitchToLinkClicksForEPDTargeting = j),
+      (l.mayBeUpdateCampaignOptimizationGoalForCTXTargetingEPD = X),
+      (l.getUniformErrorAtPath = Y));
   },
   98,
 );

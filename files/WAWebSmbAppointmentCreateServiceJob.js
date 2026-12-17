@@ -154,6 +154,7 @@ __d(
         ),
         min_notice_minutes: e.minNoticeMinutes,
         max_advance_days: e.maxAdvanceDays,
+        slot_capacity: e.slotCapacity,
       };
     }
     function h(e) {

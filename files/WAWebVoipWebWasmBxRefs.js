@@ -3,6 +3,14 @@ __d(
   ["bx"],
   function (t, n, r, o, a, i, l) {
     var e = {
+      "618d0656e24f856465960e84c0ab3783392f05f59db212b904006b0eb018c40c": {
+        wasm: function () {
+          return r("bx")("112056");
+        },
+        workerGlue: function () {
+          return r("bx")("112057");
+        },
+      },
       fb78372bd42da4e6c5e0a70fb52aba8b262bb017b483f4b3673a71ac39c61a83: {
         wasm: function () {
           return r("bx")("111935");
@@ -123,20 +131,14 @@ __d(
           return r("bx")("111306");
         },
       },
-      c96a282034e1d4d525bc7b20dc1a864950519e82c9d94e60930f5869650cc59b: {
-        wasm: function () {
-          return r("bx")("111203");
-        },
-        workerGlue: function () {
-          return r("bx")("111204");
-        },
-      },
     };
     function s() {
       return r("bx")("32180");
     }
     function u() {
-      return e.fb78372bd42da4e6c5e0a70fb52aba8b262bb017b483f4b3673a71ac39c61a83.wasm();
+      return e[
+        "618d0656e24f856465960e84c0ab3783392f05f59db212b904006b0eb018c40c"
+      ].wasm();
     }
     ((l.getUnversionedVoipWasmBxRef = s),
       (l.getContentAddressedVoipWasmBxRef = u));

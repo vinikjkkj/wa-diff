@@ -367,9 +367,7 @@ __d(
     function F(e, t) {
       var n, a, i;
       if (
-        o("AdsUEditorMessagingDestinationUtils").isCTM(
-          o("AdsUEditorMessagingDestinationUtils").getMessagingDestination(t),
-        )
+        o("AdsUEditorMessagingDestinationUtils").isCTMOrWebsiteAndMessages(t)
       ) {
         var l = e.media_type;
         switch (l) {

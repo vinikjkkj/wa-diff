@@ -1027,7 +1027,6 @@ __d(
     ((He.doc = "DFS - Reset New Message Capped Status"),
       (He.paramsToExecute = []));
     var Ge = async function () {
-      r("vulture")("PZPUXUPHsOKIHveiPlwZbIhNmI4=");
       var e = new Date();
       try {
         (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(

@@ -55,6 +55,7 @@ __d(
     "WAWebFtsClient",
     "WAWebGetMessageCache",
     "WAWebGetReachoutTimelockJob",
+    "WAWebGroupRootKeyEntryPoints",
     "WAWebHandleSingleMsg",
     "WAWebHandleSingleMsgWorkerCompatible",
     "WAWebHistorySyncNotificationUtils",
@@ -144,6 +145,7 @@ __d(
     "WAWebWorkerStorage",
     "cr:10195",
     "cr:10196",
+    "cr:16885",
     "cr:17219",
     "cr:19083",
     "cr:21431",
@@ -266,6 +268,9 @@ __d(
             }
           },
         ),
+        o("WAWebBackendEventBus").BackendEventBus.onOfflineDeliveryEnd(
+          o("WAWebGroupRootKeyEntryPoints").replayPendingGroupProtocolRetries,
+        ),
         o(
           "WAWebMetaAiBotSessionCleanupJob",
         ).registerMetaAiBotSessionCleanupOnResume(),
@@ -331,6 +336,8 @@ __d(
           o("WAWebUserUtils").getMeDeviceLidOrThrow(),
         ),
         o("WAWebAeaRollout").isAeaEnforcementEnabled(),
+        n("cr:16885") == null ||
+          n("cr:16885").enrollAeaAdvConflictRereadTrial(),
         n("cr:21431") == null || n("cr:21431").startLabyrinthShadowTriggers(),
         r("WAWebEnvironment").isWindows)
       ) {

@@ -27,6 +27,9 @@ __d(
           (t.businessNote = o("WAWebBaseModel").prop()),
           (t.customerNote = o("WAWebBaseModel").prop()),
           (t.bookingFormAnswersJson = o("WAWebBaseModel").prop()),
+          (t.capacity = o("WAWebBaseModel").prop()),
+          (t.version = o("WAWebBaseModel").prop()),
+          (t.participants = o("WAWebBaseModel").prop()),
           babelHelpers.assertThisInitialized(t) ||
             babelHelpers.assertThisInitialized(t)
         );

@@ -189,6 +189,19 @@ __d(
       _.Message$SecretEncryptedMessage$SecretEncType.POLL_EDIT,
     ]);
     function v(e) {
+      return (
+        e ===
+          o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
+            .GROUP_ROOT_KEY_REQUEST ||
+        e ===
+          o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
+            .MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION ||
+        e ===
+          o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
+            .GROUP_ROOT_KEY_SHARE
+      );
+    }
+    function S(e) {
       var t,
         n,
         r,
@@ -240,19 +253,11 @@ __d(
           l.type ===
             o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
               .AI_METADATA_OPERATION ||
-          l.type ===
-            o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
-              .GROUP_ROOT_KEY_REQUEST ||
-          l.type ===
-            o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
-              .MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION ||
-          l.type ===
-            o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
-              .GROUP_ROOT_KEY_SHARE)
+          v(l.type))
         ? o("WAWebBackendJobs.flow").DecryptFailType.Hide
         : o("WAWebBackendJobs.flow").DecryptFailType.Show;
     }
-    function S(e) {
+    function R(e) {
       var t,
         n = ["XUS", "XDX", "USDP"],
         r =
@@ -263,22 +268,22 @@ __d(
           ) || (e == null ? void 0 : e.currency);
       return r != null && n.includes(r.toUpperCase());
     }
-    function R(e, t) {
+    function L(e, t) {
       return !(
         e.remote.isGroup() &&
         !o("WAWebUserUtils").isMeAccount(e.participant) &&
         !o("WAWebUserUtils").isMeAccount(t)
       );
     }
-    function L(e) {
+    function E(e) {
       var t = e.bizInfo,
         n = e.msgContext,
         r = e.name;
       return r != null || (t == null ? void 0 : t.nativeFlowName) != null
-        ? E({ name: r, bizInfo: t, msgContext: n })
+        ? k({ name: r, bizInfo: t, msgContext: n })
         : !0;
     }
-    function E(e) {
+    function k(e) {
       var t = e.bizInfo,
         n = e.msgContext,
         o = e.name;
@@ -288,12 +293,12 @@ __d(
         ? !1
         : r("WAWebInteractiveMessagesNativeFlowName").cast(a) ===
               r("WAWebInteractiveMessagesNativeFlowName").MIXED ||
-            k(a, o) ||
-            I(a, o)
+            I(a, o) ||
+            T(a, o)
           ? !0
           : r("WAWebInteractiveMessagesNativeFlowName").cast(a) === o;
     }
-    function k(e, t) {
+    function I(e, t) {
       return (
         t === r("WAWebInteractiveMessagesNativeFlowName").API_SIGNUP &&
         r("WAWebInteractiveMessagesNativeFlowName").cast(e) ===
@@ -301,14 +306,14 @@ __d(
         o("WAWebSignupGating").isReceivedSignupPromptEnabled()
       );
     }
-    function I(e, t) {
+    function T(e, t) {
       return (
         t ===
           r("WAWebInteractiveMessagesNativeFlowName").BOOKING_CONFIRMATION &&
         e === "booking_status"
       );
     }
-    function T(e) {
+    function D(e) {
       return (
         e === r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS ||
         e === r("WAWebInteractiveMessagesNativeFlowName").ORDER_STATUS ||
@@ -317,7 +322,7 @@ __d(
         e === r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_INFO
       );
     }
-    function D(e) {
+    function x(e) {
       var t,
         n,
         a,
@@ -386,7 +391,7 @@ __d(
         !(m != null && m.shopStorefrontMessage);
       if (f) return String(r("WAWebInteractiveMessagesNativeFlowName").MIXED);
     }
-    var x = [
+    var $ = [
       "novi_login",
       "novi_report_transaction",
       "novi_hub",
@@ -398,17 +403,17 @@ __d(
       "wa_payment_learn_more",
       "wa_payment_fbpin_reset",
     ];
-    function $(e) {
+    function P(e) {
       return e.some(function (e) {
         return (
           (e.nativeFlowInfo &&
             e.nativeFlowInfo.name != null &&
-            x.includes(e.nativeFlowInfo.name)) ||
-          (e.buttonId != null && x.includes(e.buttonId))
+            $.includes(e.nativeFlowInfo.name)) ||
+          (e.buttonId != null && $.includes(e.buttonId))
         );
       });
     }
-    function P(e) {
+    function N(e) {
       return e === r("WAWebInteractiveMessageType").NATIVE_FLOW
         ? !o("WAWebABProps").getABPropConfigValue(
             "interactive_message_native_flow_killswitch",
@@ -426,7 +431,7 @@ __d(
                 );
               })();
     }
-    function N(e) {
+    function M(e) {
       switch (e) {
         case r("WAWebInteractiveMessageType").NATIVE_FLOW:
           return "nativeFlowMessage";
@@ -436,12 +441,12 @@ __d(
           return "carouselMessage";
       }
     }
-    function M(e) {
+    function w(e) {
       for (var t of r("WAWebInteractiveMessageType").members())
-        if (N(t) in e) return t;
+        if (M(t) in e) return t;
       return null;
     }
-    function w(e, t) {
+    function A(e, t) {
       var n = t == null ? void 0 : t.messageVersion;
       if (n == null || e == null) return !1;
       switch (e) {
@@ -453,18 +458,18 @@ __d(
           return n <= 1;
       }
     }
-    function A(e) {
+    function F(e) {
       switch (e) {
         case r("WAWebInteractiveResponseMessageType").NATIVE_FLOW:
           return "nativeFlowResponseMessage";
       }
     }
-    function F(e) {
+    function O(e) {
       for (var t of r("WAWebInteractiveResponseMessageType").members())
-        if (A(t) in e) return t;
+        if (F(t) in e) return t;
       return null;
     }
-    function O(e) {
+    function B(e) {
       var t = e.bizInfo,
         n = e.message,
         o = e.msgContext,
@@ -477,9 +482,9 @@ __d(
             ),
             s = r("nullthrows")(i.version);
           if (
-            s > B(l) ||
+            s > W(l) ||
             ((t == null ? void 0 : t.nativeFlowName) != null &&
-              !E({ name: l, bizInfo: t, msgContext: o }))
+              !k({ name: l, bizInfo: t, msgContext: o }))
           )
             throw r("err")("Invalid message");
           return {
@@ -491,26 +496,26 @@ __d(
         }
       }
     }
-    function B(e) {
+    function W(e) {
       return e === r("WAWebInteractiveMessagesNativeFlowName").FORM_MESSAGE
         ? h
         : g;
-    }
-    function W(e, t) {
-      if (e != null) {
-        var n = e.id;
-        if (n != null)
-          return V(n, e, t, o("WAWebMsgKeyUtils").TranslateMsgKeyType.Addon);
-      }
     }
     function q(e, t) {
       if (e != null) {
         var n = e.id;
         if (n != null)
-          return V(n, e, t, o("WAWebMsgKeyUtils").TranslateMsgKeyType.Message);
+          return H(n, e, t, o("WAWebMsgKeyUtils").TranslateMsgKeyType.Addon);
       }
     }
-    function U(e) {
+    function U(e, t) {
+      if (e != null) {
+        var n = e.id;
+        if (n != null)
+          return H(n, e, t, o("WAWebMsgKeyUtils").TranslateMsgKeyType.Message);
+      }
+    }
+    function V(e) {
       var t = e.info,
         n = e.msgMeta,
         a = e.realType,
@@ -524,7 +529,7 @@ __d(
         participant: s,
       });
     }
-    function V(e, t, n, a) {
+    function H(e, t, n, a) {
       var i, l, c, d;
       if (n != null && (i = n.id) != null && i.fromMe)
         if (
@@ -613,7 +618,7 @@ __d(
         participant: c,
       });
     }
-    function H(e) {
+    function G(e) {
       return e == null ||
         e === "" ||
         o("WAWebMobilePlatforms").getMobilePlatform() ===
@@ -623,25 +628,25 @@ __d(
             "WAWebConvertToTextWithoutSpecialEmojis",
           ).convertToTextWithoutSpecialEmojis(e);
     }
-    function G(e) {
+    function z(e) {
       var t = { fromMe: e.fromMe, id: e.id },
-        n = z(e.remote),
-        r = z(e.participant);
+        n = j(e.remote),
+        r = j(e.participant);
       return (
         o("WATypeUtils").isString(n) && (t.remoteJid = n),
         o("WATypeUtils").isString(r) && (t.participant = r),
         t
       );
     }
-    function z(e) {
+    function j(e) {
       if (e instanceof r("WAWebWid")) return e.toString({ legacy: !0 });
       if (o("WATypeUtils").isString(e))
         return e.replace(/@c.us$/, "@s.whatsapp.net");
     }
-    function j(e) {
+    function K(e) {
       return e != null && e !== "" ? o("WABase64").decodeB64(e) : void 0;
     }
-    function K(e, t, n) {
+    function Q(e, t, n) {
       t.viewOnce ||
         (t.directPath == null &&
           t.staticUrl == null &&
@@ -692,7 +697,7 @@ __d(
             )
             .sendLogs("outgoing-" + e + "-message-missing-mms3-url"));
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       var r, a, i;
       switch (e) {
         case o("WAWebEphemeralityTypes").DisappearingModeInitiator
@@ -747,37 +752,38 @@ __d(
         { initiator: r, trigger: a, initiatedByMe: i }
       );
     }
-    function X(e) {
+    function Y(e) {
       return e;
     }
     ((l.typeAttributeFromProtobuf = y),
       (l.extractCommentTargetIdAndSenderLid = C),
-      (l.decryptFailAttributeFromProtobuf = v),
-      (l.hasUnsupportedCurrency = S),
-      (l.isEitherSenderOrReceiverOfPaymentMessage = R),
-      (l.shouldParseNFM = L),
-      (l.isValidNativeFlowName = E),
-      (l.isOrderNativeFlow = T),
-      (l.getBizNativeFlowName = D),
-      (l.hasUnsupportedButtons = $),
-      (l.isInteractiveMessageTypeEnabled = P),
-      (l.getInteractiveMessageFieldNameForType = N),
-      (l.getInteractiveMessageTypeForProto = M),
-      (l.isSupportedInteractiveMessageVersion = w),
-      (l.getInteractiveResponseMessageFieldNameForType = A),
-      (l.getInteractiveResponseMessageTypeForProto = F),
-      (l.getInteractiveResponsePayload = O),
-      (l.translateAddonMessageKeyToLocalReference = W),
-      (l.translateRegularMessageKeyToLocalReference = q),
-      (l.createMsgKeyFromThreadInfo = U),
-      (l.translateKeyToLocalReference = V),
-      (l.convertToTextWithoutSpecialEmojis = H),
-      (l.encodeKey = G),
-      (l.encodeJid = z),
-      (l.encodeBytes = j),
-      (l.validateOutgoingRequiredMediaProperties = K),
-      (l.disappearingModeInitiatorToProto = Q),
-      (l.getMutableMessageProtobuf = X));
+      (l.isGroupRootKeyProtocolType = v),
+      (l.decryptFailAttributeFromProtobuf = S),
+      (l.hasUnsupportedCurrency = R),
+      (l.isEitherSenderOrReceiverOfPaymentMessage = L),
+      (l.shouldParseNFM = E),
+      (l.isValidNativeFlowName = k),
+      (l.isOrderNativeFlow = D),
+      (l.getBizNativeFlowName = x),
+      (l.hasUnsupportedButtons = P),
+      (l.isInteractiveMessageTypeEnabled = N),
+      (l.getInteractiveMessageFieldNameForType = M),
+      (l.getInteractiveMessageTypeForProto = w),
+      (l.isSupportedInteractiveMessageVersion = A),
+      (l.getInteractiveResponseMessageFieldNameForType = F),
+      (l.getInteractiveResponseMessageTypeForProto = O),
+      (l.getInteractiveResponsePayload = B),
+      (l.translateAddonMessageKeyToLocalReference = q),
+      (l.translateRegularMessageKeyToLocalReference = U),
+      (l.createMsgKeyFromThreadInfo = V),
+      (l.translateKeyToLocalReference = H),
+      (l.convertToTextWithoutSpecialEmojis = G),
+      (l.encodeKey = z),
+      (l.encodeJid = j),
+      (l.encodeBytes = K),
+      (l.validateOutgoingRequiredMediaProperties = Q),
+      (l.disappearingModeInitiatorToProto = X),
+      (l.getMutableMessageProtobuf = Y));
   },
   98,
 );

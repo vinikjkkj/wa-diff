@@ -4,6 +4,7 @@ __d(
     "AdCreativeFeatureActionTypeUtils",
     "AdsAPIAdgroupRecordUtils",
     "AdsAppExperiencesUtils",
+    "AdsDynamicAdsUtils",
     "AdsUGCExtendAdCardGating",
     "immutable",
   ],
@@ -171,6 +172,7 @@ __d(
               !1,
               null,
               null,
+              t != null && o("AdsDynamicAdsUtils").isDynamicAd(t),
             );
           });
     }

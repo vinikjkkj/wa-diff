@@ -137,7 +137,43 @@ __d(
               )
             : null;
     }
-    var f = {
+    function f(e, t) {
+      return o("AdsManagerIGLoginUtils").getIsIGLogin(e.account) &&
+        !o("igAccessAdsManagerUtils").isIGAccessParityEnabled()
+        ? o("AdsPlacementIneligibilityReason").createIGLoginReason()
+        : o(
+              "AdsUnifiedProfileVisitUtils",
+            ).getIsPositionAlwaysDisabledForProfileVisits(
+              t,
+              e.promotedObjectType,
+            )
+          ? o(
+              "AdsUnifiedProfileVisitUtils",
+            ).getUnifiedProfileVisitsAdsPlacementIneligibilityReason(
+              e.destinationType,
+            )
+          : o(
+                "AdsInstagramPlacementUtils",
+              ).isInstagramDestinationEnabledAndSelected(
+                babelHelpers.extends({}, e, { objective: t }),
+              ) ||
+              (e.promotedObjectType === r("AdsPromotedObjectTypes").INSTAGRAM &&
+                (t === r("AdsAPIObjectives").CONVERSIONS ||
+                  e.objective === r("AdsAPIObjectives").LINK_CLICKS))
+            ? o("AdsPlacementIneligibilityReason").createInstagramDirectReason(
+                e.objective,
+              )
+            : o(
+                  "AdsInstagramLeadGenPlacementUtils",
+                ).isInstagramLeadGenDestinationSelected(
+                  babelHelpers.extends({}, e, { objective: t }),
+                )
+              ? o(
+                  "AdsPlacementIneligibilityReason",
+                ).createInstagramLeadGenReason(e.objective)
+              : null;
+    }
+    var g = {
         type: "placements/position",
         key: "messenger/story",
         name: s._(/*BTDS*/ ""),
@@ -185,7 +221,7 @@ __d(
           if (e) return e;
           var n = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-          ).getSOOBundleParentIneligibilityReason(f, t);
+          ).getSOOBundleParentIneligibilityReason(g, t);
           if (n != null) return n;
           if (t.isReelsTrendingAds === !0)
             return o(
@@ -238,55 +274,16 @@ __d(
             return o("AdsPlacementIneligibilityReason").createWhatsAppReason(
               t.objective,
             );
-          if (
-            o("AdsManagerIGLoginUtils").getIsIGLogin(t.account) &&
-            !o("igAccessAdsManagerUtils").isIGAccessParityEnabled()
-          )
-            return o("AdsPlacementIneligibilityReason").createIGLoginReason();
-          if (
-            o(
-              "AdsUnifiedProfileVisitUtils",
-            ).getIsPositionAlwaysDisabledForProfileVisits(
-              a,
-              t.promotedObjectType,
-            )
-          )
-            return o(
-              "AdsUnifiedProfileVisitUtils",
-            ).getUnifiedProfileVisitsAdsPlacementIneligibilityReason(
-              t.destinationType,
-            );
-          if (
-            o(
-              "AdsInstagramPlacementUtils",
-            ).isInstagramDestinationEnabledAndSelected(
-              babelHelpers.extends({}, t, { objective: a }),
-            ) ||
-            (t.promotedObjectType === r("AdsPromotedObjectTypes").INSTAGRAM &&
-              (a === r("AdsAPIObjectives").CONVERSIONS ||
-                t.objective === r("AdsAPIObjectives").LINK_CLICKS))
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createInstagramDirectReason(t.objective);
-          if (
-            o(
-              "AdsInstagramLeadGenPlacementUtils",
-            ).isInstagramLeadGenDestinationSelected(
-              babelHelpers.extends({}, t, { objective: a }),
-            )
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createInstagramLeadGenReason(t.objective);
+          var h = f(t, a);
+          if (h != null) return h;
           if (t.directInstallDevices === !0)
             return o(
               "AdsPlacementIneligibilityReason",
             ).createDirectInstallReason();
           if (t.containsDCO === !0)
             return o("AdsPlacementIneligibilityReason").createDCOReason();
-          var g = d(t.promotedObjectType);
-          if (g != null) return g;
+          var y = d(t.promotedObjectType);
+          if (y != null) return y;
           if (t.destinationType === r("AdCampaignDestination").INSTAGRAM_LIVE)
             return o(
               "AdsPlacementIneligibilityReason",
@@ -295,9 +292,9 @@ __d(
             return o(
               "AdsPlacementIneligibilityReason",
             ).createFacebookLiveReason();
-          var h = p(t, a);
-          return h != null
-            ? h
+          var C = p(t, a);
+          return C != null
+            ? C
             : r("AdsAppUrlUtils").isInstantGameURL(t.objectStoreURL)
               ? o("AdsPlacementIneligibilityReason").createInstantGameReason()
               : o("AdsPlacementIneligibilityReason").createCustomReason(
@@ -314,7 +311,7 @@ __d(
         adsetValidators: [r("AdsCampaignMessengerStoryPositionValidator")],
         adsetReducer: function (t, n) {
           var e = n.action;
-          if (!f.isEnabled(e.eligibilityInformation.capabilities)) return t;
+          if (!g.isEnabled(e.eligibilityInformation.capabilities)) return t;
           switch (e.type) {
             case o("AdsUEditorCampaignPlacementSetActionFlux").actionType:
               return e.removeGroups.includes("messenger/story")
@@ -396,8 +393,8 @@ __d(
             return "previews/messenger_mobile_story_media";
         },
       },
-      g = f;
-    l.default = g;
+      h = g;
+    l.default = h;
   },
   226,
 );

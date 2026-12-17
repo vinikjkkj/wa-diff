@@ -15,6 +15,7 @@ __d(
     "ClickToMessageCTXMDOptimizationExpansionFeatureGating",
     "Promise",
     "WAMOStatusAdsManagerUtils",
+    "WebToIGDPageStoreUtils",
     "WebToMessengerUtils",
     "WebToWhatsappUtils",
     "WebToXAdsUnifiedFalcoEvent",
@@ -732,7 +733,7 @@ __d(
         r.objective,
         a,
       );
-      if (!o("WebToXFeatureGating").enableWebToIGD(r, a, i, !0))
+      if (!o("WebToIGDPageStoreUtils").enableWebToIGDWithStorePage(r, a, i))
         return { defaulted: !1, reason: "wtd_not_enabled" };
       if (!w(r.objective, d))
         return { defaulted: !1, reason: "wtd_ineligible_objective" };
@@ -765,7 +766,7 @@ __d(
         a.objective,
         i,
       );
-      if (!o("WebToXFeatureGating").enableWebToIGD(a, i, l, !0))
+      if (!o("WebToIGDPageStoreUtils").enableWebToIGDWithStorePage(a, i, l))
         return { defaulted: !1, reason: "wtd_not_enabled" };
       if (!w(a.objective, d))
         return { defaulted: !1, reason: "wtd_ineligible_objective" };

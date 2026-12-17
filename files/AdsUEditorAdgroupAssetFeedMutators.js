@@ -367,62 +367,67 @@ __d(
         c,
         d,
         m,
-        p = o("AdsAPIAdgroupRecordUtils").getObjectType(e),
-        _ = o("AdsAdgroupPostTypeMutatorsUtils").findTheConfig(e, p),
-        f = o("AdsAdgroupPostTypeMutatorsUtils").findDOFConfig(e, p, t),
-        g =
+        p,
+        _ = o("AdsAPIAdgroupRecordUtils").getObjectType(e),
+        f = o("AdsAdgroupPostTypeMutatorsUtils").findTheConfig(e, _),
+        g = o("AdsAdgroupPostTypeMutatorsUtils").findDOFConfig(e, _, t),
+        h =
           (n = e.creative) == null || (n = n.asset_feed_spec) == null
             ? void 0
             : n.app_product_page_id,
-        h =
+        y =
           (a = e.creative) == null ||
           (a = a.asset_feed_spec) == null ||
           (a = a.web_destination_spec) == null
             ? void 0
             : a.url,
-        y =
+        C =
           (i = e.creative) == null || (i = i.asset_feed_spec) == null
             ? void 0
             : i.upcoming_events,
-        C =
+        b =
           (l = e.creative) == null || (l = l.asset_feed_spec) == null
             ? void 0
             : l.upcoming_event_metadata,
-        b =
+        v =
           (s = e.creative) == null ||
           (s = s.asset_feed_spec) == null ||
           (s = s.lead_gen_configuration) == null
             ? void 0
             : s.verification_type,
-        v =
+        S =
           (u = e.creative) == null ||
           (u = u.asset_feed_spec) == null ||
           (u = u.lead_gen_configuration) == null
             ? void 0
             : u.offsite_verification_type,
-        S =
+        R =
           (c = e.creative) == null ||
           (c = c.asset_feed_spec) == null ||
           (c = c.lead_gen_configuration) == null
             ? void 0
             : c.is_work_email_enforcement_enabled,
-        R =
+        L =
           (d = e.creative) == null ||
           (d = d.asset_feed_spec) == null ||
           (d = d.lead_gen_configuration) == null
             ? void 0
             : d.is_form_qa_enabled,
-        L =
+        E =
           (m = e.creative) == null ||
           (m = m.asset_feed_spec) == null ||
           (m = m.lead_gen_configuration) == null
             ? void 0
             : m.is_offsite_form_autoscroll_enabled,
-        E = o(
+        k =
+          (p = e.creative) == null || (p = p.asset_feed_spec) == null
+            ? void 0
+            : p.call_ads_configuration,
+        I = o(
           "AdsAdgroupPostTypeMutatorsUtils",
         ).convertPostTypeInAdgroupRecordUsingConfig(
+          g,
           f,
-          _,
           e,
           null,
           null,
@@ -434,67 +439,71 @@ __d(
         o("AdsAssetFeedUtils").isClickToMultiDestAds(e) &&
         o("AdsAssetFeedUtils").isDofAdgroupFromSpec(e) &&
         !o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e)
-          ? (E = r(
+          ? (I = r(
               "AdsAdgroupRecordAccessors",
             ).creative.asset_feed_spec.optimization_type.set(
               r("ApiDynamicCreativeOptimizationTypes")
                 .DOF_MESSAGING_DESTINATION,
-              E,
+              I,
             ))
-          : (E = r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(
-              E,
+          : (I = r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(
+              I,
             )),
-        (E = o(
+        (I = o(
           "AdsUEditorAdgroupAppProductPageIdsMutators",
-        ).updateAppProductPageIdSpecField(E, g)),
-        y != null &&
-          (E = r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.asset_feed_spec.upcoming_events.set(y, E)),
+        ).updateAppProductPageIdSpecField(I, h)),
         C != null &&
-          (E = r(
+          (I = r(
             "AdsAdgroupRecordAccessors",
-          ).creative.asset_feed_spec.upcoming_event_metadata.set(C, E)),
-        h != null &&
-          (E = r(
+          ).creative.asset_feed_spec.upcoming_events.set(C, I)),
+        b != null &&
+          (I = r(
             "AdsAdgroupRecordAccessors",
-          ).creative.asset_feed_spec.web_destination_spec.url.set(h, E)),
-        b &&
-          (E = r(
+          ).creative.asset_feed_spec.upcoming_event_metadata.set(b, I)),
+        y != null &&
+          (I = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.asset_feed_spec.web_destination_spec.url.set(y, I)),
+        v &&
+          (I = r(
             "AdsAdgroupRecordAccessors",
           ).creative.asset_feed_spec.lead_gen_configuration.verification_type.set(
-            b,
-            E,
+            v,
+            I,
           )),
-        v &&
-          (E = r(
+        S &&
+          (I = r(
             "AdsAdgroupRecordAccessors",
           ).creative.asset_feed_spec.lead_gen_configuration.offsite_verification_type.set(
-            v,
-            E,
+            S,
+            I,
           )),
-        typeof S == "boolean" &&
-          (E = r(
+        typeof R == "boolean" &&
+          (I = r(
             "AdsAdgroupRecordAccessors",
           ).creative.asset_feed_spec.lead_gen_configuration.is_work_email_enforcement_enabled.set(
-            S,
-            E,
-          )),
-        R != null &&
-          (E = r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.asset_feed_spec.lead_gen_configuration.is_form_qa_enabled.set(
             R,
-            E,
+            I,
           )),
         L != null &&
-          (E = r(
+          (I = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.asset_feed_spec.lead_gen_configuration.is_form_qa_enabled.set(
+            L,
+            I,
+          )),
+        E != null &&
+          (I = r(
             "AdsAdgroupRecordAccessors",
           ).creative.asset_feed_spec.lead_gen_configuration.is_offsite_form_autoscroll_enabled.set(
-            L,
             E,
+            I,
           )),
-        E
+        k != null &&
+          (I = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.asset_feed_spec.call_ads_configuration.set(k, I)),
+        I
       );
     }
     function C(e) {

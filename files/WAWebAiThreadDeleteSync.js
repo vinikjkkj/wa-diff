@@ -2,15 +2,11 @@ __d(
   "WAWebAiThreadDeleteSync",
   [
     "WALogger",
-    "WATimeUtils",
     "WAWebAiThreadCreationUtils",
     "WAWebBackendApi",
     "WAWebBotBaseGating",
-    "WAWebProtobufsServerSync.pb",
     "WAWebSyncdAction",
-    "WAWebSyncdActionUtils",
     "WAWebSyncdConst",
-    "WAWebSyncdCoreApi",
     "WAWebSyncdGetChat",
     "WAWebSyncdGetThread",
     "WAWebThreadMetadataBulkJob",
@@ -133,35 +129,6 @@ __d(
               ),
               r = t.key.id;
             return [n, r];
-          }),
-          (a.sendMutation = async function (t) {
-            var e = this,
-              n = o("WATimeUtils").unixTimeMs(),
-              r = await Promise.all(
-                t.map(function (t) {
-                  return e.buildMutation(t, n);
-                }),
-              );
-            await o("WAWebSyncdCoreApi").lockForSync(
-              [],
-              r,
-              function () {
-                return Promise.resolve();
-              },
-              "deleteAiThreads",
-            );
-          }),
-          (a.buildMutation = async function (t, n) {
-            return o("WAWebSyncdActionUtils").buildPendingMutation({
-              collection: this.collectionName,
-              indexArgs: await this.getIndexParts(t),
-              value: {},
-              version: this.getVersion(),
-              operation: o("WAWebProtobufsServerSync.pb")
-                .SyncdMutation$SyncdOperation.SET,
-              timestamp: n,
-              action: this.getAction(),
-            });
           }),
           n
         );

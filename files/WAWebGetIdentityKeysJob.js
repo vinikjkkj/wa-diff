@@ -197,7 +197,9 @@ __d(
             e.map(async function (e) {
               if (e != null)
                 try {
-                  await t.commitAeaKeyResponse(e);
+                  await t.commitAeaKeyResponse(e, {
+                    source: "identity_lookup",
+                  });
                 } catch (e) {
                   o("WALogger")
                     .WARN(
@@ -212,7 +214,7 @@ __d(
             }),
           );
           try {
-            await t.saveSignalStoreAfterIdentityLookup();
+            await t.saveSignalStoreAfterIdentityLookup(e);
           } catch (e) {
             o("WALogger")
               .WARN(

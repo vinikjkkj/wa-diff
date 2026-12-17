@@ -3,6 +3,7 @@ __d(
   [
     "AdCampaignDestination",
     "AdsAPIObjectives",
+    "AdsUEditorAdgroupBizAICallScreeningEditModal.entrypointutils",
     "AdsUEditorMessagingDestinationUtils",
     "CallAdsAIScreeningTestViewer",
     "gkx",
@@ -47,6 +48,17 @@ __d(
       return r("gkx")("22462") === !0;
     }
     function f() {
+      if (p()) return r("gkx")("28977") === !0;
+      var e = r("CallAdsAIScreeningTestViewer").localized_greeting_language;
+      return (
+        e != null &&
+        o("AdsUEditorAdgroupBizAICallScreeningEditModal.entrypointutils")
+          .getBizAIGreetingLanguages()
+          .includes(e) &&
+        _()
+      );
+    }
+    function g() {
       var e = _(),
         t = r("gkx")("22531") === !0;
       return e
@@ -55,7 +67,7 @@ __d(
           : { showScreening: !0, showTranscription: !1 }
         : { showScreening: !1, showTranscription: !0 };
     }
-    function g(e) {
+    function h(e) {
       return e && d();
     }
     ((l.isCallAdsWithWhatsAppCallEnabled = e),
@@ -65,8 +77,9 @@ __d(
       (l.isCallTranscriptOptInToggleEnabled = m),
       (l.canAICallScreeningTestEnrollViewer = p),
       (l.isCallScreeningL4Eligible = _),
-      (l.getCallSettingsFeatures = f),
-      (l.shouldShowCallTranscriptDisclosure = g));
+      (l.shouldShowAICallScreeningField = f),
+      (l.getCallSettingsFeatures = g),
+      (l.shouldShowCallTranscriptDisclosure = h));
   },
   98,
 );

@@ -1,8 +1,8 @@
 __d(
   "WAWebBizBroadcastForYouLocalCohorts",
   [
-    "WALogger",
     "WAWebBizBroadcastCTAButtonUtils",
+    "WAWebBizBroadcastForYouFailureLog",
     "WAWebBizBroadcastForYouLabelBridge",
     "WAWebBizBroadcastOwnStatusMedia",
     "WAWebBizBroadcastsHomeStrings",
@@ -10,16 +10,14 @@ __d(
     "WAWebMsgGetters",
     "WAWebProfilePicThumbCollection",
     "WAWebUserUtils",
-    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s;
-    async function u() {
-      var e = await Promise.all([m(), p()]),
+    async function e() {
+      var e = await Promise.all([c(), d()]),
         t = e[0],
         n = e[1];
       if (t.status === "found" && n.status === "found")
-        return d(
+        return u(
           {
             assetId: n.id,
             imageUrl: n.url,
@@ -34,7 +32,7 @@ __d(
         )[0];
       if (a != null) {
         var i;
-        return d(
+        return u(
           {
             assetId:
               (i = o("WAWebMsgGetters").getFilehash(a)) != null
@@ -56,7 +54,7 @@ __d(
         ) {
           var t = e.id,
             n = e.url;
-          return d({ assetId: t, imageUrl: n, source: "profile_photo" }, r);
+          return u({ assetId: t, imageUrl: n, source: "profile_photo" }, r);
         }
         if (r) return { status: "unavailable" };
         if (
@@ -75,7 +73,7 @@ __d(
         );
       })(n);
     }
-    async function c() {
+    async function s() {
       var e,
         t = await o(
           "WAWebBusinessProfileCollection",
@@ -101,31 +99,27 @@ __d(
           }
         : null;
     }
-    function d(e, t) {
+    function u(e, t) {
       return { candidate: e, higherUnavailable: t, status: "found" };
     }
-    async function m() {
+    async function c() {
       try {
-        var t = await o(
+        var e = await o(
           "WAWebBizBroadcastForYouLabelBridge",
         ).findLabelWithIndividualChat();
-        return t != null ? { labelId: t, status: "found" } : { status: "none" };
-      } catch (t) {
+        return e != null ? { labelId: e, status: "found" } : { status: "none" };
+      } catch (e) {
         return (
-          o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You label lookup failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("bb-for-you-label-lookup-failed"),
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-label-lookup-failed",
+            "BB For You label lookup failed",
+            e,
+          ),
           { status: "unavailable" }
         );
       }
     }
-    async function p() {
+    async function d() {
       try {
         var e = await o(
             "WAWebProfilePicThumbCollection",
@@ -134,30 +128,26 @@ __d(
           ),
           t = e.eurl,
           n = e.stale,
-          a = e.tag;
-        return n === !0 || a == null
+          r = e.tag;
+        return n === !0 || r == null
           ? { status: "unavailable" }
-          : a === ""
+          : r === ""
             ? { status: "none" }
             : t != null
-              ? { id: a, status: "found", url: t }
+              ? { id: r, status: "found", url: t }
               : { status: "unavailable" };
       } catch (e) {
         return (
-          o("WALogger")
-            .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "BB For You profile photo lookup failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("bb-for-you-profile-photo-lookup-failed"),
+          o("WAWebBizBroadcastForYouFailureLog").logForYouFailure(
+            "bb-for-you-profile-photo-lookup-failed",
+            "BB For You profile photo lookup failed",
+            e,
+          ),
           { status: "unavailable" }
         );
       }
     }
-    ((l.evaluateForYouLocalCohorts = u), (l.getForYouWebsiteButton = c));
+    ((l.evaluateForYouLocalCohorts = e), (l.getForYouWebsiteButton = s));
   },
   98,
 );

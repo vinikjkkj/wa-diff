@@ -74,78 +74,77 @@ __d(
           await d(e, n.mismatchOrigin));
     }
     async function _(t, n) {
-      var a = o("WAWebLidMigrationUtils").toAddressingModeFactory(n),
-        i = await o(
-          "WAWebApiMembershipApprovalRequestStore",
-        ).getMembershipApprovalRequestsWithFormAnswers(t);
-      if (i.length !== 0)
-        try {
-          var l = i.map(function (t) {
-              var n = t.membershipFormAnswers,
-                o = babelHelpers.objectWithoutPropertiesLoose(t, e);
-              return {
-                request: babelHelpers.extends({}, o, {
-                  id: r("nullthrows")(a(o.id)),
-                  addedBy: r("nullthrows")(a(o.addedBy)),
+      var a = o("WAWebLidMigrationUtils").toAddressingModeFactory(n);
+      try {
+        var i = await o("WAWebModelStorageUtils")
+          .getStorage()
+          .lock(
+            ["pending-membership-approval-request"],
+            async function () {
+              var n = await o(
+                "WAWebApiMembershipApprovalRequestStore",
+              ).getMembershipApprovalRequestsWithFormAnswers(t);
+              if (n.length === 0) return null;
+              var i = n.map(function (t) {
+                  var n = t.membershipFormAnswers,
+                    o = babelHelpers.objectWithoutPropertiesLoose(t, e);
+                  return {
+                    request: babelHelpers.extends({}, o, {
+                      id: r("nullthrows")(a(o.id)),
+                      addedBy: r("nullthrows")(a(o.addedBy)),
+                    }),
+                    membershipFormAnswers: n,
+                  };
                 }),
-                membershipFormAnswers: n,
-              };
-            }),
-            s = l.map(function (e) {
-              var t = e.request;
-              return t;
-            });
-          (await o("WAWebModelStorageUtils")
-            .getStorage()
-            .lock(
-              ["pending-membership-approval-request"],
-              async function () {
-                (await o(
+                l = n.map(function (e) {
+                  return e.id;
+                });
+              return (
+                await o(
                   "WAWebApiMembershipApprovalRequestStore",
-                ).removeMembershipApprovalRequests(
+                ).removeMembershipApprovalRequests(t, l),
+                await o(
+                  "WAWebApiMembershipApprovalRequestStore",
+                ).addMembershipApprovalRequests(
                   t,
                   i.map(function (e) {
-                    return e.id;
+                    var t = e.membershipFormAnswers,
+                      n = e.request;
+                    return babelHelpers.extends({}, n, {
+                      membershipFormAnswers: t,
+                    });
                   }),
                 ),
-                  await o(
-                    "WAWebApiMembershipApprovalRequestStore",
-                  ).addMembershipApprovalRequests(
-                    t,
-                    l.map(function (e) {
-                      var t = e.membershipFormAnswers,
-                        n = e.request;
-                      return babelHelpers.extends({}, n, {
-                        membershipFormAnswers: t,
-                      });
-                    }),
-                  ));
-              },
-              "migrateMembershipApprovalRequests",
-            ),
-            o("WAWebBackendApi").frontendFireAndForget(
-              "removeMembershipApprovalRequests",
-              {
-                groupId: t,
-                requestIds: i.map(function (e) {
-                  return e.id;
-                }),
-              },
-            ),
-            o("WAWebBackendApi").frontendFireAndForget(
-              "addMembershipApprovalRequests",
-              { groupId: t, requests: s },
-            ));
-        } catch (e) {
-          o("WALogger").LOG(
-            c ||
-              (c = babelHelpers.taggedTemplateLiteralLoose([
-                "Unable to migrate pending approvals in ",
-                " with local data",
-              ])),
-            t.toString(),
+                {
+                  requestIds: l,
+                  requests: i.map(function (e) {
+                    var t = e.request;
+                    return t;
+                  }),
+                }
+              );
+            },
+            "migrateMembershipApprovalRequests",
           );
-        }
+        if (i == null) return;
+        (o("WAWebBackendApi").frontendFireAndForget(
+          "removeMembershipApprovalRequests",
+          { groupId: t, requestIds: i.requestIds },
+        ),
+          o("WAWebBackendApi").frontendFireAndForget(
+            "addMembershipApprovalRequests",
+            { groupId: t, requests: i.requests },
+          ));
+      } catch (e) {
+        o("WALogger").LOG(
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
+              "Unable to migrate pending approvals in ",
+              " with local data",
+            ])),
+          t.toString(),
+        );
+      }
     }
     l.handleAddressingModeMismatch = m;
   },
