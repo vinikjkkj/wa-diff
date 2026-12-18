@@ -1,6 +1,7 @@
 __d(
   "WAWebMessageBatchWriter",
   [
+    "WALogger",
     "WAWebABProps",
     "WAWebDBCreateLidPnMappings",
     "WAWebDBReportingTokenUtils",
@@ -21,27 +22,37 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = (e = n("cr:13546")) != null ? e : {},
-      u = s.handleAddressingModeMismatch;
-    function c() {
+      s,
+      u = (e = n("cr:13546")) != null ? e : {},
+      c = u.handleAddressingModeMismatch,
+      d = new Set();
+    function m(e) {
+      return (
+        d.add(e),
+        function () {
+          d.delete(e);
+        }
+      );
+    }
+    function p() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_message_processing_cache_size",
       );
     }
-    function d() {
+    function _() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "web_offline_message_processor_timeout_seconds",
         ) * 1e3
       );
     }
-    async function m(e, t) {
+    async function f(e, t) {
       (o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
         t,
         "storage_commit_start",
       ),
         await Promise.all([
-          g(e, t),
+          C(e, t),
           o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
         ]),
         o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
@@ -49,7 +60,7 @@ __d(
           "storage_commit_end",
         ));
     }
-    function p(e) {
+    function g(e) {
       var t = [],
         n = [];
       (e.forEach(function (e) {
@@ -58,7 +69,7 @@ __d(
         o("WAWebDBReportingTokenUtils").handleAddReportingInfos(t),
         o("WAWebHandleMessageTcToken").storeSenderTcTokens(n));
     }
-    async function _(e, t) {
+    async function h(e, t) {
       var n = new Map();
       e.forEach(function (e) {
         var t = e.msg;
@@ -77,17 +88,17 @@ __d(
         ),
         l = [];
       for (var s of n.entries()) {
-        var c = s[0],
+        var u = s[0],
           d = s[1];
-        i.get(c) !== d && l.push(o("WAWebWidFactory").createWid(c));
+        i.get(u) !== d && l.push(o("WAWebWidFactory").createWid(u));
       }
       (t() &&
         (await o("WAWebGroupDatabaseJob").bulkMarkGroupParticipantStaleJob(l)),
         await Promise.all(
           l.map(function (e) {
-            return u == null
+            return c == null
               ? void 0
-              : u(e, {
+              : c(e, {
                   localAddressingMode: i.get(e.toString()),
                   serverAddressingMode: r("nullthrows")(
                     n.get(e.toString()),
@@ -99,7 +110,7 @@ __d(
           }),
         ));
     }
-    function f(e) {
+    function y(e) {
       var t = new Set(),
         n = new Set();
       return (
@@ -123,7 +134,7 @@ __d(
         { all: Array.from(t), aggregatedReceipts: Array.from(n) }
       );
     }
-    async function g(e, t) {
+    async function C(e, t) {
       var n = [];
       e.forEach(function (e) {
         var t = e.msg;
@@ -137,13 +148,13 @@ __d(
               o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
                 .msgProcessReporter.stage.DBStoring,
             )
-          : null;
-      (await o("WAWebStoreMsgs").storeMsgs(
-        o(
+          : null,
+        l = o(
           "WAWebKeepAndApplyBrazilPaymentStateUpdates",
-        ).withoutRoutedBrazilPaymentStateUpdates(n),
-      ),
+        ).withoutRoutedBrazilPaymentStateUpdates(n);
+      (await o("WAWebStoreMsgs").storeMsgs(l),
         i == null || i(),
+        b(l),
         o("WAWebMessageReceiveFlow").annotateMessageReceiveStorageCommit(t, {
           batchSize: n.length,
           transactionCount:
@@ -153,12 +164,27 @@ __d(
           "WAWebKeepAndApplyBrazilPaymentStateUpdates",
         ).keepAndApplyBrazilPaymentStateUpdatesInBatch(n));
     }
-    ((l.getMessageBatchMaxSize = c),
-      (l.getMessageBatchTimeoutMs = d),
-      (l.writeMessageBatch = m),
-      (l.processMsgAdditionalInfo = p),
-      (l.handleChangedAddressingMode = _),
-      (l.getCheckpointStanzaIds = f));
+    function b(e) {
+      d.forEach(function (t) {
+        try {
+          t(e);
+        } catch (e) {
+          o("WALogger").WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[message-batch-writer] messages stored listener failed",
+              ])),
+          );
+        }
+      });
+    }
+    ((l.addMessagesStoredListener = m),
+      (l.getMessageBatchMaxSize = p),
+      (l.getMessageBatchTimeoutMs = _),
+      (l.writeMessageBatch = f),
+      (l.processMsgAdditionalInfo = g),
+      (l.handleChangedAddressingMode = h),
+      (l.getCheckpointStanzaIds = y));
   },
   98,
 );

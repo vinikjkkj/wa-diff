@@ -71,6 +71,7 @@ __d(
                     chat: e.$WASelfReminderNotification$p_1,
                     msgKey: e.$WASelfReminderNotification$p_2,
                     originalMsgKey: e.$WASelfReminderNotification$p_4,
+                    fromSystemNotification: !0,
                   }));
             },
           };

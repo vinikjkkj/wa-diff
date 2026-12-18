@@ -18,6 +18,7 @@ __d(
     "WAWebUserPrefsGeneral",
     "WAWebWamEnumMediaPickerOriginType",
     "WAWebWid",
+    "gkx",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -91,9 +92,7 @@ __d(
       );
     }
     function m() {
-      return o("WAWebABProps").getABPropConfigValue(
-        "web_sticky_hd_photo_setting_enabled",
-      );
+      return r("gkx")("30856");
     }
     function p() {
       return o("WAWebABProps").getABPropConfigValue(
@@ -346,7 +345,7 @@ __d(
       (l.supportsMultipleUploads = u),
       (l.isAlbumV2SenderEnabled = c),
       (l.isAlbumStarAsOneMsgEnabled = d),
-      (l.isStickyHQPhotoSettingEnabled = m),
+      (l.isPhotoQualityMenuWithoutSizeEstimatesEnabled = m),
       (l.isMediaEditorQualityForAllPhotosEnabled = p),
       (l.isMediaEditorQualityChangeFeedbackEnabled = _),
       (l.isMediaEditorKeepEditsOnQualitySwitchEnabled = f),

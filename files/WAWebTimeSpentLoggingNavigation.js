@@ -223,7 +223,7 @@ __d(
         if (e != null) {
           var t = y(e);
           return function () {
-            return b(t);
+            return C(t);
           };
         }
       });
@@ -237,22 +237,13 @@ __d(
     function y(e) {
       var t,
         n = Math.floor(r("InsecureRandom").random() * Number.MAX_SAFE_INTEGER),
-        o = C(e)
-          ? { id: n, surface: "unknown", viewName: e.viewName }
-          : babelHelpers.extends({}, e, { id: n }),
+        o = babelHelpers.extends({}, e, { id: n }),
         a =
           (t = g[g.length - 1]) != null ? t : { surface: "background", id: -1 },
-        i = oe();
-      return (g.push(o), x(a, i), n);
+        i = re();
+      return (g.push(o), D(a, i), n);
     }
-    function C(e) {
-      return (
-        ((1 << _[e.surface]) &
-          o("WAWebABProps").getABPropConfigValue("ts_surface_killswitch")) !==
-        0
-      );
-    }
-    function b(t) {
+    function C(t) {
       var n = g.findIndex(function (e) {
         return e.id === t;
       });
@@ -268,12 +259,12 @@ __d(
         return;
       }
       var r = g[n],
-        a = oe();
-      (g.splice(n, 1), x(r, a));
+        a = re();
+      (g.splice(n, 1), D(r, a));
     }
-    var v = [],
-      S = new (o("WAShiftTimer").ShiftTimer)(function () {
-        if (v.length === 0) {
+    var b = [],
+      v = new (o("WAShiftTimer").ShiftTimer)(function () {
+        if (b.length === 0) {
           o("WALogger").LOG(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -282,9 +273,9 @@ __d(
           );
           return;
         }
-        var e = R(v),
+        var e = S(b),
           t;
-        for (var n of v) {
+        for (var n of b) {
           if (t == null) {
             t = n;
             continue;
@@ -302,29 +293,29 @@ __d(
             : (t.event.commit(), e(t)),
             (t = n));
         }
-        (t != null && (t.event.commit(), e(t)), (v = []));
+        (t != null && (t.event.commit(), e(t)), (b = []));
       });
+    function S(e) {
+      return E(e) ? (k(e), L) : R;
+    }
     function R(e) {
-      return k(e) ? (I(e), E) : L;
+      J(K, e);
     }
-    function L(e) {
-      Z(Q, e);
-    }
-    function E() {}
-    function k(e) {
+    function L() {}
+    function E(e) {
       for (var t = 1; t < e.length; t++)
-        if (e[t - 1].destId === e[t].sourceId && !D(e[t - 1], e[t])) return !0;
+        if (e[t - 1].destId === e[t].sourceId && !T(e[t - 1], e[t])) return !0;
       return !1;
     }
-    function I(e) {
+    function k(e) {
       for (var t = e[0], n = 1; n <= e.length; n++) {
         var r = e[n - 1],
           o = e[n];
-        (o != null && r.destId === o.sourceId && D(r, o)) ||
-          (Z(Q, t === r ? r : T(t, r)), (t = o));
+        (o != null && r.destId === o.sourceId && T(r, o)) ||
+          (J(K, t === r ? r : I(t, r)), (t = o));
       }
     }
-    function T(e, t) {
+    function I(e, t) {
       return babelHelpers.extends({}, t, {
         sourceSurface: e.sourceSurface,
         snapshot: babelHelpers.extends({}, t.snapshot, {
@@ -335,7 +326,7 @@ __d(
         }),
       });
     }
-    function D(e, t) {
+    function T(e, t) {
       return (
         e.sourceSurface !== "background" &&
         e.destNavigationSurface !== "background" &&
@@ -344,7 +335,7 @@ __d(
         e.snapshot.unifiedSessionId === t.snapshot.unifiedSessionId
       );
     }
-    function x(e, t) {
+    function D(e, t) {
       var n,
         r,
         a,
@@ -370,13 +361,13 @@ __d(
         h.id !== ((n = f) == null ? void 0 : n.id))
       ) {
         var y = o("WAWebTimeSpentLoggingSession").getOrInitTimeSpentSession();
-        V();
-        var C = P(e, y.id),
-          b = N(h, y.id);
+        U();
+        var C = $(e, y.id),
+          S = P(h, y.id);
         if (
           !(
             C === o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN &&
-            b === o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
+            S === o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
           )
         ) {
           o("WALogger").LOG(
@@ -395,7 +386,7 @@ __d(
               tsSessionId: y.id,
               relativeTimestampMs: y.relativeTimestampMs,
               navigationSource: C,
-              navigationDestination: b,
+              navigationDestination: S,
               navigationDestinationProductArea:
                 (r = h.extras) == null
                   ? void 0
@@ -416,9 +407,9 @@ __d(
             y.tsTimestampMs != null && (R.tsTimestampMs = y.tsTimestampMs),
             y.unifiedSessionId != null &&
               (R.unifiedSessionId = y.unifiedSessionId));
-          var E = j(
+          var E = z(
               t,
-              oe(),
+              re(),
               (m = h.extras) == null ? void 0 : m.channelWid,
               y.unifiedSessionId,
             ),
@@ -431,25 +422,25 @@ __d(
               snapshot: E,
               event: R,
             };
-          (v.push(k),
-            S.onOrBefore(100),
+          (b.push(k),
+            v.onOrBefore(100),
             (f = h),
-            ($ = { entry: h, tsSurface: b }),
-            Z(X, k));
+            (x = { entry: h, tsSurface: S }),
+            J(Q, k));
         }
       }
     }
-    var $ = null;
-    function P(e, t) {
-      var n = $;
-      return n != null && n.entry === e ? n.tsSurface : N(e, t);
+    var x = null;
+    function $(e, t) {
+      var n = x;
+      return n != null && n.entry === e ? n.tsSurface : P(e, t);
     }
-    function N(e, t) {
+    function P(e, t) {
       var n,
         r = e.surface;
-      return (n = M(r, w(e, t))) != null ? n : _[r];
+      return (n = N(r, M(e, t))) != null ? n : _[r];
     }
-    function M(e, t) {
+    function N(e, t) {
       return (function (e) {
         return Array.isArray(e) &&
           e.length === 2 &&
@@ -469,55 +460,55 @@ __d(
               : null;
       })([e, t]);
     }
-    function w(e, t) {
+    function M(e, t) {
       var n = e.uniqueSurface;
-      return n != null && F(t) ? n : null;
+      return n != null && A(t) ? n : null;
     }
-    var A = null;
-    function F(e) {
-      var t = A;
+    var w = null;
+    function A(e) {
+      var t = w;
       if (t != null && t.tsSessionId === e) return t.enabled;
       var n = o("WAWebABProps").getABPropConfigValue(
         "muse_ts_unique_surfaces_enabled",
         { suppressExposure: !0 },
       );
-      return ((A = { tsSessionId: e, enabled: n }), n);
+      return ((w = { tsSessionId: e, enabled: n }), n);
     }
-    function O(e, t) {
+    function F(e, t) {
       var n;
-      return P(e, t) === _[e.surface]
+      return $(e, t) === _[e.surface]
         ? null
         : (n = e.uniqueSurface) != null
           ? n
           : null;
     }
-    var B = null;
-    function W() {
-      B = y({ surface: "background" });
+    var O = null;
+    function B() {
+      O = y({ surface: "background" });
     }
-    function q() {
+    function W() {
       var e = "unknown";
       return (g.length > 0 && (e = g[g.length - 1].surface), e);
     }
-    function U() {
+    function q() {
       var e,
         t,
         n = o("WAWebTimeSpentLoggingSession").getOrInitTimeSpentSession(),
         a = g[g.length - 1],
-        i = q();
+        i = W();
       r("WAWebUserPrefsStore").set(
         o("WAWebUserPrefsKeys").KEYS.TIME_SPENT_PENDING_BACKGROUND_NAVIGATION,
         {
           id: n.id,
           relativeTimestampMs: n.relativeTimestampMs,
           source: i,
-          uniqueSource: a == null ? null : O(a, n.id),
+          uniqueSource: a == null ? null : F(a, n.id),
           tsTimestampMs: (e = n.tsTimestampMs) != null ? e : null,
           unifiedSessionId: (t = n.unifiedSessionId) != null ? t : null,
         },
       );
     }
-    function V() {
+    function U() {
       var e,
         t = r("WAWebUserPrefsStore").get(
           o("WAWebUserPrefsKeys").KEYS.TIME_SPENT_PENDING_BACKGROUND_NAVIGATION,
@@ -538,7 +529,7 @@ __d(
             s = new (o("WAWebTsNavigationWamEvent").TsNavigationWamEvent)({
               tsSessionId: n,
               relativeTimestampMs: a,
-              navigationSource: (e = M(i, t.uniqueSource)) != null ? e : l,
+              navigationSource: (e = N(i, t.uniqueSource)) != null ? e : l,
               navigationDestination: _.background,
               isCanonicalEntPresent: o(
                 "WAWebCanonicalUtils",
@@ -557,24 +548,24 @@ __d(
         }
       }
     }
-    function H() {
-      B != null && b(B);
+    function V() {
+      O != null && C(O);
     }
-    var G = 0;
-    function z() {
-      return G;
+    var H = 0;
+    function G() {
+      return H;
     }
-    function j(e, t, n, r) {
+    function z(e, t, n, r) {
       var o,
         a,
-        i = ++G,
+        i = ++H,
         l = self.performance.now();
       return {
         navigatedAtMs: Date.now(),
         navigatedAtPerfMs: l,
-        realSource: K(e),
+        realSource: j(e),
         realSourceId: (o = e == null ? void 0 : e.id) != null ? o : -1,
-        realDestination: K(t),
+        realDestination: j(t),
         realDestinationId: (a = t == null ? void 0 : t.id) != null ? a : -1,
         destinationChannelWid: n,
         unifiedSessionId: r,
@@ -583,12 +574,20 @@ __d(
         firstNavigatedAtPerfMs: l,
       };
     }
-    function K(e) {
+    function j(e) {
       var t;
       return e == null ? "unknown" : (t = e.viewName) != null ? t : e.surface;
     }
-    var Q = new Set(),
-      X = new Set();
+    var K = new Set(),
+      Q = new Set();
+    function X(e) {
+      return (
+        K.add(e),
+        function () {
+          K.delete(e);
+        }
+      );
+    }
     function Y(e) {
       return (
         Q.add(e),
@@ -597,15 +596,7 @@ __d(
         }
       );
     }
-    function J(e) {
-      return (
-        X.add(e),
-        function () {
-          X.delete(e);
-        }
-      );
-    }
-    function Z(e, t) {
+    function J(e, t) {
       for (var n of e)
         try {
           n(
@@ -625,41 +616,41 @@ __d(
           );
         }
     }
+    function Z() {
+      var e = re();
+      return e == null ? null : { name: j(e), surface: e.surface };
+    }
     function ee() {
-      var e = oe();
-      return e == null ? null : { name: K(e), surface: e.surface };
+      var e = re();
+      return e == null ? null : j(e);
     }
     function te() {
-      var e = oe();
-      return e == null ? null : K(e);
-    }
-    function ne() {
       var e;
-      return (e = oe()) == null ? void 0 : e.id;
+      return (e = re()) == null ? void 0 : e.id;
     }
-    function re(e) {
+    function ne(e) {
       return g.some(function (t) {
         return t.id === e;
       });
     }
-    function oe() {
+    function re() {
       for (var e = g.length - 1; e >= 0; e--)
         if (g[e].surface !== "background") return g[e];
       return null;
     }
     ((l.useTsNavigation = h),
       (l.tsNavigationEnter = y),
-      (l.tsNavigationExit = b),
-      (l.logTsBackgroundNavigation = W),
-      (l.setPendingBackgroundNavigation = U),
-      (l.logTsForegroundNavigation = H),
-      (l.getLastNavigationSequence = z),
-      (l.addNavigationListener = Y),
-      (l.addNavigationEnqueueListener = J),
-      (l.getTopVisibleSurfaceName = ee),
-      (l.getTopVisibleSurfaceViewName = te),
-      (l.getTopVisibleSurfaceId = ne),
-      (l.isVisibleSurface = re));
+      (l.tsNavigationExit = C),
+      (l.logTsBackgroundNavigation = B),
+      (l.setPendingBackgroundNavigation = q),
+      (l.logTsForegroundNavigation = V),
+      (l.getLastNavigationSequence = G),
+      (l.addNavigationListener = X),
+      (l.addNavigationEnqueueListener = Y),
+      (l.getTopVisibleSurfaceName = Z),
+      (l.getTopVisibleSurfaceViewName = ee),
+      (l.getTopVisibleSurfaceId = te),
+      (l.isVisibleSurface = ne));
   },
   98,
 );

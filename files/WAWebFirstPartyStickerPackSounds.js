@@ -3,6 +3,7 @@ __d(
   [
     "JSResourceForInteraction",
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebImportedStickerSound",
     "WAWebSoundStickerGating",
     "getErrorSafe",
@@ -30,7 +31,7 @@ __d(
       var n = o(
           "WAWebSoundStickerGating",
         ).isFirstPartyStickerSoundPacksEnabled()
-          ? await p(e)
+          ? await m(e)
           : { clips: new Map(), hasMissedSounds: !1 },
         r = n.clips,
         a = n.hasMissedSounds,
@@ -54,20 +55,20 @@ __d(
           a = e.waveform,
           i = t(n);
         i != null &&
-          (o("WAWebImportedStickerSound").noteListedStickerSound(i, m),
+          (o("WAWebImportedStickerSound").noteListedStickerSound(
+            i,
+            o("WAWebBoolFunc").returnTrue,
+          ),
           o("WAWebImportedStickerSound").attachImportedStickerSound(
             i,
             r,
-            m,
+            o("WAWebBoolFunc").returnTrue,
             a,
           ));
       });
     }
-    function m() {
-      return !0;
-    }
-    async function p(e) {
-      var t = _(e),
+    async function m(e) {
+      var t = p(e),
         n = { clips: new Map(), hasMissedSounds: !1 };
       if (t.length === 0) return n;
       var r = new AbortController(),
@@ -78,12 +79,12 @@ __d(
           }, u);
         }),
         i = function (t) {
-          return ((n.hasMissedSounds = !0), t !== void 0 && h(t), null);
+          return ((n.hasMissedSounds = !0), t !== void 0 && g(t), null);
         };
       try {
-        var l = await Promise.race([f(), a]);
+        var l = await Promise.race([_(), a]);
         if (l == null) return (i(), n);
-        var s = await g(t, function (e) {
+        var s = await f(t, function (e) {
           return r.signal.aborted
             ? Promise.resolve(i())
             : Promise.race([
@@ -101,7 +102,7 @@ __d(
       }
       return n;
     }
-    function _(e) {
+    function p(e) {
       var t = new Map();
       for (var n of e) {
         var r = n.sound;
@@ -110,7 +111,7 @@ __d(
       }
       return Array.from(t.values());
     }
-    async function f() {
+    async function _() {
       try {
         var e = await r("JSResourceForInteraction")(
             "WAWebFirstPartyStickerSoundDownload",
@@ -120,10 +121,10 @@ __d(
           t = e.downloadFirstPartyStickerSound;
         return t;
       } catch (e) {
-        return (h(e), null);
+        return (g(e), null);
       }
     }
-    function g(e, t) {
+    function f(e, t) {
       var n = [],
         r = 0,
         o = function () {
@@ -139,7 +140,7 @@ __d(
         },
       );
     }
-    function h(t) {
+    function g(t) {
       o("WALogger")
         .WARN(
           e ||

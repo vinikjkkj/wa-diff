@@ -477,19 +477,21 @@ __d(
             var t = this,
               a = n.chat,
               i = n.chatEntryPoint,
-              l = n.isSuperseded,
-              u = n.msgContext,
-              c = n.onBlocked,
-              d = n.threadId;
+              l = n.fromSystemNotification,
+              u = n.isSuperseded,
+              c = n.msgContext,
+              d = n.onBlocked,
+              m = n.threadId;
             return new Promise(function (n, r) {
               var s = {
                 chat: a,
-                msgContext: u,
+                msgContext: c,
                 chatEntryPoint: i,
-                isSuperseded: l,
-                threadId: d,
+                fromSystemNotification: l,
+                isSuperseded: u,
+                threadId: m,
                 onCancel: function (t) {
-                  (t === "blocked" && (c == null || c()),
+                  (t === "blocked" && (d == null || d()),
                     r(new (o("WAAbortError").AbortError)()));
                 },
                 onComplete: async function (t) {
@@ -547,47 +549,50 @@ __d(
             var e = this,
               n = t.chat,
               r = t.chatEntryPoint,
-              a = t.msgContext,
-              i = t.noFocus,
-              l = t.onOutcome,
-              s = t.onSuccess,
-              u = t.skipSurfaceInterceptor,
-              c = t.threadId,
-              d = o("WAWebStateUtils").unproxy(n);
-            if (!a)
+              a = t.fromSystemNotification,
+              i = t.msgContext,
+              l = t.noFocus,
+              s = t.onOutcome,
+              u = t.onSuccess,
+              c = t.skipSurfaceInterceptor,
+              d = t.threadId,
+              m = o("WAWebStateUtils").unproxy(n);
+            if (!i)
               return this.openChatBottom({
-                chat: d,
+                chat: m,
                 chatEntryPoint: r,
-                skipSurfaceInterceptor: u,
+                fromSystemNotification: a,
+                skipSurfaceInterceptor: c,
               });
-            var m =
-              u === !0
+            var p =
+              c === !0
                 ? null
                 : C(
                     this.$CmdImpl$p_3({
                       type: "open_chat",
-                      chat: d,
+                      chat: m,
                       atMsg: !0,
-                      msgContext: a,
-                      threadId: c,
+                      msgContext: i,
+                      threadId: d,
                     }),
                   );
-            if (m != null) return (l == null || l(m), Promise.resolve(!1));
+            if (p != null) return (s == null || s(p), Promise.resolve(!1));
             o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-            var p = !1,
-              _ = this.$CmdImpl$p_6({
-                chat: d,
-                msgContext: a,
+            var _ = !1,
+              f = this.$CmdImpl$p_6({
+                chat: m,
+                msgContext: i,
                 chatEntryPoint: r,
                 onBlocked: function () {
-                  p = !0;
+                  _ = !0;
                 },
-                threadId: c,
+                fromSystemNotification: a,
+                threadId: d,
               })
                 .then(async function (t) {
                   var n,
                     r,
-                    o = a.enableAnimation != null ? a.enableAnimation : !0;
+                    o = i.enableAnimation != null ? i.enableAnimation : !0;
                   if (t)
                     if (t.wasVisible)
                       ((n = function () {
@@ -643,24 +648,24 @@ __d(
                 .then(function () {
                   var t;
                   if (
-                    (a == null || (t = a.msg) == null
+                    (i == null || (t = i.msg) == null
                       ? void 0
                       : t.botPluginReferenceIndex) != null
                   ) {
                     var n,
                       r =
-                        a == null || (n = a.msg) == null
+                        i == null || (n = i.msg) == null
                           ? void 0
                           : n.botResponseTargetId;
                     r != null && e.botTogglePluginSearchDetailsToggle(r, !0);
                   }
-                  (a == null ? void 0 : a.highlightMsg) === !0 &&
-                    e.flashFocusedMsg(a.highlightMentionMsg, i);
+                  (i == null ? void 0 : i.highlightMsg) === !0 &&
+                    e.flashFocusedMsg(i.highlightMentionMsg, l);
                 })
                 .then(function () {
-                  if (s) {
-                    var e = s.mediaMsgToOpenInMediaViewer,
-                      t = s.onScrollToQuotedCarouselCard;
+                  if (u) {
+                    var e = u.mediaMsgToOpenInMediaViewer,
+                      t = u.onScrollToQuotedCarouselCard;
                     e &&
                       o("WAPromiseDelays")
                         .delayMs(500)
@@ -674,14 +679,14 @@ __d(
                   return !0;
                 })
                 .then(function (t) {
-                  return (e.$CmdImpl$p_8(a), l == null || l("opened"), t);
+                  return (e.$CmdImpl$p_8(i), s == null || s("opened"), t);
                 })
                 .catch(
                   o("WAAbortError").catchAbort(function () {
-                    return (l == null || l(p ? "blocked" : "aborted"), !1);
+                    return (s == null || s(_ ? "blocked" : "aborted"), !1);
                   }),
                 );
-            return _.finally(function () {
+            return f.finally(function () {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),
@@ -689,24 +694,25 @@ __d(
             var e = this,
               n = t.chat,
               a = t.chatEntryPoint,
-              i = t.isSuperseded,
-              l = t.skipSurfaceInterceptor,
-              s = t.threadId,
-              c = o("WAWebStateUtils").unproxy(n);
+              i = t.fromSystemNotification,
+              l = t.isSuperseded,
+              s = t.skipSurfaceInterceptor,
+              c = t.threadId,
+              d = o("WAWebStateUtils").unproxy(n);
             if (
-              l !== !0 &&
+              s !== !0 &&
               this.$CmdImpl$p_4({
                 type: "open_chat",
-                chat: c,
+                chat: d,
                 atMsg: !1,
-                threadId: s,
+                threadId: c,
               })
             )
               return Promise.resolve(!1);
             if (!r("gkx")("26258")) {
-              window.chat = c;
-              var d =
-                (c.unreadMsgAnchor && c.unreadMsgAnchor.id.toString()) ||
+              window.chat = d;
+              var m =
+                (d.unreadMsgAnchor && d.unreadMsgAnchor.id.toString()) ||
                 "No unreadMsgAnchor found";
               o("WALogger").LOG(
                 u ||
@@ -715,31 +721,32 @@ __d(
                     " unread=",
                     "",
                   ])),
-                d,
-                c.unreadCount,
+                m,
+                d.unreadCount,
               );
             }
-            var m,
-              p = o("WAWebThreadModelResolver").resolveThreadOrChat(c, s);
+            var p,
+              _ = o("WAWebThreadModelResolver").resolveThreadOrChat(d, c);
             if (
-              (p.unreadMsgAnchor &&
-                (m = {
-                  collection: p.unreadMsgAnchor.getMsgChunk(
-                    p !== c ? s : void 0,
+              (_.unreadMsgAnchor &&
+                (p = {
+                  collection: _.unreadMsgAnchor.getMsgChunk(
+                    _ !== d ? c : void 0,
                   ),
                   promise: Promise.resolve(),
-                  msg: p.unreadMsgAnchor,
-                  isUnreadDivider: c.shouldShowUnreadDivider(),
+                  msg: _.unreadMsgAnchor,
+                  isUnreadDivider: d.shouldShowUnreadDivider(),
                 }),
-              m || c.unreadCount > 0)
+              p || d.unreadCount > 0)
             ) {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-              var _ = this.$CmdImpl$p_6({
-                chat: c,
-                msgContext: m,
+              var f = this.$CmdImpl$p_6({
+                chat: d,
+                msgContext: p,
                 chatEntryPoint: a,
-                isSuperseded: i,
-                threadId: s,
+                fromSystemNotification: i,
+                isSuperseded: l,
+                threadId: c,
               })
                 .then(function () {
                   return e.$CmdImpl$p_7({ pos: "top", offset: -120 });
@@ -748,25 +755,27 @@ __d(
                 .catch(
                   o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
                 );
-              return _.finally(function () {
+              return f.finally(function () {
                 o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
               });
             }
             return this.openChatBottom({
-              chat: c,
+              chat: d,
               chatEntryPoint: a,
-              isSuperseded: i,
-              skipSurfaceInterceptor: l,
+              fromSystemNotification: i,
+              isSuperseded: l,
+              skipSurfaceInterceptor: s,
             });
           }),
           (a.openChatBottom = function (t) {
             var e = this,
               n = t.chat,
               r = t.chatEntryPoint,
-              a = t.isSuperseded,
-              i = t.skipSurfaceInterceptor,
-              l = t.threadId,
-              s = o("WAWebStateUtils").unproxy(n);
+              a = t.fromSystemNotification,
+              i = t.isSuperseded,
+              l = t.skipSurfaceInterceptor,
+              s = t.threadId,
+              u = o("WAWebStateUtils").unproxy(n);
             if (
               (o("WALogger").LOG(
                 c ||
@@ -774,7 +783,7 @@ __d(
                     "openChatBottom",
                   ])),
               ),
-              s.id.isLid() &&
+              u.id.isLid() &&
                 o("WALogger").LOG(
                   d ||
                     (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -783,36 +792,37 @@ __d(
                     ])),
                   r,
                 ),
-              i !== !0 &&
+              l !== !0 &&
                 this.$CmdImpl$p_4({
                   type: "open_chat",
-                  chat: s,
+                  chat: u,
                   atMsg: !1,
-                  threadId: l,
+                  threadId: s,
                 }))
             )
               return Promise.resolve(!1);
             o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-            var u,
-              m = o("WAWebThreadModelResolver").resolveThreadOrChat(s, l),
-              p = m.msgs;
-            if (p.length > 0) {
-              var _;
-              (m !== s
-                ? (_ = p.last())
-                : l != null
-                  ? (_ = s.msgs.findLast(function (e) {
-                      return o("WAWebThreadMsgUtils").isMsgInThread(e, l);
+            var m,
+              p = o("WAWebThreadModelResolver").resolveThreadOrChat(u, s),
+              _ = p.msgs;
+            if (_.length > 0) {
+              var f;
+              (p !== u
+                ? (f = _.last())
+                : s != null
+                  ? (f = u.msgs.findLast(function (e) {
+                      return o("WAWebThreadMsgUtils").isMsgInThread(e, s);
                     }))
-                  : (_ = s.msgs.last()),
-                (u = { collection: p, msg: _, isUnreadDivider: !1 }));
+                  : (f = u.msgs.last()),
+                (m = { collection: _, msg: f, isUnreadDivider: !1 }));
             }
-            var f = this.$CmdImpl$p_6({
-              chat: s,
-              msgContext: u,
+            var g = this.$CmdImpl$p_6({
+              chat: u,
+              msgContext: m,
               chatEntryPoint: r,
-              isSuperseded: a,
-              threadId: l,
+              fromSystemNotification: a,
+              isSuperseded: i,
+              threadId: s,
             })
               .then(function () {
                 return e.scrollChatToBottom({ isChatOpen: !0 });
@@ -821,7 +831,7 @@ __d(
               .catch(
                 o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
               );
-            return f.finally(function () {
+            return g.finally(function () {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),

@@ -18,11 +18,7 @@ __d(
             .WEB_SHARABLE_EVENTS_NAV_NUX,
         }).commit());
     }
-    function u() {
-      e = !1;
-    }
-    ((l.logSharableEventNavNuxShownOnce = s),
-      (l.resetSharableEventNavNuxShownForTests = u));
+    l.logSharableEventNavNuxShownOnce = s;
   },
   98,
 );

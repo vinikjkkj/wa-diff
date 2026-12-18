@@ -64,7 +64,7 @@ __d(
             l.setLinkedRecord(I, t.handleKey),
             o(
               "CometNewsFeedConnectionDebugState",
-            ).recordConnectionUpdateForDebugging("initial"),
+            ).recordConnectionUpdateForDebugging("initial", I.getDataID()),
             T.length > 0 &&
               o(
                 "CometNewsFeedReuseEdgesGating",
@@ -115,7 +115,7 @@ __d(
         (t.args.after != null ? (O = "append") : $.length === 0 && (O = "keep"),
           o(
             "CometNewsFeedConnectionDebugState",
-          ).recordConnectionUpdateForDebugging(O),
+          ).recordConnectionUpdateForDebugging(O, D.getDataID()),
           E(D, t, O, R),
           C(
             e,

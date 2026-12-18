@@ -55,14 +55,14 @@ __d(
       e.some(E) && T();
     }
     function I(e) {
-      e.some(E) && !W() && T();
+      e.some(E) && !B() && T();
     }
     function T() {
       var e = D() != null;
       return (
         !e &&
           C == null &&
-          !V() &&
+          !U() &&
           x(!1).catch(function (e) {
             o("WALogger")
               .WARN(
@@ -78,18 +78,18 @@ __d(
     }
     function D() {
       var e = h;
-      return e != null && B(e) ? e : null;
+      return e != null && O(e) ? e : null;
     }
     async function x(e) {
       o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleEnabled() &&
-        (await A());
+        (await w());
       var t = D();
       if (C == null && !e && t != null) return t;
-      var n = C != null ? C : O();
+      var n = C != null ? C : F();
       return t == null
         ? n
         : n.catch(function (e) {
-            if (!B(t)) throw e;
+            if (!O(t)) throw e;
             return (
               o("WALogger")
                 .WARN(
@@ -107,12 +107,12 @@ __d(
       var t = e.keyBundle,
         n = e.regId,
         r = e.ts;
-      if (!V()) {
+      if (!U()) {
         var a = v;
-        await A();
+        await w();
         var i = h;
         if (t == null) {
-          i != null && i.keyInfo.regId !== n && (await j());
+          i != null && i.keyInfo.regId !== n && (await z());
           return;
         }
         if (r == null) {
@@ -122,11 +122,11 @@ __d(
                 "[bot] agent retry receipt with <keys> has no t, the resend fetches",
               ])),
           ),
-            await j());
+            await z());
           return;
         }
         (i == null || i.timeSec <= r) &&
-          (await U({ keyInfo: X(t, n), timeSec: r }, a));
+          (await q({ keyInfo: Q(t, n), timeSec: r }, a));
       }
     }
     async function P() {
@@ -135,10 +135,10 @@ __d(
         ((b = Promise.resolve()),
           v++,
           await e,
-          K(),
-          await G(),
+          j(),
+          await H(),
           S ||
-            (await H(
+            (await V(
               o(
                 "WAWebSharedPrekeyBundleStorage",
               ).removeStoredSharedPrekeyBundle(),
@@ -146,12 +146,9 @@ __d(
       }
     }
     function N() {
-      return ((S = !0), (b = Promise.resolve()), v++, K(), G());
+      return ((S = !0), (b = Promise.resolve()), v++, j(), H());
     }
-    function M() {
-      ((h = null), (y = !1), (C = null), (b = null), v++, (S = !1), (L = null));
-    }
-    async function w(t) {
+    async function M(t) {
       var n = t.keyInfo,
         a = t.plaintext,
         i = t.to,
@@ -174,7 +171,7 @@ __d(
       if (!c.success) {
         var d;
         throw (
-          ((d = h) == null ? void 0 : d.keyInfo) === n && j(),
+          ((d = h) == null ? void 0 : d.keyInfo) === n && z(),
           r("err")(c.error)
         );
       }
@@ -206,15 +203,15 @@ __d(
         type: o("WAWebBackendJobs.flow").CiphertextType.Pkmsg,
       };
     }
-    function A() {
-      if ((F(), b != null)) return b;
+    function w() {
+      if ((A(), b != null)) return b;
       var e = v,
         t = o("WAWebSharedPrekeyBundleStorage")
           .readStoredSharedPrekeyBundle()
           .then(
             function (t) {
               var n, r;
-              z(e) &&
+              G(e) &&
                 !S &&
                 t != null &&
                 t.timeSec >
@@ -236,7 +233,7 @@ __d(
           );
       return ((b = t), t);
     }
-    function F() {
+    function A() {
       g.load()
         .then(function (e) {
           var t = e.deleteStoredAgentSignalDataOnce;
@@ -253,8 +250,8 @@ __d(
             .catching(r("getErrorSafe")(e));
         });
     }
-    function O() {
-      var e = q()
+    function F() {
+      var e = W()
         .then(
           function (e) {
             return ((L = null), e);
@@ -268,14 +265,14 @@ __d(
         });
       return ((C = e), e);
     }
-    function B(e) {
+    function O(e) {
       return o("WATimeUtils").unixTime() < e.timeSec + _;
     }
-    function W() {
+    function B() {
       var e = L;
       return e != null && o("WATimeUtils").unixTime() < e + f;
     }
-    async function q() {
+    async function W() {
       var e = v,
         t = o("WATimeUtils").unixTime(),
         n = await o("WAWebFetchPrekeysJob").fetchPrekeys([
@@ -291,26 +288,26 @@ __d(
           : r("err")("[bot] no shared prekey bundle in response");
       }
       var u = { keyInfo: l, timeSec: t };
-      return (await U(u, e), u);
+      return (await q(u, e), u);
     }
-    async function U(e, t) {
+    async function q(e, t) {
       var n = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleEnabled();
-      (n && (!z(t) || S)) ||
+      (n && (!G(t) || S)) ||
         ((h = e),
         (y = n),
         n &&
-          (await H(
+          (await V(
             o("WAWebSharedPrekeyBundleStorage")
               .writeStoredSharedPrekeyBundle(e)
-              .catch(Q),
+              .catch(K),
           )));
     }
-    function V() {
+    function U() {
       return (
         S && o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleEnabled()
       );
     }
-    function H(e) {
+    function V(e) {
       return (
         R.add(e),
         e.finally(function () {
@@ -318,30 +315,30 @@ __d(
         })
       );
     }
-    async function G() {
+    async function H() {
       await Promise.allSettled(Array.from(R));
     }
-    function z(e) {
+    function G(e) {
       return e === v;
     }
-    function j() {
+    function z() {
       var e = y;
       return (
         (h = null),
         (y = !1),
         e
-          ? H(
+          ? V(
               o("WAWebSharedPrekeyBundleStorage")
                 .removeStoredSharedPrekeyBundle()
-                .catch(Q),
+                .catch(K),
             )
           : Promise.resolve()
       );
     }
-    function K() {
+    function j() {
       y && ((h = null), (y = !1));
     }
-    function Q(e) {
+    function K(e) {
       o("WALogger")
         .WARN(
           p ||
@@ -351,7 +348,7 @@ __d(
         )
         .catching(r("getErrorSafe")(e));
     }
-    function X(e, t) {
+    function Q(e, t) {
       var n = e.deviceIdentity,
         r = e.identity,
         a = e.key,
@@ -376,8 +373,7 @@ __d(
       (l.applyRetryReceiptToSharedPrekeyBundle = $),
       (l.deleteSharedPrekeyBundle = P),
       (l.closeSharedPrekeyBundleStore = N),
-      (l.resetSharedPrekeyBundleStateForTests = M),
-      (l.encryptWithSharedPrekeyBundle = w));
+      (l.encryptWithSharedPrekeyBundle = M));
   },
   98,
 );

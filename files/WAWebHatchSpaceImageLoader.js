@@ -11,6 +11,7 @@ __d(
     "WAWebStartMediaDownloadQpl",
     "WAWebSuspiciousContent",
     "WAWebWamEnumDownloadOriginType",
+    "WAWebWamEnumFormatCheckSurfaceType",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -273,6 +274,8 @@ __d(
           mimetype: n,
           downloadOrigin: o("WAWebWamEnumDownloadOriginType")
             .DOWNLOAD_ORIGIN_TYPE.CHAT_PERSONAL,
+          formatCheckSurface: o("WAWebWamEnumFormatCheckSurfaceType")
+            .FORMAT_CHECK_SURFACE_TYPE.AI,
           downloadQpl: a,
           onSuspiciousContent: function (t) {
             i = t !== o("WAWebSuspiciousContent").WAWebSuspiciousContent.NO;

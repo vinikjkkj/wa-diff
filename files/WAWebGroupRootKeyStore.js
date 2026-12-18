@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAPromiseEach",
+    "WAWebBoolFunc",
     "WAWebGroupRootKeyCrypto",
     "WAWebGroupRootKeyDeferredMsgs",
     "WAWebGroupRootKeyEntryPoints",
@@ -573,10 +574,7 @@ __d(
         );
     }
     async function O(e, t) {
-      t === void 0 &&
-        (t = function () {
-          return !0;
-        });
+      t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       var n = o("WAWebWidToJid").widToGroupJid(e),
         a = [
           function () {
@@ -764,13 +762,7 @@ __d(
       }
     }
     async function z(e, t, n) {
-      if (
-        (n === void 0 &&
-          (n = function () {
-            return !0;
-          }),
-        !m())
-      )
+      if ((n === void 0 && (n = o("WAWebBoolFunc").returnTrue), !m()))
         return !1;
       var r = o("WAWebWidToJid").widToGroupJid(e);
       return o("WAWebModelStorageUtils")

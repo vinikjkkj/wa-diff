@@ -21,7 +21,7 @@ __d(
           e[t],
           !1,
         );
-      else if (!d(t, r)) return;
+      else if (!c(t, r)) return;
       (o(
         "WAWebVoipSoftwareVideoCodecPreference",
       ).addSoftwareVideoCodecPipelines([t]),
@@ -29,15 +29,11 @@ __d(
           "WAWebVoipSoftwareVideoCodecStack",
         ).pushSoftwareVideoCodecPreference());
     }
-    function c() {
-      s.clear();
-    }
-    function d(e, t) {
+    function c(e, t) {
       var n = s.get(e);
       return n == null ? (s.set(e, t), !1) : n !== t;
     }
-    ((l.keepSoftwareVideoCodecForLaterCalls = u),
-      (l.resetSoftVideoCodecFallbacksForTests = c));
+    l.keepSoftwareVideoCodecForLaterCalls = u;
   },
   98,
 );

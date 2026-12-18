@@ -21,38 +21,38 @@ __d(
     }
     async function m(e) {
       var t;
-      return (
-        y("kaleidoscopeClassify"),
-        n("cr:36997").kaleidoscopeClassifyInWorker(
-          babelHelpers.extends({}, e, {
-            strictJpegScanValidationEnabled: (t =
-              o("WAWebABProps")).getABPropConfigValue(
-              "ks_jpeg_scan_strict_validation_enabled",
-            ),
-            strictOggOpusValidationEnabled: t.getABPropConfigValue(
-              "ks_ogg_opus_strict_validation_enabled",
-            ),
-            strictMp4ValidationEnabled: t.getABPropConfigValue(
-              "ks_mp4_strict_validation_enabled",
-            ),
-            zipArchiveCheckEnabled: t.getABPropConfigValue(
-              "ks_zip_archive_check_enabled",
-            ),
-            allowAv1VideoCodec: t.getABPropConfigValue(
-              "ks_allow_av1_video_codec",
-            ),
-            claimedTypeValidationEnabled: t.getABPropConfigValue(
-              "ks_claimed_type_validation_enabled",
-            ),
-            strictAacAdtsValidationEnabled: t.getABPropConfigValue(
-              "ks_aac_adts_strict_validation_enabled",
-            ),
-            strictHeifValidationEnabled: t.getABPropConfigValue(
-              "ks_heif_strict_validation_enabled",
-            ),
-          }),
-        )
-      );
+      y("kaleidoscopeClassify");
+      var r = {
+          strictJpegScanValidationEnabled: (t =
+            o("WAWebABProps")).getABPropConfigValue(
+            "ks_jpeg_scan_strict_validation_enabled",
+          ),
+          strictOggOpusValidationEnabled: t.getABPropConfigValue(
+            "ks_ogg_opus_strict_validation_enabled",
+          ),
+          strictMp4ValidationEnabled: t.getABPropConfigValue(
+            "ks_mp4_strict_validation_enabled",
+          ),
+          zipArchiveCheckEnabled: t.getABPropConfigValue(
+            "ks_zip_archive_check_enabled",
+          ),
+          allowAv1VideoCodec: t.getABPropConfigValue(
+            "ks_allow_av1_video_codec",
+          ),
+          claimedTypeValidationEnabled: t.getABPropConfigValue(
+            "ks_claimed_type_validation_enabled",
+          ),
+          strictAacAdtsValidationEnabled: t.getABPropConfigValue(
+            "ks_aac_adts_strict_validation_enabled",
+          ),
+          strictHeifValidationEnabled: t.getABPropConfigValue(
+            "ks_heif_strict_validation_enabled",
+          ),
+        },
+        a = await n("cr:36997").kaleidoscopeClassifyInWorker(
+          babelHelpers.extends({}, e, r),
+        );
+      return babelHelpers.extends({}, a, { strictValidation: r });
     }
     function p(e) {
       if (e == null) return null;

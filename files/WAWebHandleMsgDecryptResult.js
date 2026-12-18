@@ -60,8 +60,6 @@ __d(
         o(
           "WAWebOfflineHandler",
         ).OfflineMessageHandler.processMessageDecryptResult(a.result),
-        n("cr:22371") == null ||
-          n("cr:22371").noteWindowsDecryptResult(y, a.result, g, f),
         a.result !== o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
           a.result !==
             o("WAWebHandleMsgTypes").E2EProcessResult.APPDATA_MISMATCH &&
@@ -71,9 +69,8 @@ __d(
             msgTs: y.ts,
             incomingMsgReportingTokenInfo: s.reportingTokenInfo,
           }));
-      var S = c(s);
-      e: {
-        var R = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
+      var S = c(s),
+        R = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
           canNack: S,
           decryptResult: a,
           deferCheckpointUntilMessageStaged: l,
@@ -81,6 +78,17 @@ __d(
           msgMeta: C,
           sendsGroupAgentDeliveryReceipt: u(s, a),
         });
+      n("cr:22371") == null ||
+        n("cr:22371").noteWindowsDecryptResult(
+          y,
+          a.result,
+          g,
+          f,
+          R ===
+            o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
+              .AggregateRetryReceipt,
+        );
+      e: {
         if (
           R ===
           o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan

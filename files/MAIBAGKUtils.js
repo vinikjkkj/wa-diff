@@ -4,7 +4,7 @@ __d(
     "MAIBAChainOfThoughtToolActivityEnabled",
     "MAIBARedesignToolActivityEnabled",
     "MAIBASurfacesUtils",
-    "cr:37471",
+    "cr:37596",
     "gkx",
     "justknobx",
     "qex",
@@ -54,7 +54,7 @@ __d(
     }
     function h() {
       var e;
-      return (e = n("cr:37471") == null ? void 0 : n("cr:37471")()) != null
+      return (e = n("cr:37596") == null ? void 0 : n("cr:37596")()) != null
         ? e
         : !1;
     }

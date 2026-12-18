@@ -18,11 +18,7 @@ __d(
             .WEB_SHARABLE_EVENTS_ACTIVATION_BANNER,
         }).commit());
     }
-    function u() {
-      e = !1;
-    }
-    ((l.logChatlistSharableEventActivationBannerShownOnce = s),
-      (l.resetChatlistSharableEventActivationBannerShownForTests = u));
+    l.logChatlistSharableEventActivationBannerShownOnce = s;
   },
   98,
 );

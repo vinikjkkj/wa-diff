@@ -53,22 +53,7 @@ __d(
             : r("qex")._("1551") === !0
       );
     }
-    function d(e) {
-      var t;
-      r("AdsInterfacesLogger").log({
-        eventName: "fb_reel_with_copyright_music_select_post",
-        data:
-          ((t = {}),
-          (t.is_object_published = e.has_ad_media),
-          (t.is_edit = e.has_fb_copy),
-          (t.page_post_id = e.id),
-          (t.metadata = JSON.stringify({
-            is_audioswapped: e.has_audio_swapped_fb_copy,
-          })),
-          t),
-      });
-    }
-    function m(e, t) {
+    function d(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         eventName: "fb_reel_audio_swap_debug",
@@ -76,10 +61,10 @@ __d(
           ((n = {}), (n.page_post_id = e), (n.metadata = JSON.stringify(t)), n),
       });
     }
-    function p(e, t) {
+    function m(e, t) {
       ((e.has_audio_swapped_fb_copy === !0 ||
         e.has_licensed_fb_reel_music === !0) &&
-        m(e.id, {
+        d(e.id, {
           callsite: t,
           has_audio_swapped_fb_copy: e.has_audio_swapped_fb_copy,
           has_licensed_fb_reel_music: e.has_licensed_fb_reel_music,
@@ -94,7 +79,7 @@ __d(
             "AdsInstagramReelErrorUtils",
           ).logIGReelWithCopyrightMusicVisibleInPostPicker(e));
     }
-    function _(t, n, a, i, l) {
+    function p(t, n, a, i, l) {
       var s, u, c, d;
       if (!o("AdsPagePostUtils").isIGPost(l)) {
         var m = e(l),
@@ -145,13 +130,13 @@ __d(
         });
       }
     }
-    function f(e, t, n, r, o) {
-      h("success", e, t, n, r, o);
+    function _(e, t, n, r, o) {
+      g("success", e, t, n, r, o);
     }
-    function g(e, t, n, r) {
-      h("failure", e, t, n, r);
+    function f(e, t, n, r) {
+      g("failure", e, t, n, r);
     }
-    function h(t, n, o, a, i, l) {
+    function g(t, n, o, a, i, l) {
       var s,
         u,
         c,
@@ -203,7 +188,7 @@ __d(
         };
       });
     }
-    function y(t) {
+    function h(t) {
       var n,
         o,
         a,
@@ -252,13 +237,12 @@ __d(
     }
     ((l.isFBReelWithCopyrightMusic = u),
       (l.isFBAudioSwappedCopy = c),
-      (l.logFBReelWithCopyrightMusicSelectPost = d),
-      (l.logFBReelAudioSwapDebug = m),
-      (l.logReelLicensedMusicExposure = p),
-      (l.logFBBrandedContentPostNextClicked = _),
-      (l.logFBPartnershipAdsReelAudioSwapSuccess = f),
-      (l.logFBPartnershipAdsReelAudioSwapFailure = g),
-      (l.logFBPAReelWithCopyrightMusicOpenAudioSwapModal = y));
+      (l.logFBReelAudioSwapDebug = d),
+      (l.logReelLicensedMusicExposure = m),
+      (l.logFBBrandedContentPostNextClicked = p),
+      (l.logFBPartnershipAdsReelAudioSwapSuccess = _),
+      (l.logFBPartnershipAdsReelAudioSwapFailure = f),
+      (l.logFBPAReelWithCopyrightMusicOpenAudioSwapModal = h));
   },
   98,
 );

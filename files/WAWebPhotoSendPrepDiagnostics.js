@@ -56,7 +56,8 @@ __d(
                 ? p
                 : "none",
             h = n == null ? "unknown" : (_ = d.get(n)) != null ? _ : "unknown",
-            y = o("WAWebWamMediaMetricUtils").getMetricUploadErrorResultType(f);
+            y = o("WAWebWamMediaMetricUtils").getMetricUploadErrorResultType(f),
+            C = f.name;
           o("WALogger")
             .LOG(
               e ||
@@ -66,6 +67,7 @@ __d(
                   " paired_role=",
                   " download_stage=",
                   " upload_error_bucket=",
+                  " error_name=",
                   "",
                 ])),
               u,
@@ -73,6 +75,7 @@ __d(
               g,
               h,
               y,
+              C,
             )
             .tags("non-sad")
             .sendLogs("photo-send-prep-failure", {

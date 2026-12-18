@@ -1,1 +1,50 @@
-__d("WAWebForwardDrag",[],function(t,n,r,o,a,i){var e="application/x-whatsapp-forward-drag",l=1e3,s=null,u=null;function c(e,t){e.clearData(),d(e,t),e.effectAllowed="copy"}function d(t,n){h();var r=y();s={msgs:n,token:r},t.setData(e,r),window.addEventListener("dragover",f,!0),g()}function m(){s!=null&&g()}function p(t){return s!=null&&t.types.includes(e)}function _(t){var n=s;return h(),n==null||t.getData(e)!==n.token?[]:n.msgs}function f(t){var n;u!=null&&((n=t.dataTransfer)==null?void 0:n.types.includes(e))===!0&&g()}function g(){u!=null&&self.clearTimeout(u),u=self.setTimeout(h,l)}function h(){u!=null&&(self.clearTimeout(u),u=null),s=null,window.removeEventListener("dragover",f,!0)}function y(){var e=new Uint8Array(16);return self.crypto.getRandomValues(e),Array.from(e,function(e){return e.toString(16).padStart(2,"0")}).join("")}i.FORWARD_DRAG_TYPE=e,i.FORWARD_DRAG_IDLE_MS=l,i.startForwardDrag=c,i.addForwardDrag=d,i.endForwardDrag=m,i.isForwardDrag=p,i.takeForwardDragMsgs=_},66);
+__d(
+  "WAWebForwardDrag",
+  ["WAWebEnvironment"],
+  function (t, n, r, o, a, i, l) {
+    var e = "application/x-whatsapp-forward-drag",
+      s = null;
+    function u(e, t) {
+      (e.clearData(), c(e, t), (e.effectAllowed = "copy"));
+    }
+    function c(t, n) {
+      _();
+      var r = f();
+      ((s = { msgs: n, token: r }),
+        t.setData(e, r),
+        window.addEventListener("pointerdown", _, !0),
+        window.addEventListener("blur", _));
+    }
+    function d() {
+      r("WAWebEnvironment").isWindows || _();
+    }
+    function m(t) {
+      return s != null && t.types.includes(e);
+    }
+    function p(t) {
+      var n = s;
+      return (_(), n == null || t.getData(e) !== n.token ? [] : n.msgs);
+    }
+    function _() {
+      ((s = null),
+        window.removeEventListener("pointerdown", _, !0),
+        window.removeEventListener("blur", _));
+    }
+    function f() {
+      var e = new Uint8Array(16);
+      return (
+        self.crypto.getRandomValues(e),
+        Array.from(e, function (e) {
+          return e.toString(16).padStart(2, "0");
+        }).join("")
+      );
+    }
+    ((l.FORWARD_DRAG_TYPE = e),
+      (l.startForwardDrag = u),
+      (l.addForwardDrag = c),
+      (l.endForwardDrag = d),
+      (l.isForwardDrag = m),
+      (l.takeForwardDragMsgs = p));
+  },
+  98,
+);

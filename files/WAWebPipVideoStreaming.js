@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebBuildConstants",
     "WAWebDownloadManager",
+    "WAWebFrontendMsgGetters",
     "WAWebManuallySetMedia",
     "WAWebMediaFileErrors",
     "WAWebMediaGetDownloadOriginForMsg",
@@ -112,11 +113,19 @@ __d(
     async function C(e, t, n) {
       var a = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES;
       try {
+        var i;
         await o("WAWebDownloadManager").screenDecryptedMedia({
           input: t,
           type: o("WAWebMmsMsgMediaType").getMsgMediaType(e),
           mimetype: e.mimetype,
           downloadOrigin: r("WAWebMediaGetDownloadOriginForMsg")(e),
+          chatWid:
+            (i = o("WAWebFrontendMsgGetters").getMaybeChat(e)) == null
+              ? void 0
+              : i.id,
+          isGif: !!e.isGif,
+          isViewOnce: !!e.isViewOnce,
+          msgType: e.type,
           downloadQpl: n,
           withStreamCheck: !0,
           onSuspiciousContent: function (t) {
@@ -124,7 +133,7 @@ __d(
           },
         });
       } catch (e) {
-        var i = r("getErrorSafe")(e).message;
+        var l = r("getErrorSafe")(e).message;
         if (e instanceof o("WAWebMediaFileErrors").InvalidMediaFileType)
           return (
             o("WALogger")
@@ -134,7 +143,7 @@ __d(
                     "[video-streaming] the first window is dangerous: ",
                     "",
                   ])),
-                i,
+                l,
               )
               .tags("media", "security")
               .sendLogs("video-stream-first-window-dangerous"),
@@ -148,7 +157,7 @@ __d(
                   "[video-streaming] the first window could not be screened: ",
                   "",
                 ])),
-              i,
+              l,
             )
             .tags("media", "security")
             .sendLogs("video-stream-first-window-unscreenable"),
@@ -264,18 +273,26 @@ __d(
             return;
           }
           var l;
-          (Object.hasOwn(y, a)
-            ? (l = y[a.toString()])
-            : (y[a.toString()] = l = new f(i.size)),
+          if (
+            (Object.hasOwn(y, a)
+              ? (l = y[a.toString()])
+              : (y[a.toString()] = l = new f(i.size)),
             l.push(n.data),
-            l.isComplete() &&
-              (o("WAWebManuallySetMedia").manuallySetMedia({
-                msg: i,
-                media: l.serialize(),
-                rmrReason: o("WAWebWamEnumWebcRmrReasonCode")
-                  .WEBC_RMR_REASON_CODE.VIDEO_STREAMING,
-              }),
-              delete y[a.toString()]));
+            l.isComplete())
+          ) {
+            var s;
+            (o("WAWebManuallySetMedia").manuallySetMedia({
+              msg: i,
+              media: l.serialize(),
+              rmrReason: o("WAWebWamEnumWebcRmrReasonCode").WEBC_RMR_REASON_CODE
+                .VIDEO_STREAMING,
+              chatWid:
+                (s = o("WAWebFrontendMsgGetters").getMaybeChat(i)) == null
+                  ? void 0
+                  : s.id,
+            }),
+              delete y[a.toString()]);
+          }
           break;
         }
         default:

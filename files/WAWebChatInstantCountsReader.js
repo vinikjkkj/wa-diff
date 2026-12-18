@@ -8,12 +8,14 @@ __d(
     "WAWebChatCollection",
     "WAWebChatGroupUtils",
     "WAWebChatInstantCounts",
+    "WAWebChatInstantHoldingChats",
     "WAWebCmd",
     "WAWebDBMessageRangeIndex",
     "WAWebDBMessageStoreUtils",
     "WAWebDBMessageUtils",
     "WAWebEventEmitter",
     "WAWebInstantMsgTypes",
+    "WAWebMsgCollection",
     "WAWebMsgKey",
     "WAWebNoop",
     "WAWebOfflineHandler",
@@ -22,20 +24,24 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = {
+      s,
+      u = {
         unconsumedInstantCount: 0,
         nextInstantExpiryTs: null,
         unreadInstantCount: 0,
       },
-      u = new Map(),
       c = new Map(),
-      d = new (r("WAWebEventEmitter"))(),
-      m = !1,
-      p = new Map(),
+      d = new Map(),
+      m = new (r("WAWebEventEmitter"))(),
+      p = !1,
       _ = new Map(),
-      f = new Set(),
-      g = null;
-    function h() {
+      f = new Map(),
+      g = new Set(),
+      h = null,
+      y = !1,
+      C = !1,
+      b = !1;
+    function v() {
       return (
         !o("WAWebCmd").Cmd.isOfflineDeliveryEnd ||
         o(
@@ -43,137 +49,189 @@ __d(
         ).OfflineMessageHandler.isResumeOnSocketDisconnectInProgress()
       );
     }
-    function y(e) {
-      return u.get(e.toString());
+    function S(e) {
+      return c.get(e.toString());
     }
-    function C(e, t) {
+    function R(e, t) {
       var n = "change:" + e.toString();
       return (
-        d.on(n, t),
+        m.on(n, t),
         function () {
-          d.off(n, t);
+          m.off(n, t);
         }
       );
     }
-    function b(e, t) {
-      if ((t && L(e), h())) {
+    function L() {
+      (E(),
+        !o(
+          "WAWebChatInstantHoldingChats",
+        ).haveChatsHoldingInstantsBeenListed() &&
+          !C &&
+          I());
+    }
+    function E() {
+      y ||
+        ((y = !0),
+        o("WAWebMsgCollection").MsgCollection.on("add", k),
+        o("WAWebMsgCollection").MsgCollection.on("change:type", k),
+        o("WAWebCmd").Cmd.on("offline_delivery_end_from_bridge", I),
+        o("WAWebCmd").Cmd.on(
+          "new_history_sync_chunk_processed_from_bridge",
+          I,
+        ));
+    }
+    function k(e) {
+      o("WAWebInstantMsgTypes").isInstantMsgType(e.type) &&
+        o("WAWebChatInstantHoldingChats").noteChatHoldingInstant(e.id.remote);
+    }
+    function I() {
+      if (!v()) {
+        if (C) {
+          b = !0;
+          return;
+        }
+        ((C = !0),
+          r("promiseDone")(
+            U()
+              .then(function () {
+                return o(
+                  "WAWebChatInstantHoldingChats",
+                ).markChatsHoldingInstantsListed();
+              })
+              .finally(function () {
+                ((C = !1), b && ((b = !1), I()));
+              }),
+            r("WAWebNoop"),
+            function (t) {
+              o("WALogger").WARN(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "instants: listing the chats that hold a Zap failed",
+                  ])),
+              );
+            },
+          ));
+      }
+    }
+    function T(e, t) {
+      if ((t && P(e), v())) {
         var n = e.id.toString(),
-          o = u.get(n);
-        (o == null || !S(e, o)) && D(n);
+          o = c.get(n);
+        (o == null || !x(e, o)) && F(n);
         return;
       }
-      r("promiseDone")(E(e), r("WAWebNoop"), r("WAWebNoop"));
+      r("promiseDone")(N(e), r("WAWebNoop"), r("WAWebNoop"));
     }
-    function v(e) {
+    function D(e) {
       var t = e.id.toString(),
-        n = u.get(t);
-      return n != null && n.generation === x(t) && S(e, n) ? n.counts : null;
+        n = c.get(t);
+      return n != null && n.generation === O(t) && x(e, n) ? n.counts : null;
     }
-    function S(e, t) {
-      return t.key === $(e) && !R(t.counts);
+    function x(e, t) {
+      return t.key === B(e) && !$(t.counts);
     }
-    function R(e) {
+    function $(e) {
       var t = e.nextInstantExpiryTs;
       return t != null && t <= o("WATimeUtils").unixTime();
     }
-    function L(e) {
+    function P(e) {
       var t = e.id.toString();
-      f.has(t) || (f.add(t), p.set(t, x(t) + 1));
+      g.has(t) || (g.add(t), _.set(t, O(t) + 1));
     }
-    function E(t) {
-      var n = v(t);
-      if (n != null) return Promise.resolve(n);
-      var r = t.id.toString(),
-        a = _.get(r);
-      if (a != null) {
-        var i,
-          l = function () {
-            var e;
-            return E(
-              (e = o("WAWebChatCollection").ChatCollection.get(t.id)) != null
-                ? e
-                : t,
+    function N(e) {
+      var t = D(e);
+      if (t != null) return Promise.resolve(t);
+      var n = e.id.toString(),
+        r = f.get(n);
+      if (r != null) {
+        var a,
+          i = function () {
+            var t;
+            return N(
+              (t = o("WAWebChatCollection").ChatCollection.get(e.id)) != null
+                ? t
+                : e,
             );
           };
         return (
-          (i = a.queued) != null ||
-            (a.queued = a.promise.then(
+          (a = r.queued) != null ||
+            (r.queued = r.promise.then(
               function (e) {
-                return h() ? e : l();
+                return v() ? e : i();
               },
               function (e) {
-                return h() ? Promise.reject(e) : l();
+                return v() ? Promise.reject(e) : i();
               },
             )),
-          a.queued
+          r.queued
         );
       }
-      var s = {
+      var l = {
         promise: Promise.resolve()
           .then(function () {
-            f.delete(r);
-            var n = $(t),
-              a = { chatT: t.t, loadedZapsAtChatT: O(t, t.t), gateKey: P() },
-              i = x(r),
-              l = t.unreadCount;
-            return N(t, i, l).then(
-              function (e) {
-                var s = e.counts,
-                  u = e.hasStoredInstant;
+            g.delete(n);
+            var t = B(e),
+              r = { chatT: e.t, loadedZapsAtChatT: z(e, e.t), gateKey: W() },
+              a = O(n),
+              i = e.unreadCount;
+            return q(e, a, i).then(
+              function (l) {
+                var s = l.counts,
+                  u = l.hasStoredInstant;
                 return (
-                  i === x(r) &&
-                    o("WAWebChatCollection").ChatCollection.get(t.id) === t &&
-                    (c.set(
-                      r,
-                      babelHelpers.extends({}, a, {
-                        generation: i,
+                  a === O(n) &&
+                    o("WAWebChatCollection").ChatCollection.get(e.id) === e &&
+                    (d.set(
+                      n,
+                      babelHelpers.extends({}, r, {
+                        generation: a,
                         unconsumedInstantCount: s.unconsumedInstantCount,
                         nextInstantExpiryTs: s.nextInstantExpiryTs,
                         hasStoredInstant: u,
                       }),
                     ),
-                    k(r, { key: n, generation: i, unreadCount: l, counts: s })),
+                    M(n, { key: t, generation: a, unreadCount: i, counts: s })),
                   s
                 );
               },
-              function (t) {
+              function (e) {
                 throw (
-                  D(r),
+                  F(n),
                   o("WALogger").WARN(
-                    e ||
-                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                    s ||
+                      (s = babelHelpers.taggedTemplateLiteralLoose([
                         "instants: counting a chat's Zaps failed",
                       ])),
                   ),
-                  t
+                  e
                 );
               },
             );
           })
           .finally(function () {
-            _.delete(r);
+            f.delete(n);
           }),
         queued: null,
       };
-      return (_.set(r, s), s.promise);
+      return (f.set(n, l), l.promise);
     }
-    function k(e, t) {
-      m ||
-        ((m = !0),
+    function M(e, t) {
+      p ||
+        ((p = !0),
         o("WAWebChatCollection").ChatCollection.on("remove", function (e) {
-          return D(e.id.toString());
+          return F(e.id.toString());
         }));
-      var n = u.get(e);
-      (u.set(e, t),
-        (n == null ? I(t.counts) : !T(n, t)) && d.trigger("change:" + e));
+      var n = c.get(e);
+      (c.set(e, t),
+        (n == null ? w(t.counts) : !A(n, t)) && m.trigger("change:" + e));
     }
-    function I(e) {
+    function w(e) {
       var t = e.nextInstantExpiryTs,
         n = e.unconsumedInstantCount,
         r = e.unreadInstantCount;
       return n > 0 || t != null || r > 0;
     }
-    function T(e, t) {
+    function A(e, t) {
       return (
         e.unreadCount === t.unreadCount &&
         e.counts.unconsumedInstantCount === t.counts.unconsumedInstantCount &&
@@ -181,17 +239,17 @@ __d(
         e.counts.unreadInstantCount === t.counts.unreadInstantCount
       );
     }
-    function D(e) {
-      (c.delete(e), u.delete(e) && d.trigger("change:" + e));
+    function F(e) {
+      (d.delete(e), c.delete(e) && m.trigger("change:" + e));
     }
-    function x(e) {
+    function O(e) {
       var t;
-      return (t = p.get(e)) != null ? t : 0;
+      return (t = _.get(e)) != null ? t : 0;
     }
-    function $(e) {
-      return String(e.t) + "|" + e.unreadCount + "|" + P();
+    function B(e) {
+      return String(e.t) + "|" + e.unreadCount + "|" + W();
     }
-    function P() {
+    function W() {
       var e = o("WAWebABProps").getABPropConfigValue(
           "instants_receiver_enabled",
         ),
@@ -202,7 +260,7 @@ __d(
           );
       return String(e) + "_" + String(t);
     }
-    async function N(e, t, n) {
+    async function q(e, t, n) {
       var a, i;
       if (
         !o("WAWebABProps").getABPropConfigValue("instants_receiver_enabled") ||
@@ -210,25 +268,25 @@ __d(
         e.id.isBroadcast() ||
         e.id.isStatus()
       )
-        return { counts: s, hasStoredInstant: !1 };
+        return { counts: u, hasStoredInstant: !1 };
       var l = o("WATimeUtils").unixTime(),
-        u = A(e, t),
-        c = W(e, l),
+        s = H(e, t),
+        c = K(e, l),
         d =
-          u == null && (c || n > 0)
-            ? (a = (await M()).get(e.id.toString())) != null
+          s == null && (c || n > 0)
+            ? (a = (await U()).get(e.id.toString())) != null
               ? a
               : []
             : [],
         m =
-          (i = u == null ? void 0 : u.hasStoredInstant) != null
+          (i = s == null ? void 0 : s.hasStoredInstant) != null
             ? i
             : d.length > 0,
         p = [];
       m &&
         n > 0 &&
         (await r("WAWeb-dexie").ignoreTransaction(async function () {
-          p = await U(e, n);
+          p = await X(e, n);
         }));
       var _ = o("WAWebChatInstantCounts").countChatInstants({
         recentIncomingMsgs: c ? d : [],
@@ -238,38 +296,40 @@ __d(
       });
       return {
         counts:
-          u == null
+          s == null
             ? _
             : babelHelpers.extends({}, _, {
-                unconsumedInstantCount: u.unconsumedInstantCount,
-                nextInstantExpiryTs: u.nextInstantExpiryTs,
+                unconsumedInstantCount: s.unconsumedInstantCount,
+                nextInstantExpiryTs: s.nextInstantExpiryTs,
               }),
         hasStoredInstant: m,
       };
     }
-    function M() {
+    function U() {
       return (
-        g != null ||
-          (g = Promise.resolve().then(async function () {
-            g = null;
+        h != null ||
+          (h = Promise.resolve().then(async function () {
+            h = null;
             var e = o("WATimeUtils").unixTime(),
               t = [];
             await r("WAWeb-dexie").ignoreTransaction(async function () {
-              t = await w(e);
+              t = await V(e);
             });
             var n = new Map();
             for (var a of t)
               if (o("WAWebInstantMsgTypes").isInstantMsgType(a.type)) {
-                var i = r("WAWebMsgKey").fromString(a.id).remote.toString(),
-                  l = n.get(i);
-                l == null ? n.set(i, [a]) : l.push(a);
+                var i = r("WAWebMsgKey").fromString(a.id).remote;
+                o("WAWebChatInstantHoldingChats").noteChatHoldingInstant(i);
+                var l = i.toString(),
+                  s = n.get(l);
+                s == null ? n.set(l, [a]) : s.push(a);
               }
             return n;
           })),
-        g
+        h
       );
     }
-    function w(e) {
+    function V(e) {
       return o("WAWebSchemaMessage")
         .getMessageTable()
         .lessThan(["expiredTimestamp"], e + 2 * o("WATimeUtils").DAY_SECONDS, {
@@ -277,25 +337,25 @@ __d(
           shouldDecrypt: !1,
         });
     }
-    function A(e, t) {
-      var n = c.get(e.id.toString());
+    function H(e, t) {
+      var n = d.get(e.id.toString());
       return n != null &&
         n.generation === t &&
-        n.gateKey === P() &&
-        !R(n) &&
-        !F(e, n)
+        n.gateKey === W() &&
+        !$(n) &&
+        !G(e, n)
         ? n
         : null;
     }
-    function F(e, t) {
+    function G(e, t) {
       var n,
         r = t.chatT,
         o = t.loadedZapsAtChatT;
       return ((n = e.msgs.last()) == null ? void 0 : n.t) !== e.t
         ? e.t !== r
-        : O(e, r) > o;
+        : z(e, r) > o;
     }
-    function O(e, t) {
+    function z(e, t) {
       return e.msgs.filter(function (e) {
         return (
           e.t >= (t != null ? t : 0) &&
@@ -303,13 +363,13 @@ __d(
         );
       }).length;
     }
-    async function B(e) {
+    async function j(e) {
       var t = o("WATimeUtils").unixTime();
-      if (!W(e, t)) return [];
+      if (!K(e, t)) return [];
       var n = [];
       return (
         await r("WAWeb-dexie").ignoreTransaction(async function () {
-          n = await q(e, t);
+          n = await Q(e, t);
         }),
         n
           .filter(function (e) {
@@ -324,7 +384,7 @@ __d(
           .reverse()
       );
     }
-    function W(e, t) {
+    function K(e, t) {
       return (
         e.t != null &&
         e.t > t - o("WATimeUtils").DAY_SECONDS &&
@@ -332,7 +392,7 @@ __d(
         !o("WAWebChatGroupUtils").isSuspendedGroup(e)
       );
     }
-    function q(e, t) {
+    function Q(e, t) {
       return o("WAWebSchemaMessage")
         .getMessageTable()
         .between(
@@ -351,7 +411,7 @@ __d(
           { lowerInclusive: !0, reverse: !0, shouldDecrypt: !1 },
         );
     }
-    function U(e, t) {
+    function X(e, t) {
       var n = t;
       return o("WAWebSchemaMessage")
         .getMessageTable()
@@ -371,12 +431,13 @@ __d(
           },
         );
     }
-    ((l.getCountedChatInstants = y),
-      (l.subscribeToChatInstantCounts = C),
-      (l.recountChatInstants = b),
-      (l.invalidateChatInstantCounts = L),
-      (l.readChatInstantCounts = E),
-      (l.readUnplayedInstantKeys = B));
+    ((l.getCountedChatInstants = S),
+      (l.subscribeToChatInstantCounts = R),
+      (l.listChatsHoldingInstants = L),
+      (l.recountChatInstants = T),
+      (l.invalidateChatInstantCounts = P),
+      (l.readChatInstantCounts = N),
+      (l.readUnplayedInstantKeys = j));
   },
   98,
 );

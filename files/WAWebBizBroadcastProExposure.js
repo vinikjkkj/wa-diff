@@ -1,20 +1,30 @@
 __d(
   "WAWebBizBroadcastProExposure",
   [
+    "JSResourceForInteraction",
     "WALogger",
     "WAWebBizBroadcastDeviceCapabilityCommon",
     "WAWebBizBroadcastProOnboardingStatus",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s(e) {
-      var t = e.refreshEligibility;
+    var e,
+      s = r("JSResourceForInteraction")(
+        "WAWebRefreshBusinessEligibility",
+      ).__setRef("WAWebBizBroadcastProExposure"),
+      u = async function (t) {
+        var e = await s.load();
+        return e.refreshBusinessEligibilityIfNeeded(t);
+      };
+    function c(e) {
+      var t = e === void 0 ? {} : e,
+        n = t.refreshEligibility,
+        r = n === void 0 ? u : n;
       o(
         "WAWebBizBroadcastDeviceCapabilityCommon",
-      ).isBizBroadcastProExperimentCandidate() && u(t);
+      ).isBizBroadcastProExperimentCandidate() && d(r);
     }
-    async function u(t) {
+    async function d(t) {
       try {
         (o(
           "WAWebBizBroadcastProOnboardingStatus",
@@ -40,7 +50,7 @@ __d(
           .sendLogs("bb-pro-exposure-failed");
       }
     }
-    l.logBizBroadcastProEntryExposure = s;
+    l.logBizBroadcastProEntryExposure = c;
   },
   98,
 );

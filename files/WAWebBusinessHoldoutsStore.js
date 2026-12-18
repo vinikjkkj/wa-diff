@@ -21,11 +21,11 @@ __d(
           s = o.arm,
           u = o.name,
           c = o.version,
-          d = e.get(u),
-          p = (a = d == null ? void 0 : d.requestSeq) != null ? a : 0;
-        if (!((d == null ? void 0 : d.version) !== c && r < p)) {
+          m = e.get(u),
+          p = (a = m == null ? void 0 : m.requestSeq) != null ? a : 0;
+        if (!((m == null ? void 0 : m.version) !== c && r < p)) {
           var _ = {
-            arms: d != null && d.version === c ? d.arms : new Map(),
+            arms: m != null && m.version === c ? m.arms : new Map(),
             requestSeq: Math.max(r, p),
             version: c,
           };
@@ -37,7 +37,7 @@ __d(
                 : 0) > r
             ))
           ) {
-            var f = m(s);
+            var f = d(s);
             f == null
               ? _.arms.delete(t)
               : _.arms.set(t, {
@@ -52,10 +52,7 @@ __d(
     function c() {
       e.clear();
     }
-    function d() {
-      c();
-    }
-    function m(e) {
+    function d(e) {
       return (function (e) {
         if (e === "CONTROL" || e === "TEST" || e === "EXCLUDED") {
           var t = e;
@@ -66,8 +63,7 @@ __d(
     }
     ((l.getStoredBusinessHoldoutArm = s),
       (l.storeBusinessHoldoutAssignments = u),
-      (l.clearStoredBusinessHoldoutArms = c),
-      (l.clearStoredBusinessHoldoutArmsForTesting = d));
+      (l.clearStoredBusinessHoldoutArms = c));
   },
   98,
 );

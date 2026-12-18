@@ -63,6 +63,9 @@ __d(
                 partialVideoOpts: _,
                 isPreload: !0,
                 chatWid: n == null ? void 0 : n.id,
+                isGif: !!l.unsafe().isGif,
+                isViewOnce: !!l.isViewOnce,
+                msgType: l.type,
                 downloadQpl: a,
                 downloadOrigin: c,
                 experienceIds: o("WAWebExperienceIdWamFields").getExperienceIds(

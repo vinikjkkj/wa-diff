@@ -3,7 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebGroupType",
-    "WAWebThreadLoggingFalco",
+    "WAWebNativeFalcoLogger",
     "WAWebWamEnumChatMutedType",
     "WamThreadInteractionDataCoreConsumerFalcoEvent",
     "err",
@@ -28,7 +28,7 @@ __d(
     }
     function u(e) {
       var t = c(e);
-      return o("WAWebThreadLoggingFalco").logThreadInteractionFalcoEvent(
+      return o("WAWebNativeFalcoLogger").logNativeFalcoEvent(
         r("WamThreadInteractionDataCoreConsumerFalcoEvent"),
         function () {
           return t;

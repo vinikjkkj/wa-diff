@@ -2,6 +2,7 @@ __d(
   "WAWebMuseAgentChatActions",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebHatchFrontendGating",
     "WAWebHatchPeerConnectionsActions",
     "WAWebHatchPeerConnectionsDecoder",
@@ -16,10 +17,7 @@ __d(
       u = 403,
       c = 404;
     function d(e, t) {
-      t === void 0 &&
-        (t = function () {
-          return !0;
-        });
+      t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       var n = e.anchoredCircle;
       if (n == null) return Promise.resolve({ kind: "ok", value: null });
       var r = o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTION(

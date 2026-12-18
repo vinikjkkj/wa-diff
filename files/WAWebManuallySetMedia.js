@@ -25,6 +25,9 @@ __d(
               rmrReason: i,
               downloadOrigin: r("WAWebMediaGetDownloadOriginForMsg")(a),
               chatWid: t,
+              isGif: !!a.isGif,
+              isViewOnce: !!a.isViewOnce,
+              msgType: a.type,
             });
           });
     }

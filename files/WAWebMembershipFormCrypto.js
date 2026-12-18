@@ -9,6 +9,7 @@ __d(
     "WAKemModule",
     "WALogger",
     "WATypedArraysConcat",
+    "WAWebBoolFunc",
     "WAWebGroupRootKeyCrypto",
     "WAWebProtobufsGroupEncKey.pb",
     "decodeProtobuf",
@@ -195,36 +196,31 @@ __d(
       var t = e.binding,
         n = e.encryptedPayload,
         r = e.keyPairs,
-        o = e.reportingToken,
-        a = e.reportingTokenVersion,
-        i = e.shouldDropAnswersOnInvalidReportingToken,
-        l =
-          i === void 0
-            ? function () {
-                return !0;
-              }
-            : i;
-      if ((a !== s && a !== u) || o.length !== c)
+        a = e.reportingToken,
+        i = e.reportingTokenVersion,
+        l = e.shouldDropAnswersOnInvalidReportingToken,
+        d = l === void 0 ? o("WAWebBoolFunc").returnTrue : l;
+      if ((i !== s && i !== u) || a.length !== c)
         return { type: "invalid_token" };
-      var d = $(n);
-      if (d == null) return { type: "invalid_payload" };
-      var m;
+      var m = $(n);
+      if (m == null) return { type: "invalid_payload" };
+      var p;
       try {
-        m = await D(r, d);
+        p = await D(r, m);
       } catch (e) {
         return (F("admin_key_derivation", e), { type: "crypto_failure" });
       }
-      if (m == null) return { type: "crypto_failure" };
+      if (p == null) return { type: "crypto_failure" };
       try {
         return await T({
           binding: t,
-          keys: m,
-          payload: d,
-          reportingToken: o,
-          shouldDropAnswersOnInvalidReportingToken: l,
+          keys: p,
+          payload: m,
+          reportingToken: a,
+          shouldDropAnswersOnInvalidReportingToken: d,
         });
       } finally {
-        m.encKey.fill(0);
+        p.encKey.fill(0);
       }
     }
     async function I(e) {

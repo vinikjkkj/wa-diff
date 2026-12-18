@@ -2,7 +2,7 @@ __d(
   "WAWebThreadLoggingBiz",
   [
     "WALogger",
-    "WAWebThreadLoggingFalco",
+    "WAWebNativeFalcoLogger",
     "WAWebWamEnumBizCatalogType",
     "WamThreadInteractionDataBizFalcoEvent",
     "getErrorSafe",
@@ -26,7 +26,7 @@ __d(
     }
     function u(e) {
       var t = c(e);
-      return o("WAWebThreadLoggingFalco").logThreadInteractionFalcoEvent(
+      return o("WAWebNativeFalcoLogger").logNativeFalcoEvent(
         r("WamThreadInteractionDataBizFalcoEvent"),
         function () {
           return t;

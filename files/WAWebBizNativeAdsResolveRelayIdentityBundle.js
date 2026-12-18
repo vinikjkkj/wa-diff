@@ -4,6 +4,7 @@ __d(
     "FBLogger",
     "JSResourceForInteraction",
     "WAWebBizAdCreationConsts",
+    "WAWebBizAdManagementOtherAccountAdsCheck",
     "WAWebBizAdManagementRootQuery$Parameters",
     "WAWebBizNativeAdsQplHelpers",
     "WAWebBizNativeAdsStoredFBIdentityStore",
@@ -222,6 +223,13 @@ __d(
             r("WAWebBizAdManagementRootQuery$Parameters"),
             {
               after: null,
+              check_other_account_ads: o(
+                "WAWebBizAdManagementOtherAccountAdsCheck",
+              ).shouldCheckOtherAccountAds({
+                fbPageHasCreatedAd: E.fbPageHasCreatedAd,
+                isFacebookIdentity: t === "FB",
+                waAdsIdentityPageHasCreatedAd: E.waAdsIdentityPageHasCreatedAd,
+              }),
               draft_page_id: A.draftPageId,
               first: o("WAWebBizAdCreationConsts")
                 .AD_MANAGEMENT_INITIAL_LOAD_COUNT,

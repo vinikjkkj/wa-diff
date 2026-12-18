@@ -11,7 +11,7 @@ __d(
     function p(e, t) {
       var n,
         a = Date.now(),
-        i = ((n = h()) != null ? n : d).filter(function (e) {
+        i = ((n = g()) != null ? n : d).filter(function (e) {
           return e <= a && a - e < o("WATimeUtils").HOUR_MILLISECONDS;
         }),
         l = t === "prefetch" ? u : 0,
@@ -32,7 +32,7 @@ __d(
       var n,
         r,
         a =
-          ((n = (r = m.get(y(e, t))) == null ? void 0 : r.retryAtMs) != null
+          ((n = (r = m.get(h(e, t))) == null ? void 0 : r.retryAtMs) != null
             ? n
             : 0) - Date.now();
       return a > 0 && a <= o("WATimeUtils").DAY_MILLISECONDS;
@@ -40,7 +40,7 @@ __d(
     function f(e, t, n) {
       var r,
         a,
-        i = y(e, t);
+        i = h(e, t);
       if (n) {
         m.delete(i);
         return;
@@ -54,9 +54,6 @@ __d(
       m.set(i, { count: l, retryAtMs: Date.now() + s });
     }
     function g() {
-      ((d = []), r("WAWebUserPrefsStore").setUser(c, null), m.clear());
-    }
-    function h() {
       var e = r("WAWebUserPrefsStore").getUser(c);
       return Array.isArray(e)
         ? e.filter(function (e) {
@@ -64,13 +61,12 @@ __d(
           })
         : null;
     }
-    function y(e, t) {
+    function h(e, t) {
       return e + ":" + t.toString();
     }
     ((l.takeBusinessHoldoutsBudget = p),
       (l.isBusinessHoldoutBackedOff = _),
-      (l.recordBusinessHoldoutFetch = f),
-      (l.resetBusinessHoldoutsBudgetForTesting = g));
+      (l.recordBusinessHoldoutFetch = f));
   },
   98,
 );

@@ -8,6 +8,7 @@ __d(
     "MAIBAResponsePersonaMode",
     "MAIBAResponseStyleClientContextUtils",
     "Promise",
+    "applyMAIBALegacyDesktopGACatalogChoiceCapability",
     "clearTimeout",
     "err",
     "gkx",
@@ -134,9 +135,13 @@ __d(
           }
           return m(e != null ? e : _(t, n));
         },
-        prepareCampaignPlanClientContext: o(
-          "MAIBALegacyDesktopCampaignPlanCapability",
-        ).prepareLegacyDesktopCampaignPlanClientContext,
+        prepareCampaignPlanClientContext: function (t) {
+          return r("applyMAIBALegacyDesktopGACatalogChoiceCapability")(
+            o(
+              "MAIBALegacyDesktopCampaignPlanCapability",
+            ).prepareLegacyDesktopCampaignPlanClientContext(t),
+          );
+        },
       },
       y = h;
     l.default = y;

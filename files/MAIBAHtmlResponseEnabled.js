@@ -1,13 +1,13 @@
 __d(
   "MAIBAHtmlResponseEnabled",
-  ["FBLogger", "cr:34893", "gkx"],
+  ["FBLogger", "cr:37568", "gkx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return n("cr:34893")() && r("gkx")("15672");
+      return n("cr:37568")() && r("gkx")("15672");
     }
     function s(t) {
-      if (t == null || !n("cr:34893")()) return !1;
+      if (t == null || !n("cr:37568")()) return !1;
       if (e()) return !0;
       var o = t.trim(),
         a = /^(?:\s*<tool-call[^\/]*\/>)*<html[\s>]/i.test(o),

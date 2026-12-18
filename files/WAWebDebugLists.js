@@ -14,8 +14,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s;
     async function u(e) {
-      (r("vulture")("1Ioar3vQ1qkZbYJX4IyVrpSj1g8="),
-        await r("WAWebLabelSync").applyMutations(e));
+      await r("WAWebLabelSync").applyMutations(e);
     }
     u.doc =
       "Apply lists mutations to the DB. This is used for testing purposes only.";

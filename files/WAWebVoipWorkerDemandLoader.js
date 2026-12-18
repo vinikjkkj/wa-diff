@@ -1,13 +1,10 @@
 __d(
   "WAWebVoipWorkerDemandLoader",
-  ["JSResourceForInteraction", "WAWebODS"],
+  ["JSResourceForInteraction", "WAWebNullFunc", "WAWebODS"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      if (e === 0)
-        return function () {
-          return null;
-        };
+      if (e === 0) return o("WAWebNullFunc").returnNull;
       var t = null;
       try {
         r("JSResourceForInteraction")("WAWebVoipWorkerDemand")

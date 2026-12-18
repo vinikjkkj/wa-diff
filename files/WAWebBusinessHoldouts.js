@@ -24,7 +24,7 @@ __d(
       ).isBusinessHoldoutsEnabled() &&
         (n = o("WAWebBusinessHoldoutsStore").getStoredBusinessHoldoutArm(
           e,
-          h(t),
+          g(t),
         )) != null
         ? n
         : "UNKNOWN";
@@ -32,7 +32,7 @@ __d(
     function _(e, t) {
       if (o("WAWebBusinessHoldoutsClientVersion").isBusinessHoldoutsEnabled())
         for (
-          var n = Array.from(new Set(t.map(h))).filter(function (t) {
+          var n = Array.from(new Set(t.map(g))).filter(function (t) {
               return (
                 p(e, t) === "UNKNOWN" &&
                 !u.has(t) &&
@@ -50,7 +50,7 @@ __d(
           a < r.length;
           a += o("WAWebMexFetchBusinessHoldouts").MAX_BUSINESS_HOLDOUTS_TARGETS
         )
-          y(
+          h(
             e,
             r.slice(
               a,
@@ -65,8 +65,8 @@ __d(
         var n = Math.floor(Date.now() / o("WATimeUtils").DAY_MILLISECONDS);
         n !== m && (d.clear(), (m = n));
         var r = Array.isArray(t) ? t : [t],
-          a = Array.from(new Set(r.map(h))).filter(function (t) {
-            return !b(n, e, t).some(function (e) {
+          a = Array.from(new Set(r.map(g))).filter(function (t) {
+            return !C(n, e, t).some(function (e) {
               return d.has(e);
             });
           }),
@@ -75,7 +75,7 @@ __d(
             "expose",
           );
         i.forEach(function (t) {
-          return b(n, e, t).forEach(function (e) {
+          return C(n, e, t).forEach(function (e) {
             return d.add(e);
           });
         });
@@ -84,7 +84,7 @@ __d(
           l < i.length;
           l += o("WAWebMexFetchBusinessHoldouts").MAX_BUSINESS_HOLDOUTS_TARGETS
         )
-          C(
+          y(
             n,
             e,
             i.slice(
@@ -96,14 +96,11 @@ __d(
           );
       }
     }
-    function g() {
-      d.clear();
-    }
-    function h(e) {
+    function g(e) {
       var t;
       return (t = o("WAWebLidMigrationUtils").toUserLid(e)) != null ? t : e;
     }
-    async function y(t, n) {
+    async function h(t, n) {
       n.forEach(function (e) {
         return u.add(e);
       });
@@ -156,7 +153,7 @@ __d(
         });
       }
     }
-    async function C(e, t, n) {
+    async function y(e, t, n) {
       var a = ++c,
         i = o(
           "WAWebBusinessHoldoutsClientVersion",
@@ -182,7 +179,7 @@ __d(
                 var n = e.name;
                 return n === t;
               })) ||
-              v(e, t, r));
+              b(e, t, r));
         });
       } catch (a) {
         (o("WALogger")
@@ -197,11 +194,11 @@ __d(
           .catching(r("getErrorSafe")(a))
           .sendLogs("biz-holdouts-expose-failed"),
           n.forEach(function (n) {
-            return v(e, t, n);
+            return b(e, t, n);
           }));
       }
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       var r,
         a = new Set([
           n,
@@ -211,15 +208,12 @@ __d(
         return e + ":" + t + ":" + n.toString();
       });
     }
-    function v(e, t, n) {
-      b(e, t, n).forEach(function (e) {
+    function b(e, t, n) {
+      C(e, t, n).forEach(function (e) {
         return d.delete(e);
       });
     }
-    ((l.arm = p),
-      (l.prefetch = _),
-      (l.expose = f),
-      (l.clearBusinessHoldoutExposuresForTesting = g));
+    ((l.arm = p), (l.prefetch = _), (l.expose = f));
   },
   98,
 );

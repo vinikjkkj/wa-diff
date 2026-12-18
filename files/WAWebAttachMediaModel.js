@@ -37,7 +37,6 @@ __d(
     "WAWebStickerConstants",
     "WAWebSystemProvenanceGating",
     "err",
-    "gkx",
     "isNonZeroNumber",
     "justknobx",
   ],
@@ -416,35 +415,32 @@ __d(
           }),
           (a.$AttachMediaImpl$p_25 = async function (t, n) {
             var e = this,
-              a = n.height,
-              i = n.width,
-              l = o("WAWebPREGatingUtils").isPREMediaUploadCacheEnabled(),
-              s =
-                r("gkx")("30856") &&
-                o("WAWebABProps").getABPropConfigValue(
-                  "web_sticky_hd_photo_setting_enabled",
-                  { suppressExposure: !0 },
-                ),
-              u = async function (r) {
-                var n = e.$AttachMediaImpl$p_21(r);
-                if (!s) {
-                  var l = await o("WAWebMediaDataUtils").getImageMetadata(t, {
-                      maxDimension: n,
-                    }),
-                    u = l.height,
-                    c = l.size,
-                    d = l.width;
-                  return { height: u, width: d, size: c };
+              r = n.height,
+              a = n.width,
+              i = o("WAWebPREGatingUtils").isPREMediaUploadCacheEnabled(),
+              l = o(
+                "WAWebMediaGatingUtils",
+              ).isPhotoQualityMenuWithoutSizeEstimatesEnabled(),
+              s = async function (i) {
+                var n = e.$AttachMediaImpl$p_21(i);
+                if (l) {
+                  var s = o("WAWebImageGeometry").boundHeightWidth(r, a, n);
+                  return {
+                    height: Math.trunc(s.height),
+                    width: Math.trunc(s.width),
+                  };
                 }
-                var m = o("WAWebImageGeometry").boundHeightWidth(a, i, n);
-                return {
-                  height: Math.trunc(m.height),
-                  width: Math.trunc(m.width),
-                };
+                var u = await o("WAWebMediaDataUtils").getImageMetadata(t, {
+                    maxDimension: n,
+                  }),
+                  c = u.height,
+                  d = u.size,
+                  m = u.width;
+                return { height: c, width: m, size: d };
               },
-              c = l ? this.quality : y.Standard,
-              d = new Map([[c, await u(c)]]);
-            (l || d.set(y.HD, await u(y.HD)), (this.metadataByQuality = d));
+              u = i ? this.quality : y.Standard,
+              c = new Map([[u, await s(u)]]);
+            (i || c.set(y.HD, await s(y.HD)), (this.metadataByQuality = c));
           }),
           (a.$AttachMediaImpl$p_12 = function (t) {
             var e = this,

@@ -2,7 +2,7 @@ __d(
   "WAWebThreadLoggingIntegrity",
   [
     "WALogger",
-    "WAWebThreadLoggingFalco",
+    "WAWebNativeFalcoLogger",
     "WamThreadInteractionDataIntegrityFalcoEvent",
     "getErrorSafe",
   ],
@@ -25,7 +25,7 @@ __d(
     }
     function u(e) {
       var t = c(e);
-      return o("WAWebThreadLoggingFalco").logThreadInteractionFalcoEvent(
+      return o("WAWebNativeFalcoLogger").logNativeFalcoEvent(
         r("WamThreadInteractionDataIntegrityFalcoEvent"),
         function () {
           return t;

@@ -90,30 +90,25 @@ __d(
     }
     function _() {
       return o("WAWebABProps").getABPropConfigValue(
-        "ai_hatch_commands_enabled",
-      );
-    }
-    function f() {
-      return o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_video_upload_enabled",
       );
     }
-    function g() {
+    function f() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_document_upload_size_limit_mb",
       );
       return e * 1024 * 1024;
     }
-    var h = 1;
-    function y() {
+    var g = 1;
+    function h() {
       return Math.max(
         o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_media_upload_count_limit",
         ),
-        h,
+        g,
       );
     }
-    function C() {
+    function y() {
       var e = o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_connectors_supported_types",
         ),
@@ -130,7 +125,7 @@ __d(
           });
       return Array.from(new Set(t));
     }
-    function b() {
+    function C() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -143,7 +138,7 @@ __d(
         }
       return "";
     }
-    function v() {
+    function b() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -163,13 +158,12 @@ __d(
       (l.isHatchReservationCardEnabledForPrimaryFeature = d),
       (l.isHatchPurchasePreapprovalCardEnabledForPrimaryFeature = m),
       (l.isHatchCardEnabledForPrimaryFeature = p),
-      (l.isHatchCommandsEnabled = _),
-      (l.isHatchVideoUploadEnabled = f),
-      (l.getHatchDocumentUploadSizeLimitBytes = g),
-      (l.getHatchMediaUploadCountLimit = y),
-      (l.getHatchSupportedConnectActions = C),
-      (l.getHatchBotName = b),
-      (l.getHatchBotProfileThumb = v));
+      (l.isHatchVideoUploadEnabled = _),
+      (l.getHatchDocumentUploadSizeLimitBytes = f),
+      (l.getHatchMediaUploadCountLimit = h),
+      (l.getHatchSupportedConnectActions = y),
+      (l.getHatchBotName = C),
+      (l.getHatchBotProfileThumb = b));
   },
   98,
 );

@@ -32,6 +32,7 @@ __d(
     "WAWebMmsClientErrors",
     "WAWebMmsConst",
     "WAWebMmsMediaTypes",
+    "WAWebNoop",
     "WAWebPhotoSendPrepDiagnostics",
     "WAWebStartMediaUploadQpl",
     "WAWebUploadManager",
@@ -336,7 +337,22 @@ __d(
         T = e.uploadOrigin,
         D = y,
         x = b.getUploadPromise(S);
-      if (x) return x;
+      if (x)
+        return (
+          x.then(function (e) {
+            e.kind === v.ERROR &&
+              o("WAWebPhotoSendPrepDiagnostics").logPhotoSendPrepFailure({
+                originalMsgType: E,
+                forwardedFromWeb: f,
+                pairedMediaType: k,
+                phase: "joined_upload",
+                scope: l,
+                downloadStage: b.downloadStage,
+                error: e.error,
+              });
+          }, r("WAWebNoop")),
+          x
+        );
       var $ = new AbortController(),
         P = $.signal,
         O = null,

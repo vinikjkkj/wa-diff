@@ -5,6 +5,7 @@ __d(
     "WebBloksEnvironmentContext",
     "WebBloksErrorBoundary",
     "WebBloksErrors",
+    "WebBloksKeyboardModality",
     "WebBloksModalWrapper",
     "WebBloksObjectSet",
     "WebBloksParseResult",
@@ -51,12 +52,17 @@ __d(
           );
         }),
         I = k[0];
-      c(
-        function () {
-          i != null && i.navigationManager.attachAndTriggerPopStateHandler();
-        },
-        [i],
-      );
+      (c(function () {
+        return o(
+          "WebBloksKeyboardModality",
+        ).installWebBloksKeyboardModalityTracker();
+      }, []),
+        c(
+          function () {
+            i != null && i.navigationManager.attachAndTriggerPopStateHandler();
+          },
+          [i],
+        ));
       var T = p(function () {
           return I.navigationManager.getVisibleScreens();
         }),

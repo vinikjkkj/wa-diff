@@ -24,21 +24,30 @@ __d(
       };
     }
     function c(e, t) {
-      e != null && o("WAWebContactsAndGroupsLogging").logPeopleAction(p(e, t));
+      e != null && o("WAWebContactsAndGroupsLogging").logPeopleAction(_(e, t));
     }
     function d(e, t, n) {
       e != null &&
-        o("WAWebContactsAndGroupsOutcomeWatch").watchPeopleOutcome(p(e, t), n);
+        o("WAWebContactsAndGroupsOutcomeWatch").watchPeopleOutcome(_(e, t), n);
     }
     function m(e, t) {
       e != null &&
         o("WAWebContactsAndGroupsLogging").logPeopleActions(
           t.map(function (t) {
-            return p(e, t);
+            return _(e, t);
           }),
         );
     }
-    function p(e, t) {
+    function p(e) {
+      e != null &&
+        o("WAWebContactsAndGroupsLogging").logPeopleAction(
+          babelHelpers.extends({}, _(e, "open_common_group"), {
+            position: null,
+            target: "group",
+          }),
+        );
+    }
+    function _(e, t) {
       return {
         action: t,
         isSearch:
@@ -55,7 +64,8 @@ __d(
       (l.getGroupRowLog = u),
       (l.logPeopleRowAction = c),
       (l.watchPeopleRowOutcome = d),
-      (l.logPeopleRowActions = m));
+      (l.logPeopleRowActions = m),
+      (l.logPeopleCommonGroupOpen = p));
   },
   98,
 );

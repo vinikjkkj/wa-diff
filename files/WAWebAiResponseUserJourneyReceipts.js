@@ -23,21 +23,18 @@ __d(
         o("WAWebBotBaseGating").isAiResponseLoggingKilled() ||
         (u = u
           .then(function () {
-            return m(e);
+            return d(e);
           })
-          .catch(p));
+          .catch(m));
     }
-    function d() {
-      return u;
-    }
-    async function m(e) {
+    async function d(e) {
       if (!o("WAWebBotBaseGating").isAiResponseLoggingKilled()) {
         var t = await s(),
           n = t.handleAiResponseUserJourneyReceipts;
         await n(e);
       }
     }
-    function p(t) {
+    function m(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -48,8 +45,7 @@ __d(
         .catching(r("getErrorSafe")(t))
         .sendLogs("ai-response-user-journey-receipts-failed");
     }
-    ((l.publishAiResponseUserJourneyReceipts = c),
-      (l.drainAiResponseUserJourneyReceiptsForTests = d));
+    l.publishAiResponseUserJourneyReceipts = c;
   },
   98,
 );

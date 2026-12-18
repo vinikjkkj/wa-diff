@@ -550,7 +550,7 @@ __d(
     function ce(e) {
       var t = e.action,
         n = e.surface;
-      return !(n === "details" && t === "open");
+      return !(n === "details" && t === "open") && t !== "groups_in_common";
     }
     function de(e) {
       var t = e.hasNewDot,

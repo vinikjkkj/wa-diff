@@ -55,46 +55,48 @@ __d(
       if (_ === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT) c = s._(/*BTDS*/ "");
       else if (p) c = s._(/*BTDS*/ "");
       else if (m) c = s._(/*BTDS*/ "", [s._plural(1)]);
-      else {
-        if (a && h) {
-          n && n(o("WAWebMultiSelectBarConstants").MultiSelectMode.FORWARD);
-          return;
-        }
-        if (u) {
-          o("WAWebModalManager").ModalManager.openSupportModal(
-            d.jsx(
-              o("WAWebForwardMessageFlowLoadable").ForwardMessageFlowLoadable,
-              {
-                msgs: [o("WAWebStateUtils").unproxy(r)],
-                onBack: t,
-                onClose: function () {
-                  o("WAWebModalManager").ModalManager.closeSupportModal();
-                },
-                onForward: i,
-              },
-            ),
-            { transition: "modal-flow" },
-          );
-          return;
-        }
-        o("WAWebModalManager").ModalManager.open(
-          d.jsx(
-            o("WAWebForwardMessageFlowLoadable").ForwardMessageFlowLoadable,
-            {
-              msgs: [o("WAWebStateUtils").unproxy(r)],
-              onBack: t,
-              onClose: function () {
-                o("WAWebModalManager").ModalManager.close();
-              },
-              onForward: i,
-            },
-          ),
-          { transition: "modal-flow" },
-        );
-        return;
-      }
-      (u || o("WAWebModalManager").closeModalManager(),
-        o("WDSDialogBridge").openWDSDialog(d.jsx(f, { description: c })));
+      else
+        return a && h
+          ? (n && n(o("WAWebMultiSelectBarConstants").MultiSelectMode.FORWARD),
+            !1)
+          : u
+            ? (o("WAWebModalManager").ModalManager.openSupportModal(
+                d.jsx(
+                  o("WAWebForwardMessageFlowLoadable")
+                    .ForwardMessageFlowLoadable,
+                  {
+                    msgs: [o("WAWebStateUtils").unproxy(r)],
+                    onBack: t,
+                    onClose: function () {
+                      o("WAWebModalManager").ModalManager.closeSupportModal();
+                    },
+                    onForward: i,
+                  },
+                ),
+                { transition: "modal-flow" },
+              ),
+              !0)
+            : (o("WAWebModalManager").ModalManager.open(
+                d.jsx(
+                  o("WAWebForwardMessageFlowLoadable")
+                    .ForwardMessageFlowLoadable,
+                  {
+                    msgs: [o("WAWebStateUtils").unproxy(r)],
+                    onBack: t,
+                    onClose: function () {
+                      o("WAWebModalManager").ModalManager.close();
+                    },
+                    onForward: i,
+                  },
+                ),
+                { transition: "modal-flow" },
+              ),
+              !0);
+      return (
+        u || o("WAWebModalManager").closeModalManager(),
+        o("WDSDialogBridge").openWDSDialog(d.jsx(f, { description: c })),
+        !1
+      );
     }
     function p(e, t, n, r) {
       if (

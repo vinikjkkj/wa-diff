@@ -30,19 +30,16 @@ __d(
     }
     var m = (function () {
         function t() {
-          ((this.$1 = null), (this.$3 = new Map()), (this.$4 = new Map()));
+          ((this.$2 = new Map()), (this.$3 = new Map()));
         }
         var n = t.prototype;
         return (
           (n.setEntryPoint = function (t, n) {
-            (this.$3.set(t.toString(), n), (this.$1 = n));
-          }),
-          (n.getEntryPoint = function () {
-            return this.$1;
+            this.$2.set(t.toString(), n);
           }),
           (n.getChatEntryPoint = function (t) {
             var e;
-            return (e = this.$3.get(t.toString())) != null ? e : null;
+            return (e = this.$2.get(t.toString())) != null ? e : null;
           }),
           (n.getMetaAiChatEntryPoint = function () {
             var e;
@@ -70,35 +67,35 @@ __d(
                 : n.destinationEntryPoint;
           }),
           (n.recordThreadBotMetrics = function (t, n) {
-            this.$2 = { chatId: t, metadata: n };
+            this.$1 = { chatId: t, metadata: n };
           }),
           (n.clearThreadBotMetrics = function (t) {
             var e;
-            ((e = this.$2) == null ? void 0 : e.chatId.equals(t)) === !0 &&
-              (this.$2 = null);
+            ((e = this.$1) == null ? void 0 : e.chatId.equals(t)) === !0 &&
+              (this.$1 = null);
           }),
           (n.getOrCreateChatDestinationId = function (t) {
             var e = t.toString(),
-              n = this.$4.get(e);
+              n = this.$3.get(e);
             if (n != null) return n;
             var o = r("WAWebPonyfillsCryptoRandomUUID")();
-            return (this.$4.set(e, o), o);
+            return (this.$3.set(e, o), o);
           }),
           (n.endChatDestination = function (t) {
-            this.$4.delete(t.toString());
+            this.$3.delete(t.toString());
           }),
           (n.getThreadBotMetricsMetadata = function (t) {
-            var e = this.$2;
+            var e = this.$1;
             return e == null || !e.chatId.equals(t) ? null : e.metadata;
           }),
           (n.setDestinationId = function (t) {
-            this.$5 = t;
+            this.$4 = t;
           }),
           (n.getDestinationId = function () {
-            return this.$5;
+            return this.$4;
           }),
           (n.setBotPersonaId = function (t) {
-            this.$6 = t;
+            this.$5 = t;
           }),
           (n.log = function (n) {
             var t,
@@ -130,7 +127,7 @@ __d(
                 botEntryPoint: h,
                 rawBotEntryPoint: y != null ? y : void 0,
                 botPersonaId:
-                  (r = s !== void 0 ? s : this.$6) != null ? r : void 0,
+                  (r = s !== void 0 ? s : this.$5) != null ? r : void 0,
                 isMetaAiAssistant:
                   u != null ? o("WAWebBotUtils").isMetaAiBot(u) : void 0,
                 uiSurface: g,
@@ -224,7 +221,7 @@ __d(
             }
           }),
           (n.logImpression = function (t) {
-            this.$7(
+            this.$6(
               o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES
                 .IMPRESSION,
               "meta_ai_entry",
@@ -233,7 +230,7 @@ __d(
             );
           }),
           (n.logComposerTap = function (t) {
-            this.$7(
+            this.$6(
               o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES
                 .COMPOSER_TAP,
               "bot_journey",
@@ -241,7 +238,7 @@ __d(
               t,
             );
           }),
-          (n.$7 = function (t, n, a, i) {
+          (n.$6 = function (t, n, a, i) {
             var e = i.botPersonaId,
               l = i.chatId,
               s = i.entryPoint;

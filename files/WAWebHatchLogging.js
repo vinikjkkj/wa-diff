@@ -34,22 +34,28 @@ __d(
       y(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .BROWSER_CARD_IMPRESSION_ERROR,
-        { isEligible: e.isEligible, taskID: e.taskID },
+        { chat: e.chat, isEligible: e.isEligible, taskID: e.taskID },
         n ? JSON.stringify({ browser_failure_reason: t }) : void 0,
       );
     }
-    function _() {
-      g(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.BROWSER_CARD_TAP);
+    function _(e) {
+      g(
+        o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.BROWSER_CARD_TAP,
+        void 0,
+        e,
+      );
     }
-    function f(e) {
+    function f(e, t) {
       g(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .BROWSER_TAKE_CONTROL_TAP,
         e,
+        t,
       );
     }
-    function g(e, t) {
+    function g(e, t, n) {
       ke(e, {
+        chat: n,
         hatchUserJourneyMetadata:
           t != null ? JSON.stringify({ browser_surface: t }) : void 0,
       });
@@ -61,11 +67,11 @@ __d(
       if (!(!t.isEligible || o.trim() === "")) {
         var a = h.get(e);
         ((r = a) == null ? void 0 : r.has(o)) !== !0 &&
-          ke(e, { hatchUserJourneyMetadata: n }) &&
+          ke(e, { chat: t.chat, hatchUserJourneyMetadata: n }) &&
           (a == null && ((a = new Set()), h.set(e, a)), a.add(o));
       }
     }
-    function C(e) {
+    function C(e, t) {
       try {
         ke(
           e === "surface_impression"
@@ -85,6 +91,7 @@ __d(
                           e,
                       );
                     })(),
+          { chat: t },
         );
       } catch (e) {}
     }
@@ -274,7 +281,11 @@ __d(
       }
     }
     function W(e, t) {
-      var n = { featureEntryPoint: A[e], hatchSurface: F[e] };
+      var n = {
+        chat: t == null ? void 0 : t.chat,
+        featureEntryPoint: A[e],
+        hatchSurface: F[e],
+      };
       return (
         (t == null ? void 0 : t.kind) === "custom_connector" &&
           ((n.connectorType = o(
@@ -343,6 +354,7 @@ __d(
         var n = t == null ? void 0 : t.connectorType,
           r = t == null ? void 0 : t.permissionFlow;
         ke(q[e], {
+          chat: t == null ? void 0 : t.chat,
           connectorId: t == null ? void 0 : t.connectorId,
           connectorPermissionDecisionType:
             t == null ? void 0 : t.permissionDecisionType,
@@ -419,8 +431,8 @@ __d(
       artifact_renamed: c.HATCH_ACTION_TYPE.ARTIFACT_RENAMED,
       artifact_pinned: c.HATCH_ACTION_TYPE.ARTIFACT_PINNED,
     };
-    function Q(e, t) {
-      ke(K[e], { featureEntryPoint: A[t] });
+    function Q(e, t, n) {
+      ke(K[e], { chat: n, featureEntryPoint: A[t] });
     }
     function X(e) {
       r("ArtifactSharedFalcoEvent").log(function () {
@@ -432,17 +444,18 @@ __d(
         };
       });
     }
-    function Y(e, t) {
+    function Y(e, t, n) {
       ke(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .ARTIFACT_OVERFLOW_MENU_TAP,
         {
+          chat: n,
           featureEntryPoint: A[t],
           hatchUserJourneyMetadata: JSON.stringify({ share_gate: e }),
         },
       );
     }
-    function J(e) {
+    function J(e, t) {
       try {
         ke(
           e.outcome === "success"
@@ -451,6 +464,7 @@ __d(
             : o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .SUBSCRIPTION_READ_ERROR,
           {
+            chat: t,
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
             hatchUserJourneyMetadata: JSON.stringify(Z(e)),
           },
@@ -520,10 +534,11 @@ __d(
         connector_default: "connector_default",
         network_default: "web_access_default",
       };
-    function re(e) {
+    function re(e, t) {
       try {
         if (oe(e)) return;
         ke(ee[e.action], {
+          chat: t,
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
@@ -627,9 +642,10 @@ __d(
       run_tap: c.HATCH_ACTION_TYPE.SCHEDULED_TASK_RUN_TAP,
       task_tap: c.HATCH_ACTION_TYPE.SCHEDULED_TASK_TAP,
     };
-    function le(e) {
+    function le(e, t) {
       try {
         ke(ie[e.action], {
+          chat: t,
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
@@ -710,9 +726,10 @@ __d(
             ),
           );
     }
-    function ce(e, t) {
+    function ce(e, t, n) {
       try {
         return ke(e, {
+          chat: n,
           featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
             .FEATURE_ENTRY_POINT.CHAT,
           hatchUserJourneyMetadata: ue(t),
@@ -729,10 +746,11 @@ __d(
       save_error: c.HATCH_ACTION_TYPE.IDENTITY_SAVE_ERROR,
       save_success: c.HATCH_ACTION_TYPE.IDENTITY_SAVE_SUCCESS,
     };
-    function me(e) {
+    function me(e, t) {
       try {
         if (!o("WAWebHatchFrontendGating").isHatchIdentityEnabled()) return;
         ke(de[e.action], {
+          chat: t,
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
@@ -810,9 +828,10 @@ __d(
       import_upload_tap: c.HATCH_ACTION_TYPE.IMPORT_UPLOAD_TAP,
       impression: c.HATCH_ACTION_TYPE.DATA_CONTROLS_IMPRESSION,
     };
-    function fe(e) {
+    function fe(e, t) {
       try {
         ke(_e[e.action], {
+          chat: t,
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
@@ -918,12 +937,13 @@ __d(
         );
       })(e);
     }
-    function he(e) {
+    function he(e, t) {
       try {
         ke(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .SETTING_PAGE_IMPRESSION,
           {
+            chat: t,
             featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
               .FEATURE_ENTRY_POINT.CHAT,
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
@@ -941,9 +961,10 @@ __d(
         failed: "error",
         in_progress: "in_progress",
       };
-    function be(e) {
+    function be(e, t) {
       try {
         ke(ye[e.action], {
+          chat: t,
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
@@ -987,56 +1008,58 @@ __d(
       "tool",
       "warning",
     ]);
-    function Re(e) {
+    function Re(e, t) {
       try {
         e: {
-          var t = e;
+          var n = e;
           if (
-            ((typeof t == "object" && t !== null) || typeof t == "function") &&
-            t.action === "impression" &&
-            "listState" in t &&
-            "entryPoint" in t
+            ((typeof n == "object" && n !== null) || typeof n == "function") &&
+            n.action === "impression" &&
+            "listState" in n &&
+            "entryPoint" in n
           ) {
-            var n = t.listState,
-              r = t.entryPoint;
+            var r = n.listState,
+              a = n.entryPoint;
             ke(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_IMPRESSION,
               {
-                featureEntryPoint: A[r],
+                chat: t,
+                featureEntryPoint: A[a],
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
-                hatchUserJourneyMetadata: ue({ list_state: n }),
+                hatchUserJourneyMetadata: ue({ list_state: r }),
               },
             );
             break e;
           }
           if (
-            ((typeof t == "object" && t !== null) || typeof t == "function") &&
-            t.action === "item_tap" &&
-            "record" in t
+            ((typeof n == "object" && n !== null) || typeof n == "function") &&
+            n.action === "item_tap" &&
+            "record" in n
           ) {
-            var a,
-              i = t.record;
+            var i,
+              l = n.record;
             ke(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_ITEM_TAP,
               {
+                chat: t,
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
                 hatchUserJourneyMetadata: ue({
-                  approval_status: i.status,
+                  approval_status: l.status,
                   approval_type:
-                    i.iconKey != null && Se.has(i.iconKey) ? i.iconKey : null,
+                    l.iconKey != null && Se.has(l.iconKey) ? l.iconKey : null,
                 }),
-                rawHitlDecisionKind: (a = i.decision) != null ? a : void 0,
+                rawHitlDecisionKind: (i = l.decision) != null ? i : void 0,
               },
             );
             break e;
           }
           throw Error(
             "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-              t,
+              n,
           );
         }
       } catch (e) {}
@@ -1046,6 +1069,7 @@ __d(
         var n;
         return ke(e, {
           aiSessionId: (n = t.aiSessionId) != null ? n : void 0,
+          chat: t.chat,
           featureEntryPoint: t.featureEntryPoint,
           hatchSurface: t.hatchSurface,
           hatchUserJourneyMetadata: ue(t.fields),
@@ -1070,6 +1094,7 @@ __d(
         var n;
         ke(e, {
           approvalId: (n = t.approvalId) != null ? n : void 0,
+          chat: t.chat,
           featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
             .FEATURE_ENTRY_POINT.SETTINGS,
           hatchUserJourneyMetadata: ue(t.fields),
@@ -1131,9 +1156,10 @@ __d(
           rawBotEntryPoint:
             (l = t == null ? void 0 : t.rawBotEntryPoint) != null
               ? l
-              : o("WAWebHatchLoggingOrigin").getRawBotEntryPoint(
-                  t == null ? void 0 : t.botEntryPoint,
-                ),
+              : o("WAWebHatchLoggingOrigin").getRawBotEntryPoint({
+                  botEntryPointOverride: t == null ? void 0 : t.botEntryPoint,
+                  chat: t == null ? void 0 : t.chat,
+                }),
         },
       );
       return (s.commit(), !0);

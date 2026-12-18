@@ -2,6 +2,7 @@ __d(
   "WAWebCustomerManagerBulkAddToListAction",
   [
     "WALogger",
+    "WAWebCustomerContactResolver",
     "WAWebCustomerManagerListChangeOperation",
     "WAWebCustomerManagerMembershipSaveQpl",
     "WAWebCustomerManagerWamLogging",
@@ -29,11 +30,17 @@ __d(
           }),
         ),
         i = [],
-        l = [];
-      for (var s of a)
-        s.status === "fulfilled" ? i.push(s.value) : l.push(s.reason);
-      var c = l.length;
-      c > 0 &&
+        l = [],
+        s = 0;
+      a.forEach(function (e, r) {
+        if (e.status === "rejected") {
+          l.push(e.reason);
+          return;
+        }
+        (i.push(e.value), u(e.value, t[r], n) || s++);
+      });
+      var d = l.length;
+      d > 0 &&
         o("WALogger")
           .WARN(
             e ||
@@ -42,25 +49,21 @@ __d(
                 " of ",
                 " find-or-create calls failed",
               ])),
-            c,
+            d,
             a.length,
           )
           .sendLogs("customer_manager_bulk_add_to_list_find_or_create_failed");
-      var d = i.filter(function (e) {
-          var t;
-          return !((t = e.labels) != null ? t : []).includes(n);
-        }).length,
-        m = o(
-          "WAWebCustomerManagerListChangeOperation",
-        ).beginCustomerManagerListChange({
-          affectedCustomerCount: c + d,
-          attribution: r,
-          membershipOperation: "add",
-          source: "bulk_add_to_list",
-        });
+      var m = o(
+        "WAWebCustomerManagerListChangeOperation",
+      ).beginCustomerManagerListChange({
+        affectedCustomerCount: d + s,
+        attribution: r,
+        membershipOperation: "add",
+        source: "bulk_add_to_list",
+      });
       if (i.length === 0) {
         m == null ||
-          m.settle({ error: l[0], failureCount: c, successCount: 0 });
+          m.settle({ error: l[0], failureCount: d, successCount: 0 });
         return;
       }
       var p = [{ id: n, type: "add" }],
@@ -75,14 +78,23 @@ __d(
         targetCount: t.length,
       }),
         _.then(function (e) {
-          return u(m, e, {
-            joiningCount: d,
+          return c(m, e, {
+            joiningCount: s,
             resolveError: l[0],
-            unresolvedCount: c,
+            unresolvedCount: d,
           });
         }));
     }
     function u(e, t, n) {
+      var r;
+      return (
+        ((r = e.labels) != null ? r : []).includes(n) ||
+        o("WAWebCustomerContactResolver")
+          .resolveCustomerLabelIds(String(t))
+          .includes(n)
+      );
+    }
+    function c(e, t, n) {
       var r = n.joiningCount,
         o = n.resolveError,
         a = n.unresolvedCount;

@@ -41,10 +41,10 @@ __d(
           fileOrigin: a,
           supportsDocument: l,
         });
-      if (u == null || !b(i)) return u;
+      if (u == null || !C(i)) return u;
       try {
         var c = await _.enqueue(function () {
-          return v(n);
+          return b(n);
         });
         return c == null
           ? u
@@ -63,7 +63,7 @@ __d(
             : {
                 file: o("WAWebCreateFile").createFile(
                   [c],
-                  y(r == null || r === "" ? n.name : r),
+                  h(r == null || r === "" ? n.name : r),
                   { type: "image/jpeg" },
                 ),
                 mimetype: "image/jpeg",
@@ -78,21 +78,18 @@ __d(
                   "HEIF conversion failed; using original attachment",
                 ])),
             )
-            .catching(C(e))
+            .catching(y(e))
             .sendLogs("heif-to-jpeg-conversion-failed"),
           u
         );
       }
     }
-    function h() {
-      f = !1;
-    }
-    function y(e) {
+    function h(e) {
       return /\.(hif|heic|heif)$/i.test(e)
         ? e.replace(/\.(hif|heic|heif)$/i, ".jpg")
         : e + ".jpg";
     }
-    function C(e) {
+    function y(e) {
       var t = r("getErrorSafe")(e).message,
         n = new Set([
           "HEIF conversion: timed out",
@@ -104,27 +101,27 @@ __d(
         n.has(t) ? t : "HEIF conversion: decoder or canvas unavailable",
       );
     }
-    function b(e) {
+    function C(e) {
       return !e && o("WAWebHeifGating").isHeifToJpegConversionEnabled();
     }
-    function v(e) {
+    function b(e) {
       var t = new AbortController();
       return o("WAPromiseTimeout")
-        .promiseTimeout(S(e, t.signal), p, "HEIF conversion: timed out")
+        .promiseTimeout(v(e, t.signal), p, "HEIF conversion: timed out")
         .finally(function () {
           return t.abort();
         });
     }
-    async function S(e, t) {
-      var n = await R(e, t);
+    async function v(e, t) {
+      var n = await S(e, t);
       if (n == null) return null;
       try {
-        return t.aborted ? null : await k(n);
+        return t.aborted ? null : await E(n);
       } finally {
         n.close();
       }
     }
-    async function R(e, t) {
+    async function S(e, t) {
       try {
         return await createImageBitmap(e);
       } catch (e) {
@@ -136,39 +133,39 @@ __d(
         );
       }
       if (f || t.aborted) return null;
-      var n = await L(t);
+      var n = await R(t);
       if (t.aborted) return null;
       var r = await n.decodeHeif(e, t);
       return t.aborted ? (r == null || r.close(), null) : r;
     }
-    async function L(e) {
+    async function R(e) {
       var t = d.load(),
         n = !1,
         r = function () {
-          n || E(t);
+          n || L(t);
         };
       e.addEventListener("abort", r);
       try {
         var o = await t;
         return ((n = !0), o);
       } catch (e) {
-        throw (E(t), e);
+        throw (L(t), e);
       } finally {
         e.removeEventListener("abort", r);
       }
     }
-    function E(e) {
+    function L(e) {
       ((f = !0),
         e.then(function () {
           f = !1;
         }, r("WAWebNoop")));
     }
-    async function k(e) {
-      var t = T(e.width, e.height);
+    async function E(e) {
+      var t = I(e.width, e.height);
       if (t == null) return null;
       var n = o("WAWebCanvasUtils").createCanvas(t.width, t.height);
       try {
-        var a = I(n);
+        var a = k(n);
         ((a.imageSmoothingQuality = "high"),
           a.drawImage(e, 0, 0, t.width, t.height),
           (a.globalCompositeOperation = "destination-over"),
@@ -183,12 +180,12 @@ __d(
         ((n.width = 0), (n.height = 0));
       }
     }
-    function I(e) {
+    function k(e) {
       var t = e.getContext("2d");
       if (t == null) throw r("err")("HEIF conversion: no canvas context");
       return t;
     }
-    function T(e, t) {
+    function I(e, t) {
       if (
         !Number.isSafeInteger(e) ||
         !Number.isSafeInteger(t) ||
@@ -213,8 +210,7 @@ __d(
       );
       return { width: Math.round(n.width), height: Math.round(n.height) };
     }
-    ((l.maybePrepareHeifAttachment = g),
-      (l.resetHeifDecoderAvailabilityForTests = h));
+    l.maybePrepareHeifAttachment = g;
   },
   98,
 );

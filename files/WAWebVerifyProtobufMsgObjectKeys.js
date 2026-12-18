@@ -456,6 +456,8 @@ __d(
                                                                                                                           e ===
                                                                                                                             "splitPaymentUpdateMessage" ||
                                                                                                                           e ===
+                                                                                                                            "upiQrImageMessage" ||
+                                                                                                                          e ===
                                                                                                                             "vpcRequestMessage"
                                                                                                                         ? c.UnknownMessageKey
                                                                                                                         : e ===

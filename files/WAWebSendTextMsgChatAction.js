@@ -20,7 +20,6 @@ __d(
     "WAWebEmptyChatSystemMsg",
     "WAWebGetEphemeralFieldsMsgActionsUtils",
     "WAWebGroupMetadataGetters",
-    "WAWebHatchCommandMetadataUtils",
     "WAWebLidMigrationFrontendUtils",
     "WAWebLimitSharingGatingUtils",
     "WAWebLimitSharingPropMappingUtils",
@@ -349,12 +348,7 @@ __d(
       var oe = await o(
         "WAWebPrepareBotMetricsMetadata",
       ).prepareBotMetricsMetadata(q);
-      q.botMetricsMetadata = oe;
-      var ae = o("WAWebHatchCommandMetadataUtils").resolveHatchCommandMetadata(
-        f,
-        t.id,
-      );
-      (ae != null && (q.botCommandMetadata = ae),
+      ((q.botMetricsMetadata = oe),
         x &&
           x.type === o("WAWebMsgType").MSG_TYPE.PRODUCT &&
           p
@@ -385,12 +379,12 @@ __d(
             "WAWebNewsletterGatingUtils",
           ).isWamoSubCreatorExperienceSupported() &&
           (q.isWamoSub = !0));
-      var ie = 0;
+      var ae = 0;
       return (
         a.maybeNonJidMentioned === !0 &&
           /@all\b/g.test(f) &&
-          (ie |= r("WAWebNonJidMentionType").MENTION_ALL),
-        ie > 0 && (q.nonJidMentions = ie),
+          (ae |= r("WAWebNonJidMentionType").MENTION_ALL),
+        ae > 0 && (q.nonJidMentions = ae),
         a.hatchRequest != null &&
           (q.hatchMetadataSync = {
             type: "req",

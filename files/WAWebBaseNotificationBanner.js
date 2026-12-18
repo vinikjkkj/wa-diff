@@ -145,12 +145,14 @@ __d(
                             msgContext: l,
                             chatEntryPoint: o("WAWebChatEntryPoint")
                               .ChatEntryPoint.Notification,
+                            fromSystemNotification: !0,
                             skipSurfaceInterceptor: !0,
                           })
                         : o("WAWebCmd").Cmd.openChatFromUnread({
                             chat: e,
                             chatEntryPoint: o("WAWebChatEntryPoint")
                               .ChatEntryPoint.Notification,
+                            fromSystemNotification: !0,
                             skipSurfaceInterceptor: !0,
                           });
                     u.then(function (t) {

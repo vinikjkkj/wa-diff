@@ -2,7 +2,7 @@ __d(
   "WAWebThreadLoggingAi",
   [
     "WALogger",
-    "WAWebThreadLoggingFalco",
+    "WAWebNativeFalcoLogger",
     "WamThreadInteractionDataAiFalcoEvent",
     "getErrorSafe",
   ],
@@ -25,7 +25,7 @@ __d(
     }
     function u(e) {
       var t = c(e);
-      return o("WAWebThreadLoggingFalco").logThreadInteractionFalcoEvent(
+      return o("WAWebNativeFalcoLogger").logNativeFalcoEvent(
         r("WamThreadInteractionDataAiFalcoEvent"),
         function () {
           return t;

@@ -39,16 +39,12 @@ __d(
         ? "screen_share_encoder"
         : "camera_encoder";
     }
-    function _() {
-      s.clear();
-    }
     ((l.SOFTWARE_VIDEO_CODEC_PREFERENCE_BITS = e),
       (l.getSoftwareVideoCodecPreference = u),
       (l.addSoftwareVideoCodecPipelines = c),
       (l.isWebCodecsEncoderEnabledForSource = d),
       (l.prefersSoftwareVideoDecoder = m),
-      (l.getEncoderPipeline = p),
-      (l.resetSoftwareVideoCodecPreferenceForTests = _));
+      (l.getEncoderPipeline = p));
   },
   98,
 );

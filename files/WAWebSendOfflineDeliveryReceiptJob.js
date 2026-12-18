@@ -4,6 +4,7 @@ __d(
     "WAComms",
     "WALogger",
     "WATimeUtils",
+    "WAWebBufferedRetrySendListeners",
     "WAWebCreateNackFromStanza",
     "WAWebDeliveryReceiptClassUtils",
     "WAWebDuplicateOriginalRegistry",
@@ -300,12 +301,14 @@ __d(
     async function R(e, t) {
       var n = e.decryptResult,
         a = e.externalId,
-        i = e.send;
+        i = e.msgInfo,
+        l = e.send;
       try {
-        var l = t != null ? i(t) : i();
+        o("WAWebBufferedRetrySendListeners").notifyBufferedRetrySend(i);
+        var s = t != null ? l(t) : l();
         await o("WAWebMessageReceiveFlow").trackMessageReceiveReceipt(
           a,
-          l,
+          s,
           n.result,
           "buffered_retry",
         );

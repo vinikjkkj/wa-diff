@@ -9,17 +9,17 @@ __d(
       d = 0;
     function m(e, t) {
       if (e == null || t == null) return !1;
-      var n = C();
+      var n = y();
       return n[e.user] === o("WAJids").phoneNumberFromJid(t);
     }
     function p(e, t) {
-      var n = babelHelpers.extends({}, C()),
+      var n = babelHelpers.extends({}, y()),
         r = e.user,
         a = o("WAJids").phoneNumberFromJid(t);
-      n[r] !== a && ((n[r] = a), v(b(n)));
+      n[r] !== a && ((n[r] = a), b(C(n)));
     }
     function _(e) {
-      var t = babelHelpers.extends({}, C()),
+      var t = babelHelpers.extends({}, y()),
         n = o("WAJids").phoneNumberFromJid(e),
         r = !1;
       for (var a of Object.entries(t)) {
@@ -27,20 +27,17 @@ __d(
           l = a[1];
         l === n && (delete t[i], (r = !0));
       }
-      r && v(t);
+      r && b(t);
     }
     function f() {
       ((c = {}),
         r("WAWebUserPrefsStore").setUser(e, null, { shouldWriteToIdb: !0 }),
-        S());
+        v());
     }
     function g() {
-      c = null;
-    }
-    function h() {
       return d;
     }
-    function y(e) {
+    function h(e) {
       return (
         u.add(e),
         function () {
@@ -48,7 +45,7 @@ __d(
         }
       );
     }
-    function C() {
+    function y() {
       if (c != null) return c;
       var t = r("WAWebUserPrefsStore").getUser(e),
         n = {};
@@ -60,7 +57,7 @@ __d(
         }
       return ((c = n), n);
     }
-    function b(e) {
+    function C(e) {
       var t = Object.entries(e);
       if (t.length <= s) return e;
       var n = {};
@@ -71,12 +68,12 @@ __d(
       }
       return n;
     }
-    function v(t) {
+    function b(t) {
       ((c = t),
         r("WAWebUserPrefsStore").setUser(e, t, { shouldWriteToIdb: !0 }),
-        S());
+        v());
     }
-    function S() {
+    function v() {
       ((d += 1),
         u.forEach(function (e) {
           return e();
@@ -86,9 +83,8 @@ __d(
       (l.markDeactivatedContactVerifiedActive = p),
       (l.clearDeactivatedContactVerifiedActiveForPn = _),
       (l.clearDeactivatedContactVerifiedActive = f),
-      (l.resetDeactivatedContactVerifiedActiveCacheForTests = g),
-      (l.getDeactivatedVerifiedActiveVersion = h),
-      (l.subscribeDeactivatedVerifiedActive = y));
+      (l.getDeactivatedVerifiedActiveVersion = g),
+      (l.subscribeDeactivatedVerifiedActive = h));
   },
   98,
 );

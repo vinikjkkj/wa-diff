@@ -4,10 +4,10 @@ __d(
     "WALogger",
     "WATimeUtils",
     "WAWebChatThreadLoggingUtils",
+    "WAWebNativeFalcoLogger",
     "WAWebThreadLoggingAi",
     "WAWebThreadLoggingBiz",
     "WAWebThreadLoggingCoreConsumer",
-    "WAWebThreadLoggingFalco",
     "WAWebThreadLoggingIntegrity",
     "WAWebThreadLoggingNotification",
     "WAWebThreadLoggingVoip",
@@ -116,9 +116,7 @@ __d(
       );
       return n.length === 0
         ? !0
-        : (await o(
-              "WAWebThreadLoggingFalco",
-            ).canLoadThreadLoggingFalcoCanonicals())
+        : (await o("WAWebNativeFalcoLogger").canLoadNativeFalcoCanonicals())
           ? (await Promise.all([
               o(
                 "WAWebThreadLoggingCoreConsumer",

@@ -4,6 +4,7 @@ __d(
     "JSResourceForInteraction",
     "WALogger",
     "WAPromiseQueue",
+    "WAWebBoolFunc",
     "WAWebGroupDataEpoch",
     "WAWebGroupRootKeyCompanionRestriction",
     "WAWebGroupRootKeyCrypto",
@@ -151,10 +152,7 @@ __d(
     }, "GroupRootKeyDeferredReplay");
     function C(e, t, n) {
       return (
-        t === void 0 &&
-          (t = function () {
-            return !0;
-          }),
+        t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
         n === void 0 &&
           (n = function () {
             return Promise.resolve(!0);

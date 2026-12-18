@@ -33,12 +33,7 @@ __d(
     function p() {
       return d;
     }
-    function _() {
-      ((c = null), r("WAWebUserPrefsStore").setUser(u, null));
-    }
-    ((l.isBusinessHoldoutsEnabled = m),
-      (l.getBusinessHoldoutsClearCount = p),
-      (l.resetBusinessHoldoutsClientVersionForTesting = _));
+    ((l.isBusinessHoldoutsEnabled = m), (l.getBusinessHoldoutsClearCount = p));
   },
   98,
 );

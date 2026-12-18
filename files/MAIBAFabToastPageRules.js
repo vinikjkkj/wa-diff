@@ -50,23 +50,47 @@ __d(
           : t.expiresAt;
       return i == null ? null : i * 1e3;
     }
-    var f = 1e4;
-    function g(e, t) {
+    var f = "asa_offer_expires_at",
+      g = /^maiba_chat(\[[^\]]*\])*>open$/;
+    function h(e) {
+      if (e == null) return null;
+      var t;
+      try {
+        t = new URL(e, "https://www.facebook.com").searchParams;
+      } catch (e) {
+        return null;
+      }
+      var n = t.get("maiba_actions"),
+        r = t.get(f);
+      return n == null ||
+        !g.test(n) ||
+        /\[dl_token=/i.test(n) ||
+        r == null ||
+        !/^[1-9]\d{0,10}$/.test(r)
+        ? null
+        : Number(r) * 1e3;
+    }
+    var y = 1e4;
+    async function C(e) {
+      var t;
+      return (t = await _(e)) != null ? t : h(e);
+    }
+    function b(e, t) {
       r("promiseDone")(
-        _(e.landingPageUrl).then(function (n) {
+        C(e.landingPageUrl).then(function (n) {
           n != null &&
-            n - Date.now() >= f &&
+            n - Date.now() >= y &&
             t(babelHelpers.extends({}, e, { expiresAtMs: n }));
         }),
       );
     }
-    var h = new Set();
-    function y(e, t, n) {
-      if (!h.has(e)) {
-        (h.add(e), n.logClick());
+    var v = new Set();
+    function S(e, t, n) {
+      if (!v.has(e)) {
+        (v.add(e), n.logClick());
         var o = e.expiresAtMs,
           a = function () {
-            h.delete(e);
+            v.delete(e);
           };
         r("promiseDone")(
           s
@@ -100,9 +124,10 @@ __d(
       (l.isMAIBAFabToastTypeAllowedOnPage = m),
       (l.isMAIBAFabToastTypeAllowedOnCurrentPage = p),
       (l.getMAIBAFabOfferSignedExpiryMs = _),
-      (l.MAIBA_FAB_OFFER_MIN_TIME_LEFT_MS = f),
-      (l.admitMAIBAFabOffer = g),
-      (l.clickMAIBAFabOffer = y));
+      (l.getMAIBAFabOfferUnsignedExpiryMs = h),
+      (l.MAIBA_FAB_OFFER_MIN_TIME_LEFT_MS = y),
+      (l.admitMAIBAFabOffer = b),
+      (l.clickMAIBAFabOffer = S));
   },
   98,
 );

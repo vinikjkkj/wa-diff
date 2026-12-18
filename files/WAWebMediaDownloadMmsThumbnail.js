@@ -13,6 +13,7 @@ __d(
     "WAWebMessagePluginGetThumbnailTypeForMediaMsg",
     "WAWebMmsMediaTypes",
     "WAWebMmsMsgMediaType",
+    "WAWebMsgGetters",
     "WAWebMsgType",
     "WAWebSerializeError",
     "WAWebStartMediaDownloadQpl",
@@ -93,6 +94,12 @@ __d(
           userDownloadAttemptCount: 0,
           isPreload: a,
           chatWid: n == null ? void 0 : n.id,
+          formatCheckThumbnailOf: {
+            isGif: !1,
+            isNewsletterStatus: o("WAWebMsgGetters").getIsNewsletterStatus(
+              i.unsafe(),
+            ),
+          },
           downloadQpl: m,
           downloadOrigin: r("WAWebMediaGetDownloadOriginForMsg")(i.unsafe()),
           experienceIds: o("WAWebExperienceIdWamFields").getExperienceIds(
@@ -230,6 +237,13 @@ __d(
             userDownloadAttemptCount: 0,
             isPreload: n,
             chatWid: t == null ? void 0 : t.id,
+            formatCheckThumbnailOf: {
+              isGif:
+                a.type === o("WAWebMsgType").MSG_TYPE.VIDEO && a.isGif === !0,
+              isNewsletterStatus: o("WAWebMsgGetters").getIsNewsletterStatus(
+                a.unsafe(),
+              ),
+            },
             downloadQpl: l,
             downloadOrigin: C,
             experienceIds: o("WAWebExperienceIdWamFields").getExperienceIds(

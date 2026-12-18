@@ -21,13 +21,13 @@ __d(
       h = new Map(),
       y = "source_capture";
     function C(e, t) {
-      var n = $(e);
+      var n = x(e);
       return (
         h.set(n, new Set([t])),
-        x(
+        D(
           n,
           function () {
-            return D(e);
+            return T(e);
           },
           0,
         )
@@ -35,33 +35,33 @@ __d(
     }
     function b(e, t) {
       var n,
-        r = $(e),
+        r = x(e),
         o = (n = h.get(r)) != null ? n : new Set();
       (o.add(t), h.set(r, o));
     }
     function v(e, t) {
-      var n = h.get($(e));
+      var n = h.get(x(e));
       n == null || !n.delete(t) || n.size > 0 || S(e);
     }
     function S(e) {
-      var t = $(e);
+      var t = x(e);
       (h.delete(t),
-        M(!1, function (e) {
+        N(!1, function (e) {
           return e.request === t;
         }));
     }
     function R(e) {
       var t = e && !_;
-      ((_ = e), t && M(!0));
+      ((_ = e), t && N(!0));
     }
     function L() {
-      (f++, (_ = !1), h.clear(), M(!1));
+      (f++, (_ = !1), h.clear(), N(!1));
     }
     async function E() {
       var e = o(
         "WAWebVoipSoftwareVideoCodecPreference",
       ).getSoftwareVideoCodecPreference();
-      (await T(e))
+      (await I(e))
         ? e ===
             o(
               "WAWebVoipSoftwareVideoCodecPreference",
@@ -71,10 +71,7 @@ __d(
     function k() {
       d && E();
     }
-    function I() {
-      d = !1;
-    }
-    async function T(t) {
+    async function I(t) {
       try {
         var n = await o("WAWebVoipStackInterface").getVoipStackInterface();
         return (n == null ? void 0 : n.type) !== "web"
@@ -96,7 +93,7 @@ __d(
         );
       }
     }
-    async function D(e) {
+    async function T(e) {
       try {
         var t = await o("WAWebVoipStackInterface").getVoipStackInterface();
         return (t == null ? void 0 : t.type) !== "web"
@@ -138,7 +135,7 @@ __d(
         );
       }
     }
-    async function x(e, t, n) {
+    async function D(e, t, n) {
       var r = f,
         a = await t();
       return a !== m || n === p || r !== f
@@ -149,9 +146,9 @@ __d(
                 "voip: an OpenH264 request waits for the call to connect",
               ])),
           ),
-          (await N(e, n === 0)) && P(e) ? x(e, t, n + 1) : a);
+          (await P(e, n === 0)) && $(e) ? D(e, t, n + 1) : a);
     }
-    function $(e) {
+    function x(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -172,7 +169,7 @@ __d(
         );
       })(e);
     }
-    function P(e) {
+    function $(e) {
       var t,
         n,
         r =
@@ -188,14 +185,14 @@ __d(
         r
       );
     }
-    function N(e, t) {
+    function P(e, t) {
       return t && _
         ? Promise.resolve(!0)
         : new Promise(function (t) {
             g.push({ request: e, resolve: t });
           });
     }
-    function M(e, t) {
+    function N(e, t) {
       t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       var n = g;
       g = n.filter(function (e) {
@@ -211,8 +208,7 @@ __d(
       (l.updateCallConnectionForSoftwareCodecRequests = R),
       (l.endCallForSoftwareCodecRequests = L),
       (l.pushSoftwareVideoCodecPreference = E),
-      (l.retryFailedSoftwareVideoCodecPreferencePush = k),
-      (l.resetSoftwareVideoCodecPreferencePushForTests = I));
+      (l.retryFailedSoftwareVideoCodecPreferencePush = k));
   },
   98,
 );

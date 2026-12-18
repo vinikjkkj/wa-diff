@@ -17,6 +17,7 @@ __d(
     "WAWebUsyncUser",
     "WAWebWidFactory",
     "err",
+    "getErrorSafe",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -24,12 +25,55 @@ __d(
       s,
       u,
       c = new Map();
-    async function d(e) {
-      var t = e.context,
-        n = e.phash,
-        r = e.wids;
-      if (n != null) {
-        var a = await o("WAWebApiDeviceList").getDeviceIds(r),
+    async function d(e, t) {
+      var n = e.context,
+        r = e.phash,
+        a = e.wids;
+      if (r != null) {
+        var i = await o("WAWebApiDeviceList").getDeviceIds(a),
+          l = i.map(function (e) {
+            return e == null
+              ? []
+              : e.devices.map(function (t) {
+                  return o("WAWebWidFactory").createDeviceWidFromDeviceListPk(
+                    e.id,
+                    t.id,
+                    t.isHosted,
+                  );
+                });
+          }),
+          s = l.flatMap(o("WAWebIdentityFunction").identityFunction),
+          u = await o("WAWebPhashUtils").phashV2(s);
+        if (r === u) return;
+      }
+      var d = new Set(),
+        _ = [];
+      if (
+        (a.forEach(function (e) {
+          var t = c.get(o("WAWebDeviceListPk").createDeviceListPK(e));
+          t ? d.add(t) : _.push(e);
+        }),
+        _.length === 0)
+      ) {
+        await m(Array.from(d), t);
+        return;
+      }
+      var f = p(_, n);
+      (_.map(function (e) {
+        c.set(o("WAWebDeviceListPk").createDeviceListPK(e), f);
+      }),
+        await m([f].concat(Array.from(d)), t));
+    }
+    async function m(e, t) {
+      var n = await Promise.all(e),
+        r = n.find(function (e) {
+          return e != null;
+        });
+      if ((t == null ? void 0 : t.throwOnFailure) === !0 && r != null) throw r;
+    }
+    async function p(t, n) {
+      try {
+        var a = await o("WAWebApiDeviceList").getDeviceInfoForSync(t),
           i = a.map(function (e) {
             return e == null
               ? []
@@ -41,65 +85,32 @@ __d(
                   );
                 });
           }),
-          l = i.flatMap(o("WAWebIdentityFunction").identityFunction),
-          s = await o("WAWebPhashUtils").phashV2(l);
-        if (n === s) return;
-      }
-      var u = new Set(),
-        d = [];
-      if (
-        (r.forEach(function (e) {
-          var t = c.get(o("WAWebDeviceListPk").createDeviceListPK(e));
-          t ? u.add(t) : d.push(e);
-        }),
-        d.length === 0)
-      ) {
-        await Promise.all(Array.from(u));
-        return;
-      }
-      var p = m(d, t);
-      (d.map(function (e) {
-        c.set(o("WAWebDeviceListPk").createDeviceListPK(e), p);
-      }),
-        await Promise.all([p].concat(Array.from(u))));
-    }
-    async function m(t, n) {
-      try {
-        var r = await o("WAWebApiDeviceList").getDeviceInfoForSync(t),
-          a = r.map(function (e) {
-            return e == null
-              ? []
-              : e.devices.map(function (t) {
-                  return o("WAWebWidFactory").createDeviceWidFromDeviceListPk(
-                    e.id,
-                    t.id,
-                    t.isHosted,
-                  );
-                });
-          }),
-          i = await Promise.all(
-            a.map(function (e) {
+          l = await Promise.all(
+            i.map(function (e) {
               return e.length === 0 ? "" : o("WAWebPhashUtils").phashV2(e);
             }),
           ),
-          l = t.map(function (e, t) {
-            var n, o;
+          s = t.map(function (e, t) {
+            var n, r;
             return {
               id: e,
-              hash: i[t],
-              ts: (n = r[t]) == null ? void 0 : n.timestamp,
-              expectedTs: (o = r[t]) == null ? void 0 : o.expectedTs,
+              hash: l[t],
+              ts: (n = a[t]) == null ? void 0 : n.timestamp,
+              expectedTs: (r = a[t]) == null ? void 0 : r.expectedTs,
             };
           });
-        return f(l, n);
+        return g(s, n);
       } catch (t) {
-        o("WALogger").ERROR(
-          e ||
-            (e = babelHelpers.taggedTemplateLiteralLoose([
-              "Failed to sync device list with error: ",
-              "",
-            ])),
-          t,
+        return (
+          o("WALogger").ERROR(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "Failed to sync device list with error: ",
+                "",
+              ])),
+            t,
+          ),
+          r("getErrorSafe")(t)
         );
       } finally {
         t.map(function (e) {
@@ -107,20 +118,20 @@ __d(
         });
       }
     }
-    async function p() {
+    async function _() {
       await d({
         wids: o("WAWebUserUtils").getMeDeviceWids(),
         context: null,
         phash: null,
       });
     }
-    async function _(e) {
+    async function f(e) {
       return (
         await d({ wids: e, context: null, phash: null }),
         o("WAWebApiDeviceList").getDeviceIds(e)
       );
     }
-    async function f(e, t) {
+    async function g(e, t) {
       if (e.length !== 0) {
         var n = e.map(function (e) {
             return e.id;
@@ -134,7 +145,7 @@ __d(
         var i = new (o("WAWebUsync").USyncQuery)()
           .withContext(t || "interactive")
           .withDeviceProtocol();
-        g(e).forEach(function (e) {
+        y(e).forEach(function (e) {
           e.id.user !== "0" &&
             i.withUser(
               new (o("WAWebUsyncUser").USyncUser)()
@@ -236,11 +247,28 @@ __d(
               deviceChange: m.length,
             }),
           ),
-          o("WAWebAdvHandlerApi").handleADVDeviceSyncResult(m)
+          await o("WAWebAdvHandlerApi").handleADVDeviceSyncResult(m),
+          h(c)
         );
       }
     }
-    function g(e) {
+    function h(e) {
+      var t,
+        n,
+        o =
+          (t = e.list.find(function (e) {
+            return "errorCode" in e.devices;
+          })) == null
+            ? void 0
+            : t.devices,
+        a = (n = e.error.devices) != null ? n : o;
+      return a != null && "errorCode" in a
+        ? r("err")(
+            "syncDeviceList: device error " + a.errorCode + ": " + a.errorText,
+          )
+        : null;
+    }
+    function y(e) {
       if (!r("justknobx")._("109")) return e;
       var t = o("WAWebUserUtils").getMaybeMeLidUser();
       if (t == null) return e;
@@ -261,8 +289,8 @@ __d(
       return a;
     }
     ((l.syncDeviceList = d),
-      (l.syncMyDeviceList = p),
-      (l.syncAndGetDeviceList = _));
+      (l.syncMyDeviceList = _),
+      (l.syncAndGetDeviceList = f));
   },
   98,
 );

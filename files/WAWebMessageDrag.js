@@ -4,6 +4,7 @@ __d(
     "WAAbortError",
     "WALogger",
     "WAPromiseEach",
+    "WAWebAlbumMediaCells",
     "WAWebDragAndDropGatingUtils",
     "WAWebForwardDrag",
     "WAWebHarmfulFileWarningGate",
@@ -22,24 +23,34 @@ __d(
     function m(e) {
       var t = e.msg,
         n = e.selectable;
+      return _(function (e, n) {
+        var r;
+        return t.type === o("WAWebMsgType").MSG_TYPE.ALBUM &&
+          (r = o("WAWebAlbumMediaCells").getAlbumMediaMsgAt(e, n)) != null
+          ? r
+          : t;
+      }, n);
+    }
+    function p(e) {
+      var t = e.selectable;
+      return _(o("WAWebAlbumMediaCells").getAlbumMediaMsgAt, t);
+    }
+    function _(e, t) {
       return {
         onMouseDownCapture: function (r) {
-          var e = r.currentTarget,
-            o = n === !0 ? null : k(r.target, t);
-          o != null
-            ? (d.set(e, o), (e.draggable = !0))
-            : d.delete(e) && e.removeAttribute("draggable");
+          var n = r.currentTarget,
+            o = t === !0 ? null : e(r.target, n),
+            a = o != null ? x(r.target, o) : null;
+          o != null && a != null
+            ? (d.set(n, { handle: a, msg: o }), (n.draggable = !0))
+            : d.delete(n) && n.removeAttribute("draggable");
         },
         onMouseOverCapture: function (r) {
-          n === !0 ||
-            !I(r.target, t) ||
-            (o("WAWebMediaDragOut").isDragOutMedia(t)
-              ? o("WAWebMediaDragOut").prepareMediaDragOut(t)
-              : S(t, { suppressExposure: !0 }) &&
-                o("WAWebMediaDragOut").prepareMediaDragToChat(t));
+          var n = t === !0 ? null : e(r.target, r.currentTarget);
+          n != null && $(r.target, n) && f(n);
         },
         onDragStart: function (r) {
-          n !== !0 && (L(r.target, t) ? p(r, t) : E(r, t) && _(r, t));
+          t !== !0 && g(r, e);
         },
         onDragEnd: function () {
           (o("WAWebForwardDrag").endForwardDrag(),
@@ -47,44 +58,57 @@ __d(
         },
       };
     }
-    function p(e, t) {
-      var n = S(t),
+    function f(e) {
+      o("WAWebMediaDragOut").isDragOutMedia(e)
+        ? o("WAWebMediaDragOut").prepareMediaDragOut(e)
+        : k(e, { suppressExposure: !0 }) &&
+          o("WAWebMediaDragOut").prepareMediaDragToChat(e);
+    }
+    function g(e, t) {
+      var n = t(e.target, e.currentTarget),
+        r = d.get(e.currentTarget);
+      n != null && T(e.target, n)
+        ? h(e, n)
+        : r != null && D(e, r.msg) && y(e, r.msg);
+    }
+    function h(e, t) {
+      var n = k(t),
         r =
           n ||
           o("WAWebDragAndDropGatingUtils").isDragAndDropCapabilityEnabled(
             o("WAWebDragAndDropGatingUtils").DragAndDropCapability.DragOut,
           )
-            ? g(t)
+            ? b(t)
             : [];
       r.length > 0
-        ? h(e, r)
+        ? v(e, r)
         : n &&
-          R(t) &&
+          I(t) &&
           o("WAWebForwardDrag").addForwardDrag(e.dataTransfer, [t]);
     }
-    function _(e, t) {
-      var n = f(t);
+    function y(e, t) {
+      var n = C(t);
       if (n.length > 0) {
-        h(e, n);
+        v(e, n);
         return;
       }
       var r = e.dataTransfer;
       (r.clearData(),
         (r.effectAllowed = "copy"),
-        b(e),
-        v(t) && o("WAWebForwardDrag").addForwardDrag(r, [t]),
+        L(e),
+        E(t) && o("WAWebForwardDrag").addForwardDrag(r, [t]),
         o("WAWebMediaDragOut").addMediaDragOut(r, t));
     }
-    function f(e) {
+    function C(e) {
       var t = o("WAWebMediaDragOut").getUnacceptedDragOutMsgs(e);
       return [].concat(
         t,
-        g(e).filter(function (e) {
+        b(e).filter(function (e) {
           return !t.includes(e);
         }),
       );
     }
-    function g(e) {
+    function b(e) {
       return [e]
         .concat(
           o("WAWebMessageAssociationUIUtils").getHiddenAssociatedMessages(e.id),
@@ -93,10 +117,10 @@ __d(
           return o("WAWebHarmfulFileWarningGate").needsHarmfulFileWarning(e);
         });
     }
-    function h(e, t) {
-      (e.preventDefault(), C(), y(t));
+    function v(e, t) {
+      (e.preventDefault(), R(), S(t));
     }
-    async function y(t) {
+    async function S(t) {
       try {
         await o("WAPromiseEach").promiseEach(
           t,
@@ -115,7 +139,7 @@ __d(
             .sendLogs("media-drag-harmful-file-warning-failed");
       }
     }
-    function C() {
+    function R() {
       var e = new AbortController(),
         t = { capture: !0, signal: e.signal },
         n = function () {
@@ -140,27 +164,28 @@ __d(
         document.addEventListener(o, r, t);
       window.addEventListener("blur", r, { signal: e.signal });
     }
-    function b(e) {
+    function L(e) {
       var t,
-        n = d.get(e.currentTarget);
-      if (n != null) {
-        var r = n.matches(s) && (t = n.querySelector(u)) != null ? t : n,
-          o = r.getBoundingClientRect(),
-          a = o.height,
-          i = o.left,
-          l = o.top,
-          c = o.width;
+        n,
+        r = (t = d.get(e.currentTarget)) == null ? void 0 : t.handle;
+      if (r != null) {
+        var o = r.matches(s) && (n = r.querySelector(u)) != null ? n : r,
+          a = o.getBoundingClientRect(),
+          i = a.height,
+          l = a.left,
+          c = a.top,
+          m = a.width;
         e.dataTransfer.setDragImage(
-          r,
-          Math.min(Math.max(e.clientX - i, 0), c),
-          Math.min(Math.max(e.clientY - l, 0), a),
+          o,
+          Math.min(Math.max(e.clientX - l, 0), m),
+          Math.min(Math.max(e.clientY - c, 0), i),
         );
       }
     }
-    function v(e) {
-      return S(e) && R(e);
+    function E(e) {
+      return k(e) && I(e);
     }
-    function S(e, t) {
+    function k(e, t) {
       return (
         o("WAWebDragAndDropGatingUtils").isDragAndDropCapabilityEnabled(
           o("WAWebDragAndDropGatingUtils").DragAndDropCapability.DragToChat,
@@ -168,34 +193,34 @@ __d(
         ) && o("WAWebMediaDragFiles").isDraggableMediaMsg(e, t)
       );
     }
-    function R(e) {
+    function I(e) {
       return (
         o("WAWebMediaDragFiles").isMediaDownloaded(e) ||
         o("WAWebMediaDragOut").hasPreparedMediaFile(e)
       );
     }
-    function L(e, t) {
+    function T(e, t) {
       return (
         t.type === o("WAWebMsgType").MSG_TYPE.IMAGE &&
         e instanceof HTMLImageElement &&
         e.draggable
       );
     }
-    function E(e, t) {
+    function D(e, t) {
       return (
         e.currentTarget instanceof HTMLElement &&
         e.currentTarget.draggable &&
-        D(t)
+        N(t)
       );
     }
-    function k(e, t) {
-      var n = T(e, t);
-      return n != null && D(t) ? n : null;
+    function x(e, t) {
+      var n = P(e, t);
+      return n != null && N(t) ? n : null;
     }
-    function I(e, t) {
-      return T(e, t) != null;
+    function $(e, t) {
+      return P(e, t) != null;
     }
-    function T(e, t) {
+    function P(e, t) {
       if (
         !(e instanceof Element) ||
         (t.type !== o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
@@ -205,14 +230,14 @@ __d(
       var n = t.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT ? s : c;
       return e.closest(n);
     }
-    function D(e) {
+    function N(e) {
       return (
         (e.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT ||
           e.type === o("WAWebMsgType").MSG_TYPE.VIDEO) &&
-        (v(e) || o("WAWebMediaDragOut").canDragMediaOut(e))
+        (E(e) || o("WAWebMediaDragOut").canDragMediaOut(e))
       );
     }
-    l.getMessageRowDragHandlers = m;
+    ((l.getMessageRowDragHandlers = m), (l.getAlbumRowDragHandlers = p));
   },
   98,
 );

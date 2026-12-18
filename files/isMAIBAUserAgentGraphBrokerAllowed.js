@@ -1,9 +1,9 @@
 __d(
   "isMAIBAUserAgentGraphBrokerAllowed",
-  ["cr:34895"],
+  ["cr:37560"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    l.default = n("cr:34895");
+    l.default = n("cr:37560");
   },
   98,
 );

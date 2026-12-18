@@ -1,33 +1,15 @@
 __d(
   "adsUEditorMessengerVisualEditorSelector",
   [
-    "AdCampaignDestination",
-    "AdsAPIObjectives",
-    "AdsBulkValueUtils",
-    "AdsCallToActionTypesUtils",
-    "AdsDestinationUtils",
-    "AdsEmptyValue",
-    "AdsGetStandardTemplateDefaultJSONHelperForWhatsAppAutofillMessage",
-    "AdsMessengerCTMAdsAPI",
-    "AdsMessengerJSONMediaFormatType",
-    "AdsMessengerJSONPaths",
     "AdsMessengerOrdersDataProvider",
     "AdsMessengerPartialAutomatedCreationStateDataProvider",
     "AdsMessengerVideoPreviewStore",
     "AdsMessengerVideoStore",
-    "AdsMessengerVisualEditorLandingScreenType",
-    "AdsMessengerVisualEditorUtils",
-    "AdsPWMRead",
     "AdsUEditorAdgroupBulkSelectors",
-    "AdsUEditorMessagingDestinationUtils",
-    "AdsUEditorMessengerVisualContentEditorStoreUtils",
     "AdsUEditorSelectors",
-    "AdsWhatsAppFeatureGating",
-    "ClickToMessageCTWAFeatureGating",
     "adsAdgroupMessageTypeSelector",
     "adsAdgroupMessagesDestinationSectionContainerSelector",
     "adsCreateSelector",
-    "adsMessengerDataModelGetLandingScreenType",
     "adsStoreToSelector",
     "adsUEditorAccountSelector",
     "adsUEditorAdgroupExistingPostCTAFieldSelector",
@@ -35,10 +17,9 @@ __d(
     "adsUEditorErrorSpecSelector",
     "adsUEditorExistingPostErrorSpecSelector",
     "adsUEditorHostIDSelector_ASK_AFEI_BEFORE_USING",
+    "adsUEditorMessengerVisualEditorSelectorUtils",
     "adsUEditorPhoneNumberSectionSelector",
     "adsUeditorMessagesAIGenIcebreakersParamSelectors",
-    "getByPath",
-    "maybeConvertGetCallsTemplateToStartConversations",
     "useAdsMessengerIsExistingPostSelector",
     "useAdsMessengerPageWelcomeMessageSelector",
   ],
@@ -55,8 +36,9 @@ __d(
           ),
         ],
         function (t) {
-          var e = o("AdsBulkValueUtils").getUniformValueOrDefault(t, null);
-          return e != null && e.includes("feed");
+          return o(
+            "adsUEditorMessengerVisualEditorSelectorUtils",
+          ).isFBFeedEnabled(t);
         },
         { name: i.id + ".isFBFeedEnabledSelector" },
       ),
@@ -67,17 +49,17 @@ __d(
           }),
         ],
         function (t) {
-          var e = o("AdsBulkValueUtils").getUniformValueOrDefault(t, null);
-          return e == null;
+          return o(
+            "adsUEditorMessengerVisualEditorSelectorUtils",
+          ).noIGPlacement(t);
         },
         { name: i.id + ".noIGPlacementSelector" },
       ),
       d = s(
         [
           o("AdsUEditorAdgroupBulkSelectors").pageID,
-          e.adgroup.bulkBySemanticField(
-            o("AdsPWMRead").getWelcomeMessageFromSpecPlugin,
-          ),
+          o("adsUEditorMessengerVisualEditorSelectorUtils")
+            .pageWelcomeMessageBulkSelector,
           e.campaign.bulkByAccessorToJS(function (e) {
             return e.destination_type;
           }),
@@ -90,60 +72,18 @@ __d(
           o("adsAdgroupMessagesDestinationSectionContainerSelector")
             .optimizationGoalSelector,
         ],
-        function (t, n, a, i, l, s, u) {
-          var e,
-            c = (e = o("AdsBulkValueUtils")).getUniformValueOrDefault(n, null),
-            d = r("AdsMessengerJSONMediaFormatType").TEXT,
-            m = e.getUniformValueOrDefault(t, null),
-            p = e.getUniformValue(i, r("AdsAPIObjectives").NONE),
-            _ = e.getUniformValue(a),
-            f;
-          if (
-            (_ != null
-              ? (f = _)
-              : o(
-                  "AdsCallToActionTypesUtils",
-                ).isWhatsAppDestinationTypeForAwareness(null, p, l) &&
-                (f = r("AdCampaignDestination").WHATSAPP),
-            c == null || c === "")
-          ) {
-            var g = null;
-            if (f != null)
-              try {
-                g = o(
-                  "AdsUEditorMessagingDestinationUtils",
-                ).getPromotedObjectTypeForDestination(f);
-              } catch (e) {
-                g = null;
-              }
-            var h = o("AdsBulkValueUtils").getUniformValueOrDefault(u, null);
-            return o("AdsWhatsAppFeatureGating").isAutofillEligible(
-              f,
-              p,
-              o(
-                "ClickToMessageCTWAFeatureGating",
-              ).shouldEnableCTWAAIGenIcebreakers(f, s, p),
-              g,
-              h,
-            )
-              ? r(
-                  "AdsGetStandardTemplateDefaultJSONHelperForWhatsAppAutofillMessage",
-                )(m)
-              : o("AdsMessengerVisualEditorUtils").getVisualEditorDefaultJSON(
-                  m,
-                  "visual_editor",
-                  d,
-                  f,
-                  _,
-                );
-          } else
-            try {
-              return JSON.parse(c);
-            } catch (e) {
-              return o(
-                "AdsMessengerVisualEditorUtils",
-              ).getVisualEditorDefaultJSON(m, "visual_editor", d, f, _);
-            }
+        function (t, n, r, a, i, l, s) {
+          return o(
+            "adsUEditorMessengerVisualEditorSelectorUtils",
+          ).adsUEditorExistingPostPageWelcomeMessageMessage(
+            t,
+            n,
+            r,
+            a,
+            i,
+            l,
+            s,
+          );
         },
         {
           name:
@@ -197,6 +137,7 @@ __d(
         function (
           t,
           n,
+          r,
           a,
           i,
           l,
@@ -217,99 +158,33 @@ __d(
           S,
           R,
           L,
-          E,
         ) {
-          var e, k, I, T;
-          d
-            ? ((k = n),
-              (I = L instanceof r("AdsEmptyValue") ? a : L),
-              (T = o("AdsBulkValueUtils").getUniformValueOrDefault(c, null)))
-            : ((k = t),
-              (I = L instanceof r("AdsEmptyValue") ? l : L),
-              (T = o("AdsBulkValueUtils").getUniformValueOrDefault(u, null)));
-          var D = _.introMessage,
-            x = _.confirmationMessage,
-            $ = r("adsMessengerDataModelGetLandingScreenType")(k),
-            P = o("AdsBulkValueUtils").getUniformValueOrDefault(I, null),
-            N = null,
-            M = null;
-          $ ===
-            r("AdsMessengerVisualEditorLandingScreenType").CTM_LEAD_GEN_NEW &&
-            ((N = o(
-              "AdsUEditorMessengerVisualContentEditorStoreUtils",
-            ).getVideoPreviewFromMessage(D, P)),
-            (M = o(
-              "AdsUEditorMessengerVisualContentEditorStoreUtils",
-            ).getVideoPreviewFromMessage(x, P)));
-          var w = o(
-              "AdsUEditorMessengerVisualContentEditorStoreUtils",
-            ).getVideoInfo(k, I, m),
-            A = w.isLoading,
-            F = w.videoErrorSpec,
-            O = w.videoID,
-            B = w.videoURL,
-            W = F || T,
-            q = !!o(
-              "AdsMessengerCTMAdsAPI",
-            ).getIsMessengerPlatformBotGetStartedEnabled(P),
-            U = o("AdsBulkValueUtils").getUniformValue(f),
-            V = o("AdsBulkValueUtils").getUniformValue(R),
-            H = o("AdsBulkValueUtils").getUniformValue(S),
-            G =
-              (e = i.ctaSelectorData.getValue()) == null
-                ? void 0
-                : e.bulkPostCTAType,
-            z =
-              G != null
-                ? o("AdsBulkValueUtils").getUniformValue(G, null)
-                : null,
-            j = o(
-              "AdsDestinationUtils",
-            ).getDestinationTypeForCTXUnifiedCreation(V, H, U, v, z),
-            K =
-              (j === r("AdCampaignDestination").INSTAGRAM_DIRECT ||
-                j ===
-                  r("AdCampaignDestination")
-                    .MESSAGING_INSTAGRAM_DIRECT_WHATSAPP) &&
-              h,
-            Q = r("getByPath")(k, r("AdsMessengerJSONPaths").TEMPLATE_ID);
-          k = r("maybeConvertGetCallsTemplateToStartConversations")(
-            k,
-            j,
-            V,
-            P,
-            $,
-            Q,
+          return o(
+            "adsUEditorMessengerVisualEditorSelectorUtils",
+          ).adsUEditorMessengerVisualEditor(
+            t,
+            n,
+            r,
+            a.ctaSelectorData.getValue(),
+            i,
+            l,
+            s,
+            u,
+            c,
+            d,
+            p,
+            _,
+            f,
+            g,
+            h,
+            y,
+            C,
+            b,
+            v,
+            S,
+            R,
+            L,
           );
-          var X = o("AdsBulkValueUtils").getUniformValueOrDefault(E, null);
-          return {
-            accountID: s.account_id,
-            confirmationMessage: x,
-            confirmationVideoPreview: M,
-            ctaType: z,
-            defaultFormatType: r("AdsMessengerJSONMediaFormatType").TEXT,
-            destinationType: j,
-            errorSpec: W,
-            followUpMessage: _.followUpMessage,
-            hostID: g,
-            introMessage: D,
-            introVideoPreview: N,
-            isCTDOnFBFeedEnabled: K,
-            isExistingPost: d,
-            isGetStartedEnabled: q,
-            isLoading: A,
-            json: k,
-            messageType: v,
-            noIGPlacement: y,
-            ordersData: b,
-            pageID: I,
-            phoneNumberSectionData: C,
-            questionItems: _.questionItems,
-            videoID: O,
-            videoURL: B,
-            objective: V,
-            optimizationGoal: X,
-          };
         },
         { name: i.id },
       ),

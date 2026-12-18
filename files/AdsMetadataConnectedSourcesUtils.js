@@ -1537,17 +1537,23 @@ __d(
         r
       );
     }
-    function St(e, t) {
+    function St(e, t, n) {
       r("AdsInterfacesLogger").log({
-        data: vt(e, "AdsConnectedSourcesLeadGenX2P:" + t, { variant: t }),
+        data: vt(
+          e,
+          "AdsConnectedSourcesLeadGenX2P:" + t,
+          babelHelpers.extends({}, n, { variant: t }),
+        ),
         eventName: "ads_connected_sources_x2p_card_impression",
       });
     }
-    function Rt(e, t) {
+    function Rt(e, t, n) {
       r("AdsInterfacesLogger").log({
-        data: vt(e, "AdsConnectedSourcesLeadGenX2PManageProductsButton", {
-          variant: t,
-        }),
+        data: vt(
+          e,
+          "AdsConnectedSourcesLeadGenX2PManageProductsButton",
+          babelHelpers.extends({}, n, { variant: t }),
+        ),
         eventName: "ads_connected_sources_x2p_manage_products_click",
       });
     }

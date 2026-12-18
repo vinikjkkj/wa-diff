@@ -334,10 +334,7 @@ __d(
         (s.type === o("WAWebMsgType").MSG_TYPE.CHAT &&
           s.subtype ===
             o("WAWebBotGenTypingIndicatorMsg")
-              .BOT_TYPING_PLACEHOLDER_MSG_SUBTYPE) ||
-        (s.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
-          s.mimetype === _ &&
-          u)
+              .BOT_TYPING_PLACEHOLDER_MSG_SUBTYPE)
       )
         return !1;
       if (o("WAWebFrontendMsgGetters").getAsMms(s)) {
@@ -384,7 +381,11 @@ __d(
           (!r("WAWebAuraGating").canUsePremiumSticker(s.stickerPremiumStatus) ||
             !r("WAWebAuraGating").canUsePremiumSticker(
               (l = s.mediaData) == null ? void 0 : l.stickerPremiumStatus,
-            )))
+            ))) ||
+        (s.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
+          s.mimetype === _ &&
+          u &&
+          !o("WAWebHatchFrontendGating").isHatchHtmlForwardingEnabled())
       );
     }
     function D(e) {

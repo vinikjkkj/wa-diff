@@ -201,6 +201,8 @@ __d(
     function L(e, t, n, r) {
       return (function (t) {
         if (t === "all") return !0;
+        if (t === "saved")
+          return o("WAWebFrontendContactGetters").getIsMyContact(e);
         if (t === "unsaved")
           return !o("WAWebFrontendContactGetters").getIsMyContact(e);
         if (t === "favorites") return B(e);

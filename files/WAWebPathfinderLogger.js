@@ -41,7 +41,8 @@ __d(
       f,
       g,
       h,
-      y = {
+      y,
+      C = {
         TAP: { category: 1, eventName: 1 },
         DOUBLE_TAP: { category: 1, eventName: 3 },
         SCROLL: { category: 1, eventName: 2 },
@@ -65,7 +66,7 @@ __d(
         SELECTION_MADE: { category: 5, eventName: 30 },
         CUSTOM_EVENT: { category: 6, eventName: 19 },
       },
-      C = new Set([
+      b = new Set([
         "TAP",
         "DOUBLE_TAP",
         "SCROLL",
@@ -73,11 +74,11 @@ __d(
         "SWIPE",
         "OTHER_GESTURE",
       ]),
-      b = { 1: "UP", 2: "DOWN", 3: "LEFT", 4: "RIGHT" },
-      v = 50,
-      S = 25,
-      R = 100;
-    function L(t, n, r, a, i) {
+      v = { 1: "UP", 2: "DOWN", 3: "LEFT", 4: "RIGHT" },
+      S = 50,
+      R = 25,
+      L = 100;
+    function E(t, n, r, a, i) {
       (t.length > 0 &&
         o("WALogger").WARN(
           e ||
@@ -99,7 +100,7 @@ __d(
                 " (reason=key_too_long)",
               ])),
             i,
-            S,
+            R,
             n.length,
           ),
         r.length > 0 &&
@@ -112,7 +113,7 @@ __d(
                 " (reason=value_too_long)",
               ])),
             i,
-            R,
+            L,
             r.length,
           ),
         a.length > 0 &&
@@ -126,10 +127,10 @@ __d(
               ])),
             i,
             a.length,
-            v,
+            S,
           ));
     }
-    function E(e, t, n) {
+    function k(e, t, n) {
       if (e != null) {
         for (
           var a = {},
@@ -144,11 +145,11 @@ __d(
           m++
         ) {
           var p = i[m];
-          if (c >= v) {
+          if (c >= S) {
             d = m;
             break;
           }
-          if (p.length > S) {
+          if (p.length > R) {
             l.push(p);
             continue;
           }
@@ -161,17 +162,17 @@ __d(
             continue;
           }
           var _ = e[p];
-          (_.length > R ? (u.push(p), (a[p] = _.slice(0, R))) : (a[p] = _),
+          (_.length > L ? (u.push(p), (a[p] = _.slice(0, L))) : (a[p] = _),
             c++);
         }
         var f = d >= 0 ? i.slice(d) : [],
           g = t != null ? " [" + t + "]" : "";
-        return (L(s, l, u, f, g), r("isEmptyObject")(a) ? void 0 : a);
+        return (E(s, l, u, f, g), r("isEmptyObject")(a) ? void 0 : a);
       }
     }
-    function k(e, t, n) {
+    function I(e, t, n) {
       var o,
-        a = (o = E(e, n)) != null ? o : {};
+        a = (o = k(e, n)) != null ? o : {};
       for (var i of (l = t.pairs) != null ? l : []) {
         var l,
           s = i[0],
@@ -183,14 +184,14 @@ __d(
           t.triggering_testid !== "" &&
           (a.triggering_testid = t.triggering_testid),
         t.press_kind != null && (a.press_kind = t.press_kind),
-        t.is_back === !0 && (a.is_back = "true"),
+        D(a, t),
         t.is_empty != null && (a.is_empty = String(t.is_empty)),
         t.touch_list_item_index != null &&
           (a.touch_list_item_index = String(t.touch_list_item_index)),
         r("isEmptyObject")(a) ? void 0 : a
       );
     }
-    function I(e, t) {
+    function T(e, t) {
       var n = t.visibilityState;
       return (
         t.eventType === "BACKGROUND" &&
@@ -199,230 +200,234 @@ __d(
         e
       );
     }
-    var T = new Set(["secondary_click", "keyboard_menu", "long_hold"]);
-    function D(e) {
+    function D(e, t) {
+      (t.is_back === !0 && (e.is_back = "true"),
+        t.entry_source != null && (e.entry_source = t.entry_source));
+    }
+    var x = new Set(["secondary_click", "keyboard_menu", "long_hold"]);
+    function $(e) {
       if (e.eventType !== "LONG_PRESS") return null;
       var t = e.pressKind;
-      return t != null && T.has(t) ? t : "long_hold";
+      return t != null && x.has(t) ? t : "long_hold";
     }
-    var x = new Set(["TAP", "DOUBLE_TAP", "LONG_PRESS"]);
-    function $(e) {
+    var P = new Set(["TAP", "DOUBLE_TAP", "LONG_PRESS"]);
+    function N(e) {
       var t = e.listItemIndex;
-      return t != null && Number.isInteger(t) && t >= 0 && x.has(e.eventType)
+      return t != null && Number.isInteger(t) && t >= 0 && P.has(e.eventType)
         ? t
         : null;
     }
-    function P(e, t) {
+    function M(e, t) {
       if (e.eventType !== "CUSTOM_EVENT") return t;
-      if (Ze(e)) return null;
+      if (nt(e)) return null;
       var n = e.originalEventName;
-      return n == null ? null : y[n].eventName;
-    }
-    var N = null;
-    function M() {
-      var e = self.crypto;
-      return (
-        N == null &&
-          e != null &&
-          (N = String(e.getRandomValues(new Uint32Array(1))[0])),
-        N
-      );
+      return n == null ? null : C[n].eventName;
     }
     var w = null;
     function A() {
+      var e = self.crypto;
+      return (
+        w == null &&
+          e != null &&
+          (w = String(e.getRandomValues(new Uint32Array(1))[0])),
+        w
+      );
+    }
+    var F = null;
+    function O() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e != null && e !== ""
         ? e
-        : (w == null && (w = r("WAWebPonyfillsCryptoRandomUUID")()), w);
+        : (F == null && (F = r("WAWebPonyfillsCryptoRandomUUID")()), F);
     }
-    var F = new Map();
-    function O(e, t) {
+    var B = new Map();
+    function W(e, t) {
       var n = !1,
         r = void 0;
       return function () {
-        return (n || ((n = !0), (r = B(e, t))), r);
+        return (n || ((n = !0), (r = q(e, t))), r);
       };
     }
-    function B(e, t) {
+    function q(e, t) {
       var n = o("WAWebMdSessionIdCache").getCachedMdSessionId();
       if (!(n == null || n === "")) {
-        var r = F.get(e);
+        var r = B.get(e);
         if (
           !(
             (r == null ? void 0 : r.sessionId) === t &&
             (r == null ? void 0 : r.mdSessionId) === n
           )
         )
-          return (F.set(e, { sessionId: t, mdSessionId: n }), n);
+          return (B.set(e, { sessionId: t, mdSessionId: n }), n);
       }
     }
-    var W = null;
-    function q() {
-      return (W == null && (W = r("qex")._("2703") === !0), W);
-    }
-    function U() {
-      return o("WAWebUserPrefsHasLoggedIn").hasLoggedInLightweight();
-    }
+    var U = null;
     function V() {
-      return H() !== "disabled";
+      return (U == null && (U = r("qex")._("2703") === !0), U);
     }
     function H() {
+      return o("WAWebUserPrefsHasLoggedIn").hasLoggedInLightweight();
+    }
+    function G() {
+      return z() !== "disabled";
+    }
+    function z() {
       return r("justknobx")._("918")
         ? "disabled"
-        : U()
+        : H()
           ? "paired"
-          : q()
+          : V()
             ? "logged_out"
             : "disabled";
     }
-    var G = new Set(["BEGIN_EDITING", "END_EDITING"]),
-      z = 500,
-      j = new Map(),
-      K = new Set(),
-      Q = new Set(),
-      X = "";
-    function Y(e, t) {
+    var j = new Set(["BEGIN_EDITING", "END_EDITING"]),
+      K = 500,
+      Q = new Map(),
+      X = new Set(),
+      Y = new Set(),
+      J = "";
+    function Z(e, t) {
       return e + "\0" + t;
     }
-    function J(e, t) {
-      var n = j.get(e);
-      return n != null && t - n < z;
+    function ee(e, t) {
+      var n = Q.get(e);
+      return n != null && t - n < K;
     }
-    var Z = !1,
-      ee = 10,
-      te = 0;
-    function ne(e, t) {
-      (ze(),
-        (Z = !0),
+    var te = !1,
+      ne = 10,
+      re = 0;
+    function oe(e, t) {
+      (Ke(),
+        (te = !0),
         o("WAWebPathfinderHealthReporter").recordPathfinderHealthCounter(e, t));
     }
-    function re() {
-      if (Z) {
-        if (((Z = !1), te >= ee)) {
+    function ae() {
+      if (te) {
+        if (((te = !1), re >= ne)) {
           o("WAWebPathfinderHealthReporter").discardPathfinderHealthCounters();
           return;
         }
         o("WAWebPathfinderHealthReporter").drainPathfinderHealthCounters() &&
-          te++;
+          re++;
       }
     }
-    function oe() {
-      (he++,
-        ne(o("WAWebPathfinderHealthReporter").COUNTER_EDITING_DEDUP_DROPS, 1),
-        he === 1 &&
+    function ie() {
+      (Ce++,
+        oe(o("WAWebPathfinderHealthReporter").COUNTER_EDITING_DEDUP_DROPS, 1),
+        Ce === 1 &&
           o("WALogger").WARN(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
                 "[pathfinder] Editing-event dedup active (window=",
                 "ms), suppressing rapid duplicate BEGIN/END events",
               ])),
-            String(z),
+            String(K),
           ));
     }
-    function ae(e) {
+    function le(e) {
       var t,
-        n = (t = e.targetTrackingId) != null ? t : X;
-      if (e.eventType !== "BEGIN_EDITING") return ie(n, e);
-      var r = Y(e.eventType, n);
-      return J(r, e.timestampMs)
-        ? (K.add(n), oe(), !1)
-        : (j.set(r, e.timestampMs), Q.add(n), K.delete(n), !0);
+        n = (t = e.targetTrackingId) != null ? t : J;
+      if (e.eventType !== "BEGIN_EDITING") return se(n, e);
+      var r = Z(e.eventType, n);
+      return ee(r, e.timestampMs)
+        ? (X.add(n), ie(), !1)
+        : (Q.set(r, e.timestampMs), Y.add(n), X.delete(n), !0);
     }
-    function ie(e, t) {
-      if (K.has(e)) return (K.delete(e), Q.delete(e), oe(), !1);
-      var n = Y(t.eventType, e);
-      return Q.has(e)
-        ? (Q.delete(e), j.set(n, t.timestampMs), !0)
-        : J(n, t.timestampMs)
-          ? (oe(), !1)
-          : (j.set(n, t.timestampMs), !0);
+    function se(e, t) {
+      if (X.has(e)) return (X.delete(e), Y.delete(e), ie(), !1);
+      var n = Z(t.eventType, e);
+      return Y.has(e)
+        ? (Y.delete(e), Q.set(n, t.timestampMs), !0)
+        : ee(n, t.timestampMs)
+          ? (ie(), !1)
+          : (Q.set(n, t.timestampMs), !0);
     }
-    var le = 100,
-      se = 5e4,
-      ue = 1e5,
-      ce = 1e4,
-      de = 5e4,
-      me = 864e5,
-      pe = -1,
-      _e = 0,
-      fe = 0,
+    var ue = 100,
+      ce = 5e4,
+      de = 1e5,
+      me = 1e4,
+      pe = 5e4,
+      _e = 864e5,
+      fe = -1,
       ge = 0,
       he = 0,
-      ye = !1,
-      Ce = -1,
-      be = ce,
-      ve = de,
-      Se = !1;
-    function Re(e) {
+      ye = 0,
+      Ce = 0,
+      be = !1,
+      ve = -1,
+      Se = me,
+      Re = pe,
+      Le = !1;
+    function Ee(e) {
       var t = e.max,
         n = e.min,
         r = e.value;
       return Math.max(n, Math.min(t, r));
     }
-    function Le(e, t) {
+    function ke(e, t) {
       return !Number.isFinite(e) || e <= 0 ? t : e;
     }
-    function Ee() {
-      var e = r("justknobx")._("2845");
-      return Re({ max: se, min: le, value: Le(e, ce) });
-    }
-    function ke() {
-      be = Ee();
-      var e = r("justknobx")._("2846");
-      ((Se = e === pe), (ve = Re({ max: ue, min: le, value: Le(e, de) })));
-    }
     function Ie() {
-      var e = Math.floor(Date.now() / me);
-      e !== Ce &&
-        ((fe = 0), (_e = 0), (ge = 0), (he = 0), (ye = !1), (Ce = e), ke());
+      var e = r("justknobx")._("2845");
+      return Ee({ max: ce, min: ue, value: ke(e, me) });
     }
     function Te() {
-      (re(),
-        (te = 0),
-        (_e = 0),
-        (qe = 0),
-        j.clear(),
-        K.clear(),
-        Q.clear(),
-        F.clear());
+      Se = Ie();
+      var e = r("justknobx")._("2846");
+      ((Le = e === fe), (Re = Ee({ max: de, min: ue, value: ke(e, pe) })));
     }
-    var De = 50,
-      xe = new Array(De),
-      $e = 0,
-      Pe = r("justknobx")._("8639") ? new Array(De).fill(!1) : null;
-    function Ne() {
-      Pe != null &&
+    function De() {
+      var e = Math.floor(Date.now() / _e);
+      e !== ve &&
+        ((he = 0), (ge = 0), (ye = 0), (Ce = 0), (be = !1), (ve = e), Te());
+    }
+    function xe() {
+      (ae(),
+        (re = 0),
+        (ge = 0),
+        (Ve = 0),
+        Q.clear(),
+        X.clear(),
+        Y.clear(),
+        B.clear());
+    }
+    var $e = 50,
+      Pe = new Array($e),
+      Ne = 0,
+      Me = r("justknobx")._("8639") ? new Array($e).fill(!1) : null;
+    function we() {
+      Me != null &&
         o("WAWebStreamModel").Stream.mode ===
           o("WAWebStreamModel").StreamMode.QR &&
-        Pe.fill(!1);
+        (Me.fill(!1), Ye());
     }
-    Pe != null && o("WAWebStreamModel").Stream.on("change:mode", Ne);
-    var Me = Pe != null && r("justknobx")._("8728"),
-      we = 0;
-    function Ae() {
+    Me != null && o("WAWebStreamModel").Stream.on("change:mode", we);
+    var Ae = Me != null && r("justknobx")._("8728"),
+      Fe = 0;
+    function Oe() {
       (o("WAWebStreamModel").Stream.mode ===
-        o("WAWebStreamModel").StreamMode.QR && we++,
-        Fe());
+        o("WAWebStreamModel").StreamMode.QR && Fe++,
+        Be());
     }
-    function Fe() {
+    function Be() {
       o("WAWebPathfinderAccountToken").publishPathfinderCaptureAccountToken(
-        We(o("WAWebStreamModel").Stream.mode) ? we : null,
+        Ue(o("WAWebStreamModel").Stream.mode) ? Fe : null,
       );
     }
-    Me && (Fe(), o("WAWebStreamModel").Stream.on("change:mode", Ae));
-    function Oe(e, t, n) {
-      Pe != null &&
-        (Pe[e] =
+    Ae && (Be(), o("WAWebStreamModel").Stream.on("change:mode", Oe));
+    function We(e, t, n) {
+      Me != null &&
+        (Me[e] =
           n === "paired" &&
-          We(o("WAWebStreamModel").Stream.mode) &&
-          (!Me || Be(t)));
+          Ue(o("WAWebStreamModel").Stream.mode) &&
+          (!Ae || qe(t)));
     }
-    function Be(e) {
+    function qe(e) {
       return (
-        e.accountTokenAtCapture === void 0 || e.accountTokenAtCapture === we
+        e.accountTokenAtCapture === void 0 || e.accountTokenAtCapture === Fe
       );
     }
-    function We(e) {
+    function Ue(e) {
       return e === o("WAWebStreamModel").StreamMode.MAIN ||
         e === o("WAWebStreamModel").StreamMode.SYNCING ||
         e === o("WAWebStreamModel").StreamMode.OFFLINE ||
@@ -440,18 +445,18 @@ __d(
               );
             })();
     }
-    var qe = 0,
-      Ue = 0,
-      Ve = !1;
-    function He() {
-      Ve ||
-        ((Ve = !0),
+    var Ve = 0,
+      He = 0,
+      Ge = !1;
+    function ze() {
+      Ge ||
+        ((Ge = !0),
         o("WAWebCrashlog").registerPathfinderTraceCallback(function () {
           try {
-            if (!V()) return null;
+            if (!G()) return null;
             var e = o(
               "WAWebPathfinderTraceEnvelope",
-            ).buildPathfinderTraceEnvelope(ft());
+            ).buildPathfinderTraceEnvelope(yt());
             return e != null &&
               o("WAWebPathfinderTraceEnvelope").exceedsTraceByteBudget(e)
               ? (o("WALogger")
@@ -482,63 +487,81 @@ __d(
           }
         }));
     }
-    var Ge = !1;
-    function ze() {
-      Ge || ((Ge = !0), self.addEventListener("pagehide", re));
+    var je = !1;
+    function Ke() {
+      je || ((je = !0), self.addEventListener("pagehide", ae));
     }
-    var je = null;
-    function Ke(e) {
-      je = e;
+    var Qe = null;
+    function Xe(e) {
+      Qe = e;
     }
-    var Qe = "web.pathfinder.ring_buffer_overflow";
-    function Xe() {
+    function Ye() {
+      if (Qe != null)
+        try {
+          Qe(null);
+        } catch (e) {
+          try {
+            o("WALogger")
+              .ERROR(
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    "[pathfinder] emit observer threw",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("pathfinder-observer-error");
+          } catch (e) {}
+        }
+    }
+    var Je = "web.pathfinder.ring_buffer_overflow";
+    function Ze() {
       try {
         r("WAWebODS").incr("web.pathfinder.event_cap_drop");
       } catch (e) {}
     }
-    function Ye() {
+    function et() {
       try {
         r("WAWebODS").incr("web.pathfinder.unresolvable_custom_event_drop");
       } catch (e) {}
     }
-    function Je() {
+    function tt() {
       try {
         r("WAWebODS").incr("web.pathfinder.ring_buffer_overflow");
       } catch (e) {}
     }
-    function Ze(e) {
+    function nt(e) {
       return (
         e.eventType === "CUSTOM_EVENT" &&
         (e.originalEventName == null ||
           e.originalEventName === "CUSTOM_EVENT" ||
-          !Object.prototype.hasOwnProperty.call(y, e.originalEventName) ||
+          !Object.prototype.hasOwnProperty.call(C, e.originalEventName) ||
           o(
             "WAWebPathfinderAppReactionMetadata",
           ).FRAMEWORK_ONLY_EVENT_TYPES.has(e.originalEventName))
       );
     }
-    function et() {
-      (ne(
+    function rt() {
+      (oe(
         o("WAWebPathfinderHealthReporter")
           .COUNTER_UNRESOLVABLE_CUSTOM_EVENT_DROPS,
         1,
       ),
-        Ye(),
-        ye ||
+        et(),
+        be ||
           (o("WALogger")
             .WARN(
-              _ ||
-                (_ = babelHelpers.taggedTemplateLiteralLoose([
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
                   "[pathfinder] dropped custom event without a semantic event name",
                 ])),
             )
             .sendLogs("pathfinder-custom-event-unresolvable-name"),
-          (ye = !0)));
+          (be = !0)));
     }
-    function tt(e) {
+    function ot(e) {
       return Math.round(e - o("WATimeUtils").getClockSkew() * 1e3);
     }
-    function nt(e) {
+    function at(e) {
       var t =
         e.eventType === "SCREEN_CHANGED"
           ? [e.destinationName, e.screenName]
@@ -553,20 +576,20 @@ __d(
         ),
       );
     }
-    function rt(e) {
+    function it(e) {
       return (
-        C.has(e.eventType) &&
+        b.has(e.eventType) &&
         (e.targetTrackingId == null || e.targetTrackingId === "") &&
         (e.targetType == null || e.targetType === "") &&
         r("justknobx")._("3611")
       );
     }
-    function ot(e) {
+    function lt(e) {
       return (
         (e.targetTrackingId != null &&
           o("WAWebPathfinderPIIFilter").hasUnsafePathfinderTrackingId(
             e.targetTrackingId,
-            G.has(e.eventType),
+            j.has(e.eventType),
           )) ||
         (e.triggeringTestId != null &&
           o("WAWebPathfinderPIIFilter").hasUnsafePathfinderTrackingId(
@@ -574,40 +597,40 @@ __d(
           ))
       );
     }
-    function at(e, t) {
-      return t === "disabled" || (Ie(), Se) || ot(e)
+    function st(e, t) {
+      return t === "disabled" || (De(), Le) || lt(e)
         ? !1
-        : _e >= be || fe >= ve
-          ? (ge++,
-            ne(o("WAWebPathfinderHealthReporter").COUNTER_CAP_DROPS, 1),
-            ge === 1 &&
+        : ge >= Se || he >= Re
+          ? (ye++,
+            oe(o("WAWebPathfinderHealthReporter").COUNTER_CAP_DROPS, 1),
+            ye === 1 &&
               o("WALogger").WARN(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
+                g ||
+                  (g = babelHelpers.taggedTemplateLiteralLoose([
                     "[pathfinder] Event cap reached (session=",
                     " daily=",
                     "), dropping subsequent events",
                   ])),
-                String(_e),
-                String(fe),
+                String(ge),
+                String(he),
               ),
-            Xe(),
+            Ze(),
             !1)
-          : Ze(e)
-            ? (et(), !1)
-            : rt(e)
-              ? (ut(),
-                ne(
+          : nt(e)
+            ? (rt(), !1)
+            : it(e)
+              ? (mt(),
+                oe(
                   o("WAWebPathfinderHealthReporter")
                     .COUNTER_TARGETLESS_TOUCH_DROPS,
                   1,
                 ),
                 !1)
-              : G.has(e.eventType) && !ae(e)
+              : j.has(e.eventType) && !le(e)
                 ? !1
-                : (ut(), !0);
+                : (mt(), !0);
     }
-    function it(e) {
+    function ut(e) {
       var t = e.targetTrackingId,
         n = e.triggeringTestId,
         r =
@@ -625,18 +648,18 @@ __d(
             triggeringTestId: a,
           });
     }
-    function lt(e, t) {
+    function ct(e, t) {
       return;
       var n;
     }
-    function st(e) {}
-    function ut() {
-      (_e++, fe++);
+    function dt(e) {}
+    function mt() {
+      (ge++, he++);
     }
-    function ct(e) {
-      return (Ie(), _e + e <= be && fe + e <= ve);
+    function pt(e) {
+      return (De(), ge + e <= Se && he + e <= Re);
     }
-    function dt(e) {
+    function _t(e) {
       var t,
         n,
         a,
@@ -649,16 +672,16 @@ __d(
           e.screenName !== o("WAWebPathfinderHeldBackScreen").UNNAMED_SCREEN;
       if (
         !o("WAWebPathfinderHeldBackPermit").takePermittedHeldBackRow(e) &&
-        mt(e)
+        ft(e)
       )
         return !1;
-      var c = H();
-      if (!at(e, c)) return !1;
-      var d = it(e),
-        m = y[d.eventType],
-        p = m != null ? P(d, m.eventName) : null;
-      if (d.eventType === "CUSTOM_EVENT" && p == null) return (et(), !1);
-      ne(o("WAWebPathfinderHealthReporter").COUNTER_CAPTURE_VOLUME, 1);
+      var c = z();
+      if (!st(e, c)) return !1;
+      var d = ut(e),
+        m = C[d.eventType],
+        p = m != null ? M(d, m.eventName) : null;
+      if (d.eventType === "CUSTOM_EVENT" && p == null) return (rt(), !1);
+      oe(o("WAWebPathfinderHealthReporter").COUNTER_CAPTURE_VOLUME, 1);
       var _ = [];
       if (
         (d.screenName != null && _.push("screen=" + d.screenName),
@@ -673,48 +696,48 @@ __d(
         var f;
         _.push(
           "direction=" +
-            ((f = b[d.gestureDirection]) != null
+            ((f = v[d.gestureDirection]) != null
               ? f
               : String(d.gestureDirection)),
         );
       }
-      var g = D(d);
+      var g = $(d);
       if (
         (g != null && _.push("kind=" + g),
-        lt(d.eventType, _),
+        ct(d.eventType, _),
         m != null && p != null)
       ) {
-        var C,
-          v,
+        var h,
+          b,
           S,
           R,
           L,
-          T,
-          x,
-          N = void 0,
-          w = {
+          E,
+          D,
+          x = void 0,
+          P = {
             event_category: m.category,
             event_name: p,
-            client_timestamp_ms: String(tt(d.timestampMs)),
+            client_timestamp_ms: String(ot(d.timestampMs)),
             unified_session_id:
               d.unifiedSessionId !== void 0
-                ? (C = d.unifiedSessionId) != null
-                  ? C
+                ? (h = d.unifiedSessionId) != null
+                  ? h
                   : ""
-                : A(),
-            process_id: M(),
+                : O(),
+            process_id: A(),
             debounce_count:
               d.debounceCount != null ? String(d.debounceCount) : void 0,
-            gesture_direction: (v = d.gestureDirection) != null ? v : void 0,
+            gesture_direction: (b = d.gestureDirection) != null ? b : void 0,
             screen_name: (S = d.screenName) != null ? S : void 0,
             destination_screen_name:
               (R = d.destinationName) != null ? R : void 0,
             target_testid: (L = d.targetTrackingId) != null ? L : void 0,
-            target_element_type: (T = d.targetType) != null ? T : void 0,
-            event_metadata: k(
+            target_element_type: (E = d.targetType) != null ? E : void 0,
+            event_metadata: I(
               d.eventMetadata,
               {
-                pairs: I(
+                pairs: T(
                   o(
                     "WAWebPathfinderAppReactionMetadata",
                   ).toAppReactionEventMetadata(
@@ -726,43 +749,44 @@ __d(
                 triggering_testid: d.triggeringTestId,
                 press_kind: g,
                 is_back: u,
+                entry_source: d.entrySource,
                 is_empty: d.isInputEmpty,
-                touch_list_item_index: $(d),
+                touch_list_item_index: N(d),
               },
-              N,
+              x,
             ),
-            custom_metadata: E(d.customMetadata, N, !0),
+            custom_metadata: k(d.customMetadata, x, !0),
             custom_event_type_id:
               d.customEventTypeId != null
                 ? String(d.customEventTypeId)
                 : void 0,
           },
-          F = O("sampled", w.unified_session_id);
+          w = W("sampled", P.unified_session_id);
         r("WamPathfinderWebFalcoEvent").log(function () {
-          return babelHelpers.extends({}, w, { md_session_id: F() });
+          return babelHelpers.extends({}, P, { md_session_id: w() });
         });
-        var B =
+        var F =
           d.eventType === "SCREEN_CHANGED" &&
-          (x = o(
+          (D = o(
             "WAWebPathfinderUnsamplingConfig",
           ).getUnsamplingRuleIdForScreen(d.destinationName)) != null
-            ? x
+            ? D
             : o("WAWebPathfinderUnsamplingConfig").getUnsamplingRuleIdForScreen(
                 d.screenName,
               );
-        if (B != null) {
-          var W = O("unsampled", w.unified_session_id);
+        if (F != null) {
+          var B = W("unsampled", P.unified_session_id);
           r("WamPathfinderWebUnsampledFalcoEvent").log(function () {
-            return babelHelpers.extends({}, w, {
-              md_session_id: W(),
+            return babelHelpers.extends({}, P, {
+              md_session_id: B(),
               sampling_reason: "TRIGGER_SCREEN",
-              session_flag_rule_id: B,
-              session_flag_rule_ids: nt(d),
+              session_flag_rule_id: F,
+              session_flag_rule_ids: at(d),
             });
           });
         }
       }
-      He();
+      ze();
       var q = {
         eventType: d.eventType,
         timestampMs: d.timestampMs,
@@ -775,27 +799,27 @@ __d(
       };
       if (
         (_.length > 0 && (q.extra = _.join(" ")),
-        qe >= De &&
-          (ne(
+        Ve >= $e &&
+          (oe(
             o("WAWebPathfinderHealthReporter").COUNTER_RING_BUFFER_OVERFLOWS,
             1,
           ),
-          Je()),
-        qe++,
-        Ue++,
-        Oe($e, d, c),
-        (xe[$e] = q),
-        ($e = ($e + 1) % De),
-        je != null)
+          tt()),
+        Ve++,
+        He++,
+        We(Ne, d, c),
+        (Pe[Ne] = q),
+        (Ne = (Ne + 1) % $e),
+        Qe != null)
       )
         try {
-          je(d.eventType);
+          Qe(d.eventType);
         } catch (e) {
           try {
             o("WALogger")
               .ERROR(
-                h ||
-                  (h = babelHelpers.taggedTemplateLiteralLoose([
+                y ||
+                  (y = babelHelpers.taggedTemplateLiteralLoose([
                     "[pathfinder] emit observer threw",
                   ])),
               )
@@ -805,7 +829,7 @@ __d(
         }
       return !0;
     }
-    function mt(e) {
+    function ft(e) {
       return (
         o("WAWebPathfinderHeldBackSurface").isHeldBackEvent(e) ||
         o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(
@@ -813,37 +837,37 @@ __d(
         ) != null
       );
     }
-    function pt() {
-      for (var e = [], t = 0; t < De; t++) {
-        var n = ($e + t) % De,
-          r = xe[n];
+    function gt() {
+      for (var e = [], t = 0; t < $e; t++) {
+        var n = (Ne + t) % $e,
+          r = Pe[n];
         r != null && e.push(r);
       }
       return e;
     }
-    function _t() {
-      var e = Pe,
+    function ht() {
+      var e = Me,
         t = [];
       if (e == null) return t;
-      for (var n = 0; n < De; n++) {
-        var r = ($e + n) % De,
-          o = xe[r];
+      for (var n = 0; n < $e; n++) {
+        var r = (Ne + n) % $e,
+          o = Pe[r];
         o != null && e[r] === !0 && t.push(o);
       }
       return t;
     }
-    function ft() {
-      return { entries: _t(), headClipped: Ue > De, totalRecorded: Ue };
+    function yt() {
+      return { entries: ht(), headClipped: He > $e, totalRecorded: He };
     }
-    ((l.FALCO_MAP = y),
-      (l.isPathfinderLoggingEnabled = V),
-      (l.resetPathfinderSessionState = Te),
-      (l.registerPathfinderEmitObserver = Ke),
-      (l.PATHFINDER_RING_BUFFER_OVERFLOW_ODS_KEY = Qe),
-      (l.hasPathfinderEventCapRoom = ct),
-      (l.emitPathfinderEvent = dt),
-      (l.getPathfinderLogSnapshot = pt),
-      (l.getPathfinderLogSnapshotWithMeta = ft));
+    ((l.FALCO_MAP = C),
+      (l.isPathfinderLoggingEnabled = G),
+      (l.resetPathfinderSessionState = xe),
+      (l.registerPathfinderEmitObserver = Xe),
+      (l.PATHFINDER_RING_BUFFER_OVERFLOW_ODS_KEY = Je),
+      (l.hasPathfinderEventCapRoom = pt),
+      (l.emitPathfinderEvent = _t),
+      (l.getPathfinderLogSnapshot = gt),
+      (l.getPathfinderLogSnapshotWithMeta = yt));
   },
   98,
 );

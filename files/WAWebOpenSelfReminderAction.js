@@ -23,42 +23,43 @@ __d(
       c = u || (u = o("react"));
     async function d(t) {
       var n = t.chat,
-        a = t.msgKey,
-        i = t.originalMsgKey;
+        a = t.fromSystemNotification,
+        i = t.msgKey,
+        l = t.originalMsgKey;
       (o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
         o(
           "WAWebOpenLastActiveChatAction",
         ).cancelPendingLastActiveChatRestore());
-      var l =
-        i != null
-          ? o("WAWebChatCollection").ChatCollection.get(i.remote)
+      var s =
+        l != null
+          ? o("WAWebChatCollection").ChatCollection.get(l.remote)
           : null;
       if (
-        i == null ||
         l == null ||
-        !o("WAWebChatLockUtils").chatIsAccessible(l)
+        s == null ||
+        !o("WAWebChatLockUtils").chatIsAccessible(s)
       ) {
-        p(n, a);
+        p(n, i, a);
         return;
       }
       try {
-        var s,
-          u = (await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey([i])).get(
-            i.toString(),
+        var u,
+          c = (await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey([l])).get(
+            l.toString(),
           );
-        if (u == null) {
-          m(l);
+        if (c == null) {
+          m(s, a);
           return;
         }
-        var c =
-          (s = o("WAWebChatCollection").ChatCollection.get(u.id.remote)) != null
-            ? s
-            : l;
-        o("WAWebChatLockUtils").chatIsAccessible(c)
-          ? u.type === o("WAWebMsgType").MSG_TYPE.REVOKED
-            ? m(c)
-            : p(c, u.id)
-          : p(n, a);
+        var d =
+          (u = o("WAWebChatCollection").ChatCollection.get(c.id.remote)) != null
+            ? u
+            : s;
+        o("WAWebChatLockUtils").chatIsAccessible(d)
+          ? c.type === o("WAWebMsgType").MSG_TYPE.REVOKED
+            ? m(d, a)
+            : p(d, c.id, a)
+          : p(n, i, a);
       } catch (t) {
         (o("WALogger")
           .ERROR(
@@ -69,19 +70,20 @@ __d(
           )
           .catching(r("getErrorSafe")(t))
           .sendLogs("self-reminder-open-original-failed"),
-          p(n, a));
+          p(n, i, a));
       }
     }
-    function m(e) {
+    function m(e, t) {
       (o("WAWebCmd").Cmd.openChatBottom({
         chat: e,
         chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Notification,
+        fromSystemNotification: t,
       }),
         o("WAWebToastManager").ToastManager.open(
           c.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
         ));
     }
-    function p(e, t) {
+    function p(e, t, n) {
       o("WAWebCmd").Cmd.openChatAt({
         chat: e,
         msgContext: o("WAWebChatMessageSearch").getSearchContext({
@@ -89,6 +91,7 @@ __d(
           msgKey: t,
         }),
         chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Notification,
+        fromSystemNotification: n,
       });
     }
     l.openSelfReminder = d;
