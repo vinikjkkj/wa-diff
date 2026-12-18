@@ -415,6 +415,20 @@ __d(
                           {
                             alias: null,
                             args: null,
+                            kind: "ScalarField",
+                            name: "version_control_apply_clears_limited_spend",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "version_control_apply_refusal_message",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
                             concreteType: "VersionControlVariantConfig",
                             kind: "LinkedField",
                             name: "version_control_config",
@@ -1870,7 +1884,7 @@ __d(
           ],
         },
         params: {
-          id: "29562676253360029",
+          id: "30053335824352522",
           metadata: {},
           name: "AdsSplitTestCommonReportingPaneContainerAllStudiesQuery",
           operationKind: "query",

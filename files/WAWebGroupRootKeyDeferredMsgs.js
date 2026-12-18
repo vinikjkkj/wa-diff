@@ -6,6 +6,7 @@ __d(
     "WATimeUtils",
     "WAWebApiDeferredMessagesStorage",
     "WAWebApiHydrateWidsUtil",
+    "WAWebBoolFunc",
     "WAWebGroupRootKeyDeferMsg",
     "WAWebGroupRootKeyTelemetry",
     "WAWebParsedProtocolMsgType",
@@ -26,10 +27,7 @@ __d(
     }
     function c(e, t) {
       return (
-        t === void 0 &&
-          (t = function () {
-            return !0;
-          }),
+        t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
         m(
           function (t) {
             return t.chat.equals(e);
@@ -45,10 +43,7 @@ __d(
       }, p);
     }
     async function m(e, t, n) {
-      n === void 0 &&
-        (n = function () {
-          return !0;
-        });
+      n === void 0 && (n = o("WAWebBoolFunc").returnTrue);
       var r = await o("WAWebApiDeferredMessagesStorage").getDeferredMessages(),
         a = r.flatMap(function (t) {
           if (

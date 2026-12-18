@@ -20,6 +20,7 @@ __d(
     "WAWebDrawerManager",
     "WAWebDrawerManagerGlobalContext",
     "WAWebFbtCommon",
+    "WAWebInsetPanesGatingUtils",
     "WAWebIsChatSearchAvailable",
     "WAWebKeyboardTabUtils",
     "WAWebLockScreenResolver",
@@ -227,7 +228,10 @@ __d(
                 : f.jsx(o("WAWebMeTabFlowLoadable").MeTabFlowLoadable, {
                     onEnd: o("WAWebDrawerManager").closeDrawerLeft,
                   }),
-              { disableRotateFocus: !0 },
+              babelHelpers.extends(
+                { disableRotateFocus: !0 },
+                o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+              ),
             )
           : o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
               o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
@@ -235,6 +239,7 @@ __d(
                 : f.jsx(o("WAWebSettingsFlowLoadable").SettingsFlowLoadable, {
                     onEnd: o("WAWebDrawerManager").closeDrawerLeft,
                   }),
+              o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
             ));
     }
     function C() {
@@ -327,11 +332,14 @@ __d(
             onClose: o("WAWebDrawerManager").closeDrawerLeft,
             isInitialStep: !0,
           }),
-          {
-            focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-            transition: "pop-drawer-fast",
-            focusOnUnMount: !0,
-          },
+          babelHelpers.extends(
+            {
+              focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+              transition: "pop-drawer-fast",
+              focusOnUnMount: !0,
+            },
+            o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+          ),
         ),
         o("WAWebCmd").Cmd.setActiveNavBarItem(
           o("WAWebNavBarTypes").NavBarItems.Profile,

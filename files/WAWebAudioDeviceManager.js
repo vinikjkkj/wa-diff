@@ -71,13 +71,13 @@ __d(
       if (t != null) return t;
       var n = e.enumerateDevices().finally(function () {
         window.setTimeout(function () {
-          oe.get(e) === n && oe.delete(e);
+          ie(e, n);
         }, re);
       });
       return (oe.set(e, n), n);
     }
-    function ie(e) {
-      oe.delete(e);
+    function ie(e, t) {
+      (t == null || oe.get(e) === t) && oe.delete(e);
     }
     function le(e) {
       return e.every(function (e) {

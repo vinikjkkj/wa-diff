@@ -755,9 +755,7 @@ __d(
       return !a || ae(e) ? !1 : ie(n, t, ee(e, r, n));
     }
     function ne(e) {
-      return o("AdsSesameEligibilityUtils").isSesameExcludedDestination(e)
-        ? !1
-        : r("gkx")("12335");
+      return !o("AdsSesameEligibilityUtils").isSesameExcludedDestination(e);
     }
     function re(e, t, n) {
       var r,

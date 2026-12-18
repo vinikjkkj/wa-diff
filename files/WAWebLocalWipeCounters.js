@@ -298,6 +298,26 @@ __d(
           },
         ],
         [
+          "start_logout.pairing_host_mismatch",
+          {
+            yes: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.start_logout.pairing_host_mismatch.push_yes",
+              );
+            },
+            no: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.start_logout.pairing_host_mismatch.push_no",
+              );
+            },
+            unknown: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.start_logout.pairing_host_mismatch.push_unknown",
+              );
+            },
+          },
+        ],
+        [
           "start_logout.logged_out_socket",
           {
             yes: function () {

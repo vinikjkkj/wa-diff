@@ -25,6 +25,7 @@ __d(
     "WAWebUsernameGatingUtils",
     "WAWebUsernameTypes",
     "WAWebWamAddressingModeUtils",
+    "WAWebWamEnumAgentEngagementEnumType",
     "WAWebWamEnumChatOriginsType",
     "WAWebWamEnumEditType",
     "WAWebWamEnumEncryptionTypeCode",
@@ -273,7 +274,8 @@ __d(
               t.deviceCount != null && (this.$2.deviceCount = t.deviceCount),
               t.deviceSizeBucket != null &&
                 (this.$2.deviceSizeBucket = t.deviceSizeBucket),
-              this.$14(t));
+              this.$14(t),
+              this.$15(t));
           }),
           (a.$14 = function (t) {
             var e = o("WAWebWamMsgUtils").getWamBotChatEncryptionType(
@@ -281,6 +283,14 @@ __d(
               t,
             );
             e != null && (this.$2.encryptionType = e);
+          }),
+          (a.$15 = function (t) {
+            var e = o("WAWebWamMsgUtils").getWamGroupMemberBotType(t);
+            e != null &&
+              ((this.$2.botType = e),
+              (this.$2.agentEngagementType = o(
+                "WAWebWamEnumAgentEngagementEnumType",
+              ).AGENT_ENGAGEMENT_ENUM_TYPE.MEMBER));
           }),
           (a.setMessageDistributionType = function (t) {
             this.$2.messageDistributionType = t;
@@ -366,9 +376,9 @@ __d(
                     .MESSAGE_SEND_RESULT_TYPE.OK),
               (this.$2.messageSendResultIsTerminal = this.$4),
               this.$4 && (this.$2.weight = 0),
-              this.$15(),
+              this.$16(),
               this.$7(),
-              this.$16());
+              this.$17());
           }),
           (a.postFailure = function (t) {
             var e = t.isTerminal,
@@ -382,11 +392,11 @@ __d(
               (this.$2.messageSendResultIsTerminal = e),
               (this.$5 = e),
               (this.$2.weight = 0),
-              this.$15(),
+              this.$16(),
               this.$8(a, e),
-              this.$17(a, n, r));
+              this.$18(a, n, r));
           }),
-          (a.$16 = function () {
+          (a.$17 = function () {
             var e = this.$9;
             e == null ||
               this.$10 ||
@@ -398,7 +408,7 @@ __d(
               ),
               e.endSuccess());
           }),
-          (a.$17 = function (t, n, r) {
+          (a.$18 = function (t, n, r) {
             var e = this.$9;
             e == null ||
               this.$10 ||
@@ -410,7 +420,7 @@ __d(
                 ),
               }));
           }),
-          (a.$15 = function () {
+          (a.$16 = function () {
             if (this.$3) {
               o("WALogger").WARN(
                 s ||

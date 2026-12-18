@@ -2,6 +2,7 @@ __d(
   "WAWebQueryAndUpdateNewslettersMetadataAction",
   [
     "WALogger",
+    "WAWebABProps",
     "WAWebBackendErrors",
     "WAWebCommonNewsletterEnums",
     "WAWebContactCollection",
@@ -9,6 +10,7 @@ __d(
     "WAWebCreateChat",
     "WAWebDBBulkPersistProfilePic",
     "WAWebFetchNewslettersAdminCapabilitiesLoadable",
+    "WAWebNewsletterApplyHeldFolderPlacementsJob",
     "WAWebNewsletterChatListUtils",
     "WAWebNewsletterCollection",
     "WAWebNewsletterGatingUtils",
@@ -223,6 +225,20 @@ __d(
           merge: !0,
         }),
         r("WAWebNewsletterCollection").add(u, { merge: !0 }),
+        C.length > 0 &&
+          o("WAWebABProps").getABPropConfigValue(
+            "channels_chats_list_folder_enabled",
+            { suppressExposure: !0 },
+          ) &&
+          (await o(
+            "WAWebNewsletterApplyHeldFolderPlacementsJob",
+          ).applyHeldChannelPlacements(
+            C.map(function (e) {
+              return o("WAWebWidFactory").asNewsletterWidOrThrow(
+                o("WAWebWidFactory").createWid(e.id.toString()),
+              );
+            }),
+          )),
         s == null || s.addPoint("pullNewsletterMessagesFromServer_start"),
         o("WALogger").LOG(
           f ||

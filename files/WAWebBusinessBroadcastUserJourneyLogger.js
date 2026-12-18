@@ -5,7 +5,7 @@ __d(
     "WAWebBBBroadcastCreationLogs",
     "WAWebBBContactImportLogs",
     "WAWebBBEntryPointLogs",
-    "WAWebBBGenAILogs",
+    "WAWebBBGenAIJourneyLogger",
     "WAWebBBHomeLogs",
     "WAWebBBInfoDrawerLogs",
     "WAWebBBNuxLogs",
@@ -16,13 +16,23 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = (function () {
-        function e() {
-          this.$1 = o("WAWebBBUserJourneyLog").logBusinessBroadcastUserJourney;
+    var e = (function (e) {
+        function t() {
+          for (var t, n = arguments.length, r = new Array(n), a = 0; a < n; a++)
+            r[a] = arguments[a];
+          return (
+            (t = e.call.apply(e, [this].concat(r)) || this),
+            (t.$WAWebBusinessBroadcastUserJourneyLogger$p_1 = o(
+              "WAWebBBUserJourneyLog",
+            ).logBusinessBroadcastUserJourney),
+            babelHelpers.assertThisInitialized(t) ||
+              babelHelpers.assertThisInitialized(t)
+          );
         }
-        var t = e.prototype;
+        babelHelpers.inheritsLoose(t, e);
+        var n = t.prototype;
         return (
-          (t.setDeeplinkAttribution = function (t, n) {
+          (n.setDeeplinkAttribution = function (t, n) {
             (o("WAWebSMBUserJourneyLogger").SMBUserJourneyLogger.setEntryPoint(
               t,
               o("WAWebWamEnumSmbFeatureNameEnum").SMB_FEATURE_NAME_ENUM
@@ -38,7 +48,7 @@ __d(
                     .BUSINESS_BROADCAST,
                 ));
           }),
-          (t.getEntryPoint = function () {
+          (n.getEntryPoint = function () {
             return o(
               "WAWebSMBUserJourneyLogger",
             ).SMBUserJourneyLogger.getEntryPoint(
@@ -46,152 +56,255 @@ __d(
                 .BUSINESS_BROADCAST,
             );
           }),
-          (t.qpBannerViewed = function (t, n, r) {
-            o("WAWebBBEntryPointLogs").qpBannerViewed(this.$1, t, n, r);
+          (n.qpBannerViewed = function (t, n, r) {
+            o("WAWebBBEntryPointLogs").qpBannerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.qpBannerDismissed = function (t, n, r) {
-            o("WAWebBBEntryPointLogs").qpBannerDismissed(this.$1, t, n, r);
+          (n.qpBannerDismissed = function (t, n, r) {
+            o("WAWebBBEntryPointLogs").qpBannerDismissed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.chatOverflowMenuEntryPointViewed = function () {
+          (n.chatOverflowMenuEntryPointViewed = function () {
             o("WAWebBBEntryPointLogs").chatOverflowMenuEntryPointViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             );
           }),
-          (t.chatOverflowMenuEntryPointClicked = function () {
+          (n.chatOverflowMenuEntryPointClicked = function () {
             o("WAWebBBEntryPointLogs").chatOverflowMenuEntryPointClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             );
           }),
-          (t.toolsEntryPointViewed = function () {
-            o("WAWebBBEntryPointLogs").toolsEntryPointViewed(this.$1);
+          (n.toolsEntryPointViewed = function () {
+            o("WAWebBBEntryPointLogs").toolsEntryPointViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.toolsEntryPointClicked = function () {
-            o("WAWebBBEntryPointLogs").toolsEntryPointClicked(this.$1);
+          (n.toolsEntryPointClicked = function () {
+            o("WAWebBBEntryPointLogs").toolsEntryPointClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.newChatEntryPointViewed = function () {
-            o("WAWebBBEntryPointLogs").newChatEntryPointViewed(this.$1);
+          (n.newChatEntryPointViewed = function () {
+            o("WAWebBBEntryPointLogs").newChatEntryPointViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.newChatEntryPointClicked = function () {
-            o("WAWebBBEntryPointLogs").newChatEntryPointClicked(this.$1);
+          (n.newChatEntryPointClicked = function () {
+            o("WAWebBBEntryPointLogs").newChatEntryPointClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.navBarEntryPointViewed = function () {
-            o("WAWebBBEntryPointLogs").navBarEntryPointViewed(this.$1);
+          (n.navBarEntryPointViewed = function () {
+            o("WAWebBBEntryPointLogs").navBarEntryPointViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.navBarEntryPointClicked = function () {
-            o("WAWebBBEntryPointLogs").navBarEntryPointClicked(this.$1);
+          (n.navBarEntryPointClicked = function () {
+            o("WAWebBBEntryPointLogs").navBarEntryPointClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.sendMsgMultiModalViewed = function (t) {
-            o("WAWebBBEntryPointLogs").sendMsgMultiModalViewed(this.$1, t);
+          (n.sendMsgMultiModalViewed = function (t) {
+            o("WAWebBBEntryPointLogs").sendMsgMultiModalViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.sendMsgMultiModalConfirmed = function (t) {
-            o("WAWebBBEntryPointLogs").sendMsgMultiModalConfirmed(this.$1, t);
+          (n.sendMsgMultiModalConfirmed = function (t) {
+            o("WAWebBBEntryPointLogs").sendMsgMultiModalConfirmed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.bbThreadSystemMessageCtaClicked = function () {
-            o("WAWebBBEntryPointLogs").bbThreadSystemMessageCtaClicked(this.$1);
+          (n.bbThreadSystemMessageCtaClicked = function () {
+            o("WAWebBBEntryPointLogs").bbThreadSystemMessageCtaClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.bbHomePageViewed = function (t) {
-            o("WAWebBBHomeLogs").bbHomePageViewed(this.$1, t);
+          (n.bbHomePageViewed = function (t) {
+            o("WAWebBBHomeLogs").bbHomePageViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createAudienceButtonClicked = function (t, n) {
+          (n.createAudienceButtonClicked = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").createAudienceButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importAudienceButtonClicked = function (t, n) {
+          (n.importAudienceButtonClicked = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").importAudienceButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.newBusinessBroadcastAudienceListItemClicked = function (t, n) {
+          (n.newBusinessBroadcastAudienceListItemClicked = function (t, n) {
             o("WAWebBBHomeLogs").newBusinessBroadcastAudienceListItemClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.newChatFlowAudienceListItemClicked = function (t) {
-            o("WAWebBBHomeLogs").newChatFlowAudienceListItemClicked(this.$1, t);
+          (n.newChatFlowAudienceListItemClicked = function (t) {
+            o("WAWebBBHomeLogs").newChatFlowAudienceListItemClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.homeLearnMoreClicked = function (t) {
-            o("WAWebBBHomeLogs").homeLearnMoreClicked(this.$1, t);
+          (n.homeLearnMoreClicked = function (t) {
+            o("WAWebBBHomeLogs").homeLearnMoreClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.homeNewAudienceDropdownClicked = function (t) {
-            o("WAWebBBHomeLogs").homeNewAudienceDropdownClicked(this.$1, t);
+          (n.homeNewAudienceDropdownClicked = function (t) {
+            o("WAWebBBHomeLogs").homeNewAudienceDropdownClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.homeOverflowMenuClicked = function (t) {
-            o("WAWebBBHomeLogs").homeOverflowMenuClicked(this.$1, t);
+          (n.homeOverflowMenuClicked = function (t) {
+            o("WAWebBBHomeLogs").homeOverflowMenuClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.downloadSubscribedRecipientsClicked = function (t) {
+          (n.downloadSubscribedRecipientsClicked = function (t) {
             o("WAWebBBHomeLogs").downloadSubscribedRecipientsClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.removeRecipientsFromDataSharingClicked = function (t) {
+          (n.removeRecipientsFromDataSharingClicked = function (t) {
             o("WAWebBBHomeLogs").removeRecipientsFromDataSharingClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.dataSharingClicked = function (t) {
-            o("WAWebBBHomeLogs").dataSharingClicked(this.$1, t);
+          (n.dataSharingClicked = function (t) {
+            o("WAWebBBHomeLogs").dataSharingClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.connectBannerViewed = function (t, n) {
-            o("WAWebBBHomeLogs").connectBannerViewed(this.$1, t, n);
+          (n.connectBannerViewed = function (t, n) {
+            o("WAWebBBHomeLogs").connectBannerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.advancedToolsToggleClicked = function (t, n, r, a) {
+          (n.advancedToolsToggleClicked = function (t, n, r, a) {
             o("WAWebBBHomeLogs").advancedToolsToggleClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.homeAudiencesTabClicked = function (t) {
-            o("WAWebBBHomeLogs").homeAudiencesTabClicked(this.$1, t);
+          (n.homeAudiencesTabClicked = function (t) {
+            o("WAWebBBHomeLogs").homeAudiencesTabClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.homeBroadcastsTabClicked = function (t) {
-            o("WAWebBBHomeLogs").homeBroadcastsTabClicked(this.$1, t);
+          (n.homeBroadcastsTabClicked = function (t) {
+            o("WAWebBBHomeLogs").homeBroadcastsTabClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.accountPerformanceViewed = function (t) {
-            o("WAWebBBHomeLogs").accountPerformanceViewed(this.$1, t);
+          (n.accountPerformanceViewed = function (t) {
+            o("WAWebBBHomeLogs").accountPerformanceViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.accountPerformanceWindowChanged = function (t, n) {
-            o("WAWebBBHomeLogs").accountPerformanceWindowChanged(this.$1, t, n);
+          (n.accountPerformanceWindowChanged = function (t, n) {
+            o("WAWebBBHomeLogs").accountPerformanceWindowChanged(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.topBroadcastCardClicked = function (t, n) {
-            o("WAWebBBHomeLogs").topBroadcastCardClicked(this.$1, t, n);
+          (n.topBroadcastCardClicked = function (t, n) {
+            o("WAWebBBHomeLogs").topBroadcastCardClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.eligibilityCheckResult = function (t, n, r) {
-            o("WAWebBBHomeLogs").eligibilityCheckResult(this.$1, t, n, r);
+          (n.eligibilityCheckResult = function (t, n, r) {
+            o("WAWebBBHomeLogs").eligibilityCheckResult(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.suggestedAudienceCardsViewed = function (t, n, r) {
-            o("WAWebBBHomeLogs").suggestedAudienceCardsViewed(this.$1, t, n, r);
+          (n.suggestedAudienceCardsViewed = function (t, n, r) {
+            o("WAWebBBHomeLogs").suggestedAudienceCardsViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.forYouSuggestionViewed = function (t, n) {
-            o("WAWebBBHomeLogs").forYouSuggestionViewed(this.$1, t, n);
+          (n.forYouSuggestionViewed = function (t, n) {
+            o("WAWebBBHomeLogs").forYouSuggestionViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.forYouCronExecuted = function (t) {
-            o("WAWebBBHomeLogs").forYouCronExecuted(this.$1, t);
+          (n.forYouCronExecuted = function (t) {
+            o("WAWebBBHomeLogs").forYouCronExecuted(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.reuseBroadcastClicked = function (t, n) {
-            o("WAWebBBHomeLogs").reuseBroadcastClicked(this.$1, t, n);
+          (n.reuseBroadcastClicked = function (t, n) {
+            o("WAWebBBHomeLogs").reuseBroadcastClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.audienceSendBroadcastClicked = function (t, n) {
-            o("WAWebBBHomeLogs").audienceSendBroadcastClicked(this.$1, t, n);
+          (n.audienceSendBroadcastClicked = function (t, n) {
+            o("WAWebBBHomeLogs").audienceSendBroadcastClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.forYouSuggestionDismissed = function (t, n) {
-            o("WAWebBBHomeLogs").forYouSuggestionDismissed(this.$1, t, n);
+          (n.forYouSuggestionDismissed = function (t, n) {
+            o("WAWebBBHomeLogs").forYouSuggestionDismissed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.forYouCustomizeClicked = function (t, n, r) {
-            o("WAWebBBHomeLogs").forYouCustomizeClicked(this.$1, t, n, r);
+          (n.forYouCustomizeClicked = function (t, n, r) {
+            o("WAWebBBHomeLogs").forYouCustomizeClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.getEntryPointDetails = function () {
+          (n.getEntryPointDetails = function () {
             return o(
               "WAWebSMBUserJourneyLogger",
             ).SMBUserJourneyLogger.getEntryPointDetails(
@@ -199,7 +312,7 @@ __d(
                 .BUSINESS_BROADCAST,
             );
           }),
-          (t.setEntryPointDetails = function (t) {
+          (n.setEntryPointDetails = function (t) {
             o(
               "WAWebSMBUserJourneyLogger",
             ).SMBUserJourneyLogger.setEntryPointDetails(
@@ -208,7 +321,7 @@ __d(
                 .BUSINESS_BROADCAST,
             );
           }),
-          (t.dropEntryPointDetails = function (t) {
+          (n.dropEntryPointDetails = function (t) {
             var e = this.getEntryPoint(),
               n = this.getEntryPointDetails();
             e != null &&
@@ -220,80 +333,111 @@ __d(
                   .BUSINESS_BROADCAST,
               );
           }),
-          (t.chatListContextMenuOpened = function (t) {
-            o("WAWebBBHomeLogs").chatListContextMenuOpened(this.$1, t);
+          (n.chatListContextMenuOpened = function (t) {
+            o("WAWebBBHomeLogs").chatListContextMenuOpened(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.messageContextMenuOpened = function () {
-            o("WAWebBBHomeLogs").messageContextMenuOpened(this.$1);
+          (n.messageContextMenuOpened = function () {
+            o("WAWebBBHomeLogs").messageContextMenuOpened(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.conversationHeaderMenuOpened = function (t) {
-            o("WAWebBBHomeLogs").conversationHeaderMenuOpened(this.$1, t);
+          (n.conversationHeaderMenuOpened = function (t) {
+            o("WAWebBBHomeLogs").conversationHeaderMenuOpened(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.broadcastChatListItemViewed = function (t, n, r, a, i) {
+          (n.broadcastChatListItemViewed = function (t, n, r, a, i) {
             o("WAWebBBHomeLogs").broadcastChatListItemViewed({
               broadcastChatCount: n,
               hasBroadcastWithNonZeroRecipients: a,
               hasBroadcastWithZeroRecipients: r,
               isBroadcastInChatList: t,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               primarySupportsBusinessBroadcast: i,
             });
           }),
-          (t.broadcastThreadViewed = function (t) {
-            o("WAWebBBHomeLogs").broadcastThreadViewed(this.$1, t);
+          (n.broadcastThreadViewed = function (t) {
+            o("WAWebBBHomeLogs").broadcastThreadViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.tosReviewBannerViewed = function () {
-            o("WAWebBBHomeLogs").tosReviewBannerViewed(this.$1);
+          (n.tosReviewBannerViewed = function () {
+            o("WAWebBBHomeLogs").tosReviewBannerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.tosReviewBannerClicked = function () {
-            o("WAWebBBHomeLogs").tosReviewBannerClicked(this.$1);
+          (n.tosReviewBannerClicked = function () {
+            o("WAWebBBHomeLogs").tosReviewBannerClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.proChatBannerViewed = function () {
-            o("WAWebBBHomeLogs").proChatBannerViewed(this.$1);
+          (n.proChatBannerViewed = function () {
+            o("WAWebBBHomeLogs").proChatBannerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.proChatBannerDismissed = function () {
-            o("WAWebBBHomeLogs").proChatBannerDismissed(this.$1);
+          (n.proChatBannerDismissed = function () {
+            o("WAWebBBHomeLogs").proChatBannerDismissed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.proChatBannerLearnMoreClicked = function () {
-            o("WAWebBBHomeLogs").proChatBannerLearnMoreClicked(this.$1);
+          (n.proChatBannerLearnMoreClicked = function () {
+            o("WAWebBBHomeLogs").proChatBannerLearnMoreClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.broadcastItemOverflowClicked = function (t) {
-            o("WAWebBBHomeLogs").broadcastItemOverflowClicked(this.$1, t);
+          (n.broadcastItemOverflowClicked = function (t) {
+            o("WAWebBBHomeLogs").broadcastItemOverflowClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.suggestedAudienceCardClicked = function (t, n, r, a) {
+          (n.suggestedAudienceCardClicked = function (t, n, r, a) {
             o("WAWebBBHomeLogs").suggestedAudienceCardClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.suggestedAudienceCardError = function (t, n, r, a) {
+          (n.suggestedAudienceCardError = function (t, n, r, a) {
             o("WAWebBBHomeLogs").suggestedAudienceCardError(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.createAudienceViewed = function (t, n) {
-            o("WAWebBBAudienceLogs").createAudienceViewed(this.$1, t, n);
+          (n.createAudienceViewed = function (t, n) {
+            o("WAWebBBAudienceLogs").createAudienceViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.createAudienceContactCheckboxClicked = function (t, n) {
+          (n.createAudienceContactCheckboxClicked = function (t, n) {
             o("WAWebBBAudienceLogs").createAudienceContactCheckboxClicked({
               entryPoint: n,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               totalSelectedCount: t,
             });
           }),
-          (t.createAudienceBackClicked = function (t) {
-            o("WAWebBBAudienceLogs").createAudienceBackClicked(this.$1, t);
+          (n.createAudienceBackClicked = function (t) {
+            o("WAWebBBAudienceLogs").createAudienceBackClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createAudienceSaveClicked = function (t, n, r, a, i, l) {
+          (n.createAudienceSaveClicked = function (t, n, r, a, i, l) {
             o("WAWebBBAudienceLogs").createAudienceSaveClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -302,34 +446,34 @@ __d(
               l,
             );
           }),
-          (t.proAudienceFloorChecked = function (t, n, r, a) {
+          (n.proAudienceFloorChecked = function (t, n, r, a) {
             o("WAWebBBAudienceLogs").proAudienceFloorChecked({
               entryPoint: t,
               floorMinimum: a,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               recipientCount: r,
               validationSucceeded: n,
             });
           }),
-          (t.proAudienceBelowFloorBannerViewed = function (t, n, r) {
+          (n.proAudienceBelowFloorBannerViewed = function (t, n, r) {
             o("WAWebBBAudienceLogs").proAudienceBelowFloorBannerViewed({
               entryPoint: t,
               floorMinimum: r,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               recipientCount: n,
             });
           }),
-          (t.coreAudienceDuplicateCheck = function (t, n, r) {
+          (n.coreAudienceDuplicateCheck = function (t, n, r) {
             o("WAWebBBAudienceLogs").coreAudienceDuplicateCheck(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.createAudienceSaveResult = function (t, n, r, a, i, l) {
+          (n.createAudienceSaveResult = function (t, n, r, a, i, l) {
             o("WAWebBBAudienceLogs").createAudienceSaveResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -338,9 +482,9 @@ __d(
               l,
             );
           }),
-          (t.importAudienceSaveResult = function (t, n, r, a, i) {
+          (n.importAudienceSaveResult = function (t, n, r, a, i) {
             o("WAWebBBAudienceLogs").importAudienceSaveResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -348,48 +492,54 @@ __d(
               i,
             );
           }),
-          (t.attachmentsImageVideoDropdownClicked = function (t) {
+          (n.attachmentsImageVideoDropdownClicked = function (t) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).attachmentsImageVideoDropdownClicked(this.$1, t);
+            ).attachmentsImageVideoDropdownClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.attachmentsCameraDropdownClicked = function (t) {
+          (n.attachmentsCameraDropdownClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").attachmentsCameraDropdownClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.attachmentsCatalogDropdownClicked = function (t) {
+          (n.attachmentsCatalogDropdownClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").attachmentsCatalogDropdownClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.attachmentsDocumentDropdownClicked = function (t) {
+          (n.attachmentsDocumentDropdownClicked = function (t) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).attachmentsDocumentDropdownClicked(this.$1, t);
+            ).attachmentsDocumentDropdownClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.addAttachmentButtonClicked = function (t) {
+          (n.addAttachmentButtonClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").addAttachmentButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.attachmentFileSelected = function (t) {
+          (n.attachmentFileSelected = function (t) {
             o("WAWebBBBroadcastCreationLogs").attachmentFileSelected(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.catalogAttachmentSelected = function (t, n) {
+          (n.catalogAttachmentSelected = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").catalogAttachmentSelected(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.attachmentPreviewSaveButtonClicked = function (t) {
+          (n.attachmentPreviewSaveButtonClicked = function (t) {
             var e = t.entryPoint,
               n = t.fileExt,
               r = t.fileSize;
@@ -399,10 +549,10 @@ __d(
               entryPoint: e,
               fileExt: n,
               fileSize: r,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             });
           }),
-          (t.attachmentPreviewButtonClicked = function (t) {
+          (n.attachmentPreviewButtonClicked = function (t) {
             var e = t.entryPoint,
               n = t.fileExt,
               r = t.fileSize,
@@ -411,89 +561,98 @@ __d(
               entryPoint: e,
               fileExt: n,
               fileSize: r,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               userActionTarget: a,
             });
           }),
-          (t.attachmentRemoveButtonClicked = function (t, n, r, a) {
+          (n.attachmentRemoveButtonClicked = function (t, n, r, a) {
             o("WAWebBBBroadcastCreationLogs").attachmentRemoveButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.attachmentUpload = function (t, n) {
-            o("WAWebBBBroadcastCreationLogs").attachmentUpload(this.$1, t, n);
+          (n.attachmentUpload = function (t, n) {
+            o("WAWebBBBroadcastCreationLogs").attachmentUpload(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.attachmentSectionErrorRender = function (t) {
+          (n.attachmentSectionErrorRender = function (t) {
             o("WAWebBBBroadcastCreationLogs").attachmentSectionErrorRender(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.documentPreviewMessageBubbleErrorRender = function () {
+          (n.documentPreviewMessageBubbleErrorRender = function () {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).documentPreviewMessageBubbleErrorRender(this.$1);
+            ).documentPreviewMessageBubbleErrorRender(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.addAudienceButtonClicked = function (t) {
+          (n.addAudienceButtonClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").addAudienceButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.addCTAButtonClicked = function (t) {
-            o("WAWebBBBroadcastCreationLogs").addCTAButtonClicked(this.$1, t);
+          (n.addCTAButtonClicked = function (t) {
+            o("WAWebBBBroadcastCreationLogs").addCTAButtonClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createFromMediaClicked = function (t, n) {
+          (n.createFromMediaClicked = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").createFromMediaClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.createFromGalleryClicked = function (t, n) {
+          (n.createFromGalleryClicked = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").createFromGalleryClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.createBroadcastViewed = function (t, n, r) {
+          (n.createBroadcastViewed = function (t, n, r) {
             o("WAWebBBBroadcastCreationLogs").createBroadcastViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.proMaxBidValidated = function (t, n, r) {
+          (n.proMaxBidValidated = function (t, n, r) {
             o("WAWebBBBroadcastCreationLogs").proMaxBidValidated(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.proCampaignBudgetValidated = function (t, n) {
+          (n.proCampaignBudgetValidated = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").proCampaignBudgetValidated(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.proSendButtonViewed = function (t, n) {
+          (n.proSendButtonViewed = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").proSendButtonViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.proSendClicked = function (t, n, r, a, i, l) {
+          (n.proSendClicked = function (t, n, r, a, i, l) {
             o("WAWebBBBroadcastCreationLogs").proSendClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -502,9 +661,9 @@ __d(
               l,
             );
           }),
-          (t.proSendResult = function (t, n, r, a, i, l, s, u, c, d, m) {
+          (n.proSendResult = function (t, n, r, a, i, l, s, u, c, d, m) {
             o("WAWebBBBroadcastCreationLogs").proSendResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -518,33 +677,33 @@ __d(
               m,
             );
           }),
-          (t.proOverLimitTriggered = function (t, n, r, a) {
+          (n.proOverLimitTriggered = function (t, n, r, a) {
             o("WAWebBBBroadcastCreationLogs").proOverLimitTriggered(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.proOverLimitNoticeViewed = function (t, n, r, a) {
+          (n.proOverLimitNoticeViewed = function (t, n, r, a) {
             o("WAWebBBBroadcastCreationLogs").proOverLimitNoticeViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.proOverLimitVerifyClicked = function (t, n, r) {
+          (n.proOverLimitVerifyClicked = function (t, n, r) {
             o("WAWebBBBroadcastCreationLogs").proOverLimitVerifyClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.sendBroadcastResult = function (
+          (n.sendBroadcastResult = function (
             t,
             n,
             r,
@@ -560,7 +719,7 @@ __d(
             _,
           ) {
             o("WAWebBBBroadcastCreationLogs").sendBroadcastResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -577,16 +736,16 @@ __d(
               _,
             );
           }),
-          (t.campaignCreationResult = function (t, n) {
+          (n.campaignCreationResult = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").campaignCreationResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.sendBroadcastDeliveryResult = function (t, n, r, a, i, l) {
+          (n.sendBroadcastDeliveryResult = function (t, n, r, a, i, l) {
             o("WAWebBBBroadcastCreationLogs").sendBroadcastDeliveryResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -595,75 +754,102 @@ __d(
               l,
             );
           }),
-          (t.sendBroadcastPostSendError = function (t, n) {
+          (n.sendBroadcastPostSendError = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").sendBroadcastPostSendError(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.sendCampaignAck = function (t) {
-            o("WAWebBBBroadcastCreationLogs").sendCampaignAck(this.$1, t);
+          (n.sendCampaignAck = function (t) {
+            o("WAWebBBBroadcastCreationLogs").sendCampaignAck(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createBroadcastChooseAudienceClicked = function (t, n) {
+          (n.createBroadcastChooseAudienceClicked = function (t, n) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).createBroadcastChooseAudienceClicked(this.$1, t, n);
+            ).createBroadcastChooseAudienceClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.createBroadcastAudienceMenuViewed = function (t, n, r, a) {
+          (n.createBroadcastAudienceMenuViewed = function (t, n, r, a) {
             (r === void 0 && (r = !1),
               o(
                 "WAWebBBBroadcastCreationLogs",
-              ).createBroadcastAudienceMenuViewed(this.$1, t, n, r, a));
+              ).createBroadcastAudienceMenuViewed(
+                this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+                t,
+                n,
+                r,
+                a,
+              ));
           }),
-          (t.createBroadcastAudienceMenuExistingAudiencesClicked = function (
+          (n.createBroadcastAudienceMenuExistingAudiencesClicked = function (
             t,
           ) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).createBroadcastAudienceMenuExistingAudiencesClicked(this.$1, t);
+            ).createBroadcastAudienceMenuExistingAudiencesClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createBroadcastBackClicked = function (t) {
+          (n.createBroadcastBackClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").createBroadcastBackClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.createBroadcastExitConfirmationDismissed = function (t) {
+          (n.createBroadcastExitConfirmationDismissed = function (t) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).createBroadcastExitConfirmationDismissed(this.$1, t);
+            ).createBroadcastExitConfirmationDismissed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createBroadcastExitConfirmationConfirmed = function (t) {
+          (n.createBroadcastExitConfirmationConfirmed = function (t) {
             o(
               "WAWebBBBroadcastCreationLogs",
-            ).createBroadcastExitConfirmationConfirmed(this.$1, t);
+            ).createBroadcastExitConfirmationConfirmed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.existingAudiencesModalViewed = function (t) {
+          (n.existingAudiencesModalViewed = function (t) {
             o("WAWebBBBroadcastCreationLogs").existingAudiencesModalViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.existingAudiencesModalSaved = function (t, n) {
+          (n.existingAudiencesModalSaved = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").existingAudiencesModalSaved(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.afterPartyViewed = function (t) {
-            o("WAWebBBBroadcastCreationLogs").afterPartyViewed(this.$1, t);
-          }),
-          (t.afterPartySendToMoreClicked = function () {
-            o("WAWebBBBroadcastCreationLogs").afterPartySendToMoreClicked(
-              this.$1,
+          (n.afterPartyViewed = function (t) {
+            o("WAWebBBBroadcastCreationLogs").afterPartyViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
             );
           }),
-          (t.afterPartyDismissed = function () {
-            o("WAWebBBBroadcastCreationLogs").afterPartyDismissed(this.$1);
+          (n.afterPartySendToMoreClicked = function () {
+            o("WAWebBBBroadcastCreationLogs").afterPartySendToMoreClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
           }),
-          (t.createBroadcastSendClicked = function (
+          (n.afterPartyDismissed = function () {
+            o("WAWebBBBroadcastCreationLogs").afterPartyDismissed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+            );
+          }),
+          (n.createBroadcastSendClicked = function (
             t,
             n,
             r,
@@ -676,7 +862,7 @@ __d(
             d,
           ) {
             o("WAWebBBBroadcastCreationLogs").createBroadcastSendClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -689,338 +875,425 @@ __d(
               d,
             );
           }),
-          (t.sendBroadcastButtonViewed = function (t, n) {
+          (n.sendBroadcastButtonViewed = function (t, n) {
             o("WAWebBBBroadcastCreationLogs").sendBroadcastButtonViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importAudienceViewed = function (t) {
-            o("WAWebBBContactImportLogs").importAudienceViewed(this.$1, t);
+          (n.importAudienceViewed = function (t) {
+            o("WAWebBBContactImportLogs").importAudienceViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.importAudienceClicked = function (t) {
-            o("WAWebBBContactImportLogs").importAudienceClicked(this.$1, t);
+          (n.importAudienceClicked = function (t) {
+            o("WAWebBBContactImportLogs").importAudienceClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.contactImportPromptViewed = function (t, n) {
+          (n.contactImportPromptViewed = function (t, n) {
             o("WAWebBBContactImportLogs").contactImportPromptViewed({
               entryPoint: n,
               extraAttributes: t,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             });
           }),
-          (t.templateSaveClicked = function (t) {
-            o("WAWebBBContactImportLogs").templateSaveClicked(this.$1, t);
+          (n.templateSaveClicked = function (t) {
+            o("WAWebBBContactImportLogs").templateSaveClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.contactImportCancelClicked = function (t, n) {
+          (n.contactImportCancelClicked = function (t, n) {
             o("WAWebBBContactImportLogs").contactImportCancelClicked({
               entryPoint: t,
               extraAttributes: n,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             });
           }),
-          (t.fileUploadClicked = function (t) {
-            o("WAWebBBContactImportLogs").fileUploadClicked(this.$1, t);
+          (n.fileUploadClicked = function (t) {
+            o("WAWebBBContactImportLogs").fileUploadClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.fileOpenClicked = function (t) {
-            o("WAWebBBContactImportLogs").fileOpenClicked(this.$1, t);
+          (n.fileOpenClicked = function (t) {
+            o("WAWebBBContactImportLogs").fileOpenClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.importAudienceProcessingStarted = function (t, n) {
+          (n.importAudienceProcessingStarted = function (t, n) {
             o("WAWebBBContactImportLogs").importAudienceProcessingStarted(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importAudienceProcessingResult = function (t, n) {
+          (n.importAudienceProcessingResult = function (t, n) {
             o("WAWebBBContactImportLogs").importAudienceProcessingResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importedContactWizardViewed = function (t, n) {
+          (n.importedContactWizardViewed = function (t, n) {
             o("WAWebBBContactImportLogs").importedContactWizardViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.contactDeleteClicked = function (t) {
-            o("WAWebBBContactImportLogs").contactDeleteClicked(this.$1, t);
+          (n.contactDeleteClicked = function (t) {
+            o("WAWebBBContactImportLogs").contactDeleteClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.errorContactDeleteClicked = function (t) {
-            o("WAWebBBContactImportLogs").errorContactDeleteClicked(this.$1, t);
+          (n.errorContactDeleteClicked = function (t) {
+            o("WAWebBBContactImportLogs").errorContactDeleteClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.allErrorContactsDeleteClicked = function (t) {
+          (n.allErrorContactsDeleteClicked = function (t) {
             o("WAWebBBContactImportLogs").allErrorContactsDeleteClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.errorContactEditClicked = function (t) {
-            o("WAWebBBContactImportLogs").errorContactEditClicked(this.$1, t);
+          (n.errorContactEditClicked = function (t) {
+            o("WAWebBBContactImportLogs").errorContactEditClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.importedContactListNameEntered = function (t) {
+          (n.importedContactListNameEntered = function (t) {
             o("WAWebBBContactImportLogs").importedContactListNameEntered(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.importedContactsSaveClicked = function (t, n) {
+          (n.importedContactsSaveClicked = function (t, n) {
             o("WAWebBBContactImportLogs").importedContactsSaveClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importedContactWizardCancelClicked = function (t, n) {
+          (n.importedContactWizardCancelClicked = function (t, n) {
             o("WAWebBBContactImportLogs").importedContactWizardCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.editContactViewed = function (t) {
-            o("WAWebBBContactImportLogs").editContactViewed(this.$1, t);
+          (n.editContactViewed = function (t) {
+            o("WAWebBBContactImportLogs").editContactViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.contactNameEntered = function (t) {
-            o("WAWebBBContactImportLogs").contactNameEntered(this.$1, t);
+          (n.contactNameEntered = function (t) {
+            o("WAWebBBContactImportLogs").contactNameEntered(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.phoneNumberEntered = function (t) {
-            o("WAWebBBContactImportLogs").phoneNumberEntered(this.$1, t);
+          (n.phoneNumberEntered = function (t) {
+            o("WAWebBBContactImportLogs").phoneNumberEntered(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.editContactConfirmClicked = function (t) {
-            o("WAWebBBContactImportLogs").editContactConfirmClicked(this.$1, t);
+          (n.editContactConfirmClicked = function (t) {
+            o("WAWebBBContactImportLogs").editContactConfirmClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.editContactCancelClicked = function (t) {
-            o("WAWebBBContactImportLogs").editContactCancelClicked(this.$1, t);
+          (n.editContactCancelClicked = function (t) {
+            o("WAWebBBContactImportLogs").editContactCancelClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.contactImportSuccessViewed = function (t, n) {
+          (n.contactImportSuccessViewed = function (t, n) {
             o("WAWebBBContactImportLogs").contactImportSuccessViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.contactImportSuccessCancelClicked = function (t) {
+          (n.contactImportSuccessCancelClicked = function (t) {
             o("WAWebBBContactImportLogs").contactImportSuccessCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.confirmDeleteAllErrorContactViewed = function (t) {
+          (n.confirmDeleteAllErrorContactViewed = function (t) {
             o("WAWebBBContactImportLogs").confirmDeleteAllErrorContactViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.deleteAllErrorContactsConfirmClicked = function (t) {
+          (n.deleteAllErrorContactsConfirmClicked = function (t) {
             o("WAWebBBContactImportLogs").deleteAllErrorContactsConfirmClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.deleteAllErrorContactsCancelClicked = function (t) {
+          (n.deleteAllErrorContactsCancelClicked = function (t) {
             o("WAWebBBContactImportLogs").deleteAllErrorContactsCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.reviewFileErrorsPromptViewed = function (t, n) {
+          (n.reviewFileErrorsPromptViewed = function (t, n) {
             o("WAWebBBContactImportLogs").reviewFileErrorsPromptViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.reviewFileErrorsPromptTemplateSaveClicked = function (t, n) {
+          (n.reviewFileErrorsPromptTemplateSaveClicked = function (t, n) {
             o(
               "WAWebBBContactImportLogs",
-            ).reviewFileErrorsPromptTemplateSaveClicked(this.$1, t, n);
+            ).reviewFileErrorsPromptTemplateSaveClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.reviewFileErrorsPromptCancelClicked = function (t, n) {
+          (n.reviewFileErrorsPromptCancelClicked = function (t, n) {
             o("WAWebBBContactImportLogs").reviewFileErrorsPromptCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.reviewFileErrorsPromptContinueClicked = function (t, n) {
+          (n.reviewFileErrorsPromptContinueClicked = function (t, n) {
             o("WAWebBBContactImportLogs").reviewFileErrorsPromptContinueClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.saveImportedContactViewed = function (t, n) {
+          (n.saveImportedContactViewed = function (t, n) {
             o("WAWebBBContactImportLogs").saveImportedContactViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.saveImportedContactClosed = function (t, n) {
+          (n.saveImportedContactClosed = function (t, n) {
             o("WAWebBBContactImportLogs").saveImportedContactClosed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.importAudienceSuccess = function (t, n, r, a) {
+          (n.importAudienceSuccess = function (t, n, r, a) {
             o("WAWebBBContactImportLogs").importAudienceSuccess(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.importAudienceError = function (t, n) {
-            o("WAWebBBContactImportLogs").importAudienceError(this.$1, t, n);
+          (n.importAudienceError = function (t, n) {
+            o("WAWebBBContactImportLogs").importAudienceError(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.audienceInfoButtonClicked = function (t, n, r) {
+          (n.audienceInfoButtonClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").audienceInfoButtonClicked({
               audienceId: r,
               entryPoint: t,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               surface: n,
             });
           }),
-          (t.starMessageButtonClicked = function (t, n, r, a) {
+          (n.starMessageButtonClicked = function (t, n, r, a) {
             o("WAWebBBInfoDrawerLogs").starMessageButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.broadcastInfoDrawerOpened = function (t, n, r) {
+          (n.broadcastInfoDrawerOpened = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").broadcastInfoDrawerOpened(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.broadcastInfoDrawerViewed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").broadcastInfoDrawerViewed(this.$1, t, n);
+          (n.broadcastInfoDrawerViewed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").broadcastInfoDrawerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.performanceExplainedClicked = function (t) {
-            o("WAWebBBInfoDrawerLogs").performanceExplainedClicked(this.$1, t);
+          (n.performanceExplainedClicked = function (t) {
+            o("WAWebBBInfoDrawerLogs").performanceExplainedClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.inThreadInsightMetricsChipClicked = function (t, n, r) {
+          (n.inThreadInsightMetricsChipClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").inThreadInsightMetricsChipClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.refreshInsightsClicked = function (t) {
-            o("WAWebBBInfoDrawerLogs").refreshInsightsClicked(this.$1, t);
+          (n.refreshInsightsClicked = function (t) {
+            o("WAWebBBInfoDrawerLogs").refreshInsightsClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.detailsPanelCloseClicked = function (t) {
-            o("WAWebBBInfoDrawerLogs").detailsPanelCloseClicked(this.$1, t);
+          (n.detailsPanelCloseClicked = function (t) {
+            o("WAWebBBInfoDrawerLogs").detailsPanelCloseClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.createBroadcastButtonClicked = function (t, n, r) {
+          (n.createBroadcastButtonClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").createBroadcastButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.createBroadcastButtonClickFailed = function (t, n, r, a) {
+          (n.createBroadcastButtonClickFailed = function (t, n, r, a) {
             o("WAWebBBInfoDrawerLogs").createBroadcastButtonClickFailed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
             );
           }),
-          (t.newBroadcastButtonClicked = function (t, n, r) {
+          (n.newBroadcastButtonClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").newBroadcastButtonClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.newBroadcastTileClicked = function (t, n, r) {
+          (n.newBroadcastTileClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").newBroadcastTileClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.openBroadcastThreadClicked = function (t, n, r) {
+          (n.openBroadcastThreadClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").openBroadcastThreadClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.audienceInfoDrawerViewed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").audienceInfoDrawerViewed(this.$1, t, n);
+          (n.audienceInfoDrawerViewed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").audienceInfoDrawerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.audienceInfoDrawerCloseClicked = function (t, n) {
+          (n.audienceInfoDrawerCloseClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").audienceInfoDrawerCloseClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.audienceInfoDrawerEditRecipientsClicked = function (t, n) {
+          (n.audienceInfoDrawerEditRecipientsClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").audienceInfoDrawerEditRecipientsClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.audienceInfoDrawerDeleteClicked = function (t, n) {
+          (n.audienceInfoDrawerDeleteClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").audienceInfoDrawerDeleteClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.labelChatClicked = function (t, n, r) {
-            o("WAWebBBInfoDrawerLogs").labelChatClicked(this.$1, t, n, r);
+          (n.labelChatClicked = function (t, n, r) {
+            o("WAWebBBInfoDrawerLogs").labelChatClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.labelChatSaved = function (t, n, r) {
-            o("WAWebBBInfoDrawerLogs").labelChatSaved(this.$1, t, n, r);
+          (n.labelChatSaved = function (t, n, r) {
+            o("WAWebBBInfoDrawerLogs").labelChatSaved(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.deleteAudienceClicked = function (t, n, r) {
-            o("WAWebBBInfoDrawerLogs").deleteAudienceClicked(this.$1, t, n, r);
+          (n.deleteAudienceClicked = function (t, n, r) {
+            o("WAWebBBInfoDrawerLogs").deleteAudienceClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.broadcastDeleteConfirmed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").broadcastDeleteConfirmed(this.$1, t, n);
+          (n.broadcastDeleteConfirmed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").broadcastDeleteConfirmed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.deleteAudienceDialogViewed = function (t, n) {
+          (n.deleteAudienceDialogViewed = function (t, n) {
             o("WAWebBBInfoDrawerLogs").deleteAudienceDialogViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.audienceDeleteConfirmed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").audienceDeleteConfirmed(this.$1, t, n);
+          (n.audienceDeleteConfirmed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").audienceDeleteConfirmed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.deleteAudienceCancelClicked = function (t, n) {
+          (n.deleteAudienceCancelClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").deleteAudienceCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.audienceDeleteResult = function (t, n, r, a, i) {
+          (n.audienceDeleteResult = function (t, n, r, a, i) {
             o("WAWebBBInfoDrawerLogs").audienceDeleteResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -1028,23 +1301,23 @@ __d(
               i,
             );
           }),
-          (t.deleteBroadcastDialogViewed = function (t, n) {
+          (n.deleteBroadcastDialogViewed = function (t, n) {
             o("WAWebBBInfoDrawerLogs").deleteBroadcastDialogViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.deleteBroadcastCancelClicked = function (t, n) {
+          (n.deleteBroadcastCancelClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").deleteBroadcastCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.broadcastDeleteResult = function (t, n, r, a, i, l) {
+          (n.broadcastDeleteResult = function (t, n, r, a, i, l) {
             o("WAWebBBInfoDrawerLogs").broadcastDeleteResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -1053,22 +1326,30 @@ __d(
               l,
             );
           }),
-          (t.stopBroadcastDialogViewed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").stopBroadcastDialogViewed(this.$1, t, n);
+          (n.stopBroadcastDialogViewed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").stopBroadcastDialogViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.broadcastStopConfirmed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").broadcastStopConfirmed(this.$1, t, n);
+          (n.broadcastStopConfirmed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").broadcastStopConfirmed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.stopBroadcastCancelClicked = function (t, n) {
+          (n.stopBroadcastCancelClicked = function (t, n) {
             o("WAWebBBInfoDrawerLogs").stopBroadcastCancelClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.broadcastStopResult = function (t, n, r, a, i, l) {
+          (n.broadcastStopResult = function (t, n, r, a, i, l) {
             o("WAWebBBInfoDrawerLogs").broadcastStopResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -1077,18 +1358,31 @@ __d(
               l,
             );
           }),
-          (t.renameBroadcastClicked = function (t) {
-            o("WAWebBBInfoDrawerLogs").renameBroadcastClicked(this.$1, t);
+          (n.renameBroadcastClicked = function (t) {
+            o("WAWebBBInfoDrawerLogs").renameBroadcastClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.renameBroadcastResult = function (t, n, r) {
-            o("WAWebBBInfoDrawerLogs").renameBroadcastResult(this.$1, t, n, r);
+          (n.renameBroadcastResult = function (t, n, r) {
+            o("WAWebBBInfoDrawerLogs").renameBroadcastResult(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.renameAudienceClicked = function (t, n, r) {
-            o("WAWebBBInfoDrawerLogs").renameAudienceClicked(this.$1, t, n, r);
+          (n.renameAudienceClicked = function (t, n, r) {
+            o("WAWebBBInfoDrawerLogs").renameAudienceClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.renameAudienceResult = function (t, n, r, a, i) {
+          (n.renameAudienceResult = function (t, n, r, a, i) {
             o("WAWebBBInfoDrawerLogs").renameAudienceResult(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
@@ -1096,134 +1390,60 @@ __d(
               i,
             );
           }),
-          (t.undoRenameBroadcastClicked = function (t) {
-            o("WAWebBBInfoDrawerLogs").undoRenameBroadcastClicked(this.$1, t);
+          (n.undoRenameBroadcastClicked = function (t) {
+            o("WAWebBBInfoDrawerLogs").undoRenameBroadcastClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.undoRenameAudienceClicked = function (t, n, r) {
+          (n.undoRenameAudienceClicked = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").undoRenameAudienceClicked(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.broadcastPreviewClicked = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").broadcastPreviewClicked(this.$1, t, n);
+          (n.broadcastPreviewClicked = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").broadcastPreviewClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.duplicateBroadcastClicked = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").duplicateBroadcastClicked(this.$1, t, n);
+          (n.duplicateBroadcastClicked = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").duplicateBroadcastClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.duplicateBroadcastTileViewed = function (t, n) {
+          (n.duplicateBroadcastTileViewed = function (t, n) {
             o("WAWebBBInfoDrawerLogs").duplicateBroadcastTileViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
             );
           }),
-          (t.deliveredToDrawerViewed = function (t, n) {
-            o("WAWebBBInfoDrawerLogs").deliveredToDrawerViewed(this.$1, t, n);
+          (n.deliveredToDrawerViewed = function (t, n) {
+            o("WAWebBBInfoDrawerLogs").deliveredToDrawerViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.deliveredToDrawerFetchFailed = function (t, n, r) {
+          (n.deliveredToDrawerFetchFailed = function (t, n, r) {
             o("WAWebBBInfoDrawerLogs").deliveredToDrawerFetchFailed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
             );
           }),
-          (t.genAISuggestionsShown = function (t, n, r) {
-            o("WAWebBBGenAILogs").genAISuggestionsShown(this.$1, t, n, r);
-          }),
-          (t.genAICardTapped = function (t) {
-            o("WAWebBBGenAILogs").genAICardTapped(this.$1, t);
-          }),
-          (t.genAIRefreshTapped = function (t) {
-            o("WAWebBBGenAILogs").genAIRefreshTapped(this.$1, t);
-          }),
-          (t.genAIErrorShown = function (t) {
-            o("WAWebBBGenAILogs").genAIErrorShown(this.$1, t);
-          }),
-          (t.genAIErrorRetryTapped = function (t) {
-            o("WAWebBBGenAILogs").genAIErrorRetryTapped(this.$1, t);
-          }),
-          (t.genAIDailyLimitHit = function (t) {
-            o("WAWebBBGenAILogs").genAIDailyLimitHit(this.$1, t);
-          }),
-          (t.genAIModalClosed = function (t, n, r) {
-            o("WAWebBBGenAILogs").genAIModalClosed(this.$1, t, n, r);
-          }),
-          (t.genAIAiTextUsed = function (t) {
-            o("WAWebBBGenAILogs").genAIAiTextUsed(this.$1, t);
-          }),
-          (t.genAIAiTextCleared = function () {
-            o("WAWebBBGenAILogs").genAIAiTextCleared(this.$1);
-          }),
-          (t.genAIChipTapped = function (t) {
-            o("WAWebBBGenAILogs").genAIChipTapped(this.$1, t);
-          }),
-          (t.genAIInsufficientWordCountShown = function () {
-            o("WAWebBBGenAILogs").genAIInsufficientWordCountShown(this.$1);
-          }),
-          (t.genAICreateModalDismissed = function () {
-            o("WAWebBBGenAILogs").genAICreateModalDismissed(this.$1);
-          }),
-          (t.genAICreateModalSubmitted = function (t) {
-            o("WAWebBBGenAILogs").genAICreateModalSubmitted(this.$1, t);
-          }),
-          (t.genAICreateModalViewed = function () {
-            o("WAWebBBGenAILogs").genAICreateModalViewed(this.$1);
-          }),
-          (t.genAICustomizeBack = function (t) {
-            o("WAWebBBGenAILogs").genAICustomizeBack(this.$1, t);
-          }),
-          (t.genAICustomizeOpened = function (t) {
-            o("WAWebBBGenAILogs").genAICustomizeOpened(this.$1, t);
-          }),
-          (t.genAICustomizeUseMessage = function (t, n, r) {
-            o("WAWebBBGenAILogs").genAICustomizeUseMessage({
-              cardIndex: n,
-              isOriginal: r,
-              log: this.$1,
-              refinementCount: t,
-            });
-          }),
-          (t.genAIRefinementLoading = function () {
-            o("WAWebBBGenAILogs").genAIRefinementLoading(this.$1);
-          }),
-          (t.genAIRefinementCompleted = function (t) {
-            o("WAWebBBGenAILogs").genAIRefinementCompleted(this.$1, t);
-          }),
-          (t.genAIRefinementFailed = function (t) {
-            o("WAWebBBGenAILogs").genAIRefinementFailed(this.$1, t);
-          }),
-          (t.genAIRefinementSubmitted = function (t, n, r) {
-            o("WAWebBBGenAILogs").genAIRefinementSubmitted(this.$1, t, n, r);
-          }),
-          (t.genAIEntryPointViewed = function () {
-            o("WAWebBBGenAILogs").genAIEntryPointViewed(this.$1);
-          }),
-          (t.genAIEntryPointClicked = function (t, n) {
-            o("WAWebBBGenAILogs").genAIEntryPointClicked(this.$1, t, n);
-          }),
-          (t.genAITooltipImpression = function () {
-            o("WAWebBBGenAILogs").genAITooltipImpression(this.$1);
-          }),
-          (t.genAINuxModalViewed = function () {
-            o("WAWebBBGenAILogs").genAINuxModalViewed(this.$1);
-          }),
-          (t.genAINuxAcceptClicked = function () {
-            o("WAWebBBGenAILogs").genAINuxAcceptClicked(this.$1);
-          }),
-          (t.genAINuxDismissClicked = function () {
-            o("WAWebBBGenAILogs").genAINuxDismissClicked(this.$1);
-          }),
-          (t.genAINuxLinkClicked = function (t) {
-            o("WAWebBBGenAILogs").genAINuxLinkClicked(this.$1, t);
-          }),
-          (t.tosNuxViewed = function (t, n, r) {
+          (n.tosNuxViewed = function (t, n, r) {
             var e, a;
             o("WAWebBBNuxLogs").tosNuxViewed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n != null
                 ? {
@@ -1238,20 +1458,25 @@ __d(
               r,
             );
           }),
-          (t.tosNuxQrViewed = function (t, n, r) {
-            o("WAWebBBNuxLogs").tosNuxQrViewed(this.$1, t, n, r);
+          (n.tosNuxQrViewed = function (t, n, r) {
+            o("WAWebBBNuxLogs").tosNuxQrViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.tosNuxAcceptClicked = function (t, n) {
+          (n.tosNuxAcceptClicked = function (t, n) {
             o("WAWebBBNuxLogs").tosNuxAcceptClicked({
               bbTier: n,
               entryPoint: t,
-              log: this.$1,
+              log: this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
             });
           }),
-          (t.tosNuxAcceptSuccess = function (t, n, r) {
+          (n.tosNuxAcceptSuccess = function (t, n, r) {
             var e, a;
             o("WAWebBBNuxLogs").tosNuxAcceptSuccess(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n != null
                 ? {
@@ -1266,10 +1491,10 @@ __d(
               r,
             );
           }),
-          (t.tosNuxAcceptFailed = function (t, n, r, a, i) {
+          (n.tosNuxAcceptFailed = function (t, n, r, a, i) {
             var e, l;
             o("WAWebBBNuxLogs").tosNuxAcceptFailed(
-              this.$1,
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r != null
@@ -1286,63 +1511,131 @@ __d(
               i,
             );
           }),
-          (t.tosNuxDismissClicked = function (t, n) {
-            o("WAWebBBNuxLogs").tosNuxDismissClicked(this.$1, t, n);
+          (n.tosNuxDismissClicked = function (t, n) {
+            o("WAWebBBNuxLogs").tosNuxDismissClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
           }),
-          (t.tosNuxLinkClicked = function (t, n, r) {
-            o("WAWebBBNuxLogs").tosNuxLinkClicked(this.$1, t, n, r);
+          (n.tosNuxLinkClicked = function (t, n, r) {
+            o("WAWebBBNuxLogs").tosNuxLinkClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+              r,
+            );
           }),
-          (t.paymentMethodChangeClicked = function (t) {
-            o("WAWebBBPaymentLogs").paymentMethodChangeClicked(this.$1, t);
-          }),
-          (t.paymentRequiredActionClicked = function (t) {
-            o("WAWebBBPaymentLogs").paymentRequiredActionClicked(this.$1, t);
-          }),
-          (t.billingWizardOpened = function (t, n) {
-            o("WAWebBBPaymentLogs").billingWizardOpened(this.$1, t, n);
-          }),
-          (t.billingWizardCompleted = function (t, n) {
-            o("WAWebBBPaymentLogs").billingWizardCompleted(this.$1, t, n);
-          }),
-          (t.addFundsWizardOpened = function (t) {
-            o("WAWebBBPaymentLogs").addFundsWizardOpened(this.$1, t);
-          }),
-          (t.billingInfoFetchFailed = function (t) {
-            o("WAWebBBPaymentLogs").billingInfoFetchFailed(this.$1, t);
-          }),
-          (t.businessInfoFetchFailed = function (t) {
-            o("WAWebBBPaymentLogs").businessInfoFetchFailed(this.$1, t);
-          }),
-          (t.emailOnboardingCheckFailed = function (t) {
-            o("WAWebBBPaymentLogs").emailOnboardingCheckFailed(this.$1, t);
-          }),
-          (t.checkoutFetchFailed = function (t, n) {
-            o("WAWebBBPaymentLogs").checkoutFetchFailed(this.$1, t, n);
-          }),
-          (t.quotaFetchFailed = function (t) {
-            o("WAWebBBPaymentLogs").quotaFetchFailed(this.$1, t);
-          }),
-          (t.billingSummaryFaqLinkClicked = function (t) {
-            o("WAWebBBPaymentLogs").billingSummaryFaqLinkClicked(this.$1, t);
-          }),
-          (t.billingSummaryTosLinkClicked = function (t) {
-            o("WAWebBBPaymentLogs").billingSummaryTosLinkClicked(this.$1, t);
-          }),
-          (t.billingSummaryPrivacyPolicyLinkClicked = function (t) {
-            o("WAWebBBPaymentLogs").billingSummaryPrivacyPolicyLinkClicked(
-              this.$1,
+          (n.paymentMethodChangeClicked = function (t) {
+            o("WAWebBBPaymentLogs").paymentMethodChangeClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
             );
           }),
-          (t.paymentMethodSectionViewed = function (t, n) {
-            o("WAWebBBPaymentLogs").paymentMethodSectionViewed(this.$1, t, n);
+          (n.paymentRequiredActionClicked = function (t) {
+            o("WAWebBBPaymentLogs").paymentRequiredActionClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
           }),
-          (t.billingWizardFailed = function (t, n) {
-            o("WAWebBBPaymentLogs").billingWizardFailed(this.$1, t, n);
+          (n.logCampaignIssue = function (t) {
+            for (
+              var e = arguments.length, n = new Array(e > 1 ? e - 1 : 0), r = 1;
+              r < e;
+              r++
+            )
+              n[r - 1] = arguments[r];
+            t.apply(
+              void 0,
+              [this.$WAWebBusinessBroadcastUserJourneyLogger$p_1].concat(n),
+            );
           }),
-          e
+          (n.billingWizardOpened = function (t, n) {
+            o("WAWebBBPaymentLogs").billingWizardOpened(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
+          }),
+          (n.billingWizardCompleted = function (t, n) {
+            o("WAWebBBPaymentLogs").billingWizardCompleted(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
+          }),
+          (n.addFundsWizardOpened = function (t) {
+            o("WAWebBBPaymentLogs").addFundsWizardOpened(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.billingInfoFetchFailed = function (t) {
+            o("WAWebBBPaymentLogs").billingInfoFetchFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.businessInfoFetchFailed = function (t) {
+            o("WAWebBBPaymentLogs").businessInfoFetchFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.emailOnboardingCheckFailed = function (t) {
+            o("WAWebBBPaymentLogs").emailOnboardingCheckFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.checkoutFetchFailed = function (t, n) {
+            o("WAWebBBPaymentLogs").checkoutFetchFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
+          }),
+          (n.quotaFetchFailed = function (t) {
+            o("WAWebBBPaymentLogs").quotaFetchFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.billingSummaryFaqLinkClicked = function (t) {
+            o("WAWebBBPaymentLogs").billingSummaryFaqLinkClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.billingSummaryTosLinkClicked = function (t) {
+            o("WAWebBBPaymentLogs").billingSummaryTosLinkClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.billingSummaryPrivacyPolicyLinkClicked = function (t) {
+            o("WAWebBBPaymentLogs").billingSummaryPrivacyPolicyLinkClicked(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+            );
+          }),
+          (n.paymentMethodSectionViewed = function (t, n) {
+            o("WAWebBBPaymentLogs").paymentMethodSectionViewed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
+          }),
+          (n.billingWizardFailed = function (t, n) {
+            o("WAWebBBPaymentLogs").billingWizardFailed(
+              this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
+              t,
+              n,
+            );
+          }),
+          t
         );
-      })(),
+      })(r("WAWebBBGenAIJourneyLogger")),
       s = new e();
     l.BusinessBroadcastUserJourneyLogger = s;
   },

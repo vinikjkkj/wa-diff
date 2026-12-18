@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebAudienceExpressionTypes",
+    "WAWebBroadcastSenderKeyRetriedDevices",
     "WAWebModelStorageUtils",
     "WAWebWidFactory",
   ],
@@ -33,47 +34,64 @@ __d(
       await o("WAWebModelStorageUtils")
         .getStorage()
         .lock(
-          ["broadcast-metadata"],
+          ["broadcast-metadata", "user-prefs"],
           async function (e) {
             var n = e[0],
-              r = await n.all(),
-              a = r.filter(function (e) {
-                var n;
+              r = e[1],
+              a = await n.all(),
+              i = await o(
+                "WAWebBroadcastSenderKeyRetriedDevices",
+              ).readRetriedDevices(r),
+              l = a.filter(function (e) {
+                var n, r;
                 if (e.senderKeyRotate) return !1;
-                var r = (n = e.senderKeyDevices) != null ? n : [];
-                return r.some(function (e) {
+                var o = [].concat(
+                  (n = e.senderKeyDevices) != null ? n : [],
+                  (r = i[e.id]) != null ? r : [],
+                );
+                return o.some(function (e) {
                   return u(e, t);
                 });
               });
-            a.length !== 0 &&
-              (o("WALogger").LOG(
+            if (l.length !== 0) {
+              o("WALogger").LOG(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[broadcast:senderkey] markBroadcastSenderKeyRotateForUser: marking ",
                     " broadcast lists for rotation due to identity change of ",
                     "",
                   ])),
-                a.length,
+                l.length,
                 t.toString(),
-              ),
-              await n.bulkCreateOrReplace(
-                a.map(function (e) {
-                  var t;
-                  return {
-                    id: e.id,
-                    audienceExpression:
-                      (t = e.audienceExpression) != null
-                        ? t
-                        : o("WAWebAudienceExpressionTypes")
-                            .DEFAULT_AUDIENCE_EXPRESSION,
-                    customAudienceFbid: e.customAudienceFbid,
-                    recipients: e.recipients,
-                    labels: e.labels,
-                    senderKeyDevices: [],
-                    senderKeyRotate: !0,
-                  };
-                }),
-              ));
+              );
+              var c = l.reduce(function (e, t) {
+                return o(
+                  "WAWebBroadcastSenderKeyRetriedDevices",
+                ).withListRetriedDevices(e, t.id, []);
+              }, i);
+              (Object.keys(c).length !== Object.keys(i).length &&
+                (await o(
+                  "WAWebBroadcastSenderKeyRetriedDevices",
+                ).writeRetriedDevices(r, c)),
+                await n.bulkCreateOrReplace(
+                  l.map(function (e) {
+                    var t;
+                    return {
+                      id: e.id,
+                      audienceExpression:
+                        (t = e.audienceExpression) != null
+                          ? t
+                          : o("WAWebAudienceExpressionTypes")
+                              .DEFAULT_AUDIENCE_EXPRESSION,
+                      customAudienceFbid: e.customAudienceFbid,
+                      recipients: e.recipients,
+                      labels: e.labels,
+                      senderKeyDevices: [],
+                      senderKeyRotate: !0,
+                    };
+                  }),
+                ));
+            }
           },
           "markBroadcastSenderKeyRotateForUser",
         );

@@ -13,7 +13,7 @@ __d(
       var a = t.mediaMetadata,
         i = t.pendingBroadcastMessageId;
       if (n != null) {
-        var l = c(
+        var l = m(
           n.map(function (e) {
             return e.toString();
           }),
@@ -41,27 +41,64 @@ __d(
       );
     }
     async function u(t) {
-      var n;
-      if (t == null) return { type: "unavailable" };
-      var a = await o("WAWebSchemaPendingBusinessBroadcastMessage")
-        .getPendingBusinessBroadcastMessageTable()
-        .get(t);
-      if (a == null) return { type: "unavailable" };
-      if (!t.startsWith(e)) return { type: "legacy" };
-      var i = r("tryParseJSONMixed")(a.mediaMetadata);
-      if (i == null || typeof i != "object" || !("recipientSnapshotV1" in i))
+      if (t == null) return null;
+      var n = t.startsWith(e),
+        r = await o("WAWebSchemaPendingBusinessBroadcastMessage")
+          .getPendingBusinessBroadcastMessageTable()
+          .get(t);
+      return r == null
+        ? n
+          ? { type: "unavailable" }
+          : null
+        : r.pendingBroadcastMessageId !== t
+          ? { type: "unavailable" }
+          : d(r, n);
+    }
+    async function c(e) {
+      var t = await u(e);
+      return t == null || t.type === "unavailable"
+        ? { type: "unavailable" }
+        : t.type === "legacy"
+          ? { type: "legacy" }
+          : { recipients: t.recipients, type: "snapshot" };
+    }
+    function d(e, t) {
+      var n,
+        a =
+          e.mediaMetadata == null
+            ? {}
+            : r("tryParseJSONMixed")(e.mediaMetadata);
+      if (a == null || typeof a != "object" || Array.isArray(a))
         return { type: "unavailable" };
-      var l =
-        (n = c(i.recipientSnapshotV1)) == null
+      var i = Object.keys(a),
+        l = i.filter(function (e) {
+          return e.startsWith("recipientSnapshot");
+        });
+      if (!t)
+        return l.length === 0 &&
+          !i.some(function (e) {
+            return e.startsWith("coreListOrigin");
+          })
+          ? { row: e, type: "legacy" }
+          : { type: "unavailable" };
+      if (
+        l.length !== 1 ||
+        l[0] !== "recipientSnapshotV1" ||
+        !("recipientSnapshotV1" in a) ||
+        JSON.stringify(a) !== e.mediaMetadata
+      )
+        return { type: "unavailable" };
+      var s =
+        (n = m(a.recipientSnapshotV1)) == null
           ? void 0
           : n.map(function (e) {
               return o("WAWebWidFactory").createUserLidOrThrow(e);
             });
-      return l == null
+      return s == null
         ? { type: "unavailable" }
-        : { recipients: l, type: "snapshot" };
+        : { recipients: s, row: e, type: "snapshot" };
     }
-    function c(e) {
+    function m(e) {
       if (!Array.isArray(e) || e.length === 0) return null;
       var t = new Set();
       for (var n of e) {
@@ -72,7 +109,8 @@ __d(
       return Array.from(t);
     }
     ((l.persistPendingCampaignMessage = s),
-      (l.readPendingCampaignRecipients = u));
+      (l.readPendingDispatchMessage = u),
+      (l.readPendingCampaignRecipients = c));
   },
   98,
 );

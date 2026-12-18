@@ -2048,6 +2048,7 @@ __d(
       MAIBA_COPILOT_ENTRY_POINT_PROMPT_LAUNCHED:
         "maiba_copilot_entry_point_prompt_launched",
       MAIBA_COPILOT_APPLY_DISMISSED: "maiba_copilot_apply_dismissed",
+      MAIBA_COPILOT_ENTRY_VISIBLE: "maiba_copilot_entry_visible",
       PROACTIVE_RESULTS_DELIVERY_SCHEDULED:
         "proactive_results_delivery_scheduled",
       PROACTIVE_RESULTS_DELIVERY_SKIPPED_NOT_OPTED_IN:

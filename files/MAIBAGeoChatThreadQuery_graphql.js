@@ -30,44 +30,51 @@ __d(
           name: "entry_point",
           storageKey: null,
         },
-        a = [{ kind: "Literal", name: "last", value: 1 }],
-        i = {
+        a = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "is_recommendation_thread",
+          storageKey: null,
+        },
+        i = [{ kind: "Literal", name: "last", value: 1 }],
+        l = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "role",
           storageKey: null,
         },
-        l = {
+        s = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "streaming_state",
           storageKey: null,
         },
-        s = {
+        u = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        u = {
+        c = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "__typename",
           storageKey: null,
         },
-        c = {
+        d = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "prompt",
           storageKey: null,
         },
-        d = [{ kind: "Literal", name: "first", value: 100 }],
-        m = {
+        m = [{ kind: "Literal", name: "first", value: 100 }],
+        p = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -91,9 +98,10 @@ __d(
               selections: [
                 r,
                 o,
+                a,
                 {
                   alias: "last_message",
-                  args: a,
+                  args: i,
                   concreteType: "MAIBAConversationThreadMessagesConnection",
                   kind: "LinkedField",
                   name: "messages",
@@ -114,7 +122,7 @@ __d(
                           kind: "LinkedField",
                           name: "node",
                           plural: !1,
-                          selections: [i, l],
+                          selections: [l, s],
                           storageKey: null,
                         },
                       ],
@@ -151,9 +159,10 @@ __d(
               selections: [
                 r,
                 o,
+                a,
                 {
                   alias: "last_message",
-                  args: a,
+                  args: i,
                   concreteType: "MAIBAConversationThreadMessagesConnection",
                   kind: "LinkedField",
                   name: "messages",
@@ -174,7 +183,7 @@ __d(
                           kind: "LinkedField",
                           name: "node",
                           plural: !1,
-                          selections: [i, l, s],
+                          selections: [l, s, u],
                           storageKey: null,
                         },
                       ],
@@ -227,8 +236,8 @@ __d(
                       name: "task",
                       plural: !1,
                       selections: [
+                        c,
                         u,
-                        s,
                         {
                           alias: null,
                           args: null,
@@ -243,7 +252,7 @@ __d(
                           name: "name",
                           storageKey: null,
                         },
-                        c,
+                        d,
                         {
                           alias: null,
                           args: null,
@@ -254,7 +263,7 @@ __d(
                       ],
                       storageKey: null,
                     },
-                    s,
+                    u,
                     {
                       alias: null,
                       args: null,
@@ -327,7 +336,7 @@ __d(
                 },
                 {
                   alias: null,
-                  args: d,
+                  args: m,
                   concreteType: "MAIBAConversationThreadMessagesConnection",
                   kind: "LinkedField",
                   name: "messages",
@@ -349,9 +358,9 @@ __d(
                           name: "node",
                           plural: !1,
                           selections: [
-                            s,
-                            i,
+                            u,
                             l,
+                            s,
                             {
                               alias: null,
                               args: null,
@@ -440,7 +449,7 @@ __d(
                               ],
                               storageKey: null,
                             },
-                            c,
+                            d,
                             {
                               alias: null,
                               args: null,
@@ -541,7 +550,7 @@ __d(
                               name: "user_media_attachments",
                               plural: !0,
                               selections: [
-                                u,
+                                c,
                                 {
                                   alias: null,
                                   args: null,
@@ -616,7 +625,7 @@ __d(
                               name: "selected_assets",
                               plural: !0,
                               selections: [
-                                u,
+                                c,
                                 {
                                   alias: null,
                                   args: null,
@@ -649,7 +658,7 @@ __d(
                               name: "responses",
                               plural: !0,
                               selections: [
-                                s,
+                                u,
                                 {
                                   alias: null,
                                   args: null,
@@ -695,10 +704,10 @@ __d(
                                           name: "data",
                                           plural: !1,
                                           selections: [
-                                            u,
+                                            c,
                                             {
                                               kind: "InlineFragment",
-                                              selections: [m],
+                                              selections: [p],
                                               type: "MAIBATextEntityDataInlineBlock",
                                               abstractKey: null,
                                             },
@@ -719,7 +728,7 @@ __d(
                                           name: "data",
                                           plural: !1,
                                           selections: [
-                                            u,
+                                            c,
                                             {
                                               kind: "InlineFragment",
                                               selections: [
@@ -908,11 +917,11 @@ __d(
                                           name: "data",
                                           plural: !1,
                                           selections: [
-                                            u,
+                                            c,
                                             {
                                               kind: "InlineFragment",
                                               selections: [
-                                                m,
+                                                p,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -953,7 +962,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "content_components",
                                   plural: !0,
-                                  selections: [u],
+                                  selections: [c],
                                   storageKey:
                                     'content_components(supported:"1rXldG")',
                                 },
@@ -971,7 +980,7 @@ __d(
                                   name: "content_components",
                                   plural: !0,
                                   selections: [
-                                    u,
+                                    c,
                                     {
                                       kind: "InlineFragment",
                                       selections: [
@@ -2500,7 +2509,7 @@ __d(
                                 },
                               ],
                             },
-                            u,
+                            c,
                           ],
                           storageKey: null,
                         },
@@ -2544,14 +2553,14 @@ __d(
                 },
                 {
                   alias: null,
-                  args: d,
+                  args: m,
                   filters: null,
                   handle: "connection",
                   key: "MAIBAGeoPlatformMessageList_messages",
                   kind: "LinkedHandle",
                   name: "messages",
                 },
-                s,
+                u,
               ],
               storageKey: null,
             },

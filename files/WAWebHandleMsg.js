@@ -377,6 +377,7 @@ __d(
               {
                 awaitMessageWrites: Q === "one_queue",
                 deferCheckpointUntilMessageStaged: M,
+                msgKey: w,
               },
             );
             return (

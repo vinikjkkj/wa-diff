@@ -10,12 +10,12 @@ __d(
     function e() {
       return r("WAWebPonyfillsCryptoRandomUUID")();
     }
-    function s(e, t, n) {
+    function s(e, t, n, r) {
       d(
         n,
         e + "_started",
         o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.VIEW,
-        { flow_id: t },
+        babelHelpers.extends({}, r, { flow_id: t }),
       );
     }
     function u(e, t, n, r, a) {

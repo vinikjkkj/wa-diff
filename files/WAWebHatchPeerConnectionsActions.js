@@ -76,58 +76,70 @@ __d(
         canConfirm: !1,
         canInvite: !1,
       };
-    async function X() {
-      return Ze("read-status", async function (e) {
-        var t = await e.request(
-          "GET",
-          o("WAWebHatchVmTransport").JarvisPaths.PEERS_STATUS,
-          { responseShape: "flat-or-envelope" },
-        );
-        return t.kind === "Ok"
-          ? {
-              kind: "ok",
-              value: o(
-                "WAWebHatchPeerConnectionsDecoder",
-              ).decodeHatchPeerStatus(t.value),
-            }
-          : et(t)
-            ? { kind: "ok", value: Q }
-            : at("read-status", t);
-      });
+    async function X(e) {
+      return (
+        e === void 0 &&
+          (e = function () {
+            return !0;
+          }),
+        Ze("read-status", async function (t) {
+          if (!e()) return { kind: "failed" };
+          var n = await t.request(
+            "GET",
+            o("WAWebHatchVmTransport").JarvisPaths.PEERS_STATUS,
+            { responseShape: "flat-or-envelope" },
+          );
+          return n.kind === "Ok"
+            ? {
+                kind: "ok",
+                value: o(
+                  "WAWebHatchPeerConnectionsDecoder",
+                ).decodeHatchPeerStatus(n.value),
+              }
+            : et(n)
+              ? { kind: "ok", value: Q }
+              : at("read-status", n);
+        })
+      );
     }
     var Y = new Map(),
       J = null;
-    async function Z() {
-      var e = await Ze("read-connections", function (e) {
-        return ee(e, null, 0, []);
+    async function Z(e) {
+      e === void 0 &&
+        (e = function () {
+          return !0;
+        });
+      var t = await Ze("read-connections", function (t) {
+        return ee(t, e, null, 0, []);
       });
-      return e.kind === "ok"
+      return t.kind === "ok"
         ? {
             kind: "ok",
-            value: e.value.filter(function (e) {
+            value: t.value.filter(function (e) {
               return e.museAgentChatEntry == null;
             }),
           }
-        : e;
+        : t;
     }
-    async function ee(t, n, r, a) {
-      var i = await t.request(
+    async function ee(t, n, r, a, i) {
+      if (!n()) return { kind: "failed" };
+      var l = await t.request(
         "GET",
-        o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTIONS(f, n),
+        o("WAWebHatchVmTransport").JarvisPaths.PEERS_CONNECTIONS(f, r),
         { responseShape: "flat-or-envelope" },
       );
-      if (i.kind !== "Ok") return at("read-connections", i);
-      var l = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerConnections(
-        i.value,
+      if (l.kind !== "Ok") return at("read-connections", l);
+      var s = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerConnections(
+        l.value,
       );
-      if (l == null) return it("read-connections", "malformed");
-      var s = [].concat(a, l),
-        u = o(
+      if (s == null) return it("read-connections", "malformed");
+      var u = [].concat(i, s),
+        c = o(
           "WAWebHatchPeerConnectionsDecoder",
-        ).decodeHatchPeerConnectionsCursor(i.value);
-      return u == null
-        ? { kind: "ok", value: s }
-        : u === n || r + 1 >= g
+        ).decodeHatchPeerConnectionsCursor(l.value);
+      return c == null
+        ? { kind: "ok", value: u }
+        : c === r || a + 1 >= g
           ? (o("WALogger")
               .WARN(
                 e ||
@@ -136,12 +148,12 @@ __d(
                     " count=",
                     "",
                   ])),
-                u === n ? "cursor_repeat" : "page_cap",
-                s.length,
+                c === r ? "cursor_repeat" : "page_cap",
+                u.length,
               )
               .sendLogs("hatch-peer-connections-truncated"),
-            { kind: "ok", value: s })
-          : ee(t, u, r + 1, s);
+            { kind: "ok", value: u })
+          : ee(t, n, c, a + 1, u);
     }
     async function te(e) {
       return Ze("read-connection", async function (t) {
@@ -159,50 +171,57 @@ __d(
           : it("read-connection", "malformed");
       });
     }
-    async function ne(e) {
-      var t = await Ze("read-pending", async function (t) {
-        var n = await Promise.all([
-            ke(t, "read-pending-contacts", oe),
-            e ? re(t) : null,
+    async function ne(e, t) {
+      t === void 0 &&
+        (t = function () {
+          return !0;
+        });
+      var n = await Ze("read-pending", async function (n) {
+        var r = await Promise.all([
+            ke(n, "read-pending-contacts", oe, null, t),
+            e ? re(n, t) : null,
           ]),
-          r = n[0],
-          o = n[1],
-          a = new Set(
-            r.items.flatMap(function (e) {
+          o = r[0],
+          a = r[1],
+          i = new Set(
+            o.items.flatMap(function (e) {
               return e.knownMuseIds;
             }),
           ),
-          i = r.failed
+          l = o.failed
             ? { kind: "failed" }
             : {
                 kind: "ok",
-                value: r.items.flatMap(function (e) {
+                value: o.items.flatMap(function (e) {
                   return e.confirmations;
                 }),
               };
-        return o == null
+        return a == null
           ? {
               kind: "ok",
-              value: { confirmations: i, requests: { kind: "ok", value: _ } },
+              value: { confirmations: l, requests: { kind: "ok", value: _ } },
             }
           : {
               kind: "ok",
               value: {
-                confirmations: i,
+                confirmations: l,
                 requests:
-                  o.kind === "ok" ? { kind: "ok", value: Se(o.value, a) } : o,
+                  a.kind === "ok" ? { kind: "ok", value: Se(a.value, i) } : a,
               },
             };
       });
-      return t.kind === "ok"
-        ? t.value
+      return n.kind === "ok"
+        ? n.value
         : { confirmations: { kind: "failed" }, requests: { kind: "failed" } };
     }
-    async function re(e) {
-      var t = await Ke(e);
-      return t != null && t.count === t.items.length
-        ? { kind: "ok", value: t }
-        : Qe(e);
+    async function re(e, t) {
+      if (!t()) return { kind: "failed" };
+      var n = await Ke(e);
+      return n != null && n.count === n.items.length
+        ? { kind: "ok", value: n }
+        : t()
+          ? Qe(e)
+          : { kind: "failed" };
     }
     function oe(e) {
       var t = o("WAWebHatchPeerConnectionsDecoder").decodeHatchPeerKnownMuseIds(
@@ -1318,7 +1337,8 @@ __d(
       (l.removeHatchPeerConnectionRule = qe),
       (l.readHatchPeerImageUrl = Ue),
       (l.createHatchPeerJpegObjectUrl = Ve),
-      (l.readHatchPeerConnectIntroImageUrl = He));
+      (l.readHatchPeerConnectIntroImageUrl = He),
+      (l.isUnavailableRefusal = et));
   },
   98,
 );

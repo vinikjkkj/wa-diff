@@ -18,23 +18,31 @@ __d(
     function c(t, n) {
       return s._(/*BTDS*/ "", [s._param("from", e(t)), s._param("to", e(n))]);
     }
-    function d(t, n) {
-      var r,
-        o =
+    function d(t, n, r) {
+      var o, a, i;
+      r === void 0 && (r = null);
+      var l =
           (n == null ? void 0 : n.status) === "ok" && n.field === "start_date"
             ? n
-            : null;
+            : null,
+        u = (o = r) == null ? void 0 : o.receipt,
+        c =
+          ((a = r) == null ? void 0 : a.action) === "apply" &&
+          (u == null ? void 0 : u.status) !== "refused" &&
+          (u == null ? void 0 : u.field) === "start_date"
+            ? u.from
+            : t.from;
       return {
         apply: s._(/*BTDS*/ "", [
-          s._param("to", e((r = o == null ? void 0 : o.to) != null ? r : t.to)),
+          s._param("to", e((i = l == null ? void 0 : l.to) != null ? i : t.to)),
         ]),
         concerns: [],
         note:
-          o == null || o.to === o.requested
+          l == null || l.to === l.requested
             ? null
-            : s._(/*BTDS*/ "", [s._param("to", e(o.to))]),
+            : s._(/*BTDS*/ "", [s._param("to", e(l.to))]),
         resultNote: null,
-        undo: s._(/*BTDS*/ "", [s._param("from", e(t.from))]),
+        undo: s._(/*BTDS*/ "", [s._param("from", e(c))]),
       };
     }
     function m(e, t) {

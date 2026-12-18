@@ -4,6 +4,7 @@ __d(
     "WAWebHatchJarvisIdeaCardData",
     "WAWebHatchJarvisMuseFileLink",
     "WAWebHatchJarvisOpenInMuse",
+    "WAWebHatchJarvisWidgets",
     "WAWebHatchShoppingMessageMeta",
   ],
   function (t, n, r, o, a, i, l) {
@@ -51,21 +52,29 @@ __d(
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.type === "list" &&
+          "list" in e
+        ) {
+          var i = e.list;
+          return o("WAWebHatchJarvisWidgets").hatchJarvisSoleFlight(i) != null;
+        }
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "file" &&
           "embedUrl" in e &&
           "file" in e &&
           "fileExtension" in e
         ) {
-          var i = e.embedUrl,
-            l = e.file,
-            s = e.fileExtension;
+          var l = e.embedUrl,
+            s = e.file,
+            u = e.fileExtension;
           return (
             t === 1 &&
             n &&
             o("WAWebHatchJarvisOpenInMuse").getHatchJarvisOpenInMuseUrl(
-              l,
               s,
-              o("WAWebHatchJarvisMuseFileLink").getHatchMuseFileUrl(i),
+              u,
+              o("WAWebHatchJarvisMuseFileLink").getHatchMuseFileUrl(l),
             ) != null
           );
         }

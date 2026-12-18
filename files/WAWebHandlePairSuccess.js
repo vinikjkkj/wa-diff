@@ -37,6 +37,7 @@ __d(
     "WAWebMdSessionIdCache",
     "WAWebMobilePlatforms",
     "WAWebODS",
+    "WAWebPairingPlatformPolicy",
     "WAWebPairingType",
     "WAWebProtobufSyncAction.pb",
     "WAWebProtobufsAdv.pb",
@@ -77,20 +78,21 @@ __d(
       p,
       _,
       f,
-      g = r("JSResourceForInteraction")(
+      g,
+      h = r("JSResourceForInteraction")(
         "WAWebReconcileBotSupportFields",
       ).__setRef("WAWebHandlePairSuccess"),
-      h = !1;
-    async function y(t) {
+      y = !1;
+    async function C(t) {
       if (
         (r("gkx")("26256") &&
           (r("WAWebLocalStorage") == null ||
             r("WAWebLocalStorage").removeItem(
               o("WAWebE2ETestPairingConstants").PAIRING_ATTEMPT_ONGOING_KEY,
             )),
-        !(h || o("WAWebUserPrefsMultiDevice").isRegistered()))
+        !(y || o("WAWebUserPrefsMultiDevice").isRegistered()))
       ) {
-        h = !0;
+        y = !0;
         var a = o("WATimeUtils").unixTimeWithoutClockSkewCorrection(),
           i = null;
         try {
@@ -106,14 +108,14 @@ __d(
                   ])),
               )
               .catching(l),
-            (h = !1),
+            (y = !1),
             Promise.reject(l)
           );
         }
-        var c = i,
-          d = c.makeSetRegResponseClientResponse,
-          m = c.makeSetRegResponseError,
-          p = c.parsedRequest;
+        var d = i,
+          m = d.makeSetRegResponseClientResponse,
+          p = d.makeSetRegResponseError,
+          _ = d.parsedRequest;
         try {
           (o("WAWebCompanionRegUtils").resetCompanionReg(),
             await o("WAWebUserPrefsMultiDevice").setPairingTimestamp(a),
@@ -131,154 +133,175 @@ __d(
                 o(
                   "WAWebQrDeviceLinkingQpl",
                 ).companionDeviceLinkingScreenQpl.pairStarted());
-          var _ = p.pairSuccessClientProps,
-            f = p.pairSuccessDeviceIdentityElementValue,
-            g = p.pairSuccessDeviceJid,
-            y = p.pairSuccessDeviceLid,
-            v = p.pairSuccessEncryptionMetadata,
-            L = p.pairSuccessPlatformName;
+          var f = _.pairSuccessClientProps,
+            g = _.pairSuccessDeviceIdentityElementValue,
+            h = _.pairSuccessDeviceJid,
+            C = _.pairSuccessDeviceLid,
+            S = _.pairSuccessEncryptionMetadata,
+            E = _.pairSuccessPlatformName;
+          if (!o("WAWebPairingPlatformPolicy").isPrimaryPlatformAllowed(E))
+            return (
+              o("WALogger").LOG(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "pair-success: primary platform ",
+                    " can't link on this host",
+                  ])),
+                E,
+              ),
+              o("WAWebCoreActionsODS").logPairError(),
+              o("WAWebCoreActionsODS").logSessionForcedLogout(),
+              o("WAWebCompanionRegUtils").logoutAfterPairingHostMismatch(),
+              (y = !1),
+              o(
+                "WAWebQrDeviceLinkingQpl",
+              ).companionDeviceLinkingScreenQpl.pairFailed({
+                reason: "pairing_host_mismatch",
+              }),
+              p()
+            );
           ((o("WAWebConnModel").Conn.blockStoreAdds = !1),
-            (o("WAWebConnModel").Conn.platform = L),
-            await o("WAWebMobilePlatforms").setMobilePlatform(L));
-          var E = o("WAWebJidToWid").deviceJidToDeviceWid(y),
-            k;
-          (g == null && o("WAWebWorkAccount").isWorkAccount()
-            ? (k = E)
-            : ((k = o("WAWebJidToWid").deviceJidToDeviceWid(
+            (o("WAWebConnModel").Conn.platform = E),
+            await o("WAWebMobilePlatforms").setMobilePlatform(E));
+          var k = o("WAWebJidToWid").deviceJidToDeviceWid(C),
+            I;
+          (h == null && o("WAWebWorkAccount").isWorkAccount()
+            ? (I = k)
+            : ((I = o("WAWebJidToWid").deviceJidToDeviceWid(
                 r("nullthrows")(
-                  g,
+                  h,
                   "pair-success has no PN device JID and platform " +
-                    L +
+                    E +
                     " is not supported",
                 ),
               )),
-              o("WAWebUserPrefsMeUser").setMePn(k)),
-            o("WAWebUserPrefsMeUser").setMeLid(E),
+              o("WAWebUserPrefsMeUser").setMePn(I)),
+            o("WAWebUserPrefsMeUser").setMeLid(k),
             o("WAWebBackendWorkerInitState").resolveJidsReady());
-          var I = null;
-          (_ && (I = await C(_)),
+          var T = null;
+          (f && (T = await b(f)),
             o(
               "WAWebQrDeviceLinkingQpl",
             ).companionDeviceLinkingScreenQpl.clientPropsDone());
-          var T = o("decodeProtobuf").decodeProtobuf(
+          var D = o("decodeProtobuf").decodeProtobuf(
               o("WAWebProtobufsAdv.pb").ADVSignedDeviceIdentityHMACSpec,
-              f,
+              g,
             ),
-            D = T.details,
-            x = T.hmac;
-          (D != null && x != null) || s(0, 56299);
-          var $ = new (o("WABinary").Binary)(D).readByteArrayView();
+            x = D.details,
+            $ = D.hmac;
+          (x != null && $ != null) || s(0, 56299);
+          var P = new (o("WABinary").Binary)(x).readByteArrayView();
           o("WAWebBizCoexGatingUtils").smbHostedPrimaryPairingAllowed() &&
-            T.accountType ===
+            D.accountType ===
               o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED &&
             (await o("WAWebUserPrefsMultiDevice").setIsHostedMeAccount(),
-            ($ = o("WABinary")
+            (P = o("WABinary")
               .Binary.build(
                 o("WAWebAdvSignatureConstants")
                   .ADV_HOSTED_PREFIX_DEVICE_IDENTITY_ACCOUNT_SIGNATURE,
-                r("nullthrows")(D),
+                r("nullthrows")(x),
               )
               .readByteArrayView()));
-          var P = await o("WAWebAdvSignatureApi").getADVSecretKey(),
-            N = await o("WACryptoHmac").hmacSha256(P, $),
-            M = o("WABase64").encodeB64(N),
-            w = o("WABase64").encodeB64(x);
-          if (M !== w)
+          var N = await o("WAWebAdvSignatureApi").getADVSecretKey(),
+            M = await o("WACryptoHmac").hmacSha256(N, P),
+            w = o("WABase64").encodeB64(M),
+            A = o("WABase64").encodeB64($);
+          if (w !== A)
             return (
               o("WAWebCoreActionsODS").logPairError(),
               o("WAWebCoreActionsODS").logSessionForcedLogout(),
               o("WAWebCompanionRegUtils").logoutAfterValidationFail(),
-              (h = !1),
+              (y = !1),
               o(
                 "WAWebQrDeviceLinkingQpl",
               ).companionDeviceLinkingScreenQpl.pairFailed({
                 reason: "hmac_mismatch",
               }),
-              m()
+              p()
             );
-          var A = o("decodeProtobuf").decodeProtobuf(
+          var F = o("decodeProtobuf").decodeProtobuf(
               o("WAWebProtobufsAdv.pb").ADVSignedDeviceIdentitySpec,
-              D,
+              x,
             ),
-            F = A.accountSignatureKey;
-          F != null || s(0, 56344);
-          var O = A.accountSignature;
-          O != null || s(0, 56295);
-          var B = await o(
+            O = F.accountSignatureKey;
+          O != null || s(0, 56344);
+          var B = F.accountSignature;
+          B != null || s(0, 56295);
+          var W = await o(
             "WAWebSignalStoreApi",
           ).waSignalStore.getRegistrationInfo();
-          B != null || s(0, 56296);
-          var W = await o("WAWebWamDeviceLinkReporter").initDeviceLinkEvent(
-            F,
-            B.identityKeyPair.pubKey,
+          W != null || s(0, 56296);
+          var q = await o("WAWebWamDeviceLinkReporter").initDeviceLinkEvent(
+            O,
+            W.identityKeyPair.pubKey,
             a,
           );
-          (o("WAWebMdSessionIdCache").setMdSessionId(W),
+          (o("WAWebMdSessionIdCache").setMdSessionId(q),
             await o("WAWebWamDeviceLinkReporter").setDeviceLinkPairStage(
               o("WAWebWamEnumMdLinkDeviceCompanionStage")
                 .MD_LINK_DEVICE_COMPANION_STAGE.PAIR_SUCCESS_RECEIVED,
             ),
             o("WAWebCompanionRegUtils").initDevicePairingLatencyMeasurement());
-          var q = o(
+          var U = o(
             "WAWebAdvSignatureApi",
           ).verifyDeviceIdentityAccountSignature(
-            A,
-            B.identityKeyPair.pubKey,
+            F,
+            W.identityKeyPair.pubKey,
             null,
           );
-          if (!q)
+          if (!U)
             return (
               o("WAWebCoreActionsODS").logPairError(),
               o("WAWebCoreActionsODS").logSessionForcedLogout(),
               await o("WAWebWamDeviceLinkReporter").commitDeviceLinkEvent(401),
               o("WAWebCompanionRegUtils").logoutAfterValidationFail(),
-              (h = !1),
+              (y = !1),
               o(
                 "WAWebQrDeviceLinkingQpl",
               ).companionDeviceLinkingScreenQpl.pairFailed({
                 reason: "account_signature_invalid",
               }),
-              m()
+              p()
             );
           o("WAWebUserPrefsScreenLock").setScreenLockDurationInSeconds(0);
-          var U = await o("WAWebMdClientSessionIdUtils").genMdClientSessionId(
-            F,
+          var V = await o("WAWebMdClientSessionIdUtils").genMdClientSessionId(
+            O,
           );
-          if (I != null) {
-            var V;
-            await ((V = b()) == null
+          if (T != null) {
+            var H;
+            await ((H = v()) == null
               ? void 0
-              : V.captureAddPeerPayload(P, I, a * 1e3));
+              : H.captureAddPeerPayload(N, T, a * 1e3));
           }
-          ((A.deviceSignature = await o(
+          ((F.deviceSignature = await o(
             "WAWebAdvSignatureApi",
           ).generateDeviceSignature({
-            advSignedDeviceIdentity: A,
-            identityKeyPair: B.identityKeyPair,
-            primarySignatureKey: F,
+            advSignedDeviceIdentity: F,
+            identityKeyPair: W.identityKeyPair,
+            primarySignatureKey: O,
           })),
             await o("WAWebSignalStoreApi").waSignalStore.putIdentity(
               o("WAWebSignalCommonUtils")
-                .createSignalAddress(o("WAWebWidFactory").asUserWidOrThrow(k))
+                .createSignalAddress(o("WAWebWidFactory").asUserWidOrThrow(I))
                 .toString(),
               o("WAWebSignalCommonUtils").bufferToStr(
-                o("WAWebCryptoCurve25519").toSignalCurvePubKey(F),
+                o("WAWebCryptoCurve25519").toSignalCurvePubKey(O),
               ),
             ),
-            await o("WAWebAdvSignatureApi").setADVSignedIdentity(A));
-          var H = o("decodeProtobuf").decodeProtobuf(
+            await o("WAWebAdvSignatureApi").setADVSignedIdentity(F));
+          var G = o("decodeProtobuf").decodeProtobuf(
               o("WAWebProtobufsAdv.pb").ADVDeviceIdentitySpec,
-              A.details,
+              F.details,
             ),
-            G = H.keyIndex;
-          (G != null || s(0, 56297), (A.accountSignatureKey = void 0));
-          var z = o("encodeProtobuf")
+            z = G.keyIndex;
+          (z != null || s(0, 56297), (F.accountSignatureKey = void 0));
+          var j = o("encodeProtobuf")
               .encodeProtobuf(
                 o("WAWebProtobufsAdv.pb").ADVSignedDeviceIdentitySpec,
-                A,
+                F,
               )
               .readByteArrayView(),
-            j = d({ deviceIdentityElementValue: z, deviceIdentityKeyIndex: G });
+            K = m({ deviceIdentityElementValue: j, deviceIdentityKeyIndex: z });
           (r("WAWebEnvironment").isWindows &&
             (r("WAWebLocalStorage") == null ||
               r("WAWebLocalStorage").setItem(
@@ -289,13 +312,13 @@ __d(
               o("WAWebWamEnumMdLinkDeviceCompanionStage")
                 .MD_LINK_DEVICE_COMPANION_STAGE.PAIR_DEVICE_SIGN_SENT,
             ));
-          var K = await o(
+          var Q = await o(
             "WAWebUserPrefsHistorySync",
           ).getInitialHistorySyncComplete();
           return (
-            K !== !0 &&
+            Q !== !0 &&
               o("WAWebCompanionRegUtils").startInitialHistorySyncTimeout(),
-            (h = !1),
+            (y = !1),
             o("WAWebBizAgentLoginState").setShouldLogAgentLogin({
               loginTimestamp: a,
             }),
@@ -303,24 +326,24 @@ __d(
               "WAWebQrDeviceLinkingQpl",
             ).companionDeviceLinkingScreenQpl.pairSuccess(),
             r("WAWebODS").incr("web.pair.success"),
-            n("cr:1064") == null || n("cr:1064").setMdSessionId(W),
-            U != null &&
-              (n("cr:1064") == null || n("cr:1064").setMdClientSessionId(U)),
+            n("cr:1064") == null || n("cr:1064").setMdSessionId(q),
+            V != null &&
+              (n("cr:1064") == null || n("cr:1064").setMdClientSessionId(V)),
             n("cr:1064") == null || n("cr:1064").trigger("post_pair_success"),
-            await S(P, v, y),
-            R(),
-            j
+            await R(N, S, C),
+            L(),
+            K
           );
         } catch (e) {
-          var Q = r("getErrorSafe")(e);
+          var X = r("getErrorSafe")(e);
           (o("WALogger")
             .ERROR(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "error in handlePairSuccess",
                 ])),
             )
-            .catching(Q)
+            .catching(X)
             .verbose()
             .sendLogs("error in handlePairSuccess"),
             o("WAWebCoreActionsODS").logPairError(),
@@ -329,7 +352,7 @@ __d(
               "WAWebQrDeviceLinkingQpl",
             ).companionDeviceLinkingScreenQpl.pairFailed({
               reason: "exception",
-              error: Q,
+              error: X,
             }),
             await o("WAWebWamDeviceLinkReporter").commitDeviceLinkEvent(-1),
             await o("WAWebSocketLogoutJob").socketLogout(
@@ -342,7 +365,7 @@ __d(
         }
       }
     }
-    async function C(e) {
+    async function b(e) {
       var t = o("decodeProtobuf").decodeProtobuf(
           o("WAWebProtobufsCompanionReg.pb").ClientPairingPropsSpec,
           e.elementValue,
@@ -375,8 +398,8 @@ __d(
             isLocally1x1MigratedFromDb: !0,
           }).commit()),
         o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
+          d ||
+            (d = babelHelpers.taggedTemplateLiteralLoose([
               "[syncd snapshot recovery] isSyncdSnapshotRecoveryEnabled: ",
               "",
             ])),
@@ -387,18 +410,18 @@ __d(
         ).updatePrimaryDeviceSupportsSyncdRecovery(l === !0),
         s != null &&
           (r("WAWebODS").incr("web.app.subscription_sync.pairing.received"),
-          await v(s)),
+          await S(s)),
         n
       );
     }
-    function b() {
+    function v() {
       return n("cr:19084");
     }
-    async function v(e) {
+    async function S(e) {
       if (r("justknobx")._("3785") === !0) {
         (o("WALogger").LOG(
-          d ||
-            (d = babelHelpers.taggedTemplateLiteralLoose([
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
               "[subscription sync] pairing payload skipped (killswitch enabled)",
             ])),
         ),
@@ -440,8 +463,8 @@ __d(
             };
           });
         (o("WALogger").LOG(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "[subscription sync] pairing payload: ",
               " subscriptions, ",
               " feature flags",
@@ -455,8 +478,8 @@ __d(
             "rewrite",
           ),
           o("WALogger").LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "[subscription sync] pairing payload applied successfully",
               ])),
           ),
@@ -465,8 +488,8 @@ __d(
         var s = r("getErrorSafe")(e);
         (o("WALogger")
           .ERROR(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "[subscription sync] failed to process pairing payload",
               ])),
           )
@@ -474,7 +497,7 @@ __d(
           r("WAWebODS").incr("web.app.subscription_sync.pairing.error"));
       }
     }
-    function S(e, t, r) {
+    function R(e, t, r) {
       return n("cr:18918") != null &&
         o("WAWebCanonicalGating").isCanonicalAuthV2Enabled()
         ? (n("cr:18918").startCanonicalAuthV2Registration(), null)
@@ -484,27 +507,27 @@ __d(
             r,
           );
     }
-    function R() {
+    function L() {
       n("cr:18918") != null &&
       o("WAWebCanonicalGating").isCanonicalAuthV2Enabled()
-        ? o("WAWebCanonicalUtils").waitForCanonicalPresent().then(L)
-        : L();
+        ? o("WAWebCanonicalUtils").waitForCanonicalPresent().then(E)
+        : E();
     }
-    async function L() {
+    async function E() {
       try {
         if (
           (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
           !o("WAWebBotBaseGating").is3pAgentProductEnabled())
         )
           return;
-        var e = await g.load(),
+        var e = await h.load(),
           t = e.reconcileBotSupportFields;
         await t();
       } catch (e) {
         o("WALogger")
           .ERROR(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "[handlePairSuccess] 3p bot profile reconcile failed",
               ])),
           )
@@ -512,7 +535,7 @@ __d(
           .sendLogs("sbp-pair-success-reconcile-error");
       }
     }
-    l.default = y;
+    l.default = C;
   },
   98,
 );

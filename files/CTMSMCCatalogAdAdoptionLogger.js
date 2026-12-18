@@ -132,6 +132,7 @@ __d(
         "welcome_message_product_test_selector_loaded",
       ImprovedIsSMCELigibleCheck: "improved_is_smc_eligible_check",
       CTMCreateAdM1ResolutionOutcome: "ctm_create_ad_m1_resolution_outcome",
+      CTMCreateAdM1RecognitionSkipped: "ctm_create_ad_m1_recognition_skipped",
       CTWACreateAdCreativeSetupOpen: "ctwa_create_ad_creative_setup_open",
       CTWACreateAdUnreadableProductSet: "ctwa_create_ad_unreadable_product_set",
       CTWACreateAdLeftScopeClear: "ctwa_create_ad_left_scope_clear",

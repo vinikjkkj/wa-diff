@@ -47,12 +47,21 @@ __d(
         )
       );
     }
+    function p() {
+      return (
+        e() &&
+        o("WAWebABProps").getABPropConfigValue(
+          "first_party_sticker_sound_packs_enabled",
+        )
+      );
+    }
     ((l.isSoundStickerConsumptionEnabled = e),
       (l.isSoundStickerCreationEnabled = s),
       (l.isSoundStickerPlaybackEnabled = u),
       (l.isStickerPackSoundEnabled = c),
       (l.isChannelStickerPackSoundEnabled = d),
-      (l.isChannelSoundStickerSendingEnabled = m));
+      (l.isChannelSoundStickerSendingEnabled = m),
+      (l.isFirstPartyStickerSoundPacksEnabled = p));
   },
   98,
 );

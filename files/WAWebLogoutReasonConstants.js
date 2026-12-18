@@ -41,6 +41,7 @@ __d(
         WebFailStorageInitialization: "web_fail_storage_initialization",
         WebFailEncSalt: "web_fail_enc_salt",
         CacheStorageOpenFailed: "cache_storage_open_failed",
+        PairingHostMismatch: "pairing_host_mismatch",
       }),
       l = n("$InternalEnum")({
         TemporaryBan: "temporary_ban",
@@ -56,6 +57,7 @@ __d(
         SYNC_FAIL: "1",
         INITIAL_HISTORY_SYNC_TIMEOUT: "2",
         ACCOUNT_LOCKED: "3",
+        PAIRING_HOST_MISMATCH: "4",
       };
     ((i.LogoutReason = e), (i.LogoutTrigger = l), (i.LOGOUT_REASON_CODE = s));
   },

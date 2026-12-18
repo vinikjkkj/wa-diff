@@ -29,7 +29,7 @@ __d(
         t,
         l,
         a != null ? a : void 0,
-        { awaitMessageWrites: !0 },
+        { awaitMessageWrites: !0, msgKey: n },
       );
       return (
         await o("WAWebHandleMsgDecryptResult").handleDecryptResult({

@@ -62,10 +62,12 @@ __d(
         (await o("WAWebUserPrefsStatus").markForgetStatusSenderKey([S])),
         t.isBroadcastList() &&
           S &&
-          o("WAWebBroadcastSenderKeyManager").markForgetBroadcastSenderKey(
+          (await o(
+            "WAWebBroadcastSenderKeyManager",
+          ).forgetBroadcastSenderKeyOnRetry(
             o("WAWebWidFactory").createDeviceWidFromWidOrThrow(S),
             t.toString(),
-          ));
+          )));
       var E = o("WAWebWidFactory").asUserWidOrThrow(S),
         k = await o("WAWebSignal").Session.getRemoteRegId(S, R);
       if (o("WAWebUserUtils").isMeAccount(E) && k !== C)

@@ -434,7 +434,9 @@ __d(
                   : f.product_extensions,
                 o("AdsCFPCarriedExplicitOptOutUtils").isDuplicatedDraftAdgroup(
                   e,
+                  "product_extensions",
                 ),
+                "product_extensions",
               ))),
         y = n("immutable"),
         C =

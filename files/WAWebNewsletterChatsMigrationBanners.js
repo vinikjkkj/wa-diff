@@ -34,20 +34,12 @@ __d(
       f = { dismissed: !1, firstImpressionAtMs: null },
       g = new (r("WAWebEventEmitter"))();
     function h(e, t) {
-      var n = o(
-        "WAWebNewsletterChatsMigrationCapability",
-      ).savePrimaryNewsletterChatsMigration(e);
-      (x(n, e),
-        $(n, e, t),
-        e.channelsFolder !== !0 &&
-          (n.rolledBack === !1 &&
-          e.rolledBack === !0 &&
-          e.effectiveMigrated !== !0
-            ? B("rollback", f)
-            : (e.rolledBack === !1 || e.effectiveMigrated === !0) &&
-              O("rollback")));
+      R({ hasFollowedChannels: t, isSetBeforePairing: !1, next: e });
     }
     function y(e) {
+      R({ hasFollowedChannels: !1, isSetBeforePairing: !0, next: e });
+    }
+    function C(e) {
       if (
         (e === void 0 && (e = o("WATimeUtils").unixTimeMs()),
         !o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled())
@@ -57,16 +49,16 @@ __d(
           chatList: null,
           nextChangeAtMs: null,
         };
-      var t = R(e),
-        n = I("day0", e),
-        r = I("rollback", e);
+      var t = E(e),
+        n = D("day0", e),
+        r = D("rollback", e);
       return {
         channelsTabCountdownDays:
           t != null && t > o("WATimeUtils").DAY_MILLISECONDS
             ? Math.ceil(t / o("WATimeUtils").DAY_MILLISECONDS)
             : null,
-        chatList: L({ countdownRemainingMs: t, day0: n, rollback: r }),
-        nextChangeAtMs: k({
+        chatList: k({ countdownRemainingMs: t, day0: n, rollback: r }),
+        nextChangeAtMs: T({
           countdownRemainingMs: t,
           day0: n,
           nowMs: e,
@@ -74,31 +66,31 @@ __d(
         }),
       };
     }
-    function C(e, t) {
+    function b(e, t) {
       t === void 0 && (t = o("WATimeUtils").unixTimeMs());
-      var n = S(e);
+      var n = L(e);
       if (n != null) {
-        var r = D(n);
+        var r = $(n);
         r == null ||
           r.firstImpressionAtMs != null ||
-          B(n, babelHelpers.extends({}, r, { firstImpressionAtMs: t }));
+          q(n, babelHelpers.extends({}, r, { firstImpressionAtMs: t }));
       }
     }
-    function b(e) {
-      var t = S(e);
+    function v(e) {
+      var t = L(e);
       if (t != null) {
-        var n = D(t);
-        n != null && B(t, babelHelpers.extends({}, n, { dismissed: !0 }));
+        var n = $(t);
+        n != null && q(t, babelHelpers.extends({}, n, { dismissed: !0 }));
         return;
       }
       (r("WAWebUserPrefsStore").setUser(c, !0, { shouldWriteToIdb: !0 }),
         g.trigger("change"));
     }
-    function v(e) {
+    function S(e) {
       var t = null,
         n = function () {
           (r("WAWebAlarm").clearTimeout(t), (t = null));
-          var e = y(),
+          var e = C(),
             n = e.nextChangeAtMs;
           n != null && (t = r("WAWebAlarm").setGlobalTimeout(a, n));
         },
@@ -122,7 +114,24 @@ __d(
         }
       );
     }
-    function S(e) {
+    function R(e) {
+      var t = e.hasFollowedChannels,
+        n = e.isSetBeforePairing,
+        a = e.next,
+        i = o(
+          "WAWebNewsletterChatsMigrationCapability",
+        ).savePrimaryNewsletterChatsMigration(a);
+      if ((P(i, a), N(i, a, t), a.channelsFolder === !0)) {
+        n &&
+          !o("WAWebABPropsReadyState").isABPropConfigsReady() &&
+          r("WAWebUserPrefsStore").setUser(d, null, { shouldWriteToIdb: !0 });
+        return;
+      }
+      i.rolledBack === !1 && a.rolledBack === !0 && a.effectiveMigrated !== !0
+        ? n || q("rollback", f)
+        : (a.rolledBack === !1 || a.effectiveMigrated === !0) && W("rollback");
+    }
+    function L(e) {
       return e === "day0" || e === "day0_folder"
         ? "day0"
         : e === "rollback"
@@ -136,7 +145,7 @@ __d(
                 );
               })();
     }
-    function R(e) {
+    function E(e) {
       var t = o(
           "WAWebNewsletterChatsMigrationCapability",
         ).getPrimaryNewsletterChatsMigration(),
@@ -157,18 +166,18 @@ __d(
         ) - e;
       return i > 0 ? i : null;
     }
-    function L(e) {
+    function k(e) {
       var t = e.countdownRemainingMs,
         n = e.day0,
         r = e.rollback,
-        a = E(n, r);
+        a = I(n, r);
       return a != null
         ? a
         : t != null && t <= o("WATimeUtils").DAY_MILLISECONDS
           ? "countdown_last_day"
           : null;
     }
-    function E(e, t) {
+    function I(e, t) {
       return (t == null && e == null) ||
         !r("WAWebNewsletterCollection").some(
           o("WAWebNewsletterChatListUtils").isUnlockedSubscribedOrOwnedChannel,
@@ -187,14 +196,14 @@ __d(
               ? "day0"
               : null;
     }
-    function k(e) {
+    function T(e) {
       var t = e.countdownRemainingMs,
         n = e.day0,
         r = e.nowMs,
         a = e.rollback,
         i = [];
       for (var l of [n, a]) {
-        var s = T(l);
+        var s = x(l);
         s != null && i.push(s);
       }
       if (t != null) {
@@ -203,17 +212,17 @@ __d(
       }
       return i.length > 0 ? Math.min.apply(Math, i) : null;
     }
-    function I(e, t) {
-      var n = D(e);
+    function D(e, t) {
+      var n = $(e);
       if (n == null || n.dismissed) return null;
-      var r = T(n);
+      var r = x(n);
       return r == null || t < r ? n : null;
     }
-    function T(e) {
+    function x(e) {
       var t = e == null ? void 0 : e.firstImpressionAtMs;
       return t != null ? t + u : null;
     }
-    function D(e) {
+    function $(e) {
       var t = r("WAWebUserPrefsStore").getUser(m[e]);
       if (t == null || typeof t != "object") return null;
       var n = t.dismissed,
@@ -223,39 +232,39 @@ __d(
         firstImpressionAtMs: typeof o == "number" ? o : null,
       };
     }
-    function x(e, t) {
+    function P(e, t) {
       t.countdownEndsAt == null ||
         t.countdownEndsAt === e.countdownEndsAt ||
         r("WAWebUserPrefsStore").getUser(c) !== !0 ||
         (r("WAWebUserPrefsStore").setUser(c, null, { shouldWriteToIdb: !0 }),
         g.trigger("change"));
     }
-    function $(e, t, n) {
-      if ((A(e), t.channelsFolder === !0)) {
-        o("WAWebABPropsReadyState").isABPropConfigsReady() ? w(t, n) : M(n);
+    function N(e, t, n) {
+      if ((O(e), t.channelsFolder === !0)) {
+        o("WAWebABPropsReadyState").isABPropConfigsReady() ? F(t, n) : A(n);
         return;
       }
-      (w(t, n),
+      (F(t, n),
         e.effectiveMigrated === !1 &&
         t.effectiveMigrated === !0 &&
         n &&
-        D("day0") == null
-          ? B("day0", f)
-          : t.rolledBack === !0 && O("day0"));
+        $("day0") == null
+          ? q("day0", f)
+          : t.rolledBack === !0 && W("day0"));
     }
-    var P = null,
-      N = null;
-    function M(e) {
-      P = e;
+    var M = null,
+      w = null;
+    function A(e) {
+      M = e;
       var t = o("WAWebABPropsReadyState").waitForABPropConfigsReady();
-      N !== t &&
-        ((N = t),
+      w !== t &&
+        ((w = t),
         t.then(function () {
-          if (!(N !== t || P == null)) {
-            var e = P;
-            ((P = null),
-              (N = null),
-              w(
+          if (!(w !== t || M == null)) {
+            var e = M;
+            ((M = null),
+              (w = null),
+              F(
                 o(
                   "WAWebNewsletterChatsMigrationCapability",
                 ).getPrimaryNewsletterChatsMigration(),
@@ -264,46 +273,47 @@ __d(
           }
         }));
     }
-    function w(e, t) {
-      ((P = null), (N = null));
-      var n = F(),
+    function F(e, t) {
+      ((M = null), (w = null));
+      var n = B(),
         a = o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled();
       if (
         (n !== a &&
           r("WAWebUserPrefsStore").setUser(d, a, { shouldWriteToIdb: !0 }),
         e.channelsFolder === !0)
       ) {
-        n === !1 && a && t ? (B("day0", f), O("rollback")) : a || O("day0");
+        n === !1 && a && t ? (q("day0", f), W("rollback")) : a || W("day0");
         return;
       }
-      n === !0 && !a && O("day0");
+      n === !0 && !a && W("day0");
     }
-    function A(e) {
-      F() == null &&
+    function O(e) {
+      B() == null &&
         e.channelsFolder !== !0 &&
         (e.channelsFolder === !1 ||
           e.effectiveMigrated != null ||
           e.rolledBack != null) &&
         r("WAWebUserPrefsStore").setUser(d, !1, { shouldWriteToIdb: !0 });
     }
-    function F() {
+    function B() {
       var e = r("WAWebUserPrefsStore").getUser(d);
       return typeof e == "boolean" ? e : null;
     }
-    function O(e) {
-      D(e) != null && B(e, null);
+    function W(e) {
+      $(e) != null && q(e, null);
     }
-    function B(e, t) {
+    function q(e, t) {
       (r("WAWebUserPrefsStore").setUser(m[e], t, { shouldWriteToIdb: !0 }),
         g.trigger("change"));
     }
     ((l.NewsletterChatsMigrationBannerUserPrefs = e),
       (l.PENDING_BANNER_LIFETIME_MS = u),
       (l.applyPrimaryNewsletterChatsMigration = h),
-      (l.getNewsletterChatsMigrationBanners = y),
-      (l.recordNewsletterChatsMigrationBannerImpression = C),
-      (l.dismissNewsletterChatsMigrationBanner = b),
-      (l.subscribeToNewsletterChatsMigrationBanners = v));
+      (l.applyPrimaryNewsletterChatsMigrationSetBeforePairing = y),
+      (l.getNewsletterChatsMigrationBanners = C),
+      (l.recordNewsletterChatsMigrationBannerImpression = b),
+      (l.dismissNewsletterChatsMigrationBanner = v),
+      (l.subscribeToNewsletterChatsMigrationBanners = S));
   },
   98,
 );

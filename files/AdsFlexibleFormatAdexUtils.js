@@ -39,7 +39,7 @@ __d(
       u = 10,
       c = ["carousel", "collage", "sa_collection", "video_slideshow"],
       d = ["carousel", "collage", "sa_collection"];
-    function m(e, t) {
+    function m(e, t, n) {
       return t != null &&
         ((!o("AdsObjectTypeUtils").isDynamicProductAd(t) &&
           o("AdsAPIAdgroupRecordUtils").isExistingPostAd(t)) ||
@@ -51,11 +51,15 @@ __d(
           ? e.filter(function (e) {
               return e !== "collage";
             })
-          : le(!0)
-            ? [].concat(e)
-            : e.filter(function (e) {
+          : o("AdsMetadataConnectedSourcesUtils").isCTWADestinationByCampaign(n)
+            ? e.filter(function (e) {
                 return e !== "collage";
-              });
+              })
+            : le(!0)
+              ? [].concat(e)
+              : e.filter(function (e) {
+                  return e !== "collage";
+                });
     }
     var p = ["carousel", "video_slideshow"],
       _ = ["simplified_format", "simplified_format_v2"];

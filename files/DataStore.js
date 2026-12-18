@@ -26,55 +26,51 @@ __d(
       var n = d(e);
       return u[n] || (u[n] = {});
     }
-    var p = {
-      set: function (t, n, r) {
-        if (!t) {
-          var e = new TypeError(
-            "DataStore.set: namespace is required, got " + typeof t,
-          );
-          throw (e.stack, e);
+    function p(e, t, n) {
+      if (!e) {
+        var r = new TypeError(
+          "DataStore.set: namespace is required, got " + typeof e,
+        );
+        throw (r.stack, r);
+      }
+      var o = m(e);
+      return ((o[t] = n), e);
+    }
+    function _(e, t, n) {
+      if (!e) {
+        var r = new TypeError(
+          "DataStore.get: namespace is required, got " + typeof e,
+        );
+        throw (r.stack, r);
+      }
+      var o = m(e),
+        a = o[t];
+      if (a === void 0 && e.getAttribute != null)
+        if (e.hasAttribute != null && !e.hasAttribute("data-" + t)) a = void 0;
+        else {
+          var i = e.getAttribute("data-" + t);
+          a = i === null ? void 0 : i;
         }
-        var o = m(t);
-        return ((o[n] = r), t);
-      },
-      get: function (t, n, r) {
-        if (!t) {
-          var e = new TypeError(
-            "DataStore.get: namespace is required, got " + typeof t,
-          );
-          throw (e.stack, e);
-        }
-        var o = m(t),
-          a = o[n];
-        if (a === void 0 && t.getAttribute != null)
-          if (t.hasAttribute != null && !t.hasAttribute("data-" + n))
-            a = void 0;
-          else {
-            var i = t.getAttribute("data-" + n);
-            a = i === null ? void 0 : i;
-          }
-        return (r !== void 0 && a === void 0 && (a = o[n] = r), a);
-      },
-      remove: function (n, o) {
-        if (!n) {
-          var t = new TypeError(
-            "DataStore.remove: namespace is required, got " + typeof n,
-          );
-          throw (t.stack, t);
-        }
-        var a = m(n),
-          i = a[o];
-        return (delete a[o], (e || (e = r("isEmpty")))(a) && p.purge(n), i);
-      },
-      purge: function (t) {
-        if (s != null && typeof t == "object") return s.delete(t);
-        r("DataStoreConfig").useExpando && typeof t == "object"
-          ? delete t[r("DataStoreConfig").expandoKey]
-          : delete u[d(t)];
-      },
-      _storage: u,
-    };
-    i.exports = p;
+      return (n !== void 0 && a === void 0 && (a = o[t] = n), a);
+    }
+    function f(t, n) {
+      if (!t) {
+        var o = new TypeError(
+          "DataStore.remove: namespace is required, got " + typeof t,
+        );
+        throw (o.stack, o);
+      }
+      var a = m(t),
+        i = a[n];
+      return (delete a[n], (e || (e = r("isEmpty")))(a) && g(t), i);
+    }
+    function g(e) {
+      if (s != null && typeof e == "object") return s.delete(e);
+      r("DataStoreConfig").useExpando && typeof e == "object"
+        ? delete e[r("DataStoreConfig").expandoKey]
+        : delete u[d(e)];
+    }
+    ((l.set = p), (l.get = _), (l.remove = f), (l.purge = g), (l._storage = u));
   },
-  34,
+  98,
 );

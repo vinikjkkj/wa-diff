@@ -47,16 +47,22 @@ __d(
     function _() {
       return r("gkx")("22462") === !0;
     }
-    function f() {
-      if (p()) return r("gkx")("28977") === !0;
-      var e = r("CallAdsAIScreeningTestViewer").localized_greeting_language;
-      return (
-        e != null &&
-        o("AdsUEditorAdgroupBizAICallScreeningEditModal.entrypointutils")
-          .getBizAIGreetingLanguages()
-          .includes(e) &&
-        _()
-      );
+    function f(e) {
+      if (!p()) {
+        var t = r("CallAdsAIScreeningTestViewer").localized_greeting_language;
+        if (
+          t == null ||
+          e == null ||
+          !r(
+            "CallAdsAIScreeningTestViewer",
+          ).localized_greeting_tax_countries.includes(e) ||
+          !o("AdsUEditorAdgroupBizAICallScreeningEditModal.entrypointutils")
+            .getBizAIGreetingLanguages()
+            .includes(t)
+        )
+          return !1;
+      }
+      return r("gkx")("28977") === !0;
     }
     function g() {
       var e = _(),

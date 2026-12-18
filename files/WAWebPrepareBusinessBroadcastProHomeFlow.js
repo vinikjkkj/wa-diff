@@ -4,6 +4,7 @@ __d(
     "CometRelay",
     "WALogger",
     "WATimeUtils",
+    "WAWebBBCampaignIssueLogs",
     "WAWebBizBroadcastProAccountInsightsProvider.react",
     "WAWebBizBroadcastProAccountInsightsQuery",
     "WAWebBizBroadcastProAccountInsightsSearch",
@@ -11,6 +12,7 @@ __d(
     "WAWebBizBroadcastProAccountPerformance.react",
     "WAWebBizBroadcastProAudienceQueryLoader",
     "WAWebBizBroadcastProAudienceTableQuery",
+    "WAWebBizBroadcastProCampaignIssuePaymentAction.react",
     "WAWebBizBroadcastProCampaignQueryLoader",
     "WAWebBizBroadcastProCampaignStatusRefreshQuery",
     "WAWebBizBroadcastProCampaignTableQuery",
@@ -25,6 +27,7 @@ __d(
     "WAWebBroadcastConsts",
     "WAWebBusinessBroadcastHomeQPLLogger",
     "WAWebBusinessBroadcastProHomeFlowBoundary",
+    "WAWebBusinessBroadcastUserJourneyLogger",
     "WAWebBusinessBroadcastsGatingUtils",
     "WAWebCmd",
     "WAWebDrawerManager",
@@ -48,26 +51,27 @@ __d(
       s,
       u,
       c,
-      d = c || (c = o("react")),
-      m = c,
-      p = m.Suspense,
-      _ = m.createContext,
-      f = m.useCallback,
-      g = m.useContext,
-      h = m.useEffect,
-      y = m.useLayoutEffect,
-      C = m.useMemo,
-      b = m.useRef,
-      v = m.useState,
-      S = m.useTransition,
-      R = _(null);
-    function L(e, t) {
+      d,
+      m = d || (d = o("react")),
+      p = d,
+      _ = p.Suspense,
+      f = p.createContext,
+      g = p.useCallback,
+      h = p.useContext,
+      y = p.useEffect,
+      C = p.useLayoutEffect,
+      b = p.useMemo,
+      v = p.useRef,
+      S = p.useState,
+      R = p.useTransition,
+      L = f(null);
+    function E(e, t) {
       o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(
-        d.jsx(E, { entryPoint: e, onClose: O }),
+        m.jsx(k, { entryPoint: e, onClose: B }),
         t,
       );
     }
-    function E(t) {
+    function k(t) {
       var n = t.entryPoint,
         a = t.initialTab,
         i = t.onClose,
@@ -75,8 +79,8 @@ __d(
         s = t.openComposer,
         u = t.openContactImport,
         c = t.openCustomerBasePanel,
-        m = t.openDataSharingPanel;
-      y(
+        d = t.openDataSharingPanel;
+      C(
         function () {
           return (
             o(
@@ -91,20 +95,20 @@ __d(
         },
         [n],
       );
-      var _ = r("useWAWebAsync")(
+      var p = r("useWAWebAsync")(
           async function (t) {
             try {
-              var d = await k(
+              var m = await I(
                 n,
                 a,
                 i,
                 c === !0,
-                m === !0,
+                d === !0,
                 l === !0,
                 u === !0,
                 s === !0,
               );
-              return (t.aborted && d.dispose(), d);
+              return (t.aborted && m.dispose(), m);
             } catch (n) {
               throw (
                 t.aborted ||
@@ -121,72 +125,74 @@ __d(
                     "WAWebBusinessBroadcastHomeQPLLogger",
                   ).BusinessBroadcastHomeQPLLogger.end(3),
                   i(),
-                  F()),
+                  O()),
                 n
               );
             }
           },
-          [n, a, i, l, c, m, u, s],
+          [n, a, i, l, c, d, u, s],
         ),
-        f = _.value;
-      h(
+        f = p.value;
+      y(
         function () {
           if (f != null) return f.dispose;
         },
         [f],
       );
-      var g = d.jsx(r("WAWebLoadingDrawer.react"), {
+      var g = m.jsx(r("WAWebLoadingDrawer.react"), {
         error: !1,
         testid: "business-broadcast-pro-home-loading-drawer",
       });
-      return f == null ? g : d.jsx(p, { fallback: g, children: f.content });
+      return f == null ? g : m.jsx(_, { fallback: g, children: f.content });
     }
-    E.displayName = E.name + " [from " + i.id + "]";
-    async function k(e, t, n, a, i, l, s, u) {
-      var c;
-      (c = o(
+    k.displayName = k.name + " [from " + i.id + "]";
+    async function I(e, t, n, a, i, l, u, c) {
+      var d;
+      (d = o(
         "WAWebBusinessBroadcastHomeQPLLogger",
       )).BusinessBroadcastHomeQPLLogger.pointOnce(
-        c.BusinessBroadcastHomeQPLPoints.PRO_RELAY_ENVIRONMENT_FETCH_START,
+        d.BusinessBroadcastHomeQPLPoints.PRO_RELAY_ENVIRONMENT_FETCH_START,
       );
-      var m = await r("WAWebBizBroadcastProRelayEnvironment")();
-      (c.BusinessBroadcastHomeQPLLogger.pointOnce(
-        c.BusinessBroadcastHomeQPLPoints.PRO_RELAY_ENVIRONMENT_FETCH_END,
+      var p = await r("WAWebBizBroadcastProRelayEnvironment")();
+      (d.BusinessBroadcastHomeQPLLogger.pointOnce(
+        d.BusinessBroadcastHomeQPLPoints.PRO_RELAY_ENVIRONMENT_FETCH_END,
       ),
-        c.BusinessBroadcastHomeQPLLogger.pointOnce(
-          c.BusinessBroadcastHomeQPLPoints.CAMPAIGNS_FETCH_START,
+        d.BusinessBroadcastHomeQPLLogger.pointOnce(
+          d.BusinessBroadcastHomeQPLPoints.CAMPAIGNS_FETCH_START,
         ));
-      var p = o(
+      var _ = o(
           "WAWebBizBroadcastProCampaignQueryLoader",
-        ).preloadProCampaignQuery(m),
-        _;
-      try {
-        _ = o(
-          "WAWebBizBroadcastProAudienceQueryLoader",
-        ).preloadProAudienceQuery(m);
-      } catch (e) {
-        throw (p.dispose(), e);
-      }
-      var f;
+        ).preloadProCampaignQuery(p),
+        f;
       try {
         f = o(
-          "WAWebBizBroadcastProSubscriberPoolStateQuery",
-        ).preloadSubscriberPoolStateQuery(m);
+          "WAWebBizBroadcastProAudienceQueryLoader",
+        ).preloadProAudienceQuery(p);
       } catch (e) {
-        throw (p.dispose(), _.dispose(), e);
+        throw (_.dispose(), e);
       }
-      var g = null,
-        h = !1,
-        y = function () {
-          if (!h) {
-            var e, t, n;
-            ((h = !0),
-              p.dispose(),
+      var g;
+      try {
+        g = o(
+          "WAWebBizBroadcastProSubscriberPoolStateQuery",
+        ).preloadSubscriberPoolStateQuery(p);
+      } catch (e) {
+        throw (_.dispose(), f.dispose(), e);
+      }
+      var h = null,
+        y = null,
+        C = !1,
+        b = function () {
+          if (!C) {
+            var e, t, n, r;
+            ((C = !0),
               _.dispose(),
               f.dispose(),
-              (e = g) == null || e.search.dispose(),
-              (t = g) == null || t.totals.dispose(),
-              (n = g) == null || n.topBroadcasts.dispose());
+              g.dispose(),
+              (e = h) == null || e.search.dispose(),
+              (t = h) == null || t.totals.dispose(),
+              (n = h) == null || n.topBroadcasts.dispose(),
+              (r = y) == null || r.dispose());
           }
         };
       try {
@@ -201,109 +207,141 @@ __d(
           o(
             "WAWebBusinessBroadcastsGatingUtils",
           ).isBizBroadcastProHomeRedesignEnabled() &&
-          (g = w(m));
+          (h = A(p));
       } catch (e) {
-        throw (y(), e);
+        throw (b(), e);
       }
-      var C = A(_);
+      if (_.variables.includeIssues === !0)
+        try {
+          y = o("CometRelay").loadQuery(
+            p,
+            o("WAWebBizBroadcastProCampaignIssuePaymentAction.react")
+              .campaignIssuePaymentQuery,
+            {},
+            { fetchPolicy: "network-only" },
+          );
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "Failed to preload BB Pro campaign issue billing actions",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("bb-pro-campaign-issue-billing-preload-failed");
+        }
+      var v = F(f),
+        S = m.jsx(T, {
+          ProAudienceTable: v,
+          accountInsightsQueryRefs: h,
+          dispose: b,
+          entryPoint: e,
+          environment: p,
+          initialAudienceQueryRef: f,
+          initialQueryRef: _,
+          initialSubscriberPoolQueryRef: g,
+          initialTab: t,
+          onClose: n,
+          openBroadcastSettings: l,
+          openCustomerBasePanel: a,
+          openDataSharingPanel: i,
+          openContactImport: u,
+          openComposer: c,
+        });
       return {
-        content: d.jsx(o("CometRelay").RelayEnvironmentProvider, {
-          environment: m,
-          children: d.jsx(I, {
-            ProAudienceTable: C,
-            accountInsightsQueryRefs: g,
-            dispose: y,
-            entryPoint: e,
-            environment: m,
-            initialAudienceQueryRef: _,
-            initialQueryRef: p,
-            initialSubscriberPoolQueryRef: f,
-            initialTab: t,
-            onClose: n,
-            openBroadcastSettings: l,
-            openCustomerBasePanel: a,
-            openDataSharingPanel: i,
-            openContactImport: s,
-            openComposer: u,
-          }),
+        content: m.jsx(o("CometRelay").RelayEnvironmentProvider, {
+          environment: p,
+          children:
+            y != null
+              ? m.jsx(
+                  o("WAWebBizBroadcastProCampaignIssuePaymentAction.react")
+                    .WAWebBizBroadcastProCampaignIssuePaymentProvider,
+                  { initialQueryRef: y, children: S },
+                )
+              : S,
         }),
-        dispose: y,
+        dispose: b,
       };
     }
-    function I(e) {
+    function T(e) {
       var t,
         n,
         a = e.ProAudienceTable,
         i = e.accountInsightsQueryRefs,
         l = e.dispose,
-        c = e.entryPoint,
-        m = e.environment,
-        _ = e.initialAudienceQueryRef,
-        g = e.initialQueryRef,
+        s = e.entryPoint,
+        d = e.environment,
+        p = e.initialAudienceQueryRef,
+        f = e.initialQueryRef,
         h = e.initialSubscriberPoolQueryRef,
         y = e.initialTab,
-        L = e.onClose,
+        C = e.onClose,
         E = e.openBroadcastSettings,
         k = e.openComposer,
         I = e.openContactImport,
-        D = e.openCustomerBasePanel,
+        T = e.openCustomerBasePanel,
         x = e.openDataSharingPanel,
-        P = b(new Map());
+        $ = v(new Map());
       r("useWAWebOnUnmount")(function () {
-        (P.current.forEach(function (e) {
+        ($.current.forEach(function (e) {
           e.unsubscribe();
         }),
-          P.current.clear(),
+          $.current.clear(),
           l());
       });
-      var w = r("useWAWebStableCallback")(function (e) {
-        var t = P.current.get(e);
-        t == null || t.unsubscribe();
-        var n,
-          a = function () {
-            n != null && P.current.get(e) === n && P.current.delete(e);
-          };
-        o("WAWebBizBroadcastProCampaignStatusRefreshQuery")
-          .fetchProCampaignStatusRefresh(m, e)
-          .subscribe({
-            complete: a,
-            error: function (t) {
-              (a(),
-                o("WALogger")
-                  .ERROR(
-                    s ||
-                      (s = babelHelpers.taggedTemplateLiteralLoose([
-                        "Failed to refresh BB Pro campaign",
-                      ])),
-                  )
-                  .catching(r("getErrorSafe")(t))
-                  .sendLogs("bb-pro-campaign-refresh-failed"));
-            },
-            start: function (r) {
-              ((n = r), P.current.set(e, r));
-            },
-            unsubscribe: a,
-          });
-      });
+      var N = o("CometRelay").useQueryLoader(
+          o("WAWebBizBroadcastProCampaignTableQuery").proCampaignTableQuery,
+          f,
+        ),
+        A = N[0],
+        F = N[1],
+        O = r("useWAWebStableCallback")(function (e) {
+          var t = $.current.get(e);
+          t == null || t.unsubscribe();
+          var n,
+            a = function () {
+              n != null && $.current.get(e) === n && $.current.delete(e);
+            };
+          o("WAWebBizBroadcastProCampaignStatusRefreshQuery")
+            .fetchProCampaignStatusRefresh(
+              d,
+              e,
+              (A == null ? void 0 : A.variables.includeIssues) === !0,
+            )
+            .subscribe({
+              complete: a,
+              error: function (t) {
+                (a(),
+                  o("WALogger")
+                    .ERROR(
+                      u ||
+                        (u = babelHelpers.taggedTemplateLiteralLoose([
+                          "Failed to refresh BB Pro campaign",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(t))
+                    .sendLogs("bb-pro-campaign-refresh-failed"));
+              },
+              start: function (r) {
+                ((n = r), $.current.set(e, r));
+              },
+              unsubscribe: a,
+            });
+        });
       o("useWAWebListener").useListener(
         o("WAWebCmd").Cmd,
         "biz_broadcast_pro_campaign_invalidated",
-        w,
+        O,
       );
-      var A = f(
+      var B = g(
           function () {
             return o(
               "WAWebBizBroadcastProAudienceQueryLoader",
-            ).refreshProAudienceQuery(m);
+            ).refreshProAudienceQuery(d);
           },
-          [m],
+          [d],
         ),
-        F = o("CometRelay").useQueryLoader(
-          o("WAWebBizBroadcastProCampaignTableQuery").proCampaignTableQuery,
-          g,
-        ),
-        O = F[0],
-        B = F[1],
         W = o("CometRelay").useQueryLoader(
           o("WAWebBizBroadcastProSubscriberPoolStateQuery")
             .subscriberPoolStateQuery,
@@ -311,40 +349,38 @@ __d(
         ),
         q = W[0],
         U = W[1],
-        V = v(null),
+        V = S(null),
         H = V[0],
         G = V[1],
-        z = v("unavailable"),
+        z = S("unavailable"),
         j = z[0],
         K = z[1],
-        Q = v(0),
+        Q = S(0),
         X = Q[0],
         Y = Q[1],
-        J = v(0),
+        J = S(0),
         Z = J[0],
         ee = J[1],
-        te = S(),
+        te = R(),
         ne = te[1],
-        re = f(
+        re = g(
           function (e) {
             ne(function () {
               (e &&
                 Y(function (e) {
                   return e + 1;
                 }),
-                B(
-                  {
-                    after: null,
-                    first: o("WAWebBizBroadcastProCampaignQueryLoader")
-                      .PRO_CAMPAIGN_QUERY_PAGE_SIZE,
-                  },
+                F(
+                  o(
+                    "WAWebBizBroadcastProCampaignQueryLoader",
+                  ).getProCampaignTableQueryVariables(),
                   { fetchPolicy: "network-only" },
                 ));
             });
           },
-          [B, ne],
+          [F, ne],
         ),
-        oe = f(
+        oe = g(
           function () {
             return re(!1);
           },
@@ -355,13 +391,13 @@ __d(
         o("WAWebBroadcastConsts").BIZ_BROADCAST_CAMPAIGN_UPDATED_EVENT,
         oe,
       );
-      var ae = f(
+      var ae = g(
           function () {
             return re(!0);
           },
           [re],
         ),
-        ie = f(
+        ie = g(
           function () {
             (ee(function (e) {
               return e + 1;
@@ -370,13 +406,13 @@ __d(
           },
           [U],
         ),
-        le = f(
+        le = g(
           function (e, t, n) {
             e === q && G({ queryRef: e, retryKey: t, subscriberPoolState: n });
           },
           [q],
         ),
-        se = f(
+        se = g(
           function (e, t) {
             e === q &&
               G({
@@ -387,11 +423,11 @@ __d(
           },
           [q],
         ),
-        ue = f(function (e) {
+        ue = g(function (e) {
           (o("WALogger")
             .ERROR(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "Failed to read BB Pro audience state",
                 ])),
             )
@@ -399,45 +435,45 @@ __d(
             .sendLogs("bb-pro-home-audience-state-read-failed"),
             K("unavailable"));
         }, []),
-        ce = C(
+        ce = b(
           function () {
-            return O == null
+            return A == null
               ? null
-              : { errorBoundaryResetKey: X, onRetry: ae, queryRef: O };
+              : { errorBoundaryResetKey: X, onRetry: ae, queryRef: A };
           },
-          [X, O, ae],
+          [X, A, ae],
         ),
         de = {
-          entryPoint: c,
+          entryPoint: s,
           initialTab: y,
-          onClose: L,
+          onClose: C,
           onProCampaignsRefresh: oe,
-          onRefreshProAudiences: A,
+          onRefreshProAudiences: B,
           openBroadcastSettings: E,
-          openCustomerBasePanel: D,
+          openCustomerBasePanel: T,
           openDataSharingPanel: x,
           openContactImport: I,
           openComposer: k,
           proAccountPerformanceCard:
-            O == null || i == null
+            A == null || i == null
               ? null
               : r("WAWebBizBroadcastProAccountPerformance.react"),
           proAudienceTable: a,
           proAudienceTableEmptyState: j,
-          proBroadcastTable: O == null ? null : M,
+          proBroadcastTable: A == null ? null : w,
           proTopBroadcastsCard:
-            O == null || i == null
+            A == null || i == null
               ? null
               : o("WAWebBizBroadcastProTopBroadcasts.react")
                   .WAWebBizBroadcastProTopBroadcasts,
         },
         me = function (t, n, r) {
-          return d.jsx(
-            N,
+          return m.jsx(
+            M,
             babelHelpers.extends({}, de, {
               isSubscriberPoolRefreshing: t,
               onRetrySubscriberPool: ie,
-              queryRef: O,
+              queryRef: A,
               subscriberPoolRetryKey: n,
               subscriberPoolState: r,
             }),
@@ -445,11 +481,11 @@ __d(
         },
         pe = H != null && H.queryRef === q,
         _e = (t = H == null ? void 0 : H.retryKey) != null ? t : 0,
-        fe = d.jsxs(R.Provider, {
+        fe = m.jsxs(L.Provider, {
           value: ce,
           children: [
             q != null && !pe
-              ? d.jsx(
+              ? m.jsx(
                   o("WAWebErrorBoundary.react").ErrorBoundary,
                   {
                     fallback: o("WAWebNullFunc").returnNull,
@@ -457,9 +493,9 @@ __d(
                     onError: function () {
                       return se(q, Z);
                     },
-                    children: d.jsx(p, {
+                    children: m.jsx(_, {
                       fallback: null,
-                      children: d.jsx($, {
+                      children: m.jsx(P, {
                         onResolve: le,
                         queryRef: q,
                         retryKey: Z,
@@ -469,13 +505,13 @@ __d(
                   Z,
                 )
               : null,
-            d.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
+            m.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
               fallback: o("WAWebNullFunc").returnNull,
               name: "biz-broadcast-pro-home-audience-state",
               onError: ue,
-              children: d.jsx(p, {
+              children: m.jsx(_, {
                 fallback: null,
-                children: d.jsx(T, { onResolve: K, queryRef: _ }),
+                children: m.jsx(D, { onResolve: K, queryRef: p }),
               }),
             }),
             me(
@@ -489,7 +525,7 @@ __d(
         });
       return i == null
         ? fe
-        : d.jsx(
+        : m.jsx(
             o("WAWebBizBroadcastProAccountInsightsProvider.react")
               .WAWebBizBroadcastProAccountInsightsProvider,
             {
@@ -500,32 +536,32 @@ __d(
             },
           );
     }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(e) {
+    T.displayName = T.name + " [from " + i.id + "]";
+    function D(e) {
       var t = e.onResolve,
         n = e.queryRef;
-      return d.jsx(
+      return m.jsx(
         o("WAWebBizBroadcastProAudienceTableQuery")
           .WAWebBizBroadcastProAudienceTableQueryNullableReader,
         {
           queryRef: n,
           children: function (n) {
-            return d.jsx(D, { emptyState: x(n), onResolve: t });
+            return m.jsx(x, { emptyState: $(n), onResolve: t });
           },
         },
       );
     }
-    T.displayName = T.name + " [from " + i.id + "]";
-    function D(e) {
+    D.displayName = D.name + " [from " + i.id + "]";
+    function x(e) {
       var t = e.emptyState,
         n = e.onResolve;
-      h(
+      y(
         function () {
           n(t);
         },
         [t, n],
       );
-      var o = f(
+      var o = g(
         function () {
           return n("unavailable");
         },
@@ -533,21 +569,21 @@ __d(
       );
       return (r("useWAWebOnUnmount")(o), null);
     }
-    D.displayName = D.name + " [from " + i.id + "]";
-    function x(e) {
+    x.displayName = x.name + " [from " + i.id + "]";
+    function $(e) {
       return e == null ? "unavailable" : e.length === 0 ? "empty" : "non_empty";
     }
-    function $(e) {
+    function P(e) {
       var t = e.onResolve,
         n = e.queryRef,
         r = e.retryKey;
-      return d.jsx(
+      return m.jsx(
         o("WAWebBizBroadcastProSubscriberPoolStateQuery")
           .WAWebBizBroadcastProSubscriberPoolStateQueryReader,
         {
           queryRef: n,
           children: function (o) {
-            return d.jsx(P, {
+            return m.jsx(N, {
               onResolve: t,
               queryRef: n,
               retryKey: r,
@@ -557,14 +593,14 @@ __d(
         },
       );
     }
-    $.displayName = $.name + " [from " + i.id + "]";
-    function P(e) {
+    P.displayName = P.name + " [from " + i.id + "]";
+    function N(e) {
       var t = e.onResolve,
         n = e.queryRef,
         r = e.retryKey,
         o = e.subscriberPoolState;
       return (
-        h(
+        y(
           function () {
             t(n, r, o);
           },
@@ -573,8 +609,8 @@ __d(
         null
       );
     }
-    P.displayName = P.name + " [from " + i.id + "]";
-    function N(e) {
+    N.displayName = N.name + " [from " + i.id + "]";
+    function M(e) {
       var t = e.entryPoint,
         n = e.initialTab,
         a = e.isSubscriberPoolRefreshing,
@@ -583,7 +619,7 @@ __d(
         s = e.onRefreshProAudiences,
         u = e.onRetrySubscriberPool,
         c = e.openBroadcastSettings,
-        m = e.openComposer,
+        d = e.openComposer,
         p = e.openContactImport,
         _ = e.openCustomerBasePanel,
         f = e.openDataSharingPanel,
@@ -592,10 +628,10 @@ __d(
         y = e.proAudienceTableEmptyState,
         C = e.proBroadcastTable,
         b = e.proTopBroadcastsCard,
-        S = e.queryRef,
+        v = e.queryRef,
         R = e.subscriberPoolRetryKey,
         L = e.subscriberPoolState,
-        E = v(null),
+        E = S(null),
         k = E[0],
         I = E[1],
         T = r("useWAWebBizBroadcastProSubscriberPoolSetup")({
@@ -616,7 +652,7 @@ __d(
           openCustomerBasePanel: _,
           openDataSharingPanel: f,
           openContactImport: p,
-          openComposer: m,
+          openComposer: d,
           proAccountPerformanceCard: g,
           proAudienceManagementConfig: {
             subscriberPoolID: x,
@@ -627,29 +663,36 @@ __d(
           proBroadcastTable: C,
           proTopBroadcastsCard: b,
         };
-      return S == null || S === k
-        ? d.jsx(
+      return v == null || v === k
+        ? m.jsx(
             o("WAWebBusinessBroadcastProHomeFlowBoundary")
               .WAWebBusinessBroadcastProHomeFlowBoundary,
             babelHelpers.extends({}, $, { proHomeQueryRef: null }),
           )
-        : d.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
+        : m.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
             fallback: o("WAWebNullFunc").returnNull,
             name: "biz-broadcast-pro-home-query",
             onError: function () {
-              return I(S);
+              (v.variables.includeIssues &&
+                o(
+                  "WAWebBusinessBroadcastUserJourneyLogger",
+                ).BusinessBroadcastUserJourneyLogger.logCampaignIssue(
+                  o("WAWebBBCampaignIssueLogs").campaignIssuesLoadFailed,
+                  "table",
+                ),
+                I(v));
             },
-            children: d.jsx(
+            children: m.jsx(
               o("WAWebBizBroadcastProCampaignTableQuery")
                 .WAWebBizBroadcastProHomeQueryReader,
-              babelHelpers.extends({}, $, { queryRef: S }),
+              babelHelpers.extends({}, $, { queryRef: v }),
             ),
           });
     }
-    N.displayName = N.name + " [from " + i.id + "]";
-    var M = function (t) {
-      var e = r("nullthrows")(g(R), "Expected a BB Pro Home query context");
-      return d.jsx(
+    M.displayName = M.name + " [from " + i.id + "]";
+    var w = function (t) {
+      var e = r("nullthrows")(h(L), "Expected a BB Pro Home query context");
+      return m.jsx(
         r("WAWebBizBroadcastProHomeBroadcastTable.react"),
         babelHelpers.extends({}, t, {
           errorBoundaryResetKey: e.errorBoundaryResetKey,
@@ -658,7 +701,7 @@ __d(
         }),
       );
     };
-    function w(e) {
+    function A(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         n = o("CometRelay").loadQuery(
           e,
@@ -699,28 +742,28 @@ __d(
         throw (n.dispose(), e);
       }
     }
-    function A(e) {
+    function F(e) {
       return function (n) {
-        return d.jsx(
+        return m.jsx(
           r("WAWebBizBroadcastProHomeAudienceTable.react"),
           babelHelpers.extends({}, n, { queryRef: e }),
         );
       };
     }
-    function F() {
+    function O() {
       o("WAWebToastManager").ToastManager.open(
-        d.jsx(o("WAWebToast.react").Toast, {
+        m.jsx(o("WAWebToast.react").Toast, {
           msg: o(
             "WAWebBizBroadcastsHomeStrings",
           ).getBroadcastProLoadFailedInlineMessage(),
         }),
       );
     }
-    function O() {
+    function B() {
       o("WAWebDrawerManager").DrawerManager.closeDrawerFullscreen();
     }
-    ((l.openBusinessBroadcastProHomeFlow = L),
-      (l.WAWebPrepareBusinessBroadcastProHomeFlow = E));
+    ((l.openBusinessBroadcastProHomeFlow = E),
+      (l.WAWebPrepareBusinessBroadcastProHomeFlow = k));
   },
   98,
 );

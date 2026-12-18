@@ -15,92 +15,189 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = /\u200B/g;
-    function c(e) {
-      return e.replace(u, "").trim() === "";
-    }
+      u,
+      c = /\u200B/g;
     function d(e) {
+      return e.replace(c, "").trim() === "";
+    }
+    function m(e) {
       return (
         e.has(o("WAWebLexicalUtils").TEXT_SEND_CLEAR_UPDATE_TAG) ||
         e.has(o("WAWebLexicalUtils").PROGRAMMATIC_TEXT_UPDATE_TAG)
       );
     }
-    function m(e, t) {
-      var n = c(e != null ? e : ""),
-        r = !1;
+    function p(e, t) {
+      var n = d(e != null ? e : ""),
+        r = !1,
+        a = null;
       return {
-        onEditorUpdate: function (t, a, i) {
-          if (a.has(o("WAWebLexicalUtils").TEXT_SEND_CLEAR_UPDATE_TAG)) {
-            ((n = c(t)), (r = !1));
+        onEditorUpdate: function (t, i, l) {
+          if (i.has(o("WAWebLexicalUtils").TEXT_SEND_CLEAR_UPDATE_TAG)) {
+            ((n = d(t)), (r = !1), f(a));
             return;
           }
-          if (a.has(o("WAWebLexicalUtils").PROGRAMMATIC_TEXT_UPDATE_TAG)) {
-            ((n = c(t)), n && (r = !1));
+          if (i.has(o("WAWebLexicalUtils").PROGRAMMATIC_TEXT_UPDATE_TAG)) {
+            ((n = d(t)), n && ((r = !1), f(a)));
             return;
           }
-          if (!i) {
+          if (!l) {
             r = !0;
-            var e = c(t);
-            e !== n && ((n = e), f(e ? 21 : 20));
+            var e = d(t);
+            if (e !== n) {
+              n = e;
+              var s = a != null ? a : _();
+              ((a = s), y(e ? 21 : 20, s));
+            }
           }
         },
         onUserPointerDown: function () {
           r = !0;
         },
         onExit: function () {
-          (t && r && !n && f(22), (r = !1));
+          (t && r && !n && y(22, a), (r = !1), f(a));
         },
       };
     }
-    var p = r("JSResourceForInteraction")(
+    function _() {
+      return {
+        kind: "none",
+        screenName: null,
+        sessionId: null,
+        accountToken: null,
+      };
+    }
+    function f(e) {
+      e != null && (e.kind = "none");
+    }
+    var g = r("JSResourceForInteraction")(
         "WAWebPathfinderComposerEventsEmitter",
       ).__setRef("WAWebPathfinderComposerEvents"),
-      _ = o("WAWebPathfinderDeferredEmitter").createPathfinderDeferredEmitter(
-        p,
+      h = o("WAWebPathfinderDeferredEmitter").createPathfinderDeferredEmitter(
+        g,
         function (e, t) {
-          e.emitPathfinderComposerEvent(t);
+          (t.exitScreenName !== void 0 && D(t.exitScreenName)) ||
+            e.emitPathfinderComposerEvent(t.event);
         },
         "pathfinder-composer-event-load-failed",
       );
-    function f(t) {
+    function y(e, t) {
       try {
-        var n = t === 22,
+        var n = e === 22,
           r = n
             ? o("WAWebPathfinderScreenName").getCurrentScreenName()
             : o("WAWebPathfinderScreenName").getEditingScreenName();
-        if (g(n, r)) return;
-        var a = {
-          customEventType: t,
-          capturedAt: {
-            timestampMs: Date.now(),
-            screenName: r,
-            unifiedSessionId: C(),
-            heldBackSurface: null,
-            accountToken: o(
-              "WAWebPathfinderAccountToken",
-            ).getPathfinderCaptureAccountToken(),
-          },
-        };
-        _(a);
-      } catch (t) {
-        o("WALogger")
-          .WARN(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "[pathfinder] composer event not recorded (",
-                ")",
-              ])),
-            y(t),
-          )
-          .sendLogs("pathfinder-composer-event-record-failed");
+        if (T(n, r)) {
+          C(n, t);
+          return;
+        }
+        b(e, n, t, r);
+      } catch (e) {
+        (f(t), L(e));
       }
     }
-    function g(e, t) {
+    function C(e, t) {
+      !e &&
+        t != null &&
+        E(
+          t,
+          null,
+          !0,
+          $(),
+          o("WAWebPathfinderAccountToken").getPathfinderCaptureAccountToken(),
+        );
+    }
+    function b(e, t, n, r) {
+      t ? S(n, r) : n != null && v(e, n, r);
+    }
+    function v(e, t, n) {
+      var r = $(),
+        a = o("WAWebPathfinderAccountToken").getPathfinderCaptureAccountToken();
+      (E(t, n, !1, r, a),
+        h({
+          event: {
+            customEventType: e,
+            capturedAt: {
+              timestampMs: Date.now(),
+              screenName: n,
+              unifiedSessionId: r,
+              heldBackSurface: null,
+              accountToken: a,
+            },
+          },
+        }));
+    }
+    function S(e, t) {
+      var n = $(),
+        r = o("WAWebPathfinderAccountToken").getPathfinderCaptureAccountToken();
+      h({
+        event: {
+          customEventType: 22,
+          capturedAt: {
+            timestampMs: Date.now(),
+            screenName: k(e, t, n, r),
+            unifiedSessionId: n,
+            heldBackSurface: void 0,
+            accountToken: r,
+          },
+        },
+        exitScreenName: R() ? void 0 : t,
+      });
+    }
+    function R() {
+      try {
+        return g.getModuleIfRequired() != null;
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[pathfinder] composer emitter readiness unreadable (",
+                  ")",
+                ])),
+              x(t),
+            )
+            .sendLogs("pathfinder-composer-emitter-probe-failed"),
+          !1
+        );
+      }
+    }
+    function L(e) {
+      o("WALogger")
+        .WARN(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[pathfinder] composer event not recorded (",
+              ")",
+            ])),
+          x(e),
+        )
+        .sendLogs("pathfinder-composer-event-record-failed");
+    }
+    function E(e, t, n, r, o) {
+      ((e.kind = n ? "withheld" : "eligible"),
+        (e.screenName = n ? null : t),
+        (e.sessionId = r),
+        (e.accountToken = o));
+    }
+    function k(e, t, n, r) {
+      return e == null || e.accountToken !== r
+        ? t
+        : e.kind === "withheld"
+          ? null
+          : e.kind === "eligible" && I(e, n)
+            ? e.screenName
+            : t;
+    }
+    function I(e, t) {
+      return e.screenName != null && e.sessionId === t && !D(e.screenName);
+    }
+    function T(e, t) {
       return (
-        (!e && o("WAWebPathfinderKeyboard").isCurrentEditWithheld()) || h(t)
+        (!e && o("WAWebPathfinderKeyboard").isCurrentEditWithheld()) || D(t)
       );
     }
-    function h(e) {
+    function D(e) {
       try {
         return (
           o("WAWebPathfinderHeldBackSurface").isHeldBackEvent({
@@ -112,28 +209,28 @@ __d(
         return (
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[pathfinder] held-back verdict unreadable (",
                   ")",
                 ])),
-              y(e),
+              x(e),
             )
             .sendLogs("pathfinder-composer-event-held-back-unreadable"),
           !0
         );
       }
     }
-    function y(e) {
+    function x(e) {
       return e instanceof Error ? e.name : typeof e;
     }
-    function C() {
+    function $() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    ((l.isComposerTextBlank = c),
-      (l.isComposerAppWrite = d),
-      (l.createComposerPathfinderTracker = m));
+    ((l.isComposerTextBlank = d),
+      (l.isComposerAppWrite = m),
+      (l.createComposerPathfinderTracker = p));
   },
   98,
 );

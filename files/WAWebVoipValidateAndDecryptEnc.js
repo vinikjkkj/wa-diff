@@ -79,14 +79,13 @@ __d(
         var f = await _(s, i),
           g = f.decrypted,
           h = f.result;
-        return (
-          h === o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
-            (a.unsafeSetNodeContent(new Uint8Array(r("nullthrows")(g))),
+        return h === o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS
+          ? (a.unsafeSetNodeContent(new Uint8Array(r("nullthrows")(g))),
             await o("WAWebSignalProtocolStore")
               .getSignalProtocolStore()
-              .flushBufferToDiskIfNotMemOnlyMode()),
-          { result: h, retryCount: l }
-        );
+              .flushBufferToDiskIfNotMemOnlyMode(),
+            { result: h, retryCount: l, usedPqSession: s.sessionType === "pq" })
+          : { result: h, retryCount: l };
       } catch (e) {
         return (
           o("WALogger").WARN(

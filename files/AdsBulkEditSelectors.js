@@ -293,38 +293,60 @@ __d(
           );
         },
         { name: i.id + ".draftPublishDisabledReasonSelector" },
-      ),
-      D = e(function (e) {
+      );
+    function D(e, t) {
+      return e != null
+        ? "NO_PUBLISH_PERMISSION"
+        : t === "ENABLED"
+          ? null
+          : String(t);
+    }
+    var x = e(function (e) {
         return r("adsCreateSelector")(
           [m[e], r("AdsAccountStore").getSelectedAccount, T],
           function (n, r, a) {
-            var t = n.map(function (e) {
-                return e.current;
-              }),
-              i = Array.from(t.keys()),
-              l = !i.every(function (t) {
-                return I(t, e);
-              }),
-              s =
-                o(
-                  "AdsAccountCreationUtils",
-                ).getAccountHasNoPublishPermissionDisabledReason(
-                  r.getValue(),
-                ) != null;
-            return s || l || a !== "ENABLED";
+            var t = D(
+              o(
+                "AdsAccountCreationUtils",
+              ).getAccountHasNoPublishPermissionDisabledReason(r.getValue()),
+              a,
+            );
+            if (t != null) return t;
+            var i = Array.from(
+              n
+                .map(function (e) {
+                  return e.current;
+                })
+                .keys(),
+            );
+            return i.every(function (t) {
+              return I(t, e);
+            })
+              ? null
+              : "UNPUBLISHED_OBJECTS";
           },
           { name: i.id },
         );
       }),
-      x = r("adsCreateSelector")(
+      $ = e(function (e) {
+        return r("adsCreateSelector")(
+          [x[e]],
+          function (t) {
+            return t != null;
+          },
+          { name: i.id },
+        );
+      }),
+      P = r("adsCreateSelector")(
         [r("AdsAccountStore").getSelectedAccount, T],
         function (t, n) {
           var e = o(
-            "AdsAccountCreationUtils",
-          ).getAccountHasNoPublishPermissionDisabledReason(t.getValue());
-          return e != null
+              "AdsAccountCreationUtils",
+            ).getAccountHasNoPublishPermissionDisabledReason(t.getValue()),
+            r = D(e, n);
+          return r === "NO_PUBLISH_PERMISSION"
             ? e
-            : n !== "ENABLED"
+            : r != null
               ? o(
                   "AdsPEDraftPublishDisabledSelectors",
                 ).createReasonDescSelectorLogic(n, t.getValue())
@@ -332,7 +354,7 @@ __d(
         },
         { name: i.id + ".publishedDisabledReasonSelector" },
       ),
-      $ = e(function (e) {
+      N = e(function (e) {
         return r("adsCreateSelector")(
           [
             m[e],
@@ -363,9 +385,9 @@ __d(
           { name: i.id },
         );
       }),
-      P = e(function (e) {
+      M = e(function (e) {
         return r("adsCreateSelector")(
-          [d[e], $[e]],
+          [d[e], N[e]],
           function (t, n) {
             var e = r("AdsBulkEditMenuPluginResolver").resolve({
                 dialogType: t,
@@ -385,9 +407,9 @@ __d(
           { name: i.id },
         );
       }),
-      N = e(function (e) {
+      w = e(function (e) {
         return r("adsCreateSelector")(
-          [u[e], c[e], m[e], P[e], g[e], d[e]],
+          [u[e], c[e], m[e], M[e], g[e], d[e]],
           function (t, n, r, a, i, l) {
             var e = t.filterType;
             return o("AdsBulkEditUtils").getDisplayedRows(r, n, e, a, i, l);
@@ -395,7 +417,7 @@ __d(
           { name: i.id },
         );
       }),
-      M = r("adsCreateSelector")(
+      A = r("adsCreateSelector")(
         [
           r("adsUEditorSelectedCampaignPlainObjectsSelector"),
           r("AdsAdgroupCombinedIDNameStore").getForCampaignsSelector,
@@ -418,19 +440,19 @@ __d(
         },
         { name: i.id + ".bulkEditCampaignIDToAdgroupIDMap" },
       ),
-      w = e(function (e) {
+      F = e(function (e) {
         return r("adsCreateStructuredSelector")(
           {
             changedColumnsByRowMap: c[e],
             columnsConfig: f[e],
-            displayedRows: N[e],
-            errorsByObjectID: P[e],
+            displayedRows: w[e],
+            errorsByObjectID: M[e],
             selection: h[e],
           },
           i.id,
         );
       }),
-      A = e(function (e) {
+      O = e(function (e) {
         return r("adsCreateSelector")(
           [c[e]],
           function (t) {
@@ -439,10 +461,10 @@ __d(
           { name: i.id },
         );
       }),
-      F = e(function (e) {
+      B = e(function (e) {
         return r("adsCreateSelector")(
           [
-            N[e],
+            w[e],
             u[e],
             c.ad,
             c.ad_set,
@@ -451,26 +473,27 @@ __d(
             p.ad,
             p.ad_set,
             p.campaign,
-            D[e],
-            x,
+            $[e],
+            P,
+            x[e],
             S[e],
             m[e],
             r("AdsBulkEditCampaignStructureProvider").toFluxSelector(),
           ],
-          function (n, a, i, l, s, u, c, d, m, p, _, f, g, h) {
+          function (n, a, i, l, s, u, c, d, m, p, _, f, g, h, y) {
             var t,
-              y,
               C,
               b,
-              v = a.bulkAdoptTipType,
-              S = a.isApplyDisabled,
-              R = a.source,
-              L = h.selectedIDs,
-              E = g.map(function (e) {
+              v,
+              S = a.bulkAdoptTipType,
+              R = a.isApplyDisabled,
+              L = a.source,
+              E = y.selectedIDs,
+              k = h.map(function (e) {
                 return e.current;
               }),
-              k = Array.from(E.keys()),
-              I = r("immutable").Map(
+              I = Array.from(k.keys()),
+              T = r("immutable").Map(
                 ((t = {}),
                 (t.ad = c.map(function (e) {
                   return e.current;
@@ -483,55 +506,56 @@ __d(
                 })),
                 t),
               ),
-              T = r("AdsBulkEditMenuPluginResolver").resolve({ dialogType: u }),
-              D =
+              D = r("AdsBulkEditMenuPluginResolver").resolve({ dialogType: u }),
+              x =
                 o(
                   "AdsBulkEditGKQEUtil",
                 ).isPassingBulkEditModalCascadingSelectionGK(!0) &&
-                (y = (C = L.get(e)) == null ? void 0 : C.size) != null
-                  ? y
-                  : g.size,
-              x = o("AdsBulkEditDialogContentUtils").getBulkEditDialogTitle(
-                D,
-                T.getLabel(),
+                (C = (b = E.get(e)) == null ? void 0 : b.size) != null
+                  ? C
+                  : h.size,
+              $ = o("AdsBulkEditDialogContentUtils").getBulkEditDialogTitle(
+                x,
+                D.getLabel(),
                 e,
               ),
-              $ = n.size > 0 ? T.getSummarySection() : null,
-              P = r("AdsBulkEditMenuItems")[e][u] != null,
-              N = r("adsBulkAdoptOpportunityShouldShowBulkAdoptNux")(
-                r("nullthrows")(I.get(e)),
-                v,
+              P = n.size > 0 ? D.getSummarySection() : null,
+              N = r("AdsBulkEditMenuItems")[e][u] != null,
+              M = r("adsBulkAdoptOpportunityShouldShowBulkAdoptNux")(
+                r("nullthrows")(T.get(e)),
+                S,
                 e,
               ),
-              M = r("immutable").Map(
-                ((b = {}), (b.campaign = s), (b.ad_set = l), (b.ad = i), b),
+              w = r("immutable").Map(
+                ((v = {}), (v.campaign = s), (v.ad_set = l), (v.ad = i), v),
               );
             return {
-              adObjectsMap: I,
-              bulkAdoptTipType: v,
-              changedColumnsByRowMap: M,
-              isApplyDisabled: S,
+              adObjectsMap: T,
+              bulkAdoptTipType: S,
+              changedColumnsByRowMap: w,
+              isApplyDisabled: R,
               isPublishDisabled: p,
               publishDisabledReason: _,
-              shouldDisplayMenu: P,
-              shouldDisplayPublishConfirmation: f,
-              shouldShowBulkAdoptFollowUpNux: N,
-              source: R,
-              summarySection: $,
-              title: x,
+              publishDisabledReasonCode: f,
+              shouldDisplayMenu: N,
+              shouldDisplayPublishConfirmation: g,
+              shouldShowBulkAdoptFollowUpNux: M,
+              source: L,
+              summarySection: P,
+              title: $,
               showEmptyState:
-                g.size === 0 &&
+                h.size === 0 &&
                 !o(
                   "AdsBulkEditGKQEUtil",
                 ).isPassingBulkEditModalInlineNavigationGK(!0),
-              selectedAdObjectIds: k,
-              selectedCountForLevel: D,
+              selectedAdObjectIds: I,
+              selectedCountForLevel: x,
             };
           },
           { name: i.id },
         );
       }),
-      O = e(function (e) {
+      W = e(function (e) {
         return r("adsCreateSelector")(
           [m[e]],
           function (t) {
@@ -543,7 +567,7 @@ __d(
           { name: i.id },
         );
       }),
-      B = e(function (e) {
+      q = e(function (e) {
         return r("adsCreateSelector")(
           [u[e]],
           function (t) {
@@ -553,33 +577,34 @@ __d(
           { name: i.id },
         );
       }),
-      W = e(function (e) {
+      U = e(function (e) {
         return r("adsCreateStructuredSelector")(
           {
             changedColumnsByRowMap: c[e],
-            errorsByObjectID: P[e],
-            filterType: B[e],
+            errorsByObjectID: M[e],
+            filterType: q[e],
             selection: h[e],
             lastDisplayedColumnKey: g[e],
           },
           i.id,
         );
       }),
-      q = {
+      V = {
         bulkControlSelector: b,
-        bulkEditAdObjectsSelector: O,
+        bulkEditAdObjectsSelector: W,
         bulkEditDialogTypeSelector: d,
-        bulkEditTableSelector: w,
-        bulkEditFieldsSelector: A,
-        bulkEditNavigationFieldsSelector: F,
+        bulkEditTableSelector: F,
+        bulkEditFieldsSelector: O,
+        bulkEditNavigationFieldsSelector: B,
         bulkEditNavigationHiddenRowsSelector: p,
-        bulkEditFilterSelector: W,
-        bulkEditCampaignIDToAdgroupIDMap: M,
-        isPublishDisabledSelector: D,
-        publishedDisabledReasonSelector: x,
+        bulkEditFilterSelector: U,
+        bulkEditCampaignIDToAdgroupIDMap: A,
+        isPublishDisabledSelector: $,
+        publishDisabledReasonCodeSelector: x,
+        publishedDisabledReasonSelector: P,
       },
-      U = q;
-    (o("AdsSelectorNameUtils").nameSelectorsInObject(q, i.id), (l.default = U));
+      H = V;
+    (o("AdsSelectorNameUtils").nameSelectorsInObject(V, i.id), (l.default = H));
   },
   98,
 );

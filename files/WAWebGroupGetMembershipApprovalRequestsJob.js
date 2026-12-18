@@ -8,6 +8,7 @@ __d(
     "WAWebApiMembershipApprovalRequestStore",
     "WAWebBackendApi",
     "WAWebBackendErrors",
+    "WAWebBoolFunc",
     "WAWebGroupDataEpoch",
     "WAWebGroupMembershipFormAnswersFetchGating",
     "WAWebGroupMembershipFormGating",
@@ -66,10 +67,7 @@ __d(
     }
     function g(e, t) {
       return (
-        t === void 0 &&
-          (t = function () {
-            return !0;
-          }),
+        t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
         d.enqueue(e.toString(), async function () {
           (await t()) &&
             (await o(

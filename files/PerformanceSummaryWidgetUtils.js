@@ -14,6 +14,7 @@ __d(
     var e = [
         "deliveryErrors",
         "deliveryWarnings",
+        "unrecordablePurchasesCard",
         "saWebsiteOnlyTrafficeGuidance",
         "performance",
         "MAIBAGoldenPathEntrypointCard",

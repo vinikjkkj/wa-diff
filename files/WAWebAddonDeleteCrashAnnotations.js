@@ -10,14 +10,22 @@ __d(
       s = new Set(),
       u = null,
       c = !1;
-    function d(t) {
+    function d(t, n) {
       return o("WAWebAICrashAnnotationGate").runAICrashAnnotation(
         "wa:addonDel",
         function () {
           if (s.size >= e) return null;
-          var n = self.performance.now(),
-            r = { value: { n: t, t: Math.round(n / 1e3) }, startMs: n };
-          return (s.add(r), p(), r);
+          var r = self.performance.now(),
+            o = {
+              value: {
+                n: t,
+                t: Math.round(r / 1e3),
+                src: n == null ? void 0 : n.src,
+                r: (n == null ? void 0 : n.restored) === !0 ? 1 : void 0,
+              },
+              startMs: r,
+            };
+          return (s.add(o), p(), o);
         },
       );
     }
@@ -29,9 +37,14 @@ __d(
           if (!(e == null || !s.delete(e))) {
             var n = Math.round(self.performance.now() - e.startMs),
               r = u;
-            ((r == null || n > ((t = r.ms) != null ? t : 0)) &&
-              (u = { n: e.value.n, ms: n }),
-              p());
+            if (r == null || n > ((t = r.ms) != null ? t : 0)) {
+              var o = e.value,
+                a = o.n,
+                i = o.r,
+                l = o.src;
+              u = { n: a, ms: n, src: l, r: i };
+            }
+            p();
           }
         },
       );

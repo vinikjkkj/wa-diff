@@ -1,6 +1,7 @@
 __d(
   "WebToXFeatureGating",
   [
+    "AdCampaignDestination",
     "AdsAPIAdgroupRecordUtils",
     "AdsAPICampaignRecordUtils",
     "AdsAPIObjectives",
@@ -13,6 +14,7 @@ __d(
     "WebToWhatsappUtils",
     "WebToXAdsUnifiedFalcoEvent",
     "gkx",
+    "justknobx",
     "qex",
   ],
   function (t, n, r, o, a, i, l) {
@@ -36,7 +38,7 @@ __d(
       return (
         o === void 0 && (o = !0),
         a === void 0 && (a = !1),
-        e && O(t, n, r) ? (a === !0 || o ? c(t, !0) : c(t, !1)) : !1
+        e && q(t, n, r) ? (a === !0 || o ? c(t, !0) : c(t, !1)) : !1
       );
     }
     function m(e, t, n, r) {
@@ -79,7 +81,7 @@ __d(
       if ((o === void 0 && (o = !0), a === void 0 && (a = !1), !u(e)))
         return !1;
       var i = !1;
-      return (t && O(e, r, n) ? (i = d(t, e, r, n, o, a)) : (i = c(e, o)), i);
+      return (t && q(e, r, n) ? (i = d(t, e, r, n, o, a)) : (i = c(e, o)), i);
     }
     function h(e) {
       return (
@@ -126,16 +128,27 @@ __d(
         L(e) ? (t ? r("qex")._("4806") === !0 : r("qex")._("4807") === !0) : !1
       );
     }
-    function k(e, t) {
+    function k(e) {
+      return (
+        e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS ||
+        e === r("AdsAPIOptimizationGoals").RETURN_ON_AD_SPEND ||
+        L(e)
+      );
+    }
+    function I(e, t) {
+      var n = t ? r("qex")._("3840") === !0 : r("qex")._("4006") === !0;
+      return n ? (e ? !0 : r("qex")._("4023") === !0) : !1;
+    }
+    function T(e, t) {
       return (
         t === void 0 && (t = !0),
         S(e) ? (t ? r("gkx")("6644") === !0 : r("gkx")("7071") === !0) : !1
       );
     }
-    function I(e, t, n, r) {
-      return e && O(t, n, r);
+    function D(e, t, n, r) {
+      return e && q(t, n, r);
     }
-    function T(
+    function x(
       e,
       t,
       n,
@@ -160,9 +173,10 @@ __d(
       S,
       R,
       L,
+      E,
     ) {
       r("WebToXAdsUnifiedFalcoEvent").log(function () {
-        var r, E, k;
+        var r, k, I;
         return {
           event: "wtd_eligibility_check",
           ad_account_id: e.account_id,
@@ -179,9 +193,9 @@ __d(
             "passes_eligibility_gk:" + String(l),
             "sales_primary_objective:" + String(u),
             "ig_spend_l28:" +
-              ((E = c == null ? void 0 : c.toString()) != null ? E : ""),
+              ((k = c == null ? void 0 : c.toString()) != null ? k : ""),
             "total_spend_l28:" +
-              ((k = d == null ? void 0 : d.toString()) != null ? k : ""),
+              ((I = d == null ? void 0 : d.toString()) != null ? I : ""),
             "ig_share:" + (p != null ? p.toFixed(4) : ""),
             "ig_share_threshold:" + _.toString(),
             "is_ig_heavy:" + String(f),
@@ -194,11 +208,12 @@ __d(
             "cas_expansion_qe_enabled:" + (S != null ? String(S) : ""),
             "non_oc_qe_enabled:" + (R != null ? String(R) : ""),
             "leads_qe_enabled:" + (L != null ? String(L) : ""),
+            "sales_expansion_offered:" + (E != null ? String(E) : ""),
           ].join(","),
         };
       });
     }
-    function D(e) {
+    function $(e) {
       var t;
       return e == null
         ? null
@@ -218,24 +233,34 @@ __d(
               e.is_instagram_account_backed_page,
           };
     }
-    function x(e) {
+    function P(e, t, n) {
+      var o;
+      if (r("justknobx")._("1450"))
+        return e === t &&
+          (n == null ? void 0 : n.id) === t &&
+          (n == null ? void 0 : n.ad_account_primary_objective) != null &&
+          (o = $(n)) != null
+          ? o
+          : void 0;
+    }
+    function N(e) {
       var t = null;
       return (
         h(e) ? (t = r("qex")._("772")) : y(e) && (t = r("qex")._("1740")),
         t != null ? t : s
       );
     }
-    function $(e) {
+    function M(e) {
       return h(e)
         ? r("qex")._("799") === !0
         : y(e)
           ? r("qex")._("1741") === !0
           : !1;
     }
-    function P(e) {
+    function w(e) {
       h(e) ? r("qex")._("1532") : y(e) && r("qex")._("1827");
     }
-    function N(e, t) {
+    function A(e, t) {
       var n, r;
       if (!C(t)) return { igShare: null, igShareThreshold: s, isIGHeavy: !1 };
       var o =
@@ -247,160 +272,185 @@ __d(
           null
             ? r
             : 0,
-        i = x(t),
+        i = N(t),
         l = o > 0 ? a / o : null,
         u = l != null && l > i;
       return { igShare: l, igShareThreshold: i, isIGHeavy: u };
     }
-    function M(e, t) {
-      return t.isIGHeavy && $(e);
+    function F(e, t) {
+      return t.isIGHeavy && M(e);
     }
-    function w(t, n, a, i, l, s) {
-      var u, c, d;
-      l === void 0 && (l = !0);
-      var m = r("gkx")("7672") === !0,
-        p = r("gkx")("7198") === !0,
-        _ = o("AdsPageUtils").getPageID(t),
-        f = typeof i == "function" ? i() : i,
-        g = o("AdsAPIAdgroupRecordUtils").isWebToIGDAd(t),
-        C =
-          (f == null ? void 0 : f.ad_account_primary_objective) ===
+    function O(t, n, a, i, l, s, u) {
+      var c, d, m;
+      (l === void 0 && (l = !0), u === void 0 && (u = !1));
+      var p = r("gkx")("7672") === !0,
+        _ = r("gkx")("7198") === !0,
+        f = o("AdsPageUtils").getPageID(t),
+        g = typeof i == "function" ? i() : i,
+        C = o("AdsAPIAdgroupRecordUtils").isWebToIGDAd(t),
+        T =
+          (g == null ? void 0 : g.ad_account_primary_objective) ===
           r("AdsAPIObjectives").OUTCOME_SALES,
-        k = N(f, n),
-        I = M(n, k),
-        D = h(n) && k.isIGHeavy ? I : null,
-        x = y(n) && k.isIGHeavy ? I : null,
-        $ =
-          (f == null || (u = f.connected_instagram_account) == null
+        D = A(g, n),
+        $ = F(n, D),
+        P = h(n) && D.isIGHeavy ? $ : null,
+        N = y(n) && D.isIGHeavy ? $ : null,
+        M =
+          (g == null || (c = g.connected_instagram_account) == null
             ? void 0
-            : u.user_igid) != null,
-        w = (f == null ? void 0 : f.is_instagram_account_backed_page) === !0,
-        A = p ? null : r("qex")._("4596") === !0,
-        F = L(a) ? r("qex")._("4806") === !0 : null,
-        O =
-          s == null || (c = s.targeting) == null
+            : c.user_igid) != null,
+        O = (g == null ? void 0 : g.is_instagram_account_backed_page) === !0,
+        B = _ ? null : r("qex")._("4596") === !0,
+        W = L(a) ? r("qex")._("4806") === !0 : null,
+        q =
+          s == null || (d = s.targeting) == null
             ? void 0
-            : c.publisher_platforms,
-        B = O == null ? !0 : O.includes("facebook"),
-        W = O == null ? !0 : O.includes("instagram"),
-        q = W && !B;
-      if (m)
+            : d.publisher_platforms,
+        U = q == null ? !0 : q.includes("facebook"),
+        V = q == null ? !0 : q.includes("instagram"),
+        H = V && !U;
+      if (p)
         return (
-          T(
+          x(
             t,
-            _,
-            f == null ? void 0 : f.connected_ig_sends_l28,
-            g,
+            f,
+            g == null ? void 0 : g.connected_ig_sends_l28,
+            C,
             n,
             a,
+            _,
             p,
-            m,
-            C,
-            f == null ? void 0 : f.instagram_external_legal_budget_l28,
-            f == null ? void 0 : f.external_legal_budget_l28,
+            T,
+            g == null ? void 0 : g.instagram_external_legal_budget_l28,
+            g == null ? void 0 : g.external_legal_budget_l28,
             !0,
-            k.igShare,
-            k.igShareThreshold,
-            k.isIGHeavy,
-            D,
-            $,
-            w,
+            D.igShare,
+            D.igShareThreshold,
+            D.isIGHeavy,
+            P,
+            M,
+            O,
+            U,
+            V,
+            H,
             B,
             W,
-            q,
-            A,
-            F,
-            x,
+            N,
+            null,
           ),
           !0
         );
-      var U =
-          (d = f == null ? void 0 : f.connected_ig_sends_l28) != null ? d : 0,
-        V = !1;
-      U >= 1 && (V = r("qex")._("2385") === !0);
-      var H = V ? 1 : e,
-        G = U >= H,
-        z = S(n),
-        j = v(n, a),
-        K = j || E(a),
-        Q = z && K && G,
-        X = p || R(),
-        Y = X && Q,
-        J = C && b(n),
-        Z = J || I,
-        ee = k.isIGHeavy && !J,
-        te = Y && Z;
+      var G =
+          (m = g == null ? void 0 : g.connected_ig_sends_l28) != null ? m : 0,
+        z = !1;
+      G >= 1 && (z = r("qex")._("2385") === !0);
+      var j = z ? 1 : e,
+        K = G >= j,
+        Q = S(n),
+        X = v(n, a),
+        Y = X || E(a),
+        J = Q && Y && K,
+        Z = _ || R(),
+        ee = Z && J,
+        te = T && b(n),
+        ne = te || $,
+        re = D.isIGHeavy && !te,
+        oe = ee && ne,
+        ae =
+          u &&
+          n === r("AdsAPIObjectives").OUTCOME_SALES &&
+          !oe &&
+          M &&
+          V &&
+          k(a) &&
+          (_ || r("gkx")("22369") === !0),
+        ie = ae ? I(_, l) : null,
+        le = oe || ie === !0;
       return (
-        !l && Y && ee && P(n),
-        !l && !p && Q && Z && R(!1),
-        !l && !j && z && G && X && Z && E(a, !1),
-        T(
+        !l && ee && re && w(n),
+        !l && !_ && J && ne && R(!1),
+        !l && !X && Q && K && Z && ne && E(a, !1),
+        x(
           t,
-          _,
-          f == null ? void 0 : f.connected_ig_sends_l28,
-          g,
+          f,
+          g == null ? void 0 : g.connected_ig_sends_l28,
+          C,
           n,
           a,
+          _,
           p,
-          m,
-          C,
-          f == null ? void 0 : f.instagram_external_legal_budget_l28,
-          f == null ? void 0 : f.external_legal_budget_l28,
-          te,
-          k.igShare,
-          k.igShareThreshold,
-          k.isIGHeavy,
-          D,
-          $,
-          w,
+          T,
+          g == null ? void 0 : g.instagram_external_legal_budget_l28,
+          g == null ? void 0 : g.external_legal_budget_l28,
+          le,
+          D.igShare,
+          D.igShareThreshold,
+          D.isIGHeavy,
+          P,
+          M,
+          O,
+          U,
+          V,
+          H,
           B,
           W,
-          q,
-          A,
-          F,
-          x,
+          N,
+          ie,
         ),
-        te
+        le
       );
     }
-    function A(e, t, n, r, a) {
-      a === void 0 && (a = !0);
-      var i = e.objective,
-        l = o(
+    function B(e, t, n, a, i, l) {
+      (i === void 0 && (i = !0), l === void 0 && (l = "read"));
+      var s = e.objective,
+        u = o(
           "AdsAPIAdgroupRecordUtils",
         ).isFlexibleFormatAdOrCreativeAssetGroup(n),
-        s = o("AdsAPICampaignRecordUtils").getPromotedObjectType(i, t),
-        u = o("AdsODAXUtils").maybeTranslateObjective(
+        c = o("AdsAPICampaignRecordUtils").getPromotedObjectType(s, t),
+        d = o("AdsODAXUtils").maybeTranslateObjective(
           e.objective,
-          s,
+          c,
           t.optimization_goal,
         ),
-        c = !l || I(l, i, u, s);
-      if (y(i)) {
-        var d =
-          c &&
-          k(i) &&
-          u != null &&
+        m = !u || D(u, s, d, c),
+        p =
+          l !== "none" &&
+          s === r("AdsAPIObjectives").OUTCOME_SALES &&
+          t.destination_type === r("AdCampaignDestination").WEBSITE &&
+          c === r("AdsPromotedObjectTypes").PIXEL &&
+          m &&
+          T(s) &&
+          d != null &&
           o("AdsWebsiteExtensionTypeUtils").isWebsiteExtensionsRadioListEnabled(
-            i,
-            u,
+            s,
+            d,
             t,
           );
-        if (!d) return !1;
+      if (y(s)) {
+        var _ =
+          m &&
+          T(s) &&
+          d != null &&
+          o("AdsWebsiteExtensionTypeUtils").isWebsiteExtensionsRadioListEnabled(
+            s,
+            d,
+            t,
+          );
+        if (!_) return !1;
       }
-      return !w(n, i, t.optimization_goal, r, a, t) || !c ? !1 : k(i, a);
+      return !O(n, s, t.optimization_goal, a, i, t, p) || !m ? !1 : T(s, i);
     }
-    function F() {
+    function W() {
       return r("gkx")("11067") === !0;
     }
-    function O(e, t, n) {
+    function q(e, t, n) {
       return (
         t === r("AdsAPIObjectives").CONVERSIONS &&
         e === r("AdsAPIObjectives").OUTCOME_SALES &&
         n === r("AdsPromotedObjectTypes").PIXEL
       );
     }
-    function B(e, t) {
+    function U(e, t) {
       return (
         (e === r("AdsAPIObjectives").OUTCOME_SALES ||
           e === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT ||
@@ -410,13 +460,13 @@ __d(
           t === r("AdsPromotedObjectTypes").WEBSITE)
       );
     }
-    function W(e) {
+    function V(e) {
       return e ? r("qex")._("3823") === !0 : r("qex")._("3836") === !0;
     }
-    function q(e) {
+    function H(e) {
       return e ? r("qex")._("3961") === !0 : r("qex")._("3486") === !0;
     }
-    function U(e, t) {
+    function G(e, t) {
       return o("CTXChatBuilderFeatureGating").enableMessageTemplateForWTD(
         o("AdsWebsiteExtensionTypeUtils").getSelectedMessageExtensiontype(e),
         null,
@@ -424,7 +474,7 @@ __d(
         t,
       );
     }
-    function V(e, t) {
+    function z(e, t) {
       var n = t == null ? void 0 : t.whatsapp_numbers_info;
       if (e != null && n != null && n.length > 0) {
         var r = n.find(function (t) {
@@ -443,10 +493,10 @@ __d(
             (t == null ? void 0 : t.whatsapp_smb_device) === "SMBI"))
       );
     }
-    function H() {
+    function j() {
       return r("gkx")("20056");
     }
-    function G() {
+    function K() {
       return r("gkx")("4033");
     }
     ((l.isWTMEligibleObjective = u),
@@ -457,20 +507,21 @@ __d(
       (l.shouldShowWTXForL3CatalogAds = _),
       (l.enableWebToM = f),
       (l.isWTDLeadsObjective = y),
-      (l.checkWebToIGQE = k),
-      (l.shouldEnableWebToDFlexibleFormat = I),
-      (l.toWebToIGDTargetingPage = D),
-      (l.checkPassesWebToIGDTargetingCriteria = w),
-      (l.enableWebToIGD = A),
-      (l.isWebToWAActiveAdvertiser = F),
-      (l.shouldEnableWTXFlexibleFormat = O),
-      (l.isEligibleForWTXDefaultingAnyObjective = B),
-      (l.enableWTDFollowUp = W),
-      (l.enableWTDChatBuilderDefaultExpanded = q),
-      (l.isMessagingTemplateEnabledForWTD = U),
-      (l.isPersonalOrSMBWANumber = V),
-      (l.isAdAccountOptedOutOfWTMDefaulting = H),
-      (l.isAdAccountExcludedFromWTXDefaulting = G));
+      (l.checkWebToIGQE = T),
+      (l.shouldEnableWebToDFlexibleFormat = D),
+      (l.toWebToIGDTargetingPage = $),
+      (l.getWebToIGDTargetingPageFromAuctionResponse = P),
+      (l.checkPassesWebToIGDTargetingCriteria = O),
+      (l.enableWebToIGD = B),
+      (l.isWebToWAActiveAdvertiser = W),
+      (l.shouldEnableWTXFlexibleFormat = q),
+      (l.isEligibleForWTXDefaultingAnyObjective = U),
+      (l.enableWTDFollowUp = V),
+      (l.enableWTDChatBuilderDefaultExpanded = H),
+      (l.isMessagingTemplateEnabledForWTD = G),
+      (l.isPersonalOrSMBWANumber = z),
+      (l.isAdAccountOptedOutOfWTMDefaulting = j),
+      (l.isAdAccountExcludedFromWTXDefaulting = K));
   },
   98,
 );

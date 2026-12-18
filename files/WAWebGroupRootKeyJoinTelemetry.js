@@ -6,6 +6,7 @@ __d(
     "WAHex",
     "WALogger",
     "WAPromiseQueue",
+    "WAWebBoolFunc",
     "WAWebGroupRootKeyCompanionRestriction",
     "WAWebGroupRootKeyRecoveryTelemetry",
     "WAWebGroupRootKeyStore",
@@ -131,14 +132,9 @@ __d(
       var n = o("WAWebGroupRootKeyTelemetryWakeup").startTelemetryClock(t);
       return _.enqueue(e.toString(), function () {
         return b(e, n, null);
-      }).then(
-        function () {
-          return !0;
-        },
-        function (e) {
-          return (R(e), !1);
-        },
-      );
+      }).then(o("WAWebBoolFunc").returnTrue, function (e) {
+        return (R(e), !1);
+      });
     }
     async function b(e, t, n) {
       var r,

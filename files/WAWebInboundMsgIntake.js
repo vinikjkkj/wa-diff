@@ -115,24 +115,26 @@ __d(
     }
     async function c(e) {
       var t = e.input,
-        n = e.sessionScope,
-        r = [],
-        a = null;
+        n = e.msgKey,
+        r = e.sessionScope,
+        a = [],
+        i = null;
       o("WAWebMessageQueuePath").setMessageQueuePath(
         t.msgInfo,
         "persisted_intake",
       );
-      var i = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
+      var l = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
         t,
         function (e, t) {
-          return m(e, t, r);
+          return m(e, t, a);
         },
-        n != null ? n : void 0,
+        r != null ? r : void 0,
         {
           deferSignalFlush: !0,
+          msgKey: n,
           writePlaceholder: function (t) {
             return (
-              (a = o(
+              (i = o(
                 "WAWebInboundMsgRowPlaceholder",
               ).toInboundMsgRowPlaceholder(t)),
               o("WAWebMessageProcessPlaceholder").wouldRenderPlaceholder(t)
@@ -140,7 +142,7 @@ __d(
           },
         },
       );
-      return { decryptResult: i, parts: r, placeholder: a };
+      return { decryptResult: l, parts: a, placeholder: i };
     }
     function d(e, t) {
       e.msgInfo.offline != null &&

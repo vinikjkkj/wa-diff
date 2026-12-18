@@ -32,9 +32,9 @@ __d(
     async function h(e) {
       if (o("WAWebAeaAccountCategory").isAeaBotAccount(e)) return null;
       var t = o("WAWebLidMigrationUtils").toUserLidOrThrow(e),
-        n = await o("WAWebGetChatRecordByAccountLid").getChatRecordByAccountLid(
-          t,
-        ),
+        n = await o("WAWebSchemaChat")
+          .getChatTable()
+          .equals(["accountLid"], t.toString()),
         r = n[0],
         a =
           (r == null ? void 0 : r.aeaThreadState) == null
@@ -193,9 +193,9 @@ __d(
     async function L(e) {
       var t = o("WAWebLidMigrationUtils").toUserLid(e);
       if (t == null) return !1;
-      var n = await o(
-          "WAWebGetChatRecordByAccountLid",
-        ).getChatRecordByAccountLid(t),
+      var n = await o("WAWebSchemaChat")
+          .getChatTable()
+          .equals(["accountLid"], t.toString()),
         r = n[0];
       return (r == null ? void 0 : r.aeaThreadState) == null;
     }

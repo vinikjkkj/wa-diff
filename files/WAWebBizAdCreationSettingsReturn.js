@@ -17,67 +17,71 @@ __d(
         ),
         t = e == null ? void 0 : e.drawer;
       if (!(e == null || t == null)) {
-        var n = e.drawerContext,
-          a = !1;
+        var n = e.allowRotateFocusEscape,
+          a = e.drawerContext,
+          i = e.escapable,
+          l = !1;
         return function () {
-          a ||
-            ((a = !0),
-            (async function (e, r, a, i, l, u) {
-              var c = o(
+          l ||
+            ((l = !0),
+            (async function (e, r, l, u, c, d) {
+              var m = o(
                 "WAWebDrawerManagerGlobalContext",
               ).getGlobalDrawerManager("fullscreen");
               if (
-                !(c == null || !(await c.closeDrawer(c.getCurrentDrawerId())))
+                !(m == null || !(await m.closeDrawer(m.getCurrentDrawerId())))
               ) {
-                var d =
+                var p =
                   (e = o(
                     "WAWebDrawerManagerGlobalContext",
                   ).getGlobalDrawerManager("mid")) == null
                     ? void 0
                     : e.getCurrentDrawerId();
                 await o("WAWebDocumentFlushed").documentFlushed();
-                var m = o(
+                var _ = o(
                   "WAWebDrawerManagerGlobalContext",
                 ).getGlobalDrawerManager("left");
                 if (
                   !(
-                    m == null ||
-                    m.getCurrentDrawerId() != null ||
+                    _ == null ||
+                    _.getCurrentDrawerId() != null ||
                     ((r = o(
                       "WAWebDrawerManagerGlobalContext",
                     ).getGlobalDrawerManager("fullscreen")) == null
                       ? void 0
                       : r.getCurrentDrawerId()) != null ||
-                    ((a = o(
+                    ((l = o(
                       "WAWebDrawerManagerGlobalContext",
                     ).getGlobalDrawerManager("mid")) == null
                       ? void 0
-                      : a.getCurrentDrawerId()) !== d
+                      : l.getCurrentDrawerId()) !== p
                   )
                 ) {
-                  var p = await m.openDrawer(t, {
+                  var f = await _.openDrawer(t, {
+                    allowRotateFocusEscape: n === !0,
+                    escapable: i,
                     focusOnUnMount: !0,
                     focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-                    newDrawerContext: n,
+                    newDrawerContext: a,
                   });
-                  if (p) {
-                    var _ = m.getCurrentDrawerId();
+                  if (f) {
+                    var g = _.getCurrentDrawerId();
                     (await o("WAWebDocumentFlushed").documentFlushed(),
-                      _ != null &&
-                        (i = o(
+                      g != null &&
+                        (u = o(
                           "WAWebDrawerManagerGlobalContext",
                         ).getGlobalDrawerManager("left")) != null &&
-                        i.isCurrentDrawer(_) &&
-                        ((l = o(
+                        u.isCurrentDrawer(g) &&
+                        ((c = o(
                           "WAWebDrawerManagerGlobalContext",
                         ).getGlobalDrawerManager("mid")) == null
                           ? void 0
-                          : l.getCurrentDrawerId()) === d &&
-                        ((u = o(
+                          : c.getCurrentDrawerId()) === p &&
+                        ((d = o(
                           "WAWebDrawerManagerGlobalContext",
                         ).getGlobalDrawerManager("fullscreen")) == null
                           ? void 0
-                          : u.getCurrentDrawerId()) == null &&
+                          : d.getCurrentDrawerId()) == null &&
                         (o("WAWebCmd").Cmd.setActiveNavBarItem(
                           o("WAWebNavBarTypes").NavBarItems.Settings,
                         ),
@@ -94,7 +98,7 @@ __d(
                   );
               })
               .finally(function () {
-                a = !1;
+                l = !1;
               }));
         };
       }

@@ -3,6 +3,7 @@ __d(
   [
     "WAWebDrawerManager",
     "WAWebDrawerManagerGlobalContext",
+    "WAWebInsetPanesGatingUtils",
     "WAWebIntroPanelV2.react",
     "WAWebSettingsDetailPane.react",
     "react",
@@ -92,7 +93,11 @@ __d(
       ) &&
         o("WAWebDrawerManager").DrawerManager.openDrawerMid(
           s.jsx(r("WAWebIntroPanelV2.react"), {}),
-          c,
+          babelHelpers.extends(
+            {},
+            c,
+            o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+          ),
         );
     }
     function L(e) {

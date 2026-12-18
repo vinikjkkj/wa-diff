@@ -48,10 +48,11 @@ __d(
       y = !1,
       C = !1,
       b = !1,
-      v = 1e3,
-      S = 6e4 * 3,
-      R = 5e3;
-    async function L() {
+      v = null,
+      S = 1e3,
+      R = 6e4 * 3,
+      L = 5e3;
+    async function E() {
       o("WALogger")
         .LOG(
           e ||
@@ -60,7 +61,7 @@ __d(
             ])),
         )
         .tags("history-sync");
-      var t = E();
+      var t = k();
       try {
         var n = o("WAWebUserPrefsHistorySync").getHistorySyncStatus();
         (o("WALogger").LOG(
@@ -84,7 +85,7 @@ __d(
             }),
           await o("WAPromiseDelays").delayMs(5e3));
       } catch (e) {}
-      (await Promise.race([t, o("WAPromiseDelays").delayMs(R)]),
+      (await Promise.race([t, o("WAPromiseDelays").delayMs(L)]),
         o("WAWebCoreActionsODS").isPageLoadComplete() ||
           (o("WAWebCoreActionsODS").logPageLoadError(),
           r("WAWebODS").incr("web.page_load.error.history_sync_incomplete")),
@@ -97,8 +98,8 @@ __d(
           o("WAWebLogoutReasonConstants").LogoutReason.HistorySyncTimeout,
         ));
     }
-    function E() {
-      return k().then(function (e) {
+    function k() {
+      return I().then(function (e) {
         return e == null
           ? void 0
           : e.commitCriticalSyncTimeoutFailure(
@@ -107,7 +108,7 @@ __d(
             );
       });
     }
-    function k() {
+    function I() {
       return h.load().catch(function (e) {
         return (
           o("WALogger")
@@ -122,18 +123,19 @@ __d(
         );
       });
     }
-    function I() {
+    function T() {
       var e = o("WAWebPairedOnLoginMark").takePairedOnLogin();
       return C || !(y || e) ? !1 : ((C = !0), !0);
     }
-    function T() {
+    function D() {
       ((y = !1),
         (b = !1),
+        (v = null),
         (C = !1),
         o("WAWebPairedOnLoginMark").clearPairedOnLogin(),
         o("WAWebLabyrinthLogout").stopLabyrinthCompanionOnboardingIfEnabled());
     }
-    async function D() {
+    async function x() {
       y ||
         b ||
         (await o("WAWebWamDeviceLinkReporter").setDeviceLinkPairStage(
@@ -145,19 +147,20 @@ __d(
         await o("WAWebUserPrefsGeneral").resetLoginCounter(),
         o("WAWebUserPrefsIsLoggedIn").setIsConnectedAsRegistered());
     }
-    async function x(e, t) {
+    async function $(e, t) {
       if (!(y || b)) {
         b = !0;
-        var n = o("WAWebLocalWipeRecord").startLocalWipeRecord(e);
+        var n = v != null ? v : { wipePath: e, reason: t },
+          a = o("WAWebLocalWipeRecord").startLocalWipeRecord(n.wipePath);
         (o("WAWebLabyrinthLogout").stopLabyrinthCompanionOnboardingIfEnabled(),
           o("WAWebMdSessionIdCache").clearMdSessionId(),
           await o("WAWebAdvSignatureApi").clearADVSecretKey());
-        var a = await r("WAWebClearCredentials")(),
-          i = a || (await $());
-        (await n(), o("WAWebReloadAfterLogout").reloadAfterLogout(i, t));
+        var i = await r("WAWebClearCredentials")(),
+          l = i || (await P());
+        (await a(), o("WAWebReloadAfterLogout").reloadAfterLogout(l, n.reason));
       }
     }
-    async function $() {
+    async function P() {
       try {
         await Promise.all([
           o("WAWebModelStorage").destroy(),
@@ -186,15 +189,28 @@ __d(
       }
       return !1;
     }
-    function P() {
+    function N() {
       new (o("WAShiftTimer").ShiftTimer)(function () {
-        x("start_logout.adv_validation_failure");
-      }).onOrAfter(v);
+        $("start_logout.adv_validation_failure");
+      }).onOrAfter(S);
     }
-    var N;
     function M() {
-      N == null &&
-        ((N = self.setTimeout(L, S)),
+      ((v = {
+        wipePath: "start_logout.pairing_host_mismatch",
+        reason: o("WAWebLogoutReasonConstants").LogoutReason
+          .PairingHostMismatch,
+      }),
+        new (o("WAShiftTimer").ShiftTimer)(function () {
+          $(
+            "start_logout.pairing_host_mismatch",
+            o("WAWebLogoutReasonConstants").LogoutReason.PairingHostMismatch,
+          );
+        }).onOrAfter(S));
+    }
+    var w;
+    function A() {
+      w == null &&
+        ((w = self.setTimeout(E, R)),
         o("WALogger")
           .LOG(
             p ||
@@ -202,13 +218,13 @@ __d(
                 "[history sync][initial bootstrap] timeout armed for ",
                 "ms",
               ])),
-            S,
+            R,
           )
           .tags("history-sync"),
-        k(),
+        I(),
         o("WAWebBackendEventBus").BackendEventBus.onInitialChatHistorySynced(
           function () {
-            (self.clearTimeout(N),
+            (self.clearTimeout(w),
               o("WALogger")
                 .LOG(
                   _ ||
@@ -220,7 +236,7 @@ __d(
           },
         ));
     }
-    function w() {
+    function F() {
       var e = o("WATimeUtils").unixTimeMs();
       (o("WALogger").LOG(
         f ||
@@ -241,13 +257,14 @@ __d(
           },
         ));
     }
-    ((l.takePairingForPushCount = I),
-      (l.resetCompanionReg = T),
-      (l.startLogin = D),
-      (l.startLogout = x),
-      (l.logoutAfterValidationFail = P),
-      (l.startInitialHistorySyncTimeout = M),
-      (l.initDevicePairingLatencyMeasurement = w));
+    ((l.takePairingForPushCount = T),
+      (l.resetCompanionReg = D),
+      (l.startLogin = x),
+      (l.startLogout = $),
+      (l.logoutAfterValidationFail = N),
+      (l.logoutAfterPairingHostMismatch = M),
+      (l.startInitialHistorySyncTimeout = A),
+      (l.initDevicePairingLatencyMeasurement = F));
   },
   98,
 );

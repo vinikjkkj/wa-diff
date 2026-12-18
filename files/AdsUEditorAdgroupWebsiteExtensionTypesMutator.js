@@ -257,7 +257,7 @@ __d(
           function (e) {
             return o(
               "AdsAdgroupCreativeAssetGroupsSpecMutators",
-            ).setDOFToggleSpecForCag(e, !0, !0);
+            ).setDefaultDOFToggleSpecForCag(e, !0);
           },
           function (e) {
             return o(

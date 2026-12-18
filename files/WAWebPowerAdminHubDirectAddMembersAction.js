@@ -8,7 +8,7 @@ __d(
     "WAWebBackendRuntime",
     "WAWebContactCollection",
     "WAWebGroupAdminChats",
-    "WAWebGroupMetadataTypeUtils",
+    "WAWebGroupMetadataGetters",
     "WAWebGroupModifyParticipantsJob",
     "WAWebGroupMutationParticipantUtils",
     "WAWebGroupParticipantsService",
@@ -90,7 +90,7 @@ __d(
       return t == null
         ? 0
         : o("WAWebMiscGatingUtils").getGroupSizeLimit(
-            o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t),
+            o("WAWebGroupMetadataGetters").getGroupType(t),
           ) - t.participants.length;
     }
     function g(e, t) {

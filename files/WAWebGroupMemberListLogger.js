@@ -6,7 +6,7 @@ __d(
     "WAWebBackendErrors",
     "WAWebGetMaybeChatById",
     "WAWebGroupMembersGating",
-    "WAWebGroupMetadataTypeUtils",
+    "WAWebGroupMetadataGetters",
     "WAWebGroupType",
     "WAWebMiscErrors",
   ],
@@ -186,7 +186,7 @@ __d(
     }
     function T(e) {
       var t = e.size;
-      return o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(e) ===
+      return o("WAWebGroupMetadataGetters").getGroupType(e) ===
         o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP &&
         t != null &&
         t > 0

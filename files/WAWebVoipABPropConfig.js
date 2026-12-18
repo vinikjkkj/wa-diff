@@ -229,6 +229,11 @@ __d(
           wasmKey: "web_voip_relay_send_wake_and_copy",
           type: "bool",
         },
+        {
+          abProp: "web_voip_ml_check_model_file_exists",
+          wasmKey: "web_voip_ml_check_model_file_exists",
+          type: "bool",
+        },
       ],
       l = e;
     i.default = l;

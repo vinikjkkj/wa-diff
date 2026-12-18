@@ -713,13 +713,6 @@ __d(
           customType: "String",
           required: !1,
         },
-        open_video_gen_modal: {
-          type: "String",
-          flowType: "?boolean",
-          customType: "Boolean",
-          required: !1,
-          defaultValue: !1,
-        },
         simplified_creation: {
           type: "String",
           flowType: "?boolean",

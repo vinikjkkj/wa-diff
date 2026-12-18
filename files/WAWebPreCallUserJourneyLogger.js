@@ -5,6 +5,7 @@ __d(
     "WAWebCallRandomIdStore",
     "WAWebCallUserJourneyAppSessionId",
     "WAWebCallUserJourneyGating",
+    "WAWebGuestCallingDiscoverabilityGating",
     "WAWebPreCallUserJourneyCallsTabWamEvent",
     "WAWebPreCallUserJourneyChatThreadWamEvent",
     "WAWebUserJourneyEventMs",
@@ -352,11 +353,48 @@ __d(
             babelHelpers.extends({}, g(t)),
           );
         }),
+        (n.presentCallsTabAwarenessPromo = function () {
+          this.$3(
+            o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
+              .CALLING_AWARENESS_BANNER_PRESENTED,
+            o("WAWebWamEnumSubSurface").SUB_SURFACE.BANNER,
+          );
+        }),
+        (n.clickCreateCallLinkFromCallsTabAwarenessPromo = function () {
+          this.$3(
+            o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
+              .CLICK_CREATE_VIDEO_CALL_LINK,
+            o("WAWebWamEnumSubSurface").SUB_SURFACE.BANNER,
+          );
+        }),
+        (n.dismissCallsTabAwarenessPromo = function () {
+          this.$3(
+            o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
+              .CALLING_AWARENESS_BANNER_DISMISSED_USER_TAP,
+            o("WAWebWamEnumSubSurface").SUB_SURFACE.BANNER,
+          );
+        }),
+        (n.clickNewCallLinkFromNewCallDrawer = function () {
+          this.$3(
+            o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
+              .CLICK_CREATE_VIDEO_CALL_LINK,
+            o("WAWebWamEnumSubSurface").SUB_SURFACE.ADD_PARTICIPANT_PICKER,
+          );
+        }),
         (n.$2 = function (t, n) {
           h() &&
             this.commitEvent(
               babelHelpers.extends({}, n, { preCallActionType: t }),
             );
+        }),
+        (n.$3 = function (t, n) {
+          !o(
+            "WAWebGuestCallingDiscoverabilityGating",
+          ).isGuestCallingDiscoverabilityLoggingEnabled() ||
+            !o(
+              "WAWebCallUserJourneyGating",
+            ).isCallUserJourneyLoggingEnabled() ||
+            this.commitEvent({ preCallActionType: t, subSurface: n });
         }),
         (n.commitEvent = function (r) {
           new (o(
@@ -451,48 +489,48 @@ __d(
           });
         }),
         (n.openAttachmentTray = function (t) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .OPEN_ATTACHMENT_TRAY,
             babelHelpers.extends({}, g(t)),
           );
         }),
         (n.clickICCE = function (t) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE.CLICK_ICCE,
             { subSurface: t },
           );
         }),
         (n.clickCallConfirmButton = function (t, n, r) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_CALL_CONFIRM_BUTTON,
             babelHelpers.extends({ subSurface: t }, s(n), u(r)),
           );
         }),
         (n.clickRejoin = function (t) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_REJOIN,
             { subSurface: t },
           );
         }),
         (n.clickCallTransferJoin = function (t, n) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_CALL_TRANSFER_JOIN,
             babelHelpers.extends({ subSurface: t }, u(n)),
           );
         }),
         (n.clickCallTransferJoinOutsideChat = function (t, n) {
-          this.$4(
+          this.$5(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_CALL_TRANSFER_JOIN,
             babelHelpers.extends({ subSurface: t }, u(n)),
           );
         }),
         (n.dismissCallTransferLobby = function (t) {
-          this.$4(
+          this.$5(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE.DISMISS,
             babelHelpers.extends(
               {
@@ -504,26 +542,26 @@ __d(
           );
         }),
         (n.clickCallLinkFromChat = function (t) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_CALL_LINK,
             babelHelpers.extends({}, g(t)),
           );
         }),
         (n.clickVideoCallLinkShareFromChat = function (t) {
-          this.$3(
+          this.$4(
             o("WAWebWamEnumPreCallActionType").PRE_CALL_ACTION_TYPE
               .CLICK_VIDEO_CALL_LINK_SHARE,
             babelHelpers.extends({}, g(t)),
           );
         }),
-        (n.$3 = function (t, n) {
+        (n.$4 = function (t, n) {
           h() &&
             this.commitChatThreadEvent(
               babelHelpers.extends({}, n, { preCallActionType: t }),
             );
         }),
-        (n.$4 = function (r, a) {
+        (n.$5 = function (r, a) {
           h() &&
             new (o(
               "WAWebPreCallUserJourneyChatThreadWamEvent",

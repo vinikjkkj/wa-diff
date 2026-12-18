@@ -5,6 +5,7 @@ __d(
     "WebBloksDialogMinificationKeys",
     "WebBloksEnvironmentContext",
     "WebBloksStyle",
+    "WebBloksTheme",
     "react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -127,7 +128,7 @@ __d(
       },
       buttons: {},
       container: {
-        backgroundColor: "white",
+        backgroundColor: o("WebBloksTheme").WebBloksThemeVars["dialog-bg"],
         borderRadius: 12,
         marginBottom: "auto",
         marginLeft: 32,
@@ -139,8 +140,16 @@ __d(
         outline: "none",
       },
       header: { padding: 32 },
-      message: { color: "#65676B", fontSize: 14, marginTop: 12 },
-      title: { color: "#1C1E21", fontSize: 18, fontWeight: 600 },
+      message: {
+        color: o("WebBloksTheme").WebBloksThemeVars["dialog-secondary-text"],
+        fontSize: 14,
+        marginTop: 12,
+      },
+      title: {
+        color: o("WebBloksTheme").WebBloksThemeVars["dialog-primary-text"],
+        fontSize: 18,
+        fontWeight: 600,
+      },
     });
     l.default = p;
   },

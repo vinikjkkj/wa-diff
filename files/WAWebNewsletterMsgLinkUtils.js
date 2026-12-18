@@ -115,9 +115,13 @@ __d(
         .copyTextToClipboard(e)
         .then(function (e) {
           e
-            ? o("WAWebToastManager").ToastManager.open(
-                p.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-              )
+            ? o("WDSToastImperativeHost").showWDSToast({
+                testid: "toast-body",
+                align: "start",
+                type: "default",
+                Icon: r("WDSIconIcContentCopy.react"),
+                message: s._(/*BTDS*/ ""),
+              })
             : b();
         })
         .catch(function (e) {

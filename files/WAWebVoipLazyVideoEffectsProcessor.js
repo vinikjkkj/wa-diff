@@ -24,15 +24,20 @@ __d(
       h = !1,
       y = -1 / 0,
       C = -1 / 0,
-      b = {
+      b = null,
+      v = {
         shouldProcess: function () {
-          if (m != null) return m.shouldProcess();
-          var e = self.performance.now();
+          var e = m;
+          if (e != null) {
+            var t = e.shouldProcess();
+            return (R(e), t);
+          }
+          var n = self.performance.now();
           return (
-            (C = e),
+            (C = n),
             !p &&
-              e - y >= s &&
-              ((y = e), R() ? S({ isPreload: !1 }) : (_ = !1)),
+              n - y >= s &&
+              ((y = n), k() ? E({ isPreload: !1 }) : (_ = !1)),
             !1
           );
         },
@@ -41,9 +46,11 @@ __d(
         },
         recordCallEnd: function () {
           var e, t;
-          ((e = r("JSResourceForInteraction")("WAWebVoipBackgroundPickStats")
-            .__setRef("WAWebVoipLazyVideoEffectsProcessor")
-            .getModuleIfRequired()) == null || e.endBackgroundPickObservation(),
+          ((b = null),
+            (e = r("JSResourceForInteraction")("WAWebVoipBackgroundPickStats")
+              .__setRef("WAWebVoipLazyVideoEffectsProcessor")
+              .getModuleIfRequired()) == null ||
+              e.endBackgroundPickObservation(),
             (t = m) == null || t.recordCallEnd());
         },
         recordCallStart: function () {
@@ -51,10 +58,17 @@ __d(
           (e = m) == null || e.recordCallStart();
         },
       };
-    function v() {
-      m == null && !p && !h && S({ isPreload: !0 });
+    function S(e) {
+      b = e;
     }
-    function S(t) {
+    function R(e) {
+      var t = b;
+      t != null && ((b = null), t() && e.warmForBackground(t));
+    }
+    function L() {
+      m == null && !p && !h && E({ isPreload: !0 });
+    }
+    function E(t) {
       var n = t.isPreload,
         a = r("JSResourceForInteraction")(
           "WAWebVoipVideoEffectsProcessor",
@@ -65,7 +79,7 @@ __d(
         return;
       }
       if (!n && (_ || g)) {
-        E();
+        T();
         return;
       }
       ((p = !0),
@@ -101,16 +115,16 @@ __d(
                 .sendLogs("voip-effects-processor-load-failed", {
                   sampling: 0.1,
                 }),
-              !!R())
+              !!k())
             ) {
               var a = self.performance.now() - C <= u;
-              (n && !a) || ((_ = !0), a && E());
+              (n && !a) || ((_ = !0), a && T());
             }
           }));
     }
-    function R() {
+    function k() {
       var e,
-        t = L(),
+        t = I(),
         n =
           t != null
             ? t.isVideoEffectsRequested()
@@ -123,15 +137,15 @@ __d(
         ? e
         : !0;
     }
-    function L() {
+    function I() {
       return r("JSResourceForInteraction")("WAWebVoipVideoEffectsState")
         .__setRef("WAWebVoipLazyVideoEffectsProcessor")
         .getModuleIfRequired();
     }
-    function E() {
-      var e = L();
+    function T() {
+      var e = I();
       e == null ||
-        !R() ||
+        !k() ||
         ((_ = !1),
         e.stopVideoEffects("start_error", {
           detail: "stopped_start_error_chunk_load",
@@ -139,7 +153,9 @@ __d(
         }),
         (f = !0));
     }
-    ((l.lazyVideoEffectsProcessor = b), (l.preloadVideoEffectsProcessor = v));
+    ((l.lazyVideoEffectsProcessor = v),
+      (l.requestBackgroundWarmup = S),
+      (l.preloadVideoEffectsProcessor = L));
   },
   98,
 );

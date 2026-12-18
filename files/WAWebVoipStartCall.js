@@ -55,6 +55,7 @@ __d(
     "WAWebVoipPeerTcToken",
     "WAWebVoipStackInterface",
     "WAWebVoipStartCallPermissions",
+    "WAWebVoipThreadPoolManagerRegistry",
     "WAWebVoipTransferredGroupCallJoin",
     "WAWebVoipUiLoadable",
     "WAWebVoipUiVideoCallLoadable",
@@ -285,6 +286,9 @@ __d(
       }
       return (
         o("WAWebVoipGatingUtils").isWebCallingUiEnabled() &&
+          (o("WAWebVoipThreadPoolManagerRegistry").notifyVoipWorkerIntent(
+            e.signal,
+          ),
           r("JSResourceForInteraction")("WAWebVoipSctpPrewarm")
             .__setRef("WAWebVoipStartCall")
             .load()
@@ -302,7 +306,7 @@ __d(
                   )
                   .catching(r("getErrorSafe")(e));
               },
-            ),
+            )),
         { abortController: e, status: "ready" }
       );
     }

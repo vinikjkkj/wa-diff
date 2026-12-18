@@ -12,11 +12,12 @@ __d(
     "WAWebWamEnumBotEntryPointType",
     "WAWebWamEnumChatFilterActionTypes",
     "WAWebWamEnumTsSurface",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s, u;
-    function c(e) {
+    var e, s, u, c;
+    function d(e) {
       var t =
         e != null
           ? o("WAWebBotLoggingUtils").getBotMetricsEntryPointFromBotEntryPoint(
@@ -27,7 +28,7 @@ __d(
         ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(t)
         : void 0;
     }
-    var d = (function () {
+    var m = (function () {
         function t() {
           ((this.$1 = null), (this.$3 = new Map()), (this.$4 = new Map()));
         }
@@ -107,7 +108,7 @@ __d(
               l = n.aiSessionId,
               s = n.botPersonaId,
               u = n.chatId,
-              d = n.conversationStarterIndex,
+              c = n.conversationStarterIndex,
               m = n.conversationStarterName,
               p = n.entryPoint,
               _ = n.eventTsMs,
@@ -122,7 +123,7 @@ __d(
                       : null) != null
                   ? t
                   : void 0,
-              y = c(f !== void 0 ? f : h),
+              y = d(f !== void 0 ? f : h),
               C = new (o("WAWebBotJourneyWamEvent").BotJourneyWamEvent)({
                 appSessionId: o("WAWebGetSharedSessionId").getSharedSessionId(),
                 actionType: a,
@@ -137,7 +138,7 @@ __d(
                 eventTsMs: _,
                 additionalCategory: i,
                 conversationStarterName: m,
-                conversationStarterIndex: d,
+                conversationStarterIndex: c,
               }),
               b = o("WAWebBotLoggingUtils").getBotEntryPointTypeName(h),
               v = o("WAWebBotLoggingUtils").getChatFilterActionTypeName(a);
@@ -171,9 +172,9 @@ __d(
                 actionType: o("WAWebWamEnumChatFilterActionTypes")
                   .CHAT_FILTER_ACTION_TYPES.AI_FAB_CLICK,
                 botEntryPoint: i,
-                rawBotEntryPoint: (a = c(i)) != null ? a : void 0,
+                rawBotEntryPoint: (a = d(i)) != null ? a : void 0,
                 isMetaAiAssistant: n,
-                metaData: _({ fabAction: e, isMetaAiAssistant: n }),
+                metaData: f({ fabAction: e, isMetaAiAssistant: n }),
                 museChannelStatus: r(
                   "WAWebHatchLinkedStatusManager",
                 ).getMuseChannelStatusForLogging(),
@@ -202,7 +203,7 @@ __d(
                 actionType: o("WAWebWamEnumChatFilterActionTypes")
                   .CHAT_FILTER_ACTION_TYPES.AI_FAB_IMPRESSION,
                 botEntryPoint: a,
-                rawBotEntryPoint: (n = c(a)) != null ? n : void 0,
+                rawBotEntryPoint: (n = d(a)) != null ? n : void 0,
                 isMetaAiAssistant: e,
                 museChannelStatus: r(
                   "WAWebHatchLinkedStatusManager",
@@ -223,38 +224,52 @@ __d(
             }
           }),
           (n.logImpression = function (t) {
-            var e = t.botPersonaId,
-              n = t.chatId,
-              r = t.entryPoint;
-            this.log(
-              babelHelpers.extends(
-                {
-                  actionType: o("WAWebWamEnumChatFilterActionTypes")
-                    .CHAT_FILTER_ACTION_TYPES.IMPRESSION,
-                  chatId: n,
-                  entryPoint: r != null ? r : void 0,
-                  eventTsMs: Date.now(),
-                },
-                p(n, e, "meta_ai_entry"),
-              ),
+            this.$7(
+              o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES
+                .IMPRESSION,
+              "meta_ai_entry",
+              "bot-journey-impression-log-failed",
+              t,
             );
           }),
           (n.logComposerTap = function (t) {
-            var e = t.botPersonaId,
-              n = t.chatId,
-              r = t.entryPoint;
-            this.log(
-              babelHelpers.extends(
-                {
-                  actionType: o("WAWebWamEnumChatFilterActionTypes")
-                    .CHAT_FILTER_ACTION_TYPES.COMPOSER_TAP,
-                  chatId: n,
-                  entryPoint: r != null ? r : void 0,
-                  eventTsMs: Date.now(),
-                },
-                p(n, e, "bot_journey"),
-              ),
+            this.$7(
+              o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES
+                .COMPOSER_TAP,
+              "bot_journey",
+              "bot-journey-composer-tap-log-failed",
+              t,
             );
+          }),
+          (n.$7 = function (t, n, a, i) {
+            var e = i.botPersonaId,
+              l = i.chatId,
+              s = i.entryPoint;
+            try {
+              this.log(
+                babelHelpers.extends(
+                  {
+                    actionType: t,
+                    chatId: l,
+                    entryPoint: s != null ? s : void 0,
+                    eventTsMs: Date.now(),
+                  },
+                  _(l, e, n),
+                ),
+              );
+            } catch (e) {
+              try {
+                o("WALogger")
+                  .WARN(
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                        "[BotJourneyLogger] chat row log failed",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e))
+                  .sendLogs(a);
+              } catch (e) {}
+            }
           }),
           (n.logTosView = function (t) {
             this.log({
@@ -344,8 +359,8 @@ __d(
           t
         );
       })(),
-      m = new d();
-    function p(e, t, n) {
+      p = new m();
+    function _(e, t, n) {
       return o("WAWebBotUtils").isMetaAiBot(e)
         ? {
             aiSessionId: o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(n),
@@ -361,12 +376,12 @@ __d(
             uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.MUSE_CHAT,
           };
     }
-    function _(e) {
+    function f(e) {
       var t = e.fabAction,
         n = e.isMetaAiAssistant;
       if (!(n || t == null)) return JSON.stringify({ fab_action: "muse:" + t });
     }
-    l.BotJourneyLogger = m;
+    l.BotJourneyLogger = p;
   },
   98,
 );

@@ -5641,7 +5641,7 @@ __d(
           ],
         },
         params: {
-          id: "29490394403932375",
+          id: "30463136899940344",
           metadata: {},
           name: "MAIBAOrgmanInviteConfirmationMutation",
           operationKind: "mutation",

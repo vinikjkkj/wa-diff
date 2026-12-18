@@ -103,6 +103,28 @@ __d(
             plural: !1,
             selections: [
               {
+                kind: "CatchField",
+                field: {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "version_control_apply_clears_limited_spend",
+                  storageKey: null,
+                },
+                to: "NULL",
+              },
+              {
+                kind: "CatchField",
+                field: {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "version_control_apply_refusal_message",
+                  storageKey: null,
+                },
+                to: "NULL",
+              },
+              {
                 alias: null,
                 args: null,
                 concreteType: "VersionControlVariantConfig",

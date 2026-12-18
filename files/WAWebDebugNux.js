@@ -40,11 +40,10 @@ __d(
     ((s.doc = "Set Data for for ViewCountNux banners from storage."),
       (s.paramsToExecute = []));
     function u() {
-      (r("vulture")("whcye3lrrih2y44Bs1hpZpwSQVs="),
-        r("WAWebUserPrefsStore").setUser(
-          "chat_assignment_agent_has_assigned_chats",
-          null,
-        ));
+      r("WAWebUserPrefsStore").setUser(
+        "chat_assignment_agent_has_assigned_chats",
+        null,
+      );
     }
     ((u.doc = "Resets flag indicating whether the user assigned a chat"),
       (u.paramsToExecute = []));

@@ -32,35 +32,39 @@ __d(
       return "" + u + e;
     }
     function h(e, t, n) {
+      var r;
       p++;
-      var r = f(),
-        a = {
+      var a = f(),
+        i = {
           monotonicStartedAt: self.performance.now(),
           site: e,
           startedAt: Date.now(),
-          token: r + "." + p,
+          token: a + "." + p,
         },
-        i = {
-          a: o("WAWebVoipMainThreadLockArm").getMainThreadLockArm(),
+        l = {
+          a:
+            (r = n == null ? void 0 : n.arm) != null
+              ? r
+              : o("WAWebVoipMainThreadLockArm").getMainThreadLockArm(),
           c: n == null ? void 0 : n.caller,
           i: n == null ? void 0 : n.initState,
-          k: a.token,
+          k: i.token,
           m: t,
-          s: r,
-          t: a.startedAt,
+          s: a,
+          t: i.startedAt,
           v: c,
           x: 0,
         };
       return (
-        R(e, i),
+        R(e, l),
         o("WAWebVoipLockCrashAnnotations").annotateCrashWithVoipLockStart(
-          a.token,
+          i.token,
           e,
           t,
-          i.a,
+          l.a,
         ),
-        t === "offload" && v(e, i),
-        a
+        t === "offload" && v(e, l),
+        i
       );
     }
     function y(e) {

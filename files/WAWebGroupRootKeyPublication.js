@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAPromiseQueue",
     "WAWebBackendErrors",
+    "WAWebBoolFunc",
     "WAWebGroupRootKeyCandidate",
     "WAWebGroupRootKeyCompanionRestriction",
     "WAWebGroupRootKeyCrypto",
@@ -28,10 +29,7 @@ __d(
       m = new (o("WAPromiseQueue").PromiseQueueMap)();
     function p(e, t, n) {
       return (
-        t === void 0 &&
-          (t = function () {
-            return !0;
-          }),
+        t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
         n === void 0 &&
           (n = function () {
             return Promise.resolve(!0);

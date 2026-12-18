@@ -10,6 +10,7 @@ __d(
     "WAWebABProps",
     "WAWebGroupRootKeyStore",
     "WAWebGroupRootKeyTelemetry",
+    "WAWebNullFunc",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -163,9 +164,7 @@ __d(
             o("WAWebGroupRootKeyTelemetry").getGroupSizeBucket(i),
             o("WAWebGroupRootKeyStore")
               .getCurrentGroupRootKey(i)
-              .catch(function () {
-                return null;
-              }),
+              .catch(o("WAWebNullFunc").returnNull),
           ])
           .then(function (e) {
             var t = e[0],

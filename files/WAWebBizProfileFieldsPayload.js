@@ -7,14 +7,22 @@ __d(
         n = e.selectedLocation,
         r = u(e.originalValues, t),
         o = {};
-      if ((r.address && (o.address = t.address || null), r.description)) {
+      if (
+        (r.address &&
+          (o.address =
+            t.address == null || t.address === "" ? null : t.address),
+        r.description)
+      ) {
         var a,
           i = (a = t.description) == null ? void 0 : a.trim();
-        o.description = i || null;
+        o.description = i == null || i === "" ? null : i;
       }
       if (
-        (r.email && (o.email = t.email || null),
-        r.priceTier && (o.priceTier = t.priceTier || null),
+        (r.email &&
+          (o.email = t.email == null || t.email === "" ? null : t.email),
+        r.priceTier &&
+          (o.priceTier =
+            t.priceTier == null || t.priceTier === "" ? null : t.priceTier),
         n != null && ((o.latitude = n.latitude), (o.longitude = n.longitude)),
         r.serviceArea)
       ) {
@@ -42,9 +50,16 @@ __d(
         r = u(e.originalValues, t),
         o = {};
       if (
-        (r.description && (o.description = t.description || null),
-        r.email && (o.email = t.email || null),
-        r.address && (o.address = t.address || null),
+        (r.description &&
+          (o.description =
+            t.description == null || t.description === ""
+              ? null
+              : t.description),
+        r.email &&
+          (o.email = t.email == null || t.email === "" ? null : t.email),
+        r.address &&
+          (o.address =
+            t.address == null || t.address === "" ? null : t.address),
         r.priceTier && (o.price_tier = m(t.priceTier)),
         n != null && ((o.latitude = n.latitude), (o.longitude = n.longitude)),
         r.websites && (o.websites = c(t)),
@@ -79,8 +94,12 @@ __d(
     function c(e) {
       var t = [];
       return (
-        e.primaryWebsite && t.push(e.primaryWebsite),
-        e.secondaryWebsite && t.push(e.secondaryWebsite),
+        e.primaryWebsite != null &&
+          e.primaryWebsite !== "" &&
+          t.push(e.primaryWebsite),
+        e.secondaryWebsite != null &&
+          e.secondaryWebsite !== "" &&
+          t.push(e.secondaryWebsite),
         t
       );
     }

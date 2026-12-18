@@ -231,8 +231,6 @@ __d(
           "WAWebRequestHatchConnectors",
         ).readHatchWhatsAppSessionId(a.api);
         if (!n()) return E;
-        if (i == null)
-          return A(e, o("WAWebHatchPeerInvite").HATCH_PEER_INVITE_NO_SESSION);
         var l = await t(a.api, i);
         return (
           l.kind !== "Ok"
@@ -241,9 +239,11 @@ __d(
                 f ||
                   (f = babelHelpers.taggedTemplateLiteralLoose([
                     "hatch-peer-invite: ",
-                    " answered session_id=sent",
+                    " answered session_id=",
+                    "",
                   ])),
                 e,
+                i != null ? "sent" : "omitted",
               ),
           l
         );

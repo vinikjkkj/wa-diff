@@ -8,22 +8,38 @@ __d(
       if (e == null || typeof e != "object" || Array.isArray(e)) return {};
       var t = e.ad_name,
         n = e.added,
-        r = e.days,
-        o = e.error,
-        a = e.labels,
-        i = e.max,
-        l = e.sources,
-        s = e.total,
-        u = {};
+        r = e.counts,
+        o = e.days,
+        a = e.error,
+        i = e.labels,
+        l = e.max,
+        s = e.media,
+        u = e.product,
+        c = e.sources,
+        d = e.total,
+        m = {};
+      if (
+        (typeof t == "string" && (m.ad_name = t),
+        typeof n == "number" && (m.added = n),
+        typeof d == "number" && (m.total = d),
+        typeof o == "number" && (m.days = o),
+        typeof a == "string" && (m.error = a),
+        typeof l == "number" && (m.max = l),
+        typeof s == "string" && (m.media = s),
+        typeof u == "string" && u !== "" && (m.product = u),
+        r != null && typeof r == "object" && !Array.isArray(r))
+      ) {
+        var p = {};
+        for (var _ of Object.entries(r)) {
+          var f = _[0],
+            g = _[1];
+          typeof g == "number" && (p[f] = g);
+        }
+        m.counts = p;
+      }
       return (
-        typeof t == "string" && (u.ad_name = t),
-        typeof n == "number" && (u.added = n),
-        typeof s == "number" && (u.total = s),
-        typeof r == "number" && (u.days = r),
-        typeof o == "string" && (u.error = o),
-        typeof i == "number" && (u.max = i),
-        Array.isArray(a) &&
-          (u.labels = a.flatMap(function (e) {
+        Array.isArray(i) &&
+          (m.labels = i.flatMap(function (e) {
             if (
               e == null ||
               typeof e != "object" ||
@@ -41,8 +57,8 @@ __d(
               [t]
             );
           })),
-        Array.isArray(l) &&
-          (u.sources = l.flatMap(function (e) {
+        Array.isArray(c) &&
+          (m.sources = c.flatMap(function (e) {
             return e != null &&
               typeof e == "object" &&
               typeof e.source == "string" &&
@@ -50,7 +66,7 @@ __d(
               ? [{ source: e.source, status: e.status }]
               : [];
           })),
-        u
+        m
       );
     }
     function c(e) {

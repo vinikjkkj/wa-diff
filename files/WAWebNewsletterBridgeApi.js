@@ -280,10 +280,15 @@ __d(
       },
       updatePrimaryNewsletterChatsMigration: function (t) {
         var e = t.hasFollowedChannels,
-          n = t.migration;
-        o(
-          "WAWebNewsletterChatsMigrationBanners",
-        ).applyPrimaryNewsletterChatsMigration(n, e);
+          n = t.isSetBeforePairing,
+          r = t.migration;
+        n
+          ? o(
+              "WAWebNewsletterChatsMigrationBanners",
+            ).applyPrimaryNewsletterChatsMigrationSetBeforePairing(r)
+          : o(
+              "WAWebNewsletterChatsMigrationBanners",
+            ).applyPrimaryNewsletterChatsMigration(r, e);
       },
       subscribeToNewsletter: function (t) {
         var e = t.newsletter,

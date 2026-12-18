@@ -68,7 +68,6 @@ __d(
     }
     ((l.getGroupInteractionTimes = e),
       (l.getPersonKey = s),
-      (l.isPerson = u),
       (l.isPersonAccount = c),
       (l.toPersonKey = d),
       (l.mergeGroupInteractionTimes = m));

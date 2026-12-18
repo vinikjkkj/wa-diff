@@ -16,6 +16,7 @@ __d(
     "WAWebVoipCallKeySessionScope",
     "WAWebVoipCallStartUnifiedSessionStore",
     "WAWebVoipClosedTabCallRingFields",
+    "WAWebVoipE2eeTypeStore",
     "WAWebVoipHandleNativeCallEventFieldstatsHandlers",
     "WAWebVoipPersistentFS",
     "WAWebVoipQplHelpers",
@@ -296,8 +297,9 @@ __d(
             R(e, a),
           ]),
           l = i[0],
-          s = i[1],
-          u = new (o("WAWebCallWamEvent").CallWamEvent)(a);
+          s = i[1];
+        o("WAWebVoipE2eeTypeStore").stampCallE2eeType(a, e.CallId);
+        var u = new (o("WAWebCallWamEvent").CallWamEvent)(a);
         (u.set(s),
           l != null && u.set({ unifiedSessionId: l }),
           u.commit(),

@@ -15,7 +15,7 @@ __d(
     "WAWebFbtIntlList",
     "WAWebFrontendChatGetters",
     "WAWebFrontendContactGetters",
-    "WAWebGroupMetadataTypeUtils",
+    "WAWebGroupMetadataGetters",
     "WAWebGroupMutationParticipantUtils",
     "WAWebGroupStringsAction",
     "WAWebMiscGatingUtils",
@@ -24,8 +24,6 @@ __d(
     "WAWebReachoutTimelockUtils",
     "WAWebRemoveFromFavoritesAction",
     "WAWebSendContactsModalLoadable",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebUsernameTypes",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
     "WAWebWidFactory",
@@ -65,7 +63,7 @@ __d(
         : Math.max(
             0,
             o("WAWebMiscGatingUtils").getGroupSizeLimit(
-              o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t),
+              o("WAWebGroupMetadataGetters").getGroupType(t),
             ) - t.participants.length,
           );
     }
@@ -207,13 +205,14 @@ __d(
                   ])),
               )
               .catching(r("getErrorSafe")(t)),
-            o("WAWebToastManager").ToastManager.open(
-              d.jsx(o("WAWebToast.react").Toast, {
-                msg: o(
-                  "WAWebContactsAndGroupsFavoritesText",
-                ).getFavoritesUpdateFailedText(),
-              }),
-            ),
+            o("WDSToastImperativeHost").showWDSToast({
+              testid: "toast-body",
+              align: "start",
+              type: "error",
+              message: o(
+                "WAWebContactsAndGroupsFavoritesText",
+              ).getFavoritesUpdateFailedText(),
+            }),
             o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(
               i.length,
               o("WAWebContactsAndGroupsOneByOne").getBulkErrorCode(t),

@@ -53,9 +53,6 @@ __d(
       return new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
     }
     function b(e) {
-      return v(e.id);
-    }
-    function v(e) {
       if (!o("WAWebContactsAndGroupsSampleData").isSampleDataOn()) return !1;
       var t = o("WAWebContactsAndGroupsSampleData").getSampleDataSession();
       return (
@@ -77,8 +74,7 @@ __d(
       (l.getSampleUpcomingBirthdays = g),
       (l.isBirthdayToday = h),
       (l.getDaysUntilBirthday = y),
-      (l.isSampleBirthday = b),
-      (l.isSampleBirthdayForId = v));
+      (l.isSampleBirthdayForId = b));
   },
   98,
 );

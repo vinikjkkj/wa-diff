@@ -13,17 +13,17 @@ __d(
     var e,
       s = 64,
       u = { addPoint: function () {}, addAnnotations: function () {} };
-    async function c(e) {
-      var t = m(e);
-      if (t != null) return p(t);
+    async function c(e, t) {
+      var n = m(e);
+      if (n != null) return p(n);
       if (
         (await o("WAMediaCalculateFilehash").calculateFilehash(e.bytes)) !==
         e.filehash
       )
         return p("sha256");
-      var n;
+      var a;
       try {
-        n = await o("WAWebSoundStickerAudioValidation").checkSoundStickerAudio({
+        a = await o("WAWebSoundStickerAudioValidation").checkSoundStickerAudio({
           input: e.bytes.slice().buffer,
           mimetype: e.mimetype,
           downloadQpl: u,
@@ -31,19 +31,22 @@ __d(
       } catch (e) {
         return p("audio-check", r("getErrorSafe")(e).message);
       }
-      var a = o("WAWebStickerSoundDuration").readStickerSoundDurationMs(
-        new Uint8Array(n.audio),
-        n.mimetype,
+      var i = o("WAWebStickerSoundDuration").readStickerSoundDurationMs(
+        new Uint8Array(a.audio),
+        a.mimetype,
       );
-      return a == null ||
-        a <= 0 ||
-        a > o("WAWebSoundStickerUtils").getMaxStickerSoundDurationMs()
+      return i == null ||
+        i <= 0 ||
+        i >
+          (t != null
+            ? t
+            : o("WAWebSoundStickerUtils").getMaxStickerSoundDurationMs())
         ? p("duration")
         : {
-            blob: new Blob([n.audio], { type: n.mimetype }),
+            blob: new Blob([a.audio], { type: a.mimetype }),
             filehash: e.filehash,
-            mimetype: n.mimetype,
-            durationMs: a,
+            mimetype: a.mimetype,
+            durationMs: i,
           };
     }
     function d(e) {

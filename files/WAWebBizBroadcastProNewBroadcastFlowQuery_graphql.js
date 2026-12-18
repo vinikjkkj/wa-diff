@@ -320,6 +320,28 @@ __d(
                           name: "payment_section_details",
                           plural: !1,
                           selections: [
+                            {
+                              alias: null,
+                              args: null,
+                              concreteType:
+                                "XFBBillableAccountBillingInfoAction",
+                              kind: "LinkedField",
+                              name: "inline_action",
+                              plural: !1,
+                              selections: s,
+                              storageKey: null,
+                            },
+                            {
+                              alias: null,
+                              args: null,
+                              concreteType:
+                                "XFBBillableAccountBillingInfoAction",
+                              kind: "LinkedField",
+                              name: "primary_action",
+                              plural: !1,
+                              selections: s,
+                              storageKey: null,
+                            },
                             l,
                             {
                               alias: null,
@@ -344,28 +366,6 @@ __d(
                                   storageKey: null,
                                 },
                               ],
-                              storageKey: null,
-                            },
-                            {
-                              alias: null,
-                              args: null,
-                              concreteType:
-                                "XFBBillableAccountBillingInfoAction",
-                              kind: "LinkedField",
-                              name: "inline_action",
-                              plural: !1,
-                              selections: s,
-                              storageKey: null,
-                            },
-                            {
-                              alias: null,
-                              args: null,
-                              concreteType:
-                                "XFBBillableAccountBillingInfoAction",
-                              kind: "LinkedField",
-                              name: "primary_action",
-                              plural: !1,
-                              selections: s,
                               storageKey: null,
                             },
                           ],

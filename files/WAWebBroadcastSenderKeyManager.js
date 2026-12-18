@@ -5,26 +5,30 @@ __d(
     "WAWebAudienceExpressionTypes",
     "WAWebBroadcastDeviceClassifier",
     "WAWebBroadcastKeyDistribution",
+    "WAWebBroadcastSenderKeyRetriedDevices",
     "WAWebModelStorageUtils",
     "WAWebSchemaBroadcastMetadata",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d;
-    async function m(e) {
-      var t,
-        n,
-        r = await o("WAWebSchemaBroadcastMetadata")
-          .getBroadcastMetadataTable()
-          .get(e);
+    var e, s, u, c, d, m, p;
+    async function _(e) {
+      var t = await o("WAWebSchemaBroadcastMetadata")
+        .getBroadcastMetadataTable()
+        .get(e);
+      return f(t);
+    }
+    function f(e) {
+      var t, n;
       return {
         rotateKey:
-          (t = r == null ? void 0 : r.senderKeyRotate) != null ? t : !1,
+          (t = e == null ? void 0 : e.senderKeyRotate) != null ? t : !1,
         senderKey: new Set(
-          (n = r == null ? void 0 : r.senderKeyDevices) != null ? n : [],
+          (n = e == null ? void 0 : e.senderKeyDevices) != null ? n : [],
         ),
       };
     }
-    async function p(t, n, r) {
+    async function g(t, n, r) {
       (r === void 0 && (r = []),
         !(!n && r.length === 0) &&
           (o("WALogger").LOG(
@@ -42,46 +46,74 @@ __d(
           await o("WAWebModelStorageUtils")
             .getStorage()
             .lock(
-              ["broadcast-metadata"],
+              ["broadcast-metadata", "user-prefs"],
               async function (e) {
                 var a,
                   i,
                   l,
-                  u = e[0],
-                  c = await u.get(t);
-                if (!(n && c != null && c.senderKeyRotate)) {
-                  var d;
-                  if (n) d = [];
+                  u,
+                  c = e[0],
+                  d = e[1],
+                  m = await c.get(t);
+                if (!(n && m != null && m.senderKeyRotate)) {
+                  var p = await o(
+                      "WAWebBroadcastSenderKeyRetriedDevices",
+                    ).readRetriedDevices(d),
+                    _ = (a = p[t]) != null ? a : [];
+                  if (_.length > 0) {
+                    var f = new Set(
+                        r.map(function (e) {
+                          return e.toString();
+                        }),
+                      ),
+                      g =
+                        n || (m != null && m.senderKeyRotate)
+                          ? []
+                          : _.filter(function (e) {
+                              return !f.has(e);
+                            });
+                    g.length !== _.length &&
+                      (await o(
+                        "WAWebBroadcastSenderKeyRetriedDevices",
+                      ).writeRetriedDevices(
+                        d,
+                        o(
+                          "WAWebBroadcastSenderKeyRetriedDevices",
+                        ).withListRetriedDevices(p, t, g),
+                      ));
+                  }
+                  var h;
+                  if (n) h = [];
                   else {
-                    var m,
-                      p =
-                        c != null && c.senderKeyRotate
+                    var y,
+                      C =
+                        m != null && m.senderKeyRotate
                           ? new Set()
                           : new Set(
-                              (m = c == null ? void 0 : c.senderKeyDevices) !=
+                              (y = m == null ? void 0 : m.senderKeyDevices) !=
                                 null
-                                ? m
+                                ? y
                                 : [],
                             );
                     (r.forEach(function (e) {
-                      return p.add(e.toString());
+                      return C.add(e.toString());
                     }),
-                      (d = Array.from(p)));
+                      (h = Array.from(C)));
                   }
-                  (await u.createOrReplace({
+                  (await c.createOrReplace({
                     id: t,
                     audienceExpression:
-                      (a = c == null ? void 0 : c.audienceExpression) != null
-                        ? a
+                      (i = m == null ? void 0 : m.audienceExpression) != null
+                        ? i
                         : o("WAWebAudienceExpressionTypes")
                             .DEFAULT_AUDIENCE_EXPRESSION,
                     customAudienceFbid:
-                      c == null ? void 0 : c.customAudienceFbid,
+                      m == null ? void 0 : m.customAudienceFbid,
                     recipients:
-                      (i = c == null ? void 0 : c.recipients) != null ? i : [],
+                      (l = m == null ? void 0 : m.recipients) != null ? l : [],
                     labels:
-                      (l = c == null ? void 0 : c.labels) != null ? l : [],
-                    senderKeyDevices: d,
+                      (u = m == null ? void 0 : m.labels) != null ? u : [],
+                    senderKeyDevices: h,
                     senderKeyRotate: n,
                   }),
                     o("WALogger").LOG(
@@ -92,50 +124,82 @@ __d(
                         ])),
                       n
                         ? "marked for rotation"
-                        : "updated " + r.length + " devices, total=" + d.length,
+                        : "updated " + r.length + " devices, total=" + h.length,
                     ));
                 }
               },
               "updateBroadcastSenderKeyState",
             )));
     }
-    async function _(e, t) {
-      await p(t, !1, e);
+    async function h(e, t) {
+      await g(t, !1, e);
     }
-    async function f(e, t) {
+    async function y(e, t) {
       var n = e.toString();
       await o("WAWebModelStorageUtils")
         .getStorage()
         .lock(
-          ["broadcast-metadata"],
+          ["broadcast-metadata", "user-prefs"],
           async function (r) {
             var a,
-              i = r[0],
-              l = await i.get(t),
-              s =
-                (a = l == null ? void 0 : l.senderKeyDevices) != null ? a : [];
-            s.includes(n) &&
-              (o("WALogger").LOG(
+              i,
+              l = r[0],
+              s = r[1],
+              c = await l.get(t),
+              d =
+                (a = c == null ? void 0 : c.senderKeyDevices) != null ? a : [];
+            if (d.includes(n)) {
+              o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
                     "[broadcast:senderkey] Removing device from sender key tracking (retry received), deviceType=",
                     "",
                   ])),
                 o("WAWebBroadcastDeviceClassifier").classifyBroadcastDevice(e),
-              ),
-              await i.merge(t, {
-                senderKeyDevices: s.filter(function (e) {
-                  return e !== n;
-                }),
-              }));
+              );
+              var m = await o(
+                  "WAWebBroadcastSenderKeyRetriedDevices",
+                ).readRetriedDevices(s),
+                p = new Set((i = m[t]) != null ? i : []);
+              (p.add(n),
+                await o(
+                  "WAWebBroadcastSenderKeyRetriedDevices",
+                ).writeRetriedDevices(
+                  s,
+                  o(
+                    "WAWebBroadcastSenderKeyRetriedDevices",
+                  ).withListRetriedDevices(m, t, Array.from(p)),
+                ),
+                await l.merge(t, {
+                  senderKeyDevices: d.filter(function (e) {
+                    return e !== n;
+                  }),
+                }));
+            }
           },
           "markForgetBroadcastSenderKey",
         );
     }
-    async function g(e, t, n, r) {
+    async function C(e, t) {
+      var n = y(e, t).catch(function (e) {
+        o("WALogger")
+          .ERROR(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "[broadcast:senderkey] forget on retry failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .sendLogs("broadcast-sk-forget-on-retry-failed");
+      });
+      o(
+        "WAWebBroadcastSenderKeyRetriedDevices",
+      ).isRetriedDeviceRotationEnabled() && (await n);
+    }
+    async function b(e, t, n, r) {
       o("WALogger").LOG(
-        c ||
-          (c = babelHelpers.taggedTemplateLiteralLoose([
+        d ||
+          (d = babelHelpers.taggedTemplateLiteralLoose([
             "[broadcast:senderkey] getBroadcastSkDistribList: broadcastListId=",
             ", recipients=",
             ", devices=",
@@ -146,45 +210,84 @@ __d(
         e.length,
       );
       var a = [].concat(t, [r]),
-        i = await m(n);
-      if (i.rotateKey || i.senderKey.size === 0)
+        i = await o("WAWebModelStorageUtils")
+          .getStorage()
+          .lock(
+            ["broadcast-metadata", "user-prefs"],
+            async function (e) {
+              var t,
+                r = e[0],
+                a = e[1],
+                i = await r.get(n),
+                l = await o(
+                  "WAWebBroadcastSenderKeyRetriedDevices",
+                ).readRetriedDevices(a);
+              return {
+                broadcastSenderKeyRecord: f(i),
+                listRetriedDevices: (t = l[n]) != null ? t : [],
+              };
+            },
+            "readBroadcastSenderKeyState",
+          ),
+        l = i.broadcastSenderKeyRecord,
+        s = i.listRetriedDevices;
+      if (!l.rotateKey && s.length > 0) {
+        var u = o("WAWebBroadcastKeyDistribution").filterRecipientDevices(e, a),
+          c = new Set(u.map(String)),
+          _ = s.some(function (e) {
+            return !l.senderKey.has(e) && !c.has(e);
+          });
+        if (_)
+          return (
+            o("WALogger").LOG(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "[broadcast:senderkey] getBroadcastSkDistribList: rotating key, a device that sent a retry receipt is no longer a recipient",
+                ])),
+            ),
+            await g(n, !0),
+            { rotateKey: !0, skDistribList: u, participantList: [] }
+          );
+      }
+      if (l.rotateKey || l.senderKey.size === 0)
         return o("WAWebBroadcastKeyDistribution").handleFullDistribution(
           e,
           a,
-          i,
+          l,
         );
-      var l = o("WAWebBroadcastKeyDistribution").handlePartialDistribution(
+      var h = o("WAWebBroadcastKeyDistribution").handlePartialDistribution(
           e,
           a,
-          i,
+          l,
         ),
-        s = l.participantList,
-        u = l.senderKeyHitCount,
-        _ = l.skDistribList,
-        f = o("WAWebBroadcastKeyDistribution").checkAndHandleSecurityRotation({
+        y = h.participantList,
+        C = h.senderKeyHitCount,
+        b = h.skDistribList,
+        v = o("WAWebBroadcastKeyDistribution").checkAndHandleSecurityRotation({
           allDeviceList: e,
           extendedRecipients: a,
-          senderKeyHitCount: u,
-          storedKeyCount: i.senderKey.size,
+          senderKeyHitCount: C,
+          storedKeyCount: l.senderKey.size,
         });
-      return f != null
-        ? (await p(n, !0), f)
+      return v != null
+        ? (await g(n, !0), v)
         : (o("WALogger").LOG(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:senderkey] getBroadcastSkDistribList: distributing to ",
                 " devices, ",
                 " already have keys",
               ])),
-            _.length,
-            s.length,
+            b.length,
+            y.length,
           ),
-          { rotateKey: i.rotateKey, skDistribList: _, participantList: s });
+          { rotateKey: l.rotateKey, skDistribList: b, participantList: y });
     }
-    ((l.getBroadcastSenderKeyMap = m),
-      (l.markBroadcastHasSenderKey = _),
-      (l.markForgetBroadcastSenderKey = f),
-      (l.getBroadcastSkDistribList = g));
+    ((l.forgetBroadcastSenderKeyOnRetry = C),
+      (l.getBroadcastSenderKeyMap = _),
+      (l.markBroadcastHasSenderKey = h),
+      (l.markForgetBroadcastSenderKey = y),
+      (l.getBroadcastSkDistribList = b));
   },
   98,
 );

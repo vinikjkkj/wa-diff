@@ -533,6 +533,7 @@ __d(
         if (i === "getShortStatisticString") return t.getShortStatisticString();
         if (i === "getDebugStatisticString") return t.getDebugStatisticString();
         if (i === "getVoipParam") return t.getVoipParam(d(a.paramPath));
+        if (i === "checkCleanupWorker") return;
         if (i === "cleanupUnfinishedCallStats") {
           t.cleanupUnfinishedCallStats();
           return;

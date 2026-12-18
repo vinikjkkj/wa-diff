@@ -13,7 +13,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       return r("compactMap")(e, function (e) {
-        return h(e, t) ||
+        return C(e, t) ||
           (e.accountLid != null && t.chatAccountLids.add(e.accountLid),
           t.excludeAcp2RestrictedChats === !0 &&
             o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(e))
@@ -23,7 +23,7 @@ __d(
     }
     function s(e, t) {
       return r("compactMap")(e, function (e) {
-        return y(e, t) ? null : e;
+        return b(e, t) ? null : e;
       });
     }
     function u(e, t) {
@@ -34,6 +34,50 @@ __d(
           : 0;
     }
     function c(e, t) {
+      if (e.length <= 1 || t.length === 0) return [].concat(e);
+      for (var n = new Map(), r = 0; r < t.length; r++) {
+        var a = t[r].toString();
+        n.has(a) || n.set(a, r);
+      }
+      var i = [],
+        l = [],
+        s = [],
+        u = [];
+      for (var c of e) {
+        if (o("WAWebUserUtils").isMeAccount(c.id)) {
+          i.push(c);
+          continue;
+        }
+        if (c.pin && c.archive !== !0) {
+          l.push(c);
+          continue;
+        }
+        var m = d(c, n);
+        m != null ? s.push({ chat: c, rank: m }) : u.push(c);
+      }
+      return s.length === 0
+        ? [].concat(e)
+        : (s.sort(function (e, t) {
+            return e.rank - t.rank;
+          }),
+          [].concat(
+            i,
+            l,
+            s.map(function (e) {
+              var t = e.chat;
+              return t;
+            }),
+            u,
+          ));
+    }
+    function d(e, t) {
+      if (e.archive === !0) return null;
+      var n = t.get(e.id.toString());
+      if (n != null) return n;
+      var r = e.accountLid;
+      return r != null ? t.get(r.toString()) : null;
+    }
+    function m(e, t) {
       var n = [].concat(e);
       t.contactFilter != null && (n = n.filter(t.contactFilter));
       var r = t.excludeChat;
@@ -47,13 +91,13 @@ __d(
       }
       return n;
     }
-    function d(e, t) {
+    function p(e, t) {
       return t != null ? e.filter(t) : e;
     }
-    function m(e, t) {
+    function _(e, t) {
       return t == null || t(e);
     }
-    function p(e, t, n) {
+    function f(e, t, n) {
       if (!t(e)) return !1;
       if (n == null) return !0;
       var r = o("WAWebContactCollection").ContactCollection.get(
@@ -61,22 +105,22 @@ __d(
       );
       return r == null || n(r);
     }
-    function _(e, t, n, r) {
+    function g(e, t, n, r) {
       (!t || n == null || n(e)) && r();
     }
-    function f(e, t) {
+    function h(e, t) {
       return (
         e.searchText !== t.searchText ||
         e.isRecipientAllowed !== t.isRecipientAllowed
       );
     }
-    function g(e, t, n) {
+    function y(e, t, n) {
       t != null &&
         e.getSelected().forEach(function (r) {
           t(r) || (e.setVal(r, !1), n == null || n(r, !1, !1));
         });
     }
-    function h(e, t) {
+    function C(e, t) {
       return (
         o("WAWebChatGetters").getIsBroadcast(e) ||
         o("WAWebChatGroupUtils").isSuspendedGroup(e) ||
@@ -85,7 +129,7 @@ __d(
         (t.chatFilter != null && !t.chatFilter(e))
       );
     }
-    function y(e, t) {
+    function b(e, t) {
       return (
         (t.hasMetaAiChat && o("WAWebBotUtils").isMetaAiBot(e.id)) ||
         (t.hasHatchChat && o("WAWebBotUtils").isHatchBot(e.id)) ||
@@ -97,13 +141,14 @@ __d(
     ((l.filterPickerChats = e),
       (l.filterPickerContacts = s),
       (l.sortMeFirst = u),
-      (l.filterNonContactPushnames = c),
-      (l.applyRecipientFilter = d),
-      (l.isRecipientAllowedForModel = m),
-      (l.isOrgMemberRecipientAllowed = p),
-      (l.runIfSelectionAllowed = _),
-      (l.hasFilterInputsChanged = f),
-      (l.pruneDisallowedPickerSelections = g));
+      (l.orderChatsByRankedIds = c),
+      (l.filterNonContactPushnames = m),
+      (l.applyRecipientFilter = p),
+      (l.isRecipientAllowedForModel = _),
+      (l.isOrgMemberRecipientAllowed = f),
+      (l.runIfSelectionAllowed = g),
+      (l.hasFilterInputsChanged = h),
+      (l.pruneDisallowedPickerSelections = y));
   },
   98,
 );

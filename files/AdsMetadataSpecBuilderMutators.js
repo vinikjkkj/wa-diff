@@ -1,25 +1,39 @@
 __d(
   "AdsMetadataSpecBuilderMutators",
-  ["invariant", "AdsAdgroupRecordAccessors", "AdsMutators", "ODS", "immutable"],
+  [
+    "invariant",
+    "AdsAdgroupRecordAccessors",
+    "AdsMutators",
+    "FBLogger",
+    "JSResource",
+    "ODS",
+    "getErrorSafe",
+    "immutable",
+    "justknobx",
+    "promiseDone",
+  ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
       u = "scj_metadata_spec_builder_js",
-      c = "website_media_spec";
-    function d(e) {
+      c = r("JSResource")("SCJMetadataDefaultOnLoggerUtils").__setRef(
+        "AdsMetadataSpecBuilderMutators",
+      ),
+      d = "website_media_spec";
+    function m(e) {
       var t;
       return (t = e.creative) == null || (t = t.creative_sourcing_spec) == null
         ? void 0
         : t.website_media_spec;
     }
-    function m(e) {
+    function p(e) {
       var t,
         n,
         r,
         o,
         a,
         i,
-        l = d(e);
+        l = m(e);
       return l == null
         ? "no_spec.no_status.no_type.no_media"
         : [
@@ -37,11 +51,11 @@ __d(
               : "no_media",
           ].join(".");
     }
-    function p(e) {
+    function _(e) {
       var t,
         n,
         r,
-        o = d(e);
+        o = m(e);
       if (o == null) return !0;
       var a = o.enroll_status,
         i = (t = o.action_metadata) == null ? void 0 : t.type,
@@ -59,26 +73,55 @@ __d(
             ? a === "OPT_IN" && i != null && !l
             : !1;
     }
-    function _(t, n, r, a) {
-      return (
-        (e || (e = o("ODS"))).bumpEntityKey(
-          6304,
-          u,
-          [
-            c,
-            t,
-            a != null ? a : "unknown_writer",
-            "before",
-            m(n),
-            "after",
-            m(r),
-            p(r) ? "valid" : "invalid",
-          ].join("."),
-        ),
-        r
+    function f(t, n, a, i) {
+      (e || (e = o("ODS"))).bumpEntityKey(
+        6304,
+        u,
+        [
+          d,
+          t,
+          i != null ? i : "unknown_writer",
+          "before",
+          p(n),
+          "after",
+          p(a),
+          _(a) ? "valid" : "invalid",
+        ].join("."),
       );
+      var l = m(a),
+        s = l == null ? void 0 : l.enroll_status;
+      if (s === "OPT_IN" && r("justknobx")._("1229")) {
+        var c;
+        g(a, s, l == null || (c = l.action_metadata) == null ? void 0 : c.type);
+      }
+      return a;
     }
-    function f(e, t) {
+    function g(e, t, n) {
+      try {
+        var o = e.created_time == null ? "create" : "edit";
+        r("promiseDone")(
+          c.load().then(function (r) {
+            var a = r.logSCJWebsiteMediaDefaultOnApplied;
+            return a(
+              e.account_id,
+              e.id,
+              { enrollActionType: n, enrollStatus: t },
+              o,
+            );
+          }),
+          null,
+          h,
+        );
+      } catch (e) {
+        h(e);
+      }
+    }
+    function h(e) {
+      r("FBLogger")("ads_creative_metadata")
+        .catching(r("getErrorSafe")(e))
+        .warn("SCJ default-on logging failed");
+    }
+    function y(e, t) {
       return o("AdsMutators").chain(
         r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
           .website_media_spec.delete,
@@ -87,14 +130,14 @@ __d(
         ).creative.creative_sourcing_spec.website_media_spec.scope.set(t),
       )(e);
     }
-    function g(e, t) {
-      return _("buildDataUnavailable", e, f(e, "DATA_UNAVAILABLE"), t);
+    function C(e, t) {
+      return f("buildDataUnavailable", e, y(e, "DATA_UNAVAILABLE"), t);
     }
-    function h(e, t) {
-      return _("buildNeverFetchedSpec", e, f(e, "NEVER_FETCHED"), t);
+    function b(e, t) {
+      return f("buildNeverFetchedSpec", e, y(e, "NEVER_FETCHED"), t);
     }
-    function y(e, t) {
-      return _(
+    function v(e, t) {
+      return f(
         "buildIneligibleSpec",
         e,
         r(
@@ -103,27 +146,27 @@ __d(
         t,
       );
     }
-    function C(e, t, n) {
+    function S(e, t, n) {
       var a, i, l;
       t === void 0 && (t = {});
-      var s = d(e),
+      var s = m(e),
         u = t.status,
         c = t.type;
       if (
         u == null &&
         ((u = s == null ? void 0 : s.enroll_status), u != null)
       ) {
-        var m;
+        var d;
         c =
           c != null
             ? c
-            : s == null || (m = s.action_metadata) == null
+            : s == null || (d = s.action_metadata) == null
               ? void 0
-              : m.type;
+              : d.type;
       }
       ((u = u != null ? u : "OPT_OUT"), (c = c != null ? c : "DEFAULT"));
       var p = (a = t.media) != null ? a : s == null ? void 0 : s.media,
-        f =
+        _ =
           (i = t.imageClusters) != null
             ? i
             : s == null
@@ -168,7 +211,7 @@ __d(
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.creative_sourcing_spec.website_media_spec.image_clusters.set(
-            C && f != null ? f : r("immutable").List(),
+            C && _ != null ? _ : r("immutable").List(),
           ),
           g != null
             ? r(
@@ -180,9 +223,9 @@ __d(
                 return e;
               },
         )(e);
-      return _("buildDataAvailableSpec", e, b, n);
+      return f("buildDataAvailableSpec", e, b, n);
     }
-    function b(e, t, n, a) {
+    function R(e, t, n, a) {
       t.trim() !== "" || s(0, 193790);
       var i = n.hadImpression,
         l = n.imageClusters,
@@ -236,16 +279,16 @@ __d(
                 return e;
               },
         )(e);
-      return _("buildSpec__WITH_EXCEPTION", e, p, a);
+      return f("buildSpec__WITH_EXCEPTION", e, p, a);
     }
-    var v = {
-      buildDataAvailableSpec: C,
-      buildDataUnavailable: g,
-      buildIneligibleSpec: y,
-      buildNeverFetchedSpec: h,
-      buildSpec__WITH_EXCEPTION: b,
+    var L = {
+      buildDataAvailableSpec: S,
+      buildDataUnavailable: C,
+      buildIneligibleSpec: v,
+      buildNeverFetchedSpec: b,
+      buildSpec__WITH_EXCEPTION: R,
     };
-    l.WebsiteMediaSpecBuilder = v;
+    l.WebsiteMediaSpecBuilder = L;
   },
   98,
 );

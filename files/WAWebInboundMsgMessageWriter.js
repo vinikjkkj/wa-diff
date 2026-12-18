@@ -5,6 +5,7 @@ __d(
     "WAResolvable",
     "WAShiftTimer",
     "WAWebDecryptsOutsideInboundMsgRows",
+    "WAWebDuplicateOriginalRegistry",
     "WAWebGetMessageCache",
     "WAWebMessageBatchWriter",
     "WAWebMessageProcessorCache",
@@ -33,7 +34,10 @@ __d(
               (n === void 0 && (n = !1), t.length === 0 && this.$1.length === 0)
             )
               return Promise.resolve();
-            (e = this.$1).push.apply(e, t);
+            ((e = this.$1).push.apply(e, t),
+              o("WAWebDuplicateOriginalRegistry").noteDuplicateOriginalStaged(
+                t,
+              ));
             var a =
               (r = this.$3) != null ? r : new (o("WAResolvable").Resolvable)();
             return (

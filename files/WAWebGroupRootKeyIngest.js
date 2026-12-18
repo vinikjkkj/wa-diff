@@ -5,6 +5,7 @@ __d(
     "WAPromiseEach",
     "WAPromiseQueue",
     "WAWebBackendErrors",
+    "WAWebBoolFunc",
     "WAWebDBGroupsGroupMetadata",
     "WAWebGroupDataEpoch",
     "WAWebGroupRootKeyCandidate",
@@ -50,10 +51,7 @@ __d(
     }
     function C(e, t, n) {
       return (
-        t === void 0 &&
-          (t = function () {
-            return !0;
-          }),
+        t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
         n === void 0 &&
           (n = function () {
             return Promise.resolve(!0);
@@ -433,10 +431,7 @@ __d(
     function w(e, t, n, r) {
       return (
         n === void 0 && (n = Date.now()),
-        r === void 0 &&
-          (r = function () {
-            return !0;
-          }),
+        r === void 0 && (r = o("WAWebBoolFunc").returnTrue),
         g.enqueue(e.toString(), async function () {
           r() &&
             !(await o(

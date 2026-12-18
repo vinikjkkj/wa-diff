@@ -137,7 +137,15 @@ __d(
       var s = await o(
         "WAWebEmployeePendingActionGate",
       ).checkPendingActionGate();
-      if (s === "gate_off") return null;
+      if (s === "gate_off")
+        return (
+          o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
+            g,
+            r,
+            "gate_off",
+          ),
+          null
+        );
       if (s === "no_extension") return i("no_extension");
       if (o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked())
         return (

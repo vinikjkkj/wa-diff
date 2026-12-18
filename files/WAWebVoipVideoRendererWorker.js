@@ -66,17 +66,17 @@ __d(
         }),
         b.addMessageListener("onVideoFrame", function (e) {
           try {
-            L.renderFrame(
-              e.rendererId,
-              e.frameBuffer,
-              e.width,
-              e.height,
-              e.orientation,
-              e.mirror,
-              e.format,
-              e.timestamp,
-              e.isKeyFrame,
-            );
+            L.renderFrame({
+              format: e.format,
+              frameBuffer: e.frameBuffer,
+              height: e.height,
+              isKeyFrame: e.isKeyFrame,
+              mirror: e.mirror,
+              orientation: e.orientation,
+              rendererId: e.rendererId,
+              timestamp: e.timestamp,
+              width: e.width,
+            });
           } catch (t) {
             if (
               t instanceof
@@ -370,18 +370,27 @@ __d(
             var e = this.$1.get(t);
             e && e.renderer.setVideoEnhancement(n, r);
           }),
-          (t.renderFrame = function (t, n, r, o, a, i, l, s, u) {
-            var e = this.$1.get(t);
-            e &&
-              e.renderer.renderFrame({
-                format: l,
+          (t.renderFrame = function (t) {
+            var e = t.format,
+              n = t.frameBuffer,
+              r = t.height,
+              o = t.isKeyFrame,
+              a = t.mirror,
+              i = t.orientation,
+              l = t.rendererId,
+              s = t.timestamp,
+              u = t.width,
+              c = this.$1.get(l);
+            c &&
+              c.renderer.renderFrame({
+                format: e,
                 frameBuffer: n,
-                height: o,
-                isKeyFrame: u,
-                mirror: i,
-                orientation: a,
+                height: r,
+                isKeyFrame: o,
+                mirror: a,
+                orientation: i,
                 timestamp: s,
-                width: r,
+                width: u,
               });
           }),
           (t.renderVideoFrame = function (t, n, r, a) {

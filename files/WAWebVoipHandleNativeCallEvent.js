@@ -20,6 +20,7 @@ __d(
     "WAWebVoipCallWindowMode",
     "WAWebVoipCalleeOfferToRingStore",
     "WAWebVoipCameraFingerprintLogging",
+    "WAWebVoipCleanupExperiment",
     "WAWebVoipContactUtils",
     "WAWebVoipCrashRecovery",
     "WAWebVoipDtlsCertCallRegistration",
@@ -1168,7 +1169,8 @@ __d(
         o("WAWebVoipCallStateUtils").isCallTerminal(u) &&
         !o("WAWebVoipCallStateUtils").isCallTerminal(l);
       (c &&
-        (o("WAWebVoipCameraFingerprintLogging").resetCameraFingerprintLogging(),
+        (o("WAWebVoipCleanupExperiment").exposeCleanupAtCallStart(a),
+        o("WAWebVoipCameraFingerprintLogging").resetCameraFingerprintLogging(),
         o("WAWebVoipHardwareInfo").ensureHardwareInfoDetected(),
         o("WAWebVoipErrorLogUpload").resetReconnectingStateForNewCall(),
         o("WAWebVoipVideoCodecFallback").startCallForVideoCodecFallback(),
@@ -1367,7 +1369,8 @@ __d(
       var _ = o(
         "WAWebVoipThreadPoolManagerRegistry",
       ).getVoipThreadPoolManager();
-      (_ == null || _.onCallStateChanged(l),
+      (_ == null ||
+        _.onCallStateChanged(l, s.videoEnabled === !0, s.isGroupCall === !0),
         a.type === "web" && _e(l, s),
         o("WAWebVoipCallStateUtils").isCallTerminal(l) ||
           (o("WAWebBackendApi").frontendFireAndForget("startAnrTracking", {}),

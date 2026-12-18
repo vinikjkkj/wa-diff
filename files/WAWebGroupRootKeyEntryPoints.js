@@ -10,6 +10,7 @@ __d(
     "WAWebGroupRootKeyTelemetryWakeup",
     "WAWebGroupType",
     "WAWebLazyLoadedRetriable",
+    "WAWebNullFunc",
     "WAWebRuntimeEnvironmentUtils",
     "WAWebSchemaGroupRootKeyState",
     "getErrorSafe",
@@ -19,20 +20,15 @@ __d(
     function D(e, t, n) {
       return !e.isGroup() || n.type !== "retry"
         ? null
-        : t.then(
-            async function (t) {
-              if (
-                t != null ||
-                !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
-              )
-                return null;
-              var r = await x();
-              return r.admitGroupRootKeyRetry(e, n);
-            },
-            function () {
+        : t.then(async function (t) {
+            if (
+              t != null ||
+              !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
+            )
               return null;
-            },
-          );
+            var r = await x();
+            return r.admitGroupRootKeyRetry(e, n);
+          }, o("WAWebNullFunc").returnNull);
     }
     var x = (T = r("WAWebLazyLoadedRetriable"))(function () {
       return r("JSResourceForInteraction")("WAWebGroupRootKeyRetry")

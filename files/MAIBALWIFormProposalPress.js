@@ -109,52 +109,65 @@ __d(
       } catch (t) {
         return (_(t), e(r, "INVALID_COMMAND"));
       }
-      var v;
+      var v,
+        S = !1;
       try {
         v = await b;
       } catch (e) {
-        if ((_(e), n.field === "goal")) {
-          var S,
-            R =
-              ((S = C) == null ? void 0 : S.status) === "ok" &&
+        var R;
+        _(e);
+        var L =
+          ((R = C) == null ? void 0 : R.status) === "ok" && C.field === n.field
+            ? C
+            : null;
+        S = L == null;
+        var E = L == null ? void 0 : L.from,
+          k = typeof E == "string" ? E : null;
+        if (n.field === "goal") {
+          var I,
+            T =
+              ((I = C) == null ? void 0 : I.status) === "ok" &&
               C.field === "goal"
                 ? C.display
-                : { from: n.fromGoal, requested: n.toGoal, to: n.fromGoal };
+                : { from: n.fromGoal, requested: n.toGoal, to: n.fromGoal },
+            D = k != null ? k : n.fromGoal;
           v = {
-            display: R,
+            display: T,
             field: "goal",
-            from: n.fromGoal,
+            from: D,
             reason: "COMMIT_FAILED",
             requested: n.toGoal,
             status: "committed_unsettled",
-            to: p(g, n.field, n.fromGoal),
+            to: p(g, n.field, D),
           };
         } else if (n.field === "cta") {
-          var L,
-            E =
-              ((L = C) == null ? void 0 : L.status) === "ok" &&
+          var x,
+            $ =
+              ((x = C) == null ? void 0 : x.status) === "ok" &&
               C.field === "cta"
                 ? C.display
-                : { from: n.fromCTA, requested: n.toCTA, to: n.fromCTA };
+                : { from: n.fromCTA, requested: n.toCTA, to: n.fromCTA },
+            P = k != null ? k : n.fromCTA;
           v = {
-            display: E,
+            display: $,
             field: "cta",
-            from: n.fromCTA,
+            from: P,
             reason: "COMMIT_FAILED",
             requested: n.toCTA,
             status: "committed_unsettled",
-            to: p(g, n.field, n.fromCTA),
+            to: p(g, n.field, P),
           };
         } else if (n.field === "audience_advantage_plus") {
-          var k = p(g, n.field, n.from);
+          var N = k != null ? k : n.from,
+            M = p(g, n.field, N);
           v = {
-            display: { from: n.from, requested: n.to, to: k },
+            display: { from: N, requested: n.to, to: M },
             field: "audience_advantage_plus",
-            from: n.from,
+            from: N,
             reason: "COMMIT_FAILED",
             requested: n.to,
             status: "committed_unsettled",
-            to: k,
+            to: M,
           };
         } else if (
           n.field === "audience_age" ||
@@ -163,59 +176,69 @@ __d(
           n.field === "audience_interests" ||
           n.field === "audience_location"
         ) {
-          var I,
-            T =
-              ((I = C) == null ? void 0 : I.status) === "ok" &&
+          var w;
+          (n.field === "audience_interests" ||
+            n.field === "audience_location") &&
+            (S = !0);
+          var A =
+              ((w = C) == null ? void 0 : w.status) === "ok" &&
               C.field === n.field
                 ? C.display
-                : { from: n.from, requested: n.to, to: n.from };
+                : { from: n.from, requested: n.to, to: n.from },
+            F = k != null ? k : n.from;
           v = {
-            display: T,
+            display: A,
             field: n.field,
-            from: n.from,
+            from: F,
             reason: "COMMIT_FAILED",
             requested: n.to,
             status: "committed_unsettled",
-            to: p(g, n.field, n.from),
+            to: p(g, n.field, F),
           };
-        } else
-          n.field === "daily_budget"
-            ? (v = {
-                field: "daily_budget",
-                from: n.fromMinor,
-                reason: "COMMIT_FAILED",
-                requested: n.toMinor,
-                status: "committed_unsettled",
-                to: d(g, n.field, n.fromMinor),
-              })
-            : n.field === "duration_days"
-              ? (v = {
-                  field: "duration_days",
-                  from: n.fromDays,
-                  reason: "COMMIT_FAILED",
-                  requested: n.toDays,
-                  status: "committed_unsettled",
-                  to: m(g, n.fromDays),
-                })
-              : n.field === "start_date"
-                ? (v = {
-                    field: "start_date",
-                    from: n.fromDate,
-                    reason: "COMMIT_FAILED",
-                    requested: n.toDate,
-                    status: "committed_unsettled",
-                    to: p(g, n.field, n.fromDate),
-                  })
-                : s(0, 184319, n.field);
+        } else if (n.field === "daily_budget") {
+          var O = typeof E == "number" ? E : n.fromMinor;
+          v = {
+            field: "daily_budget",
+            from: O,
+            reason: "COMMIT_FAILED",
+            requested: n.toMinor,
+            status: "committed_unsettled",
+            to: d(g, n.field, O),
+          };
+        } else if (n.field === "duration_days") {
+          var B = typeof E == "number" || E === "continuous" ? E : n.fromDays;
+          v = {
+            field: "duration_days",
+            from: B,
+            reason: "COMMIT_FAILED",
+            requested: n.toDays,
+            status: "committed_unsettled",
+            to: m(g, B),
+          };
+        } else if (n.field === "start_date") {
+          var W = k != null ? k : n.fromDate;
+          v = {
+            field: "start_date",
+            from: W,
+            reason: "COMMIT_FAILED",
+            requested: n.toDate,
+            status: "committed_unsettled",
+            to: p(g, n.field, W),
+          };
+        } else s(0, 184319, n.field);
       }
-      var D = c(C, v),
-        x = u(C, v),
-        $ = n.mode === "direct",
-        P = { action: r, isClamped: D, isDirect: $, isRounded: x, receipt: v };
+      var q = c(C, v),
+        U = u(C, v),
+        V = n.mode === "direct",
+        H = babelHelpers.extends(
+          { action: r, isClamped: q, isDirect: V },
+          S ? { isFromUnknown: !0 } : null,
+          { isRounded: U, receipt: v },
+        );
       return (
         v.status !== "refused" &&
-          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, P),
-        { isReplay: !1, result: P }
+          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, H),
+        { isReplay: !1, result: H }
       );
     }
     ((l.isLWIRoundingOnly = u),

@@ -6,6 +6,7 @@ __d(
     "WAWebActionToast.react",
     "WAWebApiTextStatusSuggestions",
     "WAWebBackendErrors",
+    "WAWebBoolFunc",
     "WAWebContactCollection",
     "WAWebContactTextStatusBridge",
     "WAWebEphemeralAboutDurationsUtils",
@@ -161,14 +162,9 @@ __d(
           }),
         ),
         {
-          accepted: p.then(
-            function (e) {
-              return e.result === "SUCCESS";
-            },
-            function () {
-              return !1;
-            },
-          ),
+          accepted: p.then(function (e) {
+            return e.result === "SUCCESS";
+          }, o("WAWebBoolFunc").returnFalse),
           failedAction: new (o("WAWebActionToast.react").ActionType)(f),
           pendingAction: b,
         }

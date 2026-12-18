@@ -15,6 +15,7 @@ __d(
     "WAWebVoipAvailabilityCheckpoints",
     "WAWebVoipBackendLoadable",
     "WAWebVoipCallBlockedAlertLoadable",
+    "WAWebVoipCleanupHealth",
     "WAWebVoipGatingUtils",
     "WAWebVoipInitEventEmitter",
     "WAWebVoipNoConnectionDialogLoader",
@@ -188,15 +189,23 @@ __d(
       );
     }
     async function g() {
-      return c() || p()
-        ? !0
-        : o(
-              "WAWebVoipInitEventEmitter",
-            ).VoipInitEventEmitter.getIsVoipStackUnresponsive()
-          ? (o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
-            f(),
-            !0)
-          : d();
+      if (c() || p()) return !0;
+      if (
+        o(
+          "WAWebVoipInitEventEmitter",
+        ).VoipInitEventEmitter.getIsVoipStackUnresponsive()
+      )
+        return (
+          o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
+          f(),
+          !0
+        );
+      var e = o("WAWebVoipCleanupHealth").checkPendingVoipCleanup();
+      return e != null && (await e)
+        ? (o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
+          m(),
+          !0)
+        : d();
     }
     function h() {
       o("WAWebToastManager").ToastManager.open(

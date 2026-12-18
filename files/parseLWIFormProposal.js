@@ -239,9 +239,9 @@ __d(
     }
     function A(e, t) {
       return babelHelpers.extends({}, e, {
-        fromCTA: t,
+        fromCTA: t.to,
         kind: "undo",
-        toCTA: e.fromCTA,
+        toCTA: t.from,
       });
     }
     function F(e) {
@@ -254,41 +254,45 @@ __d(
       };
     }
     function O(e, t) {
-      return babelHelpers.extends({}, e, { from: t, kind: "undo", to: e.from });
+      return babelHelpers.extends({}, e, {
+        from: t.to,
+        kind: "undo",
+        to: t.from,
+      });
     }
     function B(e, t) {
       return babelHelpers.extends({}, e, {
-        fromMinor: t,
+        fromMinor: t.to,
         kind: "undo",
-        toMinor: e.fromMinor,
+        toMinor: t.from,
       });
     }
     function W(e, t) {
       return babelHelpers.extends({}, e, {
-        fromDays: t,
+        fromDays: t.to,
         kind: "undo",
-        toDays: e.fromDays,
+        toDays: t.from,
       });
     }
     function q(e, t) {
       return babelHelpers.extends({}, e, {
-        fromDate: t,
+        fromDate: t.to,
         kind: "undo",
-        toDate: e.fromDate,
+        toDate: t.from,
       });
     }
     function U(e, t) {
       return babelHelpers.extends({}, e, {
-        fromGoal: t,
+        fromGoal: t.to,
         kind: "undo",
-        toGoal: e.fromGoal,
+        toGoal: t.from,
       });
     }
     function V(e, t, n, r) {
       return babelHelpers.extends(
         {},
         e,
-        { from: t, kind: "undo", to: e.from, toRefs: n },
+        { from: t.to, kind: "undo", to: t.from, toRefs: n },
         r === !0 ? { undoesSwitch: !0 } : null,
       );
     }

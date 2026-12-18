@@ -10,6 +10,7 @@ __d(
     "WAWebUserUtils",
     "WaWebEmployeeSlashCommandFalcoEvent",
     "getErrorSafe",
+    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -41,19 +42,28 @@ __d(
       ],
       h = [],
       y = Promise.resolve();
-    function C(t) {
+    function C(e) {
+      return (
+        e.action === "pending_action_fallback" &&
+        e.fallbackReason === "gate_off" &&
+        r("gkx")("9092")
+      );
+    }
+    function b(t) {
       var n,
         a,
         i = (n = t.command) != null ? n : "none",
         l = i === "none" || c.has(i);
-      if (!(!l || !o("WAWebSelfReminderGating").isSelfReminderEnabled())) {
+      if (
+        !(!l || !(o("WAWebSelfReminderGating").isSelfReminderEnabled() || C(t)))
+      ) {
         var s =
             t.prefilled != null
               ? t.action + ":" + i + ":" + t.prefilled
               : t.action + ":" + i,
-          u = (a = t.transport) != null ? a : D(t),
-          d = F();
-        B(s)
+          u = (a = t.transport) != null ? a : x(t),
+          d = O();
+        W(s)
           .catch(function (t) {
             return (
               o("WALogger")
@@ -95,9 +105,9 @@ __d(
           });
       }
     }
-    function b(e, t) {
+    function v(e, t) {
       try {
-        C({
+        b({
           action: e,
           command: o("WAWebUserUtils").isMeAccount(t.id)
             ? "remindme"
@@ -116,7 +126,7 @@ __d(
           .sendLogs("slash-command-reminder-usage-failed");
       }
     }
-    function v(e, t, n, r) {
+    function S(e, t, n, r) {
       r === void 0 && (r = "popup");
       try {
         h = [].concat(
@@ -135,10 +145,10 @@ __d(
           ],
         );
       } catch (e) {
-        T(e);
+        D(e);
       }
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = _[e],
         r = h.filter(function (e) {
           return e.command === n;
@@ -149,23 +159,23 @@ __d(
           return e === o ? babelHelpers.extends({}, o, { transport: t }) : e;
         }));
     }
-    function R(e, t) {
+    function L(e, t) {
       try {
-        C({ action: "fallback_open", command: e, chat: t });
+        b({ action: "fallback_open", command: e, chat: t });
       } catch (e) {
-        T(e);
+        D(e);
       }
     }
-    function L(e) {
-      I("fileatask", e);
-    }
     function E(e) {
-      I("thanks", e);
+      T("fileatask", e);
     }
     function k(e) {
-      I("fileavc", e);
+      T("thanks", e);
     }
-    function I(e, t) {
+    function I(e) {
+      T("fileavc", e);
+    }
+    function T(e, t) {
       try {
         var n = t.chat,
           r = Date.now();
@@ -180,7 +190,7 @@ __d(
             chat: n,
             prefilled: o == null ? void 0 : o.prefilled,
             transport: o == null ? void 0 : o.transport,
-            latency: o != null ? $(r - o.startedAt) : void 0,
+            latency: o != null ? P(r - o.startedAt) : void 0,
           };
         if (t.outcome != null) {
           h = h.filter(function (e) {
@@ -189,24 +199,24 @@ __d(
           var i = babelHelpers.extends({}, a, {
             action: "command_followup_done",
             handback: t.outcome,
-            result: x(t.outcome, t.sent === !0),
+            result: $(t.outcome, t.sent === !0),
           });
           (t.assigneeKind != null && (i.assigneeKind = t.assigneeKind),
             t.shortLink != null && (i.shortLink = t.shortLink),
-            C(i));
+            b(i));
         } else
-          C(
+          b(
             babelHelpers.extends({}, a, {
               action: "command_fallback",
               fallbackReason: t.fallbackReason,
-              fallbackKind: P(t.fallbackReason, t.fallbackOpened === !0),
+              fallbackKind: N(t.fallbackReason, t.fallbackOpened === !0),
             }),
           );
       } catch (e) {
-        T(e);
+        D(e);
       }
     }
-    function T(e) {
+    function D(e) {
       o("WALogger")
         .ERROR(
           u ||
@@ -217,7 +227,7 @@ __d(
         .catching(r("getErrorSafe")(e))
         .sendLogs("slash-command-hand-back-logging-failed");
     }
-    function D(e) {
+    function x(e) {
       var t = e.chat,
         n = e.command;
       if (
@@ -235,10 +245,10 @@ __d(
           : "prefilled_page";
       }
     }
-    function x(e, t) {
+    function $(e, t) {
       return t ? "result_sent" : e === "toast_copy" ? null : "draft_left";
     }
-    function $(e) {
+    function P(e) {
       var t, n;
       return (t =
         (n = g.find(function (t) {
@@ -250,38 +260,38 @@ __d(
         ? t
         : "over_5m";
     }
-    function P(e, t) {
+    function N(e, t) {
       return e === "timeout"
         ? "check_first"
         : t
           ? "tab_opened"
           : "open_offered";
     }
-    var N = {
+    var M = {
         chrome: "chrome",
         edge: "edge",
         firefox: "firefox",
         safari: "safari",
       },
-      M = { "mac os": "mac", windows: "windows", "chromium os": "chromeos" },
-      w = { prod: "web", intern: "dev_web", dev: "dev_build" },
-      A = { web: "browser_tab", pwa: "pwa", win_hybrid: "windows_app" };
-    function F() {
+      w = { "mac os": "mac", windows: "windows", "chromium os": "chromeos" },
+      A = { prod: "web", intern: "dev_web", dev: "dev_build" },
+      F = { web: "browser_tab", pwa: "pwa", win_hybrid: "windows_app" };
+    function O() {
       var e,
         t = parseInt(o("WAWebUA").UA.browserVersion, 10);
       return {
-        browser: (e = N[o("WAWebUA").UA.browser]) != null ? e : "other",
+        browser: (e = M[o("WAWebUA").UA.browser]) != null ? e : "other",
         browser_major: t > 0 ? String(t) : null,
-        os: O(),
-        client_tier: w[r("WAWebEnvironment").getEnvironment()],
-        app_shell: A[r("WAWebEnvironment").getSubPlatform()],
+        os: B(),
+        client_tier: A[r("WAWebEnvironment").getEnvironment()],
+        app_shell: F[r("WAWebEnvironment").getSubPlatform()],
         extension_state: o(
           "WAWebEmployeeCommandExtensionTransport",
         ).getEmployeeCommandExtensionState(),
       };
     }
-    function O() {
-      var e = M[o("WAWebUA").UA.os];
+    function B() {
+      var e = w[o("WAWebUA").UA.os];
       return e != null
         ? e
         : o("WAWebUA").UA.os !== "android" &&
@@ -289,7 +299,7 @@ __d(
           ? "linux"
           : "other";
     }
-    function B(e) {
+    function W(e) {
       var t = y.then(async function () {
         var t;
         await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.init();
@@ -298,7 +308,7 @@ __d(
             null
               ? t
               : {},
-          r = W(new Date()),
+          r = q(new Date()),
           a = n[e];
         if (a !== r) {
           var i;
@@ -311,20 +321,20 @@ __d(
       });
       return ((y = t.catch(function () {})), t);
     }
-    function W(e) {
+    function q(e) {
       var t = String(e.getMonth() + 1).padStart(2, "0"),
         n = String(e.getDate()).padStart(2, "0");
       return e.getFullYear() + "-" + t + "-" + n;
     }
     ((l.LOGGED_COMMAND_NAMES = c),
-      (l.logSlashCommandUsage = C),
-      (l.logReminderUsage = b),
-      (l.expectHandBack = v),
-      (l.noteHandOffTransport = S),
-      (l.logFallbackOpen = R),
-      (l.logFileTaskResult = L),
-      (l.logThanksResult = E),
-      (l.logFileAVCResult = k));
+      (l.logSlashCommandUsage = b),
+      (l.logReminderUsage = v),
+      (l.expectHandBack = S),
+      (l.noteHandOffTransport = R),
+      (l.logFallbackOpen = L),
+      (l.logFileTaskResult = E),
+      (l.logThanksResult = k),
+      (l.logFileAVCResult = I));
   },
   98,
 );

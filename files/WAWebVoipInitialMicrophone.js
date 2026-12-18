@@ -5,6 +5,7 @@ __d(
     "WAPromiseTimeout",
     "WAWebAudioDeviceSelectedState",
     "WAWebBackendApi",
+    "WAWebNullFunc",
     "WAWebODS",
     "WAWebVoipAlwaysRunningAudioGating",
     "WAWebVoipDeviceAccessRecoveryGating",
@@ -82,9 +83,7 @@ __d(
       var t = _(e),
         n = await o("WAPromiseTimeout")
           .promiseTimeout(t, d)
-          .catch(function () {
-            return null;
-          });
+          .catch(o("WAWebNullFunc").returnNull);
       return n == null
         ? (r("WAWebODS").incr("web.call.audio.capture.silent_start.pending"),
           {

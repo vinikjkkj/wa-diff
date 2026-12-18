@@ -44,7 +44,13 @@ __d(
       (r == null ? void 0 : r.turnsOffScaling) === !0 &&
         o.push(s._(/*BTDS*/ ""));
       var a = n == null ? void 0 : n.receipt,
-        i = r == null ? void 0 : r.to;
+        i = r == null ? void 0 : r.to,
+        l =
+          (n == null ? void 0 : n.action) === "apply" &&
+          (a == null ? void 0 : a.status) !== "refused" &&
+          (a == null ? void 0 : a.field) === "duration_days"
+            ? String(a.from)
+            : e.from;
       return {
         apply:
           e.to === "continuous"
@@ -61,9 +67,9 @@ __d(
             ? s._(/*BTDS*/ "")
             : null,
         undo:
-          e.from === "continuous"
+          l === "continuous"
             ? s._(/*BTDS*/ "")
-            : s._(/*BTDS*/ "", [s._plural(Number(e.from), "from")]),
+            : s._(/*BTDS*/ "", [s._plural(Number(l), "from")]),
       };
     }
     function p(e, t) {

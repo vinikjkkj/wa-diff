@@ -1,6 +1,6 @@
 __d(
   "WAWebMessageAuthorClick",
-  ["WAWebGroupMetadataTypeUtils", "WAWebGroupType"],
+  ["WAWebGroupType"],
   function (t, n, r, o, a, i, l) {
     function e(e) {
       var t = e.disableClick,
@@ -12,9 +12,7 @@ __d(
     function s(e, t) {
       return (
         (e == null ? void 0 : e.isLid()) === !0 &&
-        o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
-          t == null ? void 0 : t.groupMetadata,
-        ) === o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP
+        t === o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP
       );
     }
     ((l.getAuthorClickDisabled = e),

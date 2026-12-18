@@ -108,7 +108,6 @@ __d(
       return !r.fromQuotedMsg && _(r, m, u) && (r === n || _(n, m, u));
     }
     ((l.canAutoDownloadMedia = e),
-      (l.needsTrustReason = s),
       (l.hasRecordedTrust = u),
       (l.shouldRecordTrustOnSend = c),
       (l.canFetchChatThumbnail = d),

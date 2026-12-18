@@ -33,8 +33,7 @@ __d(
     function m(e, t) {
       return s._(/*BTDS*/ "", [s._param("filter", e), s._param("query", t)]);
     }
-    ((l.SEARCH_MATCH_VIEWS = e),
-      (l.hasOtherMatches = u),
+    ((l.hasOtherMatches = u),
       (l.getOtherMatchCounts = c),
       (l.getOtherMatchViews = d),
       (l.getNoFilterMatchesTitle = m));

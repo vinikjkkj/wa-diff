@@ -11,7 +11,6 @@ __d(
     "WAWebSendMsgChatAction",
     "WAWebUserUtils",
     "WAWebViewMode.flow",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -139,7 +138,6 @@ Questions? Call us at ~old number~ the new number above.`,
       "Receive a location-based booking confirmation example in the active chat"),
       (_.paramsToExecute = []));
     async function f() {
-      r("vulture")("XBy6KiOaIEdnw0yGU_PUgkou0m8=");
       var e = new Date(Date.now() + c),
         t = e.toISOString(),
         n = new Date(e.getTime() + m).toISOString();

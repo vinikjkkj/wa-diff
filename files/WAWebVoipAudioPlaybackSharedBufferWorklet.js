@@ -638,7 +638,9 @@ __d(
                 "voip: [AV:SharedBuffer:Playback] Failed to start playback",
               );
             } finally {
-              s() && !m && (await this.stopAudioPlayback(c));
+              s() &&
+                !m &&
+                (await this.stopAudioPlayback(c, n.cancellationStop));
             }
           }
         }),

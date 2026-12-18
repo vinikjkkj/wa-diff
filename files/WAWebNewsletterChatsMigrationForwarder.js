@@ -2,26 +2,29 @@ __d(
   "WAWebNewsletterChatsMigrationForwarder",
   [
     "WALogger",
+    "WATimeUtils",
     "WAWebBackendApi",
     "WAWebNewsletterChatsMigrationCapability",
     "WAWebNewsletterDBUtils",
+    "WAWebUserPrefsMultiDevice",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u = Promise.resolve();
-    function c(t) {
-      var n = o(
-        "WAWebNewsletterChatsMigrationCapability",
-      ).getNewsletterChatsMigrationFromCapabilities(t);
+    function c(t, n) {
+      var a = o(
+          "WAWebNewsletterChatsMigrationCapability",
+        ).getNewsletterChatsMigrationFromCapabilities(t),
+        i = n != null && d(n.timestamp);
       return (
         (u = u
           .then(async function () {
-            var e = await d(n);
+            var e = !i && (await m(a));
             o("WAWebBackendApi").frontendFireAndForget(
               "updatePrimaryNewsletterChatsMigration",
-              { hasFollowedChannels: e, migration: n },
+              { hasFollowedChannels: e, isSetBeforePairing: i, migration: a },
             );
           })
           .catch(function (t) {
@@ -37,7 +40,15 @@ __d(
         u
       );
     }
-    async function d(e) {
+    function d(e) {
+      var t = o("WAWebUserPrefsMultiDevice").getPairingTimestamp();
+      return (
+        t != null &&
+        o("WATimeUtils").castMilliSecondsToUnixTime(e) <=
+          o("WATimeUtils").castToUnixTime(t)
+      );
+    }
+    async function m(e) {
       if (e.effectiveMigrated !== !0 && e.channelsFolder !== !0) return !1;
       try {
         return await o(

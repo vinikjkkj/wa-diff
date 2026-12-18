@@ -7,28 +7,34 @@ __d(
       s = 2,
       u = 4;
     function c() {
-      return p(e);
+      return _(e);
     }
     function d() {
-      return p(u);
+      return _(u);
     }
     function m() {
-      return p(s);
+      return _(s);
     }
-    function p(e) {
-      return _(
+    function p() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "guest_calling_discoverability_logging_enabled",
+      );
+    }
+    function _(e) {
+      return f(
         o("WAWebABProps").getABPropConfigValue(
           "guest_calling_discoverability_awareness",
         ),
         e,
       );
     }
-    function _(e, t) {
+    function f(e, t) {
       return Math.floor(e / t) % 2 === 1;
     }
     ((l.isAwarenessHostAloneTextEnabled = c),
       (l.isAwarenessNewCallLinkSubtitleEnabled = d),
-      (l.isAwarenessCallsTabPromoEnabled = m));
+      (l.isAwarenessCallsTabPromoEnabled = m),
+      (l.isGuestCallingDiscoverabilityLoggingEnabled = p));
   },
   98,
 );

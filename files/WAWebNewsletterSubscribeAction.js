@@ -4,10 +4,12 @@ __d(
     "JSResourceForInteraction",
     "WAJids",
     "WALogger",
+    "WAWebABProps",
     "WAWebChatGetters",
     "WAWebCommonNewsletterEnums",
     "WAWebCreateChat",
     "WAWebMsgDataFromModel",
+    "WAWebNewsletterApplyHeldFolderPlacementsJob",
     "WAWebNewsletterAttributionLogging",
     "WAWebNewsletterBridgeApi",
     "WAWebNewsletterExtendedGatingUtils",
@@ -140,6 +142,15 @@ __d(
                 await o(
                   "WAWebNewsletterBridgeApi",
                 ).NewsletterBridgeApi.subscribeToNewsletter({ newsletter: t }),
+                o("WAWebABProps").getABPropConfigValue(
+                  "channels_chats_list_folder_enabled",
+                  { suppressExposure: !0 },
+                ) &&
+                  (await o(
+                    "WAWebNewsletterApplyHeldFolderPlacementsJob",
+                  ).applyHeldChannelPlacements([
+                    o("WAWebWidFactory").asNewsletterWidOrThrow(t.id),
+                  ])),
                 c &&
                   o(
                     "WAWebNewsletterGatingUtils",

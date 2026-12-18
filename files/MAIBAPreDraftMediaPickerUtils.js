@@ -63,21 +63,27 @@ __d(
     }
     function h(e) {
       if (e.reuse_status === "preview_only") return null;
-      if (e.reuse_status === "needs_import" || e.kind === "pending_import") {
+      if (e.kind === "pending_video_import") {
         var t = e.candidate_id;
-        return p(t, u) ? { id: t, kind: "pending_import" } : null;
+        return e.reuse_status === "needs_import" && p(t, u) && p(e.video_id, c)
+          ? { id: t, kind: "pending_video_import" }
+          : null;
+      }
+      if (e.reuse_status === "needs_import" || e.kind === "pending_import") {
+        var n = e.candidate_id;
+        return p(n, u) ? { id: n, kind: "pending_import" } : null;
       }
       if (e.kind === "generated_image") {
-        var n = e.image_hash;
-        return p(n, m) ? { id: n, kind: "generated_image" } : null;
+        var r = e.image_hash;
+        return p(r, m) ? { id: r, kind: "generated_image" } : null;
       }
       if (e.kind == null || e.kind === "video") {
-        var r = e.video_id;
-        if (p(r, c) && e.image_hash == null) return { id: r, kind: "video" };
+        var o = e.video_id;
+        if (p(o, c) && e.image_hash == null) return { id: o, kind: "video" };
       }
       if (e.kind == null || e.kind === "image") {
-        var o = e.image_hash;
-        if (p(o, m) && e.video_id == null) return { id: o, kind: "image" };
+        var a = e.image_hash;
+        if (p(a, m) && e.video_id == null) return { id: a, kind: "image" };
       }
       return null;
     }
@@ -186,39 +192,42 @@ __d(
               I = V;
               var H = C(U);
               if (O.has(q.id) || B.has(H)) return null;
-              (B.add(H),
-                O.set(q.id, U),
-                W.push(
-                  babelHelpers.extends(
-                    {},
-                    o(
-                      "MAIBACompassMediaRecommendations",
-                    ).getMediaRecommendationTileMetadata(q, n),
-                    {
-                      coverImageURL: q.image_url,
-                      coverVideoURL: null,
-                      description: q.description,
-                      isAIGenerated: V,
-                      isVideo: U.kind === "video",
-                      previewReuseStatus:
-                        U.kind === "pending_import" ? "needs_import" : null,
-                      previewVideoURL: U.kind === "video" ? q.video_url : null,
-                      reuseKey: H,
-                      tileID: q.id,
-                      title: q.label,
-                      videoID: U.kind === "video" ? U.id : null,
-                    },
-                  ),
-                ));
+              (B.add(H), O.set(q.id, U));
+              var G = U.kind === "video" || U.kind === "pending_video_import",
+                z =
+                  U.kind === "pending_import" ||
+                  U.kind === "pending_video_import";
+              W.push(
+                babelHelpers.extends(
+                  {},
+                  o(
+                    "MAIBACompassMediaRecommendations",
+                  ).getMediaRecommendationTileMetadata(q, n),
+                  {
+                    coverImageURL: q.image_url,
+                    coverVideoURL: null,
+                    description: q.description,
+                    isAIGenerated: V,
+                    isPreselected: q.planned_ad_media_preselected === !0,
+                    isVideo: G,
+                    previewReuseStatus: z ? "needs_import" : null,
+                    previewVideoURL: G ? q.video_url : null,
+                    reuseKey: H,
+                    tileID: q.id,
+                    title: q.label,
+                    videoID: G ? q.video_id : null,
+                  },
+                ),
+              );
             }
+          var j =
+            ($ = E.get(D)) != null
+              ? $
+              : (P = A[0]) == null
+                ? void 0
+                : P.planned_ad_format;
           (R.push({
-            adFormat: b(
-              ($ = E.get(D)) != null
-                ? $
-                : (P = A[0]) == null
-                  ? void 0
-                  : P.planned_ad_format,
-            ),
+            adFormat: b(j),
             adID: F,
             adName:
               (N =
@@ -236,6 +245,11 @@ __d(
               A.every(function (e) {
                 return e.planned_ad_image_generation_eligible !== !1;
               }),
+            isVideoOnly: j === "video",
+            plannedAdFormat: j,
+            plannedVideoLibraryEnabled: e.some(function (e) {
+              return e.planned_video_library_enabled === !0;
+            }),
             tiles: W,
           }),
             L.set(F, { mediaByTile: O, plannedAdKey: D }));
@@ -291,7 +305,10 @@ __d(
           )
             return null;
           (h.add(C(S)),
-            (c = c || S.kind === "pending_import"),
+            (c =
+              c ||
+              S.kind === "pending_import" ||
+              S.kind === "pending_video_import"),
             S.kind === "image" && u.add(d.adID),
             g.push(S));
         }

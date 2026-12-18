@@ -6,6 +6,7 @@ __d(
     "WAWebDrawerManager",
     "WAWebDrawerManagerGlobalContext",
     "WAWebFocusTracer",
+    "WAWebInsetPanesGatingUtils",
     "WAWebMarkSharableEventSeenAction",
     "WAWebMidDrawerEmptyState.react",
     "WAWebNavBarTypes",
@@ -123,7 +124,10 @@ __d(
           : s.jsx(o("WAWebMidDrawerEmptyState.react").MidDrawerEmptyState, {
               type: o("WAWebNavBarTypes").NavBarItems.Events,
             }),
-        { disableRotateFocus: !0, transition: "none" },
+        babelHelpers.extends(
+          { disableRotateFocus: !0, transition: "none" },
+          o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+        ),
       );
     }
     function S(e) {

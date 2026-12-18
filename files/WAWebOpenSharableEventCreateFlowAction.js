@@ -3,6 +3,7 @@ __d(
   [
     "WAWebAdaptiveLayoutGatingUtils",
     "WAWebDrawerManager",
+    "WAWebInsetPanesGatingUtils",
     "WAWebModalManager",
     "WAWebSharableEventCreateStepperDialogLoadable",
     "WAWebSharableEventGatingUtils",
@@ -85,7 +86,10 @@ __d(
         o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
           ? { descriptorType: "sharable_event_home" }
           : s.jsx(r("WAWebSharableEventHomeDrawerLoadable"), {}),
-        { disableRotateFocus: !0, focusOnUnMount: !0, transition: "none" },
+        babelHelpers.extends(
+          { disableRotateFocus: !0, focusOnUnMount: !0, transition: "none" },
+          o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+        ),
       );
     }
     function C(e) {

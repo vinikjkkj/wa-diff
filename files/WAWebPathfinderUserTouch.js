@@ -31,100 +31,157 @@ __d(
       v = null,
       S = 0,
       R = -1 / 0,
-      L = -1 / 0,
-      E = 0,
+      L = 1 / 0,
+      E = -1 / 0,
       k = 0,
       I = 0,
-      T = 4,
-      D = new Array(T).fill(-1),
+      T = -1 / 0,
+      D = -1 / 0,
       x = 0,
-      $ = -1,
-      P = null,
-      N = null,
-      M = null,
+      $ = 4,
+      P = new Array($).fill(-1),
+      N = 0,
+      M = -1,
       w = null,
-      A = 0,
-      F = null;
-    function O(e, t, n, r) {
-      (e === void 0 && (e = ze()),
+      A = null,
+      F = 0,
+      O = -1 / 0,
+      B = -1,
+      W = -1,
+      q = !1,
+      U = !1,
+      V = 4,
+      H = null,
+      G = null,
+      z = 0,
+      j = null,
+      K = null,
+      Q = null,
+      X = null,
+      Y = 0,
+      J = null;
+    function Z(e, t, n, r) {
+      (e === void 0 && (e = Tt()),
         t === void 0 && (t = self.performance.now()),
         n === void 0 && (n = null),
         r === void 0 && (r = n));
       var o = r != null ? r : 1 / 0;
-      U(o, r, n);
-      var a = B(e, t, o) && !W(r, n) ? b : null;
-      return (Q(o), a);
+      ce(o, r, n);
+      var a = te(e, t, o) && !ne(r, n) ? b : null;
+      return (he(o), ye(o, n), a);
     }
-    function B(e, t, n) {
-      return v === e && R < n && t - S <= h;
+    function ee() {
+      var e = self.performance.now();
+      return (
+        C != null ||
+        (b != null && v === Tt() && e - S <= h) ||
+        (D >= O && e - T <= h)
+      );
     }
-    function W(e, t) {
+    function te(e, t, n) {
+      return v === e && ie(n) && t - S <= h;
+    }
+    function ne(e, t) {
+      return le(e, t) || re(e, t);
+    }
+    function re(e, t) {
       if (t == null) return !1;
       var n = e != null ? e : t;
-      if (n <= $) return !0;
-      for (var r = 0; r < T; r++) {
-        var o = D[r];
+      return (!q && ae(n, t, B, W)) || oe(n, t);
+    }
+    function oe(e, t) {
+      var n = H,
+        r = G;
+      if (n == null || r == null) return !1;
+      for (var o = 0; o < V; o++) if (ae(e, t, n[o], r[o])) return !0;
+      return !1;
+    }
+    function ae(e, t, n, r) {
+      return r >= 0 && e <= r && t >= n;
+    }
+    function ie(e) {
+      return R < e && e <= L;
+    }
+    function le(e, t) {
+      if (t == null) return !1;
+      var n = e != null ? e : t;
+      if (n <= M) return !0;
+      for (var r = 0; r < $; r++) {
+        var o = P[r];
         if (o >= n && o <= t) return !0;
       }
       return !1;
     }
-    function q(e) {
-      L = Math.max(L, e);
+    function se(e) {
+      E = Math.max(E, e);
       var t = C,
-        n = t != null ? t.lastClickInputOrder : k;
-      I > n && (($ = Math.max($, D[x])), (D[x] = e), (x = (x + 1) % T));
+        n = t != null ? t.lastClickInputOrder : I;
+      x > n && ue(e);
     }
-    function U(e, t, n) {
+    function ue(e) {
+      if (w != null && x === F && !ee()) {
+        (B < 0 && (B = e), (W = e));
+        return;
+      }
+      ((M = Math.max(M, P[N])), (P[N] = e), (N = (N + 1) % $));
+    }
+    function ce(e, t, n) {
       var r = C;
       if (r != null) {
         if (r.afterSequence >= e) {
-          H(r, e);
+          me(r, e);
           return;
         }
-        if (!V(r, t, n)) {
+        if (!de(r, t, n)) {
           (window.clearTimeout(r.timer),
             (C = null),
             o("WAWebPathfinderCrashLog").deferCrashTraceFlush(!0));
           try {
-            Ee(r, r.repeatCount);
+            et(r, r.repeatCount);
           } finally {
             o("WAWebPathfinderCrashLog").deferCrashTraceFlush(!1);
           }
         }
       }
     }
-    function V(e, t, n) {
+    function de(e, t, n) {
       return o("WAWebPathfinderLogger").hasPathfinderEventCapRoom(
         e.displacedTap != null ? 3 : 2,
       )
-        ? W(t, n)
-        : (ie(), !0);
+        ? le(t, n)
+        : (xe(), !0);
     }
-    function H(e, t) {
+    function me(e, t) {
       var n = e.displacedTap;
-      n != null && n.afterSequence < t && K();
+      n != null && n.afterSequence < t && ge();
     }
-    function G() {
-      I = ++E;
+    function pe() {
+      x = ++k;
     }
-    function z(e) {
-      Q(e);
+    function _e(e) {
+      (he(e), ye(e, e));
       var t = C;
       t != null && t.afterSequence < e && (t.isTriggerless = !0);
     }
-    function j() {
-      K();
+    function fe() {
+      ge();
     }
-    function K() {
+    function ge() {
       ((b = null), (v = null));
     }
-    function Q(e) {
-      R < e && K();
+    function he(e) {
+      R < e && ge();
     }
-    function X() {
-      N != null && (M = ze());
+    function ye(e, t) {
+      !q && B >= 0 && (t != null ? t : e) >= B && (U = !0);
     }
-    function Y() {
+    function Ce() {
+      (K != null && (Q = Tt()), be());
+    }
+    function be() {
+      w != null && (A = Tt());
+    }
+    function ve() {
       C != null &&
         ((C.heldBackSurface = o(
           "WAWebPathfinderHeldBackSurface",
@@ -136,20 +193,19 @@ __d(
           "WAWebPathfinderHeldBackSurface",
         ).HeldBackSurface.SCREEN_LOCK));
     }
-    function J(e, t, n) {
+    function Se(e, t, n) {
       var r, a;
       return (r =
         (a = o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface(e)) !=
         null
           ? a
-          : Z(n)) != null
+          : Re(t)) != null
         ? r
-        : o("WAWebPathfinderHeldBackSurface").isHeldBackTapTrackingId(t) ||
-            o("WAWebPathfinderHeldBackSurface").isInsideHeldTapElement(e)
+        : n || o("WAWebPathfinderHeldBackSurface").isInsideHeldTapElement(e)
           ? o("WAWebPathfinderHeldBackSurface").HeldBackSurface.SCREEN_LOCK
           : null;
     }
-    function Z(e) {
+    function Re(e) {
       var t, n;
       return (t =
         (n = o("WAWebPathfinderHeldBackSurface").isHeldBackScreen(e)
@@ -161,10 +217,10 @@ __d(
         ? t
         : o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(e);
     }
-    function ee() {
-      return A;
+    function Le() {
+      return Y;
     }
-    function te(e) {
+    function Ee(e) {
       var t = e.accountTokenAtCapture,
         n = e.causeAfterSequence,
         r = e.causeAtPerfMs,
@@ -179,8 +235,8 @@ __d(
         p = e.targetType,
         _ = e.timestampMs,
         f = e.trackingId;
-      if (!je(m) || ne(l, d)) {
-        oe(i, null, m, r, a, n);
+      if (!Dt(m) || ke(l, d)) {
+        Te(i, null, m, r, a, n);
         return;
       }
       var g = o("WAWebPathfinderLogger").emitPathfinderEvent({
@@ -194,46 +250,52 @@ __d(
         targetType: p,
         timestampMs: _,
       });
-      oe(i, g && !s ? f : null, m, r, a, n);
+      Te(i, g && !s ? f : null, m, r, a, n);
     }
-    function ne(e, t) {
-      if (e != null || re(t)) return !0;
+    function ke(e, t) {
+      if (e != null || Ie(t)) return !0;
       var n = o("WAWebPathfinderScreenName").getCurrentScreenName();
       return (
-        (n !== t && re(n)) ||
+        (n !== t && Ie(n)) ||
         o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(n) != null
       );
     }
-    function re(e) {
+    function Ie(e) {
       return (
         o("WAWebPathfinderHeldBackSurface").isHeldBackScreen(e) ||
         o("WAWebPathfinderHeldBackSurface").captureHeldBackScreen(e) != null
       );
     }
-    function oe(e, t, n, r, o, a) {
-      ae(e) && ((R = a), (b = t), (v = t != null ? n : null), (S = r), (k = o));
+    function Te(e, t, n, r, o, a) {
+      De(e) &&
+        ((R = a),
+        (L = 1 / 0),
+        (b = t),
+        (v = t != null ? n : null),
+        (S = r),
+        (I = o));
     }
-    function ae(e) {
+    function De(e) {
       return e === "TAP" || e === "DOUBLE_TAP";
     }
-    function ie() {
-      (K(), C != null && (C.isTriggerless = !0));
+    function xe() {
+      (ge(), C != null && (C.isTriggerless = !0));
     }
-    var le = { UP: 1, DOWN: 2, LEFT: 3, RIGHT: 4 };
-    function se(e) {
+    var $e = { UP: 1, DOWN: 2, LEFT: 3, RIGHT: 4 };
+    function Pe(e) {
       var t = Math.abs(e.deltaX),
         n = Math.abs(e.deltaY);
       return t === 0 && n === 0
         ? null
         : n >= t
           ? e.deltaY > 0
-            ? le.DOWN
-            : le.UP
+            ? $e.DOWN
+            : $e.UP
           : e.deltaX > 0
-            ? le.RIGHT
-            : le.LEFT;
+            ? $e.RIGHT
+            : $e.LEFT;
     }
-    function ue(e, t, n, r) {
+    function Ne(e, t, n, r) {
       o("WAWebPathfinderLogger").emitPathfinderEvent({
         eventType: "SCROLL",
         heldBackSurface: e,
@@ -242,7 +304,7 @@ __d(
         gestureDirection: r,
       });
     }
-    function ce(e) {
+    function Me(e) {
       var t = e.accountTokenAtCapture,
         n = e.heldBackSurface,
         r = e.listItemIndex,
@@ -262,39 +324,39 @@ __d(
         timestampMs: l,
       });
     }
-    function de(e, t) {
-      var n = ge(e);
+    function we(e, t) {
+      var n = We(e);
       n != null &&
-        ce({
+        Me({
           trackingId: n,
-          targetType: pe(e),
+          targetType: Fe(e),
           timestampMs: Date.now(),
           pressKind: t,
-          heldBackSurface: J(
+          heldBackSurface: Se(
             e,
-            n,
             o("WAWebPathfinderScreenName").getCurrentScreenName(),
+            o("WAWebPathfinderHeldBackSurface").isHeldBackTapTrackingId(n),
           ),
-          listItemIndex: Ce(e),
+          listItemIndex: Ve(e),
         });
     }
-    function me(e) {
+    function Ae(e) {
       var t;
       return (t = e.getAttribute("data-testid")) != null
         ? t
         : e.getAttribute("testid");
     }
-    function pe(e) {
+    function Fe(e) {
       return e.tagName.toLowerCase();
     }
-    function _e(e) {
+    function Oe(e) {
       return (
         e.button === y &&
         e.ctrlKey &&
         o("WAWebUA").UA.os === o("WAWebUA").OS_TYPE.MAC
       );
     }
-    function fe(t) {
+    function Be(t) {
       if (t instanceof HTMLElement) return t;
       if (!(t instanceof Element) || !r("justknobx")._("8301")) return null;
       for (var n = t, o = 0; n != null && o < e; ) {
@@ -303,19 +365,19 @@ __d(
       }
       return null;
     }
-    function ge(t) {
+    function We(t) {
       for (var n = t, r = 0, a = []; n instanceof HTMLElement && r < e; ) {
-        var i = me(n);
+        var i = Ae(n);
         if (i != null) {
           if (o("WAWebPathfinderPIIFilter").hasUnsafePathfinderTrackingId(i))
             return null;
-          i !== "" && a.push(he(i));
+          i !== "" && a.push(qe(i));
         }
         ((n = n.parentElement), r++);
       }
-      return ye(a);
+      return Ue(a);
     }
-    function he(e) {
+    function qe(e) {
       if (!e.includes("chatlist-")) return e;
       for (
         var t = 0;
@@ -334,100 +396,127 @@ __d(
         ? o("WAWebPathfinderPIIFilter").MESSAGE_ID_PLACEHOLDER
         : e;
     }
-    function ye(e) {
+    function Ue(e) {
       for (var t = "", n = e.length - 1; n >= 0; n--) {
         var r = e[n];
         s.test(r) || (t = t === "" ? r : t + "/" + r);
       }
       return t !== "" ? t : e.length > 0 ? u : null;
     }
-    function Ce(e) {
+    function Ve(e) {
       var t,
         n = (t = e.closest(d)) == null ? void 0 : t.getAttribute(c);
       return n != null && m.test(n) ? Number(n) : null;
     }
-    function be(e) {
-      if (!(e instanceof MouseEvent && _e(e))) {
-        var t = fe(e.target);
-        if (!$e(e, t)) {
+    function He(e) {
+      var t = We(e);
+      return o("WAWebPathfinderHeldBackSurface").getHeldBackTapIdHold(t) ===
+        "untracked_menu_item"
+        ? null
+        : t;
+    }
+    function Ge(e) {
+      if (!(e instanceof MouseEvent && Oe(e))) {
+        ((T = self.performance.now()), (D = E));
+        var t = Be(e.target);
+        if (!it(e, t)) {
           if (t == null) {
-            Le();
+            Ye();
             return;
           }
-          var n = ge(t);
+          var n = We(t);
           if (n == null) {
-            Le();
+            Ye();
             return;
           }
-          ve(e, t, n);
+          ze(e, t, n);
         }
       }
     }
-    function ve(e, t, n) {
-      var r,
-        a,
+    function ze(e, t, n) {
+      var r = o("WAWebPathfinderHeldBackSurface").getHeldBackTapIdHold(n);
+      if (r === "untracked_menu_item") {
+        Je();
+        return;
+      }
+      je(e, t, n, r != null);
+    }
+    function je(e, t, n, r) {
+      var a,
         i,
         l,
-        s = Date.now(),
-        u = self.performance.now(),
-        c = ze(),
-        d = o("WAWebPathfinderScreenName").getCurrentScreenName(),
-        m = J(t, n, d),
-        p = Ce(t);
-      if (!Re(t, n, c, e, s, u, d, m, p)) {
-        var f = Ie(t, c),
-          g = Te(t, c, s),
-          h = {
+        s,
+        u = Date.now(),
+        c = self.performance.now(),
+        d = Tt(),
+        m = o("WAWebPathfinderScreenName").getCurrentScreenName(),
+        p = Se(t, m, r),
+        f = Ve(t);
+      if (!Xe(t, n, d, e, u, c, m, p, f)) {
+        var g = nt(t, d),
+          h = rt(t, d, u),
+          y = {
             timer: 0,
             target: t,
             trackingId: n,
-            targetType: pe(t),
-            timestampMs: s,
-            lastClickAtMs: s,
-            firstClickAtPerfMs: u,
-            lastClickAtPerfMs: u,
-            lastClickInputOrder: ++E,
-            lastClickScreenName: d,
-            lastClickHeldBackSurface: m,
-            isLastClickNative: Ae(e),
+            targetType: Fe(t),
+            timestampMs: u,
+            lastClickAtMs: u,
+            firstClickAtPerfMs: c,
+            lastClickAtPerfMs: c,
+            lastClickInputOrder: ++k,
+            lastClickScreenName: m,
+            lastClickHeldBackSurface: p,
+            isLastClickNative: dt(e),
             areLastTwoClicksNative: !1,
-            heldBackSurface: m,
+            heldBackSurface: p,
             heldBackSurfaceBeforeLastClick: null,
             heldBackSurfaceBeforeLastTwoClicks: null,
             isTriggerless: !1,
-            afterSequence: L,
-            lastClickAfterSequence: L,
+            afterSequence: E,
+            lastClickAfterSequence: E,
             doubleTapAfterSequence:
-              (r = g == null ? void 0 : g.lastClickAfterSequence) != null
-                ? r
-                : L,
+              (a = h == null ? void 0 : h.lastClickAfterSequence) != null
+                ? a
+                : E,
             firstNativeTimeStamp: e.timeStamp,
             nativeTimeStamp: e.timeStamp,
             repeatCount: 0,
             accountToken: o(
               "WAWebPathfinderAccountToken",
             ).getPathfinderCaptureAccountToken(),
-            sessionId: c,
-            screenName: d,
-            doubleTapScreenName: g != null ? g.lastClickScreenName : d,
+            sessionId: d,
+            screenName: m,
+            doubleTapScreenName: h != null ? h.lastClickScreenName : m,
             doubleTapHeldBackSurface:
-              (a = g == null ? void 0 : g.lastClickHeldBackSurface) != null
-                ? a
-                : m,
+              (i = h == null ? void 0 : h.lastClickHeldBackSurface) != null
+                ? i
+                : p,
             doubleTapTimestampMs:
-              (i = g == null ? void 0 : g.lastClickAtMs) != null ? i : s,
+              (l = h == null ? void 0 : h.lastClickAtMs) != null ? l : u,
             doubleTapAtPerfMs:
-              (l = g == null ? void 0 : g.lastClickAtPerfMs) != null ? l : u,
-            canDoubleTap: f,
-            displacedTap: g,
-            listItemIndex: p,
-            lastClickListItemIndex: p,
-            doubleTapListItemIndex: g != null ? g.lastClickListItemIndex : p,
+              (s = h == null ? void 0 : h.lastClickAtPerfMs) != null ? s : c,
+            canDoubleTap: g,
+            displacedTap: h,
+            listItemIndex: f,
+            lastClickListItemIndex: f,
+            doubleTapListItemIndex: h != null ? h.lastClickListItemIndex : f,
           };
-        ((C = h), Se(h, _));
+        (Ke(y, e), (C = y), Qe(y, _));
       }
     }
-    function Se(e, t) {
+    function Ke(e, t) {
+      if (
+        !(W < 0 || w !== e.trackingId || A !== e.sessionId || x !== F || !dt(t))
+      ) {
+        if (((T = -1 / 0), (w = null), U)) {
+          e.isTriggerless = !0;
+          return;
+        }
+        ((e.afterSequence = O), (e.lastClickAfterSequence = O), (q = !0));
+      }
+    }
+    function Qe(e, t) {
       var n = e.repeatCount,
         r = window.setTimeout(function () {
           if (!(C !== e || e.timer !== r)) {
@@ -436,15 +525,15 @@ __d(
               e.lastClickAtPerfMs + _ - self.performance.now(),
             );
             if (e.repeatCount !== n && t > 0) {
-              Se(e, t);
+              Qe(e, t);
               return;
             }
-            ((C = null), Ee(e, e.repeatCount));
+            ((C = null), et(e, e.repeatCount));
           }
         }, t);
       e.timer = r;
     }
-    function Re(e, t, n, r, a, i, l, s, u) {
+    function Xe(e, t, n, r, a, i, l, s, u) {
       var c,
         d = C;
       return d == null ||
@@ -465,14 +554,14 @@ __d(
           (d.doubleTapListItemIndex = d.lastClickListItemIndex),
           (d.lastClickAtMs = a),
           (d.lastClickAtPerfMs = i),
-          (d.lastClickInputOrder = ++E),
+          (d.lastClickInputOrder = ++k),
           (d.doubleTapAfterSequence = d.lastClickAfterSequence),
-          (d.lastClickAfterSequence = L),
+          (d.lastClickAfterSequence = E),
           (d.lastClickScreenName = l),
           (d.lastClickHeldBackSurface = s),
           (d.lastClickListItemIndex = u),
-          (d.areLastTwoClicksNative = d.isLastClickNative && Ae(r)),
-          (d.isLastClickNative = Ae(r)),
+          (d.areLastTwoClicksNative = d.isLastClickNative && dt(r)),
+          (d.isLastClickNative = dt(r)),
           (d.nativeTimeStamp = r.timeStamp),
           (d.heldBackSurfaceBeforeLastTwoClicks =
             d.heldBackSurfaceBeforeLastClick),
@@ -481,16 +570,21 @@ __d(
           (d.canDoubleTap = !0),
           !0);
     }
-    function Le() {
-      ie();
+    function Ye() {
+      (xe(), Ze());
+    }
+    function Je() {
+      (Ze(), (L = Math.min(L, E)));
+    }
+    function Ze() {
       var e = C;
       e != null &&
-        (window.clearTimeout(e.timer), (C = null), Ee(e, e.repeatCount));
+        (window.clearTimeout(e.timer), (C = null), et(e, e.repeatCount));
     }
-    function Ee(e, t, n) {
+    function et(e, t, n) {
       (n === void 0 && (n = e.heldBackSurface),
-        ke(e),
-        te({
+        tt(e),
+        Ee({
           accountTokenAtCapture: e.accountToken,
           causeAtPerfMs: e.firstClickAtPerfMs,
           causeAfterSequence: e.afterSequence,
@@ -507,41 +601,41 @@ __d(
           trackingId: e.trackingId,
         }));
     }
-    function ke(e) {
+    function tt(e) {
       var t = e.displacedTap;
-      t != null && ((e.displacedTap = null), Ee(t, t.repeatCount));
+      t != null && ((e.displacedTap = null), et(t, t.repeatCount));
     }
-    function Ie(e, t) {
+    function nt(e, t) {
       var n = C;
       return n == null || n.target !== e || n.sessionId === t;
     }
-    function Te(e, t, n) {
+    function rt(e, t, n) {
       var r = C;
       return r == null
         ? null
         : (window.clearTimeout(r.timer),
           (C = null),
-          De(r, e, t)
-            ? (ke(r), r)
+          ot(r, e, t)
+            ? (tt(r), r)
             : (r.target === e || n - r.lastClickAtMs >= p
-                ? Ee(r, r.repeatCount)
-                : xe(r),
+                ? et(r, r.repeatCount)
+                : at(r),
               null));
     }
-    function De(e, t, n) {
+    function ot(e, t, n) {
       return e.target === t && e.sessionId === n;
     }
-    function xe(e) {
-      (A++,
+    function at(e) {
+      (Y++,
         e.repeatCount > 0
-          ? Ee(e, e.repeatCount - 1, e.heldBackSurfaceBeforeLastClick)
-          : ke(e));
+          ? et(e, e.repeatCount - 1, e.heldBackSurfaceBeforeLastClick)
+          : tt(e));
     }
-    function $e(e, t) {
-      var n = Ne(e, t);
-      return ((w = null), n || Pe(t, e));
+    function it(e, t) {
+      var n = st(e, t);
+      return ((X = null), n || lt(t, e));
     }
-    function Pe(e, t) {
+    function lt(e, t) {
       var n = C;
       return (
         e != null &&
@@ -550,24 +644,24 @@ __d(
         n.nativeTimeStamp === t.timeStamp
       );
     }
-    function Ne(e, t) {
+    function st(e, t) {
       return (
-        w != null &&
+        X != null &&
         e instanceof MouseEvent &&
         e.detail !== 0 &&
-        (t == null ? void 0 : t.contains(w)) === !0
+        (t == null ? void 0 : t.contains(X)) === !0
       );
     }
-    function Me(e) {
-      var t = Oe(e),
+    function ut(e) {
+      var t = _t(e),
         n = C;
       t == null ||
         n == null ||
         n.target !== t ||
-        !we(n) ||
-        (window.clearTimeout(n.timer), (C = null), Fe(n));
+        !ct(n) ||
+        (window.clearTimeout(n.timer), (C = null), pt(n));
     }
-    function we(e) {
+    function ct(e) {
       if (e.repeatCount > 0) return e.areLastTwoClicksNative;
       var t = e.displacedTap;
       return (
@@ -577,21 +671,24 @@ __d(
         e.isLastClickNative
       );
     }
-    function Ae(e) {
-      return e instanceof MouseEvent && e.detail > 0;
+    function dt(e) {
+      return mt(e) && e.detail > 0;
     }
-    function Fe(e) {
+    function mt(e) {
+      return e.isTrusted && e instanceof MouseEvent;
+    }
+    function pt(e) {
       var t,
         n = e.displacedTap;
       (e.repeatCount === 0 &&
         n != null &&
         ((e.displacedTap = null),
         n.repeatCount > 0 &&
-          Ee(n, n.repeatCount - 1, n.heldBackSurfaceBeforeLastClick)),
-        ke(e),
+          et(n, n.repeatCount - 1, n.heldBackSurfaceBeforeLastClick)),
+        tt(e),
         e.repeatCount >= 2 &&
-          Ee(e, e.repeatCount - 2, e.heldBackSurfaceBeforeLastTwoClicks),
-        te({
+          et(e, e.repeatCount - 2, e.heldBackSurfaceBeforeLastTwoClicks),
+        Ee({
           accountTokenAtCapture: e.accountToken,
           causeAtPerfMs: e.doubleTapAtPerfMs,
           causeAfterSequence: e.doubleTapAfterSequence,
@@ -611,23 +708,26 @@ __d(
           trackingId: e.trackingId,
         }));
     }
-    function Oe(e) {
+    function _t(e) {
+      return e.isTrusted ? ft(e) : null;
+    }
+    function ft(e) {
       var t,
-        n = Be(e);
+        n = gt(e);
       return ((t = C) == null ? void 0 : t.canDoubleTap) === !1 ? null : n;
     }
-    function Be(e) {
-      return e.timeStamp === F ? null : ((F = e.timeStamp), fe(e.target));
+    function gt(e) {
+      return e.timeStamp === J ? null : ((J = e.timeStamp), Be(e.target));
     }
-    function We(e) {
-      if (P == null && e instanceof WheelEvent) {
+    function ht(e) {
+      if (j == null && e instanceof WheelEvent) {
         var t = Date.now(),
           n = o("WAWebPathfinderScreenName").getCurrentScreenName(),
-          r = se(e);
-        ((P = window.setTimeout(function () {
-          P = null;
+          r = Pe(e);
+        ((j = window.setTimeout(function () {
+          j = null;
         }, f)),
-          ue(
+          Ne(
             o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface(
               e.target,
             ),
@@ -637,14 +737,14 @@ __d(
           ));
       }
     }
-    function qe(e) {
-      if (P == null && !Ue(e == null ? void 0 : e.target)) {
+    function yt(e) {
+      if (j == null && !Ct(e == null ? void 0 : e.target)) {
         var t = Date.now(),
           n = o("WAWebPathfinderScreenName").getCurrentScreenName();
-        ((P = window.setTimeout(function () {
-          P = null;
+        ((j = window.setTimeout(function () {
+          j = null;
         }, f)),
-          ue(
+          Ne(
             o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface(
               e == null ? void 0 : e.target,
             ),
@@ -653,45 +753,46 @@ __d(
           ));
       }
     }
-    function Ue(e) {
+    function Ct(e) {
       if (e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement)
         return !0;
       var t =
         e instanceof HTMLElement ? e.getAttribute("contenteditable") : null;
       return t != null && t !== "false";
     }
-    function Ve(e) {
+    function bt(e) {
       if (
         (o("WAWebPathfinderEditingStartBinding").noteFocusPress(e),
         !(!(e instanceof PointerEvent) || e.button !== 0))
       ) {
-        I = ++E;
-        var t = fe(e.target);
+        vt();
+        var t = Be(e.target);
         if (
           t != null &&
-          (N != null && (window.clearTimeout(N), (N = null)),
-          (w = null),
-          !_e(e))
+          (K != null && (window.clearTimeout(K), (K = null)),
+          (X = null),
+          !Oe(e))
         ) {
-          var n = ge(t);
+          var n = He(t);
           if (n != null) {
-            var r = pe(t),
+            var r = Fe(t),
               a = Date.now(),
-              i = J(
+              i = Se(
                 t,
-                n,
                 o("WAWebPathfinderScreenName").getCurrentScreenName(),
+                o("WAWebPathfinderHeldBackSurface").isHeldBackTapTrackingId(n),
               ),
-              l = Ce(t),
+              l = Ve(t),
               s = o(
                 "WAWebPathfinderAccountToken",
               ).getPathfinderCaptureAccountToken();
-            ((M = ze()),
-              (N = window.setTimeout(function () {
-                ((N = null),
-                  (w = t),
-                  je(M) &&
-                    ce({
+            ((Q = Tt()),
+              Lt(n, Q),
+              (K = window.setTimeout(function () {
+                ((K = null),
+                  (X = t),
+                  Dt(Q) &&
+                    Me({
                       trackingId: n,
                       targetType: r,
                       timestampMs: a,
@@ -705,58 +806,86 @@ __d(
         }
       }
     }
-    function He(e) {
+    function vt() {
+      (St(), Et(), (x = ++k));
+    }
+    function St() {
+      if (!(q || W < 0)) {
+        var e = H != null ? H : Rt(),
+          t = G != null ? G : Rt();
+        ((H = e), (G = t));
+        var n = z;
+        ((M = Math.max(M, t[n])), (e[n] = B), (t[n] = W), (z = (n + 1) % V));
+      }
+    }
+    function Rt() {
+      return new Array(V).fill(-1);
+    }
+    function Lt(e, t) {
+      ((w = e), (A = t), (F = x), (O = E));
+    }
+    function Et() {
+      ((w = null), (B = -1), (W = -1), (q = !1), (U = !1));
+    }
+    function kt(e) {
       !(e instanceof PointerEvent) ||
         e.button !== 0 ||
-        (N != null && (window.clearTimeout(N), (N = null)));
+        (K != null && (window.clearTimeout(K), (K = null)));
     }
-    function Ge() {
-      N != null && (window.clearTimeout(N), (N = null));
+    function It() {
+      K != null && (window.clearTimeout(K), (K = null));
     }
-    function ze() {
+    function Tt() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    function je(e) {
-      return e != null && e === ze();
+    function Dt(e) {
+      return e != null && e === Tt();
     }
-    function Ke() {
-      (K(),
+    function xt() {
+      (ge(),
         (S = 0),
         (R = -1 / 0),
-        (L = -1 / 0),
-        (k = 0),
+        (L = 1 / 0),
+        (E = -1 / 0),
         (I = 0),
-        D.fill(-1),
+        (T = -1 / 0),
+        (D = -1 / 0),
         (x = 0),
-        ($ = -1),
+        P.fill(-1),
+        (N = 0),
+        (M = -1),
+        Et(),
+        (H = null),
+        (G = null),
+        (z = 0),
         C != null && (window.clearTimeout(C.timer), (C = null)),
-        P != null && (window.clearTimeout(P), (P = null)),
-        N != null && (window.clearTimeout(N), (N = null)),
-        (w = null),
-        (F = null));
+        j != null && (window.clearTimeout(j), (j = null)),
+        K != null && (window.clearTimeout(K), (K = null)),
+        (X = null),
+        (J = null));
     }
-    ((l.consumeLastTapTrackingId = O),
-      (l.noteNavigationStamped = q),
-      (l.noteTapCauseKey = G),
-      (l.spendTapCause = z),
-      (l.discardTapCause = j),
-      (l.continuePendingPressInSession = X),
-      (l.withholdPendingPathfinderTap = Y),
-      (l.getRapidFireSuppressedCount = ee),
-      (l.commitTargetLongPress = de),
-      (l.isMacContextClick = _e),
-      (l.resolveTapElement = fe),
-      (l.getAncestorTrackingPath = ge),
-      (l.maskChatlistMessageTestId = he),
-      (l.handleClick = be),
-      (l.handleDoubleClick = Me),
-      (l.handleWheel = We),
-      (l.handleScroll = qe),
-      (l.handlePointerDown = Ve),
-      (l.handlePointerUp = He),
-      (l.handlePointerCancel = Ge),
-      (l.disposePathfinderUserTouch = Ke));
+    ((l.consumeLastTapTrackingId = Z),
+      (l.noteNavigationStamped = se),
+      (l.noteTapCauseKey = pe),
+      (l.spendTapCause = _e),
+      (l.discardTapCause = fe),
+      (l.continuePendingPressInSession = Ce),
+      (l.withholdPendingPathfinderTap = ve),
+      (l.getRapidFireSuppressedCount = Le),
+      (l.commitTargetLongPress = we),
+      (l.isMacContextClick = Oe),
+      (l.resolveTapElement = Be),
+      (l.getAncestorTrackingPath = We),
+      (l.maskChatlistMessageTestId = qe),
+      (l.handleClick = Ge),
+      (l.handleDoubleClick = ut),
+      (l.handleWheel = ht),
+      (l.handleScroll = yt),
+      (l.handlePointerDown = bt),
+      (l.handlePointerUp = kt),
+      (l.handlePointerCancel = It),
+      (l.disposePathfinderUserTouch = xt));
   },
   98,
 );

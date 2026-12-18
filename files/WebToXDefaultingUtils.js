@@ -109,8 +109,8 @@ __d(
     function _(e) {
       return m(e) || p(e);
     }
-    function f(e, t, n, r, o, a, i, l, s, u) {
-      var c;
+    function f(e, t, n, r, o, a, i, l, s, u, c) {
+      var m;
       if (
         !d() ||
         (a !== "wtwa_upsell_am_landing" &&
@@ -119,14 +119,14 @@ __d(
         !_(r)
       )
         return !1;
-      var m = L(e, t, n, r, o, a, i, l, s, u);
+      var p = L(e, t, n, r, o, a, i, l, s, u, c);
       return (
-        m.type !== "whatsapp" &&
+        p.type !== "whatsapp" &&
         !(
-          m.type === "messaging_apps" &&
-          ((c = m.multiDestinationType) == null
+          p.type === "messaging_apps" &&
+          ((m = p.multiDestinationType) == null
             ? void 0
-            : c.includes("whatsapp")) === !0
+            : m.includes("whatsapp")) === !0
         )
       );
     }
@@ -209,26 +209,26 @@ __d(
         u
       );
     }
-    function b(e, t, n, a, i, l, s, u, c, d, m) {
-      var p = t.objective,
-        _ = o(
+    function b(e, t, n, a, i, l, s, u, c, d, m, p) {
+      var _ = t.objective,
+        f = o(
           "ClickToMessageCTXMDOptimizationExpansionFeatureGating",
-        ).enableUnifiedCreationWTXMDL1(p, !1);
-      if (!_) return null;
-      var f = l != null ? l : r("AdsAPIOptimizationGoals").NONE,
-        g = [],
-        h = I(e, i, f, t, n, a, s);
-      (c && h.defaulted && g.push("messenger"),
-        d && u.defaulted && g.push("whatsapp"));
-      var y = F(e, i, f, t, n, a, s);
+        ).enableUnifiedCreationWTXMDL1(_, !1);
+      if (!f) return null;
+      var g = l != null ? l : r("AdsAPIOptimizationGoals").NONE,
+        h = [],
+        y = I(e, i, g, t, n, a, s);
+      (c && y.defaulted && h.push("messenger"),
+        d && u.defaulted && h.push("whatsapp"));
+      var C = O(e, i, g, t, n, a, s, p);
       return (
-        m && y.defaulted && g.push("instagram_message"),
-        g.length < 2
+        m && C.defaulted && h.push("instagram_message"),
+        h.length < 2
           ? null
           : {
               type: "messaging_apps",
               reason: "wtxmd_defaulting",
-              multiDestinationType: g,
+              multiDestinationType: h,
             }
       );
     }
@@ -236,7 +236,7 @@ __d(
       var l;
       if (o("WebToMessengerUtils").isWebsiteAndMessagesCampaign(n)) return !1;
       var s = t.objective,
-        u = q(
+        u = U(
           e,
           a,
           s,
@@ -248,12 +248,12 @@ __d(
         );
       return u.defaulted;
     }
-    function S(e, t, n, o, a, i, l, s, u, c) {
+    function S(e, t, n, o, a, i, l, s, u, c, d) {
       (u === void 0 && (u = !1), c === void 0 && (c = !1));
-      var d = L(e, t, n, o, a, i, l, s, u, c);
-      return d.type !== "none" && r("gkx")("27926") === !0
-        ? { type: "none", reason: "wtx_defaulting_backtest." + d.type }
-        : (R(d, e, t, o, a, i, s), d);
+      var m = L(e, t, n, o, a, i, l, s, u, c, d);
+      return m.type !== "none" && r("gkx")("27926") === !0
+        ? { type: "none", reason: "wtx_defaulting_backtest." + m.type }
+        : (R(m, e, t, o, a, i, s), m);
     }
     function R(e, t, n, o, a, i, l) {
       var s = n.objective;
@@ -298,7 +298,7 @@ __d(
             a != null &&
             e.reason !== "whatsapp_v3_epd_p75" &&
             e.reason !== "whatsapp_v3_epd_p90" &&
-            V(t, a, o, s, i);
+            H(t, a, o, s, i);
           break e;
         }
         if (e.type === "instagram_direct") {
@@ -321,74 +321,74 @@ __d(
         break e;
       }
     }
-    function L(e, t, n, a, i, l, s, u, c, d) {
-      var m,
-        p = "none",
+    function L(e, t, n, a, i, l, s, u, c, d, m) {
+      var p,
         _ = "none",
-        f = t.objective,
-        g = o("AdsAPICampaignRecordUtils").getPromotedObjectType(f, n),
-        h = o("AdsODAXUtils").maybeTranslateObjective(
+        f = "none",
+        g = t.objective,
+        h = o("AdsAPICampaignRecordUtils").getPromotedObjectType(g, n),
+        y = o("AdsODAXUtils").maybeTranslateObjective(
           t.objective,
-          g,
+          h,
           n.optimization_goal,
         ),
-        y = q(
+        C = U(
           e,
           i,
-          f,
+          g,
           s,
           a,
           d,
-          g,
-          (m = n.promoted_object) == null ? void 0 : m.variation,
+          h,
+          (p = n.promoted_object) == null ? void 0 : p.variation,
         ),
-        C = y.defaulted,
-        v = o(
+        v = C.defaulted,
+        S = o(
           "AdsAPIAdgroupRecordUtils",
         ).isFlexibleFormatAdOrCreativeAssetGroup(a),
-        S =
+        R =
           !c ||
-          o("WebToXFeatureGating").shouldEnableWebToMFlexibleFormat(v, f, h, g),
-        R = { defaulted: !1, reason: "none" };
+          o("WebToXFeatureGating").shouldEnableWebToMFlexibleFormat(S, g, y, h),
+        L = { defaulted: !1, reason: "none" };
       if (
-        (S &&
-          (R = k(
+        (R &&
+          (L = k(
             e,
             i,
             u != null ? u : r("AdsAPIOptimizationGoals").NONE,
             t,
             n,
             a,
-            g,
+            h,
             l,
           )),
-        R.defaulted)
+        L.defaulted)
       ) {
-        var L = P();
-        L || ((p = "messenger"), (_ = R.reason));
+        var E = P();
+        E || ((_ = "messenger"), (f = L.reason));
       } else {
-        var E =
+        var T =
             !c ||
             o(
               "WebToXFlexibleFormatGating",
             ).shouldEnableWebToWhatsAppFlexibleFormat(!1),
-          T =
+          D =
             !c ||
             o("WebToXFeatureGating").shouldEnableWebToDFlexibleFormat(
-              v,
-              f,
-              h,
+              S,
               g,
+              y,
+              h,
             ),
-          D = b(e, t, n, a, i, u, l, y, S, E, T);
-        if (D != null) return D;
-        if (C) E && ((p = "whatsapp"), (_ = y.reason));
+          x = b(e, t, n, a, i, u, l, C, R, T, D, m);
+        if (x != null) return x;
+        if (v) T && ((_ = "whatsapp"), (f = C.reason));
         else {
-          var x =
-              y.reason === "wa_unlinked_eligible" &&
-              E &&
+          var $ =
+              C.reason === "wa_unlinked_eligible" &&
+              T &&
               r("qex")._("1455") === !0,
-            $ = S
+            N = R
               ? I(
                   e,
                   i,
@@ -399,11 +399,11 @@ __d(
                   l,
                 )
               : null;
-          if (x) ((p = "whatsapp"), (_ = "whatsapp_unlinked_high_intent"));
-          else if ($ != null && $.defaulted)
-            ((p = "messenger"), (_ = $.reason));
-          else if (T) {
-            var N = O(
+          if ($) ((_ = "whatsapp"), (f = "whatsapp_unlinked_high_intent"));
+          else if (N != null && N.defaulted)
+            ((_ = "messenger"), (f = N.reason));
+          else if (D) {
+            var M = B(
                 e,
                 i,
                 u != null ? u : r("AdsAPIOptimizationGoals").NONE,
@@ -411,10 +411,11 @@ __d(
                 n,
                 a,
                 l,
+                m,
               ),
-              M = N.defaulted
-                ? N
-                : F(
+              w = M.defaulted
+                ? M
+                : O(
                     e,
                     i,
                     u != null ? u : r("AdsAPIOptimizationGoals").NONE,
@@ -422,83 +423,84 @@ __d(
                     n,
                     a,
                     l,
+                    m,
                   );
-            ((_ = M.reason), M.defaulted && (p = "instagram_direct"));
+            ((f = w.reason), w.defaulted && (_ = "instagram_direct"));
           }
         }
       }
-      return { type: p, reason: _ };
+      return { type: _, reason: f };
     }
-    function E(t, a, l, s, d, m, p, _, g, h, y, b) {
-      var v;
+    function E(t, a, l, s, d, m, p, _, g, h, y, b, v) {
+      var R;
       (y === void 0 && (y = !1), b === void 0 && (b = !1));
-      var R = "none",
-        L = "none",
-        E = void 0;
+      var L = "none",
+        E = "none",
+        k = void 0;
       if (
         o("WAMOStatusAdsManagerUtils").isOnlyWAMOStatusSelectedFromCampaign(s)
       )
         return { type: "none" };
       if (o("WebToMessengerUtils").isWebsiteAndMessagesCampaign(s))
         return { type: "none" };
-      if (f(t, l, s, d, p, _, g, h, y, b)) L = "stale_wtwa_spec_cleanup";
+      if (f(t, l, s, d, p, _, g, h, y, b, v)) E = "stale_wtwa_spec_cleanup";
       else if (l.campaign_group_creation_source === "wtm_boost_post_am_landing")
-        ((R = "messenger"), (L = "wtm_boost_post_landing"));
+        ((L = "messenger"), (E = "wtm_boost_post_landing"));
       else if (_ === "wtwa_upsell_am_landing")
-        ((R = "whatsapp"), (L = "wtwa_upsell_am_landing"));
+        ((L = "whatsapp"), (E = "wtwa_upsell_am_landing"));
       else if (_ === "wtwa_wam_upsell_am_landing")
-        ((R = "whatsapp"), (L = "wtwa_wam_upsell_am_landing"));
+        ((L = "whatsapp"), (E = "wtwa_wam_upsell_am_landing"));
       else if (_ === "aymt_wtwa_email_upsell_am_landing")
-        ((R = "whatsapp"), (L = "aymt_wtwa_email_upsell_am_landing"));
+        ((L = "whatsapp"), (E = "aymt_wtwa_email_upsell_am_landing"));
       else if (_ === "wtm_ad4ad_am_landing")
-        ((R = "messenger"), (L = "wtm_ad4ad_am_landing"));
+        ((L = "messenger"), (E = "wtm_ad4ad_am_landing"));
       else if (_ === "wtx_metrics_ad4ad_wtm_am_landing")
-        ((R = "messenger"), (L = "wtx_metrics_ad4ad_wtm_am_landing"));
+        ((L = "messenger"), (E = "wtx_metrics_ad4ad_wtm_am_landing"));
       else if (_ === "wtm_aymt_coldstart_am_landing")
-        ((R = "messenger"), (L = "wtm_aymt_coldstart_am_landing"));
+        ((L = "messenger"), (E = "wtm_aymt_coldstart_am_landing"));
       else if (
         _ === "wtx_create_ad_tofu_wtm_am_landing" ||
         _ === "wtx_create_ad_tofu_wtm_no_insight_am_landing"
       )
-        ((R = "messenger"), (L = _));
+        ((L = "messenger"), (E = _));
       else if (_ === "create_flow")
         if (C(t, l, s, d, p, _, h))
-          ((R = "phone_call"), (L = "call_extension"));
+          ((L = "phone_call"), (E = "call_extension"));
         else {
-          var k = S(t, l, s, d, p, _, g, h, y, b);
-          ((R = k.type), (L = k.reason), (E = k.multiDestinationType));
+          var I = S(t, l, s, d, p, _, g, h, y, b, v);
+          ((L = I.type), (E = I.reason), (k = I.multiDestinationType));
         }
       else {
-        var I = S(t, l, s, d, p, _, g, h, y, b);
-        ((R = I.type),
-          (L = I.reason),
-          (E = I.multiDestinationType),
-          R === "none" &&
-            !L.startsWith("wtx_defaulting_backtest") &&
+        var T = S(t, l, s, d, p, _, g, h, y, b, v);
+        ((L = T.type),
+          (E = T.reason),
+          (k = T.multiDestinationType),
+          L === "none" &&
+            !E.startsWith("wtx_defaulting_backtest") &&
             C(t, l, s, d, p, _, h) &&
-            ((R = "phone_call"), (L = "call_extension")));
+            ((L = "phone_call"), (E = "call_extension")));
       }
-      var T = null;
+      var D = null;
       if ((p == null ? void 0 : p.ctx_ml_scores) != null)
         try {
-          T = JSON.parse(p.ctx_ml_scores);
+          D = JSON.parse(p.ctx_ml_scores);
         } catch (e) {}
-      var D = c(),
-        x =
-          ((v =
+      var x = c(),
+        $ =
+          ((R =
             p == null
               ? void 0
               : p.passes_instagram_direct_response_rate_threshold) != null
-            ? v
+            ? R
             : p == null
               ? void 0
               : p.passes_igd_response_rate_threshold) === !0,
-        $ = !D.enabled || x,
-        P =
+        P = !x.enabled || $,
+        N =
           (p == null ? void 0 : p.passes_messenger_response_rate_threshold) ===
           !0,
-        N = (p == null ? void 0 : p.is_page_messenger_responsive) === !0,
-        M = N && !P;
+        M = (p == null ? void 0 : p.is_page_messenger_responsive) === !0,
+        w = M && !N;
       return (
         r("WebToXAdsUnifiedFalcoEvent").log(function () {
           var e, n, r, o, a, i, s, c, m, f, g, y;
@@ -511,8 +513,8 @@ __d(
             optimization_goal: h,
             event_info: [
               "source:" + (_ != null ? _ : "null"),
-              "defaulted_extension:" + R,
-              "defaulting_reason:" + L,
+              "defaulted_extension:" + L,
+              "defaulting_reason:" + E,
               "l28_msgr_sends:" +
                 ((e = p == null ? void 0 : p.messenger_sends_l28) != null
                   ? e
@@ -535,40 +537,40 @@ __d(
                     : !1,
                 ),
               "wtm_ml_score:" +
-                ((a = (i = T) == null ? void 0 : i.wtm) != null ? a : "null"),
+                ((a = (i = D) == null ? void 0 : i.wtm) != null ? a : "null"),
               "wtd_ml_score:" +
-                ((s = (c = T) == null ? void 0 : c.wtd) != null ? s : "null"),
+                ((s = (c = D) == null ? void 0 : c.wtd) != null ? s : "null"),
               "wtwa_ml_score:" +
-                ((m = (f = T) == null ? void 0 : f.wtwa) != null ? m : "null"),
+                ((m = (f = D) == null ? void 0 : f.wtwa) != null ? m : "null"),
               "messenger_response_rate:" +
                 ((g = p == null ? void 0 : p.messenger_response_rate) != null
                   ? g
                   : "null"),
               "messenger_response_rate_threshold:" + u,
-              "passes_messenger_response_rate_threshold:" + String(P),
-              "is_page_messenger_responsive:" + String(N),
-              "messenger_responsiveness_override_applied:" + String(M),
+              "passes_messenger_response_rate_threshold:" + String(N),
+              "is_page_messenger_responsive:" + String(M),
+              "messenger_responsiveness_override_applied:" + String(w),
               "instagram_direct_response_rate:" +
                 ((y = p == null ? void 0 : p.instagram_direct_response_rate) !=
                 null
                   ? y
                   : "null"),
-              "instagram_direct_response_rate_threshold:" + D.threshold,
-              "passes_instagram_direct_response_rate_threshold:" + String(x),
-              "passes_instagram_direct_response_rate_gate:" + String($),
-              "passes_igd_response_rate_threshold:" + String(x),
-              "igd_response_rate_threshold:" + D.threshold,
-              "passes_response_rate_gate:" + String($),
+              "instagram_direct_response_rate_threshold:" + x.threshold,
+              "passes_instagram_direct_response_rate_threshold:" + String($),
+              "passes_instagram_direct_response_rate_gate:" + String(P),
+              "passes_igd_response_rate_threshold:" + String($),
+              "igd_response_rate_threshold:" + x.threshold,
+              "passes_response_rate_gate:" + String(P),
             ].join(","),
           };
         }),
         r("promiseDone")((e || (e = n("Promise"))).resolve({}), function () {
           r("AdsUEditorAdgroupWebsiteAddOnDefaultedAction").dispatch(
-            { adgroupIDs: a, hostID: m, websiteExtensionType: R },
-            { line: "927", module: "WebToXDefaultingUtils.js", moduleID: i.id },
+            { adgroupIDs: a, hostID: m, websiteExtensionType: L },
+            { line: "943", module: "WebToXDefaultingUtils.js", moduleID: i.id },
           );
         }),
-        E != null ? { type: R, multiDestinationType: E } : { type: R }
+        k != null ? { type: L, multiDestinationType: k } : { type: L }
       );
     }
     function k(e, t, n, a, i, l, s, u) {
@@ -720,65 +722,84 @@ __d(
     function A(e) {
       return e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS;
     }
-    function F(e, t, n, r, a, i, l) {
-      var s;
+    function F(e, t, n, r, a) {
+      return (
+        r === void 0 && (r = !0),
+        o("WebToXFeatureGating").enableWebToIGD(
+          e,
+          t,
+          n,
+          a === void 0
+            ? function () {
+                return o(
+                  "WebToIGDPageStoreUtils",
+                ).getWebToIGDTargetingPageFromStore(n);
+              }
+            : a,
+          r,
+          "none",
+        )
+      );
+    }
+    function O(e, t, n, r, a, i, l, s) {
+      var u;
       if (t == null) return { defaulted: !1, reason: "wtd_missing_page" };
-      var u =
-        (s = t.connected_instagram_account) == null ? void 0 : s.user_igid;
-      if (u == null)
+      var d =
+        (u = t.connected_instagram_account) == null ? void 0 : u.user_igid;
+      if (d == null)
         return { defaulted: !1, reason: "wtd_no_instagram_account" };
       if (o("WebToXFeatureGating").isAdAccountExcludedFromWTXDefaulting())
         return { defaulted: !1, reason: "wtx_excluded_gk" };
-      var d = o("AdsAPICampaignRecordUtils").getPromotedObjectType(
+      var m = o("AdsAPICampaignRecordUtils").getPromotedObjectType(
         r.objective,
         a,
       );
-      if (!o("WebToIGDPageStoreUtils").enableWebToIGDWithStorePage(r, a, i))
+      if (!F(r, a, i, !0, s))
         return { defaulted: !1, reason: "wtd_not_enabled" };
-      if (!w(r.objective, d))
+      if (!w(r.objective, m))
         return { defaulted: !1, reason: "wtd_ineligible_objective" };
       if (!A(n))
         return { defaulted: !1, reason: "wtd_ineligible_optimization_goal" };
       if (t.more_than_100_connected_ig_sends_l28 === !0) {
-        var m,
-          p = c(!1),
-          _ = p.enabled,
-          f =
-            ((m = t.passes_instagram_direct_response_rate_threshold) != null
-              ? m
+        var p,
+          _ = c(!1),
+          f = _.enabled,
+          g =
+            ((p = t.passes_instagram_direct_response_rate_threshold) != null
+              ? p
               : t.passes_igd_response_rate_threshold) === !0;
-        return !_ || f
+        return !f || g
           ? { defaulted: !0, reason: "wtd_heuristics" }
           : { defaulted: !1, reason: "wtd_not_responsive" };
       }
       return { defaulted: !1, reason: "not_eligible_for_wtd_defaulting" };
     }
-    function O(e, t, n, a, i, l, s) {
-      var u;
+    function B(e, t, n, a, i, l, s, u) {
+      var c;
       if (t == null) return { defaulted: !1, reason: "wtd_missing_page" };
-      var c =
-        (u = t.connected_instagram_account) == null ? void 0 : u.user_igid;
-      if (c == null)
+      var d =
+        (c = t.connected_instagram_account) == null ? void 0 : c.user_igid;
+      if (d == null)
         return { defaulted: !1, reason: "wtd_no_instagram_account" };
       if (o("WebToXFeatureGating").isAdAccountExcludedFromWTXDefaulting())
         return { defaulted: !1, reason: "wtx_excluded_gk" };
-      var d = o("AdsAPICampaignRecordUtils").getPromotedObjectType(
+      var m = o("AdsAPICampaignRecordUtils").getPromotedObjectType(
         a.objective,
         i,
       );
-      if (!o("WebToIGDPageStoreUtils").enableWebToIGDWithStorePage(a, i, l))
+      if (!F(a, i, l, !0, u))
         return { defaulted: !1, reason: "wtd_not_enabled" };
-      if (!w(a.objective, d))
+      if (!w(a.objective, m))
         return { defaulted: !1, reason: "wtd_ineligible_objective" };
       if (!A(n))
         return { defaulted: !1, reason: "wtd_ineligible_optimization_goal" };
-      var m = o("AdsWebsiteExtensionTypeUtils.facebook").toJSEnum(
+      var p = o("AdsWebsiteExtensionTypeUtils.facebook").toJSEnum(
           t.last_website_extension_type,
         ),
-        p = m === "instagram_direct",
-        _ = {
-          passes_sticky_defaulting_rule: p,
-          last_website_extension: m != null ? m : "null",
+        _ = p === "instagram_direct",
+        f = {
+          passes_sticky_defaulting_rule: _,
+          last_website_extension: p != null ? p : "null",
           in_test_group: r("qex")._("4015") === !0,
         };
       return (
@@ -791,21 +812,21 @@ __d(
             objective: a.objective,
             optimization_goal: n,
             event_info: s,
-            subsequent_data: JSON.stringify(_),
+            subsequent_data: JSON.stringify(f),
           };
         }),
-        p
-          ? B()
+        _
+          ? W()
             ? { defaulted: !0, reason: "instagram_direct_sticky" }
             : { defaulted: !1, reason: "wtd_sticky_control" }
           : { defaulted: !1, reason: "wtd_sticky_last_ext_not_igd" }
       );
     }
-    function B() {
+    function W() {
       var e = r("qex")._("1590");
       return e === !0;
     }
-    function W(e, t, n) {
+    function q(e, t, n) {
       return t === r("AdsAPIObjectives").OUTCOME_SALES ||
         t === r("AdsAPIObjectives").OUTCOME_LEADS ||
         t === r("AdsAPIObjectives").OUTCOME_AWARENESS
@@ -816,7 +837,7 @@ __d(
           ? { defaulted: !0, reason: "whatsapp_traffic_linked" }
           : { defaulted: !1, reason: "wa_tail_torso_ineligible_objective" };
     }
-    function q(e, t, n, a, i, l, s, u) {
+    function U(e, t, n, a, i, l, s, u) {
       if (
         (i === void 0 && (i = null),
         l === void 0 && (l = !1),
@@ -825,7 +846,7 @@ __d(
         e == null || t == null)
       )
         return { defaulted: !1, reason: "wa_missing_account_or_page" };
-      var c = U(e, t, n, i);
+      var c = V(e, t, n, i);
       if (c != null) return c;
       var d = o("WebToXFeatureGating").isWebToXEligibleForCatalogAds(n, s, u);
       return d &&
@@ -850,7 +871,7 @@ __d(
                 ? { defaulted: !1, reason: "wa_no_number_not_high_intent" }
                 : { defaulted: !1, reason: "wa_unlinked_eligible" }
               : e.segment === "TAIL" || e.segment === "TORSO"
-                ? W(t, n, l)
+                ? q(t, n, l)
                 : n === r("AdsAPIObjectives").OUTCOME_SALES ||
                     n === r("AdsAPIObjectives").OUTCOME_LEADS ||
                     n === r("AdsAPIObjectives").LINK_CLICKS
@@ -881,7 +902,7 @@ __d(
                         reason: "wa_head_ineligible_objective",
                       });
     }
-    function U(e, t, n, a) {
+    function V(e, t, n, a) {
       var i = o("WebToXDefaultingCountryUtils").isAdvertiserInEpdCountry(e),
         l = t.is_eligible_defaulting_to_wtwa_v3_epd_with_threshold_p75 === !0,
         s = t.is_eligible_defaulting_to_wtwa_v3_epd_with_threshold_p90 === !0,
@@ -923,7 +944,7 @@ __d(
       }
       return null;
     }
-    function V(e, t, n, o, a) {
+    function H(e, t, n, o, a) {
       (r("WebToXAdsUnifiedFalcoEvent").log(function () {
         return {
           event: "wtwa_defaulted",
@@ -946,7 +967,7 @@ __d(
           },
         }));
     }
-    function H(e) {
+    function G(e) {
       return (
         e === "wtx_create_ad_tofu_wtm_am_landing" ||
         e === "wtx_create_ad_tofu_wtm_no_insight_am_landing"
@@ -961,10 +982,11 @@ __d(
       (l.enableWebToMessengerDefaulting = I),
       (l.enableWTMMLDefaulting = T),
       (l.enableWTMHeuristicsDefaulting = D),
-      (l.enableWebToIGDDefaulting = F),
-      (l.enableWebToIGDStickyDefaulting = O),
-      (l.enableWebToWaDefaulting = q),
-      (l.isWTXCreateAdTofuSource = H));
+      (l.enableWebToIGDForDefaulting = F),
+      (l.enableWebToIGDDefaulting = O),
+      (l.enableWebToIGDStickyDefaulting = B),
+      (l.enableWebToWaDefaulting = U),
+      (l.isWTXCreateAdTofuSource = G));
   },
   98,
 );

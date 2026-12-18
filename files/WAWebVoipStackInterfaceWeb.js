@@ -1446,6 +1446,7 @@ __d(
             );
           }
         },
+        usesWorkerForCleanup: !1,
         cleanupUnfinishedCallStats: async function () {
           var e = await l,
             t = o("WAWebVoipMainThreadLockMarker").startMainThreadLockMarker(

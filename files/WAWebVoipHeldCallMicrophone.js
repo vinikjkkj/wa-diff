@@ -20,8 +20,8 @@ __d(
       p,
       _ = 1e4,
       f = null;
-    function g(e, t) {
-      h({ isKeptForNextCapture: !1, params: t, stream: e });
+    function g(e, t, n) {
+      h({ isKeptForNextCapture: !1, isStillSelected: n, params: t, stream: e });
     }
     function h(t) {
       (v(),
@@ -77,7 +77,9 @@ __d(
       return t == null
         ? null
         : ((f = null),
-          !S(t.params, e) || !R(t.stream)
+          (t.isStillSelected == null ? void 0 : t.isStillSelected()) === !1 ||
+          !S(t.params, e) ||
+          !R(t.stream)
             ? (o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([

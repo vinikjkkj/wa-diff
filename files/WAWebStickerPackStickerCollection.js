@@ -4,6 +4,7 @@ __d(
     "Promise",
     "WATimeUtils",
     "WAWebFetchFirstPartyStickersAction",
+    "WAWebFirstPartyStickerPackSounds",
     "WAWebNoop",
     "WAWebStickerCollection",
     "WAWebStickerConstants",
@@ -74,9 +75,21 @@ __d(
             else return (e || (e = n("Promise"))).resolve();
             return (
               (this._fetchPromise = s
+                .then(
+                  o("WAWebFirstPartyStickerPackSounds")
+                    .getFirstPartyStickerPackContents,
+                )
                 .then(function (e) {
-                  var t = Math.max(i.length || e.length);
-                  (i._resetRange(0, t, e),
+                  var t = e.hasMissedSounds,
+                    n = e.soundsByStickerId,
+                    r = e.stickers;
+                  (i.set(r),
+                    o(
+                      "WAWebFirstPartyStickerPackSounds",
+                    ).attachFirstPartyStickerPackSounds(n, function (e) {
+                      return i.get(e);
+                    }),
+                    t && (i._firstPartyFetchTimestamp = null),
                     (i.fetchState = o(
                       "WAWebStickerCollection",
                     ).FETCH_STATE.SUCCESS));
@@ -86,25 +99,6 @@ __d(
                 })),
               this._fetchPromise
             );
-          }),
-          (i._resetRange = function (t, n, r) {
-            var e = this;
-            this._forEachInRange(t, n, function (n, o) {
-              var a = r[o - t];
-              n
-                ? a
-                  ? n.id === a.id
-                    ? n.set(a)
-                    : (e.remove(n), e.add(a))
-                  : e.remove(n)
-                : a && e.add(a);
-            });
-          }),
-          (i._forEachInRange = function (t, n, r) {
-            for (var e = t; e < n; e++) {
-              var o = this.at(e);
-              r(o, e);
-            }
           }),
           a
         );

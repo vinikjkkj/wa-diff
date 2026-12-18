@@ -5,6 +5,7 @@ __d(
     "WAWebVoipBackgroundImages",
     "WAWebVoipBackgroundPickStats",
     "WAWebVoipCustomBackground",
+    "WAWebVoipLazyVideoEffectsProcessor",
     "WAWebVoipVideoEffectsState",
     "getErrorSafe",
   ],
@@ -29,21 +30,21 @@ __d(
         r = n.isNewStockPick,
         a = r === void 0 ? !1 : r;
       if (o("WAWebVoipBackgroundImages").isBackgroundImageUnusable(e)) {
-        (g(e, a), C({ id: e, state: "unusable" }));
+        (h(e, a), b({ id: e, state: "unusable" }));
         return;
       }
       o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(e, a);
       var i = { id: e, state: "loading" };
-      C(i);
+      b(i);
       var l = o("WAWebVoipVideoEffectsState").subscribeToVideoEffectsStop(
         function () {
-          s === i && C(null);
+          s === i && b(null);
         },
       );
-      h(i, l);
+      (y(i, l), g(i, a));
     }
     function p(e) {
-      (o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(), C(null));
+      (o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(), b(null));
       e: {
         if (e === "none") {
           o("WAWebVoipVideoEffectsState").chooseNoBackground();
@@ -62,10 +63,10 @@ __d(
     function _(e) {
       o("WAWebVoipBackgroundPickStats").recordBackgroundChoice();
       var t = { state: "adding" };
-      C(t);
+      b(t);
       var n = o("WAWebVoipVideoEffectsState").subscribeToVideoEffectsStop(
         function () {
-          s === t && C(null);
+          s === t && b(null);
         },
       );
       o("WAWebVoipCustomBackground")
@@ -79,7 +80,7 @@ __d(
                       e.picture,
                     ),
                   )
-                : C({ state: e.status })));
+                : b({ state: e.status })));
         });
     }
     function f(e) {
@@ -93,18 +94,31 @@ __d(
         }
         return null;
       })(s);
-      (t === e && C(null),
+      (t === e && b(null),
         o("WAWebVoipCustomBackground").removeCustomBackground(e),
         o("WAWebVoipVideoEffectsState").getVideoEffectsSnapshot().image === e &&
           o("WAWebVoipVideoEffectsState").blurInsteadOfBackgroundImage());
     }
     function g(e, t) {
+      t &&
+        !o("WAWebVoipVideoEffectsState").getVideoEffectsSnapshot().requested &&
+        o("WAWebVoipLazyVideoEffectsProcessor").requestBackgroundWarmup(
+          function () {
+            var t;
+            return (
+              ((t = s) == null ? void 0 : t.state) === "loading" &&
+              s.id === e.id
+            );
+          },
+        );
+    }
+    function h(e, t) {
       t
         ? (o("WAWebVoipBackgroundPickStats").recordBackgroundChoice(e, !0),
           o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!1))
         : o("WAWebVoipBackgroundPickStats").discardLoadingBackgroundPick();
     }
-    function h(t, n) {
+    function y(t, n) {
       var a = t.id;
       o("WAWebVoipBackgroundImages")
         .getBackgroundImage(a)
@@ -112,7 +126,7 @@ __d(
           function () {
             s === t &&
               (o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!0),
-              C(null),
+              b(null),
               o("WAWebVoipVideoEffectsState").chooseBackgroundImage(a));
           },
           function (n) {
@@ -128,7 +142,7 @@ __d(
               .catching(r("getErrorSafe")(n)),
               s === t &&
                 (o("WAWebVoipBackgroundPickStats").recordBackgroundPickLoad(!1),
-                C({
+                b({
                   id: a,
                   state: o(
                     "WAWebVoipBackgroundImages",
@@ -140,11 +154,11 @@ __d(
         )
         .finally(n);
     }
-    function y() {
+    function C() {
       (o("WAWebVoipBackgroundPickStats").discardLoadingBackgroundPick(),
-        C(null));
+        b(null));
     }
-    function C(e) {
+    function b(e) {
       e !== s &&
         ((s = e),
         u.forEach(function (e) {
@@ -157,7 +171,7 @@ __d(
       (l.pickRoom = p),
       (l.pickBackgroundPhoto = _),
       (l.removeBackgroundPhoto = f),
-      (l.clearBackgroundPick = y));
+      (l.clearBackgroundPick = C));
   },
   98,
 );

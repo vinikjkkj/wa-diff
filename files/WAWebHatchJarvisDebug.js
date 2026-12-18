@@ -21,11 +21,52 @@ __d(
       c =
         "Hey Ana, Sofia Andersson wants to connect with you here. This will let me talk and share with their Muse, Hazel. I won't share anything without your direction or approval.",
       d = [1, 2, 3, 4, 5],
-      m = new Map([
+      m = [
+        {
+          airline: "Alaska Airlines",
+          bags: { carry_on: 1, checked: 0 },
+          carrierDomains: ["alaskaair.com"],
+          changeable: "yes",
+          id: "alaska",
+          price: "$212",
+          refundable: "no",
+          times: [
+            ["7:05 AM", "9:15 AM", "2h 10m"],
+            ["6:20 PM", "8:35 PM", "2h 15m"],
+          ],
+        },
+        {
+          airline: "Multiple airlines",
+          bags: { carry_on: 0, checked: 0 },
+          carrierDomains: ["united.com", "alaskaair.com"],
+          changeable: "no",
+          id: "multi",
+          price: "$186",
+          refundable: "no",
+          times: [
+            ["6:00 AM", "8:05 AM", "2h 05m"],
+            ["9:40 PM", "12:00 AM", "2h 20m"],
+          ],
+        },
+        {
+          airline: "United Airlines",
+          bags: { carry_on: 1, checked: 1 },
+          carrierDomains: ["united.com"],
+          changeable: "yes",
+          id: "united",
+          price: "$248",
+          refundable: "yes",
+          times: [
+            ["10:30 AM", "12:42 PM", "2h 12m"],
+            ["4:15 PM", "6:33 PM", "2h 18m"],
+          ],
+        },
+      ],
+      p = new Map([
         [
           "markdown",
           function () {
-            return _(
+            return f(
               "# Sample heading\n\nThis is a **bold** and *italic* response with `inline code`.\n\n- First bullet\n- Second bullet\n- Third bullet",
             );
           },
@@ -33,7 +74,7 @@ __d(
         [
           "code",
           function () {
-            return _(
+            return f(
               'Here is a Kotlin snippet:\n\n```kotlin\nfun greet(name: String): String {\n  return "Hello, $name!"\n}\n```',
             );
           },
@@ -41,7 +82,7 @@ __d(
         [
           "table",
           function () {
-            return _(
+            return f(
               "Comparison table:\n\n| Feature | Supported | Notes |\n| --- | --- | --- |\n| Markdown | Yes | Headings, lists, bold |\n| Tables | Yes | GitHub-flavored |\n| Diagrams | No | Future work |",
             );
           },
@@ -49,15 +90,15 @@ __d(
         [
           "image",
           function () {
-            return _("Here is a cat:\n\n![cat](sandbox://workspace/cat.png)", {
-              "sandbox://workspace/cat.png": y("cat.png", "image/png"),
+            return f("Here is a cat:\n\n![cat](sandbox://workspace/cat.png)", {
+              "sandbox://workspace/cat.png": v("cat.png", "image/png"),
             });
           },
         ],
         [
           "image_grid",
           function () {
-            return _(
+            return f(
               d
                 .map(function (e) {
                   return (
@@ -69,7 +110,7 @@ __d(
                 d.map(function (e) {
                   return [
                     "sandbox://workspace/shot-" + e + ".png",
-                    y("shot-" + e + ".png", "image/png"),
+                    v("shot-" + e + ".png", "image/png"),
                   ];
                 }),
               ),
@@ -79,10 +120,10 @@ __d(
         [
           "file",
           function () {
-            return _(
+            return f(
               "Attached report:\n\n![report.pdf](sandbox://workspace/report.pdf)",
               {
-                "sandbox://workspace/report.pdf": y(
+                "sandbox://workspace/report.pdf": v(
                   "Quarterly report.pdf",
                   "application/pdf",
                 ),
@@ -93,10 +134,10 @@ __d(
         [
           "audio",
           function () {
-            return _(
+            return f(
               "Voice clip:\n\n![voice.opus](sandbox://workspace/voice.opus)",
               {
-                "sandbox://workspace/voice.opus": y("voice.opus", "audio/ogg"),
+                "sandbox://workspace/voice.opus": v("voice.opus", "audio/ogg"),
               },
             );
           },
@@ -110,8 +151,8 @@ __d(
                   "Per [the docs](https://example.com/docs) and [the spec](https://example.com/spec), the Jarvis renderer supports inline links.",
                 event_name: "message.assistant",
                 resources: [
-                  C("https://example.com/docs", "Docs site"),
-                  C("https://example.com/spec", "Spec page"),
+                  S("https://example.com/docs", "Docs site"),
+                  S("https://example.com/spec", "Spec page"),
                 ],
               },
             };
@@ -142,7 +183,7 @@ __d(
         [
           "option_widget",
           function () {
-            return f("option", {
+            return g("option", {
               custom_input: { placeholder: "Type your own" },
               options: ["Book a table", "Find a recipe"],
             });
@@ -151,7 +192,7 @@ __d(
         [
           "link_card",
           function () {
-            return f("external_link", {
+            return g("external_link", {
               description: "Plan your trip with day-by-day suggestions.",
               site_name: "Example Travel",
               title: "Three days in Lisbon",
@@ -162,7 +203,7 @@ __d(
         [
           "list",
           function () {
-            return f("generic_list", {
+            return g("generic_list", {
               items: [
                 {
                   data: { url: "https://example.com/a" },
@@ -182,9 +223,21 @@ __d(
           },
         ],
         [
+          "flight",
+          function () {
+            return y(m.slice(0, 1));
+          },
+        ],
+        [
+          "flights",
+          function () {
+            return y(m);
+          },
+        ],
+        [
           "text_with_button",
           function () {
-            return f("text_with_button", {
+            return g("text_with_button", {
               button: {
                 label: "Open the guide",
                 url: "https://example.com/guide",
@@ -196,7 +249,7 @@ __d(
         [
           "pairing_accept_request",
           function () {
-            return f(
+            return g(
               "pairing_launcher",
               {
                 accepted: !1,
@@ -220,7 +273,7 @@ __d(
         [
           "unknown_kind",
           function () {
-            return f(
+            return g(
               "not_a_real_kind",
               {},
               "Fallback text for an unknown widget.",
@@ -230,26 +283,26 @@ __d(
         [
           "node_card_calendar",
           function () {
-            return g("calendar", {
+            return h("calendar", {
               action: "created",
               calendar_name: "Work",
               events: [
                 {
-                  end_time: h(19, 0),
+                  end_time: b(19, 0),
                   location: "Lilia",
-                  start_time: h(17, 0),
+                  start_time: b(17, 0),
                   title: "Dinner with Anku",
                 },
                 {
-                  end_time: h(22, 0),
+                  end_time: b(22, 0),
                   location: "Gomez",
-                  start_time: h(20, 0),
+                  start_time: b(20, 0),
                   title: "Drinks with Amy and Kit",
                 },
                 {
-                  end_time: h(12, 0, 1),
+                  end_time: b(12, 0, 1),
                   location: "Castle Rock State Park",
-                  start_time: h(9, 0, 1),
+                  start_time: b(9, 0, 1),
                   title: "Hike",
                 },
               ],
@@ -259,14 +312,14 @@ __d(
         [
           "node_card_reminder",
           function () {
-            return g("reminder", {
+            return h("reminder", {
               action: "set",
               reminders: [
                 {
                   hour: 18,
                   label: "Call the dentist",
                   minute: 0,
-                  trigger_time_ms: h(18, 0),
+                  trigger_time_ms: b(18, 0),
                 },
               ],
             });
@@ -275,7 +328,7 @@ __d(
         [
           "node_card_clock",
           function () {
-            return g(
+            return h(
               "clock",
               {
                 action: "set",
@@ -290,7 +343,7 @@ __d(
         [
           "node_card_clock_ios",
           function () {
-            return g(
+            return h(
               "clock",
               { action: "set", alarms: [{ hour: 7, label: "Gym", minute: 0 }] },
               "Alarm set on iPhone.",
@@ -301,7 +354,7 @@ __d(
         [
           "node_card_contacts",
           function () {
-            return g("contacts", {
+            return h("contacts", {
               action: "created",
               contacts: [{ name: "Alex Rivera", number: "+1 650 555 0100" }],
             });
@@ -310,7 +363,7 @@ __d(
         [
           "node_card_geofence",
           function () {
-            return g(
+            return h(
               "geofence",
               {
                 address: "1 Hacker Way, Menlo Park, CA 94025",
@@ -327,7 +380,7 @@ __d(
         [
           "node_card_messaging",
           function () {
-            return g(
+            return h(
               "messaging",
               {
                 body: "Running 10 minutes late",
@@ -343,26 +396,26 @@ __d(
         [
           "node_card_unknown",
           function () {
-            return g("weather", { city: "Lisbon" });
+            return h("weather", { city: "Lisbon" });
           },
         ],
         [
           "unsupported_version",
           function () {
-            return _("If you see this, the version gate failed.");
+            return f("If you see this, the version gate failed.");
           },
         ],
       ]);
-    function p(t) {
+    function _(t) {
       var n;
       t === void 0 && (t = "markdown");
-      var a = m.get(t);
+      var a = p.get(t);
       if (a == null)
         throw r("err")(
           '[hatchInjectJarvisReply] unknown fixture "' +
             t +
             '", expected one of: ' +
-            Array.from(m.keys()).join(", "),
+            Array.from(p.keys()).join(", "),
         );
       var i = o("WAWebChatCollection").ChatCollection.get(
         o("WAWebBotUtils").HATCH_BOT_FBID_WID,
@@ -427,12 +480,12 @@ __d(
         u
       );
     }
-    ((p.doc =
+    ((_.doc =
       "Stage a Muse reply with a Jarvis envelope in the Muse chat. Args: (fixtureName?) \u2014 one of " +
-      Array.from(m.keys()).join(", ") +
+      Array.from(p.keys()).join(", ") +
       "; defaults to markdown."),
-      (p.paramsToExecute = ["markdown"]));
-    function _(e, t) {
+      (_.paramsToExecute = ["markdown"]));
+    function f(e, t) {
       return {
         file_metadata: t,
         stream_event_row: {
@@ -442,7 +495,7 @@ __d(
         },
       };
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       return {
         stream_event_row: {
           display_text: "",
@@ -456,8 +509,8 @@ __d(
         },
       };
     }
-    function g(e, t, n, r) {
-      return f(
+    function h(e, t, n, r) {
+      return g(
         "node_card",
         {
           data: t,
@@ -469,7 +522,70 @@ __d(
         n != null ? n : "Node card",
       );
     }
-    function h(e, t, n) {
+    function y(e) {
+      return g("generic_list", {
+        items: e.map(C),
+        title:
+          "Here are round-trip flights from San Francisco to Seattle, Jan 9 to 11:",
+      });
+    }
+    function C(e) {
+      var t = e.carrierDomains.map(function (e) {
+        return "https://www.google.com/s2/favicons?domain=" + e + "&sz=64";
+      });
+      return {
+        data: {
+          flight_data: {
+            airline: e.airline,
+            bags: e.bags,
+            changeable: e.changeable,
+            cta_text: "Book with Muse",
+            flight_link: "https://example.com/flights/" + e.id,
+            id: "off_debug_" + e.id,
+            price: e.price,
+            refundable: e.refundable,
+            response_message: "Book the " + e.airline + " flight",
+            slices: e.times.map(function (e, t) {
+              var n = e[0],
+                r = e[1],
+                o = e[2];
+              return {
+                arrive: { short_timestamp_string: r },
+                cabin: "Economy",
+                depart: { short_timestamp_string: n },
+                duration: o,
+                from: t === 0 ? "SFO" : "SEA",
+                stops: 0,
+                to: t === 0 ? "SEA" : "SFO",
+              };
+            }),
+          },
+        },
+        icons: t,
+        image_url: t[0],
+        subtitle: e.price + " \xB7 " + e.airline,
+        tertiary_title: e.times
+          .map(function (e, t) {
+            var n = e[2];
+            return (
+              (t === 0 ? "SFO \u2192 SEA" : "SEA \u2192 SFO") +
+              ": " +
+              n +
+              " \xB7 Economy"
+            );
+          })
+          .join("\n"),
+        title: e.times
+          .map(function (e) {
+            var t = e[0],
+              n = e[1];
+            return t + " \u2192 " + n;
+          })
+          .join("\n"),
+        type: "flight",
+      };
+    }
+    function b(e, t, n) {
       var r = new Date();
       return (
         r.setDate(r.getDate() + 1 + (n != null ? n : 0)),
@@ -477,13 +593,13 @@ __d(
         r.getTime()
       );
     }
-    function y(e, t) {
+    function v(e, t) {
       return { filename: e, mime_type: t, url: u };
     }
-    function C(e, t) {
+    function S(e, t) {
       return { kind: "citation", label: t, uri: e };
     }
-    function b() {
+    function R() {
       (o("WAWebHatchPeerInviteLocalState").clearHatchPeerInviteLocalState(),
         o("WALogger").LOG(
           s ||
@@ -492,10 +608,10 @@ __d(
             ])),
         ));
     }
-    b.doc =
+    R.doc =
       "Show the Muse connect intro again and reopen every connection request card on this device.";
-    var v = { hatchInjectJarvisReply: p, hatchResetPeerConnect: b };
-    l.default = v;
+    var L = { hatchInjectJarvisReply: _, hatchResetPeerConnect: R };
+    l.default = L;
   },
   98,
 );

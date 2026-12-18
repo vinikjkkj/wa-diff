@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAPromiseQueue",
     "WATimeUtils",
+    "WAWebBoolFunc",
     "WAWebGroupMembershipFormProto",
     "WAWebGroupMembershipFormSubmitQueue",
     "WAWebJidToWid",
@@ -256,10 +257,7 @@ __d(
     }
     async function S(e, t, n) {
       if (
-        (n === void 0 &&
-          (n = function () {
-            return !0;
-          }),
+        (n === void 0 && (n = o("WAWebBoolFunc").returnTrue),
         !!o(
           "WAWebSchemaGroupMembershipFormRequest",
         ).canUseGroupMembershipFormRequestTable())

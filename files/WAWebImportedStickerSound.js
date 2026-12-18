@@ -39,6 +39,14 @@ __d(
       return (n = e.get(t)) == null ? void 0 : n.clip;
     }
     function _(t) {
+      var n = e.get(t);
+      return n != null &&
+        o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled() &&
+        n.isEnabled()
+        ? n.clip
+        : null;
+    }
+    function f(t) {
       var n;
       return (n = e.get(t)) == null ? void 0 : n.waveform;
     }
@@ -47,7 +55,8 @@ __d(
       (l.requiresStickerSound = d),
       (l.hasSendableImportedStickerSound = m),
       (l.getImportedStickerSoundClip = p),
-      (l.getImportedStickerSoundWaveform = _));
+      (l.getPlayableImportedStickerSoundClip = _),
+      (l.getImportedStickerSoundWaveform = f));
   },
   98,
 );

@@ -67,19 +67,20 @@ __d(
       }
     }
     async function c(e) {
-      var t = e.parentMsgKeys,
-        n = t.map(function (e) {
+      var t = e.origin,
+        n = e.parentMsgKeys,
+        a = n.map(function (e) {
           return r("WAWebMsgKey").fromString(e);
         }),
-        a = o(
+        i = o(
           "WAWebAddonDeleteCrashAnnotations",
-        ).annotateCrashWithAddonDeleteStart(n.length),
-        i = [];
-      for (var l of o("WAWebAddonConstants").AddonTableMode.members())
-        l !== o("WAWebAddonConstants").AddonTableMode.None && i.push(u(l, n));
-      var c = await Promise.allSettled(i);
-      (o("WAWebAddonDeleteCrashAnnotations").annotateCrashWithAddonDeleteEnd(a),
-        o("WAWebAddonLogUtils").hasSettledWithError(c) &&
+        ).annotateCrashWithAddonDeleteStart(a.length, t),
+        l = [];
+      for (var c of o("WAWebAddonConstants").AddonTableMode.members())
+        c !== o("WAWebAddonConstants").AddonTableMode.None && l.push(u(c, a));
+      var d = await Promise.allSettled(l);
+      (o("WAWebAddonDeleteCrashAnnotations").annotateCrashWithAddonDeleteEnd(i),
+        o("WAWebAddonLogUtils").hasSettledWithError(d) &&
           o("WALogger")
             .WARN(
               s ||

@@ -183,6 +183,7 @@ __d(
         l = await Z({
           checkVideo: !1,
           showFailureModal: !0,
+          tryHandleBlockedMic: a == null ? void 0 : a.tryHandleBlockedMic,
           suppressPromptGuide: a == null ? void 0 : a.suppressPromptGuide,
           originatingCall: i,
           abortSignal: n,
@@ -309,6 +310,7 @@ __d(
         onFailureGuideConfirm: r == null ? void 0 : r.onFailureGuideConfirm,
         showFailureModal: !0,
         shouldOpenFailureGuide: r == null ? void 0 : r.shouldOpenFailureGuide,
+        tryHandleBlockedMic: r == null ? void 0 : r.tryHandleBlockedMic,
         suppressPromptGuide: r == null ? void 0 : r.suppressPromptGuide,
         originatingCall: t,
         abortSignal: n,
@@ -324,52 +326,60 @@ __d(
         s = e.shouldOpenFailureGuide,
         u = e.showFailureModal,
         c = e.suppressPromptGuide,
-        d = e.timeoutLimitOverride;
+        d = e.timeoutLimitOverride,
+        m = e.tryHandleBlockedMic;
       if (
         r("WAWebEnvironment").isWindows &&
         !o("WAWebVoipGatingUtils").isWinHybridPlusEnabled()
       )
         return ((x.microphone = !0), (x.camera = !0), "granted");
-      var m = a && !w(),
-        p = o("WAWebVoipPermissionCheckCaptureOwner").getPermissionCheckOwner(
+      var p = a && !w(),
+        _ = o("WAWebVoipPermissionCheckCaptureOwner").getPermissionCheckOwner(
           l,
         ),
-        _ = await U(a);
+        f = await U(a);
       if (ne(l, t)) return "unavailable";
-      var f =
+      var g =
           n != null
             ? n
-            : m
+            : p
               ? o("WAWebMediaCaptureStreamType").WAWebMediaCaptureStreamType
                   .CAMERA_AND_MICROPHONE
               : o("WAWebMediaCaptureStreamType").WAWebMediaCaptureStreamType
                   .MICROPHONE,
-        g =
-          f ===
-          o("WAWebMediaCaptureStreamType").WAWebMediaCaptureStreamType.CAMERA,
         h =
-          f ===
+          g ===
+          o("WAWebMediaCaptureStreamType").WAWebMediaCaptureStreamType.CAMERA,
+        y =
+          g ===
           o("WAWebMediaCaptureStreamType").WAWebMediaCaptureStreamType
             .CAMERA_AND_MICROPHONE;
       try {
-        Y(g, h, !0);
-        var y = await fe(f, m, p, t, u, d, c);
+        Y(h, y, !0);
+        var C = await fe(g, p, _, t, u, d, c);
         return (
-          le(y, f, _),
-          te(y, {
+          le(C, g, f),
+          te(C, {
             abortSignal: t,
-            isCameraOnly: g,
+            isCameraOnly: h,
             originatingCall: l,
-            shouldCheckVideo: m,
+            shouldCheckVideo: p,
           })
         );
       } catch (e) {
         if (re(l, e, t)) return "unavailable";
-        ie(e, f, _);
-        var C = Q(e);
-        return (ue(e, f, m, _, u && (await ee(s, C)), i), C);
+        ie(e, g, f);
+        var b = Q(e),
+          v =
+            m != null &&
+            b === "denied" &&
+            f.micPermission === "denied" &&
+            (!p || f.cameraPermission === "granted") &&
+            !pe(e) &&
+            m();
+        return (ue(e, g, p, f, u && !v && (await ee(s, b)), i), b);
       } finally {
-        Y(g, h, !1);
+        Y(h, y, !1);
       }
     }
     async function ee(e, t) {

@@ -19,6 +19,7 @@ __d(
     "WAWebSignal",
     "WAWebSignalProtocolStore",
     "WAWebVoipCallKeySessionScope",
+    "WAWebVoipE2eeTypeStore",
     "WAWebVoipGatingUtils",
     "WAWebVoipOfferAckLatencyStore",
     "WAWebVoipPeerTcToken",
@@ -74,7 +75,14 @@ __d(
           }));
       else {
         var y = await E(m, l);
-        ((g = y[0]), (h = y[1]));
+        ((g = y.recipient),
+          (h = y.stanza),
+          m.tag === "offer" &&
+            y.usedPqSession != null &&
+            o("WAWebVoipE2eeTypeStore").recordCallE2eeSessionType(
+              e.callId,
+              y.usedPqSession,
+            ));
       }
       var C = Date.now(),
         b = h.tag,
@@ -186,10 +194,13 @@ __d(
         a = o("WAWebWidFactory").createWid(t);
       if (r.hasChild("destination")) return k(e, r, a);
       if (!r.hasChild("enc"))
-        return [
-          o("WAWap").DEVICE_JID(o("WAJids").unsafeCoerceToDeviceJid(t)),
-          e,
-        ];
+        return {
+          recipient: o("WAWap").DEVICE_JID(
+            o("WAJids").unsafeCoerceToDeviceJid(t),
+          ),
+          stanza: e,
+          usedPqSession: null,
+        };
       var i = e.tag === "enc_rekey",
         l = [a];
       if (a.isCompanion()) {
@@ -237,19 +248,20 @@ __d(
       }
       var g = I(r),
         h,
-        y;
+        y,
+        C = null;
       try {
-        var C,
-          b,
-          v = Date.now(),
-          S = await D({
+        var b,
+          v,
+          S = Date.now(),
+          R = await D({
             callKeyProtobuf: g,
             count:
-              (C =
-                (b = r.maybeChild("enc")) == null
+              (b =
+                (v = r.maybeChild("enc")) == null
                   ? void 0
-                  : b.maybeAttrInt("count")) != null
-                ? C
+                  : v.maybeAttrInt("count")) != null
+                ? b
                 : 0,
             deviceWid: a,
             sessionScope: T(u, a),
@@ -260,10 +272,11 @@ __d(
               "voip: [SignalingPerf] buildEncNode (encrypt+flush): ",
               "ms",
             ])),
-          Date.now() - v,
+          Date.now() - S,
         ),
-          (h = S.encNode),
-          (y = S.shouldHaveIdentity));
+          (h = R.encNode),
+          (y = R.shouldHaveIdentity),
+          (C = R.usedPqSession));
       } catch (t) {
         if (e.tag === "offer")
           (o("WAWebVoipWapNodeUtils").filterVoipWapNodeChildren(
@@ -285,8 +298,8 @@ __d(
       return (
         o("WAWebVoipWapNodeUtils").replaceVoipWapChild(e, h),
         y && (await x(e)),
-        [
-          o("WAWap").DEVICE_JID(
+        {
+          recipient: o("WAWap").DEVICE_JID(
             o("WAJids").unsafeCoerceToDeviceJid(
               o("WAWebWidFactory")
                 .createDeviceWidFromUserAndDevice(
@@ -297,8 +310,9 @@ __d(
                 .toJid(),
             ),
           ),
-          e,
-        ]
+          stanza: e,
+          usedPqSession: C,
+        }
       );
     }
     async function k(e, t, n) {
@@ -332,7 +346,8 @@ __d(
         );
       }
       var u = !1,
-        c = !1;
+        c = !1,
+        d = null;
       return (
         await o("WAWebVoipWapNodeUtils").mapVoipWapChildrenAsync(
           r,
@@ -342,26 +357,25 @@ __d(
               var a = I(r),
                 s = i[n];
               try {
-                var d,
-                  m,
-                  p = await D({
+                var m,
+                  p,
+                  _ = await D({
                     callKeyProtobuf: a,
                     count:
-                      (d =
-                        (m = t.maybeChild("enc")) == null
+                      (m =
+                        (p = t.maybeChild("enc")) == null
                           ? void 0
-                          : m.maybeAttrInt("count")) != null
-                        ? d
+                          : p.maybeAttrInt("count")) != null
+                        ? m
                         : 0,
                     deviceWid: s,
                     sessionScope: T(l, s),
                     shouldFlush: !1,
-                  }),
-                  _ = p.encNode,
-                  f = p.shouldHaveIdentity;
+                  });
                 return (
-                  c || (c = f),
-                  o("WAWebVoipWapNodeUtils").replaceVoipWapChild(e, _),
+                  c || (c = _.shouldHaveIdentity),
+                  (d = d === !0 || _.usedPqSession),
+                  o("WAWebVoipWapNodeUtils").replaceVoipWapChild(e, _.encNode),
                   e
                 );
               } catch (e) {
@@ -394,12 +408,17 @@ __d(
                   return e.tag !== "enc";
                 },
               );
-            }))
+            }),
+            (d = null))
           : (await o("WAWebSignalProtocolStore")
               .getSignalProtocolStore()
               .flushBufferToDiskIfNotMemOnlyMode(),
             c && (await x(e))),
-        [o("WAWebCommsWapMd").USER_JID(n), e]
+        {
+          recipient: o("WAWebCommsWapMd").USER_JID(n),
+          stanza: e,
+          usedPqSession: d,
+        }
       );
     }
     function I(e) {
@@ -430,7 +449,8 @@ __d(
         ),
         c = u.ciphertext,
         d = u.type,
-        m = Date.now();
+        m = Date.now(),
+        p = o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(c);
       (l &&
         (await o("WAWebSignalProtocolStore")
           .getSignalProtocolStore()
@@ -447,7 +467,7 @@ __d(
           l ? Date.now() - m + "ms" : "skipped",
           a,
         ));
-      var p = o("WAWap").wap(
+      var _ = o("WAWap").wap(
         "enc",
         {
           v: o("WAWap").CUSTOM_STRING(
@@ -455,16 +475,17 @@ __d(
           ),
           type: o("WAWap").CUSTOM_STRING(d),
           count: o("WAWap").INT(n),
-          session_type: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(c)
+          session_type: p
             ? o("WAWap").CUSTOM_STRING("pq")
             : o("WAWap").DROP_ATTR,
         },
         c,
       );
       return {
-        encNode: p,
+        encNode: _,
         shouldHaveIdentity:
           d === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg && $(),
+        usedPqSession: p,
       };
     }
     async function x(e) {

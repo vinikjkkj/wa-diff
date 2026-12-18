@@ -30,7 +30,10 @@ __d(
     "WAWebVoipWasmLoadProgress",
     "WAWebVoipWasmResourceTiming",
     "WAWebVoipWebTransportPthreadPrewarm",
+    "WAWebVoipWebWasmMemory",
     "WAWebVoipWebWasmVariantLoader",
+    "WAWebVoipWorkerDemandLoader",
+    "WAWebVoipWorkerPolicy",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -301,8 +304,11 @@ __d(
         t,
       ),
         o("WAWebVoipQplHelpers").voipInitQplAnnotatePthreadHardening(t),
-        o("WAWebVoipMainThreadLockFixes").readMainThreadLockFixAtBoot(),
-        o("WAWebVoipGatingUtils").isGuestViewer() || (await N()),
+        o("WAWebVoipMainThreadLockFixes").readMainThreadLockFixAtBoot());
+      var n = o("WAWebVoipGatingUtils").isWebKitBrowser();
+      (o("WAWebVoipGatingUtils").isGuestViewer() ||
+        (o("WAWebVoipWebWasmMemory").prepareVoipWasmMemoryOverride(n),
+        await N()),
         o("WAWebVoipQplHelpers").voipInitQplAddPoint(
           o("WAWebVoipQplHelpers").VoipInitQplPoint.WASM_LOAD_START,
           {
@@ -316,46 +322,60 @@ __d(
           o("WAWebAppTracker").AppTrackerType.VoipWasmLoad,
         ));
       try {
-        var n = o("WAWebVoipGatingUtils").isWebKitBrowser();
+        var a = o("WAWebVoipWorkerPolicy").latchVoipWorkerPolicy(
+            t >= 1 &&
+              !n &&
+              o("WAWebABProps").getABPropConfigValue(
+                "web_voip_dynamic_thread_preallocate_count",
+              ) > 0,
+            t,
+            function () {
+              return o("WAWebABProps").getABPropConfigValue(
+                "web_voip_worker_policy",
+              );
+            },
+          ),
+          i = o("WAWebVoipWorkerDemandLoader").prepareVoipWorkerDemand(a);
         o("WAWebVoipQplHelpers").voipInitQplAnnotateWasmLoad({
           isContentAddressed: e.useContentAddressedWasm,
           isWebKit: n,
           pinWorkerGlue: e.pinWorkerGlue,
         });
-        var a = self.performance.now(),
-          i = O(a),
-          l = A(e, n);
-        o("WAWebVoipWasmLoadProgress").markVoipWasmFetchStarted(l);
-        var s = await o(
+        var l = self.performance.now(),
+          s = O(l),
+          u = A(e, n);
+        o("WAWebVoipWasmLoadProgress").markVoipWasmFetchStarted(u);
+        var c = await o(
           "WAWebVoipInitReloadRecovery",
         ).observeVoipWasmLoaderPromise(
           o("WAWebVoipWebWasmVariantLoader").loadVoipWasmVariant(
             e.useContentAddressedWasm,
             e.pinWorkerGlue,
           ),
-          l,
+          u,
         );
         (o("WAWebVoipQplHelpers").voipInitQplAddPoint(
           o("WAWebVoipQplHelpers").VoipInitQplPoint.WASM_LOAD_END,
-          o("WAWebVoipWasmResourceTiming").getVoipWasmDownloadAnnotations(a),
+          o("WAWebVoipWasmResourceTiming").getVoipWasmDownloadAnnotations(l),
         ),
           o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("thread_pool"),
-          B(i),
-          o("WAWebVoipWasmHeapMonitor").logWasmHeapSnapshot(s, "wasm_load"),
+          B(s),
+          o("WAWebVoipWasmHeapMonitor").logWasmHeapSnapshot(c, "wasm_load"),
+          o("WAWebVoipWebWasmMemory").observeVoipWasmMemoryLoad(c),
           o(
             "WAWebVoipPthreadGlueFailureTracker",
-          ).attachPthreadGlueFailureModule(s),
+          ).attachPthreadGlueFailureModule(c),
           await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-        var u = o("WAWebABProps").getABPropConfigValue(
+        var p = o("WAWebABProps").getABPropConfigValue(
             "web_voip_dynamic_thread_preallocate_count",
           ),
-          c = P(u, n),
-          p = c.initialPthreadPoolSize,
-          _ = c.isDynamicPoolEnabled,
-          f = c.targetPoolSize;
+          _ = P(p, n),
+          f = _.initialPthreadPoolSize,
+          h = _.isDynamicPoolEnabled,
+          y = _.targetPoolSize;
         (n &&
-          typeof u == "number" &&
-          u > 0 &&
+          typeof p == "number" &&
+          p > 0 &&
           o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -368,27 +388,39 @@ __d(
           o("WAWebAppTracker").AppTracker.mark(
             o("WAWebAppTracker").AppTrackerType.VoipThreadPoolSetup,
           ));
-        var h = new (r("WAWebVoipThreadPoolManager"))(s, _, f);
+        var C = new (r("WAWebVoipThreadPoolManager"))(c, h, y);
         return (
-          h.init(),
-          (g = h),
-          o("WAWebVoipThreadPoolManagerRegistry").setVoipThreadPoolManager(h),
+          o("WAWebVoipWorkerPolicy").initializeVoipWorkerPolicy(
+            h,
+            a,
+            C,
+            function () {
+              return o(
+                "WAWebVoipWebTransportPthreadPrewarm",
+              ).prewarmVoipWorkerOnIntent(c);
+            },
+            function () {
+              return o(
+                "WAWebVoipWebTransportPthreadPrewarm",
+              ).scheduleWebTransportPthreadPrewarm(c);
+            },
+            i(),
+          ),
+          (g = C),
+          o("WAWebVoipThreadPoolManagerRegistry").setVoipThreadPoolManager(C),
           o("WAWebVoipQplHelpers").voipInitQplAddPoint(
             o("WAWebVoipQplHelpers").VoipInitQplPoint.THREAD_POOL_SETUP_END,
           ),
           o("WAWebVoipWasmHeapMonitor").logWasmHeapSnapshot(
-            s,
+            c,
             "thread_pool_setup",
           ),
-          o("WAWebVoipQplHelpers").voipInitQplAnnotateThreadPool(p, _, n),
-          o(
-            "WAWebVoipWebTransportPthreadPrewarm",
-          ).scheduleWebTransportPthreadPrewarm(),
+          o("WAWebVoipQplHelpers").voipInitQplAnnotateThreadPool(f, h, n),
           r("JSResourceForInteraction")("WAWebVoipSctpPrewarm")
             .__setRef("WAWebVoipWebLoadable")
             .preload(),
           o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("ready"),
-          s
+          c
         );
       } finally {
         o("WAWebAppTracker").AppTracker.stop(

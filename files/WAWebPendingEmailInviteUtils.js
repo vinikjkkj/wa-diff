@@ -5,29 +5,31 @@ __d(
     var e = 1e3,
       u = 7,
       c = u * o("WATimeUtils").DAY_MILLISECONDS,
-      d = 3;
-    function m(t, n) {
+      d = 2,
+      m = d * o("WATimeUtils").DAY_MILLISECONDS,
+      p = 3;
+    function _(t, n) {
       return t.expireTs * e <= n;
     }
-    function p(t, n, r) {
+    function f(t, n, r) {
       r === void 0 && (r = c);
       var o = t.expireTs * e - n;
       return o > 0 && o <= r;
     }
-    function _(e) {
+    function g(e) {
       var t;
-      return ((t = e.remindersCount) != null ? t : 0) < d;
+      return ((t = e.remindersCount) != null ? t : 0) < p;
     }
-    function f(t, n) {
-      if (m(t, n)) return s._(/*BTDS*/ "");
-      var r = C(t.expireTs * e, n);
+    function h(t, n) {
+      if (_(t, n)) return s._(/*BTDS*/ "");
+      var r = v(t.expireTs * e, n);
       return r === 0
         ? s._(/*BTDS*/ "")
         : r === 1
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "", [s._plural(r, "number")]);
     }
-    function g(t, n, r) {
+    function y(t, n, r) {
       r === void 0 && (r = c);
       var o = new Date(n);
       return (
@@ -41,34 +43,38 @@ __d(
         }, o.getTime())
       );
     }
-    function h(e, t, n, r) {
-      return e
-        .filter(function (e) {
-          return y(e.email, t) && (!n || p(e, r));
-        })
-        .sort(function (e, t) {
-          return e.expireTs - t.expireTs;
-        });
+    function C(e, t, n, r, o) {
+      return (
+        o === void 0 && (o = c),
+        e
+          .filter(function (e) {
+            return b(e.email, t) && (!n || f(e, r, o));
+          })
+          .sort(function (e, t) {
+            return e.expireTs - t.expireTs;
+          })
+      );
     }
-    function y(e, t) {
+    function b(e, t) {
       return o("WAWebGroupEmailInviteComposerUtils")
         .normalizeEmail(e)
         .includes(o("WAWebGroupEmailInviteComposerUtils").normalizeEmail(t));
     }
-    function C(e, t) {
-      return Math.round((b(e) - b(t)) / o("WATimeUtils").DAY_MILLISECONDS);
+    function v(e, t) {
+      return Math.round((S(e) - S(t)) / o("WATimeUtils").DAY_MILLISECONDS);
     }
-    function b(e) {
+    function S(e) {
       var t = new Date(e);
       return new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
     }
-    ((l.isEmailInviteExpired = m),
-      (l.isEmailInviteExpiringSoon = p),
-      (l.canRemindEmailInvite = _),
-      (l.getEmailInviteExpiryLabel = f),
-      (l.getNextEmailInviteChangeMs = g),
-      (l.filterPendingEmailInvites = h),
-      (l.matchesEmailInviteSearch = y));
+    ((l.GROUP_EMAIL_INVITE_EXPIRING_SOON_WINDOW_MS = m),
+      (l.isEmailInviteExpired = _),
+      (l.isEmailInviteExpiringSoon = f),
+      (l.canRemindEmailInvite = g),
+      (l.getEmailInviteExpiryLabel = h),
+      (l.getNextEmailInviteChangeMs = y),
+      (l.filterPendingEmailInvites = C),
+      (l.matchesEmailInviteSearch = b));
   },
   226,
 );

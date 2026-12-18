@@ -11,6 +11,7 @@ __d(
     "WAWebVoipBackgroundSceneTiles",
     "WAWebVoipColorBackground",
     "WAWebVoipCustomBackground",
+    "WAWebVoipStockBackgroundPicture",
     "WAWebXControllerFetchUtils",
     "WAXWhatsAppWebGraphQLControllerRouteBuilder",
     "err",
@@ -77,7 +78,7 @@ __d(
         n = w;
       if (n != null && H(e - n.atMs) && H(t - n.atMonotonicMs)) return n.list;
       o("WAWebVoipBackgroundODS").logBackgroundRequestStart("list");
-      var r = De("list", "backgrounds list", R, ae),
+      var r = xe("list", "backgrounds list", R, ae),
         a = { atMonotonicMs: t, atMs: e, list: r };
       return (
         (w = a),
@@ -199,7 +200,7 @@ __d(
       return (t = O.get(e)) != null ? t : B.get(e);
     }
     async function J(e) {
-      var t = await ue(e, { countsAsUse: !1 });
+      var t = await ce(e, { countsAsUse: !1 });
       return (t != null && ee(e), t);
     }
     function Z(e) {
@@ -289,7 +290,7 @@ __d(
       t();
       var l = await i.text();
       n.failure = "invalid_response";
-      var u = ye(ie(l));
+      var u = Ce(ie(l));
       if (u.length === 0) throw r("err")("background images: none offered");
       return (
         o("WALogger").LOG(
@@ -308,26 +309,23 @@ __d(
       return JSON.parse(e.replace(/^for\s*\(\s*;;\s*\)\s*;\s*/, ""));
     }
     async function le(e, t) {
-      var n = t.countsAsUse;
+      var n,
+        a = t.countsAsUse;
       if (W.has(e)) throw r("err")("background " + e + " has no usable image");
-      var a = await ue(e, { countsAsUse: n });
-      if (a != null)
+      var i = await ce(e, { countsAsUse: a });
+      if (i != null)
         return (
           o("WAWebVoipBackgroundODS").logBackgroundPackage("cache_hit"),
-          a
+          i
         );
       o("WAWebVoipBackgroundODS").logBackgroundPackage("cache_miss");
-      var i = V(),
-        l = await ce(e, i),
-        s = await de(e, l);
-      if (s == null) {
-        me(i);
-        var c = await ce(e, V());
-        if (((s = c !== l ? await de(e, c) : null), s == null))
-          throw r("err")("background " + e + " package link refused");
-        o("WAWebVoipBackgroundODS").logBackgroundPackage("link_recovered");
-      }
-      var d = await se(e, s);
+      var l = V(),
+        s = await de(e, l),
+        c =
+          (n = await o("WAWebVoipStockBackgroundPicture").tryStockPicture(s)) !=
+          null
+            ? n
+            : await se(s, l);
       return (
         o("WALogger").LOG(
           u ||
@@ -338,19 +336,33 @@ __d(
               "",
             ])),
           e,
-          he(d),
-          n ? "" : ", for its preview",
+          ye(c),
+          a ? "" : ", for its preview",
         ),
-        o("WAWebVoipBackgroundImageStore").storeBackgroundImage(e, d, {
-          countsAsUse: n,
+        o("WAWebVoipBackgroundImageStore").storeBackgroundImage(e, c, {
+          countsAsUse: a,
         }),
-        d
+        c
       );
     }
     async function se(e, t) {
+      var n = e.id,
+        a = e.packageUrl,
+        i = await me(n, a);
+      if (i == null) {
+        pe(t);
+        var l = await de(n, V()),
+          s = l.packageUrl;
+        if (((i = s !== a ? await me(n, s) : null), i == null))
+          throw r("err")("background " + n + " package link refused");
+        o("WAWebVoipBackgroundODS").logBackgroundPackage("link_recovered");
+      }
+      return ue(n, i);
+    }
+    async function ue(e, t) {
       var n;
       try {
-        n = await _e(e, t);
+        n = await fe(e, t);
       } catch (e) {
         throw (
           o("WAWebVoipBackgroundODS").logBackgroundPackage("extraction_failed"),
@@ -359,7 +371,7 @@ __d(
       }
       return (o("WAWebVoipBackgroundODS").logBackgroundPackage("extracted"), n);
     }
-    async function ue(e, t) {
+    async function ce(e, t) {
       var n = t.countsAsUse,
         r = await o("WAWebVoipBackgroundImageStore").readStoredBackgroundImage(
           e,
@@ -376,13 +388,13 @@ __d(
                 "",
               ])),
             e,
-            he(r),
+            ye(r),
             n ? "" : ", for its preview",
           ),
         r
       );
     }
-    async function ce(e, t) {
+    async function de(e, t) {
       var n = (await t).find(function (t) {
         return t.id === e;
       });
@@ -392,12 +404,12 @@ __d(
           q.add(e),
           r("err")("background " + e + " is not offered")
         );
-      return n.packageUrl;
+      return n;
     }
-    function de(e, t) {
+    function me(e, t) {
       return (
         o("WAWebVoipBackgroundODS").logBackgroundRequestStart("package"),
-        De(
+        xe(
           "package",
           "background " + e + " package",
           L,
@@ -419,16 +431,16 @@ __d(
               );
             if (!l.ok)
               throw ((i.failure = "http_error"), r("err")("HTTP " + l.status));
-            return pe(l, a);
+            return _e(l, a);
           },
         )
       );
     }
-    function me(e) {
+    function pe(e) {
       var t;
       ((t = w) == null ? void 0 : t.list) === e && (w = null);
     }
-    async function pe(e, t) {
+    async function _e(e, t) {
       t();
       var n = e.body;
       if (n == null) return e.arrayBuffer();
@@ -448,15 +460,15 @@ __d(
       for (var c of o) (s.set(c, u), (u += c.length));
       return s.buffer;
     }
-    async function _e(e, t) {
-      if (!ke(t))
+    async function fe(e, t) {
+      if (!Ie(t))
         throw r("err")(
           "background " + e + " package is not a zip (" + t.byteLength + " B)",
         );
       var n,
         o = null;
       try {
-        ((n = await Ce(t)), (o = n != null ? await fe(n) : null));
+        ((n = await be(t)), (o = n != null ? await ge(n) : null));
       } catch (t) {
         throw (
           W.add(e),
@@ -479,7 +491,7 @@ __d(
         throw (W.add(e), r("err")("background " + e + " image " + o));
       return n;
     }
-    async function fe(e) {
+    async function ge(e) {
       if (typeof createImageBitmap != "function") return null;
       var t = await Promise.allSettled(
           e.tiles.map(function (e) {
@@ -506,7 +518,7 @@ __d(
         return s > M || u > M
           ? "is too large (" + s + "x" + u + ")"
           : e.tiles.some(function (e, t) {
-                return e.type !== "image/jpeg" && ge(n[t]);
+                return e.type !== "image/jpeg" && he(n[t]);
               })
             ? "has see-through parts"
             : null;
@@ -514,7 +526,7 @@ __d(
         for (var c of n) c.close();
       }
     }
-    function ge(e) {
+    function he(e) {
       if (typeof OffscreenCanvas == "function") {
         var t = new OffscreenCanvas(N, N).getContext("2d");
         if (t != null) {
@@ -529,7 +541,7 @@ __d(
       }
       return !1;
     }
-    function he(e) {
+    function ye(e) {
       var t,
         n,
         r = e.columns,
@@ -547,16 +559,16 @@ __d(
         ((t = (n = a[0]) == null ? void 0 : n.type) != null ? t : "")
       );
     }
-    function ye(e) {
+    function Ce(e) {
       var t,
-        n = (t = xe(e, "payload")) != null ? t : e,
-        a = xe(xe(n, "data"), "ar_effect_collection"),
+        n = (t = $e(e, "payload")) != null ? t : e,
+        a = $e($e(n, "data"), "ar_effect_collection"),
         i = Array.isArray(a) ? a[0] : null,
-        l = xe(i, "ar_effects"),
-        s = xe(l, "nodes");
+        l = $e(i, "ar_effects"),
+        s = $e(l, "nodes");
       if (!Array.isArray(s))
         throw r("err")("background images: unexpected response");
-      xe(xe(l, "page_info"), "has_next_page") === !0 &&
+      $e($e(l, "page_info"), "has_next_page") === !0 &&
         o("WALogger").WARN(
           m ||
             (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -570,10 +582,10 @@ __d(
         var d,
           p,
           _,
-          f = $e(c, "id"),
-          g = (d = $e(c, "localized_name")) != null ? d : $e(c, "name"),
-          y = xe(xe(c, "best_instance"), "packaged_file"),
-          C = $e(y, "uri");
+          f = Pe(c, "id"),
+          g = (d = Pe(c, "localized_name")) != null ? d : Pe(c, "name"),
+          y = $e($e(c, "best_instance"), "packaged_file"),
+          C = Pe(y, "uri");
         f == null ||
           g == null ||
           C == null ||
@@ -581,30 +593,30 @@ __d(
           u.push({
             description:
               (p =
-                (_ = $e(c, "localized_description")) != null
+                (_ = Pe(c, "localized_description")) != null
                   ? _
-                  : $e(c, "description")) != null
+                  : Pe(c, "description")) != null
                 ? p
                 : "",
             id: f,
             name: g,
-            packageHash: $e(y, "md5_hash"),
+            packageHash: Pe(y, "md5_hash"),
             packageUrl: C,
-            thumbnailUrl: $e(xe(c, "thumbnail"), "uri"),
+            thumbnailUrl: Pe($e(c, "thumbnail"), "uri"),
           });
       }
       return u;
     }
-    async function Ce(e) {
-      if (!ke(e)) return null;
-      var t = await be(e, 0),
+    async function be(e) {
+      if (!Ie(e)) return null;
+      var t = await ve(e, 0),
         n = t.images,
         r = t.scenes,
         a = await Promise.all(
           r.map(async function (e) {
             return {
               layout: o("WAWebVoipBackgroundSceneTiles").getSceneTileLayout(
-                await ve(e),
+                await Se(e),
               ),
               zip: e.zip,
             };
@@ -616,7 +628,7 @@ __d(
         });
       return (i == null ? void 0 : i.layout) == null
         ? null
-        : Se(
+        : Re(
             i.layout,
             n.filter(function (e) {
               var t = e.zip;
@@ -624,21 +636,21 @@ __d(
             }),
           );
     }
-    async function be(e, t) {
+    async function ve(e, t) {
       var n,
         r,
-        o = Ie(e),
+        o = Te(e),
         a = {
           images: o
             .filter(function (e) {
-              return Ee(e.name) != null;
+              return ke(e.name) != null;
             })
             .map(function (t) {
               return { entry: t, zip: e };
             }),
           scenes: o
             .filter(function (e) {
-              return Le(e.name) === "main.json";
+              return Ee(e.name) === "main.json";
             })
             .map(function (t) {
               return { entry: t, zip: e };
@@ -651,8 +663,8 @@ __d(
             return /\.(arfx|zip)$/i.test(e.name);
           })
           .map(async function (n) {
-            var r = await Te(e, n);
-            return ke(r) ? be(r, t + 1) : { images: [], scenes: [] };
+            var r = await De(e, n);
+            return Ie(r) ? ve(r, t + 1) : { images: [], scenes: [] };
           }),
       );
       return {
@@ -672,41 +684,41 @@ __d(
         ),
       };
     }
-    async function ve(e) {
+    async function Se(e) {
       var t = e.entry,
         n = e.zip;
       try {
-        return JSON.parse(new TextDecoder().decode(await Te(n, t)));
+        return JSON.parse(new TextDecoder().decode(await De(n, t)));
       } catch (e) {
         return null;
       }
     }
-    async function Se(e, t) {
+    async function Re(e, t) {
       var n = await Promise.all(
         e.tiles.map(function (e) {
           var n = e.fileName,
             o = t.find(function (e) {
               var t = e.entry;
-              return Le(t.name) === n;
+              return Ee(t.name) === n;
             });
           if (o == null) throw r("err")("tile " + n + " is missing");
-          return Re(o);
+          return Le(o);
         }),
       );
       return { columns: e.columns, rows: e.rows, tiles: n };
     }
-    async function Re(e) {
+    async function Le(e) {
       var t,
         n = e.entry,
         r = e.zip;
-      return new Blob([await Te(r, n)], {
-        type: (t = Ee(n.name)) != null ? t : "",
+      return new Blob([await De(r, n)], {
+        type: (t = ke(n.name)) != null ? t : "",
       });
     }
-    function Le(e) {
+    function Ee(e) {
       return e.slice(e.lastIndexOf("/") + 1);
     }
-    function Ee(e) {
+    function ke(e) {
       var t,
         n =
           (t = /\.(png|jpe?g|webp)$/i.exec(e)) == null || (t = t[1]) == null
@@ -720,10 +732,10 @@ __d(
             ? "image/webp"
             : null;
     }
-    function ke(e) {
+    function Ie(e) {
       return e.byteLength >= 4 && new DataView(e).getUint32(0, !0) === I;
     }
-    function Ie(e) {
+    function Te(e) {
       for (
         var t = new DataView(e), n = -1, r = e.byteLength - 22, o = r;
         o >= Math.max(0, r - 65535);
@@ -757,7 +769,7 @@ __d(
       }
       return s;
     }
-    async function Te(e, t) {
+    async function De(e, t) {
       var n = new DataView(e),
         o = t.localOffset;
       if (o + 30 > e.byteLength || n.getUint32(o, !0) !== I)
@@ -785,7 +797,7 @@ __d(
         throw r("err")("zip entry " + t.name + ": method " + t.method);
       }
     }
-    async function De(e, t, n, a, i) {
+    async function xe(e, t, n, a, i) {
       i === void 0 && (i = 1);
       var l = { failure: "request_error" },
         s = self.performance.now(),
@@ -859,7 +871,7 @@ __d(
           await new Promise(function (e) {
             self.setTimeout(e, y);
           }),
-          De(e, t, n, a, i + 1)
+          xe(e, t, n, a, i + 1)
         );
       }
       return (
@@ -880,11 +892,11 @@ __d(
         m
       );
     }
-    function xe(e, t) {
+    function $e(e, t) {
       return e != null && typeof e == "object" ? e[t] : void 0;
     }
-    function $e(e, t) {
-      var n = xe(e, t);
+    function Pe(e, t) {
+      var n = $e(e, t);
       return typeof n == "string" && n !== "" ? n : null;
     }
     ((l.getBackgroundImages = V),
@@ -897,8 +909,8 @@ __d(
       (l.subscribeToBackgroundImageReady = Z),
       (l.isBackgroundImageUnusable = te),
       (l.resetBackgroundImagesForTesting = ne),
-      (l.parseBackgroundImageList = ye),
-      (l.extractBackgroundImage = Ce));
+      (l.parseBackgroundImageList = Ce),
+      (l.extractBackgroundImage = be));
   },
   98,
 );

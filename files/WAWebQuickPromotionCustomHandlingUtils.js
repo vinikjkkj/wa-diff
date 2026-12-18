@@ -21,6 +21,7 @@ __d(
     "WAWebDrawerManager",
     "WAWebExecApiCmd",
     "WAWebExternalLink.react",
+    "WAWebInsetPanesGatingUtils",
     "WAWebKeyboardTabUtils",
     "WAWebMAIBAPrimaryRedirectPopupLoadable",
     "WAWebMetaOneEntryPointLogger",
@@ -401,10 +402,13 @@ __d(
                       .BusinessAI,
                     bizAiQrHandoffQpId: n,
                   }),
-                  {
-                    focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-                    transition: "pop-drawer-fast",
-                  },
+                  babelHelpers.extends(
+                    {
+                      focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+                      transition: "pop-drawer-fast",
+                    },
+                    o("WAWebInsetPanesGatingUtils").getNavTabDrawerOptions(),
+                  ),
                 ));
             },
           };

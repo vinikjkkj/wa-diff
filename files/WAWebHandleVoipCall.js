@@ -24,6 +24,7 @@ __d(
     "WAWebVoipCallStateUtils",
     "WAWebVoipCalleeOfferToRingStore",
     "WAWebVoipChunkLoadFailFast",
+    "WAWebVoipCleanupHealth",
     "WAWebVoipColdPathEarlyStart",
     "WAWebVoipDeferredBootLogging",
     "WAWebVoipDeferredBootStaleCalls",
@@ -480,16 +481,27 @@ __d(
         !o("WAWebVoipGatingUtils").isUnsupportedBrowserForWebCalling()
       );
     }
-    async function Y(e, t, n) {
-      if ((J(), H != null)) return { availability: "reload_required", kind: H };
+    function Y(e) {
+      return (
+        o("WAWebVoipCleanupHealth").isCleanupWorkerBlocked() &&
+        e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER &&
+        o("WAWebVoipIncomingOfferRoute").isFreshIncomingOffer(e) &&
+        o("WAWebVoipCallStateUtils").isCallTerminal(
+          o("WAWebVoipLocalCallStateStore").getLocalCallState(),
+        )
+      );
+    }
+    async function J(e, t, n) {
+      if ((Z(), H != null)) return { availability: "reload_required", kind: H };
+      var a = e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER;
       if (
         o(
           "WAWebVoipInitEventEmitter",
-        ).VoipInitEventEmitter.getIsVoipStackUnresponsive()
+        ).VoipInitEventEmitter.getIsVoipStackUnresponsive() ||
+        Y(e)
       )
         return (
-          e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER &&
-            r("WAWebODS").incr("web.call.incoming.held_stack_unresponsive"),
+          a && r("WAWebODS").incr("web.call.incoming.held_stack_unresponsive"),
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
             function () {
               o("WALogger").LOG(
@@ -504,14 +516,13 @@ __d(
           ),
           { availability: "reload_required", kind: "unresponsive" }
         );
-      var a = e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER;
       e.type === o("WAWebVoipSignalingEnums").TYPE.TERMINATE &&
         o("WAWebBackendApi").frontendFireAndForget(
           "finishVoipInitReloadRecovery",
           { callId: e.call_id },
         );
       var i = U(K(e, t), n).then(z, j);
-      if (!a) return te(await i);
+      if (!a) return ne(await i);
       var l = o("WAWebBackendApi")
         .frontendSendAndReceive("startVoipInitReloadRecovery", {
           callId: e.call_id,
@@ -538,7 +549,7 @@ __d(
         );
       try {
         var s = await Promise.race([i, l]);
-        return te(s);
+        return ne(s);
       } finally {
         o("WAWebBackendApi").frontendFireAndForget(
           "finishVoipInitReloadRecovery",
@@ -546,29 +557,29 @@ __d(
         );
       }
     }
-    function J() {
+    function Z() {
       H != null &&
         (H === "artifact" ||
           o("WAWebVoipInitReliabilityGates").isVoipInitUnlatchEnabled()) &&
         o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited() &&
-        ee(null);
+        te(null);
     }
-    function Z() {
+    function ee() {
       G ||
         ((G = !0),
         o("WAWebVoipWasmArtifactRecoveryEvents").onVoipWasmArtifactRecovered(
           function () {
-            H === "artifact" && ee(null);
+            H === "artifact" && te(null);
           },
         ));
     }
-    function ee(e) {
+    function te(e) {
       ((H = e),
         o(
           "WAWebVoipAvailabilityCheckpoints",
         ).reportVoipBackendReloadRequirement(e));
     }
-    function te(e) {
+    function ne(e) {
       e: {
         if (e === "artifact_reload_required") {
           var t = o(
@@ -589,7 +600,7 @@ __d(
                 );
               },
             ),
-            t || (ee("artifact"), Z()),
+            t || (te("artifact"), ee()),
             { availability: "reload_required", kind: "artifact" }
           );
           break e;
@@ -608,7 +619,7 @@ __d(
                 );
               },
             ),
-            ee("stuck"),
+            te("stuck"),
             { availability: "reload_required", kind: "stuck" }
           );
           break e;
@@ -627,7 +638,7 @@ __d(
                 );
               },
             ),
-            ee("chunk"),
+            te("chunk"),
             o("WAWebBackendApi").frontendFireAndForget(
               "markVoipChunkUnavailable",
             ),
@@ -644,7 +655,7 @@ __d(
         );
       }
     }
-    function ne(e) {
+    function re(e) {
       return (
         e === o("WAWebVoipSignalingEnums").TYPE.OFFER ||
         e === o("WAWebVoipSignalingEnums").TYPE.ENC_REKEY ||
@@ -652,7 +663,7 @@ __d(
         e === o("WAWebVoipSignalingEnums").TYPE.REJECT
       );
     }
-    async function re(e, t, n, a, i) {
+    async function oe(e, t, n, a, i) {
       var l = e.call_creator,
         s = e.call_id;
       if (!i)
@@ -693,7 +704,7 @@ __d(
               String(c != null ? c : 0),
             ),
             await r("WAWebVoipSendGroupCallRekeyRetryReceiptJob")(n, e, c))
-          : fe({
+          : ge({
               callCreator: l,
               callId: s,
               from: t,
@@ -712,20 +723,20 @@ __d(
       }
       return "NO_ACK";
     }
-    async function oe(e, t, n, a, i) {
+    async function ae(e, t, n, a, i) {
       var l = e.call_creator,
         s = e.call_id;
       switch (e.type) {
         case o("WAWebVoipSignalingEnums").TYPE.OFFER:
           if (
-            (fe({
+            (ge({
               callCreator: l,
               callId: s,
               from: t,
               stanzaId: n,
               type: e.type,
             }),
-            await ae(e))
+            await ie(e))
           )
             return (
               o("WALogger").LOG(
@@ -747,11 +758,11 @@ __d(
             ).handleVoipIncomingSignalingMessage(e, a, !1);
           return "NO_ACK";
         case o("WAWebVoipSignalingEnums").TYPE.ENC_REKEY:
-          return re(e, t, n, a, i);
+          return oe(e, t, n, a, i);
         case o("WAWebVoipSignalingEnums").TYPE.ACCEPT:
         case o("WAWebVoipSignalingEnums").TYPE.REJECT:
           return (
-            fe({
+            ge({
               callCreator: l,
               callId: s,
               from: t,
@@ -767,13 +778,13 @@ __d(
           throw r("err")("Unexpected receipt-bearing call message");
       }
     }
-    async function ae(e) {
+    async function ie(e) {
       var t = e.call_creator,
         n = e.call_id,
         a = e.group_jid;
       if (o("WAWebVoipGatingUtils").isGuestViewer()) return !1;
       try {
-        return a != null ? await ie(a) : await le(t);
+        return a != null ? await le(a) : await se(t);
       } catch (e) {
         return (
           o("WALogger")
@@ -790,14 +801,14 @@ __d(
         );
       }
     }
-    async function ie(e) {
+    async function le(e) {
       var t = await o("WAWebSchemaChat").getChatTable().get(e.toString(), !1);
       return o("WAWebLimitSharingGatingUtils").isAcp2RestrictedSetting(
         e,
         t == null ? void 0 : t.acp2Setting,
       );
     }
-    async function le(e) {
+    async function se(e) {
       var t = o("WAWebWidFactory").asUserWidOrThrow(e),
         n = o("WAWebLidMigrationUtils").toUserLid(t),
         r =
@@ -813,7 +824,7 @@ __d(
         );
       });
     }
-    async function se(e) {
+    async function ue(e) {
       var t = e.canUseVoipStack,
         n = e.from,
         a = e.message,
@@ -821,8 +832,8 @@ __d(
         l = e.payloadTag,
         s = e.stanzaId,
         u = e.voipNode;
-      return ne(a.type)
-        ? oe(a, n, s, u, t)
+      return re(a.type)
+        ? ae(a, n, s, u, t)
         : a.type === o("WAWebVoipSignalingEnums").TYPE.OFFER_NOTICE
           ? r("WAWebEnvironment").isWindows &&
             !o("WAWebVoipGatingUtils").isWinHybridPlusEnabled()
@@ -839,9 +850,9 @@ __d(
               : await o(
                   "WAWebVoipHandleIncomingSignalingMessage",
                 ).handleVoipIncomingSignalingMessage(a, u, t),
-            ge({ ackString: l, from: n, stanzaId: s }));
+            he({ ackString: l, from: n, stanzaId: s }));
     }
-    async function ue(e) {
+    async function ce(e) {
       var t = o("WAWebPageVisibilityRecency").snapshotPageVisibility();
       w == null || w(e);
       var n = q(e);
@@ -868,12 +879,12 @@ __d(
           ).recordIncomingOfferReceivedWallClock(i.call_id),
           o("WAWebVoipTabStateAtOfferStore").recordTabStateAtOffer(
             i.call_id,
-            de(i, t),
+            me(i, t),
             m,
           ),
           o("WAWebVoipLobbyVisibilityStore").recordIncomingRing(i.call_id, m));
       }
-      (ce(i, d, t), me(i, d, t));
+      (de(i, d, t), pe(i, d, t));
       try {
         (s != null &&
           (a.isLid() &&
@@ -929,7 +940,7 @@ __d(
               }),
             },
           ),
-        pe({
+        _e({
           arrival: t,
           callMessage: {
             from: a,
@@ -943,34 +954,34 @@ __d(
         })
       );
     }
-    function ce(e, t, n) {
+    function de(e, t, n) {
       e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER &&
         t == null &&
         o("WAWebVoipIncomingOfferRoute").isFreshIncomingOffer(e) &&
         o("WAWebVoipTabStateAtOfferStore").recordTabStateAtOfferForCall(
           e.call_id,
-          de(e, n),
+          me(e, n),
         );
     }
-    function de(e, t) {
+    function me(e, t) {
       return e.is_offline === !0 &&
         o("WAWebCallUserJourneyGating").isCallUserJourneyM2Enabled()
         ? "not_connected"
         : t.visibility;
     }
-    function me(e, t, n) {
+    function pe(e, t, n) {
       t == null &&
         e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER &&
         o("WAWebVoipIncomingOfferRoute").isFreshIncomingOffer(e) &&
         !Q(e) &&
         o("WAWebVoipColdPathEarlyStart").startVoipColdPathEarly("incoming", n);
     }
-    async function pe(e) {
+    async function _e(e) {
       var t = e.arrival,
         n = e.callMessage,
         r = e.staleCallStanza;
-      if (r != null) return _e(r, n);
-      var a = Y(n.message, n.payloadTag, t),
+      if (r != null) return fe(r, n);
+      var a = J(n.message, n.payloadTag, t),
         i = await (X(n.message)
           ? o("WAWebVoipIncomingOfferBlockedLog").watchIncomingOfferDecision(
               n.message.call_id,
@@ -989,20 +1000,20 @@ __d(
             n.payloadTag,
           ),
           "NO_ACK")
-        : se(
+        : ue(
             babelHelpers.extends({}, n, { canUseVoipStack: l === "available" }),
           );
     }
-    function _e(e, t) {
+    function fe(e, t) {
       var n = t.from,
         r = t.message,
         a = t.payloadTag,
         i = t.stanzaId,
         l = t.voipNode,
-        s = ne(r.type);
+        s = re(r.type);
       return (
         s &&
-          fe({
+          ge({
             callCreator: r.call_creator,
             callId: r.call_id,
             from: n,
@@ -1010,10 +1021,10 @@ __d(
             type: r.type,
           }),
         o("WAWebVoipDeferredBootStaleCalls").writeStaleCallLog(e, r, l),
-        s ? "NO_ACK" : ge({ ackString: a, from: n, stanzaId: i })
+        s ? "NO_ACK" : he({ ackString: a, from: n, stanzaId: i })
       );
     }
-    function fe(e) {
+    function ge(e) {
       var t = e.callCreator,
         n = e.callId,
         r = e.from,
@@ -1054,7 +1065,7 @@ __d(
         ),
       );
     }
-    function ge(e) {
+    function he(e) {
       var t = e.ackString,
         n = e.from,
         r = e.stanzaId;
@@ -1067,8 +1078,8 @@ __d(
     }
     ((l.parseCallNode = q),
       (l.canUseVoipStackForCallMessage = U),
-      (l.isIncomingOfferInRestrictedChat = ae),
-      (l.handleCall = ue));
+      (l.isIncomingOfferInRestrictedChat = ie),
+      (l.handleCall = ce));
   },
   98,
 );

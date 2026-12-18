@@ -5,6 +5,7 @@ __d(
     "WAWebAdvSignatureApi",
     "WAWebBackendJobs.flow",
     "WAWebDecryptsOutsideInboundMsgRows",
+    "WAWebDuplicateOriginalRegistry",
     "WAWebGetMessageCache",
     "WAWebGroupRootKeyProtocolMsgDetection",
     "WAWebHandleMsgError",
@@ -33,8 +34,9 @@ __d(
         R = t.paymentInfo,
         L = t.rcat,
         E = t.reportingTokenInfo,
-        k = o("WAWebMsgProcessingApiUtils").getFrom(v),
-        I = o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(S);
+        k = o("WAWebMsgProcessingApiUtils").getFrom(v);
+      o("WAWebDuplicateOriginalRegistry").noteDuplicateOriginalDecryptStart(v);
+      var I = o("WAWebHandleMsgMetaUtils").shouldValidateGroupRootKeyAppdata(S);
       if (I) {
         if (!f(d))
           return o(
@@ -131,6 +133,14 @@ __d(
                 });
               });
             (p == null || p(),
+              o(
+                "WAWebDuplicateOriginalRegistry",
+              ).noteDuplicateOriginalDecrypted(
+                v,
+                d,
+                e,
+                a == null ? void 0 : a.msgKey,
+              ),
               o("WALogger")
                 .LOG(
                   u ||
@@ -187,8 +197,11 @@ __d(
                 .tags("messaging"));
           } catch (e) {
             if (
+              (o(
+                "WAWebDuplicateOriginalRegistry",
+              ).noteDuplicateOriginalProcessingFailed(v),
               e instanceof
-              o("WAWebHandleMsgError").GroupRootKeyAppdataMismatchError
+                o("WAWebHandleMsgError").GroupRootKeyAppdataMismatchError)
             )
               return (($ = l), 0);
             P.handleError(l, e);

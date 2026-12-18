@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAShiftTimer",
+    "WAWebDuplicateOriginalRegistry",
     "WAWebMessageBatchWriter",
     "WAWebMessageReceiveFlow",
     "WAWebNoop",
@@ -78,7 +79,10 @@ __d(
               return this.$13.addMessages(t, n);
             var r = this.$11;
             if (r != null) return Promise.reject(r.error);
-            (e = this.$1).push.apply(e, t);
+            ((e = this.$1).push.apply(e, t),
+              o("WAWebDuplicateOriginalRegistry").noteDuplicateOriginalStaged(
+                t,
+              ));
             var a =
               t.length === 0 && this.$8.size > 0
                 ? Promise.resolve()

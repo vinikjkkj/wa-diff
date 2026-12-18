@@ -564,6 +564,14 @@ __d(
               .NativeCommerceExperienceType.PRODUCT_BROWSING,
             c,
             m,
+            o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(
+              "destination:product_browsing",
+            ) ||
+              o(
+                "AdsCreativeEnrollmentDefaultOnStoreUtils",
+              ).isCreativeEnrollmentDefaultOnVetoedForSelectedAccount(
+                "destination:product_browsing",
+              ),
           );
     }
     function U(e, t, n, r, a, i) {

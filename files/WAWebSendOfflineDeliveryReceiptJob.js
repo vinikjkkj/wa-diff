@@ -6,6 +6,7 @@ __d(
     "WATimeUtils",
     "WAWebCreateNackFromStanza",
     "WAWebDeliveryReceiptClassUtils",
+    "WAWebDuplicateOriginalRegistry",
     "WAWebHandleMsgSendAck",
     "WAWebHandleMsgTypes",
     "WAWebMessageReceiveFlow",
@@ -47,7 +48,8 @@ __d(
           f = c.msgBotInfo,
           g = c.msgInfo,
           h = c.msgMeta,
-          y = _.isUser() || _.isNewsletter() ? null : d;
+          y = _.isUser() || _.isNewsletter() ? null : d,
+          C = o("WAWebDuplicateOriginalRegistry").classifyDuplicateOriginal(c);
         l
           ? (o("WALogger").LOG(
               e ||
@@ -65,6 +67,7 @@ __d(
               msgBotInfo: f,
               enc: m,
               duplicateLookup: u,
+              duplicateOriginalState: C,
             }),
             r.push({
               externalId: p,
@@ -90,6 +93,7 @@ __d(
               msgBotInfo: f,
               enc: m,
               duplicateLookup: u,
+              duplicateOriginalState: C,
             }),
             o("WAWebHandleMsgSendAck").sendNack(
               p,

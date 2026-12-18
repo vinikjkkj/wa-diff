@@ -48,25 +48,27 @@ __d(
       x,
       $,
       P,
-      N = 15e3,
-      M = 5e3,
-      w = 1e3,
-      A = 2 * w,
-      F = 5e3,
-      O = 3e3,
-      B = 15,
-      W = 1,
-      q = 60,
-      U = 1e3,
-      V = 5 * 6e4,
-      H = 3e4,
-      G = 1e3,
-      z = 0,
-      j = 2,
-      K = 2,
-      Q = 45,
-      X = 0.1;
-    function Y() {
+      N,
+      M,
+      w = 15e3,
+      A = 5e3,
+      F = 1e3,
+      O = 2 * F,
+      B = 5e3,
+      W = 3e3,
+      q = 15,
+      U = 1,
+      V = 60,
+      H = 1e3,
+      G = 5 * 6e4,
+      z = 3e4,
+      j = 1e3,
+      K = 0,
+      Q = 2,
+      X = 2,
+      Y = 45,
+      J = 0.1;
+    function Z() {
       return new (o("WorkerMessagePort").WorkerMessagePort)(
         o("WorkerBundleResource").createDedicatedWebWorker(
           r("WAWebVoipVideoEffectsWorkerResource"),
@@ -74,7 +76,7 @@ __d(
         "WAWebVoipVideoEffectsWorker",
       );
     }
-    function J() {
+    function ee() {
       var e = r("WAWebVoipVideoEffectsAssetsConfig"),
         t = {
           modelUrl: e.model_url,
@@ -85,10 +87,10 @@ __d(
         throw r("err")("missing effects asset urls");
       return t;
     }
-    function Z() {
+    function te() {
       return self.performance.now();
     }
-    function ee() {
+    function ne() {
       var e = o("WAWebVoipVideoEffectsState").getVideoEffectsSnapshot(),
         t = e.blur,
         n = e.image;
@@ -96,7 +98,7 @@ __d(
         ? { kind: "image", id: n }
         : { kind: "blur", strength: t };
     }
-    function te() {
+    function re() {
       var e = o("WAWebVoipVideoEffectsState").getVideoEffectsSnapshot(),
         t = e.blur,
         n = e.image;
@@ -107,53 +109,54 @@ __d(
           )
         : t;
     }
-    function ne(e, t) {
+    function oe(e, t) {
       return e.kind === "blur"
         ? t.kind === "blur" && t.strength === e.strength
         : t.kind === "image" && t.id === e.id;
     }
-    function re() {
+    function ae() {
       return (
         o("WAWebVoipVideoEffectsState").isVideoEffectsRequested() &&
         o("WAWebVoipVideoEffectsAvailability").isVideoEffectsAvailable()
       );
     }
-    var oe = (function () {
+    var ie = (function () {
         function t() {
           ((this.$1 = null),
-            (this.$2 = !1),
+            (this.$2 = null),
             (this.$3 = !1),
             (this.$4 = !1),
             (this.$5 = !1),
             (this.$6 = !1),
             (this.$7 = !1),
-            (this.$8 = -1 / 0),
+            (this.$8 = !1),
             (this.$9 = -1 / 0),
-            (this.$10 = null),
+            (this.$10 = -1 / 0),
             (this.$11 = null),
-            (this.$12 = new Map()),
-            (this.$13 = 0),
+            (this.$12 = null),
+            (this.$13 = new Map()),
             (this.$14 = 0),
             (this.$15 = 0),
             (this.$16 = 0),
-            (this.$17 = null),
-            (this.$18 = 0),
-            (this.$19 = null),
-            (this.$20 = !1),
+            (this.$17 = 0),
+            (this.$18 = null),
+            (this.$19 = 0),
+            (this.$20 = null),
             (this.$21 = !1),
-            (this.$22 = 0),
-            (this.$23 = null),
-            (this.$24 = !1),
+            (this.$22 = !1),
+            (this.$23 = 0),
+            (this.$24 = null),
             (this.$25 = !1),
-            (this.$26 = -1 / 0),
+            (this.$26 = !1),
             (this.$27 = -1 / 0),
-            (this.$28 = !1),
+            (this.$28 = -1 / 0),
             (this.$29 = !1),
-            (this.$30 = null),
-            (this.$31 = new (o(
+            (this.$30 = !1),
+            (this.$31 = null),
+            (this.$32 = new (o(
               "WAWebVoipVideoEffectsFrameStats",
             ).WAWebVoipVideoEffectsFrameStats)()),
-            (this.$32 = new (o(
+            (this.$33 = new (o(
               "WAWebVoipVideoEffectsOverloadDetector",
             ).WAWebVoipVideoEffectsOverloadDetector)()));
         }
@@ -161,58 +164,76 @@ __d(
         return (
           (n.shouldProcess = function () {
             var e = this,
-              t = Z(),
-              n = t - this.$8;
-            ((this.$8 = t),
-              this.$33(n),
-              this.$4 ||
-                ((this.$4 = !0),
-                (this.$3 = re()),
+              t = te(),
+              n = t - this.$9;
+            ((this.$9 = t),
+              this.$34(n),
+              this.$5 ||
+                ((this.$5 = !0),
+                (this.$4 = ae()),
                 o("WAWebVoipVideoEffectsState").subscribeToVideoEffects(
                   function () {
-                    return e.$34();
+                    return e.$35();
                   },
                 ),
                 o("WAWebVoipBackgroundImages").subscribeToBackgroundImageReady(
                   function (t) {
-                    return e.$35(t);
+                    return e.$36(t);
                   },
                 )));
-            var r = this.$5;
+            var r = this.$6;
             return (
-              (this.$5 = !0),
-              (n >= V || (this.$6 && (n > U || this.$7))) && this.$36(),
-              this.$37(),
-              r || this.$38(),
-              this.$3 ? ((this.$9 = t), this.$2 || this.$17 != null) : !1
+              (this.$6 = !0),
+              (n >= G || (this.$7 && (n > H || this.$8))) && this.$37(),
+              this.$38(),
+              r || this.$39(),
+              this.$4 ? ((this.$10 = t), this.$3 || this.$18 != null) : !1
             );
+          }),
+          (n.warmForBackground = function (t) {
+            if (
+              !(
+                !this.$6 ||
+                this.$4 ||
+                !o(
+                  "WAWebVoipVideoEffectsAvailability",
+                ).isVideoEffectsAvailable()
+              )
+            ) {
+              if (((this.$10 = te()), this.$2 != null)) {
+                this.$2.isPending = t;
+                return;
+              }
+              this.$1 == null &&
+                ((this.$2 = { initSent: !1, isPending: t }), this.$40());
+            }
           }),
           (n.process = function (n) {
             var t = this;
-            if (!this.$3) return Promise.resolve(n);
-            if (this.$17 != null && !this.$2)
+            if (!this.$4) return Promise.resolve(n);
+            if (this.$18 != null && !this.$3)
               return (n.close(), Promise.resolve(null));
             var a = this.$1;
-            if (a == null || !this.$2) return Promise.resolve(n);
-            if (this.$29)
-              return ((this.$29 = !1), n.close(), Promise.resolve(null));
-            if (this.$12.size > 0) return (n.close(), Promise.resolve(null));
-            var i = this.$13++,
-              l = Z(),
-              u = this.$27;
+            if (a == null || !this.$3) return Promise.resolve(n);
+            if (this.$30)
+              return ((this.$30 = !1), n.close(), Promise.resolve(null));
+            if (this.$13.size > 0) return (n.close(), Promise.resolve(null));
+            var i = this.$14++,
+              l = te(),
+              u = this.$28;
             return (
-              (this.$29 = this.$28 && this.$39()),
+              (this.$30 = this.$29 && this.$41()),
               new Promise(function (c) {
                 var d = { resolve: c, sentAtMs: l, timeoutId: 0 },
                   m = function (r) {
-                    if (t.$12.get(i) === d) {
-                      if (!r && Z() - l > A) {
+                    if (t.$13.get(i) === d) {
+                      if (!r && te() - l > O) {
                         d.timeoutId = self.setTimeout(function () {
                           return m(!0);
-                        }, w);
+                        }, F);
                         return;
                       }
-                      (t.$12.delete(i),
+                      (t.$13.delete(i),
                         c(null),
                         o("WALogger").WARN(
                           e ||
@@ -220,23 +241,23 @@ __d(
                               "voip: [effects] frame not processed within ",
                               " ms",
                             ])),
-                          w,
+                          F,
                         ),
                         o("WAWebVoipVideoEffectsODS").logVideoEffects(
-                          t.$40(l, u),
+                          t.$42(l, u),
                         ),
-                        t.$41("timeout"));
+                        t.$43("timeout"));
                     }
                   };
                 ((d.timeoutId = self.setTimeout(function () {
                   return m(!1);
-                }, w)),
-                  t.$12.set(i, d));
+                }, F)),
+                  t.$13.set(i, d));
                 try {
                   a.postMessage({ type: "processFrame", id: i, frame: n }, [n]);
                 } catch (e) {
                   (self.clearTimeout(d.timeoutId),
-                    t.$12.delete(i),
+                    t.$13.delete(i),
                     n.close(),
                     c(null),
                     o("WALogger")
@@ -247,31 +268,31 @@ __d(
                           ])),
                       )
                       .catching(r("getErrorSafe")(e)),
-                    t.$42("failed", "stopped_failed_post_error"));
+                    t.$44("failed", "stopped_failed_post_error"));
                 }
               })
             );
           }),
           (n.recordCallEnd = function () {
-            this.$4 && ((this.$6 = !0), this.$43());
+            (this.$45(), this.$5 && ((this.$7 = !0), this.$46()));
           }),
           (n.recordCallStart = function () {
-            this.$7 = this.$6;
+            this.$8 = this.$7;
           }),
-          (n.$33 = function (t) {
-            if (!(t >= U)) {
-              var e = this.$30;
-              this.$30 = e == null || t < e ? t : e + X * (t - e);
+          (n.$34 = function (t) {
+            if (!(t >= H)) {
+              var e = this.$31;
+              this.$31 = e == null || t < e ? t : e + J * (t - e);
             }
           }),
-          (n.$39 = function () {
-            var e = this.$30;
-            return e != null && e < Q;
+          (n.$41 = function () {
+            var e = this.$31;
+            return e != null && e < Y;
           }),
-          (n.$37 = function () {
-            !this.$3 && re() && this.$34();
+          (n.$38 = function () {
+            !this.$4 && ae() && this.$35();
           }),
-          (n.$34 = function () {
+          (n.$35 = function () {
             if (
               o("WAWebVoipVideoEffectsState").isVideoEffectsRequested() &&
               o("WAWebVoipVideoEffectsAvailability").isVideoEffectsRuledOut()
@@ -284,33 +305,33 @@ __d(
               return;
             }
             var e = this.$1,
-              t = this.$19;
-            e != null && t != null && this.$44(e, t);
-            var n = re();
-            n !== this.$3 &&
-              ((this.$3 = n),
-              n ? (this.$9 = Z()) : this.$45(),
-              this.$46(),
-              this.$38());
+              t = this.$20;
+            e != null && t != null && this.$47(e, t);
+            var n = ae();
+            n !== this.$4 &&
+              ((this.$4 = n),
+              n ? (this.$10 = te()) : this.$48(),
+              this.$49(),
+              this.$39());
           }),
-          (n.$47 = function () {
-            return this.$3 && this.$5;
+          (n.$50 = function () {
+            return this.$4 && this.$6;
           }),
-          (n.$38 = function () {
+          (n.$39 = function () {
             var e = this;
-            if ((this.$43(), !this.$47())) {
-              (this.$48(),
+            if ((this.$46(), !this.$50())) {
+              (this.$51(),
                 o("WAWebVoipVideoEffectsState").setVideoEffectsStatus("off"));
               return;
             }
-            if (this.$2) {
+            if ((this.$52(), this.$3)) {
               o("WAWebVoipVideoEffectsState").setVideoEffectsStatus("on");
               return;
             }
-            if (this.$10 == null) {
-              var t = this.$17 != null ? M : N;
-              this.$10 = self.setTimeout(function () {
-                ((e.$10 = null),
+            if (this.$11 == null) {
+              var t = this.$18 != null ? A : w;
+              this.$11 = self.setTimeout(function () {
+                ((e.$11 = null),
                   o("WALogger").WARN(
                     u ||
                       (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -319,35 +340,57 @@ __d(
                       ])),
                     t,
                   ),
-                  e.$42("start_timeout"));
+                  e.$44("start_timeout"));
               }, t);
             }
             (o("WAWebVoipVideoEffectsState").setVideoEffectsStatus("starting"),
-              this.$1 == null && this.$47() && this.$49());
+              this.$1 == null && this.$50() && this.$40());
           }),
-          (n.$49 = function () {
+          (n.$52 = function () {
+            var e = this.$2;
+            this.$2 = null;
+            var t = this.$1;
+            if (!(t == null || (e == null ? void 0 : e.initSent) !== !0))
+              try {
+                this.$53(t);
+              } catch (e) {
+                (o("WALogger")
+                  .WARN(
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: [effects] could not use the warmed worker",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e)),
+                  this.$54());
+              }
+          }),
+          (n.$45 = function () {
+            this.$2 != null && this.$54();
+          }),
+          (n.$40 = function () {
             var e = this;
             o("WAWebVoipVideoEffectsODS").logVideoEffects("worker_start");
             var t;
             try {
-              t = Y();
+              t = Z();
             } catch (e) {
               (o("WALogger")
                 .ERROR(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [effects] could not create the effects worker",
                     ])),
                 )
                 .catching(r("getErrorSafe")(e)),
-                this.$42("start_failed"));
+                this.$44("start_failed"));
               return;
             }
             this.$1 = t;
-            var n = Z();
+            var n = te();
             (o("WALogger").LOG(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [effects] starting the effects worker",
                 ])),
             ),
@@ -356,17 +399,17 @@ __d(
                 if (e.$1 === t) {
                   var a;
                   try {
-                    a = J();
+                    a = ee();
                   } catch (t) {
                     (o("WALogger")
                       .ERROR(
-                        m ||
-                          (m = babelHelpers.taggedTemplateLiteralLoose([
+                        p ||
+                          (p = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [effects] effects assets unavailable",
                           ])),
                       )
                       .catching(r("getErrorSafe")(t)),
-                      e.$42("start_failed"));
+                      e.$44("start_failed"));
                     return;
                   }
                   var i =
@@ -375,9 +418,7 @@ __d(
                     ).getRememberedModelSize()) != null
                       ? n
                       : void 0;
-                  ((e.$25 = i != null),
-                    t.postMessage({ type: "init", assets: a, maxShortSide: i }),
-                    e.$50(t));
+                  ((e.$26 = i != null), e.$55(t, a, i));
                 }
               }),
               t.addMessageListener("initDone", function (r) {
@@ -392,15 +433,15 @@ __d(
                       "WAWebVoipBackgroundSegmentationSize",
                     ).describeModelTime(u, c, i);
                   (o("WALogger").LOG(
-                    p ||
-                      (p = babelHelpers.taggedTemplateLiteralLoose([
+                    _ ||
+                      (_ = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] effects worker ready after ",
                         " ms (init ",
                         " ms, model ",
                         "), gpu=",
                         "",
                       ])),
-                    Math.round(Z() - n),
+                    Math.round(te() - n),
                     Math.round(s),
                     d,
                     l,
@@ -412,18 +453,18 @@ __d(
                     o("WAWebVoipVideoEffectsModelCounters").countFullSizeWarmUp(
                       i,
                     ),
-                    e.$25 &&
+                    e.$26 &&
                       o("WAWebVoipVideoEffectsODS").logVideoEffects(
                         "model_size_remembered",
                       ),
-                    (e.$23 = c != null ? c : null),
-                    (e.$24 = a === !0),
-                    (e.$17 = null),
-                    (e.$18 = 0),
-                    (e.$26 = Z()),
-                    (e.$2 = !0),
-                    e.$48(),
-                    e.$38());
+                    (e.$24 = c != null ? c : null),
+                    (e.$25 = a === !0),
+                    (e.$18 = null),
+                    (e.$19 = 0),
+                    (e.$27 = te()),
+                    (e.$3 = !0),
+                    e.$51(),
+                    e.$39());
                 }
               }),
               t.addMessageListener("initFailed", function (n) {
@@ -433,8 +474,8 @@ __d(
                     i = n.reason,
                     l = n.unsupportedCause;
                   (o("WALogger").WARN(
-                    _ ||
-                      (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    f ||
+                      (f = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] effects worker init failed (",
                         "): ",
                         "",
@@ -475,28 +516,19 @@ __d(
                                       l,
                                   );
                                 })(),
-                      ));
-                  var s = e.$51(i);
-                  if (s == null) {
-                    e.$42("start_error", "stopped_start_error_init_failed");
-                    return;
-                  }
-                  (e.$45(),
-                    e.$52(),
-                    o("WAWebVoipVideoEffectsState").isVideoEffectsRequested()
-                      ? o("WAWebVoipVideoEffectsState").stopVideoEffects(s)
-                      : e.$38());
+                      ),
+                    e.$56(i));
                 }
               }),
               t.addMessageListener("contextLost", function () {
                 e.$1 === t &&
                   (o("WALogger").WARN(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    g ||
+                      (g = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] effects worker lost its WebGL context",
                       ])),
                   ),
-                  e.$53());
+                  e.$57());
               }),
               t.addMessageListener("frameProcessed", function (n) {
                 var r = n.frame,
@@ -508,41 +540,41 @@ __d(
                   r.close();
                   return;
                 }
-                ((e.$14 = 0), e.$54());
-                var u = e.$55(a, r);
+                ((e.$15 = 0), e.$58());
+                var u = e.$59(a, r);
                 if (u != null) {
-                  var c = Z();
+                  var c = te();
                   (o("WAWebVoipBackgroundPickStats").recordBackgroundPickFrame(
                     i,
                   ),
-                    e.$31.recordProcessed(c, {
+                    e.$32.recordProcessed(c, {
                       roundTripMs: c - u,
                       segmented: s,
                       workerMs: l,
                     }));
                 }
-                (e.$46(), s && e.$32.record(l, Z()) && e.$56(t));
+                (e.$49(), s && e.$33.record(l, te()) && e.$60(t));
               }),
               t.addMessageListener("frameFailed", function (n) {
                 var r = n.detail,
                   a = n.id;
                 e.$1 === t &&
-                  (e.$55(a, null),
-                  e.$31.recordFailed(Z()),
-                  e.$46(),
-                  e.$14++,
-                  e.$14 >= B &&
+                  (e.$59(a, null),
+                  e.$32.recordFailed(te()),
+                  e.$49(),
+                  e.$15++,
+                  e.$15 >= q &&
                     (o("WALogger").WARN(
-                      g ||
-                        (g = babelHelpers.taggedTemplateLiteralLoose([
+                      h ||
+                        (h = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [effects] ",
                           " frames failed in a row, last: ",
                           "",
                         ])),
-                      e.$14,
+                      e.$15,
                       r,
                     ),
-                    e.$42("failed", "stopped_failed_frame_errors")));
+                    e.$44("failed", "stopped_failed_frame_errors")));
               }),
               t.addMessageListener("log", function (e) {
                 var t = e.level,
@@ -550,16 +582,6 @@ __d(
                 switch (t) {
                   case "log":
                     o("WALogger").LOG(
-                      h ||
-                        (h = babelHelpers.taggedTemplateLiteralLoose([
-                          "voip: [effects] ",
-                          "",
-                        ])),
-                      n,
-                    );
-                    break;
-                  case "warn":
-                    o("WALogger").WARN(
                       y ||
                         (y = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [effects] ",
@@ -568,10 +590,20 @@ __d(
                       n,
                     );
                     break;
-                  case "error":
-                    o("WALogger").ERROR(
+                  case "warn":
+                    o("WALogger").WARN(
                       C ||
                         (C = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: [effects] ",
+                          "",
+                        ])),
+                      n,
+                    );
+                    break;
+                  case "error":
+                    o("WALogger").ERROR(
+                      b ||
+                        (b = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [effects] ",
                           "",
                         ])),
@@ -584,57 +616,90 @@ __d(
                 e.$1 === t &&
                   (o("WALogger")
                     .ERROR(
-                      b ||
-                        (b = babelHelpers.taggedTemplateLiteralLoose([
+                      v ||
+                        (v = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: [effects] effects worker error",
                         ])),
                     )
                     .catching(r("getErrorSafe")(n)),
-                  e.$57(
+                  e.$61(
                     "stopped_failed_worker_error",
                     "stopped_start_error_worker_error",
                   ));
               }));
           }),
-          (n.$51 = function (t) {
+          (n.$55 = function (t, n, a) {
+            var e;
+            if (((e = this.$2) == null ? void 0 : e.isPending()) === !1) {
+              this.$54();
+              return;
+            }
+            try {
+              (t.postMessage({ type: "init", assets: n, maxShortSide: a }),
+                this.$2 != null ? (this.$2.initSent = !0) : this.$53(t));
+            } catch (e) {
+              (o("WALogger")
+                .WARN(
+                  S ||
+                    (S = babelHelpers.taggedTemplateLiteralLoose([
+                      "voip: [effects] could not initialize the worker",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e)),
+                this.$44("start_error", "stopped_start_error_worker_error"));
+            }
+          }),
+          (n.$56 = function (t) {
+            var e = this.$2 == null ? this.$62(t) : null;
+            if (e == null) {
+              this.$44("start_error", "stopped_start_error_init_failed");
+              return;
+            }
+            (this.$48(),
+              this.$54(),
+              o("WAWebVoipVideoEffectsState").isVideoEffectsRequested()
+                ? o("WAWebVoipVideoEffectsState").stopVideoEffects(e)
+                : this.$39());
+          }),
+          (n.$62 = function (t) {
             return t === "too_slow"
               ? (o(
                   "WAWebVoipVideoEffectsAvailability",
                 ).markVideoEffectsTooSlow(),
                 "too_slow")
               : (t !== "unsupported" && t !== "software_gpu") ||
-                  (this.$18++, this.$18 < j)
+                  (this.$19++, this.$19 < Q)
                 ? null
                 : (o("WALogger").WARN(
-                    v ||
-                      (v = babelHelpers.taggedTemplateLiteralLoose([
+                    R ||
+                      (R = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] the worker refused this computer ",
                         " times with no start that worked in between: effects ruled out for this page",
                       ])),
-                    this.$18,
+                    this.$19,
                   ),
                   o(
                     "WAWebVoipVideoEffectsAvailability",
                   ).markVideoEffectsUnableToStart(),
                   "start_failed");
           }),
-          (n.$44 = function (t, n) {
-            if (!ne(n, ee())) {
-              this.$50(t);
+          (n.$47 = function (t, n) {
+            if (!oe(n, ne())) {
+              this.$53(t);
               return;
             }
-            !this.$21 && !this.$20 && te() !== this.$22 && this.$58(t);
+            !this.$22 && !this.$21 && re() !== this.$23 && this.$63(t);
           }),
-          (n.$50 = function (t) {
-            var e = ee(),
-              n = this.$19 == null;
-            ((this.$19 = e),
-              (this.$21 = !1),
-              (e.kind === "blur" || n) && this.$58(t),
-              e.kind === "image" && this.$59(t, e));
+          (n.$53 = function (t) {
+            var e = ne(),
+              n = this.$20 == null;
+            ((this.$20 = e),
+              (this.$22 = !1),
+              (e.kind === "blur" || n) && this.$63(t),
+              e.kind === "image" && this.$64(t, e));
           }),
-          (n.$58 = function (t) {
-            var e = te(),
+          (n.$63 = function (t) {
+            var e = re(),
               n = {
                 kind: "blur",
                 level: o("WAWebVoipBackgroundBlurStrength").getNearestBlurLevel(
@@ -643,15 +708,15 @@ __d(
                 strength: e,
               };
             (t.postMessage({ type: "setEffect", effect: n }),
-              (this.$27 = Z()),
-              (this.$22 = e));
+              (this.$28 = te()),
+              (this.$23 = e));
           }),
-          (n.$59 = async function (t, n) {
+          (n.$64 = async function (t, n) {
             var e = this,
               a = function () {
-                return e.$1 === t && e.$19 === n;
+                return e.$1 === t && e.$20 === n;
               };
-            this.$20 = !0;
+            this.$21 = !0;
             var i,
               l,
               s = "image_load_failed";
@@ -660,16 +725,16 @@ __d(
                 n.id,
               )),
                 (s = "decode_failed"),
-                (l = a() ? await le(i) : []));
+                (l = a() ? await ue(i) : []));
             } catch (e) {
               if (!a()) return;
               (o("WAWebVoipBackgroundPickStats").failBackgroundPick(n.id, s),
-                (this.$20 = !1),
+                (this.$21 = !1),
                 o("WAWebVoipBackgroundImages").isBackgroundImageUnusable(n.id)
                   ? (o("WALogger")
                       .WARN(
-                        S ||
-                          (S = babelHelpers.taggedTemplateLiteralLoose([
+                        L ||
+                          (L = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [effects] background ",
                             " can't be shown, blurring instead",
                           ])),
@@ -681,15 +746,15 @@ __d(
                     ).blurInsteadOfBackgroundImage())
                   : (o("WALogger")
                       .WARN(
-                        R ||
-                          (R = babelHelpers.taggedTemplateLiteralLoose([
+                        E ||
+                          (E = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: [effects] background ",
                             " didn't load, blurring until it does",
                           ])),
                         n.id,
                       )
                       .catching(r("getErrorSafe")(e)),
-                    this.$58(t)));
+                    this.$63(t)));
               return;
             }
             var u = function () {
@@ -699,9 +764,9 @@ __d(
               u();
               return;
             }
-            this.$20 = !1;
+            this.$21 = !1;
             var c = {
-              blur: z,
+              blur: K,
               columns: i.columns,
               kind: "image",
               pickSequence: o(
@@ -720,8 +785,8 @@ __d(
                 u(),
                 o("WALogger")
                   .ERROR(
-                    L ||
-                      (L = babelHelpers.taggedTemplateLiteralLoose([
+                    k ||
+                      (k = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] could not send background ",
                         " to the worker",
                       ])),
@@ -730,47 +795,47 @@ __d(
                   .catching(r("getErrorSafe")(e)));
               return;
             }
-            ((this.$27 = Z()),
-              (this.$21 = !0),
+            ((this.$28 = te()),
+              (this.$22 = !0),
               o("WALogger").LOG(
-                E ||
-                  (E = babelHelpers.taggedTemplateLiteralLoose([
+                I ||
+                  (I = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [effects] showing background ",
                     "",
                   ])),
                 n.id,
               ));
           }),
-          (n.$35 = function (t) {
+          (n.$36 = function (t) {
             var e = this.$1,
-              n = this.$19;
+              n = this.$20;
             e != null &&
               (n == null ? void 0 : n.kind) === "image" &&
               n.id === t &&
-              !this.$20 &&
               !this.$21 &&
-              this.$59(e, n);
+              !this.$22 &&
+              this.$64(e, n);
           }),
-          (n.$55 = function (t, n) {
-            var e = this.$12.get(t);
+          (n.$59 = function (t, n) {
+            var e = this.$13.get(t);
             return e == null
               ? (n == null || n.close(), null)
-              : (this.$12.delete(t),
+              : (this.$13.delete(t),
                 self.clearTimeout(e.timeoutId),
                 e.resolve(n),
                 e.sentAtMs);
           }),
-          (n.$46 = function () {
-            !this.$3 && this.$12.size === 0 && this.$60(this.$31.take());
+          (n.$49 = function () {
+            !this.$4 && this.$13.size === 0 && this.$65(this.$32.take());
           }),
-          (n.$60 = function (t) {
+          (n.$65 = function (t) {
             if (t != null) {
               var e = function (t) {
                 return t.toFixed(1);
               };
               o("WALogger").LOG(
-                k ||
-                  (k = babelHelpers.taggedTemplateLiteralLoose([
+                T ||
+                  (T = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [effects] ",
                     " frames in ",
                     " s, ",
@@ -794,31 +859,31 @@ __d(
               );
             }
           }),
-          (n.$57 = function (t, n) {
-            this.$2 ? this.$42("failed", t) : this.$42("start_error", n);
+          (n.$61 = function (t, n) {
+            this.$3 ? this.$44("failed", t) : this.$44("start_error", n);
           }),
-          (n.$56 = function (t) {
-            var e = this.$23,
+          (n.$60 = function (t) {
+            var e = this.$24,
               n =
-                this.$24 && e != null
+                this.$25 && e != null
                   ? o(
                       "WAWebVoipBackgroundSegmentationSize",
                     ).getNextSmallerSegmentationSize(e)
                   : null;
             if (n != null) {
-              ((this.$23 = n), this.$32.reset());
+              ((this.$24 = n), this.$33.reset());
               try {
                 t.postMessage({ type: "setModelSize", shortSide: n });
               } catch (t) {
                 (o("WALogger")
                   .ERROR(
-                    I ||
-                      (I = babelHelpers.taggedTemplateLiteralLoose([
+                    D ||
+                      (D = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: [effects] could not step model size down",
                       ])),
                   )
                   .catching(r("getErrorSafe")(t)),
-                  this.$42(
+                  this.$44(
                     "overloaded",
                     o(
                       "WAWebVoipVideoEffectsModelCounters",
@@ -826,10 +891,10 @@ __d(
                   ));
                 return;
               }
-              ((this.$27 = Z()),
+              ((this.$28 = te()),
                 o("WALogger").WARN(
-                  T ||
-                    (T = babelHelpers.taggedTemplateLiteralLoose([
+                  x ||
+                    (x = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [effects] stepping model size down to ",
                       " px after overload",
                     ])),
@@ -841,33 +906,33 @@ __d(
                 o("WAWebVoipVideoEffectsModelSizeMemory").rememberModelSize(n));
               return;
             }
-            if (!this.$28) {
-              this.$61();
+            if (!this.$29) {
+              this.$66();
               return;
             }
             (o("WALogger").WARN(
-              D ||
-                (D = babelHelpers.taggedTemplateLiteralLoose([
+              $ ||
+                ($ = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [effects] the effects worker can't keep up with the camera",
                 ])),
             ),
-              this.$42(
+              this.$44(
                 "overloaded",
                 o(
                   "WAWebVoipVideoEffectsModelCounters",
                 ).getOverloadedModelSizeDetail(e),
               ));
           }),
-          (n.$61 = function () {
-            ((this.$28 = !0),
-              this.$32.reset(
-                K *
+          (n.$66 = function () {
+            ((this.$29 = !0),
+              this.$33.reset(
+                X *
                   o("WAWebVoipVideoEffectsOverloadDetector")
                     .OVERLOAD_PROCESS_MS,
               ),
               o("WALogger").WARN(
-                x ||
-                  (x = babelHelpers.taggedTemplateLiteralLoose([
+                P ||
+                  (P = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [effects] processing every other camera frame after overload at the smallest model size",
                   ])),
               ),
@@ -875,87 +940,87 @@ __d(
                 "frame_rate_reduced",
               ));
           }),
-          (n.$40 = function (t, n) {
+          (n.$42 = function (t, n) {
             return document.visibilityState === "hidden"
               ? "frame_timeout_hidden"
-              : t - this.$26 <= F
+              : t - this.$27 <= B
                 ? "frame_timeout_after_start"
-                : t - n <= O
+                : t - n <= W
                   ? "frame_timeout_after_change"
                   : "frame_timeout_steady";
           }),
-          (n.$53 = function () {
-            this.$2
-              ? this.$41("context_lost")
-              : this.$42("start_error", "stopped_start_error_context_lost");
+          (n.$57 = function () {
+            this.$3
+              ? this.$43("context_lost")
+              : this.$44("start_error", "stopped_start_error_context_lost");
           }),
-          (n.$54 = function () {
-            this.$15 !== 0 &&
-              (this.$16++, this.$16 >= q && ((this.$15 = 0), (this.$16 = 0)));
+          (n.$58 = function () {
+            this.$16 !== 0 &&
+              (this.$17++, this.$17 >= V && ((this.$16 = 0), (this.$17 = 0)));
           }),
-          (n.$45 = function () {
-            ((this.$17 = null), (this.$15 = 0), (this.$16 = 0));
+          (n.$48 = function () {
+            ((this.$18 = null), (this.$16 = 0), (this.$17 = 0));
           }),
-          (n.$41 = function (t) {
-            if (this.$2 && this.$47() && this.$15 < W) {
-              (this.$15++,
-                (this.$16 = 0),
+          (n.$43 = function (t) {
+            if (this.$3 && this.$50() && this.$16 < U) {
+              (this.$16++,
+                (this.$17 = 0),
                 o("WAWebVoipVideoEffectsODS").logVideoEffects(
                   t === "context_lost"
                     ? "worker_recovery_context_lost"
                     : "worker_recovery_timeout",
                 ),
                 o("WALogger").WARN(
-                  $ ||
-                    ($ = babelHelpers.taggedTemplateLiteralLoose([
+                  N ||
+                    (N = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [effects] restarting effects worker after ",
                       "",
                     ])),
                   t,
                 ),
-                this.$52(),
-                (this.$17 = t),
-                t === "timeout" && (this.$8 = Z()),
-                this.$38());
+                this.$54(),
+                (this.$18 = t),
+                t === "timeout" && (this.$9 = te()),
+                this.$39());
               return;
             }
-            this.$42("failed", ie(t));
+            this.$44("failed", se(t));
           }),
-          (n.$42 = function (t, n) {
-            var e = this.$47(),
-              r = this.$17;
-            (this.$45(),
-              this.$52(),
+          (n.$44 = function (t, n) {
+            var e = this.$50(),
+              r = this.$18;
+            (this.$48(),
+              this.$54(),
               e
                 ? r != null && t !== "too_slow" && t !== "start_failed"
                   ? o("WAWebVoipVideoEffectsState").stopVideoEffects("failed", {
-                      detail: ie(r),
+                      detail: se(r),
                     })
                   : o("WAWebVoipVideoEffectsState").stopVideoEffects(t, {
                       detail: n,
                     })
-                : this.$38());
+                : this.$39());
           }),
-          (n.$52 = function () {
-            this.$60(this.$31.take());
+          (n.$54 = function () {
+            ((this.$2 = null), this.$65(this.$32.take()));
             var e = this.$1;
             ((this.$1 = null),
-              (this.$2 = !1),
-              (this.$23 = null),
-              (this.$24 = !1),
+              (this.$3 = !1),
+              (this.$24 = null),
               (this.$25 = !1),
-              (this.$26 = -1 / 0),
+              (this.$26 = !1),
               (this.$27 = -1 / 0),
-              (this.$28 = !1),
+              (this.$28 = -1 / 0),
               (this.$29 = !1),
-              (this.$19 = null),
-              (this.$20 = !1),
+              (this.$30 = !1),
+              (this.$20 = null),
               (this.$21 = !1),
-              (this.$14 = 0),
-              this.$32.reset(),
-              this.$48());
-            var t = Array.from(this.$12.values());
-            (this.$12.clear(),
+              (this.$22 = !1),
+              (this.$15 = 0),
+              this.$33.reset(),
+              this.$51());
+            var t = Array.from(this.$13.values());
+            (this.$13.clear(),
               t.forEach(function (e) {
                 var t = e.resolve,
                   n = e.timeoutId;
@@ -963,68 +1028,74 @@ __d(
               }),
               e == null || e.close());
           }),
-          (n.$43 = function () {
+          (n.$46 = function () {
             var e = this,
               t =
                 this.$1 != null ||
-                this.$5 ||
+                this.$6 ||
                 o(
                   "WAWebVoipVideoEffectsState",
                 ).hasVideoEffectsChoiceToRestore();
-            t && this.$11 == null
-              ? (this.$11 = self.setInterval(function () {
-                  return e.$62();
-                }, G))
+            t && this.$12 == null
+              ? (this.$12 = self.setInterval(function () {
+                  return e.$67();
+                }, j))
               : !t &&
-                this.$11 != null &&
-                (self.clearInterval(this.$11), (this.$11 = null));
+                this.$12 != null &&
+                (self.clearInterval(this.$12), (this.$12 = null));
           }),
-          (n.$62 = function () {
-            var e = Z();
-            (this.$60(this.$31.takeIfDue(e)),
-              this.$5 &&
-                this.$12.size === 0 &&
-                e - this.$8 > U &&
-                ((this.$5 = !1), this.$60(this.$31.take()), this.$38()),
-              !this.$5 && (this.$6 || e - this.$8 >= V) && this.$36(),
-              this.$1 != null &&
-                !this.$47() &&
+          (n.$67 = function () {
+            var e = te();
+            (this.$65(this.$32.takeIfDue(e)),
+              this.$6 &&
+                this.$13.size === 0 &&
                 e - this.$9 > H &&
+                ((this.$6 = !1), this.$65(this.$32.take()), this.$39()),
+              !this.$6 && (this.$7 || e - this.$9 >= G) && this.$37(),
+              this.$1 != null &&
+                !this.$50() &&
+                this.$68(e) &&
                 (o("WALogger").LOG(
-                  P ||
-                    (P = babelHelpers.taggedTemplateLiteralLoose([
+                  M ||
+                    (M = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [effects] stopping the idle effects worker",
                     ])),
                 ),
                 o("WAWebVoipVideoEffectsODS").logVideoEffects(
                   "worker_idle_stop",
                 ),
-                this.$45(),
-                this.$52(),
-                this.$38()),
-              this.$43());
+                this.$48(),
+                this.$54(),
+                this.$39()),
+              this.$46());
           }),
-          (n.$36 = function () {
-            ((this.$6 = !1),
-              (this.$7 = !1),
+          (n.$68 = function (t) {
+            return (
+              (this.$2 != null && (!this.$6 || !this.$2.isPending())) ||
+              t - this.$10 > z
+            );
+          }),
+          (n.$37 = function () {
+            ((this.$7 = !1),
+              (this.$8 = !1),
               o(
                 "WAWebVoipVideoEffectsState",
               ).restoreRememberedVideoEffectsChoice());
           }),
-          (n.$48 = function () {
-            this.$10 != null &&
-              (self.clearTimeout(this.$10), (this.$10 = null));
+          (n.$51 = function () {
+            this.$11 != null &&
+              (self.clearTimeout(this.$11), (this.$11 = null));
           }),
           t
         );
       })(),
-      ae = new oe();
-    function ie(e) {
+      le = new ie();
+    function se(e) {
       return e === "context_lost"
         ? "stopped_failed_context_lost"
         : "stopped_failed_timeout";
     }
-    async function le(e) {
+    async function ue(e) {
       var t = await Promise.allSettled(
           e.tiles.map(function (e) {
             return createImageBitmap(e);
@@ -1040,7 +1111,7 @@ __d(
         }
       return n;
     }
-    ((l.WAWebVoipVideoEffectsProcessor = oe), (l.videoEffectsProcessor = ae));
+    ((l.WAWebVoipVideoEffectsProcessor = ie), (l.videoEffectsProcessor = le));
   },
   98,
 );

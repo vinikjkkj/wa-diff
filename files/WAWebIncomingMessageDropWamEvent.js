@@ -6,6 +6,7 @@ __d(
     "WAWebWamEnumAgentEngagementEnumType",
     "WAWebWamEnumBotType",
     "WAWebWamEnumDuplicateLookupResultType",
+    "WAWebWamEnumDuplicateOriginalStateType",
     "WAWebWamEnumE2eCiphertextType",
     "WAWebWamEnumE2eDestination",
     "WAWebWamEnumE2eDeviceType",
@@ -40,6 +41,11 @@ __d(
                 33,
                 o("WAWebWamEnumDuplicateLookupResultType")
                   .DUPLICATE_LOOKUP_RESULT_TYPE,
+              ],
+              duplicateOriginalState: [
+                36,
+                o("WAWebWamEnumDuplicateOriginalStateType")
+                  .DUPLICATE_ORIGINAL_STATE_TYPE,
               ],
               e2eCiphertextType: [
                 1,

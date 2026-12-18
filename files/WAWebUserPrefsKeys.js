@@ -86,6 +86,7 @@ __d(
         "InboundMsgQueueMayHaveRows",
         "InboundMsgQueueSignalStateHeld",
         "IntegrityGroupHashSalt",
+        "ChatlistBannerCooldown",
       ]),
       u = Object.freeze(
         babelHelpers.extends(
@@ -459,6 +460,8 @@ __d(
         LAST_RCOD_REQUEST: "WALastRcodRequest",
         GROUP_ENCRYPTION_DATA_FAILED_DELETIONS:
           "WAGroupEncryptionDataFailedDeletions",
+        BROADCAST_SENDER_KEY_RETRIED_DEVICES:
+          "WABroadcastSenderKeyRetriedDevices",
       }),
       _ = Object.freeze({
         USER_PRIVACY_SETTINGS: "user-privacy-settings",

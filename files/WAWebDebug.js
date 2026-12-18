@@ -292,7 +292,6 @@ __d(
     }
     R.doc = "Create a broadcast list with a list of participants";
     async function L(e, t) {
-      r("vulture")("7A649xOgswkEcC6dGaRUgWXufCs=");
       var n = await o("WAWebSchemaDeviceList").getDeviceListTable().get(e);
       if (n == null)
         return (
@@ -306,14 +305,14 @@ __d(
           ),
           !1
         );
-      var a = new Set([
+      var r = new Set([
         "timestamp",
         "expectedTs",
         "expectedTsLastDeviceJobTs",
         "expectedTsUpdateTs",
       ]);
-      for (var i of Object.keys(t))
-        if (!a.has(i))
+      for (var a of Object.keys(t))
+        if (!r.has(a))
           return (
             o("WALogger").WARN(
               m ||
@@ -321,7 +320,7 @@ __d(
                   "debug: setDeviceListEntry: unsupported key: ",
                   "",
                 ])),
-              i,
+              a,
             ),
             !1
           );
@@ -330,7 +329,6 @@ __d(
         .merge(e, t)
         .then(function () {
           return (
-            r("vulture")("0FZFFFqFCMYzJLRrA5dkYzKJeQ8="),
             o("WALogger").LOG(
               p ||
                 (p = babelHelpers.taggedTemplateLiteralLoose([

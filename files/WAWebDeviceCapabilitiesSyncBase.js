@@ -122,7 +122,7 @@ __d(
                       r.push(
                         o(
                           "WAWebNewsletterChatsMigrationForwarder",
-                        ).forwardPrimaryNewsletterChatsMigration(a),
+                        ).forwardPrimaryNewsletterChatsMigration(a, t),
                       ),
                       n++);
                     var p = (s = u.aiThread) == null ? void 0 : s.supportLevel;
