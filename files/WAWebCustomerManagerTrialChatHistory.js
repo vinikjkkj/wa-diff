@@ -1,9 +1,16 @@
 __d(
   "WAWebCustomerManagerTrialChatHistory",
-  ["JSResourceForInteraction", "WALogger", "WAWebBotGating", "getErrorSafe"],
+  [
+    "JSResourceForInteraction",
+    "WALogger",
+    "WAWebBotGating",
+    "WAWebGraphQLServerError",
+    "getErrorSafe",
+  ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s() {
+    var e,
+      s = 4636004;
+    function u() {
       var e = null,
         t = function (n) {
           var t;
@@ -31,14 +38,14 @@ __d(
                           : n.state) === "TRIAL_AVAILABLE" &&
                         o("WAWebBotGating").getMasterBotNoticeId() != null;
                     i && e == null
-                      ? (t(u()), a())
+                      ? (t(c()), a())
                       : !i && e != null && (t(null), a());
                   };
                   ((n = r.subscribeToCustomerManagerAccessState(l)), l());
                 }
               })
               .catch(function (e) {
-                i && (t(u(Promise.resolve(d(e)))), a());
+                i && (t(c(Promise.resolve(p(e)))), a());
               }),
             function () {
               ((i = !1), n == null || n(), t(null));
@@ -47,9 +54,9 @@ __d(
         },
       };
     }
-    function u(e) {
+    function c(e) {
       var t = new AbortController(),
-        n = e != null ? e : c(t.signal);
+        n = e != null ? e : d(t.signal);
       return {
         abort: function () {
           return t.abort();
@@ -59,11 +66,11 @@ __d(
             var e = n;
             return ((n = null), e);
           }
-          return (t.abort(), (t = new AbortController()), c(t.signal));
+          return (t.abort(), (t = new AbortController()), d(t.signal));
         },
       };
     }
-    async function c(e) {
+    async function d(e) {
       try {
         var t = await r("JSResourceForInteraction")(
           "WAWebBizAiChatHistoryStatusReader",
@@ -72,10 +79,22 @@ __d(
           .load();
         return await t(e);
       } catch (e) {
-        return d(e);
+        return m(e) ? "query_error" : p(e);
       }
     }
-    function d(t) {
+    function m(e) {
+      if (!(e instanceof o("WAWebGraphQLServerError").GraphQLServerError))
+        return !1;
+      var t = e.source.errors;
+      return (
+        t.length > 0 &&
+        t.every(function (e) {
+          var t = e.code;
+          return t === s;
+        })
+      );
+    }
+    function p(t) {
       return (
         o("WALogger")
           .ERROR(
@@ -89,7 +108,7 @@ __d(
         "query_error"
       );
     }
-    l.createCustomerManagerTrialChatHistory = s;
+    l.createCustomerManagerTrialChatHistory = u;
   },
   98,
 );

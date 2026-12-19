@@ -98,6 +98,7 @@ __d(
     "WAWebOfflineResumeUtils",
     "WAWebOfflineSyncQplSession",
     "WAWebPageLoadLogging",
+    "WAWebPairingAvailabilityCount",
     "WAWebPassiveModeManager",
     "WAWebPrefetchMetaOnePromoEligibility",
     "WAWebPrimaryFeatures",
@@ -115,6 +116,7 @@ __d(
     "WAWebStartPersistedJobs",
     "WAWebStartWorkerWamReplay",
     "WAWebStoreSpecialAbProps",
+    "WAWebStreamModel",
     "WAWebSubscriptions",
     "WAWebSyncBootstrap",
     "WAWebSyncContactsJob",
@@ -251,7 +253,7 @@ __d(
                     "[StartBackend]: start initial setup",
                   ])),
               ),
-                await X(),
+                await Y(),
                 o("WALogger").LOG(
                   u ||
                     (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -324,7 +326,7 @@ __d(
         );
         return;
       }
-      var t = o("WAWebCompanionRegUtils").takePairingForPushCount();
+      var t = V();
       if (
         (o("WAWebBackendWorkerInitState").startWorkerInitDataTimeout(),
         o("WALogger").LOG(
@@ -386,11 +388,11 @@ __d(
         ).BackendEventBus.triggerStorageInitializationError(e);
       }
       (o("WAWebInitWaitForEvents").initOfflineResumeWaitForEvents(),
-        Z(),
+        ee(),
         o(
           "WAWebWamOfflineResumeReporter",
         ).OfflineResumeReporter.setLastPushCompleteTimestamp());
-      var y = ne();
+      var y = re();
       (o("WAWebPrimaryFeatures").loadPrimaryFeatures(),
         o("WAWebPrimaryVersion")
           .maybeBackfillStoredPrimaryCurrentVersion()
@@ -417,9 +419,9 @@ __d(
               ])),
           ),
           o("WAWebWaitForInitialChatsSynced").initWaitForInitialChatsSynced()),
-        await re(y),
-        await ie(),
-        K(),
+        await oe(y),
+        await le(),
+        Q(),
         o("WAWebABPropsWamGlobals").setAbPropDependingGlobalWamAttributes(),
         o("WAWebBootstrapOrgsWhenEnabled").bootstrapOrgsWhenEnabled(),
         o(
@@ -496,11 +498,11 @@ __d(
           o("WAWebOfflineResumeUtils").loadMainScreen({}));
       } else
         (await o("WAComms").startHandlingRequests(),
-          self.setTimeout(V, w),
+          self.setTimeout(H, w),
           await o(
             "WAWebDbEncryptionKey",
           ).DbEncKeyStore.waitForFinalDbMsgEncKey());
-      (G() && o("WAWebLazyPersistedQueue").schedulePersistedQueuesPreload(),
+      (z() && o("WAWebLazyPersistedQueue").schedulePersistedQueuesPreload(),
         o(
           "WAWebLid1x1MigrationManager",
         ).ThreadMigrationManager.addDependentMigrationTask(
@@ -567,7 +569,7 @@ __d(
           {},
         ),
         o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ||
-          (await Q(),
+          (await X(),
           o("WAWebCustomerManagerGating").customerManagerEnabled() &&
             o("WAWebBackendApi").frontendFireAndForget(
               "startServerLeadStageRepull",
@@ -575,7 +577,7 @@ __d(
             )),
         await o("WAWebBackendApi").frontendSendAndReceive("initializePME", {}),
         o("WAWebSubscriptions").runSubscriptionsManager(),
-        H(),
+        G(),
         o(
           "WAWebPrefetchMetaOnePromoEligibility",
         ).prefetchMetaOnePromoEligibility(),
@@ -595,6 +597,16 @@ __d(
         o("WAComms").startHandlingRequests());
     }
     function V() {
+      var e = o("WAWebCompanionRegUtils").takePairingForPushCount();
+      return (
+        e &&
+          o("WAWebPairingAvailabilityCount").countAvailabilityAfterPairing(
+            o("WAWebStreamModel").Stream.available,
+          ),
+        e
+      );
+    }
+    function H() {
       if (
         !(
           o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd ||
@@ -626,7 +638,7 @@ __d(
           .sendLogs("offline-delivery-end-fallback-timer");
       }
     }
-    async function H() {
+    async function G() {
       if (o("WAWebMobilePlatforms").isSMB())
         try {
           var e = await r("JSResourceForInteraction")(
@@ -648,28 +660,28 @@ __d(
             .sendLogs("subscription-entry-points-prefetch-failed");
         }
     }
-    function G() {
+    function z() {
       var e = o("WAWebUserPrefsHistorySync").getHistorySyncStatus(),
         t =
           (e == null ? void 0 : e.fullCompleted) === !0 ||
           (e == null ? void 0 : e.recentCompleted) === !0;
       return o("WAWebUserPrefsAppStateSync").getAllCriticalDataSynced() && t;
     }
-    async function z(e) {
+    async function j(e) {
       (e === void 0 && (e = { passive: !1, pull: !0 }),
         o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
           comms_hidden_at_start: document.hidden,
         }));
       var t = o("WAWebDocumentHiddenTimer").startDocumentHiddenTimer();
       try {
-        await j(e);
+        await K(e);
       } finally {
         o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
           comms_hidden_ms: t(),
         });
       }
     }
-    async function j(e) {
+    async function K(e) {
       o("WAWebPageLoadLogging").startPageLoadQplMeasure("startWebComms");
       var t = o("WAWebCommsConfig").getCommsConfig(e);
       (o("WAWebPageLoadLogging").startPageLoadQplMeasure("waitForMain"),
@@ -721,7 +733,7 @@ __d(
           o("WAWebPageLoadLogging").endPageLoadQplMeasure("waitForConnection")),
         o("WAWebPageLoadLogging").endPageLoadQplMeasure("startWebComms"));
     }
-    function K() {
+    function Q() {
       var e,
         t =
           (e = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) == null
@@ -734,7 +746,7 @@ __d(
           ),
         });
     }
-    async function Q() {
+    async function X() {
       var e;
       ((e = o("WAWebBackendApi")).frontendFireAndForget(
         "applyContactBusinessProps",
@@ -765,7 +777,7 @@ __d(
         e.frontendFireAndForget("checkOrphanAssignments", {}),
         e.frontendFireAndForget("restoreChatAssignments", {}));
     }
-    async function X() {
+    async function Y() {
       if (
         (o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
         o("WAWebUserPrefsNotifications").migrateNotificationClickedOnce(),
@@ -816,7 +828,7 @@ __d(
         ).startNewsletterAdminProfileHydrationWhenEnabled());
       var e = Promise.resolve();
       (o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
-        ? (e = ee()
+        ? (e = te()
             .then(function () {
               (o("WAWebBackendApi").frontendFireAndForget(
                 "clearStatusForRemovedContact",
@@ -845,7 +857,7 @@ __d(
             "clearStatusForRemovedContact",
             { isStartupSync: !0 },
           ),
-        o("WAWebUserPrefsAppStateSync").getAllCriticalDataSynced() && e.then(Y),
+        o("WAWebUserPrefsAppStateSync").getAllCriticalDataSynced() && e.then(J),
         o("WAWebTasksDefinitions").registerTasks(),
         o("WAWebSignalSessionCleanupJob").cleanupCorruptedSignalSessions(),
         o(
@@ -916,7 +928,7 @@ __d(
         ),
         o("WAWebGetReachoutTimelockJob").fetchReachoutTimelock());
     }
-    function Y() {
+    function J() {
       return M.load()
         .then(async function (e) {
           var t = e.bootstrapNewsletterBackend;
@@ -934,9 +946,9 @@ __d(
             .sendLogs("newsletter-bootstrap-retry-failed");
         });
     }
-    var J = null;
-    function Z() {
-      ((J = null),
+    var Z = null;
+    function ee() {
+      ((Z = null),
         r("justknobx")._("9033") &&
           r("WAWebEventsWaitForBbEvent")(
             o("WAWebBackendEventBus").BackendEventBus,
@@ -947,7 +959,7 @@ __d(
                 o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled() &&
                 !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled()
               )
-                return te();
+                return ne();
             })
             .catch(function (e) {
               o("WALogger")
@@ -961,19 +973,19 @@ __d(
                 .sendLogs("newsletter-metadata-restore-scheduling-failed");
             }));
     }
-    async function ee() {
-      var e = J;
-      (e != null && (await e)) || (await te());
+    async function te() {
+      var e = Z;
+      (e != null && (await e)) || (await ne());
     }
-    function te() {
+    function ne() {
       return (
-        J == null &&
-          (J = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
+        Z == null &&
+          (Z = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
             .restoreNewsletterMetadataWithLoadingStage()
             .then(o("WAWebBoolFunc").returnTrue)
             .catch(function (e) {
               return (
-                (J = null),
+                (Z = null),
                 o("WALogger")
                   .WARN(
                     T ||
@@ -985,10 +997,10 @@ __d(
                 !1
               );
             })),
-        J
+        Z
       );
     }
-    async function ne() {
+    async function re() {
       var e = null;
       if (
         o(
@@ -1042,10 +1054,10 @@ __d(
       }
       return e;
     }
-    async function re(e) {
+    async function oe(e) {
       try {
         await o("WAPromiseTimeout").promiseTimeout(
-          oe(e),
+          ae(e),
           r("WAWebSWBus").REQUEST_REPLY_WAIT_MS,
         );
       } catch (e) {
@@ -1069,20 +1081,20 @@ __d(
           .sendLogs("sw-push-treatment-handoff-failed");
       }
     }
-    async function oe(e) {
+    async function ae(e) {
       var t;
       if (
         !(
           ((t = window.navigator.serviceWorker) == null
             ? void 0
-            : t.controller) == null || !(await ae())
+            : t.controller) == null || !(await ie())
         )
       ) {
         var n = await e;
         if (n != null) throw n;
       }
     }
-    async function ae() {
+    async function ie() {
       try {
         return await o("WAWebWorkerStorage").hasPushOfflineResumeTreatment();
       } catch (e) {
@@ -1100,7 +1112,7 @@ __d(
         );
       }
     }
-    async function ie() {
+    async function le() {
       var e = { pull: !0 };
       (o("WAWebGetMessageCache").setMessageCache(
         o("WAWebMessageProcessorCache").messageProcessorCache,
@@ -1129,12 +1141,12 @@ __d(
         o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible").setInstance(
           o("WAWebOfflineResumeMsgProcessReporter").msgProcessReporter,
         ),
-        await z(e));
+        await j(e));
     }
     ((l.setupStartBackendListeners = F),
       (l.requestPushManagerUpdate = W),
       (l.startBackend = q),
-      (l.startWebComms = z));
+      (l.startWebComms = j));
   },
   98,
 );

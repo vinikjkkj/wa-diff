@@ -13,27 +13,30 @@ __d(
     function e(e) {
       return e === "chat" || e === "channel-thread";
     }
-    function s(t, n) {
-      var r, a;
-      if (e(t)) {
-        var i = u(t, n);
-        if (i != null) {
-          var l = i.groupMetadata;
-          return d({
-            id: i.id,
-            unreadCount: i.unreadCount,
-            groupSize: o("WAWebGroupMemberCount").countGroupMembers(
-              l == null ? void 0 : l.size,
-              (r =
-                l == null || (a = l.participants) == null
-                  ? void 0
-                  : a.length) != null
-                ? r
-                : 0,
-            ),
-            groupType: c(l),
-            isMetaAiThread: o("WAWebBotUtils").isMetaAiBot(i.id),
-          });
+    function s(t, n, r) {
+      var a, i;
+      if ((r === void 0 && (r = !1), !!e(t))) {
+        var l = u(t, n);
+        if (l != null) {
+          var s = l.groupMetadata;
+          return d(
+            {
+              id: l.id,
+              unreadCount: l.unreadCount,
+              groupSize: o("WAWebGroupMemberCount").countGroupMembers(
+                s == null ? void 0 : s.size,
+                (a =
+                  s == null || (i = s.participants) == null
+                    ? void 0
+                    : i.length) != null
+                  ? a
+                  : 0,
+              ),
+              groupType: c(s),
+              isMetaAiThread: o("WAWebBotUtils").isMetaAiBot(l.id),
+            },
+            r,
+          );
         }
       }
     }
@@ -56,21 +59,25 @@ __d(
         ? null
         : o("WAWebGroupMetadataGetters").getGroupType(e);
     }
-    function d(e) {
-      var t = {
-          chat_has_unread_messages: e.unreadCount > 0 ? "true" : "false",
-          chat_is_meta_ai_thread: e.isMetaAiThread ? "true" : "false",
-        },
-        n = m(e.id, e.isMetaAiThread);
-      (n != null && (t.chat_type = n),
-        n === "group" &&
+    function d(e, t) {
+      t === void 0 && (t = !1);
+      var n = e.isMetaAiThread ? "true" : "false",
+        r = t
+          ? { chat_is_meta_ai_thread: n }
+          : {
+              chat_has_unread_messages: String(e.unreadCount > 0),
+              chat_is_meta_ai_thread: n,
+            },
+        o = m(e.id, e.isMetaAiThread);
+      (o != null && (r.chat_type = o),
+        o === "group" &&
           e.groupSize > 0 &&
-          (t.chat_group_size = String(e.groupSize)),
-        n === "group" &&
+          (r.chat_group_size = String(e.groupSize)),
+        o === "group" &&
           e.groupType != null &&
-          (t.chat_group_type = p(e.groupType)));
-      var r = _(e.id);
-      return (r != null && (t.ai_bot_type = r), t);
+          (r.chat_group_type = p(e.groupType)));
+      var a = _(e.id);
+      return (a != null && (r.ai_bot_type = a), r);
     }
     function m(e, t) {
       return r("WAWebWid").isGroup(e)

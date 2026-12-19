@@ -10,7 +10,6 @@ __d(
     "WAWebCustomerManagerContactName",
     "WAWebCustomerManagerProfileQueryPlan",
     "WAWebCustomerManagerSearchValueMatcher",
-    "WAWebCustomerProfileAcquisitionSource",
     "WAWebCustomerProfileAcquisitionSourceNames",
     "WAWebFrontendContactGetters",
     "WAWebL10NAccentFold",
@@ -132,14 +131,14 @@ __d(
           );
     }
     function f(e, t, n) {
-      var r = o(
-        "WAWebCustomerProfileAcquisitionSourceNames",
-      ).getProfileAcquisitionSourceLabel(
+      var r =
         e != null
-          ? e
-          : o("WAWebCustomerProfileAcquisitionSource")
-              .PROFILE_ACQUISITION_SOURCE_UNKNOWN,
-      );
+          ? o(
+              "WAWebCustomerProfileAcquisitionSourceNames",
+            ).getProfileAcquisitionSourceLabel(e)
+          : o(
+              "WAWebCustomerProfileAcquisitionSourceNames",
+            ).getAcquisitionSourceCellLabel(null);
       return r != null && y(String(r), t, n);
     }
     function g(e, t, n) {

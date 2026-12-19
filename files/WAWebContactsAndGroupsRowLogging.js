@@ -23,8 +23,9 @@ __d(
         target: t ? "community" : "group",
       };
     }
-    function c(e, t) {
-      e != null && o("WAWebContactsAndGroupsLogging").logPeopleAction(_(e, t));
+    function c(e, t, n) {
+      e != null &&
+        o("WAWebContactsAndGroupsLogging").logPeopleAction(_(e, t, n));
     }
     function d(e, t, n) {
       e != null &&
@@ -47,9 +48,10 @@ __d(
           }),
         );
     }
-    function _(e, t) {
+    function _(e, t, n) {
       return {
         action: t,
+        entryPoint: n,
         isSearch:
           o("WAWebContactsAndGroupsSearchSession")
             .searchQuerySession.get()

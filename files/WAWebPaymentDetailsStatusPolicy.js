@@ -64,26 +64,37 @@ __d(
         t == null
       );
     }
-    function f(e, t, n, r) {
-      return _(e, r) && (!c(t) || d(n));
+    function f(e, t, n) {
+      return _(e, n) && !c(t);
     }
-    function g(e, t) {
+    function g(e, t, n, r) {
+      return (
+        _(e, r) &&
+        (!c(t) ||
+          n ===
+            o("WAWebPaymentDetailsModels").PaymentDetailsStatus.MARKED_AS_PAID)
+      );
+    }
+    function h(e, t) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
         t != null
       );
     }
-    function h(e, t) {
+    function y(e, t) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
         !d(t) &&
         t !== o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PENDING
       );
     }
-    function y(e) {
+    function C(e) {
       return d(e);
     }
-    function C(t) {
+    function b(e) {
+      return d(e);
+    }
+    function v(t) {
       return t ===
         o("WAWebPaymentDetailsModels").PaymentDetailsStatus.NOT_CONFIRMED ||
         t ===
@@ -105,14 +116,14 @@ __d(
                   );
                 })();
     }
-    function b(e, t, n) {
+    function S(e, t, n) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
         t === o("WAWebPaymentDetailsModels").PaymentDetailsFlow.APP_SWITCH &&
         n === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.FAILED
       );
     }
-    function v(e, t, n) {
+    function R(e, t, n) {
       var r = n.bankName,
         a = n.transactionE2eId;
       return (
@@ -134,13 +145,15 @@ __d(
       (l.isSetByTheBank = m),
       (l.canMarkAsPaid = p),
       (l.canAttachReceipt = _),
-      (l.canAttachReceiptFromBubble = f),
-      (l.canDeleteReceipt = g),
-      (l.showsCopyCta = h),
-      (l.showsDownloadAndShare = y),
-      (l.getPaymentStatusTone = C),
-      (l.showsCopyCodeRetry = b),
-      (l.showsPaymentInformation = v));
+      (l.canAttachReceiptFromDetails = f),
+      (l.canAttachReceiptFromBubble = g),
+      (l.canDeleteReceipt = h),
+      (l.showsCopyCta = y),
+      (l.showsSentFrom = C),
+      (l.showsDownloadAndShare = b),
+      (l.getPaymentStatusTone = v),
+      (l.showsCopyCodeRetry = S),
+      (l.showsPaymentInformation = R));
   },
   98,
 );

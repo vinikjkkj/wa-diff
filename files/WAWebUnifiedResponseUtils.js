@@ -124,7 +124,7 @@ __d(
         o.length === r &&
         o.every(v) &&
         ((t = e.footer_sections) != null ? t : []).length === 0 &&
-        !ie(e) &&
+        !ce(e) &&
         e.streaming_action == null
       );
     }
@@ -314,7 +314,7 @@ __d(
       if (
         n.length !== 1 ||
         ((t = e.footer_sections) != null ? t : []).length > 0 ||
-        ie(e) ||
+        ce(e) ||
         e.streaming_action != null
       )
         return !1;
@@ -436,14 +436,88 @@ __d(
         : babelHelpers.extends({}, e, { embedded_screens: void 0 });
     }
     function ee(e) {
+      var t = re(ne(e)),
+        n = t.flatMap(function (e) {
+          var t;
+          return (t = e.sources) != null ? t : [];
+        });
+      return n.length === 0 || te(e)
+        ? e
+        : babelHelpers.extends({}, e, {
+            sections: [].concat(e.sections, [
+              {
+                __typename: "GenAIUnifiedResponseSection",
+                view_model: {
+                  __typename: "GenAISingleLayoutViewModel",
+                  primitive: {
+                    __typename: "GenAISearchResultPrimitive",
+                    search_engine: t[0].search_engine,
+                    sources: n,
+                  },
+                },
+              },
+            ]),
+          });
+    }
+    function te(e) {
+      var t;
+      return []
+        .concat(e.sections, (t = e.footer_sections) != null ? t : [])
+        .some(function (e) {
+          return d(e.view_model).some(function (e) {
+            return (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.__typename === "GenAISearchResultPrimitive"
+            );
+          });
+        });
+    }
+    function ne(e) {
+      var t;
+      return ((t = e.embedded_screens) != null ? t : [])
+        .flatMap(function (e) {
+          var t;
+          return (t = e.content) != null ? t : [];
+        })
+        .flatMap(function (e) {
+          var t;
+          return "tabs" in e ? ((t = e.tabs) != null ? t : []) : [];
+        })
+        .flatMap(function (e) {
+          var t;
+          return (t = e.sections) != null ? t : [];
+        });
+    }
+    function re(e) {
+      return e
+        .flatMap(function (e) {
+          return d(e.view_model);
+        })
+        .flatMap(function (e) {
+          return (function (e) {
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              (e.__typename === "GenAISearchResultPrimitive" ||
+                e.__typename === "GenAISearchResultV2Primitive")
+            ) {
+              var t = e;
+              return [t];
+            }
+            return [];
+          })(e);
+        });
+    }
+    function oe(e) {
       var t = e.sections,
-        n = t.map(te),
+        n = t.map(ae),
         r = new Map();
       n.forEach(function (e, t) {
         if (e != null) {
           var o = r.get(e.browser_task_id),
             a = o != null ? n[o] : null;
-          (a == null || ne(e, a)) && r.set(e.browser_task_id, t);
+          (a == null || ie(e, a)) && r.set(e.browser_task_id, t);
         }
       });
       var o = t.filter(function (e, t) {
@@ -454,7 +528,7 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { sections: o });
     }
-    function te(e) {
+    function ae(e) {
       var t = d(e.view_model);
       return t.length !== 1
         ? null
@@ -470,25 +544,25 @@ __d(
             return null;
           })(t[0]);
     }
-    function ne(e, t) {
+    function ie(e, t) {
       var n,
         r,
         o = (n = e.version) != null ? n : 0,
         a = (r = t.version) != null ? r : 0;
-      return o !== a ? o > a : re(e) >= re(t);
+      return o !== a ? o > a : le(e) >= le(t);
     }
-    function re(e) {
+    function le(e) {
       var t,
         n = Number((t = e.updated_at_ms) != null ? t : 0);
       return Number.isFinite(n) ? n : 0;
     }
-    function oe(e) {
+    function se(e) {
       var t;
-      if (e == null || ie(e)) return !1;
+      if (e == null || ce(e)) return !1;
       var n = [].concat(e.sections, (t = e.footer_sections) != null ? t : []);
-      return n.length > 0 && n.every(le);
+      return n.length > 0 && n.every(de);
     }
-    function ae(e) {
+    function ue(e) {
       var t = !1;
       for (var n of [].concat(
         e.sections,
@@ -496,40 +570,40 @@ __d(
       )) {
         var r,
           o = n.view_model;
-        if (ue(o)) return !1;
+        if (pe(o)) return !1;
         for (var a of d(o))
-          if (de(a)) t = !0;
-          else if (!me(a)) return !1;
+          if (fe(a)) t = !0;
+          else if (!ge(a)) return !1;
       }
       return t;
     }
-    function ie(e) {
+    function ce(e) {
       var t, n;
       return (
         ((t = e.nested_responses) != null ? t : []).length > 0 ||
         ((n = e.embedded_screens) != null ? n : []).length > 0
       );
     }
-    function le(e) {
+    function de(e) {
       var t = d(e.view_model);
-      return t.length > 0 && t.every(se);
+      return t.length > 0 && t.every(me);
     }
-    function se(e) {
+    function me(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive" &&
         e.is_in_progress === !1
       );
     }
-    function ue(e) {
+    function pe(e) {
       return e == null
         ? !1
         : ((typeof e == "object" && e !== null) || typeof e == "function") &&
             e.__typename === "GenAIRichListItemLayoutViewModel"
           ? !0
-          : ce(e);
+          : _e(e);
     }
-    function ce(e) {
+    function _e(e) {
       return (((typeof e == "object" && e !== null) ||
         typeof e == "function") &&
         e.__typename === "GenAIMultipleResponseLayoutViewModel") ||
@@ -538,13 +612,13 @@ __d(
         ? !1
         : !("primitive" in e) && !("primitives" in e);
     }
-    function de(e) {
+    function fe(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive"
       );
     }
-    function me(e) {
+    function ge(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -595,11 +669,12 @@ __d(
       (l.isSecureCredentialRequest = Y),
       (l.getMetaAiEmbeddedSources = J),
       (l.stripEmbeddedScreens = Z),
-      (l.highestVersionBrowserTasks = ee),
-      (l.isSettledProgressStatusOnly = oe),
-      (l.isHatchProgressStatusOnly = ae),
-      (l.hasNestedOrEmbeddedContent = ie),
-      (l.isUnreadableLayout = ce));
+      (l.withEmbeddedSourcesSection = ee),
+      (l.highestVersionBrowserTasks = oe),
+      (l.isSettledProgressStatusOnly = se),
+      (l.isHatchProgressStatusOnly = ue),
+      (l.hasNestedOrEmbeddedContent = ce),
+      (l.isUnreadableLayout = _e));
   },
   98,
 );

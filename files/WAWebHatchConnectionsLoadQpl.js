@@ -1,13 +1,6 @@
 __d(
   "WAWebHatchConnectionsLoadQpl",
-  [
-    "WACcToIso",
-    "WAPhoneFindCC",
-    "WAWebPairEligibilityEpdCountries",
-    "WAWebQplFlow",
-    "WAWebUserPrefsMeUser",
-    "qpl",
-  ],
+  ["WAWebMeEpdCountry", "WAWebQplFlow", "qpl"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = null;
@@ -18,7 +11,7 @@ __d(
       return ((e = n), n);
     }
     function u() {
-      var e = !c(),
+      var e = !o("WAWebMeEpdCountry").isMeInEpdCountryOrUnknown(),
         t = e
           ? o("WAWebQplFlow").startQplFlow(r("qpl")._(261897364, "3380"), {
               annotations: { string: { feature_entry_point: "settings" } },
@@ -44,27 +37,6 @@ __d(
           ((e = n) == null || e.endSuccess(), (n = null));
         },
       };
-    }
-    function c() {
-      var e = d();
-      return (
-        e == null ||
-        o(
-          "WAWebPairEligibilityEpdCountries",
-        ).PAIR_ELIGIBILITY_EPD_ISO_CODES.has(e)
-      );
-    }
-    function d() {
-      var e,
-        t = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
-      return t == null
-        ? null
-        : (e =
-              r("WACcToIso")[
-                parseInt(o("WAPhoneFindCC").findCC(t.user), 10)
-              ]) != null
-          ? e
-          : null;
     }
     l.startHatchConnectionsLoadQpl = s;
   },

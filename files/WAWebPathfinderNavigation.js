@@ -232,12 +232,12 @@ __d(
         d !== "background" &&
         o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(d, m),
         o("WAWebPathfinderScreenName").updateCurrentScreenName(d));
-      var f =
+      var f = o("WAWebPathfinderChatReturnTracker").takeChatStep(c, d, a),
+        g =
           d === n
-            ? o("WAWebPathfinderChatInfo").getActiveChatInfoMetadata(n, r)
+            ? o("WAWebPathfinderChatInfo").getActiveChatInfoMetadata(n, r, f)
             : void 0,
-        g = h(d, a),
-        y = o("WAWebPathfinderChatReturnTracker").takeChatStep(c, d, a);
+        y = h(d, a);
       o("WAWebPathfinderLogger").emitPathfinderEvent({
         eventType: "SCREEN_CHANGED",
         screenName: c,
@@ -252,10 +252,10 @@ __d(
           a.firstSequence,
         ),
         customMetadata: o("WAWebPathfinderChatReturnTracker").withReturnTrigger(
+          g,
           f,
-          y,
         ),
-        entrySource: g,
+        entrySource: y,
         heldBackSurface: _,
       });
     }

@@ -158,7 +158,8 @@ __d(
     ((l.getBotInteractionQplRequestContext = e),
       (l.getBotInteractionQplRequestKey = s),
       (l.getBotInteractionQplRequestKeyForResponse = u),
-      (l.getBotInteractionQplCollectionKey = c));
+      (l.getBotInteractionQplCollectionKey = c),
+      (l.getBotInteractionQplRequestMediaType = h));
   },
   98,
 );

@@ -228,7 +228,7 @@ __d(
         T() &&
         (_e(n), e.action === "search" && n.searchCount++),
         re(e, {
-          entry_point: t,
+          entry_point: t != null ? t : e.entryPoint,
           is_group_admin:
             e.surface === "things_to_do"
               ? n == null

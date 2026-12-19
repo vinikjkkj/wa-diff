@@ -7,7 +7,6 @@ __d(
     "WAWebCustomerManagerChatResolver",
     "WAWebCustomerManagerDateFormatUtils",
     "WAWebCustomerManagerSearchValueMatcher",
-    "WAWebCustomerProfileAcquisitionSource",
     "WAWebCustomerProfileAcquisitionSourceNames",
     "WAWebL10NAccentFold",
     "WAWebLabelCollection",
@@ -52,16 +51,15 @@ __d(
               i.leadStage !== t.leadStage ||
               i.noteContent !== n
             ) {
-              var l,
-                s = o(
-                  "WAWebCustomerProfileAcquisitionSourceNames",
-                ).getProfileAcquisitionSourceLabel(
-                  (l = t.acquisitionSource) != null
-                    ? l
-                    : o("WAWebCustomerProfileAcquisitionSource")
-                        .PROFILE_ACQUISITION_SOURCE_UNKNOWN,
-                ),
-                u = o("WAWebLeadStage").getLeadStageFromNumber(t.leadStage);
+              var l =
+                  t.acquisitionSource != null
+                    ? o(
+                        "WAWebCustomerProfileAcquisitionSourceNames",
+                      ).getProfileAcquisitionSourceLabel(t.acquisitionSource)
+                    : o(
+                        "WAWebCustomerProfileAcquisitionSourceNames",
+                      ).getAcquisitionSourceCellLabel(null),
+                s = o("WAWebLeadStage").getLeadStageFromNumber(t.leadStage);
               ((i = {
                 acquisitionSource: t.acquisitionSource,
                 address: t.address,
@@ -74,10 +72,10 @@ __d(
                   [t.email, t.address, t.lastOrderDescription, n].concat(
                     p(t.altPhoneNumbers),
                     [
-                      s == null ? null : String(s),
-                      u == null
+                      l == null ? null : String(l),
+                      s == null
                         ? null
-                        : String(o("WAWebLeadStageNames").getLeadStageName(u)),
+                        : String(o("WAWebLeadStageNames").getLeadStageName(s)),
                     ],
                   ),
                 ),

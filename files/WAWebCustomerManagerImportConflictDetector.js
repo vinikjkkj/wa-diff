@@ -34,58 +34,59 @@ __d(
       var l = a.legacy,
         s = a.localLeadStage,
         c = a.profile,
-        p = a.savedNames;
+        g = a.savedNames;
       if (!s.isResolved) throw new e("unresolved-lead-stage-owner");
-      var f = o(
-          "WAWebCustomerManagerImportRecordInput",
-        ).getImportedCustomerName(t),
-        g =
+      var h = p(t),
+        y = o(
+          "WAWebCustomerManagerImportedProfileFields",
+        ).stripEdgeMarksAndSpaces(
           (i = o(
             "WAWebCustomerManagerImportTemplateUtils",
-          ).readCustomerManagerImportColumn(t, "note")) == null
-            ? void 0
-            : i.trim(),
-        h = o("WAWebJidToWid").lidUserJidToUserLid(n),
-        y = d(t),
-        C = m(t, c, l, s.stage),
-        b = [h].concat(y).some(function (e) {
+          ).readCustomerManagerImportColumn(t, "note")) != null
+            ? i
+            : "",
+        ),
+        C = o("WAWebJidToWid").lidUserJidToUserLid(n),
+        b = d(t),
+        v = m(t, c, l, s.stage),
+        S = [C].concat(b).some(function (e) {
           return [e.toJid(), e.toString()].some(function (e) {
             var t,
-              n =
-                (t = p.get(e)) == null ? void 0 : t.trim().replace(/\s+/g, " ");
-            return _(f, n);
+              n = _(
+                (t = g.get(e)) == null ? void 0 : t.trim().replace(/\s+/g, " "),
+              );
+            return f(h, n);
           });
         })
-          ? [u].concat(C)
-          : C;
-      if (g == null || g === "")
-        return { conflictingFields: b, hasMissingNote: !1 };
-      var v = await o("WAWebGetNotesByChatJidsJob").getNotesByChatJidsJob({
-        chatJids: [o("WAWebWidToJid").widToChatJid(h)],
+          ? [u].concat(v)
+          : v;
+      if (y === "") return { conflictingFields: S, hasMissingNote: !1 };
+      var R = await o("WAWebGetNotesByChatJidsJob").getNotesByChatJidsJob({
+        chatJids: [o("WAWebWidToJid").widToChatJid(C)],
       });
       if (
-        v.some(function (e) {
-          return _(g, e.content.trim());
+        R.some(function (e) {
+          return f(y, _(e.content));
         })
       )
         return {
-          conflictingFields: [].concat(b, [
+          conflictingFields: [].concat(S, [
             o("WAWebCustomerManagerImportTemplateUtils").FBT_NOTES,
           ]),
           hasMissingNote: !1,
         };
-      var S = await o("WAWebGetNotesByChatJidsJob").getNotesByChatJidsJob({
-        chatJids: y.map(o("WAWebWidToJid").widToChatJid),
+      var L = await o("WAWebGetNotesByChatJidsJob").getNotesByChatJidsJob({
+        chatJids: b.map(o("WAWebWidToJid").widToChatJid),
       });
       if (
-        S.some(function (e) {
+        L.some(function (e) {
           return e.content.trim() !== "";
         })
       )
         throw new e("unowned-phone-note");
       return {
-        conflictingFields: b,
-        hasMissingNote: v.length === 0 && S.length === 0,
+        conflictingFields: S,
+        hasMissingNote: R.length === 0 && L.length === 0,
       };
     }
     function d(e) {
@@ -117,7 +118,7 @@ __d(
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_ADDRESS,
             imported: (a = c.address) == null ? void 0 : a.trim(),
-            stored: p(
+            stored: _(
               (i = t == null ? void 0 : t.address) != null
                 ? i
                 : n == null
@@ -143,8 +144,8 @@ __d(
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_BIRTHDAY,
-            imported: f(c.birthday),
-            stored: f(
+            imported: g(c.birthday),
+            stored: g(
               (s = t == null ? void 0 : t.birthday) != null
                 ? s
                 : n == null
@@ -155,14 +156,14 @@ __d(
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LAST_ORDER,
             imported: (u = c.lastOrderDescription) == null ? void 0 : u.trim(),
-            stored: p(t == null ? void 0 : t.lastOrderDescription),
+            stored: _(t == null ? void 0 : t.lastOrderDescription),
           },
         ];
       return d
         .filter(function (e) {
           var t = e.imported,
             n = e.stored;
-          return _(t, n);
+          return f(t, n);
         })
         .map(function (e) {
           var t = e.label;
@@ -170,6 +171,19 @@ __d(
         });
     }
     function p(e) {
+      var t, n;
+      return o("WAWebCustomerManagerImportRecordInput").getImportedCustomerName(
+        babelHelpers.extends({}, e, {
+          firstName: o(
+            "WAWebCustomerManagerImportedProfileFields",
+          ).stripEdgeMarksAndSpaces((t = e.firstName) != null ? t : ""),
+          lastName: o(
+            "WAWebCustomerManagerImportedProfileFields",
+          ).stripEdgeMarksAndSpaces((n = e.lastName) != null ? n : ""),
+        }),
+      );
+    }
+    function _(e) {
       var t = e == null ? void 0 : e.trim();
       return (
         (t != null &&
@@ -180,10 +194,10 @@ __d(
         t
       );
     }
-    function _(e, t) {
+    function f(e, t) {
       return e == null || e === "" || t == null || t === "" ? !1 : e !== t;
     }
-    function f(e) {
+    function g(e) {
       if (e == null) return null;
       var t = new Date(e * 1e3);
       return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(5, 10);

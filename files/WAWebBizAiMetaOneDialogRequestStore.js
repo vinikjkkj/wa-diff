@@ -8,16 +8,17 @@ __d(
       u = 0,
       c = null,
       d = new Set();
-    function m(e, t, n, r, o) {
-      var a = e == null ? "biz-ai-thread" : "meta-one";
+    function m(e, t, n, r, o, a, i) {
+      var l = e == null ? "biz-ai-thread" : "meta-one";
       _({
         destination: e,
         sessionId: t,
         requiresFreeBizAiPlan: !0,
-        handoffOrigin: typeof o == "string" ? o : a,
+        handoffOrigin: i != null ? i : typeof o == "string" ? o : l,
         onFailure: n,
         onBeforeOpen: r,
         onOpen: typeof o == "function" ? o : void 0,
+        onReplaced: a,
       });
     }
     function p(e, t, n, r, o) {
@@ -43,8 +44,10 @@ __d(
       });
     }
     function _(e) {
+      var t = c;
       ((u += 1),
         (c = babelHelpers.extends({}, e, { id: u, opened: !1 })),
+        t != null && !t.opened && (t.onReplaced == null || t.onReplaced()),
         d.forEach(function (e) {
           return e();
         }));
