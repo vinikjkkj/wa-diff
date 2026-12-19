@@ -7,6 +7,7 @@ __d(
     "WAWebBackendApi",
     "WAWebBizBroadcastProHiddenChatClassifier",
     "WAWebBizBroadcastProHiddenChatStorage",
+    "WAWebBulkMessageWriteTiming",
     "WAWebChatViewMode.flow",
     "WAWebCommonMsgUtils",
     "WAWebCurrentUser",
@@ -215,9 +216,12 @@ __d(
         u = i.chatUpdates,
         c = ["chat", "fts-indexing-queue", "message", "message-association"],
         d = r.length > 0 ? [].concat(c, ["quarantine-data"]) : c;
-      (o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(e) &&
-        d.push("experience-id"),
-        await o("WAWebModelStorageUtils")
+      o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(e) &&
+        d.push("experience-id");
+      var m = o("WAWebBulkMessageWriteTiming").beginBulkMessageWrite(),
+        p = !1;
+      try {
+        (await o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
             d,
@@ -252,24 +256,28 @@ __d(
             },
             "persistNewMessagesInBulk",
           ),
-        s.length > 0 &&
-          o("WAWebBackendApi").frontendFireAndForget(
-            "bulkUpdateChatCapiCallingPermissionType",
-            { updates: s },
-          ));
-      var m = [];
-      for (var p of u) {
-        var g = p.chatViewMode,
-          h = p.id,
-          y = p.t;
-        if (g != null) {
-          var C = { id: o("WAWebWidFactory").createWid(h), chatViewMode: g };
-          (y != null && (C.t = y), m.push(C));
+          (p = !0));
+      } finally {
+        o("WAWebBulkMessageWriteTiming").endBulkMessageWrite(m, p);
+      }
+      s.length > 0 &&
+        o("WAWebBackendApi").frontendFireAndForget(
+          "bulkUpdateChatCapiCallingPermissionType",
+          { updates: s },
+        );
+      var g = [];
+      for (var h of u) {
+        var y = h.chatViewMode,
+          C = h.id,
+          b = h.t;
+        if (y != null) {
+          var v = { id: o("WAWebWidFactory").createWid(C), chatViewMode: y };
+          (b != null && (v.t = b), g.push(v));
         }
       }
-      m.length > 0 &&
+      g.length > 0 &&
         o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {
-          updates: m,
+          updates: g,
         });
     }
     async function L(e) {

@@ -1,66 +1,98 @@
 __d(
   "WAWebVoipWorkerShell",
-  ["WALogger", "getErrorSafe"],
+  ["WALogger", "WAWebODS", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
-      u = 15e3;
-    function c(t) {
-      var n = null,
-        a = null,
-        i = self.performance.now() + u;
-      function l() {
-        var e = n;
+      u,
+      c = 15e3;
+    function d(e) {
+      var t;
+      (t = e.message) != null &&
+        t.includes("importScripts") &&
+        r("WAWebODS").incr(
+          "web.call.voip_workers.shell.import_error_after_dispose",
+        );
+    }
+    function m(e, t) {
+      (e == null || e.terminate(),
+        t.type === "messageerror"
+          ? r("WAWebODS").incr(
+              "web.call.voip_workers.shell.pending_message_error",
+            )
+          : r("WAWebODS").incr("web.call.voip_workers.shell.pending_error"));
+    }
+    function p(t) {
+      if (t != null) {
+        try {
+          t.addEventListener("error", d, { once: !0 });
+        } catch (t) {
+          o("WALogger").WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: could not observe shell disposal",
+              ])),
+          );
+        }
+        (t.terminate(),
+          r("WAWebODS").incr("web.call.voip_workers.shell.disposed"));
+      }
+    }
+    function _(e) {
+      var t = null,
+        n = null,
+        a = self.performance.now() + c;
+      function i() {
+        var e = t;
         return (
-          (n = null),
-          a != null && (window.clearTimeout(a), (a = null)),
-          e == null || e.removeEventListener("error", c),
-          e == null || e.removeEventListener("messageerror", c),
+          (t = null),
+          n != null && (window.clearTimeout(n), (n = null)),
+          e == null || e.removeEventListener("error", l),
+          e == null || e.removeEventListener("messageerror", l),
           e
         );
       }
-      function c(e) {
-        (e.preventDefault(), d());
+      function l(e) {
+        (e.preventDefault(), m(i(), e));
       }
       function d() {
-        var e;
-        (e = l()) == null || e.terminate();
+        p(i());
       }
-      function m(t) {
-        var n = l();
-        if (n == null) return !1;
-        if (self.performance.now() < i)
+      function _(e) {
+        var t = i();
+        if (t == null) return !1;
+        if (self.performance.now() < a)
           try {
-            return (t(n), !0);
-          } catch (t) {
+            return (e(t), !0);
+          } catch (e) {
             o("WALogger")
               .WARN(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: early worker handoff failed; allocating normally",
                   ])),
               )
-              .catching(r("getErrorSafe")(t));
+              .catching(r("getErrorSafe")(e));
           }
-        return (n.terminate(), !1);
+        return (p(t), !1);
       }
       try {
-        var p = t();
+        var f = e();
         return (
-          (n = p),
-          p.addEventListener("error", c),
-          p.addEventListener("messageerror", c),
-          (a = window.setTimeout(d, u)),
-          { dispose: d, tryAllocate: m }
+          (t = f),
+          f.addEventListener("error", l),
+          f.addEventListener("messageerror", l),
+          (n = window.setTimeout(d, c)),
+          { dispose: d, tryAllocate: _ }
         );
       } catch (e) {
         return (
           d(),
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: early worker startup failed; allocating on demand",
                 ])),
             )
@@ -69,7 +101,7 @@ __d(
         );
       }
     }
-    l.prestartVoipWorker = c;
+    l.prestartVoipWorker = _;
   },
   98,
 );

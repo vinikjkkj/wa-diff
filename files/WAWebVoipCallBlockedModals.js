@@ -16,6 +16,7 @@ __d(
     "WAWebVoipBackendLoadable",
     "WAWebVoipCallBlockedAlertLoadable",
     "WAWebVoipCleanupHealth",
+    "WAWebVoipDeferredBootLogging",
     "WAWebVoipGatingUtils",
     "WAWebVoipInitEventEmitter",
     "WAWebVoipNoConnectionDialogLoader",
@@ -202,7 +203,14 @@ __d(
         );
       var e = o("WAWebVoipCleanupHealth").checkPendingVoipCleanup();
       return e != null && (await e)
-        ? (o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
+        ? (o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+            function () {
+              return r("WAWebODS").incr(
+                "web.call.fieldstats.cleanup_blocked_outgoing",
+              );
+            },
+          ),
+          o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
           m(),
           !0)
         : d();

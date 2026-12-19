@@ -2049,6 +2049,8 @@ __d(
         "maiba_copilot_entry_point_prompt_launched",
       MAIBA_COPILOT_APPLY_DISMISSED: "maiba_copilot_apply_dismissed",
       MAIBA_COPILOT_ENTRY_VISIBLE: "maiba_copilot_entry_visible",
+      MAIBA_COPILOT_SEND_CONTEXT: "maiba_copilot_send_context",
+      MAIBA_COPILOT_SUBMIT_TERMINAL: "maiba_copilot_submit_terminal",
       PROACTIVE_RESULTS_DELIVERY_SCHEDULED:
         "proactive_results_delivery_scheduled",
       PROACTIVE_RESULTS_DELIVERY_SKIPPED_NOT_OPTED_IN:

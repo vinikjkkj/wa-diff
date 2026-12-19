@@ -4,7 +4,9 @@ __d(
     "WAWebVoipAv1SupportWasm",
     "WAWebVoipIncomingSignalingFromHeap",
     "WAWebVoipNativeStackTraceLogger",
+    "WAWebVoipRpcProgress",
     "WAWebVoipSoftwareVideoCodecRequest",
+    "WAWebVoipTeardownProgress",
     "WAWebVoipWasmCppException",
     "WAWebVoipWasmHeapBuffer",
     "err",
@@ -589,24 +591,31 @@ __d(
         throw r("err")("voip: [WorkerHandler] Unknown method: " + n);
       }
     }
-    function y(e, t) {
+    function y(e, t, n) {
+      n === void 0 && (n = !1);
+      var r = o("WAWebVoipRpcProgress").publishRpcProgress(e, n, function () {
+        return o("WAWebVoipTeardownProgress").getTeardownAddress(t);
+      });
       ((e.onmessage = function (n) {
-        var r = n.data;
-        if (!(r == null || typeof r != "object")) {
-          var a = Number(r.id),
-            i = String(r.method),
-            l = r.args != null && typeof r.args == "object" ? r.args : {};
-          r.notifyStart === !0 && e.postMessage({ id: a, started: !0 });
+        var a = n.data;
+        if (!(a == null || typeof a != "object")) {
+          var i = Number(a.id),
+            l = String(a.method),
+            s = a.args != null && typeof a.args == "object" ? a.args : {};
+          (a.notifyStart === !0 && e.postMessage({ id: i, started: !0 }),
+            r == null || r.start(l));
           try {
-            var s = h(t, i, l);
-            a !== -1 && e.postMessage({ id: a, result: s, error: void 0 });
+            var u = h(t, l, s);
+            i !== -1 && e.postMessage({ id: i, result: u, error: void 0 });
           } catch (n) {
             o("WAWebVoipNativeStackTraceLogger").logNativeStackTrace(t, n);
-            var u = o("WAWebVoipWasmCppException").getVoipWasmErrorMessage(
+            var c = o("WAWebVoipWasmCppException").getVoipWasmErrorMessage(
               t,
               n,
             );
-            e.postMessage({ id: a, result: void 0, error: u });
+            e.postMessage({ id: i, result: void 0, error: c });
+          } finally {
+            r == null || r.finish();
           }
         }
       }),

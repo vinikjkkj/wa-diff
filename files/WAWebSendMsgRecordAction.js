@@ -46,6 +46,7 @@ __d(
     "WAWebOutgoingMessageTone",
     "WAWebProtobufsE2E.pb",
     "WAWebReactionsBEUtils",
+    "WAWebSendFailureError",
     "WAWebSendMsgChatActionUtils",
     "WAWebSendMsgEvents",
     "WAWebSendMsgMetricReporter",
@@ -104,14 +105,14 @@ __d(
       ),
         o("WAWebSendMsgEvents").SendMsgEvents.trigger("send_start", t));
       var n = { type: "message", data: t },
-        r = await N(n, "unexpected_send_error", function () {
+        r = await w(n, "unexpected_send_error", function () {
           return S({ msg: t, msgRecord: n });
         });
       if (
         r.messageSendResult !== o("WAWebSendMsgResultAction").SendMsgResult.OK
       ) {
         var a;
-        M(n, (a = r.failureReason) != null ? a : "unknown_error");
+        A(n, (a = r.failureReason) != null ? a : "unknown_error");
       }
       return r;
     }
@@ -127,7 +128,7 @@ __d(
       a.sendReporter =
         (t = a.sendReporter) != null ? t : a.createSendReporter();
       var i = n.id.remote,
-        l = await N(r, "find_chat_failure", function () {
+        l = await w(r, "find_chat_failure", function () {
           return o("WAWebFindChatAction").findExistingChat(i, "sendMsgRecord");
         });
       if (l.contact.isEnterprise && !o("WAWebMsgGetters").getIsGroupMsg(n)) {
@@ -197,32 +198,32 @@ __d(
       var a = e.data,
         i = r("nullthrows")(a.to),
         l = a.id,
-        g = l.remote;
-      r("WAWebWid").isGroup(g) &&
-        (await N(e, "group_metadata_failure", function () {
-          return r("WAWebGroupMetadataCollection").find(g, {
+        p = l.remote;
+      r("WAWebWid").isGroup(p) &&
+        (await w(e, "group_metadata_failure", function () {
+          return r("WAWebGroupMetadataCollection").find(p, {
             queryPriority: o("WAJobOrchestratorTypes").JobPriority.UI_ACTION,
           });
         }));
-      var h =
+      var _ =
           a.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
           ["sender_revoke", "admin_revoke"].includes(a.subtype),
-        y = w(a),
-        C =
+        f = F(a),
+        g =
           a.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
           a.subtype ===
             o("WAWebCommonMsgSubtypeTypes").MsgSubtype.EphemeralSetting,
-        v =
+        h =
           o("WAWebMsgGetters").getIsReaction(a) &&
           a.reactionText === o("WAWebReactionsBEUtils").REVOKED_REACTION_TEXT;
       if (
         !o("WAWebMsgGetters").getIsGroupMsg(a) &&
+        !_ &&
         !h &&
-        !v &&
         o("WAWebBlocklistCollection").BlocklistCollection.get(i)
       )
         return (
-          M(e, "contact_blocked"),
+          A(e, "contact_blocked"),
           Promise.reject(
             new (r("WAWebContactBlockedErrorAction"))(
               "Contact is blocked",
@@ -234,7 +235,7 @@ __d(
         o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(t) &&
         a.subtype !== "sender_revoke"
       ) {
-        var S;
+        var y;
         if (
           (o("WALogger").WARN(
             s ||
@@ -244,8 +245,8 @@ __d(
               ])),
             a.id.toString(),
           ),
-          (S = n.sendReporter) == null ||
-            S.postFailure({
+          (y = n.sendReporter) == null ||
+            y.postFailure({
               result: o("WAWebWamEnumMessageSendResultType")
                 .MESSAGE_SEND_RESULT_TYPE.ERROR_SEND_PRECONDITION_FAILED,
               isTerminal: !0,
@@ -254,7 +255,7 @@ __d(
           (n.sendReporter = null),
           e.type === "message")
         ) {
-          var R = {
+          var C = {
             isSendFailure: !0,
             ack: o("WAWebAck").ACK.FAILED,
             errorCode: o("WAWebErrorType").SendFailureErrorCode.Acp2Restricted,
@@ -263,11 +264,11 @@ __d(
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebMessageStoreService").MessageStoreService,
               ).updateMessageTable
-            : o("WAWebDBUpdateMessageTable").updateMessageTable)(l, R),
-            e.data.set(R),
+            : o("WAWebDBUpdateMessageTable").updateMessageTable)(l, C),
+            e.data.set(C),
             o(
               "WAWebAddOnsUpdateSendStatesAction",
-            ).updateAddOnSendStatesForMsgAction(e.data, R));
+            ).updateAddOnSendStatesForMsgAction(e.data, C));
         } else await o("WAWebAddonSendProcess").markAddonSendFailed(e.data);
         return {
           messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
@@ -275,14 +276,14 @@ __d(
           failureReason: "acp2_send_blocked",
         };
       }
-      var L;
-      (h ||
-        (L = new (o("WAWebWebcMessageSendWamEvent").WebcMessageSendWamEvent)({
+      var b;
+      (_ ||
+        (b = new (o("WAWebWebcMessageSendWamEvent").WebcMessageSendWamEvent)({
           messageType: o("WAWebWamMsgUtils").getWamMessageType(a),
           messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(a),
           messageIsForward: !!a.isForwarded,
         })),
-        y ||
+        f ||
           (P(t, e),
           o("WAWebUpdateUnreadChatAction")
             .sendSeen({
@@ -302,48 +303,48 @@ __d(
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("outgoing-message-send-seen-failed");
             })),
-        k(e, g) &&
+        k(e, p) &&
           (I(e)
             ? o("WAWebMetaAiOpenGroupNux").maybeShowGroupAgentNuxes(t)
             : o(
                 "WAWebGroupAgentNonInitiatorNux",
               ).maybeShowGroupAgentNonInitiatorNux(t)));
-      var E;
+      var v;
       if (
-        r("WAWebWid").isGroup(g) &&
+        r("WAWebWid").isGroup(p) &&
         a.messageSecret == null &&
         o("WAWebSendMsgChatActionUtils").hasGroupAgentParticipant(t)
       ) {
-        var T = self.crypto.getRandomValues(new Uint8Array(32));
+        var S = self.crypto.getRandomValues(new Uint8Array(32));
         if (e.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message) {
-          e.data.set({ messageSecret: T });
-          var D = e.data;
-          await N(e, "group_agent_secret_failure", function () {
+          e.data.set({ messageSecret: S });
+          var R = e.data;
+          await w(e, "group_agent_secret_failure", function () {
             return o("WAWebDBProcessMessage").updateExistingMessages(
-              [o("WAWebMsgDataFromModel").msgDataFromMsgModel(D)],
-              g,
+              [o("WAWebMsgDataFromModel").msgDataFromMsgModel(R)],
+              p,
             );
           });
-        } else E = babelHelpers.extends({}, e.data, { messageSecret: T });
+        } else v = babelHelpers.extends({}, e.data, { messageSecret: S });
       }
       return (
         e.type !== "addon" &&
           a.type !== o("WAWebMsgType").MSG_TYPE.KEEP_IN_CHAT &&
-          !y &&
-          !h &&
+          !f &&
+          !_ &&
           o("WAWebMsgCollection").MsgCollection.trigger("new_msg_sent"),
         Promise.resolve()
           .then(function () {
             return e.type === "message"
-              ? A(e.data, n)
+              ? O(e.data, n)
               : o("WAWebAddonSendProcess").sendAddonProcess(
-                  E != null ? E : e.data,
+                  v != null ? v : e.data,
                   n,
                 );
           })
           .then(async function (n) {
             var r =
-              l.fromMe && o("WAWebUserUtils").isMePrimary(g)
+              l.fromMe && o("WAWebUserUtils").isMePrimary(p)
                 ? o("WAWebAck").ACK.READ
                 : o("WAWebAck").ACK.SENT;
             return (
@@ -355,14 +356,14 @@ __d(
               o(
                 "WAWebBotTypingIndicatorAfterSend",
               ).maybeGenBotTypingIndicatorMessage(t, a),
-              L && (L.markMessageSendT(), L.commit()),
-              h ||
+              b && (b.markMessageSendT(), b.commit()),
+              _ ||
                 o(
                   "WAWebSingleEmojiDailyUtils",
                 ).maybeIncrementSingleEmojiDailyStatsCount(a),
               a.utm != null &&
-                o("WAWebUpdateUtmAction").clearUtmAfterMessageSent(g),
-              y ||
+                o("WAWebUpdateUtmAction").clearUtmAfterMessageSent(p),
+              f ||
                 o(
                   "WAWebVoipInCallMessageSendLogger",
                 ).logInCallMessageSendIfNeeded(t),
@@ -374,11 +375,11 @@ __d(
                 o("WAWebMsgType").MSG_TYPE.REACTION,
                 o("WAWebMsgType").MSG_TYPE.KEEP_IN_CHAT,
               ].includes(a.type) || (t.lastReceivedKey = l),
-              !h &&
-                !y &&
+              !_ &&
+                !f &&
                 o("WAWebOutgoingMessageTone").playOutgoingMessageTone(),
               o("WAWebExternalCtxConfig").isCtxLoggingEnabled() &&
-                o("WAWebExternalEntryPointPrefs").deleteExternalEntryPoint(g),
+                o("WAWebExternalEntryPointPrefs").deleteExternalEntryPoint(p),
               {
                 messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
                   .OK,
@@ -398,7 +399,7 @@ __d(
                 n != null &&
                 n > 0 &&
                 o("WAWebAfterReadUtils").isAfterReadEnabled() &&
-                !C
+                !g
               ) {
                 var r = o("WATimeUtils").unixTime() + n;
                 ((o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -582,55 +583,58 @@ __d(
               },
             ),
           )
-          .catch(function (t) {
-            var i,
-              l,
-              s = r("getErrorSafe")(t);
-            (o("WALogger").WARN(
-              p ||
-                (p = babelHelpers.taggedTemplateLiteralLoose([
-                  "model:msg:createRecord dropped msg: ",
-                  "",
-                ])),
-              a.id.toString(),
-            ),
-              e.type === "message"
-                ? o("WALogger")
-                    .ERROR(
-                      _ ||
-                        (_ = babelHelpers.taggedTemplateLiteralLoose([
-                          "Got error",
-                        ])),
-                    )
-                    .catching(s)
-                    .tags("messaging")
-                    .sendLogs("send-msg-error")
-                : o("WALogger")
-                    .ERROR(
-                      f ||
-                        (f = babelHelpers.taggedTemplateLiteralLoose([
-                          "Got error",
-                        ])),
-                    )
-                    .catching(s)
-                    .tags("messaging", "addons")
-                    .sendLogs("send-addon-error: " + a.type));
-            var u = (i = b.get(s.name)) != null ? i : "other_error";
+          .catch(function (e) {
+            var t,
+              r,
+              a = o("WAWebSendFailureError").getSendPreconditionFailure(e);
+            if (a == null) throw e;
+            var i = a.failReason,
+              l =
+                ((t = n.sendReporter) == null ? void 0 : t.isManualRetry()) ===
+                !0,
+              s = M(e);
             return (
-              (l = n.sendReporter) == null ||
-                l.postFailure({
+              (r = n.sendReporter) == null ||
+                r.postFailure({
+                  result: o("WAWebWamEnumMessageSendResultType")
+                    .MESSAGE_SEND_RESULT_TYPE.ERROR_SEND_PRECONDITION_FAILED,
+                  isTerminal: !0,
+                  qplFailReason: i,
+                  qplFailureErrorName: s,
+                }),
+              (n.sendReporter = null),
+              a.error.logPreconditionFailure({
+                isManualRetry: l,
+                path: "send",
+              }),
+              {
+                messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+                  .ERROR_UNKNOWN,
+                failureReason: i,
+                failureErrorName: s,
+              }
+            );
+          })
+          .catch(function (t) {
+            var a,
+              i = r("getErrorSafe")(t);
+            N(e, i);
+            var l = M(i);
+            return (
+              (a = n.sendReporter) == null ||
+                a.postFailure({
                   result: o("WAWebWamEnumMessageSendResultType")
                     .MESSAGE_SEND_RESULT_TYPE.ERROR_UNKNOWN,
                   isTerminal: !0,
                   qplFailReason: "unknown_error",
-                  qplFailureErrorName: u,
+                  qplFailureErrorName: l,
                 }),
               (n.sendReporter = null),
               {
                 messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
                   .ERROR_UNKNOWN,
                 failureReason: "unknown_error",
-                failureErrorName: u,
+                failureErrorName: l,
               }
             );
           })
@@ -647,14 +651,46 @@ __d(
           o("WAWebChatTrustReason").ChatTrustReason.UserSent,
         ).catch(r("WAWebNoop"));
     }
-    async function N(e, t, n) {
+    function N(e, t) {
+      var n = e.data;
+      (o("WALogger").WARN(
+        p ||
+          (p = babelHelpers.taggedTemplateLiteralLoose([
+            "model:msg:createRecord dropped msg: ",
+            "",
+          ])),
+        n.id.toString(),
+      ),
+        e.type === "message"
+          ? o("WALogger")
+              .ERROR(
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose(["Got error"])),
+              )
+              .catching(t)
+              .tags("messaging")
+              .sendLogs("send-msg-error")
+          : o("WALogger")
+              .ERROR(
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose(["Got error"])),
+              )
+              .catching(t)
+              .tags("messaging", "addons")
+              .sendLogs("send-addon-error: " + n.type));
+    }
+    function M(e) {
+      var t;
+      return (t = b.get(r("getErrorSafe")(e).name)) != null ? t : "other_error";
+    }
+    async function w(e, t, n) {
       try {
         return await n();
       } catch (n) {
-        throw (M(e, t), n);
+        throw (A(e, t), n);
       }
     }
-    function M(e, t) {
+    function A(e, t) {
       e.type !== o("WAWebSendMsgTypes").SendMessageRecordType.Message ||
         C.has(e) ||
         (C.add(e),
@@ -664,13 +700,13 @@ __d(
           t,
         ));
     }
-    function w(e) {
+    function F(e) {
       return (
         o("WAWebSilentProtocolMsg").isSilentProtocolMsg(e) ||
         o("WAWebSilentPaymentMsg").isSilentPaymentMsg(e)
       );
     }
-    async function A(e, t) {
+    async function O(e, t) {
       var n;
       (e.isForwarded &&
         (n = o("WAWebMsgUtilsBridge").createMessageForwardMetric(e)),

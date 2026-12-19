@@ -404,6 +404,7 @@ __d(
             creatorJid: f(s.creator_jid),
             creatorDeviceJid: f(s.creator_device_jid),
             isCaller: s.is_caller,
+            isAutoScreened: s.is_auto_screened,
             callDuration: s.call_duration,
             callActiveDuration: s.call_active_duration,
             audioDuration: s.audio_duration,

@@ -16,6 +16,7 @@ __d(
     "WAWebVoipQplHelpers",
     "WAWebVoipWaCallEnums",
     "WAWebVoipWebTransportDataChannelThreadManager",
+    "WAWebVoipWorkerImportODS",
     "WAWebVoipWorkerOrder",
     "cr:34801",
     "getErrorSafe",
@@ -695,7 +696,9 @@ __d(
             }
             if (
               a instanceof o("WACustomError").TimeoutError &&
-              (this.$29(n, a), !this.$28(t, n))
+              (o("WAWebVoipWorkerImportODS").markTimedOutSpare(n),
+              this.$29(n, a),
+              !this.$28(t, n))
             ) {
               o("WALogger").LOG(
                 x ||
@@ -737,6 +740,7 @@ __d(
           (t.$19 = function (t, n) {
             return (
               Reflect.get(this.$1, "pinWorkerGlue") === !0 && this.$8.add(n),
+              o("WAWebVoipWorkerImportODS").observeWorkerImport(n),
               t.loadWasmModuleToWorker(n)
             );
           }),

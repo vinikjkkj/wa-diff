@@ -15,16 +15,17 @@ __d(
       d = 2e3,
       m = (function () {
         function t(e, t) {
-          ((this.$4 = !1),
+          ((this.$5 = !1),
+            (this.$13 = null),
             (this.$12 = null),
-            (this.$11 = null),
-            (this.$5 = null),
-            (this.$6 = 0),
-            (this.$8 = !1),
-            (this.$9 = null),
-            (this.$10 = !1),
+            (this.$6 = null),
+            (this.$4 = 0),
+            (this.$7 = 0),
+            (this.$9 = !1),
+            (this.$10 = null),
+            (this.$11 = !1),
             (this.$3 = null),
-            (this.$15 = !1),
+            (this.$16 = !1),
             (this.$1 = e),
             (this.$2 = t));
         }
@@ -32,12 +33,12 @@ __d(
         return (
           (n.handleFailure = function (n) {
             var t;
-            if (((this.$3 = null), this.$4)) return !1;
+            if (((this.$3 = null), (this.$4 = 0), this.$5)) return !1;
             var r = o(
               "WAWebVoipWebCodecsDecoderFallbackPolicy",
             ).decideDecoderFailureAction(n, {
-              msSinceRetry: Date.now() - ((t = this.$5) != null ? t : -1 / 0),
-              reclaims: this.$6,
+              msSinceRetry: Date.now() - ((t = this.$6) != null ? t : -1 / 0),
+              reclaims: this.$7,
             });
             (o("WAWebVoipVideoRendererLogging").ERROR(
               e ||
@@ -51,27 +52,33 @@ __d(
               n,
               r,
             ),
-              r !== "recreate_uncounted" && this.$7(n));
+              r !== "recreate_uncounted" && this.$8(n));
             e: {
               if (r === "recreate_uncounted") {
-                (this.$6++, (this.$8 = !0));
+                (this.$7++, (this.$9 = !0));
                 break e;
               }
               if (r === "retry") {
-                ((this.$5 = Date.now()),
+                var a = Date.now();
+                ((this.$6 = a),
                   this.$1.retryDecoderAfterCooldown(),
-                  n === "stall" && this.$2({ type: "stall_retried" }));
+                  n === "stall" &&
+                    ((this.$4 =
+                      a +
+                      o("WAWebVoipWebCodecsDecoderFallbackPolicy")
+                        .RETRY_WINDOW_MS),
+                    this.$2({ type: "stall_retried" })));
                 break e;
               }
               if (r === "fallback") {
-                var a, i;
-                ((this.$9 = Date.now()),
-                  (this.$10 = !0),
+                var i, l;
+                ((this.$10 = Date.now()),
+                  (this.$11 = !0),
                   this.$2({
-                    error: (a = this.$11) != null ? a : n,
+                    error: (i = this.$12) != null ? i : n,
                     failedAt:
-                      (i = this.$12) != null
-                        ? i
+                      (l = this.$13) != null
+                        ? l
                         : o("WAWebVoipQplTimestamp").getQplTimestamp(),
                     type: "requested",
                   }));
@@ -84,64 +91,69 @@ __d(
             }
             return !0;
           }),
+          (n.isRetryingStall = function () {
+            return Date.now() < this.$4;
+          }),
           (n.onDecodedFrame = function () {
-            ((this.$12 = null),
-              (this.$11 = null),
-              (this.$6 = 0),
-              this.$10 && this.$13());
+            ((this.$4 = 0),
+              (this.$13 = null),
+              (this.$12 = null),
+              (this.$7 = 0),
+              this.$11 && this.$14());
           }),
           (n.takeDecoderAction = function () {
-            var e = this.$9;
+            var e = this.$10;
             return e != null
               ? Date.now() - e < c
                 ? "Awaiting the OpenH264 decoder"
-                : (this.$14(), null)
-              : this.$8
-                ? ((this.$8 = !1),
+                : (this.$15(), null)
+              : this.$9
+                ? ((this.$9 = !1),
                   this.$1.replaceDecoder(),
                   "Decoder reclaimed, requesting key frame")
                 : null;
           }),
           (n.onSwitchFailed = function () {
-            ((this.$10 = !1), (this.$3 = null), this.$9 != null && this.$14());
+            ((this.$11 = !1), (this.$3 = null), this.$10 != null && this.$15());
           }),
           (n.onSoftwareFrame = function () {
-            this.$15 ||
-              ((this.$15 = !0), this.$2({ type: "software_frame_rendered" }));
+            this.$16 ||
+              ((this.$16 = !0), this.$2({ type: "software_frame_rendered" }));
           }),
           (n.reset = function () {
-            (this.$16(),
-              (this.$4 = !1),
+            (this.$17(),
+              (this.$5 = !1),
+              (this.$13 = null),
               (this.$12 = null),
-              (this.$11 = null),
-              (this.$5 = null),
-              (this.$6 = 0),
-              (this.$8 = !1),
-              (this.$9 = null),
-              (this.$15 = !1));
+              (this.$6 = null),
+              (this.$4 = 0),
+              (this.$7 = 0),
+              (this.$9 = !1),
+              (this.$10 = null),
+              (this.$16 = !1));
           }),
           (n.dispose = function () {
-            this.$16();
+            this.$17();
           }),
-          (n.$13 = function () {
+          (n.$14 = function () {
             var e,
               t = Date.now(),
               n = (e = this.$3) != null ? e : t;
-            ((this.$3 = n), t - n >= d && this.$16());
+            ((this.$3 = n), t - n >= d && this.$17());
           }),
-          (n.$16 = function () {
+          (n.$17 = function () {
             ((this.$3 = null),
-              this.$10 && ((this.$10 = !1), this.$2({ type: "released" })));
+              this.$11 && ((this.$11 = !1), this.$2({ type: "released" })));
           }),
-          (n.$7 = function (t) {
+          (n.$8 = function (t) {
             var e;
-            ((e = this.$12) != null ||
-              (this.$12 = o("WAWebVoipQplTimestamp").getQplTimestamp()),
+            ((e = this.$13) != null ||
+              (this.$13 = o("WAWebVoipQplTimestamp").getQplTimestamp()),
               o("WAWebVoipSoftwareVideoCodecRequest").isSoftVideoCodecFailure(
                 t,
-              ) || (this.$11 = t));
+              ) || (this.$12 = t));
           }),
-          (n.$14 = function () {
+          (n.$15 = function () {
             (o("WAWebVoipVideoRendererLogging").WARN(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -150,8 +162,8 @@ __d(
                 ])),
               u,
             ),
-              (this.$4 = !0),
-              (this.$9 = null),
+              (this.$5 = !0),
+              (this.$10 = null),
               this.$1.resumeDecoderRecovery());
           }),
           t

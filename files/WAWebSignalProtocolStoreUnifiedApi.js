@@ -13,6 +13,7 @@ __d(
     "WAWebSignalCommonUtils",
     "WAWebSignalConvertApi",
     "WAWebSignalProtocolStoreCacheApi",
+    "WAWebSignalSnapshotGeneration",
     "WAWebSignalStorageUtils",
     "WAWebSignalStoreApi",
     "WAWebUserPrefsMeUser",
@@ -732,8 +733,15 @@ __d(
             this.$2 = y.Persist;
           }),
           (n.generateSnapshot = function () {
-            if (this.$2 === y.Memory)
-              return this.$24(this.$1.generateCacheUpdate());
+            if (this.$2 === y.Memory) {
+              var e = this.$24(this.$1.generateCacheUpdate());
+              return (
+                o("WAWebSignalSnapshotGeneration").recordSignalSnapshot(
+                  e.sessionUpdate.length + e.senderKeyUpdate.length,
+                ),
+                e
+              );
+            }
           }),
           (n.deleteAllCache = function () {
             (o("WALogger")

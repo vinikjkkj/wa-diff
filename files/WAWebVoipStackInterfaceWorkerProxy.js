@@ -479,7 +479,12 @@ __d(
               ])),
           );
           var u = new MessageChannel(),
-            c = new (o("WAWebVoipMessagePortRpc").MessagePortRpc)(u.port1);
+            c = new (o("WAWebVoipMessagePortRpc").MessagePortRpc)(
+              u.port1,
+              function () {
+                return t.GROWABLE_HEAP_U8();
+              },
+            );
           (c.start(),
             o("WAWebVoipQplHelpers").voipInitQplAddPoint(
               o("WAWebVoipQplHelpers").VoipInitQplPoint.RPC_SETUP_START,
@@ -508,6 +513,7 @@ __d(
                 type: "cmd",
                 cmd: "jsWorkerCmd",
                 jsWorkerCmd: "startVoipRpc",
+                reportProgress: !0,
                 rpcPort: u.port2,
                 token: d,
               },

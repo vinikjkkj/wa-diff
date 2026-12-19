@@ -3650,7 +3650,7 @@ __d(
           var Te = H(function (e) {
             var t = yt(an, Ie, e),
               n = t.rep;
-            pn.stopped || st(wn, { componentIdx: 0, dtor: c[19], rep: n });
+            pn.stopped || st(wn, { componentIdx: 0, dtor: c[20], rep: n });
           });
           Jn[3] = Ie;
           var De = [ft, 0];
@@ -3663,7 +3663,7 @@ __d(
           var Ne = H(function (e) {
             var t = yt(an, De, e),
               n = t.rep;
-            pn.stopped || st(wn, { componentIdx: 0, dtor: c[20], rep: n });
+            pn.stopped || st(wn, { componentIdx: 0, dtor: c[19], rep: n });
           });
           Jn[4] = De;
           var Ae = [ft, 0];
@@ -3865,7 +3865,7 @@ __d(
                         }
                         o.endInitialInvocation();
                         var r = n,
-                          i = gt(rn, De, r);
+                          i = gt(rn, Ie, r);
                         if (!i.own)
                           throw new Ln("cannot lift a borrow handle as own");
                         if (i.scope !== 0)
@@ -3878,12 +3878,12 @@ __d(
                             writable: !0,
                             value: r,
                           }),
-                          Ne.register(l, r, l),
+                          Te.register(l, r, l),
                           Object.defineProperty(l, bn, {
                             writable: !0,
                             value: function () {
-                              Ne.unregister(l);
-                              var e = yt(an, De, r);
+                              Te.unregister(l);
+                              var e = yt(an, Ie, r);
                               ((l[bn] = Pe),
                                 (l[Yr] = void 0),
                                 pn.stopped ||
@@ -3969,11 +3969,11 @@ __d(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
                     var e = n[Yr];
-                    if (!e || !(De[e * 2 + 1] >= ht))
+                    if (!e || !(Ie[e * 2 + 1] >= ht))
                       throw TypeError(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
-                    var r = De[e * 2 + 1] - ht,
+                    var r = Ie[e * 2 + 1] - ht,
                       i = Vt(tn, t, ce, T),
                       l = i.ptr,
                       s = i.len,
@@ -4068,11 +4068,11 @@ __d(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
                     var e = n[Yr];
-                    if (!e || !(De[e * 2 + 1] >= ht))
+                    if (!e || !(Ie[e * 2 + 1] >= ht))
                       throw TypeError(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
-                    var r = De[e * 2 + 1] - ht,
+                    var r = Ie[e * 2 + 1] - ht,
                       i = Vt(tn, t, ce, T),
                       l = i.ptr,
                       s = i.len,
@@ -4165,11 +4165,11 @@ __d(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
                     var e = n[Yr];
-                    if (!e || !(De[e * 2 + 1] >= ht))
+                    if (!e || !(Ie[e * 2 + 1] >= ht))
                       throw TypeError(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
-                    var r = De[e * 2 + 1] - ht,
+                    var r = Ie[e * 2 + 1] - ht,
                       i;
                     try {
                       await ge(sn, {
@@ -4268,11 +4268,11 @@ __d(
                           'Resource error: Not a valid "Handle" resource.',
                         );
                       var e = o[Yr];
-                      if (!e || !(Ie[e * 2 + 1] >= ht))
+                      if (!e || !(De[e * 2 + 1] >= ht))
                         throw TypeError(
                           'Resource error: Not a valid "Handle" resource.',
                         );
-                      var a = Ie[e * 2 + 1] - ht,
+                      var a = De[e * 2 + 1] - ht,
                         l = t,
                         u = Array.isArray(l) ? l.length : l.byteLength,
                         c = ce(0, 0, 1, u * 1);
@@ -4498,11 +4498,11 @@ __d(
                         'Resource error: Not a valid "Handle" resource.',
                       );
                     var e = r[Yr];
-                    if (!e || !(Ie[e * 2 + 1] >= ht))
+                    if (!e || !(De[e * 2 + 1] >= ht))
                       throw TypeError(
                         'Resource error: Not a valid "Handle" resource.',
                       );
-                    var o = Ie[e * 2 + 1] - ht,
+                    var o = De[e * 2 + 1] - ht,
                       l = t,
                       s = Array.isArray(l) ? l.length : l.byteLength,
                       u = ce(0, 0, 1, s * 1);
@@ -4527,11 +4527,11 @@ __d(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
                     var g = n[Yr];
-                    if (!g || !(De[g * 2 + 1] >= ht))
+                    if (!g || !(Ie[g * 2 + 1] >= ht))
                       throw TypeError(
                         'Resource error: Not a valid "Matcher" resource.',
                       );
-                    var h = De[g * 2 + 1] - ht,
+                    var h = Ie[g * 2 + 1] - ht,
                       y;
                     try {
                       y = await ge(sn, {
@@ -4803,7 +4803,7 @@ __d(
                       r = { tag: "err", val: i };
                     } else {
                       var b = $e(Jt, T).getInt32((t >>> 0) + 4, !0),
-                        v = gt(rn, Ie, b);
+                        v = gt(rn, De, b);
                       if (!v.own)
                         throw new Ln("cannot lift a borrow handle as own");
                       if (v.scope !== 0)
@@ -4812,12 +4812,12 @@ __d(
                         );
                       var R = n instanceof kt ? n : Object.create(kt.prototype);
                       (Object.defineProperty(R, Yr, { writable: !0, value: b }),
-                        Te.register(R, b, R),
+                        Ne.register(R, b, R),
                         Object.defineProperty(R, bn, {
                           writable: !0,
                           value: function () {
-                            Te.unregister(R);
-                            var e = yt(an, Ie, b);
+                            Ne.unregister(R);
+                            var e = yt(an, De, b);
                             ((R[bn] = Pe),
                               (R[Yr] = void 0),
                               pn.stopped ||
@@ -6729,16 +6729,8 @@ __d(
             },
             ur = function (t) {
               return _t(nn, De, t);
-            };
-          function _r(e) {
-            var t = yt(an, De, e);
-            t.own && st(wn, { componentIdx: 0, dtor: c[20], rep: t.rep });
-          }
-          function gr(e) {
-            var t = yt(an, Ie, e);
-            t.own && st(wn, { componentIdx: 0, dtor: c[19], rep: t.rep });
-          }
-          var hr = be.bind(null, Hr, {
+            },
+            _r = be.bind(null, Hr, {
               componentIdx: 0,
               memoryIdx: 0,
               getMemoryFn: function () {
@@ -6815,8 +6807,8 @@ __d(
               },
               isAsync: !0,
             }),
-            yr = y.bind(null, Vn, {
-              trampolineIdx: 26,
+            gr = y.bind(null, Vn, {
+              trampolineIdx: 24,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: P.manuallyAsync,
@@ -6940,7 +6932,7 @@ __d(
               getReallocFn: void 0,
               importFn: P,
             }),
-            Cr = Ft.bind(null, Or, {
+            hr = Ft.bind(null, Or, {
               componentIdx: 0,
               memoryIdx: 0,
               getMemoryFn: function () {
@@ -6965,7 +6957,7 @@ __d(
                 size32: 1,
               },
             }),
-            Er = Ot.bind(null, Br, {
+            yr = Ot.bind(null, Br, {
               componentIdx: 0,
               memoryIdx: 0,
               getMemoryFn: function () {
@@ -6990,7 +6982,7 @@ __d(
                 size32: 1,
               },
             }),
-            kr = be.bind(null, Hr, {
+            Cr = be.bind(null, Hr, {
               componentIdx: 0,
               memoryIdx: 0,
               getMemoryFn: function () {
@@ -7179,8 +7171,8 @@ __d(
               },
               isAsync: !0,
             }),
-            Ir = y.bind(null, Vn, {
-              trampolineIdx: 30,
+            Er = y.bind(null, Vn, {
+              trampolineIdx: 28,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: j.manuallyAsync,
@@ -7436,12 +7428,12 @@ __d(
               getReallocFn: void 0,
               importFn: j,
             }),
-            Tr = new V.Suspending(
+            kr = new V.Suspending(
               fe(
                 Jr,
                 0,
                 h.bind(null, Un, {
-                  trampolineIdx: 31,
+                  trampolineIdx: 29,
                   componentIdx: 0,
                   isAsync: !1,
                   isManualAsync: K.manuallyAsync,
@@ -7566,12 +7558,12 @@ __d(
                 !1,
               ),
             ),
-            $r = new V.Suspending(
+            Ir = new V.Suspending(
               fe(
                 Jr,
                 0,
                 h.bind(null, Un, {
-                  trampolineIdx: 32,
+                  trampolineIdx: 30,
                   componentIdx: 0,
                   isAsync: !1,
                   isManualAsync: Q.manuallyAsync,
@@ -7851,12 +7843,12 @@ __d(
                 !1,
               ),
             ),
-            Kr = new V.Suspending(
+            Tr = new V.Suspending(
               fe(
                 Jr,
                 0,
                 h.bind(null, Un, {
-                  trampolineIdx: 33,
+                  trampolineIdx: 31,
                   componentIdx: 0,
                   isAsync: !1,
                   isManualAsync: X.manuallyAsync,
@@ -7976,7 +7968,7 @@ __d(
                 !1,
               ),
             ),
-            Qr = Yt.bind(null, zn, {
+            $r = Yt.bind(null, zn, {
               componentIdx: 0,
               isAsync: !1,
               isCancellable: !1,
@@ -7985,19 +7977,19 @@ __d(
                 return T;
               },
             }),
-            ao = U(
+            Kr = U(
               eo,
               fe(
                 Jr,
                 0,
                 function (e, t) {
-                  return Qr(e, t, !0);
+                  return $r(e, t, !0);
                 },
                 !0,
               ),
-              fe(Jr, 0, Qr),
+              fe(Jr, 0, $r),
             ),
-            lo = Xt.bind(null, jn, {
+            Qr = Xt.bind(null, jn, {
               componentIdx: 0,
               isAsync: !1,
               isCancellable: !1,
@@ -8006,8 +7998,8 @@ __d(
                 return T;
               },
             }),
-            uo = y.bind(null, Vn, {
-              trampolineIdx: 36,
+            ao = y.bind(null, Vn, {
+              trampolineIdx: 34,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: Y.manuallyAsync,
@@ -8039,8 +8031,8 @@ __d(
               },
               importFn: Y,
             }),
-            mo = y.bind(null, Vn, {
-              trampolineIdx: 37,
+            lo = y.bind(null, Vn, {
+              trampolineIdx: 35,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: te.manuallyAsync,
@@ -8097,8 +8089,8 @@ __d(
               getReallocFn: void 0,
               importFn: te,
             }),
-            _o = y.bind(null, Vn, {
-              trampolineIdx: 38,
+            uo = y.bind(null, Vn, {
+              trampolineIdx: 36,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: ae.manuallyAsync,
@@ -8155,8 +8147,8 @@ __d(
               getReallocFn: void 0,
               importFn: ae,
             }),
-            go = y.bind(null, Vn, {
-              trampolineIdx: 39,
+            mo = y.bind(null, Vn, {
+              trampolineIdx: 37,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: ie.manuallyAsync,
@@ -8213,8 +8205,8 @@ __d(
               getReallocFn: void 0,
               importFn: ie,
             }),
-            yo = y.bind(null, Vn, {
-              trampolineIdx: 40,
+            _o = y.bind(null, Vn, {
+              trampolineIdx: 38,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: le.manuallyAsync,
@@ -8273,8 +8265,8 @@ __d(
               },
               importFn: le,
             }),
-            bo = y.bind(null, Vn, {
-              trampolineIdx: 41,
+            go = y.bind(null, Vn, {
+              trampolineIdx: 39,
               componentIdx: 0,
               isAsync: !1,
               isManualAsync: se.manuallyAsync,
@@ -8306,30 +8298,30 @@ __d(
               getReallocFn: void 0,
               importFn: se,
             }),
-            So,
-            Lo,
-            ko;
+            yo,
+            bo,
+            So;
           try {
             {
-              var To = l(Mn, {
+              var Lo = l(Mn, {
                   componentIdx: 0,
                   isAsync: !1,
                   callingWasmExport: !0,
                   entryFnName: "<initialize>",
                 }),
-                xo = To.task,
-                Po = To.taskID,
-                No = To.threadID;
-              ((So = xo),
-                (Lo = Po),
-                (ko = No),
-                _e(sn, { componentIdx: 0, taskID: Po, threadID: No }));
+                ko = Lo.task,
+                To = Lo.taskID,
+                xo = Lo.threadID;
+              ((yo = ko),
+                (bo = To),
+                (So = xo),
+                _e(sn, { componentIdx: 0, taskID: To, threadID: xo }));
             }
-            var Mo = yield n(yield no);
-            c = Mo.exports;
-            var wo = yield n(
+            var Po = yield n(yield no);
+            c = Po.exports;
+            var No = yield n(
               yield to,
-              (_e(sn, { componentIdx: 0, taskID: Lo, threadID: ko }),
+              (_e(sn, { componentIdx: 0, taskID: bo, threadID: So }),
               {
                 __proto__: null,
                 $root: {
@@ -8354,20 +8346,12 @@ __d(
                 },
                 "[export]whatsapp:kaleidoscope-browser/classifier@2.0.0": {
                   __proto__: null,
-                  "[resource-drop]handle": Object.assign(
-                    L(Rn, 0, R(qn, 0, gr), !0),
-                    { _jcoMaySuspend: !1 },
-                  ),
-                  "[resource-drop]matcher": Object.assign(
-                    L(Rn, 0, R(qn, 0, _r), !0),
-                    { _jcoMaySuspend: !1 },
-                  ),
                   "[resource-new]handle": Object.assign(
-                    L(Rn, 0, R(qn, 0, ir), !0),
+                    L(Rn, 0, R(qn, 0, ur), !0),
                     { _jcoMaySuspend: !1 },
                   ),
                   "[resource-new]matcher": Object.assign(
-                    L(Rn, 0, R(qn, 0, ur), !0),
+                    L(Rn, 0, R(qn, 0, ir), !0),
                     { _jcoMaySuspend: !1 },
                   ),
                 },
@@ -8507,7 +8491,7 @@ __d(
                 },
               }),
             );
-            ((I = wo.exports),
+            ((I = No.exports),
               (T = I.memory),
               (D = u(
                 An,
@@ -8518,53 +8502,53 @@ __d(
                 !0,
               )));
             try {
-              var Ao = u(An, 0, V.promising(c[6]), !0);
+              var Mo = u(An, 0, V.promising(c[6]), !0);
               x = async function (t, n, r, o) {
-                return (await Ao(t, n, r, o)) >>> 0;
+                return (await Mo(t, n, r, o)) >>> 0;
               };
             } catch (e) {
               x = D;
             }
-            var Fo = yield n(
+            var wo = yield n(
               yield ro,
-              (_e(sn, { componentIdx: 0, taskID: Lo, threadID: ko }),
+              (_e(sn, { componentIdx: 0, taskID: bo, threadID: So }),
               {
                 __proto__: null,
                 actual: {
                   __proto__: null,
-                  0: Object.assign(L(Rn, 0, hr, !0), { _jcoMaySuspend: !1 }),
-                  1: Object.assign(L(Rn, 0, yr, !1), { _jcoMaySuspend: !1 }),
-                  10: Kr,
-                  11: ao,
-                  12: Object.assign(L(Rn, 0, R(qn, 0, lo), !0), {
+                  0: Object.assign(L(Rn, 0, _r, !0), { _jcoMaySuspend: !1 }),
+                  1: Object.assign(L(Rn, 0, gr, !1), { _jcoMaySuspend: !1 }),
+                  10: Tr,
+                  11: Kr,
+                  12: Object.assign(L(Rn, 0, R(qn, 0, Qr), !0), {
                     _jcoMaySuspend: !1,
                   }),
-                  13: Object.assign(L(Rn, 0, uo, !1), { _jcoMaySuspend: !1 }),
-                  14: Object.assign(L(Rn, 0, mo, !1), { _jcoMaySuspend: !1 }),
-                  15: Object.assign(L(Rn, 0, _o, !1), { _jcoMaySuspend: !1 }),
-                  16: Object.assign(L(Rn, 0, go, !1), { _jcoMaySuspend: !1 }),
-                  17: Object.assign(L(Rn, 0, yo, !1), { _jcoMaySuspend: !1 }),
-                  18: Object.assign(L(Rn, 0, bo, !1), { _jcoMaySuspend: !1 }),
+                  13: Object.assign(L(Rn, 0, ao, !1), { _jcoMaySuspend: !1 }),
+                  14: Object.assign(L(Rn, 0, lo, !1), { _jcoMaySuspend: !1 }),
+                  15: Object.assign(L(Rn, 0, uo, !1), { _jcoMaySuspend: !1 }),
+                  16: Object.assign(L(Rn, 0, mo, !1), { _jcoMaySuspend: !1 }),
+                  17: Object.assign(L(Rn, 0, _o, !1), { _jcoMaySuspend: !1 }),
+                  18: Object.assign(L(Rn, 0, go, !1), { _jcoMaySuspend: !1 }),
                   19: Object.assign(
                     I[
                       "whatsapp:kaleidoscope-browser/classifier@2.0.0#[dtor]handle"
                     ],
                     { _jcoMaySuspend: !1 },
                   ),
-                  2: Object.assign(L(Rn, 0, hr, !0), { _jcoMaySuspend: !1 }),
+                  2: Object.assign(L(Rn, 0, _r, !0), { _jcoMaySuspend: !1 }),
                   20: Object.assign(
                     I[
                       "whatsapp:kaleidoscope-browser/classifier@2.0.0#[dtor]matcher"
                     ],
                     { _jcoMaySuspend: !1 },
                   ),
-                  3: Object.assign(L(Rn, 0, Cr, !0), { _jcoMaySuspend: !1 }),
-                  4: Object.assign(L(Rn, 0, Er, !0), { _jcoMaySuspend: !1 }),
-                  5: Object.assign(L(Rn, 0, kr, !0), { _jcoMaySuspend: !1 }),
+                  3: Object.assign(L(Rn, 0, hr, !0), { _jcoMaySuspend: !1 }),
+                  4: Object.assign(L(Rn, 0, yr, !0), { _jcoMaySuspend: !1 }),
+                  5: Object.assign(L(Rn, 0, Cr, !0), { _jcoMaySuspend: !1 }),
                   6: Object.assign(I.cabi_realloc, { _jcoMaySuspend: !1 }),
-                  7: Object.assign(L(Rn, 0, Ir, !1), { _jcoMaySuspend: !1 }),
-                  8: Tr,
-                  9: $r,
+                  7: Object.assign(L(Rn, 0, Er, !1), { _jcoMaySuspend: !1 }),
+                  8: kr,
+                  9: Ir,
                 },
                 main: {
                   __proto__: null,
@@ -8678,7 +8662,7 @@ __d(
                 shim: { __proto__: null, $imports: c.$imports },
               }),
             );
-            ((ue = Fo.exports),
+            ((ue = wo.exports),
               (ce = u(
                 An,
                 0,
@@ -8721,8 +8705,8 @@ __d(
             (pe(Cn, { componentIdx: 0, memoryIdx: 0, memory: T }),
               pe(Cn, { componentIdx: 0, memoryIdx: 0, memory: T }));
           } finally {
-            (W(sn, { componentIdx: 0, taskID: Lo, threadID: ko }),
-              So && (So.resolve([]), So.exit({ skipExclusiveLockCheck: !0 })));
+            (W(sn, { componentIdx: 0, taskID: bo, threadID: So }),
+              yo && (yo.resolve([]), yo.exit({ skipExclusiveLockCheck: !0 })));
           }
           ((ct = V.promising(ue.hook0)),
             (mt = V.promising(ue.hook1)),
@@ -8736,25 +8720,25 @@ __d(
             (Wt = V.promising(ue.hook13)),
             (Ut = V.promising(ue.hook15)),
             (zt = V.promising(ue.hook17)));
-          var Oo = { run: dt },
-            Bo = {
+          var Ao = { run: dt },
+            Fo = {
               Handle: kt,
               Matcher: pt,
               createHandle: Dt,
               liteCheckBuf: Bt,
             },
-            Wo = { mp4RepairMux: qt },
-            qo = { read: Gt, write: on };
+            Oo = { mp4RepairMux: qt },
+            Bo = { read: Gt, write: on };
           return {
             _util: { stop: N.bind(void 0, zr), whenIdle: w.bind(void 0, jr) },
-            classifier: Bo,
-            mediaUtils: Wo,
-            provenance: qo,
-            run: Oo,
-            "wasi:cli/run@0.3.0": Oo,
-            "whatsapp:kaleidoscope-browser/classifier@2.0.0": Bo,
-            "whatsapp:kaleidoscope-browser/media-utils@2.0.0": Wo,
-            "whatsapp:kaleidoscope-browser/provenance@2.0.0": qo,
+            classifier: Fo,
+            mediaUtils: Oo,
+            provenance: Bo,
+            run: Ao,
+            "wasi:cli/run@0.3.0": Ao,
+            "whatsapp:kaleidoscope-browser/classifier@2.0.0": Fo,
+            "whatsapp:kaleidoscope-browser/media-utils@2.0.0": Oo,
+            "whatsapp:kaleidoscope-browser/provenance@2.0.0": Bo,
           };
         })(),
         Mo,

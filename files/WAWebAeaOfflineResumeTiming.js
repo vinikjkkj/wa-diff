@@ -1,20 +1,79 @@
 __d(
   "WAWebAeaOfflineResumeTiming",
   [
+    "WALogger",
     "WAWebAeaAccountState",
     "WAWebAeaRollout",
+    "WAWebBulkMessageWriteTiming",
     "WAWebODS",
+    "WAWebSignalSnapshotGeneration",
     "WAWebWamOfflineResumeReporter",
+    "getErrorSafe",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = [
+    var e,
+      s = 50,
+      u = [
+        [
+          0,
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.clear.all", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.writer.all", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.near50ms.all", e);
+          },
+        ],
+        [
+          100,
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.clear.ge100ms", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.writer.ge100ms", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr(
+              "web.aea.thread_read.near50ms.ge100ms",
+              e,
+            );
+          },
+        ],
+        [
+          1e3,
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.clear.ge1s", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.writer.ge1s", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.near50ms.ge1s", e);
+          },
+        ],
+        [
+          5e3,
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.clear.ge5s", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.writer.ge5s", e);
+          },
+          function (e) {
+            return r("WAWebODS").incr("web.aea.thread_read.near50ms.ge5s", e);
+          },
+        ],
+      ],
+      c = [
         [100, "lt100ms"],
         [1e3, "100ms_1s"],
         [5e3, "1s_5s"],
         [2e4, "5s_20s"],
       ],
-      s = {
+      d = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.open_gossip_age_lower_bound.lt100ms",
@@ -41,7 +100,7 @@ __d(
           );
         },
       },
-      u = {
+      m = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.max_gossip.lt100ms",
@@ -62,7 +121,7 @@ __d(
           return r("WAWebODS").incr("web.aea.offline_timing.max_gossip.ge20s");
         },
       },
-      c = {
+      p = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.max_business_read.lt100ms",
@@ -89,7 +148,7 @@ __d(
           );
         },
       },
-      d = {
+      _ = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.max_device_read.lt100ms",
@@ -116,7 +175,7 @@ __d(
           );
         },
       },
-      m = {
+      f = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.max_thread_state_read.lt100ms",
@@ -143,7 +202,7 @@ __d(
           );
         },
       },
-      p = {
+      g = {
         lt100ms: function () {
           return r("WAWebODS").incr(
             "web.aea.offline_timing.gossip_residual.lt100ms",
@@ -170,16 +229,16 @@ __d(
           );
         },
       },
-      _ = 100,
-      f = Math.random() * _ < r("justknobx")._("4070"),
-      g = null;
-    function h(e, t) {
-      if ((t === void 0 && (t = "gossip"), !e || !f)) return null;
+      h = 100,
+      y = Math.random() * h < r("justknobx")._("4070"),
+      C = null;
+    function b(e, t) {
+      if ((t === void 0 && (t = "gossip"), !e || !y)) return null;
       var n = o("WAWebWamOfflineResumeReporter").OfflineResumeReporter
           .offlineSessionId,
-        r = g;
+        r = C;
       if (
-        ((r == null || r.offlineSessionId !== n) && ((r = k(n)), (g = r)),
+        ((r == null || r.offlineSessionId !== n) && ((r = N(n)), (C = r)),
         r.isComplete)
       )
         return null;
@@ -188,12 +247,15 @@ __d(
         offlineSessionId: n,
         startMs: self.performance.now(),
         isPart: !1,
+        snapshotGeneration: o(
+          "WAWebSignalSnapshotGeneration",
+        ).getSignalSnapshotGeneration(),
         wait: t,
       };
       return (r.openTimers.add(a), a);
     }
-    function y(e) {
-      return e == null || E(e.offlineSessionId) == null
+    function v(e) {
+      return e == null || P(e.offlineSessionId) == null
         ? null
         : {
             offlineSessionId: e.offlineSessionId,
@@ -201,8 +263,8 @@ __d(
             isPart: !0,
           };
     }
-    function C(e, t) {
-      var n = E(t == null ? void 0 : t.offlineSessionId);
+    function S(e, t) {
+      var n = P(t == null ? void 0 : t.offlineSessionId);
       if (!(n == null || t == null)) {
         var r = self.performance.now() - t.startMs;
         if (
@@ -211,36 +273,58 @@ __d(
           t.wait === "gossip")
         ) {
           var o;
-          n.maxMs.gossip = Math.max((o = n.maxMs.gossip) != null ? o : 0, r);
+          ((n.maxMs.gossip = Math.max((o = n.maxMs.gossip) != null ? o : 0, r)),
+            D(n, t));
         }
         e === "gossip" && n.checkedMessageCount++;
       }
     }
-    function b(e, t) {
-      var n = E(e == null ? void 0 : e.offlineSessionId);
+    function R(e, t) {
+      var n = P(e == null ? void 0 : e.offlineSessionId);
       n != null &&
         t === o("WAWebAeaAccountState").AeaAccountState.NOT_SET &&
         n.firstStateCount++;
     }
-    function v(e, t, n) {
-      var r = y(t);
-      return r == null
-        ? n()
-        : n().finally(function () {
-            var t = E(r.offlineSessionId);
-            if (t != null) {
-              var n,
-                o = self.performance.now() - r.startMs;
-              ((t.maxMs[e] = Math.max((n = t.maxMs[e]) != null ? n : 0, o)),
-                e === "threadStateRead" && (t.threadStateReadMs += o));
-            }
-          });
+    function L(e, t, n) {
+      var r = v(t);
+      if (r == null) return n();
+      var a = o("WAWebBulkMessageWriteTiming").getPendingBulkMessageWrite();
+      return n().finally(function () {
+        var t = P(r.offlineSessionId);
+        if (t != null) {
+          var n,
+            o = self.performance.now(),
+            i = o - r.startMs;
+          ((t.maxMs[e] = Math.max((n = t.maxMs[e]) != null ? n : 0, i)),
+            e === "threadStateRead" &&
+              ((t.threadStateReadMs += i), E(t.threadReads, a, i, o)));
+        }
+      });
     }
-    function S(e) {
-      var t = E(e.offlineSessionId);
+    function E(e, t, n, r) {
+      var o = t == null ? void 0 : t.savedAtMs;
+      for (var a of u) {
+        var i,
+          l = a[0],
+          c = a[1],
+          d = a[2],
+          m = a[3];
+        if (n < l) break;
+        var p = t == null ? c : d;
+        if (
+          (e.set(p, ((i = e.get(p)) != null ? i : 0) + 1),
+          o != null && r - o <= s)
+        ) {
+          var _;
+          e.set(m, ((_ = e.get(m)) != null ? _ : 0) + 1);
+        }
+      }
+    }
+    function k(e) {
+      var t = P(e.offlineSessionId);
       if (
         !(t == null || !o("WAWebAeaRollout").isAeaMonitoringEnabled()) &&
-        ((t.isComplete = !0), R(t), !(t.pendingWaitCount > 0))
+        (I(t), !(t.pendingWaitCount > 0))
       ) {
         var n = t.waitMs;
         ((e.aeaOfflineGossipT = Math.round(n.gossip)),
@@ -252,22 +336,38 @@ __d(
           (e.aeaOfflineFirstStateCount = t.firstStateCount));
       }
     }
-    function R(e) {
+    function I(t) {
+      t.isComplete = !0;
+      try {
+        T(t);
+      } catch (t) {
+        o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "AEA offline timing counters unavailable",
+              ])),
+          )
+          .catching(r("getErrorSafe")(t));
+      }
+    }
+    function T(e) {
       var t = self.performance.now(),
         n = Array.from(e.openTimers),
         o = n
           .filter(function (e) {
             return e.wait === "gossip";
           })
-          .map(function (e) {
-            return e.startMs;
+          .map(function (t) {
+            return (D(e, t), t.startMs);
           });
       (r("WAWebODS").incr("web.aea.offline_timing.resume.seen"),
+        x(e.checkedMessageCount + o.length, e.gossipWaitsWithSnapshot),
         o.length > 0 &&
           (r("WAWebODS").incr(
             "web.aea.offline_timing.resume.complete_with_inflight_gossip",
           ),
-          L(s, t - Math.min.apply(Math, o))),
+          $(d, t - Math.min.apply(Math, o))),
         n.some(function (e) {
           return e.wait === "identityBaseline";
         }) &&
@@ -276,14 +376,17 @@ __d(
           ));
       var a = e.maxMs,
         i = e.waitMs;
-      (L(u, a.gossip),
-        L(c, a.businessRead),
-        L(d, a.deviceRead),
-        L(m, a.threadStateRead),
+      ($(m, a.gossip),
+        $(p, a.businessRead),
+        $(_, a.deviceRead),
+        $(f, a.threadStateRead),
+        e.threadReads.forEach(function (e, t) {
+          return t(e);
+        }),
         e.pendingWaitCount === 0 &&
           e.checkedMessageCount > 0 &&
-          L(
-            p,
+          $(
+            g,
             i.gossip -
               i.gossipIdentity -
               i.gossipEligibility -
@@ -291,18 +394,36 @@ __d(
               i.gossipWrite,
           ));
     }
-    function L(t, n) {
-      if (n != null) {
-        var r,
-          o = e.find(function (e) {
-            var t = e[0];
-            return n < t;
+    function D(e, t) {
+      t.snapshotGeneration !==
+        o("WAWebSignalSnapshotGeneration").getSignalSnapshotGeneration() &&
+        e.gossipWaitsWithSnapshot++;
+    }
+    function x(e, t) {
+      (e > 0 &&
+        (r("WAWebODS").incr("web.aea.offline_timing.gossip_wait", e),
+        r("WAWebODS").incr("web.aea.offline_timing.resume.with_gossip")),
+        t > 0 &&
+          (r("WAWebODS").incr(
+            "web.aea.offline_timing.gossip_wait_with_snapshot",
+            t,
+          ),
+          r("WAWebODS").incr(
+            "web.aea.offline_timing.resume.with_gossip_snapshot",
+          )));
+    }
+    function $(e, t) {
+      if (t != null) {
+        var n,
+          r = c.find(function (e) {
+            var n = e[0];
+            return t < n;
           });
-        t[(r = o == null ? void 0 : o[1]) != null ? r : "ge20s"]();
+        e[(n = r == null ? void 0 : r[1]) != null ? n : "ge20s"]();
       }
     }
-    function E(e) {
-      var t = g;
+    function P(e) {
+      var t = C;
       return t != null &&
         !t.isComplete &&
         t.offlineSessionId === e &&
@@ -312,7 +433,7 @@ __d(
         ? t
         : null;
     }
-    function k(e) {
+    function N(e) {
       return {
         offlineSessionId: e,
         isComplete: !1,
@@ -324,6 +445,7 @@ __d(
           identityBaseline: 0,
         },
         checkedMessageCount: 0,
+        gossipWaitsWithSnapshot: 0,
         firstStateCount: 0,
         pendingWaitCount: 0,
         openTimers: new Set(),
@@ -334,14 +456,15 @@ __d(
           threadStateRead: null,
         },
         threadStateReadMs: 0,
+        threadReads: new Map(),
       };
     }
-    ((l.startAeaOfflineTimer = h),
-      (l.startAeaOfflineChildTimer = y),
-      (l.stopAeaOfflineTimer = C),
-      (l.countAeaOfflineStateWrite = b),
-      (l.timeAeaOfflineRead = v),
-      (l.addAeaOfflineResumeTiming = S));
+    ((l.startAeaOfflineTimer = b),
+      (l.startAeaOfflineChildTimer = v),
+      (l.stopAeaOfflineTimer = S),
+      (l.countAeaOfflineStateWrite = R),
+      (l.timeAeaOfflineRead = L),
+      (l.addAeaOfflineResumeTiming = k));
   },
   98,
 );

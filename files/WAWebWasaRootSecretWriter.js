@@ -70,7 +70,11 @@ __d(
           n = t.secret,
           a = t.stanzaId;
         return a == null || n == null
-          ? (await o("WAWebWasaUserPrefs").clearWasaActiveTargetId(e.user), t)
+          ? (t.reason !==
+              o("WAWebWasaRootSecretRecoveryReason")
+                .WASA_RECOVERY_NO_STORED_ACTION &&
+              (await o("WAWebWasaUserPrefs").clearWasaActiveTargetId(e.user)),
+            t)
           : (await p(e, a, n), { reason: "recovered", stanzaId: a });
       } catch (e) {
         return {

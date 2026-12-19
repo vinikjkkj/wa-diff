@@ -17,6 +17,7 @@ __d(
     "WAWebEventEmitter",
     "WAWebFrontendChatGetters",
     "WAWebGroupGatingUtils",
+    "WAWebPollMemberCount",
     "WAWebPonyfillsIdleCallback",
     "WAWebUserUtils",
     "WAWebWamEnumGroupCreateEntryPoint",
@@ -155,7 +156,7 @@ __d(
         .sort(A);
       return {
         chat: e,
-        memberCount: r.length,
+        memberCount: o("WAWebPollMemberCount").getPollMemberCount(r),
         msgKey: t.msgKey,
         options: t.options.map(function (e) {
           var n = a.filter(function (t) {

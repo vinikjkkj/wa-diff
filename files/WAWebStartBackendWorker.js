@@ -854,6 +854,8 @@ __d(
           v = k;
         ((k = o("WAWebBackendWorkerBridge").attachBridgeToPortal(g, h, [
           "businessBroadcastProAudience",
+          "businessBroadcastStatusAudience",
+          "businessBroadcastLastBroadcastAudience",
           "historySync",
           "labyrinthShadow",
           "deviceSync",

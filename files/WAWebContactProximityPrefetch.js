@@ -7,13 +7,14 @@ __d(
     "WAWebContactProximityRanking",
     "WAWebContactProximityWeights",
     "WAWebEventsWaitForOfflineDeliveryEnd",
+    "WAWebForwardProximityRanking",
     "WAWebPonyfillsIdleCallback",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s() {
-      if (c())
+    var e, s;
+    async function u() {
+      if (d())
         try {
           await o("WAWebContactProximityRanking").rankAccountsByProximity({
             weights: o(
@@ -31,16 +32,45 @@ __d(
             .catching(r("getErrorSafe")(t));
         }
     }
-    async function u() {
-      (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
-        c() &&
+    async function c() {
+      if (
+        (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
+        !(!d() && !m()))
+      ) {
+        if (
           (await o(
             "WAWebEventsWaitForOfflineDeliveryEnd",
           ).waitForOfflineDeliveryEnd({ ignoreInit: !0 }),
-          await d(),
-          await s()));
+          await p(),
+          !m())
+        ) {
+          await u();
+          return;
+        }
+        try {
+          await o(
+            "WAWebForwardProximityRanking",
+          ).rankForwardRecipientsByProximity({
+            contactWeights: o(
+              "WAWebContactProximityWeights",
+            ).getContactProximityWeights(),
+            groupWeights: o(
+              "WAWebContactProximityWeights",
+            ).getGroupProximityWeights(),
+          });
+        } catch (e) {
+          o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "[contact-proximity] forward prefetch ranking failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e));
+        }
+      }
     }
-    function c() {
+    function d() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "web_new_chat_picker_contact_proximity_enabled",
@@ -48,15 +78,23 @@ __d(
         ) === !0
       );
     }
-    function d() {
+    function m() {
+      return (
+        o("WAWebABProps").getABPropConfigValue(
+          "web_forward_picker_contact_proximity_enabled",
+          { suppressExposure: !0 },
+        ) === !0
+      );
+    }
+    function p() {
       return new Promise(function (e) {
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
           return e();
         });
       });
     }
-    ((l.prefetchContactProximityRanking = s),
-      (l.prefetchContactProximityAtBoot = u));
+    ((l.prefetchContactProximityRanking = u),
+      (l.prefetchContactProximityAtBoot = c));
   },
   98,
 );

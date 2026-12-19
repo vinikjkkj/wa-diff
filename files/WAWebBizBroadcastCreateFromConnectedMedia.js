@@ -53,8 +53,8 @@ __d(
       } catch (n) {
         return (
           y(t),
-          o("WALogger")
-            .WARN(
+          o("WAWebBizBroadcastHomeMediaErrorUtils").sendHomeFailureLogs(
+            o("WALogger").WARN(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
                   "BB Create From Connected preview failed (",
@@ -63,8 +63,10 @@ __d(
               o("WAWebBizBroadcastHomeMediaErrorUtils").getMediaFailureCategory(
                 n,
               ),
-            )
-            .sendLogs("bb-create-from-connected-preview-failed"),
+            ),
+            "bb-create-from-connected-preview-failed",
+            n,
+          ),
           null
         );
       } finally {

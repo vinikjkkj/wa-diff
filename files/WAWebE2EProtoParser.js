@@ -5,7 +5,6 @@ __d(
     "WAWebABPropsSaga",
     "WAWebAfterReadUtils",
     "WAWebAssociationProtoUtils",
-    "WAWebBotBaseGating",
     "WAWebBotGroupGatingUtils",
     "WAWebBotMetadataProtoUtils",
     "WAWebBotModeSelectionProtoUtils",
@@ -567,7 +566,7 @@ __d(
             .sendLogs("Failed to parse Forwarded Newsletter Message Info.");
         }
       var y = t.forwardedAiBotMessageInfo;
-      if (y != null && o("WAWebBotBaseGating").isAiForwardAttributionEnabled())
+      if (y != null)
         try {
           e.forwardedAiBotMessageInfo = o(
             "WAWebParseForwardedAiBotMessageInfo",

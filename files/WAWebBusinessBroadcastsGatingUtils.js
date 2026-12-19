@@ -84,6 +84,26 @@ __d(
       );
     }
     function f() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_web_bb_recommended_suggested_audience_enabled",
+      );
+    }
+    function g() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_web_bb_suggested_audience_display_order_enabled",
+      );
+    }
+    function h() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_web_bb_status_suggested_audiences_enabled",
+      );
+    }
+    function y() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_web_bb_second_send_suggested_audiences_enabled",
+      );
+    }
+    function C() {
       return (
         u() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -91,7 +111,7 @@ __d(
         )
       );
     }
-    function g(e) {
+    function b(e) {
       return (
         e === void 0 && (e = !1),
         o("WAWebMobilePlatforms").isSMB()
@@ -105,28 +125,28 @@ __d(
           : !1
       );
     }
-    function h() {
+    function v() {
       return (
-        g() &&
+        b() &&
         o("WAWebABProps").getABPropConfigValue(
           "smb_business_broadcast_pro_scheduled_sends_enabled",
         )
       );
     }
-    function y() {
+    function S() {
       return (
-        g() &&
+        b() &&
         o("WAWebABProps").getABPropConfigValue(
           "smb_business_broadcast_pro_campaign_issues_enabled",
         )
       );
     }
-    function C() {
+    function R() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_biz_broadcasts_catalog_attachment",
       );
     }
-    function b() {
+    function L() {
       return (
         Math.max(
           0,
@@ -137,45 +157,45 @@ __d(
         ) * 1e3
       );
     }
-    function v() {
+    function E() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_biz_broadcasts_contextual_entrypoints",
       );
     }
-    function S() {
+    function k() {
       return o("WAWebABProps").getABPropConfigValue(
         "smb_web_bb_home_create_from_enabled",
         { suppressExposure: !0 },
       );
     }
-    function R() {
+    function I() {
       return o("WAWebABProps").getABPropConfigValue(
         "smb_web_bb_home_for_you_enabled",
         { suppressExposure: !0 },
       );
     }
-    function L() {
+    function T() {
       return (
         o(
           "WAWebBizBroadcastProOnboardingStatus",
         ).getBizBroadcastProductTier() ===
-          o("WAWebWamEnumBbTierType").BB_TIER_TYPE.PRO && g()
+          o("WAWebWamEnumBbTierType").BB_TIER_TYPE.PRO && b()
       );
     }
-    function E() {
-      return L();
+    function D() {
+      return T();
     }
-    function k() {
+    function x() {
       return (
-        L() &&
+        T() &&
         o("WAWebABProps").getABPropConfigValue(
           "smb_business_broadcast_pro_account_insights_enabled",
         )
       );
     }
-    function I() {
+    function $() {
       return (
-        L() &&
+        T() &&
         o("WAWebABProps").getABPropConfigValue(
           "smb_business_broadcast_pro_home_redesign_enabled",
         )
@@ -187,19 +207,23 @@ __d(
       (l.isBizBroadcastAllowedForCoexAccount = m),
       (l.isBizBroadcastInThreadInsightMetricsEnabled = p),
       (l.isBizBroadcastDuplicateEnabled = _),
-      (l.isBizBroadcastSendToMoreAudiencesEnabled = f),
-      (l.isBizBroadcastProEnabled = g),
-      (l.isBizBroadcastProScheduledSendsEnabled = h),
-      (l.isBizBroadcastProCampaignIssuesEnabled = y),
-      (l.isBizBroadcastCatalogAttachmentEnabled = C),
-      (l.getBizBroadcastCreateFromMinRefreshIntervalMs = b),
-      (l.isBizBroadcastContextualEntrypointsEnabled = v),
-      (l.isBizBroadcastCreateFromEnabled = S),
-      (l.isBizBroadcastForYouEnabled = R),
-      (l.isBizBroadcastProUser = L),
-      (l.isBizBroadcastProSmartAudiencesEnabled = E),
-      (l.isBizBroadcastProAccountInsightsEnabled = k),
-      (l.isBizBroadcastProHomeRedesignEnabled = I));
+      (l.isBizBroadcastRecommendedSuggestedAudienceEnabled = f),
+      (l.isBizBroadcastSuggestedAudienceDisplayOrderEnabled = g),
+      (l.isBizBroadcastStatusSuggestedAudiencesEnabled = h),
+      (l.isBizBroadcastSecondSendSuggestedAudiencesEnabled = y),
+      (l.isBizBroadcastSendToMoreAudiencesEnabled = C),
+      (l.isBizBroadcastProEnabled = b),
+      (l.isBizBroadcastProScheduledSendsEnabled = v),
+      (l.isBizBroadcastProCampaignIssuesEnabled = S),
+      (l.isBizBroadcastCatalogAttachmentEnabled = R),
+      (l.getBizBroadcastCreateFromMinRefreshIntervalMs = L),
+      (l.isBizBroadcastContextualEntrypointsEnabled = E),
+      (l.isBizBroadcastCreateFromEnabled = k),
+      (l.isBizBroadcastForYouEnabled = I),
+      (l.isBizBroadcastProUser = T),
+      (l.isBizBroadcastProSmartAudiencesEnabled = D),
+      (l.isBizBroadcastProAccountInsightsEnabled = x),
+      (l.isBizBroadcastProHomeRedesignEnabled = $));
   },
   98,
 );

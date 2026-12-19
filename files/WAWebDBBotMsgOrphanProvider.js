@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBotGating",
     "WAWebBotGroupGatingUtils",
+    "WAWebBotOrphanReplyLogger",
     "WAWebBotTypes",
     "WAWebCommonMsgSubtypeTypes",
     "WAWebMessageAddOnType",
@@ -25,11 +26,10 @@ __d(
       g,
       h,
       y,
-      C,
-      b = r("requireDeferred")("WAWebReprocessOrphanBotMsg").__setRef(
+      C = r("requireDeferred")("WAWebReprocessOrphanBotMsg").__setRef(
         "WAWebDBBotMsgOrphanProvider",
       ),
-      v = {
+      b = {
         type: o("WAWebMessageAddOnType").MessageAddOnType.BotMsmsg,
         matches: function (t) {
           return (
@@ -45,19 +45,19 @@ __d(
           return !1;
         },
         processOrphansForNewMsg: function (t, n) {
-          return L(n);
+          return R(n);
         },
         onRecordsPurged: function (t) {
-          return (S(t), Promise.resolve());
+          return (v(t), Promise.resolve());
         },
       };
-    async function S(t) {
+    async function v(t) {
       try {
-        var n = await b.load(),
+        var n = await C.load(),
           a = n.postPurgedOrphanBotMsgFailure;
         await Promise.all(
           t.map(function (e) {
-            return R(e, a);
+            return S(e, a);
           }),
         );
       } catch (t) {
@@ -72,7 +72,7 @@ __d(
           .sendLogs("bot-orphan-purge-metric-failed", { sampling: 0.01 });
       }
     }
-    async function R(e, t) {
+    async function S(e, t) {
       var n = e.parsedMsgPayload,
         a = n == null ? void 0 : n.botOrphanStanza;
       if (a != null)
@@ -98,8 +98,8 @@ __d(
             .sendLogs("bot-orphan-purge-metric-failed", { sampling: 0.01 });
         }
     }
-    async function L(e) {
-      var t = E(e),
+    async function R(e) {
+      var t = L(e),
         n = t.heldOrphanMsgKeys,
         a = t.orphans;
       if (
@@ -120,7 +120,7 @@ __d(
         return { retainedOrphanMsgKeys: n };
       var i;
       try {
-        var l = await b.load();
+        var l = await C.load();
         i = l.reprocessOrphanBotMsg;
       } catch (e) {
         return (
@@ -152,13 +152,17 @@ __d(
           try {
             var n = t.msgKey,
               a = t.parsedMsgPayload,
-              l = I(t, p);
+              l = k(t, p);
             if (l != null) {
               l === "held" && m.add(n);
               return;
             }
             var s = await T(t, i);
-            (s.retain && m.add(n),
+            (o("WAWebBotOrphanReplyLogger").logBotOrphanReplyReplayed({
+              orphan: t,
+              outcome: I(s),
+            }),
+              s.retain && m.add(n),
               !s.replayed &&
                 (a == null ? void 0 : a.botEditType) ===
                   o("WAWebBotTypes").BotMsgEditType.FIRST &&
@@ -191,10 +195,10 @@ __d(
         { retainedOrphanMsgKeys: [].concat(n, Array.from(m)) }
       );
     }
-    function E(e) {
+    function L(e) {
       if (o("WAWebBotGating").isBotOrphanMsgEnabled())
         return { heldOrphanMsgKeys: [], orphans: e };
-      var t = e.filter(k),
+      var t = e.filter(E),
         n =
           t.length > 0 &&
           o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
@@ -212,7 +216,7 @@ __d(
         orphans: n,
       };
     }
-    function k(e) {
+    function E(e) {
       try {
         return r("WAWebMsgKey").fromString(e.msgKey).remote.isGroup();
       } catch (t) {
@@ -233,7 +237,7 @@ __d(
         );
       }
     }
-    function I(e, t) {
+    function k(e, t) {
       var n;
       if (B(e) === w) return null;
       var r = (n = e.parsedMsgPayload) == null ? void 0 : n.botEditTargetId;
@@ -250,6 +254,11 @@ __d(
               .sendLogs("bot-orphan-stream-edit-unkeyable", { sampling: 0.01 }),
           null)
         : t.get(r);
+    }
+    function I(e) {
+      var t = e.replayed,
+        n = e.retain;
+      return t ? "ok" : n ? "held" : "dead";
     }
     async function T(e, t) {
       var n,
@@ -307,20 +316,11 @@ __d(
     }
     function D(e, t, n) {
       var r,
-        a,
-        i,
-        l =
-          (r =
-            (a = e.parsedMsgPayload) == null || (a = a.id) == null
-              ? void 0
-              : a.id) != null
-            ? r
-            : x(e.msgKey),
-        s =
-          (i = e.parsedMsgPayload) == null || (i = i.id) == null
+        a =
+          (r = e.parsedMsgPayload) == null || (r = r.id) == null
             ? void 0
-            : i.id;
-      (s == null
+            : r.id;
+      a == null
         ? o("WALogger")
             .ERROR(
               h ||
@@ -330,20 +330,7 @@ __d(
             )
             .tags("messaging")
             .sendLogs("bot-orphan-stream-head-unkeyable")
-        : n.set(s, t.retain ? "held" : "dead"),
-        o("WALogger")
-          .WARN(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
-                "[BotMsgOrphanProvider] stream head ",
-                " did not replay (",
-                ")",
-              ])),
-            l,
-            t.retain ? "held" : "dead",
-          )
-          .tags("messaging")
-          .sendLogs("bot-orphan-stream-head-unreplayed", { sampling: 0.01 }));
+        : n.set(a, t.retain ? "held" : "dead");
     }
     function x(e) {
       var t;
@@ -366,8 +353,8 @@ __d(
         l.length > 0 &&
           o("WALogger")
             .WARN(
-              C ||
-                (C = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "[BotMsgOrphanProvider] ranks ",
                   " have a row without a sender timestamp, ordering them by arrival",
                 ])),
@@ -431,7 +418,7 @@ __d(
                   );
                 })();
     }
-    ((l.botMsgOrphanProvider = v), (l.processBotMsgOrphans = L));
+    ((l.botMsgOrphanProvider = b), (l.processBotMsgOrphans = R));
   },
   98,
 );

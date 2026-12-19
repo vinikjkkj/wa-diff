@@ -1,63 +1,116 @@
 __d(
   "WAWebVoipCleanupHealth",
-  ["WACustomError", "WALogger", "WAWebODS", "getErrorSafe"],
+  [
+    "WACustomError",
+    "WALogger",
+    "WAWebODS",
+    "WAWebVoipDeferredBootLogging",
+    "getErrorSafe",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = 3e4,
-      u = 3e3,
-      c = 2 * u,
-      d = null;
-    function m(e) {
-      d != null && window.clearTimeout(d.timer);
-      var t = window.setTimeout(function () {
-          d === n && f(n, "background");
-        }, s),
-        n = { probe: e, timer: t, blocked: !1 };
+      s,
+      u = 3e4,
+      c = 3e3,
+      d = 2 * c,
+      m = null;
+    function p(t) {
+      var n,
+        a = (n = m) == null ? void 0 : n.progress;
+      if (a == null || t == null || a.position !== t) return "unknown";
+      try {
+        return a.read();
+      } catch (t) {
+        return (
+          o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+            function () {
+              return o("WALogger")
+                .WARN(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "voip: [Fieldstats] cannot read worker progress",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(t));
+            },
+          ),
+          "unavailable"
+        );
+      }
+    }
+    function _(e, t) {
+      m != null && window.clearTimeout(m.timer);
+      var n = window.setTimeout(function () {
+          m === r && C(r, "background");
+        }, u),
+        r = { probe: e, progress: t, timer: n, blocked: !1, missedProbe: !1 };
       return (
-        (d = n),
-        function () {
-          d === n && (window.clearTimeout(t), (d = null));
+        (m = r),
+        function (e) {
+          m === r && (window.clearTimeout(n), (m = null), f(r, e));
         }
       );
     }
-    function p() {
+    function f(e, t) {
+      t === "reply" &&
+        e.missedProbe &&
+        o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+          function () {
+            return r("WAWebODS").incr(
+              "web.call.fieldstats.cleanup_progress_after_probe_timeout",
+            );
+          },
+        );
+    }
+    function g(e) {
+      (e.missedProbe ||
+        ((e.missedProbe = !0),
+        o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+          function () {
+            return r("WAWebODS").incr(
+              "web.call.fieldstats.cleanup_first_probe_timeout",
+            );
+          },
+        )),
+        r("WAWebODS").incr("web.call.fieldstats.cleanup_probe_timeout"));
+    }
+    function h() {
       var e;
-      return ((e = d) == null ? void 0 : e.blocked) === !0;
+      return ((e = m) == null ? void 0 : e.blocked) === !0;
     }
-    function _() {
-      return d == null ? null : f(d, "outgoing");
+    function y() {
+      return m == null ? null : C(m, "outgoing");
     }
-    async function f(t, n) {
-      var a = Date.now();
+    async function C(e, t) {
+      var n = Date.now();
       try {
-        return (await t.probe(u), (t.blocked = !1), !1);
-      } catch (l) {
-        if (d !== t) return !1;
-        if (l instanceof o("WACustomError").TimeoutError) {
-          var i = Date.now() - a;
-          return i > c || i < 0
+        return (await e.probe(c), (e.blocked = !1), !1);
+      } catch (i) {
+        if (m !== e) return !1;
+        if (i instanceof o("WACustomError").TimeoutError) {
+          var a = Date.now() - n;
+          return a > d || a < 0
             ? !1
-            : (n === "background" && (t.blocked = !0),
-              r("WAWebODS").incr("web.call.fieldstats.cleanup_probe_timeout"),
-              !0);
+            : (t === "background" && (e.blocked = !0), g(e), !0);
         }
         return (
           o("WALogger")
             .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [Fieldstats] cleanup worker probe failed",
                 ])),
             )
-            .catching(r("getErrorSafe")(l)),
+            .catching(r("getErrorSafe")(i)),
           !1
         );
       }
     }
-    ((l.trackVoipCleanup = m),
-      (l.isCleanupWorkerBlocked = p),
-      (l.checkPendingVoipCleanup = _));
+    ((l.readCleanupProgress = p),
+      (l.trackVoipCleanup = _),
+      (l.isCleanupWorkerBlocked = h),
+      (l.checkPendingVoipCleanup = y));
   },
   98,
 );

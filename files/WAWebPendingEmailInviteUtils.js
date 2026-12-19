@@ -5,16 +5,16 @@ __d(
     var e = 1e3,
       u = 7,
       c = u * o("WATimeUtils").DAY_MILLISECONDS,
-      d = 2,
+      d = 3,
       m = d * o("WATimeUtils").DAY_MILLISECONDS,
       p = 3;
     function _(t, n) {
       return t.expireTs * e <= n;
     }
-    function f(t, n, r) {
-      r === void 0 && (r = c);
-      var o = t.expireTs * e - n;
-      return o > 0 && o <= r;
+    function f(t, n, r, o) {
+      (r === void 0 && (r = c), o === void 0 && (o = !1));
+      var a = t.expireTs * e - n;
+      return a > 0 && (o ? a < r : a <= r);
     }
     function g(e) {
       var t;
@@ -29,26 +29,28 @@ __d(
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "", [s._plural(r, "number")]);
     }
-    function y(t, n, r) {
-      r === void 0 && (r = c);
-      var o = new Date(n);
+    function y(t, n, r, o) {
+      (r === void 0 && (r = c), o === void 0 && (o = !1));
+      var a = new Date(n);
       return (
-        o.setHours(24, 0, 0, 0),
-        t.reduce(function (t, o) {
-          var a = o.expireTs,
-            i = a * e;
-          return [i - r, i].reduce(function (e, t) {
+        a.setHours(24, 0, 0, 0),
+        t.reduce(function (t, a) {
+          var i = a.expireTs,
+            l = i * e,
+            s = l - r + (o ? 1 : 0);
+          return [s, l].reduce(function (e, t) {
             return t > n && t < e ? t : e;
           }, t);
-        }, o.getTime())
+        }, a.getTime())
       );
     }
-    function C(e, t, n, r, o) {
+    function C(e, t, n, r, o, a) {
       return (
         o === void 0 && (o = c),
+        a === void 0 && (a = !1),
         e
           .filter(function (e) {
-            return b(e.email, t) && (!n || f(e, r, o));
+            return b(e.email, t) && (!n || f(e, r, o, a));
           })
           .sort(function (e, t) {
             return e.expireTs - t.expireTs;

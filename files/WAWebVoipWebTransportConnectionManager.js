@@ -16,6 +16,7 @@ __d(
     "WAWebVoipWebTransportCallSummary",
     "WAWebVoipWebTransportDataChannelThreadManager",
     "WAWebVoipWebTransportDlProbeODS",
+    "WAWebVoipWebTransportReadinessODS",
     "WAWebVoipWebTransportSessionEndODS",
     "err",
     "getErrorSafe",
@@ -337,11 +338,12 @@ __d(
           e,
         ),
           tt(t, !0, function () {
-            for (var e of n)
+            o("WAWebVoipWebTransportReadinessODS").logWtRingingDeadline(e, t);
+            for (var r of n)
               o(
                 "WAWebVoipWebTransportCallSummary",
               ).recordWtRelayAttemptComplete(
-                e,
+                r,
                 o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Timeout,
                 "connection_timeout",
               );

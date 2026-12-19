@@ -22,6 +22,7 @@ __d(
     "adsUEditorSelectedCampaignIDsSelector",
     "gkx",
     "isTruthy",
+    "justknobx",
     "qex",
   ],
   function (t, n, r, o, a, i, l) {
@@ -53,7 +54,7 @@ __d(
     function p(e, t, n, a, i, l) {
       var s = null;
       if (t === "lifetime") {
-        var u = I(n, a);
+        var u = T(n, a);
         s = o(
           "AdsMessagesCampaignBudgetPluginSimilarAdvertiserRecommendationCommon",
         ).getSABRLifetimeBudgetDefaultRecommendation(e, u, l);
@@ -77,7 +78,7 @@ __d(
     }
     function f(e, t, n, a, i, l, s, c) {
       if (e !== "lifetime" && e !== "daily") return null;
-      var d = x(i, a, l, s, c);
+      var d = $(i, a, l, s, c);
       if (!r("isTruthy")(d)) return null;
       d = o(
         "AdsMessagesCampaignBudgetPluginSimilarAdvertiserRecommendationCommon",
@@ -122,7 +123,7 @@ __d(
                   : l.budget) != null
                 ? i
                 : null,
-            zo: (s = x(e, t, n, a.zo, a.dfo)) != null ? s : null,
+            zo: (s = $(e, t, n, a.zo, a.dfo)) != null ? s : null,
           },
           {
             relayAvailable: !0,
@@ -139,7 +140,7 @@ __d(
                   : c.budget) != null
                 ? u
                 : null,
-            zo: (d = x(e, t, n)) != null ? d : null,
+            zo: (d = $(e, t, n)) != null ? d : null,
           },
         );
       }
@@ -167,7 +168,14 @@ __d(
           });
         }));
     }
-    function b(e, t, n, a, i, l, s) {
+    function b(e, t, n, r, o, a, i) {
+      return (
+        a === void 0 && (a = null),
+        i === void 0 && (i = !1),
+        v(e, t, n, r, o, a, i).sabrZOOrCurrentBudget
+      );
+    }
+    function v(e, t, n, a, i, l, s) {
       (l === void 0 && (l = null), s === void 0 && (s = !1));
       var c = h(t.account_id, e, n, i);
       y(e, n, i, c);
@@ -199,49 +207,56 @@ __d(
       return (
         C("ctx_daily_budget_default_impression", _, e, a, p, d, n, i),
         C("ctx_am_non_cbo_zo_budget_recommendation", _, e, a, p, m, n, i),
-        p
+        {
+          sabrZOBudget: Math.max(d != null ? d : 0, m != null ? m : 0),
+          sabrZOOrCurrentBudget: p,
+        }
       );
     }
-    var v = new Set([
+    var S = new Set([
         e.MESSENGER,
         e.MESSAGING_MESSENGER_WHATSAPP,
         e.MESSAGING_INSTAGRAM_DIRECT_MESSENGER,
         e.MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP,
       ]),
-      S = new Set([
+      R = new Set([
         (s = r("AdsAPIOptimizationGoals")).MESSAGING_PURCHASE_CONVERSION,
         s.LEAD_GENERATION,
         s.VALUE,
         s.RETURN_ON_AD_SPEND,
       ]);
-    function R(e, t, n, o, a) {
-      var i;
-      if (!v.has(t) || (n != null && S.has(n))) return null;
-      var l =
-        (i = r("AdsPageStore").get(e)) == null
+    function L(e, t, n, o, a, i) {
+      var l;
+      if (!S.has(t) || (n != null && R.has(n))) return null;
+      var s =
+        (l = r("AdsPageStore").get(e)) == null
           ? void 0
-          : i.ctx_effective_value_budget_daily_anchor;
-      if (l == null || l <= (o != null ? o : 0)) return null;
-      var s = r("qex")._("3057"),
-        u = r("gkx")("30063");
+          : l.ctx_effective_value_budget_daily_anchor;
+      if (s == null) return null;
+      var u = !(s <= (a != null ? a : 0));
+      if (!u && (r("justknobx")._("2509") || s <= (o != null ? o : 0)))
+        return null;
+      var c = r("qex")._("3057"),
+        d = r("gkx")("30063");
       return (
-        s != null &&
+        c != null &&
+          u &&
           C(
             "ctx_evb_default_budget",
-            a,
+            i,
             e,
-            o,
-            l,
+            a,
+            s,
             null,
             t,
             n,
             "ctx_effective_value_budget",
-            s ? "test" : "control",
+            c ? "test" : "control",
           ),
-        s === !0 || u ? l : null
+        (c === !0 || d) && u ? s : null
       );
     }
-    function L(e, t, n, a, i, l) {
+    function E(e, t, n, a, i, l) {
       l === void 0 && (l = r("AdsAPIOptimizationGoals").CONVERSATIONS);
       var s = b(e, t, n, null, l),
         u = !1,
@@ -273,7 +288,7 @@ __d(
       }
       return null;
     }
-    function E(e, t, n) {
+    function k(e, t, n) {
       if (e != null && t != null) {
         var o = e.getValueForIndex(0),
           a = t.getValueForIndex(0);
@@ -285,7 +300,7 @@ __d(
       }
       return u;
     }
-    function k(e, t, n, r, a, i, l, s, u) {
+    function I(e, t, n, r, a, i, l, s, u) {
       if (s === "lifetime")
         return b(
           t,
@@ -295,8 +310,8 @@ __d(
           u,
         );
       if (s === "daily") {
-        var c = E(r, a, e.timezone_id);
-        return L(
+        var c = k(r, a, e.timezone_id);
+        return E(
           t,
           e,
           n,
@@ -307,7 +322,7 @@ __d(
       }
       return null;
     }
-    function I(e, t) {
+    function T(e, t) {
       var n;
       if (e instanceof r("AdsUniformValue")) {
         var o = e.getValue();
@@ -322,7 +337,7 @@ __d(
         n && a ? Math.floor(r("adsCampaignGetCampaignDayCount")(n, a)) : void 0;
       return l;
     }
-    function T(e) {
+    function D(e) {
       var t = [
         r("AdsAPIOptimizationGoals").CONVERSATIONS,
         r("AdsAPIOptimizationGoals").MESSAGING_PURCHASE_CONVERSION,
@@ -331,7 +346,7 @@ __d(
       ];
       return t.includes(e);
     }
-    function D() {
+    function x() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var r = Math.max.apply(
@@ -342,7 +357,7 @@ __d(
       );
       return r > 0 ? r : null;
     }
-    function x(e, t, n, a, i) {
+    function $(e, t, n, a, i) {
       if (e == null || !r("isTruthy")(t)) return null;
       if (o("AdsDFOBudgetGuidanceUtils").isEligibleCampaignForDFOSABRZO(t, n)) {
         var l = o("AdsDFOBudgetGuidanceUtils").getDFOZOBudgetRecommendation(
@@ -358,7 +373,7 @@ __d(
         )
           return l;
       }
-      if (!T(n)) return null;
+      if (!D(n)) return null;
       if (a !== void 0 && m.has(t)) return a;
       var s = r("AdsPageStore").get(e),
         u =
@@ -379,14 +394,14 @@ __d(
         case r("AdCampaignDestination").MESSENGER:
           return u;
         case r("AdCampaignDestination").MESSAGING_MESSENGER_WHATSAPP:
-          return D(u, d);
+          return x(u, d);
         case r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_MESSENGER:
-          return D(c, u);
+          return x(c, u);
         case r("AdCampaignDestination")
           .MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP:
-          return D(c, u, d);
+          return x(c, u, d);
         case r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_WHATSAPP:
-          return D(c, d);
+          return x(c, d);
         default:
           return null;
       }
@@ -396,11 +411,12 @@ __d(
       (l.getBudgetRecommendationByModeForSABR = p),
       (l.getBudgetRecommendationByModeForZO = f),
       (l.getBudgetRecommendationForSABRZOCombinedBudgetAdvertiserCurrency = b),
-      (l.getEVBDefaultDailyBudgetAdvertiserCurrency = R),
-      (l.getSABRZOBudgetDefaultByModeOnBudgetModeSwitch = k),
-      (l.getDurationFromStartTimeAndEndTime = I),
-      (l.isCTXOptimizationGoal = T),
-      (l.getCTXZOBudgetRecommendationForNonCBO = x));
+      (l.getBudgetRecommendationsForSABRZOCombinedBudgetAdvertiserCurrency = v),
+      (l.getEVBDefaultDailyBudgetAdvertiserCurrency = L),
+      (l.getSABRZOBudgetDefaultByModeOnBudgetModeSwitch = I),
+      (l.getDurationFromStartTimeAndEndTime = T),
+      (l.isCTXOptimizationGoal = D),
+      (l.getCTXZOBudgetRecommendationForNonCBO = $));
   },
   98,
 );

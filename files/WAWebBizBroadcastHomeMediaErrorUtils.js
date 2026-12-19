@@ -1,8 +1,17 @@
 __d(
   "WAWebBizBroadcastHomeMediaErrorUtils",
-  [],
-  function (t, n, r, o, a, i) {
-    function e(e) {
+  ["WALogger", "WAWebBizBroadcastForYouFailureLog"],
+  function (t, n, r, o, a, i, l) {
+    var e = new Set([
+      "AbortError",
+      "FetchAdAccountTokenError",
+      "GraphQLServerError",
+      "NetworkError",
+      "TimeoutError",
+      "bootload",
+      "network",
+    ]);
+    function s(e) {
       return (function (e) {
         return e === "AbortError"
           ? "abort"
@@ -21,7 +30,19 @@ __d(
                       : "unknown";
       })(e instanceof Error ? e.name : null);
     }
-    i.getMediaFailureCategory = e;
+    function u(t, n, r) {
+      var a = o("WAWebBizBroadcastForYouFailureLog").getErrorKind(r);
+      if (!e.has(a)) {
+        t.sendLogs(n);
+        return;
+      }
+      t.tags(a).sendLogs(n, {
+        sampling: 0,
+        sendLogsType: o("WALogger").SendLogsType.COUNTING_STAT,
+        skipFBLoggerReporting: !0,
+      });
+    }
+    ((l.getMediaFailureCategory = s), (l.sendHomeFailureLogs = u));
   },
-  66,
+  98,
 );

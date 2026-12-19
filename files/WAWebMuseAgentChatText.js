@@ -29,7 +29,7 @@ __d(
         avatars: i,
         connectionsByMuseId: m,
         memberNames: c,
-        ownMuseId: r != null ? r : v(t),
+        ownMuseId: r != null ? r : R(t),
         ownMuseName: o("WAWebHatchJsonReaders").trimToNull(
           (a = e.ownMuseName) != null ? a : "",
         ),
@@ -85,8 +85,8 @@ __d(
                 ? void 0
                 : m.museAvatar,
         museId: d,
-        name: _ != null ? _ : b(),
-        ownerLabel: C(u, p),
+        name: _ != null ? _ : S(),
+        ownerLabel: v(u, p),
       };
     }
     function _(e, t) {
@@ -115,10 +115,20 @@ __d(
           );
         });
     }
-    function f() {
+    function f(e) {
+      var t;
+      return (t = o("WAWebHatchJsonReaders").trimToNull(e != null ? e : "")) !=
+        null
+        ? t
+        : S();
+    }
+    function g() {
       return s._(/*BTDS*/ "");
     }
-    function g(e, t) {
+    function h() {
+      return s._(/*BTDS*/ "");
+    }
+    function y(e, t) {
       var n,
         r = p(
           {
@@ -134,9 +144,9 @@ __d(
         o = r.name,
         a = r.ownerLabel;
       return e.change === "joined"
-        ? h(o)
+        ? C(o)
         : e.change === "left"
-          ? y(o, a)
+          ? b(o, a)
           : (function () {
               throw Error(
                 "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -144,12 +154,12 @@ __d(
               );
             })();
     }
-    function h(e) {
+    function C(e) {
       return s._(/*BTDS*/ "", [
         s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
       ]);
     }
-    function y(e, t) {
+    function b(e, t) {
       return t != null
         ? s._(/*BTDS*/ "", [
             s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
@@ -159,7 +169,7 @@ __d(
             s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
           ]);
     }
-    function C(e, t) {
+    function v(e, t) {
       return e
         ? s._(/*BTDS*/ "")
         : t == null
@@ -171,10 +181,10 @@ __d(
               ),
             ]);
     }
-    function b() {
+    function S() {
       return s._(/*BTDS*/ "").toString();
     }
-    function v(e) {
+    function R(e) {
       var t = new Set();
       for (var n of e) {
         var r = n.author,
@@ -189,8 +199,10 @@ __d(
       (l.museAgentChatMessageMuse = m),
       (l.museAgentChatMuse = p),
       (l.museAgentChatMemberMuses = _),
-      (l.museAgentChatUnavailableText = f),
-      (l.museAgentChatMembershipText = g));
+      (l.museAgentChatMuseName = f),
+      (l.museAgentChatGroupMuseLabel = g),
+      (l.museAgentChatUnavailableText = h),
+      (l.museAgentChatMembershipText = y));
   },
   226,
 );

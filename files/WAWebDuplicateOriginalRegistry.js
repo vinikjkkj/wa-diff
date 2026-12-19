@@ -8,127 +8,139 @@ __d(
     "WAWebWamEnumDuplicateOriginalStateType",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = 4096,
-      s = 300 * 1e3,
-      u = 0.1,
-      c = h(),
-      d = c.decryptStart,
-      m = c.decrypted,
-      p = c.processingFailed,
-      _ = c.staged,
-      f = c.classify,
-      g = c.reset;
-    function h() {
-      var t, n, r, a, i, l, c, d, m;
-      function p(e) {
-        var o, s, p;
+    var e;
+    function s(t) {
+      e = t;
+    }
+    function u(t, n, r) {
+      var o = e;
+      o != null &&
+        R(void 0, function () {
+          p.isActive() && o(t, n, r);
+        });
+    }
+    var c = 4096,
+      d = 300 * 1e3,
+      m = 0.1,
+      p = b(),
+      _ = p.decryptStart,
+      f = p.decrypted,
+      g = p.processingFailed,
+      h = p.staged,
+      y = p.classify,
+      C = p.reset;
+    function b() {
+      var e, t, n, r, a, i, l, s, u;
+      function p(o) {
+        var c, d, p;
         return (
-          (o = m) == null || o.cancel(),
-          (t = (s = e.isSampled) != null ? s : Math.random() < u),
-          (n =
-            (p = e.now) != null
+          (c = u) == null || c.cancel(),
+          (e = (d = o.isSampled) != null ? d : Math.random() < m),
+          (t =
+            (p = o.now) != null
               ? p
               : function () {
                   return globalThis.performance.now();
                 }),
-          (r = null),
-          (a = new WeakMap()),
-          (i = new Map()),
-          (l = 1),
-          (d = null),
-          (m = null),
-          (c = n()),
+          (n = null),
+          (r = new WeakMap()),
+          (a = new Map()),
+          (i = 1),
+          (s = null),
+          (u = null),
+          (l = t()),
           function () {
-            return i.size;
+            return a.size;
           }
         );
       }
       function _() {
-        return (r != null || (r = t && y()), r);
+        return (n != null || (n = e && v()), n);
       }
       function f(e) {
-        for (var t of i) {
+        for (var t of a) {
           var n = t[0],
             r = t[1];
-          if (e - r.registeredAtMs < s) break;
-          i.delete(n);
+          if (e - r.registeredAtMs < d) break;
+          a.delete(n);
         }
       }
       function g() {
-        return i.size === 0 ? !1 : (f(n()), !0);
+        return a.size === 0 ? !1 : (f(t()), !0);
       }
       function h(e) {
-        var t = i.values().next().value;
+        var t = a.values().next().value;
         if (t == null) {
           var n;
-          (n = m) == null || n.cancel();
+          (n = u) == null || n.cancel();
           return;
         }
-        (m != null || (m = new (o("WAShiftTimer").ShiftTimer)(v)),
-          m.onOrBefore(Math.max(0, t.registeredAtMs + s - e)));
+        (u != null || (u = new (o("WAShiftTimer").ShiftTimer)(y)),
+          u.onOrBefore(Math.max(0, t.registeredAtMs + d - e)));
       }
-      function v() {
+      function y() {
         var e = null;
         try {
-          ((e = n()), f(e), h(e));
+          ((e = t()), f(e), h(e));
         } catch (t) {
-          (i.clear(), (d = e != null ? e : 1 / 0));
+          (a.clear(), (s = e != null ? e : 1 / 0));
         }
       }
       return (
         p({}),
         {
           reset: p,
+          isActive: _,
           decryptStart: function (t) {
-            b(void 0, function () {
-              _() && !a.has(t) && a.set(t, l++);
+            R(void 0, function () {
+              _() && !r.has(t) && r.set(t, i++);
             });
           },
-          decrypted: function (r, l, s, u) {
-            b(void 0, function () {
-              var t = a.get(r);
+          decrypted: function (n, i, l, u) {
+            R(void 0, function () {
+              var e = r.get(n);
               if (
                 !(
-                  t == null ||
-                  s !== l.length - 1 ||
-                  l.some(function (e) {
+                  e == null ||
+                  l !== i.length - 1 ||
+                  i.some(function (e) {
                     return e.hideFail;
                   })
                 )
               ) {
-                var c = n();
-                f(c);
+                var d = t();
+                f(d);
                 var m = (
                   u != null
                     ? u
-                    : o("WAWebMsgProcessingApiUtils").messageInfoToKey(r)
+                    : o("WAWebMsgProcessingApiUtils").messageInfoToKey(n)
                 ).toString();
-                if (!i.has(m)) {
-                  i.set(m, {
-                    registeredAtMs: c,
+                if (!a.has(m)) {
+                  a.set(m, {
+                    registeredAtMs: d,
                     state: o("WAWebWamEnumDuplicateOriginalStateType")
                       .DUPLICATE_ORIGINAL_STATE_TYPE
                       .EARLIER_COPY_IN_FLIGHT_UNSTAGED,
-                    token: t,
+                    token: e,
                   });
-                  var p = i.keys().next().value;
-                  (i.size > e && p != null && (i.delete(p), (d = c)),
-                    i.size === 1 && h(c));
+                  var p = a.keys().next().value;
+                  (a.size > c && p != null && (a.delete(p), (s = d)),
+                    a.size === 1 && h(d));
                 }
               }
             });
           },
           processingFailed: function (t) {
-            b(void 0, function () {
-              var e = a.get(t);
+            R(void 0, function () {
+              var e = r.get(t);
               if (!(e == null || !g())) {
-                var n = i.get(
+                var n = a.get(
                   o("WAWebMsgProcessingApiUtils")
                     .messageInfoToKey(t)
                     .toString(),
                 );
                 (n == null ? void 0 : n.token) === e &&
-                  C(
+                  S(
                     n,
                     o("WAWebWamEnumDuplicateOriginalStateType")
                       .DUPLICATE_ORIGINAL_STATE_TYPE.EARLIER_COPY_FAILED,
@@ -137,86 +149,88 @@ __d(
             });
           },
           staged: function (t) {
-            b(void 0, function () {
+            R(void 0, function () {
               if (g())
                 for (var e of t) {
                   var n = e.msg;
                   n != null &&
-                    C(
-                      i.get(n.id.toString()),
+                    S(
+                      a.get(n.id.toString()),
                       o("WAWebWamEnumDuplicateOriginalStateType")
                         .DUPLICATE_ORIGINAL_STATE_TYPE.UNKNOWN,
                     );
                 }
             });
           },
-          classify: function (r) {
-            return b(
+          classify: function (i) {
+            return R(
               o("WAWebWamEnumDuplicateOriginalStateType")
                 .DUPLICATE_ORIGINAL_STATE_TYPE.UNKNOWN,
               function () {
-                if (!y())
+                if (!v())
                   return o("WAWebWamEnumDuplicateOriginalStateType")
                     .DUPLICATE_ORIGINAL_STATE_TYPE.UNSUPPORTED_REALM;
-                if (!t)
+                if (!e)
                   return o("WAWebWamEnumDuplicateOriginalStateType")
                     .DUPLICATE_ORIGINAL_STATE_TYPE.NOT_SAMPLED;
-                if (r.hasHideFailEnc)
+                if (i.hasHideFailEnc)
                   return o("WAWebWamEnumDuplicateOriginalStateType")
                     .DUPLICATE_ORIGINAL_STATE_TYPE.UNKNOWN;
-                var e = n();
-                f(e);
-                var l = i.get(
+                var n = t();
+                f(n);
+                var u = a.get(
                   o("WAWebMsgProcessingApiUtils")
-                    .messageInfoToKey(r.msgInfo)
+                    .messageInfoToKey(i.msgInfo)
                     .toString(),
                 );
-                if (l == null)
-                  return d != null && e - d < s
+                if (u == null)
+                  return s != null && n - s < d
                     ? o("WAWebWamEnumDuplicateOriginalStateType")
                         .DUPLICATE_ORIGINAL_STATE_TYPE.CENSORED_EVICTION
-                    : e - c < s
+                    : n - l < d
                       ? o("WAWebWamEnumDuplicateOriginalStateType")
                           .DUPLICATE_ORIGINAL_STATE_TYPE.CENSORED_WARMUP
                       : o("WAWebWamEnumDuplicateOriginalStateType")
                           .DUPLICATE_ORIGINAL_STATE_TYPE.NONE_SEEN;
-                var u = a.get(r.msgInfo);
-                return u == null || l.token >= u
+                var c = r.get(i.msgInfo);
+                return c == null || u.token >= c
                   ? o("WAWebWamEnumDuplicateOriginalStateType")
                       .DUPLICATE_ORIGINAL_STATE_TYPE.UNKNOWN
-                  : l.state;
+                  : u.state;
               },
             );
           },
         }
       );
     }
-    function y() {
+    function v() {
       return (
         !o("WAWebRuntimeEnvironmentUtils").isServiceWorker() &&
         !o("WAWebCommsGating").isCommsInWorker()
       );
     }
-    function C(e, t) {
+    function S(e, t) {
       e != null &&
         e.state ===
           o("WAWebWamEnumDuplicateOriginalStateType")
             .DUPLICATE_ORIGINAL_STATE_TYPE.EARLIER_COPY_IN_FLIGHT_UNSTAGED &&
         (e.state = t);
     }
-    function b(e, t) {
+    function R(e, t) {
       try {
         return t();
       } catch (t) {
         return e;
       }
     }
-    ((l.noteDuplicateOriginalDecryptStart = d),
-      (l.noteDuplicateOriginalDecrypted = m),
-      (l.noteDuplicateOriginalProcessingFailed = p),
-      (l.noteDuplicateOriginalStaged = _),
-      (l.classifyDuplicateOriginal = f),
-      (l.resetDuplicateOriginalRegistryForTest = g));
+    ((l.setDuplicateDropObserver = s),
+      (l.observeDuplicateDrop = u),
+      (l.noteDuplicateOriginalDecryptStart = _),
+      (l.noteDuplicateOriginalDecrypted = f),
+      (l.noteDuplicateOriginalProcessingFailed = g),
+      (l.noteDuplicateOriginalStaged = h),
+      (l.classifyDuplicateOriginal = y),
+      (l.resetDuplicateOriginalRegistryForTest = C));
   },
   98,
 );

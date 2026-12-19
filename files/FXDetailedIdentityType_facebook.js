@@ -17,6 +17,7 @@ __d(
         "IG_CREATOR",
         "IG_PERSONAL",
         "LANTERN_USER",
+        "MDC_USER",
         "MESSENGER_SPLIT",
         "META",
         "MOLTBOOK_USER",

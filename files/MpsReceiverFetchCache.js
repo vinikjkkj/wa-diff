@@ -120,9 +120,43 @@ __d(
       var t;
       return (t = await g(e)) != null ? t : await _(e);
     }
+    var C = 500,
+      b = new Map(),
+      v = new Map();
+    async function S(e) {
+      var t = o("MpsReceiverFetchGraphQL").normalizeXMAFallbackUrl(e);
+      if (t == null) return null;
+      var n = b.get(t);
+      if (
+        n != null &&
+        (b.delete(t), n.expirationTimestampSec > o("WATimeUtils").unixTime())
+      )
+        return (b.set(t, n), { newCdnUrl: n.url, type: "url" });
+      var r = v.get(t);
+      r == null &&
+        ((r = o("MpsReceiverFetchGraphQL")
+          .fetchXMAFallbackMediaFromGraphQL(t)
+          .finally(function () {
+            v.delete(t);
+          })),
+        v.set(t, r));
+      var a = await r;
+      if (
+        (a == null ? void 0 : a.type) === "url" &&
+        a.newCdnUrl !== "" &&
+        (b.delete(t),
+        b.set(t, { expirationTimestampSec: d(), url: a.newCdnUrl }),
+        b.size > C)
+      ) {
+        var i = b.keys().next().value;
+        i != null && b.delete(i);
+      }
+      return a;
+    }
     ((l.upsertStickerReceiverFetchInfo = p),
       (l.getOrFetchXMAReceiverFetchInfo = h),
-      (l.getOrFetchStickerReceiverFetchInfo = y));
+      (l.getOrFetchStickerReceiverFetchInfo = y),
+      (l.getOrFetchXMAFallbackMedia = S));
   },
   98,
 );

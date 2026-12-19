@@ -19,7 +19,9 @@ __d(
     "WAWebBackendWorkerDeferredTiers",
     "WAWebBackendWorkerRegistrationState",
     "WAWebBackgroundPauseState",
+    "WAWebBizBroadcastLastBroadcastAudienceWorkerBridge",
     "WAWebBizBroadcastProAudienceWorkerBridge",
+    "WAWebBizBroadcastStatusAudienceWorkerBridge",
     "WAWebCallsOnlyGating",
     "WAWebCheckOrphanMutationsWorker",
     "WAWebClientPayloadForLoginWorker",
@@ -123,6 +125,18 @@ __d(
             handlers: o(
               "WAWebBizBroadcastProAudienceWorkerBridge",
             ).createProAudienceWorkerHandlers(b),
+          },
+          {
+            namespace: "businessBroadcastStatusAudience",
+            handlers: o(
+              "WAWebBizBroadcastStatusAudienceWorkerBridge",
+            ).createStatusAudienceWorkerHandlers(b),
+          },
+          {
+            namespace: "businessBroadcastLastBroadcastAudience",
+            handlers: o(
+              "WAWebBizBroadcastLastBroadcastAudienceWorkerBridge",
+            ).createLastBroadcastAudienceWorkerHandlers(b),
           },
           {
             namespace: "historySync",

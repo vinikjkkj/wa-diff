@@ -1,6 +1,7 @@
 __d(
   "WAWebMsgModelPropUtils",
   [
+    "WAWebBizContentPlaceholderTreatment",
     "WAWebBusinessProfileTypes",
     "WAWebChatTrust",
     "WAWebFrontendMsgGetters",
@@ -45,7 +46,6 @@ __d(
         "order",
         "event_creation",
         "sharable_event_invite",
-        "biz_content_placeholder",
         "album",
         "sticker-pack",
         "newsletter_follower_invite",
@@ -64,7 +64,14 @@ __d(
           ? n.nativeFlowName != null && e.includes(n.nativeFlowName)
           : n.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL
             ? n.subtype === "event_edit_decrypted"
-            : s.includes(n.type);
+            : n.type === o("WAWebMsgType").MSG_TYPE.BIZ_CONTENT_PLACEHOLDER
+              ? !o(
+                  "WAWebBizContentPlaceholderTreatment",
+                ).shouldShowUtilityPlaceholder(
+                  n.bizContentPlaceholderType,
+                  n.hsmTag,
+                )
+              : s.includes(n.type);
     }
     function c(e) {
       return o("WAWebChatTrust").isMsgTrusted(e, function (e) {

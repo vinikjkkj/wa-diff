@@ -233,8 +233,10 @@ __d(
               var t,
                 n = f(e, "callScreeningJourneyJsonEvent");
               if (n != null) {
-                var r = _(n.step);
-                if (typeof n.callId != "string" || r == null) {
+                var r = n.callId,
+                  i = n.isAutoScreened,
+                  l = _(n.step);
+                if (typeof r != "string" || l == null) {
                   o("WALogger")
                     .ERROR(
                       s ||
@@ -249,7 +251,11 @@ __d(
                 }
                 (t = a.$3) == null ||
                   t.onCallScreeningJourneyStep == null ||
-                  t.onCallScreeningJourneyStep({ callId: n.callId, step: r });
+                  t.onCallScreeningJourneyStep({
+                    callId: r,
+                    step: l,
+                    isAutoScreened: typeof i == "boolean" ? i : void 0,
+                  });
               }
             }),
             (this.$1 = t),

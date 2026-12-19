@@ -1,7 +1,6 @@
 __d(
   "WAWebGetAiBotContextForForwardedMsg",
   [
-    "WAWebBotBaseGating",
     "WAWebBotProfileCollection",
     "WAWebBotSignatureVerificationGating",
     "WAWebBotUtils",
@@ -24,17 +23,10 @@ __d(
     function s(e) {
       var t,
         n = e.forwardedAiBotMessageInfo;
-      if (n != null)
-        return o("WAWebBotBaseGating").isAiForwardAttributionEnabled()
-          ? n
-          : void 0;
+      if (n != null) return n;
       var r = o("WAWebMsgGetters").getSender(e);
       if (
-        !(
-          r == null ||
-          !r.isBot() ||
-          !o("WAWebBotBaseGating").isAiForwardAttributionEnabled()
-        ) &&
+        !(r == null || !r.isBot()) &&
         !o("WAWebBotUtils").isBotChannelFBID(r)
       ) {
         var a = o("WAWebWidFactory").asBotWidOrThrow(r),

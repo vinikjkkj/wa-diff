@@ -62,7 +62,11 @@ __d(
     function h(e) {
       return {
         isOptimistic: e,
-        plugins: { strong: o("MarkedMobileFlavorPlugin").strong },
+        plugins: {
+          katexBlock: y,
+          katexInline: y,
+          strong: o("MarkedMobileFlavorPlugin").strong,
+        },
         rules: {
           inline: {
             del: o("WAWebUnifiedResponseStrikethroughRule")
@@ -71,6 +75,7 @@ __d(
         },
       };
     }
+    function y() {}
     ((l.unifiedResponseParserStyles = s),
       (l.themeOverrides = f),
       (l.linkifyThemeOverrides = g),

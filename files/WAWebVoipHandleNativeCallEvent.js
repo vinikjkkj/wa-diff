@@ -1348,6 +1348,7 @@ __d(
             callId: typeof s.callId == "string" ? s.callId : null,
             callState: l,
             isCaller: s.isCaller === !0,
+            isAutoScreened: s.isAutoScreened,
             previousCallState: u,
             voipStackInterface: a,
           })

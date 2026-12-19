@@ -47,7 +47,7 @@ __d(
         ? e.filter(function (e) {
             return e !== "collage";
           })
-        : le()
+        : se()
           ? e.filter(function (e) {
               return e !== "collage";
             })
@@ -55,7 +55,7 @@ __d(
             ? e.filter(function (e) {
                 return e !== "collage";
               })
-            : se(!0)
+            : ue(!0)
               ? [].concat(e)
               : e.filter(function (e) {
                   return e !== "collage";
@@ -111,10 +111,10 @@ __d(
       );
     }
     function y(e, t) {
-      return h(t) ? !1 : r("gkx")("12020") || O(e) || _e(t);
+      return h(t) ? !1 : r("gkx")("12020") || O(e) || fe(t);
     }
     function C(e, t, n) {
-      return h(n) ? !1 : O(t) || _e(n);
+      return h(n) ? !1 : O(t) || fe(n);
     }
     function b(e, t, n, a) {
       return o("AdsPCAUnifiedFormatEligibilityUtils").isEligiblePCAUnifiedL1(
@@ -368,7 +368,7 @@ __d(
           : V(e, t, n) ||
             H(e, t, n) ||
             G(e, t, n, a) ||
-            (!U(t, n) && Q(n, o, !0))
+            (!U(t, n) && X(n, o, !0))
       );
     }
     function j(e, t, n, a, i, l) {
@@ -395,10 +395,13 @@ __d(
     function K(e) {
       return e === !0 ? r("gkx")("27029") : r("gkx")("27030");
     }
-    function Q(e, t, n) {
-      return t == null ? !1 : X(e, n);
+    function Q() {
+      return r("gkx")("12701");
     }
-    function X(e, t) {
+    function X(e, t, n) {
+      return t == null ? !1 : Y(e, n);
+    }
+    function Y(e, t) {
       return e == null ||
         r("IGAdsSensitiveVerticalsUtils")
           .is_pharma_or_sensitive_vertical_by_ad ||
@@ -409,7 +412,7 @@ __d(
         ? !1
         : !h(e) && K(t);
     }
-    function Y(e, t, n, r, a) {
+    function J(e, t, n, r, a) {
       var i;
       return q(e, n)
         ? !1
@@ -425,8 +428,8 @@ __d(
               )) ||
             (!g(n) &&
               o("AdsAPIAdgroupRecordUtils").isExistingPostAd(n) &&
-              !pe(n) &&
-              (ae(n, r) === "multi_photo" ||
+              !_e(n) &&
+              (ie(n, r) === "multi_photo" ||
                 o(
                   "AdsMetadataConnectedSourcesUtils",
                 ).isEligibleForSiteExtensionsByCampaignAndAdgroup(e, t, n) ||
@@ -436,9 +439,9 @@ __d(
                 o(
                   "AdsMetadataConnectedSourcesUtils",
                 ).isEligibleForWebsiteMediaByCampaignAndAdgroup(e, t, n)) &&
-              be());
+              ve());
     }
-    function J(e, t, n) {
+    function Z(e, t, n) {
       return g(e) ||
         (o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
           o("ClickToWhatsAppFeatureGating").isEligibleForCTXAdvantageCatalog(
@@ -455,11 +458,11 @@ __d(
                 n,
                 2,
               )
-              ? Z()
+              ? ee()
               : !1
             : !o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
                 o("AdsAssetFeedUtils").hasPACCarouselFormat(e)
-              ? !ee(t) ||
+              ? !te(t) ||
                 !o(
                   "AdsFlexibleFormatPacCarouselUtils",
                 ).isPacCarouselWithAtLeastXMedia(e, 2)
@@ -470,12 +473,12 @@ __d(
                   )
               : !1;
     }
-    function Z() {
+    function ee() {
       return r("gkx")("12224")
         ? (o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals(), !0)
         : !1;
     }
-    function ee(e) {
+    function te(e) {
       var t = e.targeting.facebook_positions,
         n = e.targeting.instagram_positions,
         o = e.targeting.device_platforms,
@@ -485,7 +488,7 @@ __d(
         i = o == null || o.includes(r("AdsAPIDevicePlatform").MOBILE);
       return a && i;
     }
-    function te(e) {
+    function ne(e) {
       return r("IGAdsSensitiveVerticalsUtils")
         .is_pharma_or_sensitive_vertical ||
         r("IGAdsSensitiveVerticalsUtils").is_luxury_vertical
@@ -494,7 +497,7 @@ __d(
           ? r("gkx")("23138")
           : r("gkx")("20180");
     }
-    function ne(e, t) {
+    function re(e, t) {
       var n =
         t === "entrypoint"
           ? (o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals() &&
@@ -505,32 +508,26 @@ __d(
               "AdsFlexibleFormatFDOGatingUtils",
             ).isBig6AgencyFDOEntryEnabled() &&
               o("AdsSensitiveVerticalUtils").isAdAccountOnBig6AgencyBlocklist())
-          : ie();
-      return n ? !1 : re(e);
+          : le();
+      return n ? !1 : oe(e);
     }
-    function re(e) {
+    function oe(e) {
       return e === !0 ? r("gkx")("19503") : r("gkx")("19551");
     }
-    var oe = 2;
-    function ae(e, t) {
-      return re(!0)
+    var ae = 2;
+    function ie(e, t) {
+      return oe(!0)
         ? !o("AdsAPIAdgroupRecordUtils").isExistingPostWithFacebookPost(e) ||
           o("AdsAPIAdgroupRecordUtils").getInstagramSourceMediaID(e) != null
           ? "not_multi_photo"
           : t == null
             ? "unresolved"
-            : t >= oe
+            : t >= ae
               ? "multi_photo"
               : "not_multi_photo"
         : o("AdsAPIAdgroupRecordUtils").isExistingPostMultiPhotoAd(e)
           ? "multi_photo"
           : "not_multi_photo";
-    }
-    function ie() {
-      return (
-        o("AdsSensitiveVerticalUtils").isAdAccountOnBig6AgencyBlocklist() ||
-        o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals()
-      );
     }
     function le() {
       return (
@@ -538,18 +535,24 @@ __d(
         o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals()
       );
     }
-    function se(e) {
+    function se() {
+      return (
+        o("AdsSensitiveVerticalUtils").isAdAccountOnBig6AgencyBlocklist() ||
+        o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals()
+      );
+    }
+    function ue(e) {
       return e === !0 ? r("gkx")("1642") : r("gkx")("2450");
     }
-    var ue = e - 1;
-    function ce(t) {
+    var ce = e - 1;
+    function de(t) {
       return t != null &&
         o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(t)
         ? e
-        : ue;
+        : ce;
     }
-    var de = "site_links";
-    function me(e, t) {
+    var me = "site_links";
+    function pe(e, t) {
       var n, r;
       if (e == null) return [];
       var a = !o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(e),
@@ -569,7 +572,7 @@ __d(
       var s = F(e);
       return (
         P(e) &&
-          s >= ce(e) &&
+          s >= de(e) &&
           o(
             "AdsFlexibleFormatCollageTemplateFitUtils",
           ).canComposeCollagePreview({
@@ -582,7 +585,7 @@ __d(
         i
       );
     }
-    function pe(e) {
+    function _e(e) {
       var t;
       if (e == null) return !1;
       var n =
@@ -606,14 +609,14 @@ __d(
       }
       return !1;
     }
-    function _e(e, t) {
+    function fe(e, t) {
       return e == null ||
         !o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) ||
-        pe(e)
+        _e(e)
         ? !1
-        : ne(!0, t);
+        : re(!0, t);
     }
-    function fe(e) {
+    function ge(e) {
       var t = e == null ? void 0 : e.creative;
       return e == null ||
         t == null ||
@@ -624,32 +627,32 @@ __d(
         t.object_type !== r("ApiAdObjectTypes").SHARE ||
         t.object_id == null
         ? !1
-        : ne(!0, "entrypoint");
+        : re(!0, "entrypoint");
     }
-    function ge(e, t) {
+    function he(e, t) {
       return (
         !o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
         o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) &&
-        ae(e, t) === "not_multi_photo"
+        ie(e, t) === "not_multi_photo"
       );
     }
-    function he(e, t, n) {
-      return e == null || !ge(e, t) || pe(e) ? !1 : ne(!0, n);
-    }
     function ye(e, t, n) {
-      return e == null || ae(e, t) !== "multi_photo" || pe(e) ? !1 : ne(!0, n);
+      return e == null || !he(e, t) || _e(e) ? !1 : re(!0, n);
     }
-    function Ce(e) {
+    function Ce(e, t, n) {
+      return e == null || ie(e, t) !== "multi_photo" || _e(e) ? !1 : re(!0, n);
+    }
+    function be(e) {
       return (
         e === "sa_single_image" ||
         e === "epa_single_media" ||
         e === "epa_multi_medias"
       );
     }
-    function be() {
-      return ne(void 0, "entrypoint");
+    function ve() {
+      return re(void 0, "entrypoint");
     }
-    function ve(e) {
+    function Se(e) {
       return e == null ||
         (!o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
           (o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) ||
@@ -657,13 +660,13 @@ __d(
               o("AdsFlexibleFormatPacCarouselUtils").passGKForPACCarousel(
                 !0,
               )))) ||
-        he(e) ||
-        ye(e)
+        ye(e) ||
+        Ce(e)
         ? !1
         : o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(e) &&
             !o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAd(e);
     }
-    function Se(e, t, n, r, o) {
+    function Re(e, t, n, r, o) {
       var a = e.originalFormat;
       if (a == null) return null;
       var i =
@@ -748,14 +751,14 @@ __d(
                 return babelHelpers.extends({}, e, { sticky_settings: u });
               });
     }
-    function Re(e) {
+    function Le(e) {
       return (
         e === void 0 && (e = !1),
         o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals() ||
           e === !0
       );
     }
-    function Le(e, t, n) {
+    function Ee(e, t, n) {
       var r = e.originalFormat;
       if (r == null) return null;
       var o =
@@ -782,7 +785,7 @@ __d(
                   });
             });
     }
-    function Ee(e, t, n, r) {
+    function ke(e, t, n, r) {
       if (e.hasValue()) {
         var o,
           a = e.getValue(),
@@ -804,7 +807,7 @@ __d(
       }
       return null;
     }
-    function ke(e) {
+    function Ie(e) {
       switch (e) {
         case "DEFAULT":
           return "DEFAULT";
@@ -816,7 +819,7 @@ __d(
           return null;
       }
     }
-    function Ie(e, t) {
+    function Te(e, t) {
       var n, r;
       if (e == null || !t.isPCAUnifiedScaledAlpha) return e;
       var o =
@@ -847,10 +850,10 @@ __d(
         },
       });
     }
-    function Te(e, t, n, r) {
+    function De(e, t, n, r) {
       if (q(t, e)) return [];
       var a = [],
-        i = _e(e, r);
+        i = fe(e, r);
       return (
         (o(
           "AdsMetadataConnectedSourcesUtils",
@@ -875,10 +878,10 @@ __d(
         a
       );
     }
-    function De() {
+    function xe() {
       return r("gkx")("23611");
     }
-    function xe(e, t) {
+    function $e(e, t) {
       return !(
         e == null ||
         t == null ||
@@ -929,36 +932,37 @@ __d(
       (l.hasFDOEligibleDataSourceForSingleMedia = z),
       (l.isEligibleForReactiveControlPESEOrAppInfo = j),
       (l.passGKForMMUToCarousel = K),
-      (l.isEligibleForMMUToCarousel = Q),
-      (l.isAdgroupEligibleForMMUToCarousel = X),
-      (l.isFlexibleFormatEligibleForSingleMedia = Y),
-      (l.isFlexibleFormatEligibleForRichFormat = J),
-      (l.passSACarouselFFQE = Z),
-      (l.passGKForC2V = te),
-      (l.passEPACollageGKOnly = re),
-      (l.EPA_MULTI_PHOTO_MIN_PHOTO_COUNT = oe),
-      (l.getExistingPostPhotoShape = ae),
-      (l.isExcludedFromEPACollageRollout = ie),
-      (l.isExcludedFromSASingleCollageRollout = le),
-      (l.passGKForSASingleCollage = se),
-      (l.MIXED_COLLAGE_STICKY_DATA_SOURCE = de),
-      (l.getEligibleMixedCollageDataSources = me),
-      (l.isMultiPostExistingPostAd = pe),
-      (l.isEligibleForEPAFDOSurface = _e),
-      (l.isEPAFlowAwaitingPostSelection = fe),
-      (l.isEligibleForEPASingleMediaSurface = he),
-      (l.isEligibleForEPAMultiMediaSurface = ye),
-      (l.usesPECarouselIntroCardSplit = Ce),
-      (l.isSASingleCollageSurface = ve),
-      (l.getUpdatedReactiveControlSettingsForSticky = Se),
-      (l.shouldBlockReactiveControlDefaultOn = Re),
-      (l.getUpdatedReactiveControlSettingsForFeedbackSurvey = Le),
-      (l.getStickyStatusFromUserSettingsLoadObject = Ee),
-      (l.coerceFeatureActionToSourceAction = ke),
-      (l.applyProfileCardMutationToPreviewConfig = Ie),
-      (l.getEligibleDataSources = Te),
-      (l.passGKForFDODebugger = De),
-      (l.isAutoConvertedFfToMmuAd = xe));
+      (l.passGKForMMUToCarouselVideo = Q),
+      (l.isEligibleForMMUToCarousel = X),
+      (l.isAdgroupEligibleForMMUToCarousel = Y),
+      (l.isFlexibleFormatEligibleForSingleMedia = J),
+      (l.isFlexibleFormatEligibleForRichFormat = Z),
+      (l.passSACarouselFFQE = ee),
+      (l.passGKForC2V = ne),
+      (l.passEPACollageGKOnly = oe),
+      (l.EPA_MULTI_PHOTO_MIN_PHOTO_COUNT = ae),
+      (l.getExistingPostPhotoShape = ie),
+      (l.isExcludedFromEPACollageRollout = le),
+      (l.isExcludedFromSASingleCollageRollout = se),
+      (l.passGKForSASingleCollage = ue),
+      (l.MIXED_COLLAGE_STICKY_DATA_SOURCE = me),
+      (l.getEligibleMixedCollageDataSources = pe),
+      (l.isMultiPostExistingPostAd = _e),
+      (l.isEligibleForEPAFDOSurface = fe),
+      (l.isEPAFlowAwaitingPostSelection = ge),
+      (l.isEligibleForEPASingleMediaSurface = ye),
+      (l.isEligibleForEPAMultiMediaSurface = Ce),
+      (l.usesPECarouselIntroCardSplit = be),
+      (l.isSASingleCollageSurface = Se),
+      (l.getUpdatedReactiveControlSettingsForSticky = Re),
+      (l.shouldBlockReactiveControlDefaultOn = Le),
+      (l.getUpdatedReactiveControlSettingsForFeedbackSurvey = Ee),
+      (l.getStickyStatusFromUserSettingsLoadObject = ke),
+      (l.coerceFeatureActionToSourceAction = Ie),
+      (l.applyProfileCardMutationToPreviewConfig = Te),
+      (l.getEligibleDataSources = De),
+      (l.passGKForFDODebugger = xe),
+      (l.isAutoConvertedFfToMmuAd = $e));
   },
   98,
 );

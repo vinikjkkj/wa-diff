@@ -3,6 +3,7 @@ __d(
   [
     "WAWebGroupMembershipFormCryptoTypes",
     "WAWebGroupMembershipFormProto",
+    "WAWebGroupMembershipFormTypes",
     "WAWebProtobufsGroupEncKey.pb",
     "decodeProtobuf",
   ],
@@ -18,7 +19,7 @@ __d(
     function d(e) {
       return {
         decode: async function (n) {
-          return m(n.payload) ? e.decode(n) : p(n.payload);
+          return m(n.payload) ? e.decode(n) : c;
         },
       };
     }
@@ -50,6 +51,14 @@ __d(
     function p(e) {
       var t;
       try {
+        if (
+          o(
+            "WAWebGroupMembershipFormProto",
+          ).decodeGroupMembershipFormSubmissionSchemaVersion(e) >
+          o("WAWebGroupMembershipFormTypes")
+            .GROUP_MEMBERSHIP_FORM_SUPPORTED_SCHEMA_VERSION
+        )
+          return c;
         t = o(
           "WAWebGroupMembershipFormProto",
         ).decodeGroupMembershipFormSubmission(e);
@@ -59,12 +68,20 @@ __d(
       return _(t) ? { type: "success", answers: t } : c;
     }
     function _(e) {
+      var t = e.answers,
+        n = e.memberTag,
+        r = e.memberTagPrompt,
+        o = r != null || n != null;
       return (
-        e.answers.some(function (e) {
-          return e.text !== "";
-        }) ||
-        (e.memberTag != null && e.memberTag !== "")
+        (t.length > 0 || o) &&
+        t.every(function (e) {
+          return !f(e.text);
+        }) &&
+        (!o || !f(n != null ? n : ""))
       );
+    }
+    function f(e) {
+      return e.trim() === "";
     }
     ((l.makeContentGroupMembershipFormAnswersDecoder = d),
       (l.isEncryptedJoinRequestPayload = m),

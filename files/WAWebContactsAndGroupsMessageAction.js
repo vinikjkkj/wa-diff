@@ -4,7 +4,9 @@ __d(
     "WALogger",
     "WAWebContactCollection",
     "WAWebContactsAndGroupsContactActions",
+    "WAWebContactsAndGroupsGatingUtils",
     "WAWebContactsAndGroupsMessageCard.react",
+    "WAWebContactsAndGroupsNavigationAction",
     "WAWebContactsAndGroupsPageEvents",
     "WDSDialogBridge",
     "react",
@@ -16,7 +18,15 @@ __d(
       s,
       u = s || (s = o("react")),
       c = s.useRef;
-    function d(e) {
+    function d(e, t) {
+      (t === void 0 && (t = "other"),
+        o("WAWebContactsAndGroupsGatingUtils").isPeopleInlineChatEnabled()
+          ? o(
+              "WAWebContactsAndGroupsNavigationAction",
+            ).openContactChatInContactsAndGroups(e, t)
+          : m(e));
+    }
+    function m(e) {
       o("WDSDialogBridge").openWDSDialog(
         u.jsx(
           r("WAWebContactsAndGroupsMessageCard.react"),
@@ -27,7 +37,7 @@ __d(
               return o(
                 "WAWebContactsAndGroupsContactActions",
               ).unblockContactFromContactsAndGroups(e, function (t) {
-                return u.jsx(m, { contactId: e.id, children: t });
+                return u.jsx(p, { contactId: e.id, children: t });
               });
             },
           },
@@ -35,7 +45,7 @@ __d(
         ),
       );
     }
-    function m(t) {
+    function p(t) {
       var n = t.children,
         a = t.contactId,
         i = c(!0);
@@ -59,14 +69,15 @@ __d(
               );
               return;
             }
-            d(t);
+            m(t);
           }
         }),
         n
       );
     }
-    ((m.displayName = m.name + " [from " + i.id + "]"),
-      (l.openContactsAndGroupsMessage = d));
+    ((p.displayName = p.name + " [from " + i.id + "]"),
+      (l.openContactsAndGroupsMessage = d),
+      (l.openContactsAndGroupsMessageCard = m));
   },
   98,
 );

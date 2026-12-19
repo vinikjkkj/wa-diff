@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebCoreActionsODS",
+    "WAWebODS",
     "WAWebPageVisibilityRecency",
     "WAWebVoipBackendLoadable",
     "WAWebVoipCallBlockedModals",
@@ -61,7 +62,7 @@ __d(
       var a = await o("WAWebVoipBackendLoadable")
           .requireVoipJsBackendForCall()
           .catch(function (e) {
-            throw E(e);
+            throw k(e);
           }),
         i = a.WAWebVoipInit;
       if (
@@ -153,7 +154,7 @@ __d(
           ? o("WAWebVoipCleanupHealth").checkPendingVoipCleanup()
           : null;
       if (
-        (n != null && (await b(n, t)),
+        (n != null && (await v(n, t)),
         o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited())
       ) {
         o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
@@ -178,9 +179,9 @@ __d(
             : null,
         a = null;
       try {
-        a = S(r != null, t);
+        a = R(r != null, t);
         var i = h(e),
-          l = r == null ? await i : await v(i, r.result, a);
+          l = r == null ? await i : await S(i, r.result, a);
         o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
           function () {
             o("WALogger").LOG(
@@ -196,7 +197,7 @@ __d(
           },
         );
       } catch (t) {
-        var s = k(t),
+        var s = I(t),
           u = s instanceof g ? "reload_required" : "failed";
         throw (
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
@@ -220,29 +221,41 @@ __d(
         ((_ = a) == null || _.cancel(), r == null || r.finish());
       }
     }
-    async function b(e, t) {
+    function b(e) {
+      e == null
+        ? r("WAWebODS").incr(
+            "web.call.fieldstats.cleanup_refused_untracked_init",
+          )
+        : r("WAWebODS").incr("web.call.fieldstats.cleanup_blocked_outgoing");
+    }
+    async function v(e, t) {
       var n = await e;
       if ((t == null ? void 0 : t.aborted) === !0)
         throw new g("stack_unresponsive");
       if (n)
         throw (
+          o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+            function () {
+              return b(t);
+            },
+          ),
           o("WAWebCoreActionsODS").logCallInitBlockedStackUnresponsive(),
           o("WAWebVoipCallBlockedModals").showCouldNotPlaceCallModal(),
           new g("stack_unresponsive")
         );
     }
-    function v(e, t, n) {
+    function S(e, t, n) {
       var r = [e, y(t, e)];
       return (n != null && r.push(n.promise), Promise.race(r));
     }
-    function S(e, t) {
+    function R(e, t) {
       return e &&
         (t == null ? void 0 : t.aborted) !== !0 &&
         o("WAWebVoipInitReliabilityGates").isVoipInitChunkFixEnabled()
-        ? R(t)
+        ? L(t)
         : null;
     }
-    function R(e) {
+    function L(e) {
       var t = null,
         n = function () {
           var e;
@@ -255,7 +268,7 @@ __d(
               function () {
                 navigator.onLine === !1
                   ? r()
-                  : L() &&
+                  : E() &&
                     n(
                       new (o(
                         "WAWebVoipChunkLoadFailFast",
@@ -271,7 +284,7 @@ __d(
         { cancel: n, promise: r }
       );
     }
-    function L() {
+    function E() {
       return (
         !o("WAWebVoipBackendLoadable").isVoipJsBackendRequired() ||
         o(
@@ -279,7 +292,7 @@ __d(
         ).VoipInitEventEmitter.getVoipWebStackCreatedAtMs() == null
       );
     }
-    function E(e) {
+    function k(e) {
       return e instanceof o("WAWebVoipChunkLoadFailFast").VoipChunkLoadError ||
         navigator.onLine === !1 ||
         !o("WAWebVoipInitReliabilityGates").isVoipInitChunkFixEnabled()
@@ -294,7 +307,7 @@ __d(
             .catching(r("getErrorSafe")(e)),
           new (o("WAWebVoipChunkLoadFailFast").VoipChunkLoadError)());
     }
-    function k(e) {
+    function I(e) {
       return e instanceof o("WAWebVoipChunkLoadFailFast").VoipChunkLoadError
         ? (o("WAWebVoipInitReloadRecovery").markVoipChunkUnavailable(),
           new g("chunk_load_failed"))

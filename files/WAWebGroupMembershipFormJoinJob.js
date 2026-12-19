@@ -7,7 +7,6 @@ __d(
     "WAWebGroupMembershipFormGemAnswersEncoder",
     "WAWebGroupMembershipFormJoinInfoStore",
     "WAWebGroupMembershipFormLimits",
-    "WAWebGroupMembershipFormPlainAnswersEncoder",
     "WAWebGroupMembershipFormProto",
     "WAWebGroupMembershipFormRequestStore",
     "WAWebGroupMembershipFormSubmitQueue",
@@ -193,56 +192,62 @@ __d(
         ? void 0
         : t.key;
     }
-    async function x(e, t, n, r) {
-      var a = e.answers,
-        i = e.groupId,
-        l = e.requestId,
-        s = e.source;
+    async function x(e, t, n) {
+      var r = e.answers,
+        a = e.groupId,
+        i = e.requestId,
+        l = e.source;
+      if (
+        !o(
+          "WAWebGroupMembershipFormGating",
+        ).isGroupMembershipFormGemEnabled() ||
+        !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
+      )
+        throw new (o(
+          "WAWebGroupMembershipFormTypes",
+        ).GroupMembershipFormJoinError)(
+          o("WAWebGroupMembershipFormTypes").GroupMembershipFormJoinErrorCode
+            .NOT_SUPPORTED,
+        );
       if (t == null)
         throw (
-          r != null &&
+          n != null &&
             o("WAWebMembershipFormTelemetry").logMembershipFormEncryption(
               "public_key_missing",
-              r,
+              n,
             ),
           new (o("WAWebGroupMembershipFormTypes").GroupMembershipFormJoinError)(
             o("WAWebGroupMembershipFormTypes").GroupMembershipFormJoinErrorCode
               .STALE_KEY,
           )
         );
-      var u = await U({
-          answers: a,
-          groupId: i,
-          key: t,
-          requestId: l,
-          requireEncryption: n,
-        }),
-        c = u.identityPublicKey,
-        d = u.keyFingerprint,
-        m = u.membershipForm,
-        p = babelHelpers.extends(
+      var s = await U({ answers: r, groupId: a, key: t, requestId: i }),
+        u = s.identityPublicKey,
+        c = s.keyFingerprint,
+        d = s.membershipForm,
+        m = babelHelpers.extends(
           {
-            groupId: i,
-            source: s,
-            answers: a,
-            requestId: l,
+            groupId: a,
+            source: l,
+            answers: r,
+            requestId: i,
             keyId: t.keyId,
-            keyFingerprint: d,
+            keyFingerprint: c,
           },
-          d != null && {
+          c != null && {
             identityKeyHash:
-              c != null
+              u != null
                 ? await o(
                     "WAWebMembershipFormSubmissionIdentity",
-                  ).hashIdentityKey(c)
+                  ).hashIdentityKey(u)
                 : null,
           },
         );
-      return { request: p, membershipForm: m };
+      return { request: m, membershipForm: d };
     }
     async function $(e, t, n, r, a) {
       var i = e.groupId,
-        l = await x(e, t, r != null, a),
+        l = await x(e, t, a),
         s = l.membershipForm,
         u = l.request,
         m = await W(u, r);
@@ -499,37 +504,15 @@ __d(
         n = e.groupId,
         r = e.key,
         a = e.requestId,
-        i = e.requireEncryption,
-        l = i === void 0 ? !1 : i,
-        s = o(
-          "WAWebGroupMembershipFormGating",
-        ).isGroupMembershipFormGemEnabled();
+        i = await o(
+          "WAWebGroupMembershipFormGemAnswersEncoder",
+        ).encodeGemMembershipFormAnswers(t, n, r),
+        l = i.encryptedPayload,
+        s = i.identityPublicKey,
+        u = i.keyFingerprint,
+        c = i.reportingToken;
       if (
-        (l && !s) ||
-        (s && !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled())
-      )
-        throw new (o(
-          "WAWebGroupMembershipFormTypes",
-        ).GroupMembershipFormJoinError)(
-          o("WAWebGroupMembershipFormTypes").GroupMembershipFormJoinErrorCode
-            .NOT_SUPPORTED,
-        );
-      var u = s
-          ? await o(
-              "WAWebGroupMembershipFormGemAnswersEncoder",
-            ).encodeGemMembershipFormAnswers(t, n, r)
-          : await o(
-              "WAWebGroupMembershipFormPlainAnswersEncoder",
-            ).plainGroupMembershipFormAnswersEncoder.encode(t, {
-              groupId: n,
-              key: r,
-            }),
-        c = u.encryptedPayload,
-        d = u.identityPublicKey,
-        m = u.keyFingerprint,
-        p = u.reportingToken;
-      if (
-        c.byteLength >
+        l.byteLength >
         o("WAWebGroupMembershipFormLimits")
           .GROUP_MEMBERSHIP_FORM_MAX_PAYLOAD_BYTES
       )
@@ -540,18 +523,18 @@ __d(
             .ANSWERS_TOO_LARGE,
         );
       return {
-        identityPublicKey: d,
-        keyFingerprint: m,
+        identityPublicKey: s,
+        keyFingerprint: u,
         membershipForm: {
           request_id: a,
           key_id: r.keyId,
           encrypted_payload: o(
             "WAWebGroupMembershipFormProto",
-          ).bytesToXWA2Binary(c),
+          ).bytesToXWA2Binary(l),
           reporting_token: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
-            p.token,
+            c.token,
           ),
-          reporting_token_version: p.version,
+          reporting_token_version: c.version,
         },
       };
     }

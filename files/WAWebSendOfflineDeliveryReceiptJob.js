@@ -51,7 +51,7 @@ __d(
           h = c.msgMeta,
           y = _.isUser() || _.isNewsletter() ? null : d,
           C = o("WAWebDuplicateOriginalRegistry").classifyDuplicateOriginal(c);
-        l
+        (l
           ? (o("WALogger").LOG(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -106,7 +106,8 @@ __d(
               h.isStatusStanza === !0 ? "status" : void 0,
             ),
             n("cr:22371") == null ||
-              n("cr:22371").noteWindowsOldCounterDiscard(c));
+              n("cr:22371").noteWindowsOldCounterDiscard(c)),
+          o("WAWebDuplicateOriginalRegistry").observeDuplicateDrop(c, l, C));
       }
       return r;
     }

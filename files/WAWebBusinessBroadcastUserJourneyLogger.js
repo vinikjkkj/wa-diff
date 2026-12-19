@@ -254,12 +254,13 @@ __d(
               r,
             );
           }),
-          (n.suggestedAudienceCardsViewed = function (t, n, r) {
+          (n.suggestedAudienceCardsViewed = function (t, n, r, a) {
             o("WAWebBBHomeLogs").suggestedAudienceCardsViewed(
               this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
+              a,
             );
           }),
           (n.forYouSuggestionViewed = function (t, n) {
@@ -397,13 +398,14 @@ __d(
               t,
             );
           }),
-          (n.suggestedAudienceCardClicked = function (t, n, r, a) {
+          (n.suggestedAudienceCardClicked = function (t, n, r, a, i) {
             o("WAWebBBHomeLogs").suggestedAudienceCardClicked(
               this.$WAWebBusinessBroadcastUserJourneyLogger$p_1,
               t,
               n,
               r,
               a,
+              i,
             );
           }),
           (n.suggestedAudienceCardError = function (t, n, r, a) {

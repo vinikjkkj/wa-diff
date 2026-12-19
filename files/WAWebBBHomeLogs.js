@@ -161,11 +161,11 @@ __d(
                 .TOP_BROADCAST_DUPLICATE_BUTTON,
       });
     }
-    function R(e, t, n, r) {
+    function R(e, t, n, r, a) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
-        extraAttributes: { card_count: t },
+        extraAttributes: babelHelpers.extends({}, a, { card_count: t }),
         surface: r,
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget
@@ -298,15 +298,15 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ELIGIBILITY_GATE,
       });
     }
-    function A(e, t, n, r, a) {
+    function A(e, t, n, r, a, i) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: a,
-        extraAttributes: {
-          predicate_type: n,
+        extraAttributes: babelHelpers.extends({}, i, {
+          predicate_type: n != null ? n : void 0,
           resolved_count: r,
           suggested_audience_card_id: t,
-        },
+        }),
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget

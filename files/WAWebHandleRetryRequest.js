@@ -19,6 +19,7 @@ __d(
     "WAWebPostMessageHighRetryCountMetric",
     "WAWebProcessRetryKeyBundle",
     "WAWebRetryRequestChatResolution",
+    "WAWebSendFailureError",
     "WAWebSendMsgQueueMap",
     "WAWebSendRetryMsgJob",
     "WAWebSessionScope",
@@ -172,15 +173,27 @@ __d(
                   );
                 }
               } catch (t) {
+                var A;
                 if (e) throw t;
-                o("WALogger").WARN(
+                (o("WALogger").WARN(
                   u ||
                     (u = babelHelpers.taggedTemplateLiteralLoose([
                       "handleMessageRetryRequest error: ",
                       "",
                     ])),
                   t,
-                );
+                ),
+                  (A = o("WAWebSendFailureError").getSendPreconditionFailure(
+                    t,
+                  )) == null ||
+                    A.error.logPreconditionFailure({
+                      isManualRetry: !1,
+                      path: p.equals(
+                        o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+                      )
+                        ? "coex_retry"
+                        : "retry",
+                    }));
               }
             },
           })

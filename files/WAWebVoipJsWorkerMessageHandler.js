@@ -766,7 +766,11 @@ __d(
             "voip: [JsWorkerThread] startVoipRpc received token=" + n.token,
           );
           try {
-            o("WAWebVoipWorkerHandler").setupVoipRpcOnPort(n.rpcPort, t);
+            o("WAWebVoipWorkerHandler").setupVoipRpcOnPort(
+              n.rpcPort,
+              t,
+              n.reportProgress,
+            );
           } catch (e) {
             (o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
               1,

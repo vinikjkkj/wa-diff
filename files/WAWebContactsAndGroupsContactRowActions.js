@@ -5,7 +5,9 @@ __d(
     "WALogger",
     "WAWebContactCollection",
     "WAWebContactsAndGroupsContactActions",
+    "WAWebContactsAndGroupsLogging",
     "WAWebContactsAndGroupsMessageAction",
+    "WAWebContactsAndGroupsOpenContactChat",
     "WAWebContactsAndGroupsRowLogging",
     "WAWebContactsAndGroupsStatusActions",
     "WAWebUserUtils",
@@ -22,7 +24,7 @@ __d(
         disabled: !1,
         label: _(),
         menuTestid: "contacts-and-groups-contact-message-item",
-        onPress: function () {
+        onPress: function (n) {
           var t = m(e, "message");
           t != null &&
             (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
@@ -31,7 +33,10 @@ __d(
             ),
             o(
               "WAWebContactsAndGroupsMessageAction",
-            ).openContactsAndGroupsMessage(t));
+            ).openContactsAndGroupsMessage(
+              t,
+              o("WAWebContactsAndGroupsLogging").getPeopleChatEntryPoint(n),
+            ));
         },
       };
       if (!t) return [l];
@@ -87,9 +92,10 @@ __d(
               "message",
             ),
               o(
-                "WAWebContactsAndGroupsContactActions",
-              ).openContactChatFromContactsAndGroups(
+                "WAWebContactsAndGroupsOpenContactChat",
+              ).openContactChatFromContactsAndGroupsPage(
                 o("WAWebUserUtils").getMeUserOrThrow(),
+                "me_row",
               ));
           },
         },

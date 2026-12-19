@@ -8,6 +8,7 @@ __d(
     "MessagingWebACSGraphQLTokenStore",
     "MpsErrors",
     "MpsReceiverFetchGraphQLStickerQuery.graphql",
+    "MpsReceiverFetchGraphQLXMAFallbackQuery.graphql",
     "MpsReceiverFetchGraphQLXMAQuery.graphql",
     "OhaiWebClient",
     "OhaiWebPublicKeyConfig",
@@ -22,24 +23,25 @@ __d(
     "use strict";
     var e,
       s,
-      u = r("OhaiWebClient").initWithFetcher(_),
-      c = o(
+      u,
+      c = r("OhaiWebClient").initWithFetcher(f),
+      d = o(
         "MessagingWebACSGraphQLTokenStore",
       ).createMessagingWebAcsTokenStoreCache(r("createWorkerQuery")),
-      d = r("qpl")._(1056839724, "1570");
-    function m() {
-      return u.getConfig();
-    }
+      m = r("qpl")._(1056839724, "1570");
     function p() {
+      return c.getConfig();
+    }
+    function _() {
       return Promise.all([
-        c(
+        d(
           o("MAWMediaReceiverFetchDeidentifiedRelayEnvironment")
             .MAWMediaReceiverFetchDeidentifiedRelayEnvironmentConfig
             .acsProjectName,
         ).then(function (e) {
           return e.prewarm();
         }),
-        c(
+        d(
           o("MAWXMAReceiverFetchDeidentifiedRelayEnvironment")
             .MAWXMAReceiverFetchDeidentifiedRelayEnvironmentConfig
             .acsProjectName,
@@ -48,7 +50,7 @@ __d(
         }),
       ]).then(function () {});
     }
-    async function _() {
+    async function f() {
       var e = await r("createWorkerQuery")(
         o("OhaiWebPublicKeyConfig").ohaiWebPublicKeyConfigQuery,
         {},
@@ -61,7 +63,7 @@ __d(
         "MPS receiver fetch: OHAI public key config response is unavailable",
       );
     }
-    async function f(e, t, n, r) {
+    async function g(e, t, n, r) {
       var a,
         i = o("relay-runtime").getRequest(e).params;
       if (i.operationKind !== "query")
@@ -78,15 +80,15 @@ __d(
             fbApiCallerClass: "MpsReceiverFetchCache",
             fetchRetryLogger: r,
             getACSTokenStore: function () {
-              return c(n.acsProjectName);
+              return d(n.acsProjectName);
             },
-            getPublicKeyConfig: m,
+            getPublicKeyConfig: p,
           }),
         ),
         s = Array.isArray(l) ? ((a = l[0]) == null ? void 0 : a.data) : l.data;
       if (s != null) return s;
     }
-    function g(e) {
+    function h(e) {
       var t, n, r;
       try {
         r = JSON.parse(e);
@@ -107,7 +109,7 @@ __d(
         (t = (n = r) == null ? void 0 : n.fetch_params) != null ? t : r,
       );
     }
-    function h(e) {
+    function y(e) {
       if (e != null) {
         var t = e;
         return {
@@ -115,7 +117,7 @@ __d(
             var e,
               i = "ohai_retry_" + n;
             o("MAWQplProxy").sendQplPointThroughBridge(
-              d,
+              m,
               i,
               {
                 annotations: {
@@ -131,7 +133,7 @@ __d(
           },
           onRetryComplete: function (n) {
             o("MAWQplProxy").sendQPLIntAnnotationThroughBridge(
-              d,
+              m,
               "ohai_retry_count",
               n,
               t,
@@ -140,15 +142,15 @@ __d(
         };
       }
     }
-    async function y(t, r) {
-      var a = g(t);
+    async function C(t, r) {
+      var a = h(t);
       if (a == null) return null;
-      var i = await f(
+      var i = await g(
           e !== void 0 ? e : (e = n("MpsReceiverFetchGraphQLXMAQuery.graphql")),
           { input: { fetch_params: a } },
           o("MAWXMAReceiverFetchDeidentifiedRelayEnvironment")
             .MAWXMAReceiverFetchDeidentifiedRelayEnvironmentConfig,
-          h(r),
+          y(r),
         ),
         l = i == null ? void 0 : i.msgr_xma_receiver_fetch_deidentified,
         s = l == null ? void 0 : l.xma_dataclass;
@@ -162,11 +164,41 @@ __d(
       }
       return { rawData: { xmaDataclass: s }, type: "data" };
     }
-    async function C(e) {
-      var t = await f(
+    function b(e) {
+      var t = e.trim();
+      return t === ""
+        ? null
+        : t.startsWith("/")
+          ? "https://facebook.com" + t
+          : t;
+    }
+    async function v(e) {
+      var t,
+        r = b(e);
+      if (r == null) return null;
+      var a = await g(
           s !== void 0
             ? s
-            : (s = n("MpsReceiverFetchGraphQLStickerQuery.graphql")),
+            : (s = n("MpsReceiverFetchGraphQLXMAFallbackQuery.graphql")),
+          { input: { fallback_url: r } },
+          o("MAWXMAReceiverFetchDeidentifiedRelayEnvironment")
+            .MAWXMAReceiverFetchDeidentifiedRelayEnvironmentConfig,
+        ),
+        i = a == null ? void 0 : a.msgr_xma_fallback_deidentified,
+        l = i == null ? void 0 : i.new_cdn_url;
+      return l != null && l !== ""
+        ? { newCdnUrl: l, type: "url" }
+        : {
+            errorCode:
+              (t = i == null ? void 0 : i.error_code) != null ? t : "FALLBACK",
+            type: "error",
+          };
+    }
+    async function S(e) {
+      var t = await g(
+          u !== void 0
+            ? u
+            : (u = n("MpsReceiverFetchGraphQLStickerQuery.graphql")),
           { receiverFetchId: e },
           o("MAWMediaReceiverFetchDeidentifiedRelayEnvironment")
             .MAWMediaReceiverFetchDeidentifiedRelayEnvironmentConfig,
@@ -175,19 +207,19 @@ __d(
         a = r == null ? void 0 : r.receiver_fetch_id,
         i = r == null ? void 0 : r.cdn_url,
         l = r == null ? void 0 : r.expiration_timestamp_ms,
-        u = r == null ? void 0 : r.mime_type,
+        s = r == null ? void 0 : r.mime_type,
         c = r == null ? void 0 : r.width,
         d = r == null ? void 0 : r.height;
       return a == null ||
         i == null ||
         l == null ||
-        u == null ||
+        s == null ||
         c == null ||
         d == null
         ? null
         : {
             rawData: {
-              mimetype: u,
+              mimetype: s,
               previewHeight: d,
               previewUrl: i,
               previewUrlExpirationTimestampMs: o(
@@ -198,9 +230,11 @@ __d(
             receiverFetchId: a,
           };
     }
-    ((l.prewarmMpsReceiverFetchACSTokenCaches = p),
-      (l.fetchXMAReceiverFetchInfoFromGraphQL = y),
-      (l.fetchStickerReceiverFetchInfoFromGraphQL = C));
+    ((l.prewarmMpsReceiverFetchACSTokenCaches = _),
+      (l.fetchXMAReceiverFetchInfoFromGraphQL = C),
+      (l.normalizeXMAFallbackUrl = b),
+      (l.fetchXMAFallbackMediaFromGraphQL = v),
+      (l.fetchStickerReceiverFetchInfoFromGraphQL = S));
   },
   98,
 );

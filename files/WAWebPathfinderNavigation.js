@@ -5,6 +5,7 @@ __d(
     "WAWebChatCollection",
     "WAWebPathfinderBackIntent",
     "WAWebPathfinderChatInfo",
+    "WAWebPathfinderChatReturnTracker",
     "WAWebPathfinderHeldBackScreen",
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
@@ -21,13 +22,16 @@ __d(
       d = o("WAWebBoolFunc").returnFalse,
       m = null;
     function p(t) {
-      ((e = t), (m = null));
+      ((e = t),
+        (m = null),
+        o("WAWebPathfinderChatReturnTracker").resetChatOpenTracker());
     }
     function _(e) {
-      m =
-        e.fromSystemNotification === !0 && e.chat.active !== !0
-          ? { chatId: e.chat.id, sequence: null }
-          : null;
+      (o("WAWebPathfinderChatReturnTracker").armChatOpen(e.chat),
+        (m =
+          e.fromSystemNotification === !0 && e.chat.active !== !0
+            ? { chatId: e.chat.id, sequence: null }
+            : null));
     }
     function f(e, t) {
       var n = m;
@@ -75,7 +79,8 @@ __d(
           ? (e === "background" && t !== "background" && S(n.navigatedAtMs), !1)
           : n.realDestinationId < 0
             ? !1
-            : (t !== "background"
+            : (o("WAWebPathfinderChatReturnTracker").takeChatStep(e, t, n),
+              t !== "background"
                 ? E(n.realDestination, n.navigatedAtMs, n)
                 : e !== "background" &&
                   R(n.realDestination, n.navigatedAtMs, n),
@@ -165,6 +170,11 @@ __d(
     }
     function x(e, t) {
       (h(t.realDestination, t),
+        o("WAWebPathfinderChatReturnTracker").takeChatStep(
+          t.realSource,
+          t.realDestination,
+          t,
+        ),
         o("WAWebPathfinderUserTouch").spendTapCause(t.sequence),
         o("WAWebPathfinderBackIntent").consumeBackIntent(t.navigatedAtMs),
         e !== "background" &&
@@ -172,6 +182,11 @@ __d(
     }
     function $(e) {
       (h(e.realDestination, e),
+        o("WAWebPathfinderChatReturnTracker").takeChatStep(
+          e.realSource,
+          e.realDestination,
+          e,
+        ),
         o("WAWebPathfinderUserTouch").spendTapCause(e.sequence),
         o("WAWebPathfinderBackIntent").consumeBackIntent(e.navigatedAtMs),
         o("WAWebPathfinderScreenName").updateCurrentScreenName(
@@ -221,7 +236,8 @@ __d(
           d === n
             ? o("WAWebPathfinderChatInfo").getActiveChatInfoMetadata(n, r)
             : void 0,
-        g = h(d, a);
+        g = h(d, a),
+        y = o("WAWebPathfinderChatReturnTracker").takeChatStep(c, d, a);
       o("WAWebPathfinderLogger").emitPathfinderEvent({
         eventType: "SCREEN_CHANGED",
         screenName: c,
@@ -235,14 +251,22 @@ __d(
           a.sequence,
           a.firstSequence,
         ),
-        customMetadata: f,
+        customMetadata: o("WAWebPathfinderChatReturnTracker").withReturnTrigger(
+          f,
+          y,
+        ),
         entrySource: g,
         heldBackSurface: _,
       });
     }
     function N(e, t) {
       if (
-        (o("WAWebPathfinderScreenName").updateCurrentScreenName(
+        (o("WAWebPathfinderChatReturnTracker").takeChatStep(
+          t.realSource,
+          t.realDestination,
+          t,
+        ),
+        o("WAWebPathfinderScreenName").updateCurrentScreenName(
           t.realDestination,
         ),
         (I = !0),
@@ -266,7 +290,9 @@ __d(
     }
     function M() {
       var e;
-      ((k = !1), (I = !0));
+      ((k = !1),
+        (I = !0),
+        o("WAWebPathfinderChatReturnTracker").resetChatOpenTracker());
       var t = (e = o(
           "WAWebTimeSpentLoggingNavigation",
         )).addNavigationEnqueueListener(w),
@@ -284,13 +310,15 @@ __d(
             n(),
             o("WAWebPathfinderScreenName").registerTopScreenReader(null),
             o("WAWebPathfinderTopSurface").registerTopSurfaceReaders(null),
-            (m = null));
+            (m = null),
+            o("WAWebPathfinderChatReturnTracker").resetChatOpenTracker());
         }
       );
     }
     function w(e, t, n, r) {
       (o("WAWebPathfinderUserTouch").noteNavigationStamped(r.sequence),
         f(t, r),
+        o("WAWebPathfinderChatReturnTracker").bindChatStep(e, t, r),
         o("WAWebPathfinderHeldBackScreen").captureNavigationStep(e, t, n, r));
     }
     ((l.noteSessionRotated = p),

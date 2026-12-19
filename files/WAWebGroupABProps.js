@@ -36,7 +36,16 @@ __d(
       var p = (a = m(t, n)) != null ? a : d;
       return p;
     }
-    l.getGroupABPropConfigValue = u;
+    function c(e, t) {
+      if (
+        o("WAWebGroupABPropsCache").getGetGroupABPropConfigValueImpl() != null
+      )
+        return o("WAWebGroupABPropsCache").peekGroupABPropConfig(
+          e,
+          o("WAWebGroupABPropsConfigs").ABPropConfigs[t][0],
+        );
+    }
+    ((l.getGroupABPropConfigValue = u), (l.peekGroupABPropConfigValue = c));
   },
   98,
 );

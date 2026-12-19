@@ -9,6 +9,7 @@ __d(
     "WAWebCustomerManagerAccessState",
     "WAWebCustomerManagerAccessStateQuery",
     "WAWebCustomerManagerSMBUserJourneyLogger",
+    "WAWebCustomerManagerSavedBenefitGate",
     "WAWebCustomerManagerStartTrialMutation",
     "WAWebNetworkStatus",
     "WAWebSubscriptionsGatingUtils",
@@ -23,36 +24,39 @@ __d(
       c = u.useEffect,
       d = u.useState,
       m = u.useSyncExternalStore,
-      p = null,
-      _ = 0,
+      p = { state: "PAID_ACCESS", trialEndTime: null },
+      _ = null,
       f = 0,
-      g = null,
+      g = 0,
       h = null,
-      y = !1,
-      C = 0,
-      b = new Set();
-    function v() {
+      y = null,
+      C = !1,
+      b = 0,
+      v = null,
+      S = !1,
+      R = new Set();
+    function L() {
       if (
         !o(
           "WAWebSubscriptionsGatingUtils",
         ).customerManagerSubscriptionGatingEnabled()
       )
         return Promise.resolve(!0);
-      if ((x(), g != null))
+      if ((B(), h != null))
         return (
-          h != null ||
-            (h = g.then(function () {
-              return ((h = null), v());
+          y != null ||
+            (y = h.then(function () {
+              return ((y = null), L());
             })),
-          h
+          y
         );
-      if (!r("WAWebNetworkStatus").online) return (N(), Promise.resolve(!1));
-      var t = f,
+      if (!r("WAWebNetworkStatus").online) return (U(), Promise.resolve(!1));
+      var t = g,
         n = o("WAWebCustomerManagerAccessStateQuery")
           .fetchCustomerManagerAccessState()
           .then(
             function (e) {
-              return (f === t && M(e), !0);
+              return (g === t && V(e), !0);
             },
             function (n) {
               var a = r("getErrorSafe")(n);
@@ -70,30 +74,30 @@ __d(
                 ).CustomerManagerUserJourneyLogger.accessStateLoadFailed(
                   a.name,
                 ),
-                f === t && h == null && N(),
+                g === t && y == null && U(),
                 !1
               );
             },
           )
           .finally(function () {
-            g = null;
+            h = null;
           });
-      return ((g = n), n);
+      return ((h = n), n);
     }
-    async function S() {
+    async function E() {
       var e =
         n("cr:18944") == null
           ? void 0
           : n("cr:18944").startCustomerManagerDebugTrial();
       if (e != null) return e;
-      x();
-      var t = C,
+      B();
+      var t = b,
         r = await o(
           "WAWebCustomerManagerStartTrialMutation",
         ).startCustomerManagerTrialOnServer();
-      return (C === t && M(r), r);
+      return (b === t && V(r), r);
     }
-    function R() {
+    function k() {
       var e;
       return o(
         "WAWebSubscriptionsGatingUtils",
@@ -103,35 +107,37 @@ __d(
               ? void 0
               : n("cr:18944").getCustomerManagerDebugAccessState()) != null
           ? e
-          : p
+          : w()
+            ? p
+            : _
         : o("WAWebCustomerManagerAccessState").ACCESS_NOT_REQUIRED;
     }
-    function L() {
-      var e = m(F, R);
+    function I() {
+      var e = m(z, k);
       return (
         c(function () {
-          v();
+          P();
         }, []),
         c(function () {
           return o(
             "WAWebCustomerManagerAccessDeniedNotifier",
           ).subscribeToCustomerManagerAccessDenied(function () {
-            return D();
+            return P();
           });
         }, []),
         e
       );
     }
-    function E() {
-      return m(F, R);
+    function T() {
+      return m(z, k);
     }
-    function k() {
-      return m(F, $);
+    function D() {
+      return m(z, W);
     }
-    function I() {
-      return m(F, P);
+    function x() {
+      return m(z, q);
     }
-    function T(e) {
+    function $(e) {
       var t = d(o("WATimeUtils").unixTime),
         n = t[0],
         a = t[1],
@@ -149,7 +155,7 @@ __d(
               if (e != null) {
                 var t = r("WAWebAlarm").setGlobalTimeout(function () {
                   var e = o("WATimeUtils").unixTime();
-                  (a(e), e >= i && D());
+                  (a(e), e >= i && P());
                 }, o("WATimeUtils").castUnixTimeToMillisTime(e));
                 return function () {
                   return r("WAWebAlarm").clearTimeout(t);
@@ -162,55 +168,113 @@ __d(
         n
       );
     }
-    function D() {
-      v();
-    }
-    function x() {
-      y ||
-        ((y = !0),
-        o("WAWebCmd").Cmd.on("logout_from_bridge", function () {
-          (C++, M(null));
-        }));
-    }
-    function $() {
-      return R() == null;
-    }
     function P() {
-      return _;
+      (!M() ||
+        !o(
+          "WAWebSubscriptionsGatingUtils",
+        ).customerManagerSubscriptionGatingEnabled()) &&
+        N();
     }
     function N() {
-      (_++, w());
+      L();
     }
-    function M(e) {
-      (f++, (p = e), w());
+    function M() {
+      return (
+        o(
+          "WAWebCustomerManagerSavedBenefitGate",
+        ).grantsCustomerManagerPaidAccess() &&
+        !o(
+          "WAWebCustomerManagerAccessDeniedNotifier",
+        ).hasCustomerManagerAccessBeenDenied() &&
+        (_ == null || _.state === "PAID_ACCESS")
+      );
     }
     function w() {
-      b.forEach(function (e) {
+      return M() && (R.size === 0 || v != null);
+    }
+    function A() {
+      var e =
+        o(
+          "WAWebCustomerManagerSavedBenefitGate",
+        ).isCustomerManagerSavedBenefitGatingOn() &&
+        R.size > 0 &&
+        !o(
+          "WAWebCustomerManagerAccessDeniedNotifier",
+        ).hasCustomerManagerAccessBeenDenied();
+      e ? v == null && (F(), H()) : O();
+    }
+    function F() {
+      (B(), (S = M()));
+      var e = o(
+          "WAWebCustomerManagerSavedBenefitGate",
+        ).subscribeToCustomerManagerSavedBenefitInputs(function () {
+          var e = S;
+          ((S = M()), A(), H(), e && !S && N());
+        }),
+        t = o(
+          "WAWebCustomerManagerAccessDeniedNotifier",
+        ).subscribeToCustomerManagerAccessDenied(function () {
+          (O(), H());
+        });
+      v = function () {
+        (e(), t());
+      };
+    }
+    function O() {
+      var e = v;
+      e != null && ((v = null), e());
+    }
+    function B() {
+      C ||
+        ((C = !0),
+        o("WAWebCmd").Cmd.on("logout_from_bridge", function () {
+          (b++,
+            o(
+              "WAWebCustomerManagerAccessDeniedNotifier",
+            ).resetCustomerManagerAccessDenied(),
+            A(),
+            V(null));
+        }));
+    }
+    function W() {
+      return k() == null;
+    }
+    function q() {
+      return f;
+    }
+    function U() {
+      (f++, H());
+    }
+    function V(e) {
+      (g++, (_ = e), v != null && (S = M()), H());
+    }
+    function H() {
+      R.forEach(function (e) {
         return e();
       });
     }
-    function A(e) {
-      return F(e);
+    function G(e) {
+      return z(e);
     }
-    function F(e) {
-      b.add(e);
+    function z(e) {
+      (R.add(e), A());
       var t =
         n("cr:18944") == null
           ? void 0
           : n("cr:18944").subscribeToCustomerManagerDebugAccess(e);
       return function () {
-        (b.delete(e), t == null || t());
+        (R.delete(e), A(), t == null || t());
       };
     }
-    ((l.refreshCustomerManagerAccessState = v),
-      (l.startCustomerManagerTrial = S),
-      (l.getCustomerManagerAccessState = R),
-      (l.useWAWebCustomerManagerAccessState = L),
-      (l.useWAWebCustomerManagerAccessStateSnapshot = E),
-      (l.useWAWebCustomerManagerIsAccessStatePending = k),
-      (l.useWAWebCustomerManagerAccessLookupFailureCount = I),
-      (l.useWAWebCustomerManagerTrialNow = T),
-      (l.subscribeToCustomerManagerAccessState = A));
+    ((l.refreshCustomerManagerAccessState = L),
+      (l.startCustomerManagerTrial = E),
+      (l.getCustomerManagerAccessState = k),
+      (l.useWAWebCustomerManagerAccessState = I),
+      (l.useWAWebCustomerManagerAccessStateSnapshot = T),
+      (l.useWAWebCustomerManagerIsAccessStatePending = D),
+      (l.useWAWebCustomerManagerAccessLookupFailureCount = x),
+      (l.useWAWebCustomerManagerTrialNow = $),
+      (l.subscribeToCustomerManagerAccessState = G));
   },
   98,
 );

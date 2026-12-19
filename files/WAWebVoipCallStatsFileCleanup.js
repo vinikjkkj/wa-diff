@@ -7,6 +7,7 @@ __d(
     "WAWebODS",
     "WAWebVoipCleanupExperiment",
     "WAWebVoipCleanupHandoff",
+    "WAWebVoipCleanupHealth",
     "WAWebVoipLocalCallStateStore",
     "WAWebVoipMainThreadLockMarker",
     "WAWebVoipMainThreadLockODS",
@@ -126,19 +127,24 @@ __d(
           ));
       } catch (e) {
         if (s && e instanceof o("WACustomError").TimeoutError) {
+          var h;
           o("WAWebVoipMainThreadLockODS").logMainThreadLockOffloadEvent(
             "no_reply",
           );
-          var h = o(
+          var y = o(
             "WAWebVoipOffloadedCleanupQueue",
           ).reportOffloadedCleanupNoReply(i);
           o("WALogger").WARN(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [Fieldstats] VoIP stack never answered the offloaded persisted fieldstats cleanup, dropping it as lost workerStarted=",
+                " progress=",
                 "",
               ])),
-            h,
+            y,
+            o("WAWebVoipCleanupHealth").readCleanupProgress(
+              (h = i) == null ? void 0 : h.cleanupPosition,
+            ),
           );
           return;
         }
@@ -181,6 +187,7 @@ __d(
                 " rpcsBehind=",
                 " offerBehind=",
                 " workerStarted=",
+                " progress=",
                 "",
               ])),
             o("WAWebVoipWaCallEnums").CallState.getName(
@@ -191,6 +198,7 @@ __d(
             t.rpcsBehind,
             t.isOfferBehind,
             t.isStarted,
+            o("WAWebVoipCleanupHealth").readCleanupProgress(t.cleanupPosition),
           )
           .tags("non-sad")
           .sendLogs("voip-fieldstats-offloaded-cleanup-timeout", {

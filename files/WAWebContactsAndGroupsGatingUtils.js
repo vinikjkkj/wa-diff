@@ -11,12 +11,16 @@ __d(
       );
     }
     function s() {
+      return r("gkx")("4555");
+    }
+    function u() {
       return (
         e() && o("WAWebContactManagementGating").contactManagementEnabled()
       );
     }
     ((l.isContactsAndGroupsEnabled = e),
-      (l.isContactsAndGroupsBulkSaveEnabled = s));
+      (l.isPeopleInlineChatEnabled = s),
+      (l.isContactsAndGroupsBulkSaveEnabled = u));
   },
   98,
 );

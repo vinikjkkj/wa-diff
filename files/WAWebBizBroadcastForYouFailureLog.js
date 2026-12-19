@@ -45,7 +45,7 @@ __d(
             : e.name
         : "other";
     }
-    l.logForYouFailure = u;
+    ((l.logForYouFailure = u), (l.getErrorKind = d));
   },
   98,
 );

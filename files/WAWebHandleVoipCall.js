@@ -493,13 +493,12 @@ __d(
     }
     async function J(e, t, n) {
       if ((Z(), H != null)) return { availability: "reload_required", kind: H };
-      var a = e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER;
-      if (
-        o(
+      var a = e.type === o("WAWebVoipSignalingEnums").TYPE.OFFER,
+        i = o(
           "WAWebVoipInitEventEmitter",
-        ).VoipInitEventEmitter.getIsVoipStackUnresponsive() ||
-        Y(e)
-      )
+        ).VoipInitEventEmitter.getIsVoipStackUnresponsive(),
+        l = !i && Y(e);
+      if (i || l)
         return (
           a && r("WAWebODS").incr("web.call.incoming.held_stack_unresponsive"),
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
@@ -514,16 +513,20 @@ __d(
               );
             },
           ),
-          { availability: "reload_required", kind: "unresponsive" }
+          {
+            availability: "reload_required",
+            kind: "unresponsive",
+            heldForCleanup: l,
+          }
         );
       e.type === o("WAWebVoipSignalingEnums").TYPE.TERMINATE &&
         o("WAWebBackendApi").frontendFireAndForget(
           "finishVoipInitReloadRecovery",
           { callId: e.call_id },
         );
-      var i = U(K(e, t), n).then(z, j);
-      if (!a) return ne(await i);
-      var l = o("WAWebBackendApi")
+      var s = U(K(e, t), n).then(z, j);
+      if (!a) return ne(await s);
+      var u = o("WAWebBackendApi")
         .frontendSendAndReceive("startVoipInitReloadRecovery", {
           callId: e.call_id,
           canRing: o("WAWebVoipIncomingOfferRoute").isFreshIncomingOffer(e),
@@ -533,7 +536,7 @@ __d(
             return e === "artifact_unavailable"
               ? "artifact_reload_required"
               : e === "cancelled"
-                ? i
+                ? s
                 : e === "unavailable"
                   ? "reload_required"
                   : (function () {
@@ -544,12 +547,12 @@ __d(
                     })();
           },
           function () {
-            return i;
+            return s;
           },
         );
       try {
-        var s = await Promise.race([i, l]);
-        return ne(s);
+        var c = await Promise.race([s, u]);
+        return ne(c);
       } finally {
         o("WAWebBackendApi").frontendFireAndForget(
           "finishVoipInitReloadRecovery",

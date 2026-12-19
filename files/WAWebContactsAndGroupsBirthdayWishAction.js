@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebChatGroupUtils",
     "WAWebContactsAndGroupsGroupTitle",
+    "WAWebContactsAndGroupsInlineChat",
     "WAWebContactsAndGroupsNavigationAction",
     "WAWebFbtCommon",
     "WAWebSendMsgResultAction",
@@ -62,8 +63,18 @@ __d(
               onPress: function () {
                 (t(),
                   o(
-                    "WAWebContactsAndGroupsNavigationAction",
-                  ).openChatFromContactsAndGroups(n));
+                    "WAWebContactsAndGroupsInlineChat",
+                  ).opensChatsInContactsAndGroups()
+                    ? o(
+                        "WAWebContactsAndGroupsNavigationAction",
+                      ).openGroupChatInContactsAndGroups(
+                        n,
+                        "birthday_toast",
+                        "latest",
+                      )
+                    : o(
+                        "WAWebContactsAndGroupsNavigationAction",
+                      ).openChatFromContactsAndGroups(n));
               },
               testid: "contacts-and-groups-birthday-wishes-open-chat",
             },

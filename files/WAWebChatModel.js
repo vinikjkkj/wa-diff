@@ -123,7 +123,8 @@ __d(
       h,
       y,
       C = 1e3,
-      b = (function (t) {
+      b = new WeakMap(),
+      v = (function (t) {
         function n() {
           for (var e, n = arguments.length, r = new Array(n), a = 0; a < n; a++)
             r[a] = arguments[a];
@@ -607,7 +608,7 @@ __d(
               (this.viewRepliesThreads = new (o(
                 "WAWebViewRepliesCollection",
               ).ViewRepliesCollection)(this.id)),
-              E(this.id) && k(this.id),
+              k(this.id) && I(this.id),
               o("WAWebBizAiAgentGating").isAiAgentAutoReplyEnabled() &&
                 (this.listenTo(
                   this,
@@ -650,7 +651,7 @@ __d(
             }
           }),
           (a.$ChatImpl$p_35 = function () {
-            (D() ||
+            (x() ||
               (this.eventMsgs = new (r("WAWebEventMsgsCollection"))(this)),
               this.listenTo(this.msgs, "bulk_add", this.$ChatImpl$p_38));
           }),
@@ -858,14 +859,14 @@ __d(
                     e.lastChatEntryTimestamp = t;
                   })
                   .catch(r("WAWebNoop"));
-            } else {
+            } else if (!b.has(this)) {
               (this.$ChatImpl$p_4(),
                 this.getCollection().sort(),
                 this.deregisterExpiredViewOnceBulkMessages(this.msgs),
                 this.$ChatImpl$p_40(),
                 o(
                   "WAWebMemoryPressureCacheRegistry",
-                ).registerMemoryPressureCache(T),
+                ).registerMemoryPressureCache(D),
                 this.$ChatImpl$p_41());
               var a = Array.from(this.$ChatImpl$p_1);
               ((o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -918,6 +919,19 @@ __d(
                 }));
             }
           }),
+          (a.retainEmbeddedView = function () {
+            var e;
+            b.set(this, ((e = b.get(this)) != null ? e : 0) + 1);
+          }),
+          (a.releaseEmbeddedView = function () {
+            var e,
+              t = ((e = b.get(this)) != null ? e : 0) - 1;
+            if (t > 0) {
+              b.set(this, t);
+              return;
+            }
+            (b.delete(this), this.active || this.$ChatImpl$p_32());
+          }),
           (a.$ChatImpl$p_40 = function () {
             var e = this.msgs;
             if (!(e.length <= o("WAWebCollectionConstants").PAGE_SIZE)) {
@@ -931,7 +945,7 @@ __d(
           }),
           (a.trimMessagesForMemoryPressure = function () {
             var e = this.msgs;
-            if (e.length <= 1 || this.active || I(e)) return 0;
+            if (e.length <= 1 || this.active || b.has(this) || T(e)) return 0;
             var t = o("WAWebFrontendChatGetters").getPreviewMessage(this),
               n = t != null ? e.indexOf(t) : -1,
               r = n >= 0 ? n : e.length - 1;
@@ -1016,7 +1030,7 @@ __d(
             return (this.groupSafetyChecked = !!e);
           }),
           (a.isSuspendedOrTerminated = function () {
-            return S({
+            return R({
               groupMetadata: this.groupMetadata,
               isGroup: o("WAWebChatGetters").getIsGroup(this),
               isNewsletter: o("WAWebChatGetters").getIsNewsletter(this),
@@ -1659,9 +1673,9 @@ __d(
           n
         );
       })(r("WAWebSuperChatMsgs"));
-    ((b.Proxy = "chat"), (b.idClass = r("WAWebWid")));
-    var v = o("WAWebBaseModel").defineModel(b);
-    function S(e) {
+    ((v.Proxy = "chat"), (v.idClass = r("WAWebWid")));
+    var S = o("WAWebBaseModel").defineModel(v);
+    function R(e) {
       var t = e.groupMetadata,
         n = e.isGroup,
         r = e.isNewsletter,
@@ -1673,13 +1687,13 @@ __d(
             o("WAWebNewsletterMetadataGetters").getIsSuspendedOrTerminated(a)
           : !1;
     }
-    function R() {
+    function L() {
       var e = 0;
       for (var t of o("WAWebChatCollection").ChatCollection.getModelsArray())
-        e += L(t);
+        e += E(t);
       return e;
     }
-    function L(e) {
+    function E(e) {
       try {
         return e.trimMessagesForMemoryPressure();
       } catch (e) {
@@ -1697,7 +1711,7 @@ __d(
         );
       }
     }
-    function E(e) {
+    function k(e) {
       return (
         e.isFbidBot() &&
         !o("WAWebBotProfileCollection").BotProfileCollection.get(e) &&
@@ -1705,7 +1719,7 @@ __d(
         !e.isSupportAgentBot()
       );
     }
-    async function k(e) {
+    async function I(e) {
       try {
         await o("WAWebBotProfileCollection").BotProfileCollection.find(e);
       } catch (e) {
@@ -1719,17 +1733,17 @@ __d(
         );
       }
     }
-    function I(e) {
+    function T(e) {
       var t = e.msgLoadState;
       return (
         t.isLoadingEarlierMsgs || t.isLoadingRecentMsgs || t.isLoadingAroundMsgs
       );
     }
-    var T = { name: "inactive_chat_msgs", unit: "messages", release: R };
-    function D() {
+    var D = { name: "inactive_chat_msgs", unit: "messages", release: L };
+    function x() {
       return r("gkx")("29553");
     }
-    ((l.Chat = v), (l.isSuspendedOrTerminatedFor = S));
+    ((l.Chat = S), (l.isSuspendedOrTerminatedFor = R));
   },
   226,
 );

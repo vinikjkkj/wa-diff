@@ -195,7 +195,7 @@ __d(
       if (t == null) return !1;
       var n = await o("WAWebSchemaChat")
           .getChatTable()
-          .equals(["accountLid"], t.toString()),
+          .equals(["accountLid"], t.toString(), { shouldDecrypt: !1 }),
         r = n[0];
       return (r == null ? void 0 : r.aeaThreadState) == null;
     }

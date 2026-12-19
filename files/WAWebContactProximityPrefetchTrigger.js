@@ -16,7 +16,7 @@ __d(
           s.prefetchContactProximityRanking();
           return;
         }
-        m()
+        p()
           .then(function (e) {
             return e.prefetchContactProximityRanking();
           })
@@ -33,8 +33,11 @@ __d(
       }
     }
     async function c() {
-      if ((await o("WAWebABPropsCache").waitForABPropConfigsReady(), !!d())) {
-        var e = await m();
+      if (
+        (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
+        !(!d() && !m()))
+      ) {
+        var e = await p();
         await e.prefetchContactProximityAtBoot();
       }
     }
@@ -46,7 +49,15 @@ __d(
         ) === !0
       );
     }
-    async function m() {
+    function m() {
+      return (
+        o("WAWebABProps").getABPropConfigValue(
+          "web_forward_picker_contact_proximity_enabled",
+          { suppressExposure: !0 },
+        ) === !0
+      );
+    }
+    async function p() {
       if (s != null) return s;
       var e = await r("JSResourceForInteraction")(
         "WAWebContactProximityPrefetch",

@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WATimeUtils",
+    "WAWebBizBroadcastHomeMediaErrorUtils",
     "WAWebBizBroadcastOwnStatusMedia",
     "WAWebBizBroadcastWhatsAppGallerySource",
     "WAWebMediaThumbnailUtils",
@@ -34,15 +35,18 @@ __d(
           var u = await n.source.revalidate(t).catch(function (n) {
             return (
               t.throwIfAborted(),
-              o("WALogger")
-                .WARN(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "Failed to revalidate the broadcast media availability scan",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(n))
-                .sendLogs("biz-broadcast-media-probe-revalidation-failed"),
+              o("WAWebBizBroadcastHomeMediaErrorUtils").sendHomeFailureLogs(
+                o("WALogger")
+                  .WARN(
+                    e ||
+                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                        "Failed to revalidate the broadcast media availability scan",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(n)),
+                "biz-broadcast-media-probe-revalidation-failed",
+                n,
+              ),
               !1
             );
           });

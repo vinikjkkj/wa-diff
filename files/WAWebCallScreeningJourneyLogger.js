@@ -19,10 +19,11 @@ __d(
         }
         var t = e.prototype;
         return (
-          (t.onCallerScreeningStarted = function (t) {
+          (t.onCallerScreeningStarted = function (t, n) {
             if (
               t == null ||
               t === "" ||
+              typeof n != "boolean" ||
               o("WAWebABProps").getABPropConfigValue(
                 "call_screening_caller_version",
               ) < 1 ||
@@ -39,6 +40,7 @@ __d(
                 t,
               ),
               funnelId: o("WARandomHex").randomHex(16),
+              triggerMode: n ? "automatic" : "manual",
             }),
               this.$2("screening_started"));
           }),
@@ -63,48 +65,49 @@ __d(
           (t.onNativeStep = function (t) {
             var e,
               n = t.callId,
-              r = t.step;
-            if (r === "screening_started") {
-              this.onCallerScreeningStarted(n);
+              r = t.isAutoScreened,
+              o = t.step;
+            if (o === "screening_started") {
+              this.onCallerScreeningStarted(n, r);
               return;
             }
             if (((e = this.$1) == null ? void 0 : e.callId) === n)
               e: {
-                if (r === "prompt_started") {
+                if (o === "prompt_started") {
                   this.onPromptStarted(!1);
                   break e;
                 }
-                if (r === "prompt_started_fallback_en") {
+                if (o === "prompt_started_fallback_en") {
                   this.onPromptStarted(!0);
                   break e;
                 }
-                if (r === "prompt_completed") {
+                if (o === "prompt_completed") {
                   this.onPromptCompleted();
                   break e;
                 }
-                if (r === "prompt_failed") {
+                if (o === "prompt_failed") {
                   this.onPromptFailed();
                   break e;
                 }
-                if (r === "self_timeout") {
+                if (o === "self_timeout") {
                   this.onSelfTimeout();
                   break e;
                 }
-                if (r === "self_ended") {
+                if (o === "self_ended") {
                   this.onSelfEnded();
                   break e;
                 }
-                if (r === "screening_left") {
+                if (o === "screening_left") {
                   this.onScreeningLeft(!1);
                   break e;
                 }
-                if (r === "screening_call_ended") {
+                if (o === "screening_call_ended") {
                   this.onScreeningLeft(!0);
                   break e;
                 }
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    r,
+                    o,
                 );
               }
           }),
@@ -135,7 +138,7 @@ __d(
                   os_version: r("WAWebFalcoCanonicalOsVersion")(),
                   screening_action: t,
                   screening_role: "caller",
-                  screening_trigger_mode: "manual",
+                  screening_trigger_mode: e.triggerMode,
                   user_journey_event_ms: String(n),
                   user_journey_funnel_id: e.funnelId,
                 };

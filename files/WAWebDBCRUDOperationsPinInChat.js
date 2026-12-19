@@ -1,6 +1,7 @@
 __d(
   "WAWebDBCRUDOperationsPinInChat",
   [
+    "WAWebLivePinInChatRow",
     "WAWebModelStorageUtils",
     "WAWebPinInChatSchema",
     "WAWebPinMsgConstants",
@@ -26,53 +27,70 @@ __d(
             ["pinned-messages"],
             async function (t) {
               var r = t[0],
-                a = await r.anyOf(["chatId"], [e.toString()]);
-              a.forEach(function (e) {
+                o = await r.anyOf(["chatId"], [e.toString()]);
+              o.forEach(function (e) {
                 var t = e.parentMsgKey,
                   r = n.get(t);
                 r && r.senderTimestampMs <= e.senderTimestampMs && n.delete(t);
               });
-              var i = new Map(
-                a.map(function (e) {
+              var a = new Map(
+                o.map(function (e) {
                   return [e.parentMsgKey, e];
                 }),
               );
               n.forEach(function (e, t) {
-                i.set(t, e);
+                a.set(t, e);
               });
-              var l = Array.from(i.values()),
-                s = l
-                  .filter(function (e) {
-                    return (
-                      e.pinType === o("WAWebPinMsgConstants").PIN_STATE.PIN
-                    );
-                  })
-                  .sort(function (e, t) {
-                    return t.senderTimestampMs - e.senderTimestampMs;
-                  })
-                  .slice(o("WAWebPinMsgGatingUtils").getMaxPins());
-              s.forEach(function (e) {
-                n.set(
-                  e.parentMsgKey,
-                  babelHelpers.extends({}, e, {
-                    pinType: o("WAWebPinMsgConstants").PIN_STATE.UNPIN,
-                  }),
-                );
+              var i = Array.from(a.values());
+              u(e, i).forEach(function (e) {
+                n.set(e.parentMsgKey, e);
               });
-              var u = Array.from(n.values());
-              return (await r.bulkCreateOrReplace(u), u);
+              var l = Array.from(n.values());
+              return (await r.bulkCreateOrReplace(l), l);
             },
             "savePinsInChat",
           )
       );
     }
-    async function s(e) {
+    function s(e) {
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["pinned-messages"],
+          async function (t) {
+            var n = t[0],
+              r = await n.anyOf(["chatId"], [e.toString()]),
+              a = u(e, r.filter(o("WAWebLivePinInChatRow").isLivePinInChatRow));
+            return (a.length > 0 && (await n.bulkCreateOrReplace(a)), a);
+          },
+          "unpinPinsOverLimitInChat",
+        );
+    }
+    function u(e, t) {
+      var n = t
+        .filter(function (e) {
+          return e.pinType === o("WAWebPinMsgConstants").PIN_STATE.PIN;
+        })
+        .sort(function (e, t) {
+          return t.senderTimestampMs - e.senderTimestampMs;
+        });
+      return n
+        .slice(o("WAWebPinMsgGatingUtils").getPinTrimLimitForChat(e, n.length))
+        .map(function (e) {
+          return babelHelpers.extends({}, e, {
+            pinType: o("WAWebPinMsgConstants").PIN_STATE.UNPIN,
+          });
+        });
+    }
+    async function c(e) {
       var t = await o("WAWebPinInChatSchema").getTable().get(e.toString());
       return t == null
         ? null
         : o("WAWebPinsDbSerialization").deserializePinInChat(t);
     }
-    ((l.createOrUpdatePinInChat = e), (l.getPinInChatByParentKey = s));
+    ((l.createOrUpdatePinInChat = e),
+      (l.unpinPinsOverLimitInChat = s),
+      (l.getPinInChatByParentKey = c));
   },
   98,
 );

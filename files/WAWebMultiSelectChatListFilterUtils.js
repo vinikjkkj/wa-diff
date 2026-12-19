@@ -13,7 +13,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       return r("compactMap")(e, function (e) {
-        return C(e, t) ||
+        return b(e, t) ||
           (e.accountLid != null && t.chatAccountLids.add(e.accountLid),
           t.excludeAcp2RestrictedChats === !0 &&
             o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(e))
@@ -23,7 +23,7 @@ __d(
     }
     function s(e, t) {
       return r("compactMap")(e, function (e) {
-        return b(e, t) ? null : e;
+        return v(e, t) ? null : e;
       });
     }
     function u(e, t) {
@@ -33,7 +33,10 @@ __d(
           ? 1
           : 0;
     }
-    function c(e, t) {
+    function c(e, t, n) {
+      return !n || t == null || t.length === 0 ? e : d(e, t);
+    }
+    function d(e, t) {
       if (e.length <= 1 || t.length === 0) return [].concat(e);
       for (var n = new Map(), r = 0; r < t.length; r++) {
         var a = t[r].toString();
@@ -52,8 +55,8 @@ __d(
           l.push(c);
           continue;
         }
-        var m = d(c, n);
-        m != null ? s.push({ chat: c, rank: m }) : u.push(c);
+        var d = m(c, n);
+        d != null ? s.push({ chat: c, rank: d }) : u.push(c);
       }
       return s.length === 0
         ? [].concat(e)
@@ -70,14 +73,14 @@ __d(
             u,
           ));
     }
-    function d(e, t) {
+    function m(e, t) {
       if (e.archive === !0) return null;
       var n = t.get(e.id.toString());
       if (n != null) return n;
       var r = e.accountLid;
       return r != null ? t.get(r.toString()) : null;
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = [].concat(e);
       t.contactFilter != null && (n = n.filter(t.contactFilter));
       var r = t.excludeChat;
@@ -91,13 +94,13 @@ __d(
       }
       return n;
     }
-    function p(e, t) {
+    function _(e, t) {
       return t != null ? e.filter(t) : e;
     }
-    function _(e, t) {
+    function f(e, t) {
       return t == null || t(e);
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       if (!t(e)) return !1;
       if (n == null) return !0;
       var r = o("WAWebContactCollection").ContactCollection.get(
@@ -105,22 +108,22 @@ __d(
       );
       return r == null || n(r);
     }
-    function g(e, t, n, r) {
+    function h(e, t, n, r) {
       (!t || n == null || n(e)) && r();
     }
-    function h(e, t) {
+    function y(e, t) {
       return (
         e.searchText !== t.searchText ||
         e.isRecipientAllowed !== t.isRecipientAllowed
       );
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       t != null &&
         e.getSelected().forEach(function (r) {
           t(r) || (e.setVal(r, !1), n == null || n(r, !1, !1));
         });
     }
-    function C(e, t) {
+    function b(e, t) {
       return (
         o("WAWebChatGetters").getIsBroadcast(e) ||
         o("WAWebChatGroupUtils").isSuspendedGroup(e) ||
@@ -129,7 +132,7 @@ __d(
         (t.chatFilter != null && !t.chatFilter(e))
       );
     }
-    function b(e, t) {
+    function v(e, t) {
       return (
         (t.hasMetaAiChat && o("WAWebBotUtils").isMetaAiBot(e.id)) ||
         (t.hasHatchChat && o("WAWebBotUtils").isHatchBot(e.id)) ||
@@ -141,14 +144,15 @@ __d(
     ((l.filterPickerChats = e),
       (l.filterPickerContacts = s),
       (l.sortMeFirst = u),
-      (l.orderChatsByRankedIds = c),
-      (l.filterNonContactPushnames = m),
-      (l.applyRecipientFilter = p),
-      (l.isRecipientAllowedForModel = _),
-      (l.isOrgMemberRecipientAllowed = f),
-      (l.runIfSelectionAllowed = g),
-      (l.hasFilterInputsChanged = h),
-      (l.pruneDisallowedPickerSelections = y));
+      (l.maybeOrderChatsByRankedIds = c),
+      (l.orderChatsByRankedIds = d),
+      (l.filterNonContactPushnames = p),
+      (l.applyRecipientFilter = _),
+      (l.isRecipientAllowedForModel = f),
+      (l.isOrgMemberRecipientAllowed = g),
+      (l.runIfSelectionAllowed = h),
+      (l.hasFilterInputsChanged = y),
+      (l.pruneDisallowedPickerSelections = C));
   },
   98,
 );

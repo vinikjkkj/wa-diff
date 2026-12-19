@@ -6,8 +6,12 @@ __d(
     "WALogger",
     "WAWebVisibilityAwareTimeout",
     "WAWebVoipCleanupHealth",
+    "WAWebVoipDeferredBootLogging",
     "WAWebVoipRecentRpcMethods",
+    "WAWebVoipRpcProgress",
+    "WAWebVoipTeardownProgress",
     "err",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -17,15 +21,19 @@ __d(
       c,
       d,
       m,
-      p = -1,
-      _ = 3e4,
-      f = (function () {
-        function t(e) {
+      p,
+      _ = -1,
+      f = 3e4,
+      g = (function () {
+        function t(e, t) {
           ((this.$1 = !1),
             (this.$2 = 0),
             (this.$3 = new Map()),
             (this.$5 = null),
-            (this.$4 = e));
+            (this.$7 = null),
+            (this.$8 = null),
+            (this.$4 = e),
+            (this.$6 = t));
         }
         var a = t.prototype;
         return (
@@ -33,9 +41,9 @@ __d(
             var t = this;
             ((this.$4.onmessage = function (n) {
               var a = n.data;
-              if (!(a == null || typeof a != "object")) {
+              if (!(a == null || typeof a != "object") && !t.$9(a)) {
                 var i = Number(a.id);
-                if (i === p) {
+                if (i === _) {
                   a.error != null &&
                     o("WALogger").ERROR(
                       e ||
@@ -47,11 +55,7 @@ __d(
                     );
                   return;
                 }
-                if (a.started === !0) {
-                  t.$6(i);
-                  return;
-                }
-                t.$7(i);
+                t.$10(i);
                 var l = t.$3.get(i);
                 if (l == null) {
                   if (i < t.$2) {
@@ -90,10 +94,10 @@ __d(
               r = t.args,
               a = t.method,
               i = t.timeoutMs,
-              l = i === void 0 ? _ : i,
+              l = i === void 0 ? f : i,
               s = t.transferList,
               u = this.$2++;
-            return new (m || (m = n("Promise")))(function (t, n) {
+            return new (p || (p = n("Promise")))(function (t, n) {
               var i = window.setTimeout(function () {
                   (e.$3.delete(u),
                     n(
@@ -110,18 +114,18 @@ __d(
                     (window.clearTimeout(i), n(t));
                   },
                 };
-              (e.$3.set(u, c), e.$8(c, { id: u, method: a, args: r }, s));
+              (e.$3.set(u, c), e.$11(c, { id: u, method: a, args: r }, s));
             });
           }),
           (a.invokeWithVisibilityAwareTimeout = function (t, a, i, l) {
             var e = this,
               s = i.absoluteMs,
               u = i.foregroundMs,
-              p = i.onBackgroundPauseSuccess,
+              m = i.onBackgroundPauseSuccess,
               _ = i.onTimeout,
               f = this.$2++;
-            return new (m || (m = n("Promise")))(function (n, i) {
-              var m = o(
+            return new (p || (p = n("Promise")))(function (n, i) {
+              var p = o(
                   "WAWebVisibilityAwareTimeout",
                 ).startVisibilityAwareTimeout({
                   foregroundMs: u,
@@ -179,14 +183,14 @@ __d(
                 }),
                 g = {
                   resolve: function (t) {
-                    var e = m.cancel();
-                    (e.wasBackgroundPaused && p(), n(t));
+                    var e = p.cancel();
+                    (e.wasBackgroundPaused && m(), n(t));
                   },
                   reject: function (t) {
-                    (m.cancel(), i(t));
+                    (p.cancel(), i(t));
                   },
                 };
-              (e.$3.set(f, g), e.$8(g, { id: f, method: t, args: a }, l));
+              (e.$3.set(f, g), e.$11(g, { id: f, method: t, args: a }, l));
             });
           }),
           (a.fire = function (t) {
@@ -194,7 +198,7 @@ __d(
               n = t.method,
               r = t.transferList;
             (this.$4.postMessage(
-              { id: p, method: n, args: e },
+              { id: _, method: n, args: e },
               r != null ? r : [],
             ),
               o("WAWebVoipRecentRpcMethods").recordSentRpcMethod(n));
@@ -211,19 +215,66 @@ __d(
             var e;
             this.$1 ||
               ((this.$1 = !0),
-              (e = this.$5) == null || e.finish(),
-              (this.$5 = null),
+              (e = this.$8) == null || e.finish("close"),
+              (this.$8 = null),
               this.clearPending(t),
               this.$4.close());
           }),
-          (a.$7 = function (t) {
-            var e = this.$5;
+          (a.$10 = function (t) {
+            var e = this.$8;
             e != null &&
               t >= e.id &&
               t < this.$2 &&
-              (e.finish(), (this.$5 = null));
+              (e.finish("reply"), (this.$8 = null));
           }),
-          (a.$6 = function (t) {
+          (a.$9 = function (t) {
+            return t.type === o("WAWebVoipRpcProgress").PROGRESS_MESSAGE
+              ? (t.word instanceof Int32Array &&
+                  t.word.length === 1 &&
+                  ((this.$5 = t.word), this.$12(t.teardownAddress)),
+                !0)
+              : t.started === !0 && t.id !== _
+                ? (this.$13(Number(t.id)), !0)
+                : !1;
+          }),
+          (a.$12 = function (t) {
+            try {
+              this.$7 = o("WAWebVoipTeardownProgress").getTeardownWord(
+                this.$6,
+                t,
+              );
+            } catch (e) {
+              o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
+                function () {
+                  return o("WALogger")
+                    .WARN(
+                      m ||
+                        (m = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: cannot attach teardown diagnostics",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(e));
+                },
+              );
+            }
+          }),
+          (a.$14 = function () {
+            var e = this,
+              t = this.$7,
+              n = o("WAWebVoipTeardownProgress").captureTeardownGeneration(t);
+            return function () {
+              var r =
+                e.$5 == null
+                  ? "unknown"
+                  : o("WAWebVoipRpcProgress").readRpcProgress(e.$5);
+              return t == null
+                ? r
+                : r +
+                    "|" +
+                    o("WAWebVoipTeardownProgress").readTeardownProgress(t, n);
+            };
+          }),
+          (a.$13 = function (t) {
             var e,
               n = (e = this.$3.get(t)) == null ? void 0 : e.sentRpc;
             n != null &&
@@ -232,7 +283,7 @@ __d(
                 n.position,
               );
           }),
-          (a.$8 = function (t, n, r) {
+          (a.$11 = function (t, n, r) {
             var e = this,
               a = o("WAWebVoipRecentRpcMethods").shouldReportRpcStart(n.method);
             if (
@@ -242,9 +293,12 @@ __d(
               ),
               n.method !== "checkCleanupWorker")
             ) {
-              n.method === "cleanupUnfinishedCallStats" &&
+              var i = o("WAWebVoipRecentRpcMethods").recordSentRpcMethod(
+                n.method,
+              );
+              (n.method === "cleanupUnfinishedCallStats" &&
                 !this.$1 &&
-                (this.$5 = {
+                (this.$8 = {
                   id: n.id,
                   finish: o("WAWebVoipCleanupHealth").trackVoipCleanup(
                     function (t) {
@@ -254,18 +308,16 @@ __d(
                         timeoutMs: t,
                       });
                     },
+                    { position: i, read: this.$14() },
                   ),
-                });
-              var i = o("WAWebVoipRecentRpcMethods").recordSentRpcMethod(
-                n.method,
-              );
-              a && (t.sentRpc = { method: n.method, position: i });
+                }),
+                a && (t.sentRpc = { method: n.method, position: i }));
             }
           }),
           t
         );
       })();
-    l.MessagePortRpc = f;
+    l.MessagePortRpc = g;
   },
   98,
 );

@@ -7,6 +7,7 @@ __d(
     "WAResolvable",
     "WAWebVoipJsWorkerCreation",
     "WAWebVoipPerfOptimizations",
+    "WAWebVoipPthreadWorkerFields",
     "WAWebVoipWebTransportSendRingBuffer",
     "WAWebVoipWebTransportSessionEndODS",
     "err",
@@ -295,6 +296,11 @@ __d(
                   .catching(r("getErrorSafe")(t)));
             }
             return i.promise;
+          }),
+          (n.isPthreadLoaded = function () {
+            return o("WAWebVoipPthreadWorkerFields").isPthreadWorkerLoaded(
+              this.$2.worker,
+            );
           }),
           (n.isActive = function () {
             return this.$4;

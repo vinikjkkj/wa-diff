@@ -44,7 +44,7 @@ __d(
             ).isGroupMembershipFormGemEnabled()
           )
             return s;
-          if (a == null) return u;
+          if (a == null || l == null || l.trim() === "") return u;
           var c = o("WAWebLidMigrationUtils").toUserLid(i);
           if (c == null) return s;
           var d = await o(

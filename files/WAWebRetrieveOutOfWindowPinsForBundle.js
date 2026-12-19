@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebGroupHistorySupportedMessageTypesUtil",
+    "WAWebLivePinInChatRow",
     "WAWebModelStorageUtils",
     "WAWebMsgType",
     "WAWebPinMsgConstants",
@@ -35,26 +36,35 @@ __d(
             ["pinned-messages", "message"],
             async function (e) {
               var t = e[0],
-                n = e[1],
-                d = await t.anyOf(["chatId"], [s]),
-                m = d
-                  .filter(function (e) {
-                    return (
-                      e.pinType === o("WAWebPinMsgConstants").PIN_STATE.PIN
-                    );
-                  })
-                  .sort(function (e, t) {
-                    return t.senderTimestampMs - e.senderTimestampMs;
-                  })
-                  .slice(0, o("WAWebPinMsgGatingUtils").getMaxPins())
+                d = e[1],
+                m = await t.anyOf(["chatId"], [s]),
+                p = m.filter(function (e) {
+                  return e.pinType === o("WAWebPinMsgConstants").PIN_STATE.PIN;
+                }),
+                _ =
+                  p.some(
+                    o("WAWebLivePinInChatRow").isPossiblyExpiredPinInChatRow,
+                  ) && o("WAWebPinMsgGatingUtils").isGroupSenderLimitEnabled()
+                    ? p.filter(o("WAWebLivePinInChatRow").isLivePinInChatRow)
+                    : p;
+              _.sort(function (e, t) {
+                return t.senderTimestampMs - e.senderTimestampMs;
+              });
+              var f = _.slice(
+                  0,
+                  o("WAWebPinMsgGatingUtils").getPinTrimLimitForChat(
+                    n,
+                    _.length,
+                  ),
+                )
                   .map(function (e) {
                     return e.parentMsgKey;
                   })
                   .filter(function (e) {
                     return !a.has(e);
                   }),
-                p = await n.bulkGet(m);
-              p.forEach(function (e) {
+                g = await d.bulkGet(f);
+              g.forEach(function (e) {
                 e != null &&
                   (e.t == null ||
                     e.t >= i ||

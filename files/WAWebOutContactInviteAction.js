@@ -12,6 +12,7 @@ __d(
     "WAWebMexGroupStoreAndSendInviteSmsJob",
     "WAWebMexLogServerSentInviteIntentJob",
     "WAWebModalManager",
+    "WAWebOneToOneInviteEntryPoint",
     "WAWebOutContactInviteConfirmDialog.react",
     "WAWebOutContactInviteFailureDialog.react",
     "WAWebOutContactInviteGating",
@@ -110,7 +111,7 @@ __d(
         "WAWebOutContactServerSentInviteEligibility",
       ).isServerSentInviteEligible(d);
       if (!m && !B(l)) return !1;
-      var p = F(l, r);
+      var p = F(a, l, r);
       o("WAWebOutContactLoggingUtils").logOutContactInviteIntent({
         entryPoint: a,
         isServerSentInvite: m,
@@ -131,19 +132,29 @@ __d(
           ? !1
           : (u == null || u(), H(d, a, p, void 0, n));
     }
-    function F(e, t) {
-      var n = e
-        ? o("WAWebOutContactInviteJourney").getOutContactInviteSessionId()
-        : null;
+    function F(e, t, n) {
+      var r = t
+          ? {
+              mexEntryPoint: o(
+                "WAWebOneToOneInviteEntryPoint",
+              ).getOutContactMexEntryPoint(e),
+              pickerSessionId: o(
+                "WAWebOutContactInviteJourney",
+              ).getOutContactInviteSessionId(),
+            }
+          : { mexEntryPoint: "deactivated_chat", pickerSessionId: null },
+        a = r.mexEntryPoint,
+        i = r.pickerSessionId;
       return {
-        dialogObservers: t,
+        dialogObservers: n,
+        mexEntryPoint: a,
         sessionId:
-          n != null
-            ? n
+          i != null
+            ? i
             : o(
                 "WAWebOutContactInviteJourney",
               ).createCompanionInviteSessionId(),
-        pickerSessionId: n,
+        pickerSessionId: i,
       };
     }
     function O(e) {
@@ -169,7 +180,7 @@ __d(
       if ((t == null ? void 0 : t()) === !1) return !1;
       (o("WAWebMexLogServerSentInviteIntentJob").mexLogServerSentInviteIntent(
         s,
-        n.toString(),
+        r.mexEntryPoint,
       ),
         o("WALogger").LOG(
           u ||
@@ -223,7 +234,7 @@ __d(
       try {
         u = await o("WAWebMexCreateInviteCodeJob").mexCreateInviteCode(
           e,
-          t.toString(),
+          a.mexEntryPoint,
           !0,
         );
       } catch (l) {
@@ -316,7 +327,7 @@ __d(
         s)
       )
         return H(e, t, a, n, l);
-      var u = await V(e, t, i);
+      var u = await V(e, a.mexEntryPoint, i);
       return (
         (l == null ? void 0 : l()) === !1 ||
           (o(
@@ -342,7 +353,7 @@ __d(
       try {
         var a = await o("WAWebMexCreateInviteCodeJob").mexCreateInviteCode(
           e,
-          t.toString(),
+          t,
           !1,
         );
         return o("WAWebOutContactInviteUtils").getInviteUrl(
@@ -369,7 +380,7 @@ __d(
       try {
         var c = await o("WAWebMexCreateInviteCodeJob").mexCreateInviteCode(
             e,
-            t.toString(),
+            n.mexEntryPoint,
             !1,
           ),
           d = c == null ? void 0 : c.code;

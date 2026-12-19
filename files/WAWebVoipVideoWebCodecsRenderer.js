@@ -40,8 +40,8 @@ __d(
     var E = "voip: WAWebVoipVideoWebCodecsRenderer: ",
       k = 5,
       I = 500,
-      T = 30,
-      D = 2e3,
+      T = { minFrames: 30, minMs: 2e3 },
+      D = { minFrames: 15, minMs: 1e3 },
       x = 1e3,
       $ = 5e3,
       P = 320,
@@ -79,6 +79,7 @@ __d(
           (r.$WAWebVoipVideoWebCodecsRenderer$p_13 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_30 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_32 = T),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_31 = null),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_18 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_8 = 0),
@@ -566,75 +567,36 @@ __d(
         }),
         (a.renderFrame = function (n) {
           var e,
-            a = n.format,
-            i = n.frameBuffer,
-            l = n.height,
-            s = n.isKeyFrame,
-            u = n.mirror,
-            c = n.orientation,
-            d = n.timestamp,
-            m = n.width;
-          if (A(a) != null) {
-            if (
-              (this.$WAWebVoipVideoWebCodecsRenderer$p_16(a, s),
-              !this.$WAWebVoipVideoWebCodecsRenderer$p_3)
-            )
-              throw (
-                this.$WAWebVoipVideoWebCodecsRenderer$p_25(),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_5 === 0
-                  ? new S(
-                      String(
-                        r("err")(E + "Decoder not available, awaiting reset"),
-                      ),
-                    )
-                  : this.$WAWebVoipVideoWebCodecsRenderer$p_5 > k
-                    ? r("err")(
-                        "" + E + O(a) + " Decoder closed due to fatal error",
-                      )
-                    : Date.now() - this.$WAWebVoipVideoWebCodecsRenderer$p_13 <
-                        I
-                      ? new S(String(r("err")(E + "Decoder recovery cooldown")))
-                      : (o("WAWebVoipVideoRendererLogging").LOG(
-                          C ||
-                            (C = babelHelpers.taggedTemplateLiteralLoose([
-                              "",
-                              "Recreating ",
-                              " decoder after fatal error (attempt ",
-                              "/",
-                              ")",
-                            ])),
-                          E,
-                          O(a),
-                          this.$WAWebVoipVideoWebCodecsRenderer$p_5,
-                          k,
-                        ),
-                        this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
-                        new S(
-                          String(
-                            r("err")(
-                              E + "Decoder recovered, requesting key frame",
-                            ),
-                          ),
-                        ))
-              );
-            var p = (d * 1e3) / 90;
+            r = n.format,
+            a = n.frameBuffer,
+            i = n.height,
+            l = n.isKeyFrame,
+            s = n.mirror,
+            u = n.orientation,
+            c = n.timestamp,
+            d = n.width;
+          if (A(r) != null) {
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_16(r, l),
+              this.$WAWebVoipVideoWebCodecsRenderer$p_3 ||
+                this.$WAWebVoipVideoWebCodecsRenderer$p_25(l));
+            var m = (c * 1e3) / 90;
             try {
               (this.$WAWebVoipVideoWebCodecsRenderer$p_26({
-                frameBuffer: i,
-                isKeyFrame: s,
-                timestampMicros: p,
+                frameBuffer: a,
+                isKeyFrame: l,
+                timestampMicros: m,
               }),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_27(p, {
-                  orientation: c,
-                  mirror: u,
+                this.$WAWebVoipVideoWebCodecsRenderer$p_27(m, {
+                  orientation: u,
+                  mirror: s,
                 }),
                 this.$WAWebVoipVideoWebCodecsRenderer$p_18++);
-              var _ = self.performance.now();
-              (this.$WAWebVoipVideoWebCodecsRenderer$p_28(_),
-                _ - this.$WAWebVoipVideoWebCodecsRenderer$p_19 >= $ &&
+              var p = self.performance.now();
+              (this.$WAWebVoipVideoWebCodecsRenderer$p_28(p, l),
+                p - this.$WAWebVoipVideoWebCodecsRenderer$p_19 >= $ &&
                   (o("WAWebVoipVideoRendererLogging").LOG(
-                    b ||
-                      (b = babelHelpers.taggedTemplateLiteralLoose([
+                    C ||
+                      (C = babelHelpers.taggedTemplateLiteralLoose([
                         "",
                         "[webcodec-decode] fed=",
                         " decoded=",
@@ -650,8 +612,8 @@ __d(
                     this.$WAWebVoipVideoWebCodecsRenderer$p_10,
                     this.$WAWebVoipVideoWebCodecsRenderer$p_7,
                   ),
-                  (this.$WAWebVoipVideoWebCodecsRenderer$p_19 = _)),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_29(_));
+                  (this.$WAWebVoipVideoWebCodecsRenderer$p_19 = p)),
+                this.$WAWebVoipVideoWebCodecsRenderer$p_29(p));
             } catch (e) {
               throw e instanceof Error && e.name === "DataError"
                 ? new S(String(e))
@@ -662,14 +624,14 @@ __d(
           ((e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
             e.onSoftwareFrame(),
             t.prototype.renderFrame.call(this, {
-              format: a,
-              frameBuffer: i,
-              height: l,
-              isKeyFrame: s,
-              mirror: u,
-              orientation: c,
-              timestamp: d,
-              width: m,
+              format: r,
+              frameBuffer: a,
+              height: i,
+              isKeyFrame: l,
+              mirror: s,
+              orientation: u,
+              timestamp: c,
+              width: d,
             }));
         }),
         (a.$WAWebVoipVideoWebCodecsRenderer$p_27 = function (t, n) {
@@ -708,17 +670,35 @@ __d(
           (e = this.$WAWebVoipVideoWebCodecsRenderer$p_3) == null ||
             e.decode(i);
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_28 = function (t) {
-          (this.$WAWebVoipVideoWebCodecsRenderer$p_7 === 0 &&
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_28 = function (t, n) {
+          if (this.$WAWebVoipVideoWebCodecsRenderer$p_7 === 0) {
+            var e;
             ((this.$WAWebVoipVideoWebCodecsRenderer$p_30 = t),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_31 = null)),
-            this.$WAWebVoipVideoWebCodecsRenderer$p_7++);
+              (this.$WAWebVoipVideoWebCodecsRenderer$p_31 = null),
+              (this.$WAWebVoipVideoWebCodecsRenderer$p_32 =
+                n &&
+                this.$WAWebVoipVideoWebCodecsRenderer$p_14 ===
+                  o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.H264 &&
+                ((e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
+                e.isRetryingStall == null
+                  ? void 0
+                  : e.isRetryingStall()) === !0
+                  ? D
+                  : T));
+          }
+          this.$WAWebVoipVideoWebCodecsRenderer$p_7++;
         }),
         (a.$WAWebVoipVideoWebCodecsRenderer$p_29 = function (t) {
           var e,
             n,
             a = t - this.$WAWebVoipVideoWebCodecsRenderer$p_30;
-          if (!(this.$WAWebVoipVideoWebCodecsRenderer$p_7 < T || a < D)) {
+          if (
+            !(
+              this.$WAWebVoipVideoWebCodecsRenderer$p_7 <
+                this.$WAWebVoipVideoWebCodecsRenderer$p_32.minFrames ||
+              a < this.$WAWebVoipVideoWebCodecsRenderer$p_32.minMs
+            )
+          ) {
             var i =
               (e = this.$WAWebVoipVideoWebCodecsRenderer$p_31) != null ? e : t;
             if (
@@ -726,8 +706,8 @@ __d(
             )
               throw (
                 o("WAWebVoipVideoRendererLogging").ERROR(
-                  v ||
-                    (v = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "",
                       "Watchdog: no output after ",
                       " frames in ",
@@ -740,21 +720,66 @@ __d(
                 ((n = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null
                   ? void 0
                   : n.handleFailure("stall")) === !0
-                  ? this.$WAWebVoipVideoWebCodecsRenderer$p_32()
+                  ? this.$WAWebVoipVideoWebCodecsRenderer$p_33()
                   : this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
                 new S(String(r("err")(E + "Decoder output stalled")))
               );
           }
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_25 = function () {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_25 = function (t) {
           var e,
-            t =
+            n =
               (e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null
                 ? void 0
                 : e.takeDecoderAction();
-          if (t != null) throw new S(String(r("err")(E + t)));
+          if (
+            (n == null && this.$WAWebVoipVideoWebCodecsRenderer$p_34(),
+            !(
+              t &&
+              this.$WAWebVoipVideoWebCodecsRenderer$p_6 != null &&
+              this.$WAWebVoipVideoWebCodecsRenderer$p_3 != null
+            ))
+          )
+            throw new S(
+              String(
+                r("err")(
+                  E +
+                    (n != null ? n : "Decoder recovered, requesting key frame"),
+                ),
+              ),
+            );
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_32 = function () {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_34 = function () {
+          if (this.$WAWebVoipVideoWebCodecsRenderer$p_5 === 0)
+            throw new S(
+              String(r("err")(E + "Decoder not available, awaiting reset")),
+            );
+          if (this.$WAWebVoipVideoWebCodecsRenderer$p_5 > k)
+            throw r("err")(
+              "" +
+                E +
+                O(this.$WAWebVoipVideoWebCodecsRenderer$p_14) +
+                " Decoder closed due to fatal error",
+            );
+          if (Date.now() - this.$WAWebVoipVideoWebCodecsRenderer$p_13 < I)
+            throw new S(String(r("err")(E + "Decoder recovery cooldown")));
+          (o("WAWebVoipVideoRendererLogging").LOG(
+            v ||
+              (v = babelHelpers.taggedTemplateLiteralLoose([
+                "",
+                "Recreating ",
+                " decoder after fatal error (attempt ",
+                "/",
+                ")",
+              ])),
+            E,
+            O(this.$WAWebVoipVideoWebCodecsRenderer$p_14),
+            this.$WAWebVoipVideoWebCodecsRenderer$p_5,
+            k,
+          ),
+            this.$WAWebVoipVideoWebCodecsRenderer$p_17());
+        }),
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_33 = function () {
           var e;
           ((this.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
             this.$WAWebVoipVideoWebCodecsRenderer$p_12.clear(),

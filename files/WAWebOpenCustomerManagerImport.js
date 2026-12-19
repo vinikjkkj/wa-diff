@@ -1,10 +1,15 @@
 __d(
   "WAWebOpenCustomerManagerImport",
   [
+    "WAWebCmd",
     "WAWebCustomerManagerGating",
     "WAWebCustomerManagerImportReviewDrawer.react",
     "WAWebCustomerManagerImportUploadModal.react",
+    "WAWebCustomerManagerSavedBenefitGate",
+    "WAWebDrawerManager",
+    "WAWebMetaOneGating",
     "WAWebModalManager",
+    "WAWebNavBarTypes",
     "WAWebOpenCustomerManagerDrawer",
     "react",
   ],
@@ -34,15 +39,31 @@ __d(
                   initialErrorList: i,
                   initialWarnings: l,
                   onClose: function () {
-                    return o(
-                      "WAWebOpenCustomerManagerDrawer",
-                    ).replaceCustomerManagerRoot(t());
+                    return c(t);
                   },
                 }),
               ));
           },
         }),
       );
+    }
+    function c(e) {
+      if (
+        !o(
+          "WAWebCustomerManagerSavedBenefitGate",
+        ).isCustomerManagerSavedBenefitGatingOn() ||
+        o("WAWebCustomerManagerSavedBenefitGate").customerManagerEntryEnabled(
+          o("WAWebMetaOneGating").getMetaOneEligibility(),
+          { suppressExposure: !0 },
+        )
+      ) {
+        o("WAWebOpenCustomerManagerDrawer").replaceCustomerManagerRoot(e());
+        return;
+      }
+      (o("WAWebDrawerManager").DrawerManager.closeDrawerFullscreen(),
+        o("WAWebCmd").Cmd.setActiveNavBarItem(
+          o("WAWebNavBarTypes").NavBarItems.Chats,
+        ));
     }
     l.openCustomerManagerImport = u;
   },

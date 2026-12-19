@@ -10,9 +10,14 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     async function e(e) {
-      var t = await s([e]),
-        n = t[0];
-      return n;
+      var t = await o("WAWebSignalProtocolStore")
+        .getPersistSignalProtocolStore()
+        .getIdentityWithRowId(
+          o("WAWebSignalCommonUtils").createSignalAddress(
+            o("WAWebWidFactory").asUserWidOrThrow(e),
+          ),
+        );
+      return u(t);
     }
     async function s(e) {
       var t = await o("WAWebSignalProtocolStore")
@@ -24,15 +29,16 @@ __d(
             );
           }),
         );
-      return t.map(function (e) {
-        return {
-          identityKey: e == null ? void 0 : e.identityKey,
-          accountState: p(e == null ? void 0 : e.accountEncryptionState),
-          rawAccountState: e == null ? void 0 : e.accountEncryptionState,
-        };
-      });
+      return t.map(u);
     }
-    function u(e, t, n, r) {
+    function u(e) {
+      return {
+        identityKey: e == null ? void 0 : e.identityKey,
+        accountState: _(e == null ? void 0 : e.accountEncryptionState),
+        rawAccountState: e == null ? void 0 : e.accountEncryptionState,
+      };
+    }
+    function c(e, t, n, r) {
       return o("WAWebSignalProtocolStore")
         .getPersistSignalProtocolStore()
         .compareAndSetAccountEncryptionState(
@@ -44,7 +50,7 @@ __d(
           String(r),
         );
     }
-    async function c(e, t) {
+    async function d(e, t) {
       var n = await o("WAWebSignalProtocolStore")
         .getPersistSignalProtocolStore()
         .recordAccountStateWithoutSessionWrite(
@@ -56,7 +62,7 @@ __d(
         );
       return n === "conflict" ? "stale" : n === "cached" ? "not_stored" : n;
     }
-    function d(e, t) {
+    function m(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.joinPendingMissingRow,
         a = r === void 0 ? !1 : r;
@@ -76,14 +82,14 @@ __d(
           { cacheIfNotStored: !0, joinPendingMissingRow: a },
         );
     }
-    function m(e) {
+    function p(e) {
       return o("WAWebSignalCommonUtils").bufferToStr(
         o("WAWebCryptoCurve25519").toSignalCurvePubKey(
           o("WAByteArray").uint8ArrayToBuffer(e),
         ),
       );
     }
-    function p(e) {
+    function _(e) {
       var t;
       return e == null
         ? o("WAWebAeaAccountState").AeaAccountState.NOT_SET
@@ -93,10 +99,10 @@ __d(
     }
     ((l.readAeaStoredAccount = e),
       (l.readAeaStoredAccounts = s),
-      (l.compareAndSetAeaAccountState = u),
-      (l.persistFirstE2eeAeaAccountState = c),
-      (l.recordAeaAccountStates = d),
-      (l.toAeaIdentityKey = m));
+      (l.compareAndSetAeaAccountState = c),
+      (l.persistFirstE2eeAeaAccountState = d),
+      (l.recordAeaAccountStates = m),
+      (l.toAeaIdentityKey = p));
   },
   98,
 );

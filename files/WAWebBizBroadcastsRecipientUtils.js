@@ -13,7 +13,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
-      return _({
+      return f({
         id: e.id,
         name: o("WAWebContactGetters").getName(e),
         phoneNumber: e.phoneNumber,
@@ -29,13 +29,13 @@ __d(
     }
     function u(e) {
       var t;
-      return (t = _(e)) != null ? t : e.displayName;
+      return (t = f(e)) != null ? t : e.displayName;
     }
     function c(e) {
       var t = new Map(
         e.map(function (e) {
           var t;
-          return [e, (t = f(e)) != null ? t : e];
+          return [e, (t = g(e)) != null ? t : e];
         }),
       );
       return [].concat(e).sort(function (e, n) {
@@ -57,7 +57,7 @@ __d(
         return (
           (!n && s(e).toLowerCase().includes(o)) ||
           (a !== "" &&
-            ((t = (r = h(e.id, e.phoneNumber)) == null ? void 0 : r.user) !=
+            ((t = (r = y(e.id, e.phoneNumber)) == null ? void 0 : r.user) !=
             null
               ? t
               : ""
@@ -66,14 +66,16 @@ __d(
       });
     }
     async function m(e) {
-      var t = await o("WAWebAudienceResolver").resolveAudienceExpression(e),
-        n = t.length;
-      return (
-        n >= o("WAWebBizBroadcastRecipientLimitCommon").MIN_RECIPIENTS &&
-        n <= o("WAWebBizBroadcastRecipientLimitCommon").getRecipientLimit()
-      );
+      var t = await o("WAWebAudienceResolver").resolveAudienceExpression(e);
+      return p(t.length);
     }
     function p(e) {
+      return (
+        e >= o("WAWebBizBroadcastRecipientLimitCommon").MIN_RECIPIENTS &&
+        e <= o("WAWebBizBroadcastRecipientLimitCommon").getRecipientLimit()
+      );
+    }
+    function _(e) {
       try {
         var t,
           n = o("WAWebWidFactory").createUserWidOrThrow(
@@ -92,38 +94,38 @@ __d(
         return null;
       }
     }
-    function _(e) {
+    function f(e) {
       var t = e.id,
         n = e.name,
         r = e.phoneNumber,
-        o = C(n);
+        o = b(n);
       if (o != null) return o;
-      var a = g(t, r);
-      return a == null ? null : y(a);
+      var a = h(t, r);
+      return a == null ? null : C(a);
     }
-    function f(e) {
-      return y(e) != null ? e : g(e.id, e.phoneNumber);
+    function g(e) {
+      return C(e) != null ? e : h(e.id, e.phoneNumber);
     }
-    function g(e, t) {
+    function h(e, t) {
       if (!e.isLid()) return null;
-      var n = h(e, t),
+      var n = y(e, t),
         r =
           n == null
             ? null
             : o("WAWebContactCollection").ContactCollection.get(n);
-      return r != null && y(r) != null ? r : null;
+      return r != null && C(r) != null ? r : null;
     }
-    function h(e, t) {
+    function y(e, t) {
       return e.isLid()
         ? t != null
           ? t
           : o("WAWebApiContact").getAlternateUserWid(e)
         : e;
     }
-    function y(e) {
-      return C(o("WAWebContactGetters").getName(e));
-    }
     function C(e) {
+      return b(o("WAWebContactGetters").getName(e));
+    }
+    function b(e) {
       var t = e == null ? void 0 : e.trim();
       return t == null || t === "" ? null : t;
     }
@@ -139,7 +141,8 @@ __d(
       (l.sortByRecipientPickerName = c),
       (l.filterByRecipientPickerQuery = d),
       (l.isPredicateEligibleForSuggestedCard = m),
-      (l.getContactByUserId = p));
+      (l.isSuggestedAudienceCountEligible = p),
+      (l.getContactByUserId = _));
   },
   98,
 );

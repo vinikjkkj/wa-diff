@@ -47,32 +47,33 @@ __d(
     async function C(e) {
       var t = e.callId,
         n = e.callState,
-        r = e.isCaller,
-        a = e.previousCallState,
-        i = e.voipStackInterface;
+        r = e.isAutoScreened,
+        a = e.isCaller,
+        i = e.previousCallState,
+        l = e.voipStackInterface;
       if (
         !(
-          i.type !== "web" ||
+          l.type !== "web" ||
           n !== o("WAWebVoipWaCallEnums").CallState.Screening ||
-          a === o("WAWebVoipWaCallEnums").CallState.Screening ||
-          !r
+          i === o("WAWebVoipWaCallEnums").CallState.Screening ||
+          !a
         )
       ) {
         (o(
           "WAWebCallScreeningJourneyLogger",
-        ).CallScreeningJourneyLogger.onCallerScreeningStarted(t),
+        ).CallScreeningJourneyLogger.onCallerScreeningStarted(t, r),
           await b());
-        var l = await i.screeningPromptFinished();
-        l === 0 || l === _
+        var d = await l.screeningPromptFinished();
+        d === 0 || d === _
           ? o("WALogger").LOG(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: caller screening recording started, status: ",
                   "",
                 ])),
-              l,
+              d,
             )
-          : l === f
+          : d === f
             ? o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -85,7 +86,7 @@ __d(
                     "voip: screeningPromptFinished did not start recording, status: ",
                     "",
                   ])),
-                l,
+                d,
               );
       }
     }
