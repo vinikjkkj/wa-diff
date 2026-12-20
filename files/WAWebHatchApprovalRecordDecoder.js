@@ -149,31 +149,32 @@ __d(
         R = o(
           "WAWebHatchCredentialSelection",
         ).readHatchCredentialSelectionMarker(_),
-        L = babelHelpers.extends(
+        E = babelHelpers.extends(
           {},
           w(y && h === "flight_checkout" && R == null ? _ : null, S, d),
           A(y && h === "delivery_checkout" && R == null ? _ : null, S, d),
           F(y && h === "reservation_checkout" && R == null ? _ : null, m, S, d),
         ),
-        E = B(e, h === "connector" && R == null ? _ : null, S, d),
-        k = X(v, S, R, d),
-        I = o("WAWebHatchPurchaseSignals").isHatchPurchaseRecord(e),
-        T = Q(
+        k = B(e, h === "connector" && R == null ? _ : null, S, d),
+        I = X(v, S, R, d),
+        T = o("WAWebHatchPurchaseSignals").isHatchPurchaseRecord(e),
+        D = Q(
           f,
           h,
           y,
-          babelHelpers.extends({}, b, L, E),
+          babelHelpers.extends({}, b, E, k),
           _,
-          k,
           I,
+          T,
           se(m, b.browserTaskConfirmation).cardTitle,
           o("WAWebHatchWalletSignals").paysWithHatchMuseWallet(e) ||
             o("WAWebHatchWalletSignals").needsHatchPaymentSetup(e),
         );
-      Y(f, k);
-      var D = K(S, Z(R, T));
-      return D.length === 0
-        ? (o("WALogger")
+      Y(f, I);
+      var x = K(S, Z(R, D));
+      if (x.length === 0)
+        return (
+          o("WALogger")
             .WARN(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -183,155 +184,146 @@ __d(
               f,
             )
             .sendLogs("hatch-approval-no-decision-options"),
-          null)
-        : babelHelpers.extends(
-            { approvalId: t },
-            oe(_, h),
-            {
-              isExclusive:
-                o("WAWebHatchJsonReaders").readBool(e, "is_exclusive") === !0,
-            },
-            U(e),
-            V(e),
-            {
-              attentionMode:
-                o("WAWebHatchJsonReaders").readStringOrEmpty(
-                  m,
-                  "attention_mode",
-                ) === $
-                  ? "background"
-                  : "foreground",
-              threadId: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                o("WAWebHatchJsonReaders").readField(e, "scope"),
-                "thread_id",
-              ),
-              requestedAtMs:
-                (i = o("WAWebHatchJsonReaders").readNumber(
-                  e,
-                  "requested_at_ms",
-                )) != null
-                  ? i
-                  : 0,
-              requestExpiresAtMs:
-                (l = o("WAWebHatchJsonReaders").readNumber(
-                  e,
-                  "request_expires_at_ms",
-                )) != null
-                  ? l
-                  : 0,
-              permissionCaption: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "permission_caption",
-              ),
-              attentionLabel: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "attention_label",
-              ),
-              totalPromoCaption: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "total_promo_caption",
-              ),
-              reviewText: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "review_text",
-              ),
-              iconKey: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "icon_key",
-              ),
-              summaryTitle: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "summary_title",
-              ),
-              requestPresentation: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "request_presentation",
-              ),
-              permissionQuestion: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                o("WAWebHatchJsonReaders").readField(m, "permission_question"),
-                "text",
-              ),
-            },
-            se(m, b.browserTaskConfirmation),
-            {
-              richExplanation: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "rich_explanation",
-              ),
-              scopeSummary: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "scope_summary",
-              ),
-              detailRows: we(
-                o("WAWebHatchJsonReaders").readArray(m, "detail_rows"),
-              ),
-              requestPreview: o(
-                "WAWebHatchApprovalRequestPreview",
-              ).decodeHatchApprovalRequestPreview(
-                o("WAWebHatchJsonReaders").readField(
-                  m,
-                  "request_preview_document",
-                ),
-              ),
-              requestPreviewText: o(
-                "WAWebHatchApprovalRequestPreview",
-              ).hatchApprovalFlatPreview(_),
-              payloadType: h,
-              rawPayloadType: f,
-            },
-            ne(I),
-            te(
-              !T &&
-                S.some(function (e) {
-                  return e.kind !== g;
-                })
-                ? o("WAWebHatchDenyOnlyReason").hatchDenyOnlyReason(e, {
-                    rawPayloadType: f,
-                    payloadType: h,
-                    isRich: y,
-                    hasCheckoutBody:
-                      b.browserCheckout != null || b.shopifyCheckout != null,
-                    hasPurchasePreapprovalBody: v.purchasePreapproval != null,
-                    cardGateAnswer: function (t) {
-                      return c.get(t);
-                    },
-                  })
-                : null,
-            ),
-            Ae(h, _),
-            {
-              connectorHost: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                o("WAWebHatchJsonReaders").readObject(_, "connector_payload"),
-                "host",
-              ),
-              connectorMethod: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                o("WAWebHatchJsonReaders").readObject(_, "connector_payload"),
-                "method",
-              ),
-              iconUrl: o("WAWebHatchJsonReaders").readStringOrEmpty(
-                m,
-                "icon_url",
-              ),
-              decisionOptions: D,
-            },
-            b,
-            L,
-            E,
-            o("WAWebHatchDenyOnlyWire").readHatchDenyOnlyWire(
+          null
+        );
+      var P = o(
+        "WAWebHatchApprovalRequestPreview",
+      ).decodeHatchApprovalRequestPreviewParts(
+        o("WAWebHatchJsonReaders").readField(m, L),
+      );
+      return babelHelpers.extends(
+        { approvalId: t },
+        oe(_, h),
+        {
+          isExclusive:
+            o("WAWebHatchJsonReaders").readBool(e, "is_exclusive") === !0,
+        },
+        U(e),
+        V(e),
+        {
+          attentionMode:
+            o("WAWebHatchJsonReaders").readStringOrEmpty(
+              m,
+              "attention_mode",
+            ) === $
+              ? "background"
+              : "foreground",
+          threadId: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            o("WAWebHatchJsonReaders").readField(e, "scope"),
+            "thread_id",
+          ),
+          requestedAtMs:
+            (i = o("WAWebHatchJsonReaders").readNumber(e, "requested_at_ms")) !=
+            null
+              ? i
+              : 0,
+          requestExpiresAtMs:
+            (l = o("WAWebHatchJsonReaders").readNumber(
               e,
-              S.map(function (e) {
-                return e.kind;
-              }),
-            ),
-            o("WAWebHatchOutgoingMedia").hatchOutgoingMediaField(_),
-            z(o("WAWebHatchJsonReaders").readObject(m, "payment_provider")),
-            H(m),
-            k ? v : null,
-            ae(h === "purchase_preapproval" ? m : null),
-            C,
-            ee(R, S, T),
-            { secureMedia: n },
-          );
+              "request_expires_at_ms",
+            )) != null
+              ? l
+              : 0,
+          permissionCaption: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "permission_caption",
+          ),
+          attentionLabel: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "attention_label",
+          ),
+          totalPromoCaption: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "total_promo_caption",
+          ),
+          reviewText: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "review_text",
+          ),
+          iconKey: o("WAWebHatchJsonReaders").readStringOrEmpty(m, "icon_key"),
+          summaryTitle: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "summary_title",
+          ),
+          requestPresentation: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "request_presentation",
+          ),
+          permissionQuestion: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            o("WAWebHatchJsonReaders").readField(m, "permission_question"),
+            "text",
+          ),
+        },
+        se(m, b.browserTaskConfirmation),
+        {
+          richExplanation: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "rich_explanation",
+          ),
+          scopeSummary: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            m,
+            "scope_summary",
+          ),
+          detailRows: we(
+            o("WAWebHatchJsonReaders").readArray(m, "detail_rows"),
+          ),
+          requestPreview: P.preview,
+          requestPreviewText: o(
+            "WAWebHatchApprovalRequestPreview",
+          ).hatchApprovalFlatPreview(_),
+          payloadType: h,
+          rawPayloadType: f,
+        },
+        ne(T),
+        te(
+          !D &&
+            S.some(function (e) {
+              return e.kind !== g;
+            })
+            ? o("WAWebHatchDenyOnlyReason").hatchDenyOnlyReason(e, {
+                rawPayloadType: f,
+                payloadType: h,
+                isRich: y,
+                hasCheckoutBody:
+                  b.browserCheckout != null || b.shopifyCheckout != null,
+                hasPurchasePreapprovalBody: v.purchasePreapproval != null,
+                cardGateAnswer: function (t) {
+                  return c.get(t);
+                },
+              })
+            : null,
+        ),
+        Ae(h, _),
+        {
+          connectorHost: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            o("WAWebHatchJsonReaders").readObject(_, "connector_payload"),
+            "host",
+          ),
+          connectorMethod: o("WAWebHatchJsonReaders").readStringOrEmpty(
+            o("WAWebHatchJsonReaders").readObject(_, "connector_payload"),
+            "method",
+          ),
+          iconUrl: o("WAWebHatchJsonReaders").readStringOrEmpty(m, "icon_url"),
+          decisionOptions: x,
+        },
+        b,
+        E,
+        k,
+        o("WAWebHatchDenyOnlyWire").readHatchDenyOnlyWire(
+          e,
+          S.map(function (e) {
+            return e.kind;
+          }),
+        ),
+        o("WAWebHatchOutgoingMedia").hatchOutgoingMediaField(_),
+        z(o("WAWebHatchJsonReaders").readObject(m, "payment_provider")),
+        H(m, P.footer),
+        I ? v : null,
+        ae(h === "purchase_preapproval" ? m : null),
+        C,
+        ee(R, S, D),
+        { secureMedia: n },
+      );
     }
     function w(e, t, n) {
       if (e == null || !q(t)) return {};
@@ -422,11 +414,15 @@ __d(
         ? { messageRevision: Number(t) }
         : {};
     }
-    function H(e) {
-      var t = o("WAWebHatchJsonReaders").trimToNull(
-        o("WAWebHatchJsonReaders").readStringOrEmpty(e, "footer"),
-      );
-      return t != null ? { footer: t } : {};
+    function H(e, t) {
+      var n,
+        r =
+          (n = o("WAWebHatchJsonReaders").trimToNull(
+            o("WAWebHatchJsonReaders").readStringOrEmpty(e, "footer"),
+          )) != null
+            ? n
+            : t;
+      return r != null ? { footer: r } : {};
     }
     function G(e, t) {
       var n = o("WAWebHatchJsonReaders")

@@ -20,28 +20,40 @@ __d(
       v = ["connector_payload", "network_payload", "device_payload"],
       S = new Set(["{}", "[]", "null", '""']),
       R = new Set(["file", "image", "video"]),
-      L = new TextEncoder();
-    function E(t) {
-      var n = o("WAWebHatchJsonReaders").isObject(t) ? JSON.stringify(t) : null;
-      if (n == null || K(n) > c) return null;
-      var r = o("WAWebHatchJsonReaders").readInteger(t, "version");
-      if (r == null || r < 1 || r > y) return null;
-      var a = G(
-        o("WAWebHatchJsonReaders").readArray(t, "blocks"),
-        e,
-        function (e) {
-          return I(e, r);
-        },
-      );
-      return a == null
+      L = "approval.footer",
+      E = /\((\u2068?)(https:\/\/[^\s()[\]\u2068\u2069]+)(\u2069?)\)/g,
+      k = new TextEncoder();
+    function I(e) {
+      return T(e).preview;
+    }
+    function T(e) {
+      var t,
+        n =
+          (t = o("WAWebHatchJsonReaders").readArray(e, "blocks")) != null
+            ? t
+            : [],
+        r = $(n);
+      if (r == null) return { footer: null, preview: D(e, n) };
+      var a = n.slice(0, -1);
+      return { footer: N(r), preview: a.length > 0 ? D(e, a) : null };
+    }
+    function D(t, n) {
+      var r = o("WAWebHatchJsonReaders").isObject(t) ? JSON.stringify(t) : null;
+      if (r == null || te(r) > c) return null;
+      var a = o("WAWebHatchJsonReaders").readInteger(t, "version");
+      if (a == null || a < 1 || a > y) return null;
+      var i = J(n, e, function (e) {
+        return M(e, a);
+      });
+      return i == null
         ? null
         : {
-            blocks: a,
+            blocks: i,
             truncated:
               o("WAWebHatchJsonReaders").readBool(t, "truncated") === !0,
           };
     }
-    function k(e) {
+    function x(e) {
       for (var t of v) {
         var n = o("WAWebHatchJsonReaders").trimToNull(
           o("WAWebHatchJsonReaders").readTrimmedString(
@@ -53,41 +65,63 @@ __d(
       }
       return null;
     }
-    function I(e, t) {
+    function $(e) {
+      var t = e.filter(P),
+        n = t.length === 1 ? t[0] : null;
+      return n != null &&
+        n === e.at(-1) &&
+        o("WAWebHatchJsonReaders").readField(n, "label") == null
+        ? o("WAWebHatchJsonReaders").trimToNull(
+            o("WAWebHatchJsonReaders").readTrimmedString(n, "text"),
+          )
+        : null;
+    }
+    function P(e) {
+      return (
+        o("WAWebHatchJsonReaders").readField(e, "type") === "text" &&
+        o("WAWebHatchJsonReaders").readField(e, "key") === L
+      );
+    }
+    function N(e) {
+      return e.replace(E, function (e, t, n, r) {
+        return "(" + t + "[" + n + "](" + n + ")" + r + ")";
+      });
+    }
+    function M(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, "type");
       if (n === "fields") {
-        var r = G(o("WAWebHatchJsonReaders").readArray(e, "rows"), s, P);
+        var r = J(o("WAWebHatchJsonReaders").readArray(e, "rows"), s, B);
         return r == null ? null : { kind: "fields", rows: r };
       }
-      if (!H(e)) return null;
+      if (!Y(e)) return null;
       var a = o("WAWebHatchJsonReaders").readField(e, "label") != null,
-        i = a ? V(e) : null;
+        i = a ? X(e) : null;
       return a && i == null
         ? null
         : n === "text"
-          ? T(e, i)
+          ? w(e, i)
           : n === "list"
-            ? D(e, i)
+            ? A(e, i)
             : n === "links"
               ? t >= 2
-                ? x(e, i)
+                ? F(e, i)
                 : null
               : n === "attachments" && t >= 2
-                ? $(e, i, t)
+                ? O(e, i, t)
                 : null;
     }
-    function T(e, t) {
+    function w(e, t) {
       var n = o("WAWebHatchJsonReaders").trimToNull(
         o("WAWebHatchJsonReaders").readTrimmedString(e, "text"),
       );
       return n == null ? null : { kind: "text", label: t, text: n };
     }
-    function D(e, t) {
-      var n = G(
+    function A(e, t) {
+      var n = J(
         o("WAWebHatchJsonReaders").readArray(e, "items"),
         s,
         function (e) {
-          return o("WATypeUtils").isString(e) && z(e) ? e : null;
+          return o("WATypeUtils").isString(e) && Z(e) ? e : null;
         },
       );
       return n == null
@@ -99,37 +133,37 @@ __d(
             label: t,
           };
     }
-    function x(e, t) {
-      var n = G(o("WAWebHatchJsonReaders").readArray(e, "items"), s, N);
+    function F(e, t) {
+      var n = J(o("WAWebHatchJsonReaders").readArray(e, "items"), s, W);
       return n == null ? null : { kind: "links", label: t, links: n };
     }
-    function $(e, t, n) {
-      var r = G(
+    function O(e, t, n) {
+      var r = J(
         o("WAWebHatchJsonReaders").readArray(e, "items"),
         u,
         function (e) {
-          return M(e, n);
+          return q(e, n);
         },
       );
       return r == null
         ? null
         : { attachments: r, kind: "attachments", label: t };
     }
-    function P(e) {
-      var t = H(e) ? V(e) : null,
+    function B(e) {
+      var t = Y(e) ? X(e) : null,
         n = o("WAWebHatchJsonReaders").readField(e, "value");
-      return t == null || !o("WATypeUtils").isString(n) || !z(n)
+      return t == null || !o("WATypeUtils").isString(n) || !Z(n)
         ? null
         : { label: t, value: n };
     }
-    function N(e) {
-      var t = V(e),
+    function W(e) {
+      var t = X(e),
         n = o("WAWebHatchJsonReaders").readField(e, "url");
-      return t == null || !o("WATypeUtils").isString(n) || K(n) > _ || !j(n)
+      return t == null || !o("WATypeUtils").isString(n) || te(n) > _ || !ee(n)
         ? null
         : { label: t, url: n };
     }
-    function M(e, t) {
+    function q(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, "kind"),
         r = o("WAWebHatchJsonReaders").trimToNull(
           o("WAWebHatchJsonReaders").readTrimmedString(e, "file_name"),
@@ -138,50 +172,50 @@ __d(
         !o("WATypeUtils").isString(n) ||
         !R.has(n) ||
         r == null ||
-        Q(r) > f ||
-        Array.from(r).some(W)
+        ne(r) > f ||
+        Array.from(r).some(j)
       )
         return null;
       var a = o("WAWebHatchJsonReaders").readField(e, "size_bytes") != null,
         i = o("WAWebHatchJsonReaders").readInteger(e, "size_bytes");
-      if (a && !U(i)) return null;
-      var l = n === "image" || n === "video" ? A(e) : {};
-      return babelHelpers.extends({}, w(e, t), l, {
+      if (a && !Q(i)) return null;
+      var l = n === "image" || n === "video" ? V(e) : {};
+      return babelHelpers.extends({}, U(e, t), l, {
         fileName: r,
         kind: n === "image" ? "image" : n === "video" ? "video" : "file",
         sizeBytes: i,
       });
     }
-    function w(e, t) {
-      var n = t >= C ? F(e) : null;
+    function U(e, t) {
+      var n = t >= C ? H(e) : null;
       return n != null ? { altText: n } : {};
     }
-    function A(e) {
+    function V(e) {
       var t = {},
         n = o("WAWebHatchJsonReaders").readObject(e, "resource"),
         r = o("WAWebHatchJsonReaders").readField(n, "url");
-      if (!o("WATypeUtils").isString(r) || !B(r)) return t;
+      if (!o("WATypeUtils").isString(r) || !z(r)) return t;
       t.resourceUrl = r;
-      var a = O(n, "width"),
-        i = O(n, "height");
+      var a = G(n, "width"),
+        i = G(n, "height");
       return (a != null && (t.width = a), i != null && (t.height = i), t);
     }
-    function F(e) {
+    function H(e) {
       var t = o("WAWebHatchJsonReaders").trimToNull(
         o("WAWebHatchJsonReaders").readTrimmedString(e, "alt_text"),
       );
-      return t != null && z(t) && !Array.from(t).some(q) ? t : null;
+      return t != null && Z(t) && !Array.from(t).some(K) ? t : null;
     }
-    function O(e, t) {
+    function G(e, t) {
       var n = o("WAWebHatchJsonReaders").readInteger(e, t);
       return n != null && n >= 1 && n <= h ? n : null;
     }
-    function B(e) {
-      return K(e) > _ ||
+    function z(e) {
+      return te(e) > _ ||
         e !== e.trim() ||
         !e.startsWith(b) ||
         /[?#\\]/.test(e) ||
-        Array.from(e).some(q)
+        Array.from(e).some(K)
         ? !1
         : e
             .slice(b.length)
@@ -190,30 +224,30 @@ __d(
               return e !== "" && e !== "." && e !== "..";
             });
     }
-    function W(e) {
-      return e === "/" || e === "\\" || q(e);
+    function j(e) {
+      return e === "/" || e === "\\" || K(e);
     }
-    function q(e) {
+    function K(e) {
       var t,
         n = (t = e.codePointAt(0)) != null ? t : 0;
       return n < 32 || (n >= 127 && n <= 159);
     }
-    function U(e) {
+    function Q(e) {
       return e != null && e >= 0 && e <= g;
     }
-    function V(e) {
+    function X(e) {
       var t = o("WAWebHatchJsonReaders").trimToNull(
         o("WAWebHatchJsonReaders").readTrimmedString(e, "label"),
       );
-      return t != null && Q(t) <= m ? t : null;
+      return t != null && ne(t) <= m ? t : null;
     }
-    function H(e) {
+    function Y(e) {
       var t = o("WAWebHatchJsonReaders").trimToNull(
         o("WAWebHatchJsonReaders").readTrimmedString(e, "key"),
       );
-      return t != null && K(t) <= d;
+      return t != null && te(t) <= d;
     }
-    function G(e, t, n) {
+    function J(e, t, n) {
       if (e == null || e.length < 1 || e.length > t) return null;
       var r = [];
       for (var o of e) {
@@ -223,10 +257,10 @@ __d(
       }
       return r;
     }
-    function z(e) {
-      return Q(e) <= p;
+    function Z(e) {
+      return ne(e) <= p;
     }
-    function j(e) {
+    function ee(e) {
       try {
         var t = new URL(e);
         return t.protocol === "https:" && t.hostname !== "";
@@ -234,14 +268,15 @@ __d(
         return !1;
       }
     }
-    function K(e) {
-      return L.encode(e).length;
+    function te(e) {
+      return k.encode(e).length;
     }
-    function Q(e) {
+    function ne(e) {
       return Array.from(e).length;
     }
-    ((l.decodeHatchApprovalRequestPreview = E),
-      (l.hatchApprovalFlatPreview = k));
+    ((l.decodeHatchApprovalRequestPreview = I),
+      (l.decodeHatchApprovalRequestPreviewParts = T),
+      (l.hatchApprovalFlatPreview = x));
   },
   98,
 );

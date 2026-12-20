@@ -90,47 +90,7 @@ __d(
           return null;
       }
     }
-    function s(e) {
-      return e === "Image"
-        ? "image"
-        : e === "Video"
-          ? "video"
-          : e === "Ptt"
-            ? "ptt"
-            : e === "Gif"
-              ? "gif"
-              : e === "Sticker"
-                ? "sticker"
-                : e === "DocumentFile"
-                  ? "document"
-                  : e === "Text" ||
-                      e === "Futureproof" ||
-                      e === "Ciphertext" ||
-                      e === "Unavailable" ||
-                      e === "ExpiredEphemeral" ||
-                      e === "Admin" ||
-                      e === "Revoked" ||
-                      e === "DeleteForMe" ||
-                      e === "EphemeralSettingAdmin" ||
-                      e === "EphemeralSyncResponse" ||
-                      e === "EphemeralSettingChangeFromCurrentDevice" ||
-                      e === "GroupInvite" ||
-                      e === "SenderKeyDistribution" ||
-                      e === "Reaction" ||
-                      e === "EditAction" ||
-                      e === "ReceiverFetch" ||
-                      e === "Raven" ||
-                      e === "GroupPollCreate" ||
-                      e === "GroupPollUpdate"
-                    ? null
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            e,
-                        );
-                      })();
-    }
-    ((i.SERVER_MEDIA = e), (i.castToServerMediaType = l), (i.getMediaType = s));
+    ((i.SERVER_MEDIA = e), (i.castToServerMediaType = l));
   },
   66,
 );

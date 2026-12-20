@@ -2,47 +2,63 @@ __d(
   "WAWebContactsAndGroupsChatSurfaces",
   ["WAWebCmd", "WAWebVoipWindowConstants"],
   function (t, n, r, o, a, i, l) {
-    var e = [],
-      s = !1;
-    function u(t) {
+    var e = ["click", "keydown", "pointerdown", "wheel"],
+      s = { capture: !0, passive: !0 },
+      u = [],
+      c = !1,
+      d = 0;
+    function m() {
+      return d;
+    }
+    function p(t) {
       return (
-        e.length === 0 &&
-          o("WAWebVoipWindowConstants").sidebarVisibilityEmitter.on(
+        u.length === 0 &&
+          (o("WAWebVoipWindowConstants").sidebarVisibilityEmitter.on(
             "change",
-            d,
+            g,
           ),
-        (e = [].concat(e, [t])),
-        d(),
+          e.forEach(function (e) {
+            return document.addEventListener(e, _, s);
+          })),
+        (u = [].concat(u, [t])),
+        g(),
         function () {
-          ((e = e.filter(function (e) {
+          ((u = u.filter(function (e) {
             return e !== t;
           })),
-            e.length === 0 &&
-              o("WAWebVoipWindowConstants").sidebarVisibilityEmitter.off(
+            u.length === 0 &&
+              (o("WAWebVoipWindowConstants").sidebarVisibilityEmitter.off(
                 "change",
-                d,
+                g,
               ),
-            d());
+              e.forEach(function (e) {
+                return document.removeEventListener(e, _, s);
+              })),
+            g());
         }
       );
     }
-    function c(t) {
-      for (var n = e.length - 1; n >= 0; n--) {
-        var r = e[n](t);
-        if (r !== !1) return r;
+    function _() {
+      d++;
+    }
+    function f(e) {
+      for (var t = u.length - 1; t >= 0; t--) {
+        var n = u[t](e);
+        if (n !== !1) return n;
       }
       return !1;
     }
-    function d() {
-      var t =
-        e.length > 0 && !o("WAWebVoipWindowConstants").getIsChatPanelVisible();
-      t !== s &&
-        ((s = t),
-        t
-          ? o("WAWebCmd").Cmd.setSurfaceInterceptor(c)
-          : o("WAWebCmd").Cmd.clearSurfaceInterceptor(c));
+    function g() {
+      var e =
+        u.length > 0 && !o("WAWebVoipWindowConstants").getIsChatPanelVisible();
+      e !== c &&
+        ((c = e),
+        e
+          ? o("WAWebCmd").Cmd.setSurfaceInterceptor(f)
+          : o("WAWebCmd").Cmd.clearSurfaceInterceptor(f));
     }
-    l.addContactsAndGroupsChatSurface = u;
+    ((l.getContactsAndGroupsUserInputCount = m),
+      (l.addContactsAndGroupsChatSurface = p));
   },
   98,
 );

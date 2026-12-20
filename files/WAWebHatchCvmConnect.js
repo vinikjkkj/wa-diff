@@ -11,6 +11,7 @@ __d(
     "WAWebHatchLinkedStatusManager",
     "WAWebHatchVmConnectTimeline",
     "WAWebHatchVmCredentials",
+    "WAWebHatchVmReliabilityRun",
     "WAWebHatchVmSession",
     "WAWebUserUtils",
     "err",
@@ -206,18 +207,24 @@ __d(
           timeline: i,
           wakeBeforeDial: l,
         }),
-        c = await o(
+        c = o("WAWebHatchVmReliabilityRun").startHatchVmRunDial(),
+        d;
+      try {
+        d = await o(
           "WAWebHatchVmSession",
         ).waWebHatchVmSession.connectConfidential({
           acceptLanguage: t,
           credentials: n,
           privateAuth: s,
         });
+      } finally {
+        c();
+      }
       e: {
-        var d = c;
+        var p = d;
         if (
-          ((typeof d == "object" && d !== null) || typeof d == "function") &&
-          d.kind === "Ready"
+          ((typeof p == "object" && p !== null) || typeof p == "function") &&
+          p.kind === "Ready"
         ) {
           return (
             u("ready"),
@@ -227,24 +234,24 @@ __d(
           break e;
         }
         if (
-          ((typeof d == "object" && d !== null) || typeof d == "function") &&
-          d.kind === "Failure" &&
-          "cause" in d &&
-          "detail" in d
+          ((typeof p == "object" && p !== null) || typeof p == "function") &&
+          p.kind === "Failure" &&
+          "cause" in p &&
+          "detail" in p
         ) {
-          var p = d.cause,
-            _ = d.detail;
+          var _ = p.cause,
+            f = p.detail;
           return {
-            cause: p,
-            detail: _,
-            dialDiagnostics: u(p),
-            preOpenFailure: c.preOpenFailure,
+            cause: _,
+            detail: f,
+            dialDiagnostics: u(_),
+            preOpenFailure: d.preOpenFailure,
             wakeBeforeDial: l,
           };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            d,
+            p,
         );
       }
     }

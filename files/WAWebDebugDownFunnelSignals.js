@@ -941,7 +941,6 @@ __d(
       "DFS - Creates and renders a system message of type biz_automatically_labeled_chat_system_message in the current chat."),
       (Ue.paramsToExecute = []));
     var Ve = async function () {
-      r("vulture")("FbSjr-UY1zA7xu49l_WBPC_cBHU=");
       var e = new Date();
       try {
         (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(

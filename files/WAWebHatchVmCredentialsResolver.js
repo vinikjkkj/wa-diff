@@ -6,6 +6,7 @@ __d(
     "WAWebHatchAuthCredentials",
     "WAWebHatchVmConnectTimeline",
     "WAWebHatchVmFetcher",
+    "WAWebHatchVmReliabilityRun",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -182,34 +183,37 @@ __d(
           }),
           (n.$23 = async function (t) {
             var e,
-              n = (e = this.$1) != null ? e : this.$19(),
-              r = n != null ? n : await this.$24(t);
+              n = (e = this.$1) != null ? e : this.$19();
+            n != null &&
+              o("WAWebHatchVmReliabilityRun").noteHatchVmRunTokenCached();
+            var r = n != null ? n : await this.$24(t);
             if (r == null)
               return {
                 cause: "mint_failed",
                 detail: "ABRA token could not be minted",
                 kind: "failure",
               };
-            var o = r,
-              a = await this.$25(o, t);
-            if (a.kind === "unauthorized" && n != null) {
-              this.$26(n, t);
-              var i = await this.$24(t);
-              if (i == null)
+            var a = r,
+              i = await this.$25(a, t);
+            if (i.kind === "unauthorized" && n != null) {
+              (this.$26(n, t),
+                o("WAWebHatchVmReliabilityRun").noteHatchVmRunReminted());
+              var l = await this.$24(t);
+              if (l == null)
                 return {
                   cause: "mint_failed",
-                  detail: a.detail,
+                  detail: i.detail,
                   kind: "failure",
                 };
-              ((o = i), (a = await this.$25(o, t)));
+              ((a = l), (i = await this.$25(a, t)));
             }
-            return a.kind === "unauthorized"
-              ? (this.$26(o, t),
+            return i.kind === "unauthorized"
+              ? (this.$26(a, t),
                 t === this.$11 && this.dropForcedWake(),
-                { cause: "unauthorized", detail: a.detail, kind: "failure" })
-              : a.kind !== "ok"
-                ? a
-                : this.$27(a, t);
+                { cause: "unauthorized", detail: i.detail, kind: "failure" })
+              : i.kind !== "ok"
+                ? i
+                : this.$27(i, t);
           }),
           (n.$27 = function (t, n) {
             var e = this;
@@ -313,27 +317,28 @@ __d(
             var e,
               n = t.entry,
               r = t.generation,
-              o = t.token,
-              a = this.$31(n);
-            if (a != null) return a;
-            var i = this.$32(n.vmId, r),
-              l = this.$33(n.vmId, r),
-              s = l || this.$15(),
-              u = await this.$34(o, n, r);
-            if (u.kind !== "ok") return u;
-            var c = u.entry,
-              d =
-                c === n
+              a = t.token;
+            o("WAWebHatchVmReliabilityRun").noteHatchVmRunVmSelected(n.state);
+            var i = this.$31(n);
+            if (i != null) return i;
+            var l = this.$32(n.vmId, r),
+              s = this.$33(n.vmId, r),
+              u = s || this.$15(),
+              c = await this.$34(a, n, r);
+            if (c.kind !== "ok") return c;
+            var d = c.entry,
+              m =
+                d === n
                   ? null
-                  : (e = $({ after: c, before: n })) != null
+                  : (e = $({ after: d, before: n })) != null
                     ? e
-                    : this.$31(c);
-            return d != null
-              ? d
-              : s
-                ? this.$35({ entry: c, generation: r, isForced: i, token: o })
+                    : this.$31(d);
+            return m != null
+              ? m
+              : u
+                ? this.$35({ entry: d, generation: r, isForced: l, token: a })
                 : {
-                    entry: c,
+                    entry: d,
                     kind: "ok",
                     wake: v,
                     wakeBeforeDial: "not_requested",
@@ -485,10 +490,14 @@ __d(
             return l != null ? l : this.$37(t, n, r, o + 1, a);
           }),
           (n.$24 = async function (t) {
+            o("WAWebHatchVmReliabilityRun").noteHatchVmRunMintStarted();
             var e = await this.$17();
-            return e.kind !== "ok"
-              ? null
-              : (t === this.$11 && (this.$1 = e.token), e.token);
+            return (
+              o("WAWebHatchVmReliabilityRun").noteHatchVmRunMinted(e),
+              e.kind !== "ok"
+                ? null
+                : (t === this.$11 && (this.$1 = e.token), e.token)
+            );
           }),
           (n.$26 = function (t, n) {
             n === this.$11 && this.$1 === t && (this.$1 = null);

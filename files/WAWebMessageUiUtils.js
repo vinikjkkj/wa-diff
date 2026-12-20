@@ -339,11 +339,11 @@ __d(
       ).toString();
     }
     async function L(e) {
-      var t = e[0],
+      var t = e[0].unsafe(),
         n = o("WAWebMsgGetters").getSender(t),
-        r = o("WAWebFrontendMsgGetters").getSenderObj(t.unsafe());
+        r = o("WAWebFrontendMsgGetters").getSenderObj(t);
       if (n != null) {
-        var a = o("WAWebFrontendMsgGetters").getMaybeChat(t.unsafe()),
+        var a = o("WAWebFrontendMsgGetters").getMaybeChat(t),
           i = o("WAWebElevatedPushNamesFlag").elevatedPushNamesEnabled(a),
           l = v({ contact: S(r), isElevatedPushNamesEnabled: i, sender: n }),
           u = e.map(function (e) {

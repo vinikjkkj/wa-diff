@@ -1,6 +1,6 @@
 __d(
   "WAWebHatchVmFetcher",
-  ["WALogger", "WAWebODS", "err"],
+  ["WALogger", "WAWebHatchVmReliabilityRun", "WAWebODS", "err"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -14,8 +14,9 @@ __d(
       f = 4294967295,
       g = "hatch_vm",
       h = "invalid",
-      y = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
-    function C(t) {
+      y = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i,
+      C = { lease: "lease_vm", wake: "wake_vm" };
+    function b(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -27,7 +28,7 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-rejected-field");
     }
-    function b(e) {
+    function v(e) {
       var t,
         n = e.phase,
         a = e.reason,
@@ -82,10 +83,10 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-request-failed");
     }
-    function v(e) {
+    function S(e) {
       return e instanceof SyntaxError ? "not_json" : "transport";
     }
-    function S(e, t) {
+    function R(e, t) {
       o("WALogger")
         .WARN(
           u ||
@@ -99,11 +100,11 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-control-failed");
     }
-    function R(e) {
+    function L(e) {
       var t = e.trim();
       return y.test(t) ? t : null;
     }
-    function L(e) {
+    function E(e) {
       var t;
       try {
         t = new URL(e);
@@ -114,20 +115,20 @@ __d(
         r = t.hostname.toLowerCase();
       if (!r.endsWith(n)) return null;
       var o = r.slice(0, -n.length);
-      return R(o);
+      return L(o);
     }
-    function E(e) {
+    function k(e) {
       if (typeof e != "string") return null;
       var t = e.trim();
       return t === "" ? null : t;
     }
-    function k(e) {
+    function I(e) {
       return e == null || e === g;
     }
-    function I(e, t) {
+    function T(e, t) {
       if (!Array.isArray(e))
         return (
-          C("vm_list"),
+          b("vm_list"),
           {
             cause: "malformed",
             detail: "VM credential response omitted vm_list",
@@ -139,15 +140,15 @@ __d(
         o = new Set(),
         a = !1;
       for (var i of e) {
-        var l = $(i, t);
+        var l = P(i, t);
         l.kind === "ok"
           ? n.push(l.entry)
-          : (r.push(l.detail), o.add(l.field), a || (a = D(i)));
+          : (r.push(l.detail), o.add(l.field), a || (a = x(i)));
       }
-      for (var s of o) C(s);
-      return T({ droppedDecisiveEntry: a, entries: n, invalidDetails: r });
+      for (var s of o) b(s);
+      return D({ droppedDecisiveEntry: a, entries: n, invalidDetails: r });
     }
-    function T(e) {
+    function D(e) {
       var t = e.droppedDecisiveEntry,
         n = e.entries,
         r = e.invalidDetails;
@@ -161,15 +162,15 @@ __d(
           ? { cause: "malformed", detail: r[0], kind: "failure" }
           : { entries: n, kind: "ok" };
     }
-    function D(e) {
+    function x(e) {
       return e == null || typeof e != "object" || Array.isArray(e)
         ? !1
-        : e.default === !0 || (e.vm_type != null && !k(e.vm_type));
+        : e.default === !0 || (e.vm_type != null && !I(e.vm_type));
     }
-    function x(e) {
+    function $(e) {
       return e == null ? null : typeof e == "string" ? e : h;
     }
-    function $(e, t) {
+    function P(e, t) {
       if (e == null || typeof e != "object" || Array.isArray(e))
         return {
           detail: "VM entry was not an object",
@@ -181,7 +182,7 @@ __d(
         o = n.default === !0,
         a = n.vm_id,
         i = typeof n.vm_state == "string" ? n.vm_state : null,
-        l = x(n.vm_type),
+        l = $(n.vm_type),
         s = n.vm_auth_token,
         u = n.vm_notary_tokens,
         c = n.notary_token_expiration_ts;
@@ -213,9 +214,9 @@ __d(
         };
       var p = typeof a == "string" ? a.trim() : "",
         _ = p !== "",
-        g = _ ? R(p) : L(d),
-        h = E(u["/v1/noise"]),
-        y = h != null ? h : E(u["/"]),
+        g = _ ? L(p) : E(d),
+        h = k(u["/v1/noise"]),
+        y = h != null ? h : k(u["/"]),
         C = c * 1e3;
       return g == null
         ? {
@@ -252,7 +253,7 @@ __d(
                 kind: "ok",
               };
     }
-    var P = (function () {
+    var N = (function () {
       function e(e, t) {
         (t === void 0 &&
           (t = function () {
@@ -283,43 +284,46 @@ __d(
         }),
         (t.$3 = async function (t, n) {
           var e = new AbortController(),
-            o = self.setTimeout(function () {
+            a = self.setTimeout(function () {
               return e.abort();
             }, c);
           try {
-            var a;
+            var i;
             try {
-              a = await this.$1(d, {
-                headers: {
-                  Accept: "application/json",
-                  Authorization: "Bearer " + t,
-                },
-                method: "GET",
-                signal: e.signal,
-              });
+              i = await o("WAWebHatchVmReliabilityRun").trackHatchVmRunCall(
+                "fetch_vms",
+                this.$1(d, {
+                  headers: {
+                    Accept: "application/json",
+                    Authorization: "Bearer " + t,
+                  },
+                  method: "GET",
+                  signal: e.signal,
+                }),
+              );
             } catch (t) {
-              var i = e.signal.aborted;
+              var l = e.signal.aborted;
               return (
-                b({
+                v({
                   phase: n,
-                  reason: i ? "timeout" : "transport",
+                  reason: l ? "timeout" : "transport",
                   stage: "headers",
                 }),
                 {
-                  cause: i ? "timeout" : "network",
-                  detail: i
+                  cause: l ? "timeout" : "network",
+                  detail: l
                     ? "VM credential request timed out"
                     : "VM credential request failed",
                   kind: "failure",
                 }
               );
             }
-            if (a.status === 401)
+            if (i.status === 401)
               return (
                 r("WAWebODS").incr("web.hatch.vm.fetch_vms.failure.http_401"),
                 { detail: "ABRA token was refused", kind: "unauthorized" }
               );
-            if (a.status === 403)
+            if (i.status === 403)
               return (
                 r("WAWebODS").incr("web.hatch.vm.fetch_vms.failure.http_403"),
                 {
@@ -329,37 +333,37 @@ __d(
                   kind: "failure",
                 }
               );
-            if (!a.ok)
+            if (!i.ok)
               return (
                 r("WAWebODS").incr("web.hatch.vm.fetch_vms.failure.http_other"),
                 {
                   cause: "http",
-                  detail: "VM credential request returned HTTP " + a.status,
+                  detail: "VM credential request returned HTTP " + i.status,
                   kind: "failure",
                 }
               );
-            var l;
+            var s;
             try {
-              l = await a.json();
+              s = await i.json();
             } catch (t) {
-              var s = e.signal.aborted;
+              var u = e.signal.aborted;
               return (
-                b({
+                v({
                   phase: n,
-                  reason: s ? "timeout" : v(t),
+                  reason: u ? "timeout" : S(t),
                   stage: "body",
-                  status: a.status,
+                  status: i.status,
                 }),
                 {
-                  cause: s ? "timeout" : "malformed",
-                  detail: s
+                  cause: u ? "timeout" : "malformed",
+                  detail: u
                     ? "VM credential request timed out"
                     : "VM credential response was not JSON",
                   kind: "failure",
                 }
               );
             }
-            if (l == null || typeof l != "object" || Array.isArray(l))
+            if (s == null || typeof s != "object" || Array.isArray(s))
               return (
                 r("WAWebODS").incr(
                   "web.hatch.vm.fetch_vms.failure.invalid_response",
@@ -370,16 +374,16 @@ __d(
                   kind: "failure",
                 }
               );
-            var u = I(l.vm_list, this.$2());
+            var m = T(s.vm_list, this.$2());
             return (
-              u.kind === "failure" &&
+              m.kind === "failure" &&
                 r("WAWebODS").incr(
                   "web.hatch.vm.fetch_vms.failure.invalid_response",
                 ),
-              u
+              m
             );
           } finally {
-            self.clearTimeout(o);
+            self.clearTimeout(a);
           }
         }),
         (t.lease = function (t) {
@@ -402,57 +406,60 @@ __d(
           var e = t.abraToken,
             n = t.body,
             r = t.label,
-            o = t.url,
-            a = e.trim();
-          if (a === "")
+            a = t.url,
+            i = e.trim();
+          if (i === "")
             return {
               cause: "empty_token",
               detail: "ABRA token is empty",
               kind: "failure",
             };
-          var i = new AbortController(),
-            l = self.setTimeout(function () {
-              return i.abort();
+          var l = new AbortController(),
+            s = self.setTimeout(function () {
+              return l.abort();
             }, c),
-            s;
+            u;
           try {
-            s = await this.$1(o, {
-              body: JSON.stringify(n),
-              headers: {
-                Accept: "application/json",
-                Authorization: "Bearer " + a,
-                "Content-Type": "application/json",
-              },
-              method: "POST",
-              signal: i.signal,
-            });
+            u = await o("WAWebHatchVmReliabilityRun").trackHatchVmRunCall(
+              C[r],
+              this.$1(a, {
+                body: JSON.stringify(n),
+                headers: {
+                  Accept: "application/json",
+                  Authorization: "Bearer " + i,
+                  "Content-Type": "application/json",
+                },
+                method: "POST",
+                signal: l.signal,
+              }),
+            );
           } catch (e) {
-            var u = i.signal.aborted;
+            var d = l.signal.aborted;
             return (
-              S(r, u ? "timeout" : "transport"),
+              R(r, d ? "timeout" : "transport"),
               {
-                cause: u ? "timeout" : "network",
-                detail: u
+                cause: d ? "timeout" : "network",
+                detail: d
                   ? "VM " + r + " request timed out"
                   : "VM " + r + " request failed",
                 kind: "failure",
               }
             );
           } finally {
-            self.clearTimeout(l);
+            self.clearTimeout(s);
           }
-          if (s.status === 401)
+          if (u.status === 401)
             return {
               detail: "ABRA token was refused for the VM " + r,
               kind: "unauthorized",
             };
-          if (!s.ok) {
-            var d = "VM " + r + " request returned HTTP " + s.status;
-            return s.status === 404
-              ? { detail: d, kind: "not_found" }
+          if (!u.ok) {
+            var m = "VM " + r + " request returned HTTP " + u.status;
+            return u.status === 404
+              ? { detail: m, kind: "not_found" }
               : {
-                  cause: s.status === 403 ? "forbidden" : "http",
-                  detail: d,
+                  cause: u.status === 403 ? "forbidden" : "http",
+                  detail: m,
                   kind: "failure",
                 };
           }
@@ -461,9 +468,9 @@ __d(
         e
       );
     })();
-    ((l.extractVmId = L),
-      (l.isStandardVmType = k),
-      (l.WAWebHatchVmFetcher = P));
+    ((l.extractVmId = E),
+      (l.isStandardVmType = I),
+      (l.WAWebHatchVmFetcher = N));
   },
   98,
 );
