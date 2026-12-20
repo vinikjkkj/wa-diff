@@ -25,7 +25,10 @@ __d(
         },
         animationIterationCount: function (t) {
           return [
-            { animationIterationCount: t != null ? "xx4hqgx" : t, $$css: !0 },
+            t !== void 0 && {
+              animationIterationCount: t != null ? "xx4hqgx" : "",
+              $$css: !0,
+            },
             { "--x-animationIterationCount": t != null ? t : void 0 },
           ];
         },

@@ -6,7 +6,7 @@ __d(
       u = "_1";
     function c(t) {
       var n = o("IntlNumberType")
-        .get((e || (e = r("FbtHooks"))).getViewerContext().locale)
+        .get((e || (e = o("FbtHooks"))).getViewerContext().locale)
         .getVariation(t);
       return (
         n & r("IntlVariations").BITMASK_NUMBER || s(0, 11647, n, typeof n),

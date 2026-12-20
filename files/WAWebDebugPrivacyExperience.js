@@ -35,12 +35,9 @@ __d(
     }
     c.doc = "Get cache object that can check if a given group ID is a CAG.";
     function d(e, t) {
-      return (
-        r("vulture")("4CXiYAomwaJ3X41HToBJKUkEBY0="),
-        o("WAWebUpdateLidMetadataJob").updateLidMetadataJob([
-          { lid: e, data: t },
-        ])
-      );
+      return o("WAWebUpdateLidMetadataJob").updateLidMetadataJob([
+        { lid: e, data: t },
+      ]);
     }
     d.doc = "Update Lid Metadata for given LID contact";
     async function m() {
@@ -172,7 +169,6 @@ __d(
     }
     y.doc = "Get the Phone Number for a given LID";
     function C() {
-      r("vulture")("DdIcGAvxDhYdMt9oL8BeyMo0GKQ=");
       var t = o("WAWebChatCollection").ChatCollection.getActive();
       if (!t) {
         o("WALogger").WARN(

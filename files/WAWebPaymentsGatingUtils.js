@@ -2,6 +2,7 @@ __d(
   "WAWebPaymentsGatingUtils",
   [
     "WAWebABProps",
+    "WAWebBrReceiptAndStateOneToOneGating",
     "WAWebBrazilPaymentStateKeys",
     "WAWebClientFeatureFlags",
     "WAWebComplianceConstants",
@@ -171,7 +172,9 @@ __d(
         o("WAWebABProps").getABPropConfigValue(
           "payments_receipt_and_state_copy_pix_key_p2m",
         ) ||
-        o("WAWebABProps").getABPropConfigValue("payments_receipt_and_state_p2m")
+        o(
+          "WAWebBrReceiptAndStateOneToOneGating",
+        ).isReceiptAndStateOneToOneEnabled()
       );
     }
     function L() {
@@ -179,13 +182,17 @@ __d(
         o("WAWebABProps").getABPropConfigValue(
           "payments_receipt_and_state_copy_pix_code_p2m",
         ) ||
-        o("WAWebABProps").getABPropConfigValue("payments_receipt_and_state_p2m")
+        o(
+          "WAWebBrReceiptAndStateOneToOneGating",
+        ).isReceiptAndStateOneToOneEnabled()
       );
     }
     function E(e) {
       return (
         e ||
-        o("WAWebABProps").getABPropConfigValue("payments_receipt_and_state_p2p")
+        o(
+          "WAWebBrReceiptAndStateOneToOneGating",
+        ).isReceiptAndStateOneToOneEnabled()
       );
     }
     function k(e) {

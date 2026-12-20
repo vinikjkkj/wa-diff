@@ -486,8 +486,7 @@ __d(
     }
     te.doc = "Check if blocklist is migrated to lid";
     function ne(e) {
-      (e === void 0 && (e = "158913843221@lid"),
-        r("vulture")("ibRxCCVHmfOpi79GTwSsX0TWn_Q="));
+      e === void 0 && (e = "158913843221@lid");
       var t = o("WAWebContactSystemMsg").genNotificationMsg(
         o("WAWebWidFactory").createWid(e),
         {

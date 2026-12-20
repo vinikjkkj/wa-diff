@@ -14,8 +14,8 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s, u, c, d;
-    function m(t) {
+    var e, s, u, c, d, m;
+    function p(t) {
       e: {
         if (
           t ===
@@ -117,7 +117,7 @@ __d(
         }
       }
     }
-    function p(e) {
+    function _(e) {
       e: return e === o("WAWebChatEntryPoint").ChatEntryPoint.Chatlist ||
         e === o("WAWebChatEntryPoint").ChatEntryPoint.ChatlistAiHandoffFilter ||
         e ===
@@ -187,7 +187,7 @@ __d(
                                         .BotMetricsEntryPoint.NOTIFICATION
                                     : void 0;
     }
-    function _(e) {
+    function f(e) {
       return e === o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint.FAVICON
         ? "favicon"
         : e === o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint.CHATLIST
@@ -281,11 +281,43 @@ __d(
                                                   ? "media_picker_1_on_1_chat"
                                                   : null;
     }
-    function f(e) {
-      var t = g(e);
+    function g(e) {
+      var t,
+        n = e.botEntryPointOverride,
+        r = e.chat,
+        a =
+          n != null
+            ? p(n)
+            : o(
+                "WAWebBotJourneyLogger",
+              ).BotJourneyLogger.getBotMetricsEntryPoint(h(r));
+      if (a != null) return (t = f(a)) != null ? t : void 0;
+    }
+    function h(e) {
+      var t = e.agentWid,
+        n = e.chatId;
+      return t == null || !n.isGroup()
+        ? n
+        : (o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "[hatch-logging] group event uses the agent chat's entry point",
+                ])),
+            )
+            .tags("bot-logging", "non-sad")
+            .sendLogs("hatch-logging-group-uses-agent-chat", {
+              employeeSampling: 1,
+              sampling: 0.01,
+              sendLogsType: o("WALogger").SendLogsType.INVESTIGATION,
+            }),
+          t);
+    }
+    function y(e) {
+      var t = C(e);
       return t === "not_a_new_entry" ? void 0 : t;
     }
-    function g(e) {
+    function C(e) {
       e: {
         if (
           e === o("WAWebChatEntryPoint").ChatEntryPoint.Chatlist ||
@@ -351,8 +383,8 @@ __d(
           return (
             o("WALogger")
               .WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
                     "[threading] ",
                     " - use original entry point",
                   ])),
@@ -471,8 +503,8 @@ __d(
         ) {
           o("WALogger")
             .WARN(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "Encountered unexpected entry point: ",
                   "",
                 ])),
@@ -488,7 +520,7 @@ __d(
         );
       }
     }
-    function h(e) {
+    function b(e) {
       var t,
         n = e.to;
       if (n != null) {
@@ -498,7 +530,7 @@ __d(
             "WAWebBotJourneyLogger",
           ).BotJourneyLogger.getThreadBotMetricsMetadata(n)) != null
             ? r
-            : y(e, { chatId: n });
+            : v(e, { chatId: n });
         }
         var a = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
           i =
@@ -509,10 +541,10 @@ __d(
               : void 0;
         return a != null && i != null
           ? { destinationId: a, destinationEntryPoint: i }
-          : y(e, { chatId: n, chatOpenEntryPoint: i, destinationId: a });
+          : v(e, { chatId: n, chatOpenEntryPoint: i, destinationId: a });
       }
     }
-    function y(e, t) {
+    function v(e, t) {
       var n = t.chatId,
         a = t.chatOpenEntryPoint,
         i = t.destinationId;
@@ -537,7 +569,7 @@ __d(
           };
       }
     }
-    function C(e) {
+    function S(e) {
       return e == null
         ? "undefined"
         : e ===
@@ -575,75 +607,75 @@ __d(
                           );
                         })();
     }
-    var b =
-      ((c = {}),
-      (c[
-        (d = o("WAWebWamEnumBotEntryPointType")).BOT_ENTRY_POINT_TYPE.WA_CHAT
+    var R =
+      ((d = {}),
+      (d[
+        (m = o("WAWebWamEnumBotEntryPointType")).BOT_ENTRY_POINT_TYPE.WA_CHAT
       ] = "WA_CHAT"),
-      (c[d.BOT_ENTRY_POINT_TYPE.STATUS] = "STATUS"),
-      (c[d.BOT_ENTRY_POINT_TYPE.NEW_CHAT] = "NEW_CHAT"),
-      (c[d.BOT_ENTRY_POINT_TYPE.INVOKE] = "INVOKE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.SHARED_AI] = "SHARED_AI"),
-      (c[d.BOT_ENTRY_POINT_TYPE.NOTIFICATION] = "NOTIFICATION"),
-      (c[d.BOT_ENTRY_POINT_TYPE.BANNER] = "BANNER"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_CHATS_LIST_BUTTON] = "AI_CHATS_LIST_BUTTON"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_CONTACT_ON_WA] = "AI_CONTACT_ON_WA"),
-      (c[d.BOT_ENTRY_POINT_TYPE.DEEPLINK_USER_SHARED] = "DEEPLINK_USER_SHARED"),
-      (c[d.BOT_ENTRY_POINT_TYPE.DEEPLINK_QP] = "DEEPLINK_QP"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_SEARCH_CHATS_LIST] = "AI_SEARCH_CHATS_LIST"),
-      (c[d.BOT_ENTRY_POINT_TYPE.CHAT_INFO_PAGE] = "CHAT_INFO_PAGE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_VOICE] = "AI_VOICE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_CHAT_SHORTCUT] = "AI_CHAT_SHORTCUT"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_IMAGINE_BOTTOM_SHEET] =
+      (d[m.BOT_ENTRY_POINT_TYPE.STATUS] = "STATUS"),
+      (d[m.BOT_ENTRY_POINT_TYPE.NEW_CHAT] = "NEW_CHAT"),
+      (d[m.BOT_ENTRY_POINT_TYPE.INVOKE] = "INVOKE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.SHARED_AI] = "SHARED_AI"),
+      (d[m.BOT_ENTRY_POINT_TYPE.NOTIFICATION] = "NOTIFICATION"),
+      (d[m.BOT_ENTRY_POINT_TYPE.BANNER] = "BANNER"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_CHATS_LIST_BUTTON] = "AI_CHATS_LIST_BUTTON"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_CONTACT_ON_WA] = "AI_CONTACT_ON_WA"),
+      (d[m.BOT_ENTRY_POINT_TYPE.DEEPLINK_USER_SHARED] = "DEEPLINK_USER_SHARED"),
+      (d[m.BOT_ENTRY_POINT_TYPE.DEEPLINK_QP] = "DEEPLINK_QP"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_SEARCH_CHATS_LIST] = "AI_SEARCH_CHATS_LIST"),
+      (d[m.BOT_ENTRY_POINT_TYPE.CHAT_INFO_PAGE] = "CHAT_INFO_PAGE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_VOICE] = "AI_VOICE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_CHAT_SHORTCUT] = "AI_CHAT_SHORTCUT"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_IMAGINE_BOTTOM_SHEET] =
         "AI_IMAGINE_BOTTOM_SHEET"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_HOME_PREVIEW] = "AI_HOME_PREVIEW"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_SEARCH_CHATS_LIST_VOICE] =
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_HOME_PREVIEW] = "AI_HOME_PREVIEW"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_SEARCH_CHATS_LIST_VOICE] =
         "AI_SEARCH_CHATS_LIST_VOICE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_CHAT_THREAD_VOICE] = "AI_CHAT_THREAD_VOICE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_FAB_VOICE] = "AI_FAB_VOICE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.CHAT_INFO_SETTINGS] = "CHAT_INFO_SETTINGS"),
-      (c[d.BOT_ENTRY_POINT_TYPE.CHAT_THREAD] = "CHAT_THREAD"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_MEMORY_BOTTOM_SHEET] =
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_CHAT_THREAD_VOICE] = "AI_CHAT_THREAD_VOICE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_FAB_VOICE] = "AI_FAB_VOICE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.CHAT_INFO_SETTINGS] = "CHAT_INFO_SETTINGS"),
+      (d[m.BOT_ENTRY_POINT_TYPE.CHAT_THREAD] = "CHAT_THREAD"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_MEMORY_BOTTOM_SHEET] =
         "AI_MEMORY_BOTTOM_SHEET"),
-      (c[d.BOT_ENTRY_POINT_TYPE.FORWARD] = "FORWARD"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_MEMORY_SYSTEM_MESSAGE] =
+      (d[m.BOT_ENTRY_POINT_TYPE.FORWARD] = "FORWARD"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_MEMORY_SYSTEM_MESSAGE] =
         "AI_MEMORY_SYSTEM_MESSAGE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_WIDGET] = "AI_WIDGET"),
-      (c[d.BOT_ENTRY_POINT_TYPE.SHARE] = "SHARE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_NEW_FAB_VOICE] = "AI_NEW_FAB_VOICE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_TAB_DISCOVERY] = "AI_TAB_DISCOVERY"),
-      (c[d.BOT_ENTRY_POINT_TYPE.CHAT_LIST] = "CHAT_LIST"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_TAB] = "AI_TAB"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_HOME_IN_TAB] = "AI_HOME_IN_TAB"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_NULL_STATE] = "AI_NULL_STATE"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_STUDIO_CREATION] = "AI_STUDIO_CREATION"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_STUDIO_PROFILE_EDIT] =
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_WIDGET] = "AI_WIDGET"),
+      (d[m.BOT_ENTRY_POINT_TYPE.SHARE] = "SHARE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_NEW_FAB_VOICE] = "AI_NEW_FAB_VOICE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_TAB_DISCOVERY] = "AI_TAB_DISCOVERY"),
+      (d[m.BOT_ENTRY_POINT_TYPE.CHAT_LIST] = "CHAT_LIST"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_TAB] = "AI_TAB"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_HOME_IN_TAB] = "AI_HOME_IN_TAB"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_NULL_STATE] = "AI_NULL_STATE"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_STUDIO_CREATION] = "AI_STUDIO_CREATION"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_STUDIO_PROFILE_EDIT] =
         "AI_STUDIO_PROFILE_EDIT"),
-      (c[d.BOT_ENTRY_POINT_TYPE.BOT_SETTINGS] = "BOT_SETTINGS"),
-      (c[d.BOT_ENTRY_POINT_TYPE.META_AI_LONG_PRESS_CONTEXT_MENU] =
+      (d[m.BOT_ENTRY_POINT_TYPE.BOT_SETTINGS] = "BOT_SETTINGS"),
+      (d[m.BOT_ENTRY_POINT_TYPE.META_AI_LONG_PRESS_CONTEXT_MENU] =
         "META_AI_LONG_PRESS_CONTEXT_MENU"),
-      (c[d.BOT_ENTRY_POINT_TYPE.FAB] = "FAB"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_NEW_FAB_VOICE_CALL_HISTORY] =
+      (d[m.BOT_ENTRY_POINT_TYPE.FAB] = "FAB"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_NEW_FAB_VOICE_CALL_HISTORY] =
         "AI_NEW_FAB_VOICE_CALL_HISTORY"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_STUDIO_CREATION_FAB] =
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_STUDIO_CREATION_FAB] =
         "AI_STUDIO_CREATION_FAB"),
-      (c[d.BOT_ENTRY_POINT_TYPE.INVOKE_META_AI_1ON1] = "INVOKE_META_AI_1ON1"),
-      (c[d.BOT_ENTRY_POINT_TYPE.INVOKE_META_AI_GROUP] = "INVOKE_META_AI_GROUP"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_STUDIO_YOUR_AI] = "AI_STUDIO_YOUR_AI"),
-      (c[d.BOT_ENTRY_POINT_TYPE.ASK_META_AI_CONTEXT_MENU] =
+      (d[m.BOT_ENTRY_POINT_TYPE.INVOKE_META_AI_1ON1] = "INVOKE_META_AI_1ON1"),
+      (d[m.BOT_ENTRY_POINT_TYPE.INVOKE_META_AI_GROUP] = "INVOKE_META_AI_GROUP"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_STUDIO_YOUR_AI] = "AI_STUDIO_YOUR_AI"),
+      (d[m.BOT_ENTRY_POINT_TYPE.ASK_META_AI_CONTEXT_MENU] =
         "ASK_META_AI_CONTEXT_MENU"),
-      (c[d.BOT_ENTRY_POINT_TYPE.META_AI_SETTINGS] = "META_AI_SETTINGS"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_STICKERS_BOTTOM_SHEET] =
+      (d[m.BOT_ENTRY_POINT_TYPE.META_AI_SETTINGS] = "META_AI_SETTINGS"),
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_STICKERS_BOTTOM_SHEET] =
         "AI_STICKERS_BOTTOM_SHEET"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_WEB_NAVIGATION_BAR] =
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_WEB_NAVIGATION_BAR] =
         "AI_WEB_NAVIGATION_BAR"),
-      (c[d.BOT_ENTRY_POINT_TYPE.AI_WEB_INTRO_PANEL] = "AI_WEB_INTRO_PANEL"),
-      c);
-    function v(e) {
+      (d[m.BOT_ENTRY_POINT_TYPE.AI_WEB_INTRO_PANEL] = "AI_WEB_INTRO_PANEL"),
+      d);
+    function L(e) {
       var t;
-      return e == null ? "undefined" : (t = b[e]) != null ? t : "undefined";
+      return e == null ? "undefined" : (t = R[e]) != null ? t : "undefined";
     }
-    function S(e) {
+    function E(e) {
       return e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.PIN
         ? "PIN"
         : e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.UNPIN
@@ -795,11 +827,11 @@ __d(
                                                                       );
                                                                     })();
     }
-    var R = null;
-    function L(e) {
+    var k = null;
+    function I(e) {
       var t;
       if (e == null) return "undefined";
-      if (R == null) {
+      if (k == null) {
         var n = new Map();
         for (var r of Object.entries(
           o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES,
@@ -808,20 +840,21 @@ __d(
             i = r[1];
           typeof i == "number" && n.set(i, a);
         }
-        R = n;
+        k = n;
       }
-      return (t = R.get(e)) != null ? t : String(e);
+      return (t = k.get(e)) != null ? t : String(e);
     }
-    ((l.getBotMetricsEntryPointFromBotEntryPoint = m),
-      (l.getBotMetricsEntryPointFromChatEntryPoint = p),
-      (l.getBotOriginFromBotMetricsEntryPoint = _),
-      (l.getBotEntryPoint = f),
-      (l.resolveBotEntryPoint = g),
-      (l.maybeGetBotMetricsMetadata = h),
-      (l.getMetaAiActionEntryPointName = C),
-      (l.getBotEntryPointTypeName = v),
-      (l.getThreadActionTypeName = S),
-      (l.getChatFilterActionTypeName = L));
+    ((l.getBotMetricsEntryPointFromBotEntryPoint = p),
+      (l.getBotMetricsEntryPointFromChatEntryPoint = _),
+      (l.getBotOriginFromBotMetricsEntryPoint = f),
+      (l.getRawBotEntryPointForChat = g),
+      (l.getBotEntryPoint = y),
+      (l.resolveBotEntryPoint = C),
+      (l.maybeGetBotMetricsMetadata = b),
+      (l.getMetaAiActionEntryPointName = S),
+      (l.getBotEntryPointTypeName = L),
+      (l.getThreadActionTypeName = E),
+      (l.getChatFilterActionTypeName = I));
   },
   98,
 );

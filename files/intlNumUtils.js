@@ -87,35 +87,35 @@ __d(
       return n;
     }
     function f(t, n) {
-      var o = r("NumberFormatConsts").get(
-        (e || (e = r("FbtHooks"))).getViewerContext().locale,
+      var a = r("NumberFormatConsts").get(
+        (e || (e = o("FbtHooks"))).getViewerContext().locale,
       );
-      return o == null
+      return a == null
         ? String(t)
         : p(
             t,
             n,
             "",
-            o.decimalSeparator,
-            o.minDigitsForThousandsSeparator,
-            o.standardDecimalPatternInfo,
-            o.numberingSystemData,
+            a.decimalSeparator,
+            a.minDigitsForThousandsSeparator,
+            a.standardDecimalPatternInfo,
+            a.numberingSystemData,
           );
     }
     function g(t, n) {
-      var o = r("NumberFormatConsts").get(
-        (e || (e = r("FbtHooks"))).getViewerContext().locale,
+      var a = r("NumberFormatConsts").get(
+        (e || (e = o("FbtHooks"))).getViewerContext().locale,
       );
-      return o == null
+      return a == null
         ? String(t)
         : p(
             t,
             n,
-            o.numberDelimiter,
-            o.decimalSeparator,
-            o.minDigitsForThousandsSeparator,
-            o.standardDecimalPatternInfo,
-            o.numberingSystemData,
+            a.numberDelimiter,
+            a.decimalSeparator,
+            a.minDigitsForThousandsSeparator,
+            a.standardDecimalPatternInfo,
+            a.numberingSystemData,
           );
     }
     function h(e) {
@@ -188,18 +188,18 @@ __d(
     }
     function L() {
       var t = r("NumberFormatConsts").get(
-        (e || (e = r("FbtHooks"))).getViewerContext().locale,
+        (e || (e = o("FbtHooks"))).getViewerContext().locale,
       );
       if (t == null) return null;
       var n = {},
-        o = t.numberingSystemData && t.numberingSystemData.digits;
-      if (o == null) return null;
-      for (var a = 0; a < o.length; a++) n[o.charAt(a)] = a.toString();
+        a = t.numberingSystemData && t.numberingSystemData.digits;
+      if (a == null) return null;
+      for (var i = 0; i < a.length; i++) n[a.charAt(i)] = i.toString();
       return n;
     }
     function E(t) {
       var n = r("NumberFormatConsts").get(
-        (e || (e = r("FbtHooks"))).getViewerContext().locale,
+        (e || (e = o("FbtHooks"))).getViewerContext().locale,
       );
       return n == null
         ? null

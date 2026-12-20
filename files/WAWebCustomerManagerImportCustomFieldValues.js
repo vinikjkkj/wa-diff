@@ -5,6 +5,7 @@ __d(
     "WAWebCustomerManagerCustomFieldTypes",
     "WAWebCustomerManagerImportDateParsingUtils",
     "WAWebCustomerManagerImportEmailWarnings",
+    "WAWebCustomerManagerImportedProfileFields",
     "WAWebCustomerManagerLabelKey",
   ],
   function (t, n, r, o, a, i, l) {
@@ -29,13 +30,11 @@ __d(
             s = a.definition,
             u = a.key,
             c = a.normalize,
-            d =
-              (i =
-                (l = e.rawRow) == null || (l = l[u]) == null
-                  ? void 0
-                  : l.trim()) != null
-                ? i
-                : "";
+            d = o(
+              "WAWebCustomerManagerImportedProfileFields",
+            ).stripEdgeMarksAndSpaces(
+              (i = (l = e.rawRow) == null ? void 0 : l[u]) != null ? i : "",
+            );
           if (d !== "") {
             var m = c(d),
               p =

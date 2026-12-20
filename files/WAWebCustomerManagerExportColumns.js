@@ -436,6 +436,7 @@ __d(
       (l.getCustomFieldExportColumns = g),
       (l.getCustomFieldHeader = C),
       (l.getCustomFieldExportHeaders = b),
+      (l.collidesWithBuiltInHeader = S),
       (l.isBuiltInColumnHeader = L),
       (l.getExportColumnById = T),
       (l.getVisibleExportColumns = x),

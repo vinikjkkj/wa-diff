@@ -216,7 +216,8 @@ __d(
           ? [t]
           : [];
       });
-      return a.length === 0
+      return a.length === 0 ||
+        r.some(o("WAWebContactImportSmartColumnDetection").looksLikePhoneValue)
         ? !1
         : e == null || n <= e.index
           ? !0

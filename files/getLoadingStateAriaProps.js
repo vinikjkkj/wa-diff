@@ -8,7 +8,7 @@ __d(
         r,
         o =
           e == null
-            ? { "aria-label": s._(/*BTDS*/ "Loading..."), role: "status" }
+            ? { "aria-label": s._(/*BTDS*/ ""), role: "status" }
             : {
                 "aria-valuemax":
                   (n = t == null ? void 0 : t.max) != null ? n : 100,

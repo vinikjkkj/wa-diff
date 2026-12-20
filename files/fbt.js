@@ -29,7 +29,7 @@ __d(
         c
       )
         return { text: t, fbt: !0, hashKey: a.hk };
-      var i = (e || (e = r("FbtHooks"))).getTranslatedInput({
+      var i = (e || (e = o("FbtHooks"))).getTranslatedInput({
           table: t,
           args: n,
           options: a,
@@ -39,7 +39,7 @@ __d(
         d = {};
       if (u.__vcg != null) {
         l = l || [];
-        var m = (e || (e = r("FbtHooks"))).getViewerContext(),
+        var m = (e || (e = o("FbtHooks"))).getViewerContext(),
           p = m.GENDER,
           _ = r("IntlVariationResolver").getGenderVariations(p);
         l.unshift(o("FbtTableAccessor").getGenderResult(_, null, p));
@@ -56,9 +56,9 @@ __d(
         r("FbtQTOverrides").overrides[b] != null &&
           r("FbtQTOverrides").overrides[b] !== "" &&
           ((y = r("FbtQTOverrides").overrides[b]),
-          (e || (e = r("FbtHooks"))).onTranslationOverride(C));
+          (e || (e = o("FbtHooks"))).onTranslationOverride(C));
         var v = { inputTable: t, tokens: h };
-        (e || (e = r("FbtHooks"))).logImpression(C, v);
+        (e || (e = o("FbtHooks"))).logImpression(C, v);
       } else if (typeof u == "string") y = u;
       else {
         var S = new Error(
@@ -75,9 +75,9 @@ __d(
       var E = r("substituteTokens")(
           y,
           d,
-          (e || (e = r("FbtHooks"))).getErrorListener == null
+          (e || (e = o("FbtHooks"))).getErrorListener == null
             ? void 0
-            : (e || (e = r("FbtHooks"))).getErrorListener({
+            : (e || (e = o("FbtHooks"))).getErrorListener({
                 translation: y,
                 hash: C,
               }),
@@ -191,17 +191,17 @@ __d(
         i = {};
       return ((i[e] = t), o("FbtTableAccessor").getGenderResult(a, i, n));
     }
-    function E(t, n, o, a) {
+    function E(t, n, r, a) {
       var i = typeof t == "string" ? [t] : t,
-        l = (e || (e = r("FbtHooks"))).getErrorListener({
+        l = (e || (e = o("FbtHooks"))).getErrorListener({
           translation: n,
-          hash: o,
+          hash: r,
         }),
         s = e.getFbtResult({
           contents: i,
           errorListener: l,
           extraOptions: a,
-          patternHash: o,
+          patternHash: r,
           patternString: n,
         });
       return s;

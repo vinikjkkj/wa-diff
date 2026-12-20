@@ -31,8 +31,8 @@ __d(
     }
     function m(t) {
       for (
-        var n = c((e || (e = r("FbtHooks"))).getViewerContext().locale),
-          o = t,
+        var n = c((e || (e = o("FbtHooks"))).getViewerContext().locale),
+          r = t,
           a = 0;
         a < n.length;
         a++
@@ -40,9 +40,9 @@ __d(
         var i = n[a],
           l = i[0],
           s = i[1];
-        o = o.replace(l, s);
+        r = r.replace(l, s);
       }
-      return o.replace(/\x01/g, "");
+      return r.replace(/\x01/g, "");
     }
     var p = new Map();
     for (var _ in r("IntlRedundantStops").equivalencies)

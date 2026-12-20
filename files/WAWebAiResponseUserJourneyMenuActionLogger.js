@@ -12,60 +12,122 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = r("JSResourceForInteraction")(
+      s = new Map(),
+      u = 500,
+      c = 120 * 1e3,
+      d = r("JSResourceForInteraction")(
         "WAWebAiResponseUserJourneyMenuActionLoggerImpl",
       ).__setRef("WAWebAiResponseUserJourneyMenuActionLogger");
-    function u(e, t) {
-      f([t], function (n) {
-        return n.logAiResponseMenuAction({ action: e, response: t });
-      });
+    function m(e, t) {
+      (C(e, [t]),
+        L([t], function (n) {
+          return n.logAiResponseMenuAction({ action: e, response: t });
+        }));
     }
-    function c(e, t) {
-      f(t, function (t, n) {
-        return t.logAiResponseMenuActions({ action: e, responses: n });
-      });
+    function p(e, t) {
+      (C(e, t),
+        L(t, function (t, n) {
+          return t.logAiResponseMenuActions({ action: e, responses: n });
+        }));
     }
-    function d(e) {
-      f([e], function (e, t) {
+    function _(e) {
+      L([e], function (e, t) {
         return e.logAiResponseReplySuccess({ responses: t });
       });
     }
-    function m(e, t, n) {
+    function f(e, t, n) {
       if (t != null) {
         var o = t.id.remote.equals(n);
         e.then(function (e) {
-          e && o && d(t);
-        }, r("WAWebNoop")).catch(g);
+          e && o && _(t);
+        }, r("WAWebNoop")).catch(E);
       }
     }
-    function p(e, t) {
+    function g(e) {
+      var t = Date.now(),
+        n = new Set();
+      for (var r of e) {
+        var o = r.id.toString(),
+          a = s.get(o);
+        (s.delete(o),
+          !(a == null || S(a, t)) &&
+            (a.deleted.push(r),
+            a.remainingKeys.delete(o),
+            a.remainingKeys.size === 0 && n.add(a)));
+      }
+      n.forEach(R);
+    }
+    function h(e, t) {
       t.length !== 0 &&
-        f(e, function (e, n) {
+        L(e, function (e, n) {
           return e.logAiResponseForwardSuccess({
             destinationChatIds: t,
             responses: n,
           });
         });
     }
-    function _(e, t) {
+    function y(e, t) {
       e !== o("WAWebSendReactionsTrayConstants").MORE_REACTIONS &&
-        f([t], function (n) {
+        L([t], function (n) {
           return n.logAiResponseReaction({ emoji: e, response: t });
         });
     }
-    function f(e, t) {
+    function C(e, t) {
+      if (e === "delete") {
+        var n = Array.from(
+          new Set(
+            t
+              .filter(o("WAWebMsgGetters").getIsMetaBotResponse)
+              .map(function (e) {
+                return e.id.toString();
+              }),
+          ),
+        );
+        if (n.length !== 0) {
+          var r = {
+            deleted: [],
+            remainingKeys: new Set(n),
+            tappedAt: Date.now(),
+          };
+          for (var a of n) (v(a), s.size >= u && b(), s.set(a, r));
+        }
+      }
+    }
+    function b() {
+      var e = s.keys().next().value;
+      e != null && v(e);
+    }
+    function v(e) {
+      var t = s.get(e);
+      (s.delete(e),
+        t != null &&
+          (t.remainingKeys.delete(e),
+          t.remainingKeys.size === 0 &&
+            t.deleted.length > 0 &&
+            !S(t, Date.now()) &&
+            R(t)));
+    }
+    function S(e, t) {
+      return t - e.tappedAt > c;
+    }
+    function R(e) {
+      L(e.deleted, function (e, t) {
+        return e.logAiResponseDeleteSuccess({ responses: t });
+      });
+    }
+    function L(e, t) {
       if (!o("WAWebBotBaseGating").isAiResponseLoggingKilled()) {
         var n = e.filter(o("WAWebMsgGetters").getIsMetaBotResponse);
         n.length !== 0 &&
-          s
+          d
             .load()
             .then(function (e) {
               return t(e, n);
             })
-            .catch(g);
+            .catch(E);
       }
     }
-    function g(t) {
+    function E(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -76,12 +138,13 @@ __d(
         .catching(r("getErrorSafe")(t))
         .sendLogs("ai-response-menu-action-log-failed");
     }
-    ((l.logAiResponseMenuActionTap = u),
-      (l.logAiResponseMenuActionTaps = c),
-      (l.logAiResponseReplySuccess = d),
-      (l.logAiResponseReplySuccessAfterSend = m),
-      (l.logAiResponseForwardSuccess = p),
-      (l.logAiResponseReactionTap = _));
+    ((l.logAiResponseMenuActionTap = m),
+      (l.logAiResponseMenuActionTaps = p),
+      (l.logAiResponseReplySuccess = _),
+      (l.logAiResponseReplySuccessAfterSend = f),
+      (l.logAiResponseDeleteSuccess = g),
+      (l.logAiResponseForwardSuccess = h),
+      (l.logAiResponseReactionTap = y));
   },
   98,
 );

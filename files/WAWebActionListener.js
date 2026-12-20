@@ -12,6 +12,7 @@ __d(
     "WAWebActionToast.react",
     "WAWebAddToFavoritesAction",
     "WAWebAiChatActionLogger",
+    "WAWebAiResponseUserJourneyMenuActionLogger",
     "WAWebBizAiAgentStatusUtils",
     "WAWebBizAiRepliesControlPopup.react",
     "WAWebBizChatAssignmentAiRepliesModal.react",
@@ -714,21 +715,25 @@ __d(
               s._(/*BTDS*/ "", [s._plural(p)]),
             );
           var b = Promise.resolve();
+          a.type !== "addon" &&
+            (b = b.then(function () {
+              return o("WAPromiseDelays").delayMs(
+                o("WAWebActionListenerHelpers").MESSAGE_DELETE_DELAY_DURATION,
+              );
+            }));
+          var v = !1;
           return (
-            a.type !== "addon" &&
-              (b = b.then(function () {
-                return o("WAPromiseDelays").delayMs(
-                  o("WAWebActionListenerHelpers").MESSAGE_DELETE_DELAY_DURATION,
-                );
-              })),
             (b = b
               .then(function () {
                 if (f.aborted) throw new (o("WAAbortError").AbortError)();
-                return o("WAWebChatSendMessages").sendDeleteMsgs({
-                  chat_: n,
-                  clearMedia: i,
-                  record: a,
-                });
+                return (
+                  (v = n.promises.sendDeleteMsgs != null),
+                  o("WAWebChatSendMessages").sendDeleteMsgs({
+                    chat_: n,
+                    clearMedia: i,
+                    record: a,
+                  })
+                );
               })
               .then(function (e) {
                 if (((n.pendingDeleteForMeCount -= e), e === p))
@@ -736,6 +741,11 @@ __d(
                     o(
                       "WAWebActionListenerHelpers",
                     ).logMessageDeleteActionsMetric(n, a, !1),
+                    a.type === "message" &&
+                      !v &&
+                      o(
+                        "WAWebAiResponseUserJourneyMenuActionLogger",
+                      ).logAiResponseDeleteSuccess(a.list),
                     a.type !== "addon"
                       ? null
                       : new (o("WAWebActionToast.react").ActionType)(
@@ -820,7 +830,8 @@ __d(
                 ? s._(/*BTDS*/ "", [s._plural(h)])
                 : s._(/*BTDS*/ "", [s._plural(h)]),
             ),
-            C;
+            C,
+            b = t.promises.sendRevokeMsgs != null;
           n.type === "addon"
             ? (C = o("WAWebChatSendMessages").sendRevokeMsgs(t, n, l))
             : o("WAWebChatGetters").getIsNewsletter(t)
@@ -828,7 +839,7 @@ __d(
                   "WAWebNewsletterRevokeMsgAction",
                 ).sendNewsletterRevokeMsgs(t, n.list, l))
               : (C = o("WAWebChatSendMessages").sendRevokeMsgs(t, n, l));
-          var b = C.then(function (e) {
+          var v = C.then(function (e) {
             var a = r("countWhere")(e, function (e) {
               return (
                 e.messageSendResult !==
@@ -842,6 +853,11 @@ __d(
                 n,
                 !0,
               ),
+              n.type === "message" &&
+                !b &&
+                o(
+                  "WAWebAiResponseUserJourneyMenuActionLogger",
+                ).logAiResponseDeleteSuccess(n.list),
               new (o("WAWebActionToast.react").ActionType)(
                 o("WAWebChatGetters").getIsNewsletter(t)
                   ? s._(/*BTDS*/ "", [s._plural(h, "number_of_updates")])
@@ -873,10 +889,10 @@ __d(
                 id: c,
                 toastPosition: m,
                 initialAction: y,
-                pendingAction: b,
+                pendingAction: v,
               }),
             ),
-            b
+            v
           );
         },
         U = function (t, n) {
