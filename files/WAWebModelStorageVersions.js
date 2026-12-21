@@ -678,6 +678,9 @@ __d(
     function hr() {
       return o("WAWebModelStorageUtils").getStorage().versions.version(224);
     }
+    function yr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(225);
+    }
     ((l.pendingMutationsCreateTable = s),
       (l.collectionVersionCreateTable = u),
       (l.syncActionsCreateTable = c),
@@ -902,7 +905,8 @@ __d(
       (l.groupMembershipFormMemberAnswersCreateTable = _r),
       (l.newsletterAdminProfileCreateTable = fr),
       (l.groupRootKeyCreateTable = gr),
-      (l.groupRootKeyStateCreateTable = hr));
+      (l.groupRootKeyStateCreateTable = hr),
+      (l.groupMetaConfigCreateTable = yr));
   },
   98,
 );

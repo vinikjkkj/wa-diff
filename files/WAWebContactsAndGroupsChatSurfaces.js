@@ -1,6 +1,10 @@
 __d(
   "WAWebContactsAndGroupsChatSurfaces",
-  ["WAWebCmd", "WAWebVoipWindowConstants"],
+  [
+    "WAWebCmd",
+    "WAWebContactsAndGroupsFullscreenDrawer",
+    "WAWebVoipWindowConstants",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = ["click", "keydown", "pointerdown", "wheel"],
       s = { capture: !0, passive: !0 },
@@ -42,6 +46,10 @@ __d(
       d++;
     }
     function f(e) {
+      if (
+        o("WAWebContactsAndGroupsFullscreenDrawer").isContactsAndGroupsClosing()
+      )
+        return !1;
       for (var t = u.length - 1; t >= 0; t--) {
         var n = u[t](e);
         if (n !== !1) return n;

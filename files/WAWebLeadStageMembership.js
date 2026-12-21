@@ -9,51 +9,51 @@ __d(
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
-    async function e(e, t) {
-      var n = t != null ? t : await s(),
-        r = new Map(),
-        a = new Map();
-      for (var i of e) {
-        var l,
-          d,
-          m = c(i),
-          p =
-            (l = (d = r.get(i)) != null ? d : m != null ? r.get(m) : null) !=
+    async function e(e, t, n) {
+      var r = t != null ? t : await s(n),
+        a = new Map(),
+        i = new Map();
+      for (var l of e) {
+        var d,
+          m,
+          p = c(l),
+          _ =
+            (d = (m = a.get(l)) != null ? m : p != null ? a.get(p) : null) !=
             null
-              ? l
-              : i;
-        (r.set(i, p), m != null && r.set(m, p));
-        var _ = u(n, i),
-          f = a.get(p);
-        (f == null || (f.stage == null && _ != null)) &&
-          a.set(p, { jid: i, stage: _ });
+              ? d
+              : l;
+        (a.set(l, _), p != null && a.set(p, _));
+        var f = u(r, l),
+          g = i.get(_);
+        (g == null || (g.stage == null && f != null)) &&
+          i.set(_, { jid: l, stage: f });
       }
-      var g = new Map(
+      var h = new Map(
         o("WAWebLeadStage").ALL_LEAD_STAGES.map(function (e) {
           return [e, []];
         }),
       );
-      for (var h of a.values()) {
-        var y,
-          C = h.jid,
-          b = h.stage;
-        (y = g.get(o("WAWebLeadStage").getLeadStageForGrouping(b))) == null ||
-          y.push(C);
+      for (var y of i.values()) {
+        var C,
+          b = y.jid,
+          v = y.stage;
+        (C = h.get(o("WAWebLeadStage").getLeadStageForGrouping(v))) == null ||
+          C.push(b);
       }
-      return g;
+      return h;
     }
-    async function s() {
-      var e = new Map();
-      for (var t of await o(
+    async function s(e) {
+      var t = new Map();
+      for (var n of await o(
         "WAWebDBLabelSublistDatabaseApi",
-      ).getAllLabelSublist())
+      ).getAllLabelSublist(e))
         if (
-          t.predefinedId === o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID
+          n.predefinedId === o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID
         ) {
-          var n = o("WAWebLeadStage").getLeadStageFromNumber(t.subListId);
-          n != null && e.set(t.chatJid, n);
+          var r = o("WAWebLeadStage").getLeadStageFromNumber(n.subListId);
+          r != null && t.set(n.chatJid, r);
         }
-      return e;
+      return t;
     }
     function u(e, t) {
       var n,

@@ -1,33 +1,36 @@
 __d(
   "WAWebAiResponseUserJourneyMenuActionLoggerImpl",
   [
+    "WALogger",
     "WAWebAiResponseUserJourneyFrontendLogger",
     "WAWebReactionsBEUtils",
     "WAWebWamEnumAiResponseActionTypes",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    async function e(e) {
+    var e;
+    async function s(e) {
       var t = e.action,
         n = e.response;
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
       ).aiResponseUserJourneyFrontendLogger.logAction({
-        actionType: p(t),
+        actionType: h(t),
         response: n,
       });
     }
-    async function s(e) {
+    async function u(e) {
       var t = e.action,
         n = e.responses;
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
       ).aiResponseUserJourneyFrontendLogger.logActions({
-        actionType: p(t),
+        actionType: h(t),
         responses: n,
       });
     }
-    async function u(e) {
+    async function c(e) {
       var t = e.destinationChatIds,
         n = e.responses;
       await o(
@@ -37,7 +40,7 @@ __d(
         responses: n,
       });
     }
-    async function c(e) {
+    async function d(e) {
       var t = e.responses;
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
@@ -47,23 +50,53 @@ __d(
         responses: t,
       });
     }
-    async function d(e) {
+    async function m(e) {
       var t = e.responses;
       await o(
         "WAWebAiResponseUserJourneyFrontendLogger",
       ).aiResponseUserJourneyFrontendLogger.logActions({
         actionType: o("WAWebWamEnumAiResponseActionTypes")
           .AI_RESPONSE_ACTION_TYPES.REPLY_SUCCESS,
-        responses: t,
+        responses: await Promise.all(t.map(f)),
       });
     }
-    async function m(t) {
-      var n = t.emoji,
-        r = t.response;
-      n !== o("WAWebReactionsBEUtils").REVOKED_REACTION_TEXT &&
-        (await e({ action: "react", response: r }));
+    async function p(e) {
+      var t = e.response;
+      await o(
+        "WAWebAiResponseUserJourneyFrontendLogger",
+      ).aiResponseUserJourneyFrontendLogger.logAction({
+        actionType: o("WAWebWamEnumAiResponseActionTypes")
+          .AI_RESPONSE_ACTION_TYPES.RESPONSE_VIEWED,
+        response: t,
+      });
     }
-    function p(e) {
+    async function _(e) {
+      var t = e.emoji,
+        n = e.response;
+      t !== o("WAWebReactionsBEUtils").REVOKED_REACTION_TEXT &&
+        (await s({ action: "react", response: n }));
+    }
+    async function f(e) {
+      var t = await o("WAWebAiResponseUserJourneyFrontendLogger")
+        .getMessageByKey(e.id)
+        .catch(g);
+      return t != null ? t : e;
+    }
+    function g(t) {
+      return (
+        o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[ai response user journey] failed to look up a quoted response",
+              ])),
+          )
+          .catching(r("getErrorSafe")(t))
+          .sendLogs("ai-response-reply-quote-lookup-failed"),
+        null
+      );
+    }
+    function h(e) {
       return e === "askMetaAi"
         ? o("WAWebWamEnumAiResponseActionTypes").AI_RESPONSE_ACTION_TYPES
             .TAP_ASK_META_AI
@@ -98,12 +131,13 @@ __d(
                             );
                           })();
     }
-    ((l.logAiResponseMenuAction = e),
-      (l.logAiResponseMenuActions = s),
-      (l.logAiResponseForwardSuccess = u),
-      (l.logAiResponseDeleteSuccess = c),
-      (l.logAiResponseReplySuccess = d),
-      (l.logAiResponseReaction = m));
+    ((l.logAiResponseMenuAction = s),
+      (l.logAiResponseMenuActions = u),
+      (l.logAiResponseForwardSuccess = c),
+      (l.logAiResponseDeleteSuccess = d),
+      (l.logAiResponseReplySuccess = m),
+      (l.logAiResponseViewed = p),
+      (l.logAiResponseReaction = _));
   },
   98,
 );

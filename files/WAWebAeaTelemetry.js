@@ -78,13 +78,14 @@ __d(
         );
       }
     }
-    function f() {
+    function f(e) {
       T({
         aeaEventType: o("WAWebWamEnumAeaEventType").AEA_EVENT_TYPE
           .STATE_ACCEPT_IMPLICIT_DOWNGRADE,
-        attestationAccountType: D(
+        currentAttestationAccountType: D(
           o("WAWebAeaAccountState").AeaAccountState.E2EE,
         ),
+        attestationAccountType: D(e),
       });
     }
     function g(e, t) {
@@ -104,7 +105,7 @@ __d(
         attestationAccountType: D(t),
       });
     }
-    function y(e, t, n, r) {
+    function y(e, t, n, r, a) {
       T({
         aeaEventType:
           e === o("WAWebAeaAccountState").AeaAccountState.E2EE
@@ -112,13 +113,15 @@ __d(
             : o("WAWebWamEnumAeaEventType").AEA_EVENT_TYPE
                 .AUTOMATIC_NON_E2EE_UPDATE,
         attestationAccountType: D(t),
+        currentAttestationAccountType: D(a),
         currentChatEncryptionState: x(r, n),
       });
     }
-    function C(e, t, n) {
+    function C(e, t, n, r) {
       T({
         aeaEventType: o("WAWebWamEnumAeaEventType").AEA_EVENT_TYPE.SEND_REJECT,
         attestationAccountType: D(e),
+        currentAttestationAccountType: D(r),
         currentChatEncryptionState: x(n, t),
       });
     }

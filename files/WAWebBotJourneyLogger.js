@@ -358,13 +358,15 @@ __d(
       })(),
       p = new m();
     function _(e, t, n) {
+      var r = o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(n);
       return o("WAWebBotUtils").isMetaAiBot(e)
         ? {
-            aiSessionId: o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(n),
+            aiSessionId: r,
             botPersonaId: null,
             uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT,
           }
         : {
+            aiSessionId: r,
             botPersonaId: o("WAWebBotUtils").isHatchBot(e)
               ? o("WAWebBotUtils").HATCH_BOT_FBID_WID.user
               : t != null

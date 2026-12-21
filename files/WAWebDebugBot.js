@@ -167,18 +167,16 @@ __d(
         ));
     }
     var T = function () {
-      (r("vulture")("_vqa3QjOI20RiFgGGAV7zojeAtc="),
-        o("WAWebBizBot1pLearnMore.react").openBizBot1pLearnMoreDialog());
+      o("WAWebBizBot1pLearnMore.react").openBizBot1pLearnMoreDialog();
     };
     ((T.doc = "Opens the biz bot 1p learn more modal"),
       (T.paramsToExecute = []));
     var D = function () {
-      (r("vulture")("-Z7fu7y91QnAeOW0tco28LMD7oc="),
-        o("WAWebModalManager").ModalManager.open(
-          y.jsx(r("WAWebBizBotTos.react"), {
-            chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Debug,
-          }),
-        ));
+      o("WAWebModalManager").ModalManager.open(
+        y.jsx(r("WAWebBizBotTos.react"), {
+          chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Debug,
+        }),
+      );
     };
     ((D.doc = "Opens the biz bot consumer consent"), (D.paramsToExecute = []));
     var x = function () {

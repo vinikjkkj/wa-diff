@@ -644,7 +644,7 @@ __d(
           o("WAWebAeaAccountState").AeaAccountState.NOT_SET,
         );
         G(t, u);
-        var c = he(e, n, u, a, r);
+        var c = he(e, n, u, a, r, s);
         return (
           await ye(e, c, n.accountState, r),
           o("WALogger").LOG(
@@ -729,7 +729,7 @@ __d(
         return (
           f === o("WAWebAeaSendRules").AeaSendDecision.REJECT &&
             m !== o("WAWebAeaRefresh").AeaRefreshResult.BACKED_OFF &&
-            o("WAWebAeaTelemetry").reportAeaSendReject(p.accountState, _, r),
+            o("WAWebAeaTelemetry").reportAeaSendReject(p.accountState, _, r, s),
           o("WALogger").LOG(
             R ||
               (R = babelHelpers.taggedTemplateLiteralLoose([
@@ -750,7 +750,7 @@ __d(
         r !== o("WAWebAeaAccountCategory").AeaAccountCategory.BOT &&
         oe(e, p, r, l),
         G(t, f));
-      var h = he(e, p, f, _, r);
+      var h = he(e, p, f, _, r, s);
       return (
         await ye(e, h, p.accountState, r),
         o("WALogger").LOG(
@@ -990,8 +990,8 @@ __d(
         ? o("WAWebAeaSendRules").decideAeaBotSend(n)
         : o("WAWebAeaSendRules").decideAeaUserSend(t, n, r);
     }
-    function he(e, t, n, r, a) {
-      var i = t.accountState;
+    function he(e, t, n, r, a, i) {
+      var l = t.accountState;
       e: {
         if (n === o("WAWebAeaSendRules").AeaSendDecision.MATCH) return x.MATCH;
         if (n === o("WAWebAeaSendRules").AeaSendDecision.AUTO_UPGRADE) {
@@ -1004,9 +1004,10 @@ __d(
           return (
             o("WAWebAeaTelemetry").reportAeaAutomaticUpdate(
               o("WAWebAeaAccountState").AeaAccountState.E2EE,
-              i,
+              l,
               r,
               a,
+              i,
             ),
             Ce(e),
             x.AUTO_UPGRADE
@@ -1015,7 +1016,7 @@ __d(
         }
         if (n === o("WAWebAeaSendRules").AeaSendDecision.AUTO_DOWNGRADE) {
           return (
-            o("WAWebAeaTelemetry").reportAeaAutomaticUpdate(i, i, r, a),
+            o("WAWebAeaTelemetry").reportAeaAutomaticUpdate(l, l, r, a, i),
             Ce(e),
             x.AUTO_DOWNGRADE
           );
@@ -1023,7 +1024,7 @@ __d(
         }
         if (n === o("WAWebAeaSendRules").AeaSendDecision.REJECT) {
           return (
-            o("WAWebAeaTelemetry").reportAeaSendReject(i, r, a),
+            o("WAWebAeaTelemetry").reportAeaSendReject(l, r, a, i),
             Ce(e),
             x.REJECT
           );

@@ -16,13 +16,8 @@ __d(
         ? o("WAWebLogoutReasonConstants").LOGOUT_REASON_CODE.CLIENT_FATAL
         : e === o("WAWebLogoutReasonConstants").LogoutReason.SyncdFailure ||
             e ===
-              o("WAWebLogoutReasonConstants").LogoutReason
-                .SyncdErrorDuringBootstrap ||
-            e ===
               o("WAWebLogoutReasonConstants").LogoutReason.AccountSyncError ||
-            e === o("WAWebLogoutReasonConstants").LogoutReason.SyncdTimeout ||
-            e ===
-              o("WAWebLogoutReasonConstants").LogoutReason.CriticalSyncTimeout
+            e === o("WAWebLogoutReasonConstants").LogoutReason.SyncdTimeout
           ? o("WAWebLogoutReasonConstants").LOGOUT_REASON_CODE.SYNC_FAIL
           : e ===
               o("WAWebLogoutReasonConstants").LogoutReason.HistorySyncTimeout
@@ -44,11 +39,6 @@ __d(
                         .InvalidAdvStatus ||
                     e ===
                       o("WAWebLogoutReasonConstants").LogoutReason
-                        .AccountSyncTimeout ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason.MDOptOut ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
                         .UnknownCompanion ||
                     e ===
                       o("WAWebLogoutReasonConstants").LogoutReason
@@ -65,33 +55,6 @@ __d(
                     e ===
                       o("WAWebLogoutReasonConstants").LogoutReason
                         .MissingScreenLockSalt ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationSplitThreadMismatch ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationNoLidAvailable ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationPrimaryMappingsObsolete ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationPeerMappingsNotReceived ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationPeerMappingsMalformed ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationFailedToParseMapping ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationCompanionIncompatibleKillswitch ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidMigrationOneOnOneThreadMigrationInternalError ||
-                    e ===
-                      o("WAWebLogoutReasonConstants").LogoutReason
-                        .LidBlocklistPnWhenMigrated ||
                     e ===
                       o("WAWebLogoutReasonConstants").LogoutReason
                         .LidMigrationUnmigratedPrimary ||

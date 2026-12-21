@@ -55,6 +55,7 @@ __d(
     "WAWebSchemaGroupMemberChanges",
     "WAWebSchemaGroupMembershipFormMemberAnswers",
     "WAWebSchemaGroupMembershipFormRequest",
+    "WAWebSchemaGroupMetaConfig",
     "WAWebSchemaGroupMetadata",
     "WAWebSchemaGroupRootKey",
     "WAWebSchemaGroupRootKeyState",
@@ -275,6 +276,7 @@ __d(
         o("WAWebSchemaNewsletterAdminProfile").addTable(),
         o("WAWebSchemaGroupRootKey").addTable(),
         o("WAWebSchemaGroupRootKeyState").addTable(),
+        o("WAWebSchemaGroupMetaConfig").addTable(),
         o("WAWebModelStorageUtils")
           .getStorage()
           .initialize()

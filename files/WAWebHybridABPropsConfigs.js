@@ -696,7 +696,15 @@ __d(
         !1,
       ],
       win_hybrid_background_message_sync: [37827, "bool", !1, !0],
+      win_hybrid_background_run_extendable_buffer_seconds: [
+        47843,
+        "int",
+        30,
+        30,
+      ],
+      win_hybrid_background_run_linger_seconds: [47844, "int", 120, 120],
       win_hybrid_background_run_records_enabled: [40473, "bool", !0, !0],
+      win_hybrid_background_run_v5_mode: [47845, "int", 0, 0],
       win_hybrid_bg_task_class_mta_registration_enabled: [
         43226,
         "bool",

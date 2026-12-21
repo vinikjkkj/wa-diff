@@ -4,27 +4,27 @@ __d(
     "WALogger",
     "WAWebAeaAccountState",
     "WAWebAeaAccountStateStore",
+    "WAWebAeaAdvCacheGrowth",
     "WAWebAeaRollout",
+    "WAWebAeaStallActivity",
     "WAWebAeaTelemetry",
     "WAWebAeaThreadStateStore",
     "WAWebApiDeviceList",
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebLidMigrationUtils",
     "WAWebODS",
-    "WAWebUserPrefsMeUser",
     "getErrorSafe",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d;
-    function m(e) {
+    var e, s, u, c;
+    function d(e) {
       return e.deletedChangedToHost === !0
         ? o("WAWebAeaAccountState").AeaAccountState.HYBRID_E2EE
         : e.deleted
           ? null
           : o("WAWebAeaAccountState").aeaAccountStateFromAdv(e.advAccountType);
     }
-    async function p(e) {
+    async function m(e) {
       if (e.isBot()) return null;
       var t = o("WAWebLidMigrationUtils").toUserLidOrThrow(e),
         n = o("WAWebLidMigrationUtils").toPn(t),
@@ -34,7 +34,7 @@ __d(
           }),
         ),
         a = r.map(function (e) {
-          return e == null ? null : m(e);
+          return e == null ? null : d(e);
         });
       return a.includes(o("WAWebAeaAccountState").AeaAccountState.NON_E2EE)
         ? o("WAWebAeaAccountState").AeaAccountState.NON_E2EE
@@ -46,14 +46,20 @@ __d(
             ? o("WAWebAeaAccountState").AeaAccountState.E2EE
             : null;
     }
-    async function _(e, t) {
+    async function p(e, t) {
       var n = self.performance.now(),
-        r = o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd(),
-        a = await f(e),
-        i = self.performance.now() - n;
-      (R(e.length, t, r, a), L(C, v, i));
+        r = o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd();
+      o("WAWebAeaStallActivity").markAeaStallActivity("adv");
+      var a;
+      try {
+        a = await _(e);
+      } finally {
+        o("WAWebAeaStallActivity").markAeaStallActivity("adv");
+      }
+      var i = self.performance.now() - n;
+      (S(e.length, t, r, a), R(y, b, i));
     }
-    async function f(t) {
+    async function _(t) {
       var n = t.map(function (e) {
           var t = e.advAccountType,
             n = e.user;
@@ -64,7 +70,7 @@ __d(
         }),
         a = null;
       try {
-        a = await T(n);
+        a = await E(n, o("WAWebAeaAdvCacheGrowth").startAeaAdvCacheGrowth());
       } catch (t) {
         o("WALogger")
           .WARN(
@@ -79,7 +85,7 @@ __d(
       if (!o("WAWebAeaRollout").isAeaMonitoringEnabled()) return a;
       try {
         await Promise.all(
-          D(n).map(function (e) {
+          k(n).map(function (e) {
             var t = e.advState,
               n = e.user;
             return o(
@@ -100,7 +106,7 @@ __d(
       }
       return a;
     }
-    var g = [
+    var f = [
         function () {
           return r("WAWebODS").incr("web.aea.adv_observe.batch.1");
         },
@@ -117,7 +123,7 @@ __d(
           return r("WAWebODS").incr("web.aea.adv_observe.batch.gt100");
         },
       ],
-      h = [
+      g = [
         function () {
           return r("WAWebODS").incr("web.aea.adv_observe.read_ms.lt10.online");
         },
@@ -140,7 +146,7 @@ __d(
           );
         },
       ],
-      y = [
+      h = [
         function () {
           return r("WAWebODS").incr("web.aea.adv_observe.read_ms.lt10.offline");
         },
@@ -165,7 +171,7 @@ __d(
           );
         },
       ],
-      C = [
+      y = [
         function () {
           return r("WAWebODS").incr("web.aea.adv_observe.total_ms.lt10");
         },
@@ -182,18 +188,18 @@ __d(
           return r("WAWebODS").incr("web.aea.adv_observe.total_ms.ge1000");
         },
       ],
-      b = [2, 6, 21, 101],
-      v = [10, 50, 200, 1e3],
-      S = 50;
-    function R(e, t, n, o) {
+      C = [2, 6, 21, 101],
+      b = [10, 50, 200, 1e3],
+      v = 50;
+    function S(e, t, n, o) {
       if (
         (n
           ? r("WAWebODS").incr("web.aea.adv_observe.call.online")
           : r("WAWebODS").incr("web.aea.adv_observe.call.offline"),
-        o != null && L(n ? h : y, v, o),
+        o != null && R(n ? g : h, b, o),
         e !== 0)
       ) {
-        L(g, b, e);
+        R(f, C, e);
         var a = t === !1;
         (a && r("WAWebODS").incr("web.aea.adv_observe.unchanged_only"),
           !n &&
@@ -205,112 +211,71 @@ __d(
                 "web.aea.adv_observe.unchanged_nonempty_before_end",
               ),
               o != null &&
-                o >= S &&
+                o >= v &&
                 r("WAWebODS").incr(
                   "web.aea.adv_observe.unchanged_nonempty_before_end_read_ge50ms",
                 ))));
       }
     }
-    function L(e, t, n) {
+    function R(e, t, n) {
       var r = t.findIndex(function (e) {
         return n < e;
       });
       e[r === -1 ? t.length : r]();
     }
-    var E = null;
-    function k() {
-      try {
-        var e,
-          t,
-          n =
-            (e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
-              ? void 0
-              : e.toString();
-        if (n == null) {
-          E = null;
-          return;
-        }
-        ((t = E) == null ? void 0 : t.account) !== n &&
-          (E = { account: n, isSkipped: r("gkx")("17286") });
-      } catch (e) {
-        ((E = null),
-          o("WALogger")
-            .WARN(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
-                  "[aea] failed to enroll in the ADV conflict reread trial",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("aea-adv-reread-trial-enroll-fail"));
-      }
+    async function L(e) {
+      await E([{ user: e, advState: await m(e) }]);
     }
-    async function I(e) {
-      var t;
-      r("WAWebODS").incr("web.aea.trial.adv_reread_would_run");
-      var n = E;
-      if (
-        n == null ||
-        n.account !==
-          ((t = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
-            ? void 0
-            : t.toString())
-      )
-        r("WAWebODS").incr("web.aea.trial.adv_reread_before_enrollment");
-      else if (n.isSkipped) {
-        r("WAWebODS").incr("web.aea.trial.adv_reread_skipped");
-        return;
-      }
-      await T([{ user: e, advState: await p(e) }]);
-    }
-    async function T(e) {
+    async function E(e, t) {
       if (e.length === 0) return null;
-      var t = self.performance.now(),
-        n = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(
+      var n = self.performance.now(),
+        r = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(
           e.map(function (e) {
             var t = e.user;
             return t;
           }),
+          t,
         ),
-        r = self.performance.now() - t,
-        a = 0;
+        a = self.performance.now() - n;
+      o("WAWebAeaAdvCacheGrowth").countAeaAdvCacheGrowth(t);
+      var i = 0;
       return (
         e.forEach(function (e, t) {
-          var r = e.advState,
-            i = e.user,
-            l = n[t].accountState;
-          r == null ||
+          var n = e.advState,
+            a = e.user,
+            l = r[t].accountState;
+          n == null ||
             l === o("WAWebAeaAccountState").AeaAccountState.NOT_SET ||
-            l === r ||
-            (a++,
+            l === n ||
+            (i++,
             o("WALogger").LOG(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] ADV conflict account=",
                   " attested_state=",
                   " adv_state=",
                   "",
                 ])),
-              i.toLogString(),
+              a.toLogString(),
               l,
-              r,
+              n,
             ),
-            o("WAWebAeaTelemetry").reportAeaAdvConflict(r, l));
+            o("WAWebAeaTelemetry").reportAeaAdvConflict(n, l));
         }),
         o("WALogger").LOG(
-          d ||
-            (d = babelHelpers.taggedTemplateLiteralLoose([
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] ADV comparison observations=",
               " conflicts=",
               "",
             ])),
           String(e.length),
-          String(a),
+          String(i),
         ),
-        r
+        a
       );
     }
-    function D(e) {
+    function k(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
@@ -320,7 +285,7 @@ __d(
             var a = o("WAWebLidMigrationUtils").toUserLid(r);
             if (a != null) {
               var i = t.get(a.toString());
-              (i == null || x(n) > x(i.advState)) &&
+              (i == null || I(n) > I(i.advState)) &&
                 t.set(a.toString(), { user: a, advState: n });
             }
           }
@@ -328,18 +293,17 @@ __d(
         Array.from(t.values())
       );
     }
-    function x(e) {
+    function I(e) {
       return e === o("WAWebAeaAccountState").AeaAccountState.NON_E2EE
         ? 2
         : e === o("WAWebAeaAccountState").AeaAccountState.HYBRID_E2EE
           ? 1
           : 0;
     }
-    ((l.aeaStateFromDeviceListRow = m),
-      (l.readAeaAdvState = p),
-      (l.observeAeaAdvStates = _),
-      (l.enrollAeaAdvConflictRereadTrial = k),
-      (l.reportAeaAdvConflictForAccount = I));
+    ((l.aeaStateFromDeviceListRow = d),
+      (l.readAeaAdvState = m),
+      (l.observeAeaAdvStates = p),
+      (l.reportAeaAdvConflictForAccount = L));
   },
   98,
 );

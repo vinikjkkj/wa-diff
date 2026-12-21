@@ -34,7 +34,7 @@ __d(
       var t = o("WAWebLidMigrationUtils").toUserLidOrThrow(e),
         n = await o("WAWebSchemaChat")
           .getChatTable()
-          .equals(["accountLid"], t.toString()),
+          .equals(["accountLid"], t.toString(), { shouldDecrypt: !1 }),
         r = n[0],
         a =
           (r == null ? void 0 : r.aeaThreadState) == null
@@ -50,20 +50,18 @@ __d(
         l = r.aeaCooldownStartedAtMs,
         s = l == null ? 0 : l + o("WATimeUtils").DAY_MILLISECONDS - Date.now();
       return (
-        s > 0 && (await y(t, r, a)) && (i = s),
+        s > 0 && (await y(t, r.aeaCooldownIdentityKey, a)) && (i = s),
         { state: a, cooldownRemainingMs: i }
       );
     }
     async function y(e, t, n) {
-      var r,
-        a = await F(e),
-        i = a.accountState,
-        l = a.identityKey;
-      return (l != null ? l : null) !==
-        ((r = t.aeaCooldownIdentityKey) != null ? r : null)
+      var r = await F(e),
+        a = r.accountState,
+        i = r.identityKey;
+      return (i != null ? i : null) !== (t != null ? t : null)
         ? !1
-        : i === o("WAWebAeaAccountState").AeaAccountState.NOT_SET ||
-            o("WAWebAeaAccountState").isAeaNonE2eeAccountState(i) ===
+        : a === o("WAWebAeaAccountState").AeaAccountState.NOT_SET ||
+            o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) ===
               o("WAWebAeaAccountState").isAeaNonE2eeAccountState(n);
     }
     async function C(e) {

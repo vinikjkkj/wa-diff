@@ -19,19 +19,19 @@ __d(
         "WAWebAiResponseUserJourneyMenuActionLoggerImpl",
       ).__setRef("WAWebAiResponseUserJourneyMenuActionLogger");
     function m(e, t) {
-      (C(e, [t]),
-        L([t], function (n) {
+      (b(e, [t]),
+        E([t], function (n) {
           return n.logAiResponseMenuAction({ action: e, response: t });
         }));
     }
     function p(e, t) {
-      (C(e, t),
-        L(t, function (t, n) {
+      (b(e, t),
+        E(t, function (t, n) {
           return t.logAiResponseMenuActions({ action: e, responses: n });
         }));
     }
     function _(e) {
-      L([e], function (e, t) {
+      E([e], function (e, t) {
         return e.logAiResponseReplySuccess({ responses: t });
       });
     }
@@ -40,7 +40,7 @@ __d(
         var o = t.id.remote.equals(n);
         e.then(function (e) {
           e && o && _(t);
-        }, r("WAWebNoop")).catch(E);
+        }, r("WAWebNoop")).catch(k);
       }
     }
     function g(e) {
@@ -50,29 +50,35 @@ __d(
         var o = r.id.toString(),
           a = s.get(o);
         (s.delete(o),
-          !(a == null || S(a, t)) &&
+          !(a == null || R(a, t)) &&
             (a.deleted.push(r),
             a.remainingKeys.delete(o),
             a.remainingKeys.size === 0 && n.add(a)));
       }
-      n.forEach(R);
+      n.forEach(L);
     }
     function h(e, t) {
       t.length !== 0 &&
-        L(e, function (e, n) {
+        E(e, function (e, n) {
           return e.logAiResponseForwardSuccess({
             destinationChatIds: t,
             responses: n,
           });
         });
     }
-    function y(e, t) {
-      e !== o("WAWebSendReactionsTrayConstants").MORE_REACTIONS &&
-        L([t], function (n) {
-          return n.logAiResponseReaction({ emoji: e, response: t });
+    function y(e) {
+      o("WAWebMsgGetters").getIsHatchBotResponse(e) ||
+        E([e], function (t) {
+          return t.logAiResponseViewed({ response: e });
         });
     }
     function C(e, t) {
+      e !== o("WAWebSendReactionsTrayConstants").MORE_REACTIONS &&
+        E([t], function (n) {
+          return n.logAiResponseReaction({ emoji: e, response: t });
+        });
+    }
+    function b(e, t) {
       if (e === "delete") {
         var n = Array.from(
           new Set(
@@ -89,33 +95,33 @@ __d(
             remainingKeys: new Set(n),
             tappedAt: Date.now(),
           };
-          for (var a of n) (v(a), s.size >= u && b(), s.set(a, r));
+          for (var a of n) (S(a), s.size >= u && v(), s.set(a, r));
         }
       }
     }
-    function b() {
+    function v() {
       var e = s.keys().next().value;
-      e != null && v(e);
+      e != null && S(e);
     }
-    function v(e) {
+    function S(e) {
       var t = s.get(e);
       (s.delete(e),
         t != null &&
           (t.remainingKeys.delete(e),
           t.remainingKeys.size === 0 &&
             t.deleted.length > 0 &&
-            !S(t, Date.now()) &&
-            R(t)));
+            !R(t, Date.now()) &&
+            L(t)));
     }
-    function S(e, t) {
+    function R(e, t) {
       return t - e.tappedAt > c;
     }
-    function R(e) {
-      L(e.deleted, function (e, t) {
+    function L(e) {
+      E(e.deleted, function (e, t) {
         return e.logAiResponseDeleteSuccess({ responses: t });
       });
     }
-    function L(e, t) {
+    function E(e, t) {
       if (!o("WAWebBotBaseGating").isAiResponseLoggingKilled()) {
         var n = e.filter(o("WAWebMsgGetters").getIsMetaBotResponse);
         n.length !== 0 &&
@@ -124,10 +130,10 @@ __d(
             .then(function (e) {
               return t(e, n);
             })
-            .catch(E);
+            .catch(k);
       }
     }
-    function E(t) {
+    function k(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -144,7 +150,8 @@ __d(
       (l.logAiResponseReplySuccessAfterSend = f),
       (l.logAiResponseDeleteSuccess = g),
       (l.logAiResponseForwardSuccess = h),
-      (l.logAiResponseReactionTap = y));
+      (l.logAiResponseViewed = y),
+      (l.logAiResponseReactionTap = C));
   },
   98,
 );

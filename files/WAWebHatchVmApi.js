@@ -414,14 +414,22 @@ __d(
             },
           );
         }),
-        (r.connectorScopeLink = function (t, n) {
+        (r.connectorScopeLink = function (t, n, r) {
           var e = o(
             "WAWebHatchOAuthCallbackClient",
           ).getHatchOAuthCallbackClient();
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_SCOPE_LINK(t, n),
-            { body: v(e == null ? {} : { callback_client: e }) },
+            {
+              body: v(
+                babelHelpers.extends(
+                  {},
+                  e == null ? {} : { callback_client: e },
+                  b(r),
+                ),
+              ),
+            },
           );
         }),
         (r.connectorConnectInfo = function (t, n, r) {
@@ -645,12 +653,13 @@ __d(
             n,
           );
         }),
-        (r.connectorAccountsLink = function (t) {
+        (r.connectorAccountsLink = function (t, n) {
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_ACCOUNTS_LINK(
               t,
               o("WAWebHatchOAuthCallbackClient").getHatchOAuthCallbackClient(),
+              n,
             ),
             { body: v({}) },
           );

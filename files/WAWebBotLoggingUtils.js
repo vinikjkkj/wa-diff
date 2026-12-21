@@ -156,36 +156,33 @@ __d(
                           o("WAWebChatEntryPoint").ChatEntryPoint.AskMetaAIGroup
                         ? o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint
                             .ASK_META_AI_CONTEXT_MENU_GROUP
-                        : e ===
-                            o("WAWebChatEntryPoint").ChatEntryPoint
-                              .DirectMessage
+                        : e === o("WAWebChatEntryPoint").ChatEntryPoint.Mention
                           ? o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint
-                              .FAVICON
+                              .INVOKE_META_AI_1ON1
                           : e ===
-                              o("WAWebChatEntryPoint").ChatEntryPoint.Mention
+                                o("WAWebChatEntryPoint").ChatEntryPoint
+                                  .ContactInfo ||
+                              e ===
+                                o("WAWebChatEntryPoint").ChatEntryPoint
+                                  .DirectMessage
                             ? o("WAWebProtobufsAICommon.pb")
-                                .BotMetricsEntryPoint.INVOKE_META_AI_1ON1
+                                .BotMetricsEntryPoint.PROFILE_MESSAGE_BUTTON
                             : e ===
                                 o("WAWebChatEntryPoint").ChatEntryPoint
-                                  .ContactInfo
+                                  .PrivateReply
                               ? o("WAWebProtobufsAICommon.pb")
-                                  .BotMetricsEntryPoint.PROFILE_MESSAGE_BUTTON
+                                  .BotMetricsEntryPoint.INVOKE_META_AI_GROUP
                               : e ===
                                   o("WAWebChatEntryPoint").ChatEntryPoint
-                                    .PrivateReply
+                                    .Deeplink
                                 ? o("WAWebProtobufsAICommon.pb")
-                                    .BotMetricsEntryPoint.INVOKE_META_AI_GROUP
+                                    .BotMetricsEntryPoint.DEEPLINK
                                 : e ===
                                     o("WAWebChatEntryPoint").ChatEntryPoint
-                                      .Deeplink
+                                      .Notification
                                   ? o("WAWebProtobufsAICommon.pb")
-                                      .BotMetricsEntryPoint.DEEPLINK
-                                  : e ===
-                                      o("WAWebChatEntryPoint").ChatEntryPoint
-                                        .Notification
-                                    ? o("WAWebProtobufsAICommon.pb")
-                                        .BotMetricsEntryPoint.NOTIFICATION
-                                    : void 0;
+                                      .BotMetricsEntryPoint.NOTIFICATION
+                                  : void 0;
     }
     function f(e) {
       return e === o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint.FAVICON
@@ -358,11 +355,12 @@ __d(
             .ASK_META_AI_CONTEXT_MENU;
         if (e === o("WAWebChatEntryPoint").ChatEntryPoint.Mention)
           return o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE.INVOKE;
-        if (e === o("WAWebChatEntryPoint").ChatEntryPoint.ContactInfo)
+        if (
+          e === o("WAWebChatEntryPoint").ChatEntryPoint.ContactInfo ||
+          e === o("WAWebChatEntryPoint").ChatEntryPoint.DirectMessage
+        )
           return o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE
             .CHAT_INFO_PAGE;
-        if (e === o("WAWebChatEntryPoint").ChatEntryPoint.DirectMessage)
-          return o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE.FAB;
         if (e === o("WAWebChatEntryPoint").ChatEntryPoint.PrivateReply)
           return o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE
             .INVOKE_META_AI_GROUP;

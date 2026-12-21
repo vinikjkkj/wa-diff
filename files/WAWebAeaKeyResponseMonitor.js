@@ -12,6 +12,7 @@ __d(
     "WAWebAeaKeyResponseRules",
     "WAWebAeaRollout",
     "WAWebAeaSignalSaveOds",
+    "WAWebAeaStallActivity",
     "WAWebAeaTelemetry",
     "WAWebAeaThreadStateStore",
     "WAWebLidMigrationUtils",
@@ -28,61 +29,66 @@ __d(
         !o("WAWebAeaRollout").isAeaMonitoringEnabled()
       )
         return null;
-      o("WAWebAeaAccountCategory").logAeaGatesOnce();
-      var n = o("WAWebWidFactory").asUserWidOrThrow(t.wid),
-        r = await o("WAWebAeaAccountCategory").readAeaAccountGates(n),
-        a = r.isEnforcementEnabled,
-        i = r.isReceiveEnabled;
-      if (!i) return null;
-      var l = o("WAWebAeaAccountStateStore").toAeaIdentityKey(t.identity),
-        s = await o(
-          "WAWebAeaIdentityChangeBaseline",
-        ).readAeaStoredAccountAfterIdentityChange(n),
-        u = s.baseline,
-        c = s.stored,
-        d = o("WAWebAeaKeyResponseRules").evaluateAeaKeyResponse(
+      o("WAWebAeaStallActivity").markAeaStallActivity("keyResponse");
+      try {
+        o("WAWebAeaAccountCategory").logAeaGatesOnce();
+        var n = o("WAWebWidFactory").asUserWidOrThrow(t.wid),
+          r = await o("WAWebAeaAccountCategory").readAeaAccountGates(n),
+          a = r.isEnforcementEnabled,
+          i = r.isReceiveEnabled;
+        if (!i) return null;
+        var l = o("WAWebAeaAccountStateStore").toAeaIdentityKey(t.identity),
+          s = await o(
+            "WAWebAeaIdentityChangeBaseline",
+          ).readAeaStoredAccountAfterIdentityChange(n),
+          u = s.baseline,
+          c = s.stored,
+          d = o("WAWebAeaKeyResponseRules").evaluateAeaKeyResponse(
+            {
+              incomingIdentityKey: l,
+              incomingIdentityKeyBytes: t.identity,
+              evidence: t.aeaEvidence,
+            },
+            u != null ? u : c,
+          );
+        return (
+          o("WALogger").LOG(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[aea] key response evaluated account=",
+                " evidence=",
+                " stored_state=",
+                " identity_change_baseline=",
+                " key_changed=",
+                " verification=",
+                " decision=",
+                "",
+              ])),
+            n.toLogString(),
+            D(t.aeaEvidence),
+            (u != null ? u : c).accountState,
+            String(u != null),
+            String(d.keyChanged),
+            x(d),
+            $(d),
+          ),
+          o("WAWebAeaTelemetry").reportAeaKeyResponseEvaluation(d),
+          o("WAWebAeaTelemetry").reportAeaKeyResponseTransitionRejected(
+            d,
+            (u != null ? u : c).accountState,
+          ),
           {
-            incomingIdentityKey: l,
-            incomingIdentityKeyBytes: t.identity,
-            evidence: t.aeaEvidence,
-          },
-          u != null ? u : c,
+            user: n,
+            identityKey: l,
+            stored: c,
+            evaluation: d,
+            isEnforced: a,
+            baseline: u,
+          }
         );
-      return (
-        o("WALogger").LOG(
-          e ||
-            (e = babelHelpers.taggedTemplateLiteralLoose([
-              "[aea] key response evaluated account=",
-              " evidence=",
-              " stored_state=",
-              " identity_change_baseline=",
-              " key_changed=",
-              " verification=",
-              " decision=",
-              "",
-            ])),
-          n.toLogString(),
-          D(t.aeaEvidence),
-          (u != null ? u : c).accountState,
-          String(u != null),
-          String(d.keyChanged),
-          x(d),
-          $(d),
-        ),
-        o("WAWebAeaTelemetry").reportAeaKeyResponseEvaluation(d),
-        o("WAWebAeaTelemetry").reportAeaKeyResponseTransitionRejected(
-          d,
-          (u != null ? u : c).accountState,
-        ),
-        {
-          user: n,
-          identityKey: l,
-          stored: c,
-          evaluation: d,
-          isEnforced: a,
-          baseline: u,
-        }
-      );
+      } finally {
+        o("WAWebAeaStallActivity").markAeaStallActivity("keyResponse");
+      }
     }
     function y(e, t) {
       return (
@@ -217,7 +223,7 @@ __d(
         }
         (n.reason ===
           o("WAWebAeaKeyResponseRules").AeaStoreReason.IMPLICIT_DOWNGRADE &&
-          o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
+          o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(n.accountState),
           (n.reason ===
             o("WAWebAeaKeyResponseRules").AeaStoreReason.IMPLICIT_DOWNGRADE ||
             n.reason ===

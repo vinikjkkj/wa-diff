@@ -55,26 +55,27 @@ __d(
       g,
       h,
       y,
-      C = new WeakMap();
-    function b(e, t) {
+      C,
+      b = new WeakMap();
+    function v(e, t) {
       e.getUploadPromises().forEach(function (e) {
         if (e != null) {
-          var n = C.get(e);
-          n != null && (C.delete(e), n(t));
+          var n = b.get(e);
+          n != null && (b.delete(e), n(t));
         }
       });
     }
-    var v = {
+    var S = {
       SUCCESS: "success",
       CANCELLATION: "cancellation",
       ERROR: "error",
       TIMEOUT: "timeout",
     };
-    function S(e, t) {
-      var n = R(e);
-      return n != null && n === R(t);
+    function R(e, t) {
+      var n = L(e);
+      return n != null && n === L(t);
     }
-    function R(t) {
+    function L(t) {
       try {
         return o("WAWebCryptoMediaTypeInfo").getMediaTypeInfo(t);
       } catch (n) {
@@ -94,17 +95,17 @@ __d(
         );
       }
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       var r = e.getUploadEntry(t);
       if (!(r instanceof o("WAWebMediaEntry").EncryptedMediaEntry)) return r;
-      var a = R(n);
-      if (a == null || R(r.type) === a) return r;
+      var a = L(n);
+      if (a == null || L(r.type) === a) return r;
       var i = e.getUploadEntryMatching(t, function (e) {
         return (
           e instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
-          E(e) &&
+          k(e) &&
           e.validateForDownloads() &&
-          R(e.type) === a
+          L(e.type) === a
         );
       });
       return i == null ||
@@ -114,7 +115,7 @@ __d(
         ? r
         : i;
     }
-    function E(e) {
+    function k(e) {
       return (
         e.directPath != null &&
         o("WATimeUtils").happenedWithin(
@@ -123,7 +124,7 @@ __d(
         )
       );
     }
-    async function k(e) {
+    async function I(e) {
       var t,
         n,
         a = e.blob,
@@ -135,130 +136,132 @@ __d(
         d = e.getCancelOrigin,
         m = e.getMessageKeyHash,
         p = e.isViewOnce,
-        _ = e.mediaKeyInfo,
-        f = e.mediaObject,
-        g = e.mediaType,
-        h = e.pairedMediaType,
-        y = e.plaintext,
-        C = e.signal,
-        b = e.uploadEntry,
-        v = e.uploadOrigin,
-        R = o("WAWebStartMediaUploadQpl").startMediaUploadQpl({
-          entryPoint: "MediaUpload",
-          mediaType: g,
-          byteLength: a.size,
-        });
+        _ = e.markUploadReached,
+        f = e.mediaKeyInfo,
+        g = e.mediaObject,
+        h = e.mediaType,
+        y = e.pairedMediaType,
+        C = e.plaintext,
+        b = e.signal,
+        v = e.uploadEntry,
+        S = e.uploadOrigin;
+      _();
+      var L = o("WAWebStartMediaUploadQpl").startMediaUploadQpl({
+        entryPoint: "MediaUpload",
+        mediaType: h,
+        byteLength: a.size,
+      });
       if (
-        (I(R, C, d),
-        b instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
-          b != null &&
-          b.canReuseMediaKey() &&
+        (T(L, b, d),
+        v instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
+          v != null &&
+          v.canReuseMediaKey() &&
           l &&
-          (S(b.type, g) ||
+          (R(v.type, h) ||
             !o("WAWebABProps").getABPropConfigValue(
               "wa_web_media_fast_forward_same_key_type_enabled",
             )))
       )
         return (
-          R.addAnnotations({
+          L.addAnnotations({
             string: { media_entry_dedupe_result: "fast-forward" },
           }),
           r("WAWebCreateMediaUploadMetrics")({
-            type: g,
-            uploadOrigin: v,
+            type: h,
+            uploadOrigin: S,
             fileOrigin: u,
             userUploadAttemptCount: 0,
             forwardedFromWeb: c,
             isViewOnce: p,
             getMessageKeyHash: m,
-            pairedMediaType: h,
-            uploadQpl: R,
+            pairedMediaType: y,
+            uploadQpl: L,
           }).handleCheckExistingSuccess(),
-          R.endSuccess(),
-          b
+          L.endSuccess(),
+          v
         );
-      var L;
+      var E;
       try {
-        L = await s;
+        E = await s;
       } catch (e) {
         throw (
-          R.endFailWithError(
+          L.endFailWithError(
             "early_upload_failed",
             e instanceof Error ? e.message : String(e),
           ),
           e
         );
       }
-      if (L != null)
+      if (E != null)
         return (
-          R.addPoint("early_upload_success"),
-          R.endSuccess(),
-          f.entries.addEntry({
-            deprecatedMms3Url: L.url,
-            mediaKey: L.mediaKey,
-            mediaKeyTimestamp: L.mediaKeyTimestamp,
-            encFilehash: L.encFilehash,
-            type: g,
-            sidecar: L.sidecar,
-            directPath: L.directPath,
-            firstFrameSidecar: L.firstFrameSidecar,
+          L.addPoint("early_upload_success"),
+          L.endSuccess(),
+          g.entries.addEntry({
+            deprecatedMms3Url: E.url,
+            mediaKey: E.mediaKey,
+            mediaKeyTimestamp: E.mediaKeyTimestamp,
+            encFilehash: E.encFilehash,
+            type: h,
+            sidecar: E.sidecar,
+            directPath: E.directPath,
+            firstFrameSidecar: E.firstFrameSidecar,
             debugHint: "upload",
           })
         );
-      var E = function () {
-          f.consolidate({
+      var k = function () {
+          g.consolidate({
             uploadStage: o("WAWebMediaTypes").UploadStage.FINALIZING,
           });
         },
-        k = o("WAThrottle").throttle(function (e, t) {
+        I = o("WAThrottle").throttle(function (e, t) {
           var n = e.loaded + t;
-          Number.isFinite(n) && f.consolidate({ loadedSize: n });
+          Number.isFinite(n) && g.consolidate({ loadedSize: n });
         }, o("WAWebMmsConst").FILE_PROGRESS_THROTTLE_WAIT_MS),
-        T = _ ? _.key : b == null ? void 0 : b.getMediaKey(),
-        D = _ ? _.timestamp : b == null ? void 0 : b.getMediaKeyTimestamp(),
-        x = await r("WAWebUploadManager").encryptAndUpload({
-          blob: y != null ? y : a,
-          mediaKey: T,
-          mediaKeyTimestamp: D,
-          type: g,
-          signal: C,
-          userUploadAttemptCount: f.userUploadAttemptCount,
+        D = f ? f.key : v == null ? void 0 : v.getMediaKey(),
+        x = f ? f.timestamp : v == null ? void 0 : v.getMediaKeyTimestamp(),
+        $ = await r("WAWebUploadManager").encryptAndUpload({
+          blob: C != null ? C : a,
+          mediaKey: D,
+          mediaKeyTimestamp: x,
+          type: h,
+          signal: b,
+          userUploadAttemptCount: g.userUploadAttemptCount,
           forwardedFromWeb: c,
-          uploadOrigin: v,
+          uploadOrigin: S,
           fileOrigin: u,
-          onProgress: k,
-          onFinalize: E,
+          onProgress: I,
+          onFinalize: k,
           isViewOnce: p,
           getMessageKeyHash: m,
-          pairedMediaType: h,
+          pairedMediaType: y,
           isHdPhoto:
-            g === o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE &&
+            h === o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE &&
             o("WAWebHDMediaUtils").isHdPhoto(
-              (t = f.contentInfo.fullHeight) != null ? t : 0,
-              (n = f.contentInfo.fullWidth) != null ? n : 0,
+              (t = g.contentInfo.fullHeight) != null ? t : 0,
+              (n = g.contentInfo.fullWidth) != null ? n : 0,
             ),
-          uploadQpl: R,
+          uploadQpl: L,
         }),
-        $ = x.directPath,
-        P = x.encFilehash,
-        N = x.firstFrameSidecar,
-        M = x.mediaKey,
-        w = x.mediaKeyTimestamp,
-        A = x.sidecar,
-        F = x.url;
-      return f.entries.addEntry({
-        deprecatedMms3Url: F,
-        mediaKey: M,
-        mediaKeyTimestamp: w,
-        encFilehash: P,
-        type: g,
-        sidecar: A,
-        directPath: $,
-        firstFrameSidecar: N,
+        P = $.directPath,
+        N = $.encFilehash,
+        M = $.firstFrameSidecar,
+        w = $.mediaKey,
+        A = $.mediaKeyTimestamp,
+        F = $.sidecar,
+        O = $.url;
+      return g.entries.addEntry({
+        deprecatedMms3Url: O,
+        mediaKey: w,
+        mediaKeyTimestamp: A,
+        encFilehash: N,
+        type: h,
+        sidecar: F,
+        directPath: P,
+        firstFrameSidecar: M,
         debugHint: "upload",
       });
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       var r = function () {
         var t;
         e.addAnnotations({
@@ -271,53 +274,56 @@ __d(
       }
       t.addEventListener("abort", r, { once: !0 });
     }
-    async function T(e) {
+    async function D(e) {
       var t = e.blob,
         n = e.calculateToken,
         a = e.fileOrigin,
         i = e.getMessageKeyHash,
         l = e.isViewOnce,
-        s = e.mediaObject,
-        u = e.mediaType,
-        c = e.plaintext,
-        d = e.signal,
-        m = e.uploadOrigin,
-        p = c != null ? c : await o("WAWebFileUtils").blobToArrayBuffer(t),
-        _ = await o("WAMediaCalculateFilehash").calculateFilehash(p),
-        f = await r("WAWebUploadManager").unencryptedUpload({
-          file: p,
-          isViewOnce: l,
-          signal: d,
-          type: u,
-          uploadOrigin: m,
-          fileOrigin: a,
-          hash: _,
-          token: await (n == null ? void 0 : n(_)),
-          generateThumbnailOnServer: o(
-            "WAWebMediaGatingUtils",
-          ).isThumbnailGenerationOnServerEnabledForMediaType(u),
-          getMessageKeyHash: i,
-        });
-      return s.entries.addUnencryptedEntry({
-        directPath: f.directPath,
+        s = e.markUploadReached,
+        u = e.mediaObject,
+        c = e.mediaType,
+        d = e.plaintext,
+        m = e.signal,
+        p = e.uploadOrigin,
+        _ = d != null ? d : await o("WAWebFileUtils").blobToArrayBuffer(t),
+        f = await o("WAMediaCalculateFilehash").calculateFilehash(_),
+        g = await (n == null ? void 0 : n(f));
+      s();
+      var h = await r("WAWebUploadManager").unencryptedUpload({
+        file: _,
+        isViewOnce: l,
+        signal: m,
+        type: c,
+        uploadOrigin: p,
+        fileOrigin: a,
+        hash: f,
+        token: g,
+        generateThumbnailOnServer: o(
+          "WAWebMediaGatingUtils",
+        ).isThumbnailGenerationOnServerEnabledForMediaType(c),
+        getMessageKeyHash: i,
+      });
+      return u.entries.addUnencryptedEntry({
+        directPath: h.directPath,
         debugHint: "upload",
-        filehash: _,
-        type: u,
-        handle: f.handle,
-        metadataUrl: f.metadataUrl,
-        dashManifestUrl: f.dashManifestUrl,
-        thumbnailDirectPath: f.thumbnailDirectPath,
-        thumbnailSha256: f.thumbnailSha256,
-        fbid: f.fbid,
+        filehash: f,
+        type: c,
+        handle: h.handle,
+        metadataUrl: h.metadataUrl,
+        dashManifestUrl: h.dashManifestUrl,
+        thumbnailDirectPath: h.thumbnailDirectPath,
+        thumbnailSha256: h.thumbnailSha256,
+        fbid: h.fbid,
       });
     }
-    function D(e) {
-      return $(e, k);
-    }
     function x(e) {
-      return $(e, T);
+      return P(e, I);
     }
-    function $(e, t) {
+    function $(e) {
+      return P(e, D);
+    }
+    function P(e, t) {
       var n = e.calculateToken,
         a = e.canEnableFastForward,
         i = a === void 0 ? !0 : a,
@@ -328,26 +334,26 @@ __d(
         g = e.getMessageKeyHash,
         h = e.isViewOnce,
         y = e.mediaKeyInfo,
-        b = e.mediaObject,
-        S = e.mediaType,
+        C = e.mediaObject,
+        v = e.mediaType,
         R = e.mimetype,
-        E = e.originalMsgType,
+        L = e.originalMsgType,
         k = e.pairedMediaType,
         I = e.uploadEntry,
         T = e.uploadOrigin,
         D = y,
-        x = b.getUploadPromise(S);
+        x = C.getUploadPromise(v);
       if (x)
         return (
           x.then(function (e) {
-            e.kind === v.ERROR &&
+            e.kind === S.ERROR &&
               o("WAWebPhotoSendPrepDiagnostics").logPhotoSendPrepFailure({
-                originalMsgType: E,
+                originalMsgType: L,
                 forwardedFromWeb: f,
                 pairedMediaType: k,
                 phase: "joined_upload",
                 scope: l,
-                downloadStage: b.downloadStage,
+                downloadStage: C.downloadStage,
                 error: e.error,
               });
           }, r("WAWebNoop")),
@@ -355,41 +361,42 @@ __d(
         );
       var $ = new AbortController(),
         P = $.signal,
-        O = null,
-        B = "source_acquisition",
-        W = Promise.resolve()
+        M = null,
+        W = "source_acquisition",
+        q = !1,
+        U = Promise.resolve()
           .then(function () {
-            b.consolidate({
+            C.consolidate({
               uploadStage: o("WAWebMediaTypes").UploadStage.UPLOADING,
             });
           })
           .then(function () {
-            return M({
-              mediaObject: b,
+            return A({
+              mediaObject: C,
               mimetype: R,
-              mediaType: S,
+              mediaType: v,
               abortSignal: P,
               uploadOrigin: T,
               onSourceBytesUnavailable: function () {
-                B = "source_bytes_unavailable";
+                W = "source_bytes_unavailable";
               },
             });
           })
           .then(async function (e) {
-            B = "preparation";
-            var a = await w(b.filehash, S, e),
+            W = "preparation";
+            var a = await F(C.filehash, v, e),
               l;
             if (
               (i &&
                 (l =
                   I !== void 0
                     ? I
-                    : L(
-                        b.entries,
+                    : E(
+                        C.entries,
                         o(
                           "WAWebMediaCryptoEligibilityUtils",
-                        ).isMediaCryptoExpectedForMediaType(S),
-                        S,
+                        ).isMediaCryptoExpectedForMediaType(v),
+                        v,
                       )),
               l instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
                 D &&
@@ -405,14 +412,14 @@ __d(
                       "mediaKey mismatch, type: ",
                       "",
                     ])),
-                  S,
+                  v,
                 )
-                .sendLogs("media-keys-not-the-same-" + S);
-              var y = !b.entries.entries.some(function (e) {
+                .sendLogs("media-keys-not-the-same-" + v);
+              var y = !C.entries.entries.some(function (e) {
                   return e.getMediaKey() === m.key;
                 }),
-                C = (c = l.mediaKey) == null ? void 0 : c.length,
-                v = (d = m.key) == null ? void 0 : d.length;
+                b = (c = l.mediaKey) == null ? void 0 : c.length,
+                S = (d = m.key) == null ? void 0 : d.length;
               if (
                 (o("WALogger").LOG(
                   u ||
@@ -423,32 +430,35 @@ __d(
                       "",
                     ])),
                   y,
-                  C,
-                  v,
+                  b,
+                  S,
                 ),
-                S === o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER)
+                v === o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER)
               )
                 D = null;
               else
                 throw (
-                  (B = "media_key_invariant"),
+                  (W = "media_key_invariant"),
                   r("err")(
                     "uploadEntry.mediaKey and mediaKeyInfo.mediaKey should be the same",
                   )
                 );
             }
-            B = "upload_stage";
+            W = "upload_stage";
             var R = await t({
               blob: e,
               plaintext: a,
               canEnableFastForward: i,
               forwardedFromWeb: f,
               mediaKeyInfo: D,
-              mediaObject: b,
-              mediaType: S,
+              mediaObject: C,
+              mediaType: v,
               signal: P,
               getCancelOrigin: function () {
-                return O;
+                return M;
+              },
+              markUploadReached: function () {
+                q = !0;
               },
               uploadEntry: l,
               uploadOrigin: T,
@@ -461,37 +471,37 @@ __d(
             });
             if (!R) throw r("err")("could not create media entry");
             if (
-              ((B = "preparation"),
-              (S === o("WAWebMmsMediaTypes").MEDIA_TYPES.PTT ||
-                S === o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO) &&
+              ((W = "preparation"),
+              (v === o("WAWebMmsMediaTypes").MEDIA_TYPES.PTT ||
+                v === o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO) &&
                 !o("WAWebMediaDataUtils").canPlayOgg())
             )
-              if (o("WAWebMediaDataUtils").shouldUseMediaCache(S)) {
-                var E = b.filehash;
-                if (E != null && E !== "" && b.mediaBlob) {
+              if (o("WAWebMediaDataUtils").shouldUseMediaCache(v)) {
+                var L = C.filehash;
+                if (L != null && L !== "" && C.mediaBlob) {
                   var x = await o("WAWebMediaLoad").transcode(
-                    b.mediaBlob.formData(),
+                    C.mediaBlob.formData(),
                   );
                   o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.put(
-                    E,
+                    L,
                     x,
                   );
                 }
               } else
-                b.mediaBlob &&
+                C.mediaBlob &&
                   (await o(
                     "WAWebMediaDataUtils",
-                  ).attachBlobAndGatherAndSetMetadata(b, b.mediaBlob));
+                  ).attachBlobAndGatherAndSetMetadata(C, C.mediaBlob));
             return (
-              await A(b.filehash, S, a != null ? a : e),
-              a != null && (await F(b, a)),
+              await O(C.filehash, v, a != null ? a : e),
+              a != null && (await B(C, a)),
               R
             );
           })
           .then(function (e) {
             if (P.aborted) throw new (o("WAAbortError").AbortError)();
             return (
-              b.consolidate({
+              C.consolidate({
                 uploadStage: o("WAWebMediaTypes").UploadStage.UPLOADED,
               }),
               o("WALogger").LOG(
@@ -500,7 +510,7 @@ __d(
                     "MediaAlgo.uploadMedia: success",
                   ])),
               ),
-              { kind: v.SUCCESS, mediaEntry: e }
+              { kind: S.SUCCESS, mediaEntry: e }
             );
           })
           .catch(function (e) {
@@ -513,23 +523,36 @@ __d(
                         "MediaAlgo.uploadMedia: canceled",
                       ])),
                   ),
-                  N(S, O),
+                  w(v, M),
                   o(
                     "WAWebMediaUploadCancellationDiagnostics",
                   ).logPairedMediaUploadCancellation({
-                    origin: O,
+                    origin: M,
                     pairedMediaType: k,
                     phase: "upload",
                   }))
                 : (o("WAWebPhotoSendPrepDiagnostics").logPhotoSendPrepFailure({
-                    originalMsgType: E,
+                    originalMsgType: L,
                     forwardedFromWeb: f,
                     pairedMediaType: k,
-                    phase: B,
+                    phase: W,
                     scope: l,
-                    downloadStage: b.downloadStage,
+                    downloadStage: C.downloadStage,
                     error: e,
                   }),
+                  !q &&
+                    !P.aborted &&
+                    N({
+                      error: t,
+                      fileOrigin: _,
+                      forwardedFromWeb: f,
+                      getMessageKeyHash: g,
+                      isViewOnce: h,
+                      mediaObject: C,
+                      mediaType: v,
+                      pairedMediaType: k,
+                      uploadOrigin: T,
+                    }),
                   o("WALogger")
                     .WARN(
                       m ||
@@ -542,18 +565,18 @@ __d(
             );
           })
           .finally(function () {
-            b.clearUploadPromise(S, W);
+            C.clearUploadPromise(v, U);
           })
           .catch(
             o("WAFilteredCatch").filteredCatch(
               o("WAWebMediaLoadErrors").FileNotReadableError,
               function (e) {
                 return (
-                  b.consolidate({
+                  C.consolidate({
                     uploadStage:
                       o("WAWebMediaTypes").UploadStage.ERROR_FILE_NOT_READABLE,
                   }),
-                  { kind: v.ERROR, error: e }
+                  { kind: S.ERROR, error: e }
                 );
               },
             ),
@@ -563,10 +586,10 @@ __d(
               o("WAWebDownloadManagerErrors").MediaNotOnPhone,
               function (e) {
                 return (
-                  b.consolidate({
+                  C.consolidate({
                     uploadStage: o("WAWebMediaTypes").UploadStage.ERROR_MISSING,
                   }),
-                  { kind: v.ERROR, error: e }
+                  { kind: S.ERROR, error: e }
                 );
               },
             ),
@@ -576,11 +599,11 @@ __d(
               o("WAWebMmsClientErrors").MediaTooLargeError,
               function (e) {
                 return (
-                  b.consolidate({
+                  C.consolidate({
                     uploadStage:
                       o("WAWebMediaTypes").UploadStage.ERROR_TOO_LARGE,
                   }),
-                  { kind: v.ERROR, error: e }
+                  { kind: S.ERROR, error: e }
                 );
               },
             ),
@@ -590,11 +613,11 @@ __d(
               o("WAWebMmsClientErrors").MMSForbiddenError,
               function (e) {
                 return (
-                  b.consolidate({
+                  C.consolidate({
                     uploadStage:
                       o("WAWebMediaTypes").UploadStage.ERROR_FORBIDDEN,
                   }),
-                  { kind: v.ERROR, error: e }
+                  { kind: S.ERROR, error: e }
                 );
               },
             ),
@@ -604,40 +627,79 @@ __d(
               o("WAWebMmsClientErrors").MMSThrottleError,
               function (e) {
                 return (
-                  b.consolidate({
+                  C.consolidate({
                     uploadStage:
                       o("WAWebMediaTypes").UploadStage.ERROR_THROTTLED,
                   }),
-                  { kind: v.ERROR, error: e }
+                  { kind: S.ERROR, error: e }
                 );
               },
             ),
           )
           .catch(function (e) {
-            b.consolidate({
+            C.consolidate({
               uploadStage: o("WAWebMediaTypes").UploadStage.NEED_UPLOAD,
             });
             var t = r("getErrorSafe")(e);
             return t.name === o("WAAbortError").ABORT_ERROR
-              ? { kind: v.CANCELLATION }
-              : { kind: v.ERROR, error: t };
+              ? { kind: S.CANCELLATION }
+              : { kind: S.ERROR, error: t };
           });
       return (
-        C.set(W, function (e) {
-          ((O = e), $.abort());
+        b.set(U, function (e) {
+          ((M = e), $.abort());
         }),
-        b.setUploadPromise(W, S),
-        W
+        C.setUploadPromise(U, v),
+        U
       );
     }
-    var P = {
+    function N(e) {
+      var t = e.error,
+        n = e.fileOrigin,
+        a = e.forwardedFromWeb,
+        i = e.getMessageKeyHash,
+        l = e.isViewOnce,
+        s = e.mediaObject,
+        u = e.mediaType,
+        c = e.pairedMediaType,
+        d = e.uploadOrigin;
+      try {
+        var m, _;
+        r("WAWebCreateMediaUploadMetrics")({
+          type: u,
+          uploadOrigin: d,
+          fileOrigin: n,
+          userUploadAttemptCount: s.userUploadAttemptCount,
+          forwardedFromWeb: a,
+          isViewOnce: l,
+          isHdPhoto:
+            u === o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE &&
+            o("WAWebHDMediaUtils").isHdPhoto(
+              (m = s.contentInfo.fullHeight) != null ? m : 0,
+              (_ = s.contentInfo.fullWidth) != null ? _ : 0,
+            ),
+          getMessageKeyHash: i,
+          pairedMediaType: c,
+        }).handleUploadError(t);
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
+                "MediaAlgo.uploadMedia: failed to log the upload event",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e));
+      }
+    }
+    var M = {
       user: "media-upload-cancel-origin-user",
       media_object_delete: "media-upload-cancel-origin-media_object_delete",
       download_error: "media-upload-cancel-origin-download_error",
       thumbnail: "media-upload-cancel-origin-thumbnail",
       unknown: "media-upload-cancel-origin-unknown",
     };
-    function N(e, t) {
+    function w(e, t) {
       if (
         o("WAWebABProps").getABPropConfigValue(
           "web_media_fast_forward_match_key_type_entry_enabled",
@@ -646,8 +708,8 @@ __d(
         var n = t != null ? t : "unknown";
         o("WALogger")
           .LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "[media-upload] upload cancelled, origin: ",
                 ", type: ",
                 "",
@@ -655,10 +717,10 @@ __d(
             n,
             e,
           )
-          .sendLogs(P[n], { sampling: 0.1 });
+          .sendLogs(M[n], { sampling: 0.1 });
       }
     }
-    async function M(e) {
+    async function A(e) {
       var t,
         n = e.abortSignal,
         a = e.chatWid,
@@ -667,14 +729,14 @@ __d(
         s = e.mimetype,
         u = e.onSourceBytesUnavailable,
         c = e.uploadOrigin,
-        d = B(i);
+        d = q(i);
       if (d) return d;
       var m = (t = i.filehash) != null ? t : "none",
         p = i.entries.entries.length;
       if (
         (o("WALogger").LOG(
-          _ ||
-            (_ = babelHelpers.taggedTemplateLiteralLoose([
+          f ||
+            (f = babelHelpers.taggedTemplateLiteralLoose([
               "getOrDownloadBlob: no blob fh=",
               " type=",
               " msgs=",
@@ -705,16 +767,16 @@ __d(
         i.downloadStage === o("WAWebMediaTypes").DownloadStage.ERROR_MISSING)
       )
         throw new (o("WAWebDownloadManagerErrors").MediaNotOnPhone)();
-      var f = B(i);
-      if (f) return f;
+      var _ = q(i);
+      if (_) return _;
       throw (
         u == null || u(),
         r("err")("can't upload media w/out mediaBlob after download")
       );
     }
-    async function w(e, t, n) {
+    async function F(e, t, n) {
       if (
-        !O(e, t) ||
+        !W(e, t) ||
         n.size > r("WAWebMediaStoreLruImpl").SINGLE_ITEM_SIZE_LIMIT_IN_BYTES ||
         o("WAWebUploadManagerBase").shouldStreamEncrypt(t, n)
       )
@@ -725,12 +787,12 @@ __d(
         return null;
       }
     }
-    async function A(e, t, n) {
+    async function O(e, t, n) {
       var a = n instanceof ArrayBuffer ? n.byteLength : n.size;
       if (
         !(
           e == null ||
-          !O(e, t) ||
+          !W(e, t) ||
           a > r("WAWebMediaStoreLruImpl").SINGLE_ITEM_SIZE_LIMIT_IN_BYTES
         )
       ) {
@@ -743,8 +805,8 @@ __d(
         } catch (e) {
           o("WALogger")
             .LOG(
-              f ||
-                (f = babelHelpers.taggedTemplateLiteralLoose([
+              g ||
+                (g = babelHelpers.taggedTemplateLiteralLoose([
                   "[media-upload] sent media no longer readable to file for reuse",
                 ])),
             )
@@ -756,8 +818,8 @@ __d(
         } catch (e) {
           if (e instanceof DOMException) {
             o("WALogger").LOG(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
                   "[media-upload] browser refused to file the sent media for reuse: ",
                   "",
                 ])),
@@ -767,8 +829,8 @@ __d(
           }
           o("WALogger")
             .WARN(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "[media-upload] could not file the sent media for reuse",
                 ])),
             )
@@ -777,7 +839,7 @@ __d(
         }
       }
     }
-    async function F(e, t) {
+    async function B(e, t) {
       try {
         var n = e.mediaBlob;
         if (n == null || !(n.forceToBlob() instanceof File)) return;
@@ -796,22 +858,22 @@ __d(
       } catch (e) {
         o("WALogger")
           .WARN(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "[media-upload] could not keep the sent media in memory",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    function O(e, t) {
+    function W(e, t) {
       return e == null
         ? !1
         : (o("WAWebMediaDataUtils").shouldUseLruMediaStore(t) &&
             r("justknobx")._("2918")) ||
             r("WAWebEnvironment").isWindows;
     }
-    function B(e) {
+    function q(e) {
       var t = e.mediaBlob;
       if (t) return t.formData();
       if (!(e.filehash == null || e.filehash === ""))
@@ -819,13 +881,13 @@ __d(
           e.filehash,
         );
     }
-    ((l.cancelUploadMedia = b),
-      (l.UploadMediaResultKind = v),
-      (l.getUploadEntryForMediaType = L),
-      (l.uploadMedia = D),
-      (l.uploadUnencryptedMedia = x),
-      (l.getOrDownloadBlob = M),
-      (l.getBlobFromMediaObject = B));
+    ((l.cancelUploadMedia = v),
+      (l.UploadMediaResultKind = S),
+      (l.getUploadEntryForMediaType = E),
+      (l.uploadMedia = x),
+      (l.uploadUnencryptedMedia = $),
+      (l.getOrDownloadBlob = A),
+      (l.getBlobFromMediaObject = q));
   },
   98,
 );

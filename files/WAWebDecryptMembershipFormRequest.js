@@ -13,6 +13,7 @@ __d(
     "WAWebGroupRootKeyStore",
     "WAWebMembershipFormCrypto",
     "WAWebMembershipFormTelemetry",
+    "cr:37659",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -21,21 +22,29 @@ __d(
       if (!o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled())
         return { type: "unavailable" };
       var t = o("WAWebMembershipFormTelemetry").startMembershipFormDecryption(),
-        n = await p(e),
-        r = n.failureReason,
-        a = n.keyObtained,
-        i = n.result;
+        r = await p(e),
+        a = r.failureReason,
+        i = r.keyObtained,
+        l = r.result;
       return (
+        n("cr:37659") == null ||
+          n("cr:37659").recordDecryption(
+            e.groupWid,
+            e.requesteeLid,
+            e.membershipForm,
+            a,
+            l.type === "ok",
+          ),
         o("WAWebMembershipFormTelemetry").logMembershipFormDecryption({
           encryptedPayload: e.membershipForm.encryptedPayload,
-          failureReason: r,
+          failureReason: a,
           groupWid: e.groupWid,
           keyId: e.membershipForm.keyId,
-          keyObtained: a,
+          keyObtained: i,
           requesteeWid: e.requesteeLid,
           start: t,
         }),
-        i
+        l
       );
     }
     var m = 1440 * 60 * 1e3;

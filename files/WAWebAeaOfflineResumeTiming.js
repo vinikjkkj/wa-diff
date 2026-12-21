@@ -459,7 +459,8 @@ __d(
         threadReads: new Map(),
       };
     }
-    ((l.startAeaOfflineTimer = b),
+    ((l.isPageLoadTimed = y),
+      (l.startAeaOfflineTimer = b),
       (l.startAeaOfflineChildTimer = v),
       (l.stopAeaOfflineTimer = S),
       (l.countAeaOfflineStateWrite = R),

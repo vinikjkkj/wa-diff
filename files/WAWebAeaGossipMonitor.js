@@ -13,6 +13,7 @@ __d(
     "WAWebAeaRefresh",
     "WAWebAeaRollout",
     "WAWebAeaSignalSaveOds",
+    "WAWebAeaStallActivity",
     "WAWebAeaTelemetry",
     "WAWebAeaThreadStateStore",
     "WAWebCoexV2GatingUtils",
@@ -62,6 +63,7 @@ __d(
         var l = o("WAWebAeaOfflineResumeTiming").startAeaOfflineTimer(
           e.offline != null,
         );
+        o("WAWebAeaStallActivity").markAeaStallActivity("gossip");
         try {
           var s = F(e);
           if (s != null) {
@@ -84,7 +86,8 @@ __d(
             l,
           );
         } finally {
-          o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossip", l);
+          (o("WAWebAeaStallActivity").markAeaStallActivity("gossip"),
+            o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossip", l));
         }
       }
     }
@@ -455,7 +458,7 @@ __d(
         o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", u);
       }
       (r.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
-        (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
+        (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(a),
         await o("WAWebAeaIdentityChangeNotice").showAeaIdentityChangeNotice(
           e,
           t,

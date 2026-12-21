@@ -308,8 +308,6 @@ __d(
             WA_WEB_ID_UPSELL_SNOOZE_UNTIL: "WAWebIDUpsellSnoozeUntil",
             WA_WEB_DB_TABLE_USAGE_ENABLED: "WAWebDBUsageLoggingEnabled",
             WA_WEB_WAM_BEACONING_SETTINGS: "WAWebWAMBeaconingSettings",
-            WA_WEB_SIGNAL_STORAGE_LID_MIGRATION:
-              "WAWebSignalStorageLidMigration",
             WA_WEB_GALAXY_DISABLE_CTA_COLLECTION:
               "WAWebGalaxyDisableCTACollection",
             WA_WEB_ANDROID_TABLET_VISIT_ID: "WAWebAndroidTabletVisitId",

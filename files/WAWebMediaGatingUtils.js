@@ -327,6 +327,11 @@ __d(
       );
     }
     function O() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "wa_web_hd_download_nux_enabled",
+      );
+    }
+    function B() {
       var e = o("WAWebUserPrefsGeneral").resolveAutoDownloadMediaQuality();
       return e ===
         o("WAWebMediaAutoDownloadQuality.flow").MediaAutoDownloadQuality.AUTO &&
@@ -335,7 +340,7 @@ __d(
             .STANDARD
         : e;
     }
-    function B() {
+    function W() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_hq_image_thumbnail_in_chat_scans",
       );
@@ -369,8 +374,9 @@ __d(
       (l.isAv1VideoDualUploadConsumptionEnabled = w),
       (l.isOriginalVideoDualUploadConsumptionEnabled = A),
       (l.isMediaAutoDownloadQualityAutoEnabled = F),
-      (l.resolveEffectiveAutoDownloadMediaQuality = O),
-      (l.getHQImageThumbnailInChatScans = B));
+      (l.isHdDownloadNuxEnabled = O),
+      (l.resolveEffectiveAutoDownloadMediaQuality = B),
+      (l.getHQImageThumbnailInChatScans = W));
   },
   98,
 );

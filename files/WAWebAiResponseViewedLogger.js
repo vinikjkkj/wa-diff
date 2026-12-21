@@ -2,6 +2,7 @@ __d(
   "WAWebAiResponseViewedLogger",
   [
     "WALogger",
+    "WAWebAiResponseUserJourneyMenuActionLogger",
     "WAWebAiResponseViewedContext",
     "WAWebAiResponseViewedGenaiWamEvent",
     "WAWebAiResponseViewedStateStore",
@@ -50,6 +51,14 @@ __d(
           ).AiResponseViewedGenaiWamEvent)(t).commit();
         },
         hasLoggedView: o("WAWebUserPrefsBot").hasLoggedAiResponseView,
+        logViewedJourney: function (t) {
+          return o("WAWebAiResponseUserJourneyMenuActionLogger")
+            .logAiResponseViewed == null
+            ? void 0
+            : o(
+                "WAWebAiResponseUserJourneyMenuActionLogger",
+              ).logAiResponseViewed(t);
+        },
         recordLoggedView: o("WAWebUserPrefsBot").recordLoggedAiResponseView,
         recordLoggedViewKeys:
           o("WAWebUserPrefsBot").recordLoggedAiResponseViewKeys,
@@ -226,50 +235,58 @@ __d(
             for (var o of e) ((o.failures += 1), (o.errorReported = !0));
             r && this.$1.reportError(n);
           }),
-          (t.$12 = async function (t, n, r, o) {
+          (t.$12 = async function (t, n, r, a) {
             var e,
-              a,
-              i = this;
+              i,
+              l = this;
             this.$7(t, r);
-            var l =
+            var s =
               (e = t.context) != null
                 ? e
                 : await this.$1.getContext(n, r, t.moment);
-            if (l == null) return (g(t), b(t));
-            if (!o()) return null;
-            var s = (a = t.aiSessionId) != null ? a : this.$1.getAiSessionId();
-            ((t.context = l), (t.aiSessionId = s));
-            var u = t.moment;
+            if (s == null) return (g(t), b(t));
+            if (!a()) return null;
+            var u = (i = t.aiSessionId) != null ? i : this.$1.getAiSessionId();
+            ((t.context = s), (t.aiSessionId = u));
+            var c = t.moment;
             return (
               await Promise.all([
                 this.$14({
-                  canEmit: o,
+                  canEmit: a,
                   emit: this.$1.emitViewed,
                   event: "viewed",
                   getData: async function (t) {
                     return babelHelpers.extends(
                       {},
                       _({
-                        aiSessionId: s,
-                        context: l,
+                        aiSessionId: u,
+                        context: s,
                         hashedResponseId: t,
-                        moment: u,
+                        moment: c,
                       }),
-                      await i.$15(l),
+                      await l.$15(s),
                     );
                   },
-                  hashInput: l.botResponseId,
+                  hashInput: s.botResponseId,
+                  onLogged:
+                    c ===
+                    o("WAWebWamEnumAiResponseViewedMomentType")
+                      .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED
+                      ? function () {
+                          return l.$1.logViewedJourney(n);
+                        }
+                      : null,
                   viewKeys: L(n),
                   state: t,
                 }),
                 this.$14({
-                  canEmit: o,
+                  canEmit: a,
                   emit: this.$1.emitGenai,
                   event: "genai",
                   getData: function (t) {
-                    return f({ context: l, hashedAiSessionId: t, moment: u });
+                    return f({ context: s, hashedAiSessionId: t, moment: c });
                   },
-                  hashInput: s,
+                  hashInput: u,
                   viewKeys: L(n),
                   state: t,
                 }),
@@ -294,23 +311,24 @@ __d(
               r = t.event,
               o = t.getData,
               a = t.hashInput,
-              i = t.state,
-              l = t.viewKeys,
-              s = i.events[r];
-            if (!C(s))
+              i = t.onLogged,
+              l = t.state,
+              s = t.viewKeys,
+              u = l.events[r];
+            if (!C(u))
               try {
-                var u = a != null ? await this.$1.hashMessageId(a) : "";
-                if (u == null || (a != null && u === "")) {
-                  this.$16(s, r);
+                var c = a != null ? await this.$1.hashMessageId(a) : "";
+                if (c == null || (a != null && c === "")) {
+                  this.$16(u, r);
                   return;
                 }
-                var c = await o(u);
+                var d = await o(c);
                 if (!e()) return;
-                (n(c), (s.logged = !0), this.$11(i, r, l));
+                (n(d), (u.logged = !0), this.$11(l, r, s), i == null || i());
               } catch (e) {
-                ((s.failures += 1),
-                  s.errorReported ||
-                    ((s.errorReported = !0), this.$1.reportError(e)));
+                ((u.failures += 1),
+                  u.errorReported ||
+                    ((u.errorReported = !0), this.$1.reportError(e)));
               }
           }),
           (t.$16 = function (t, n) {

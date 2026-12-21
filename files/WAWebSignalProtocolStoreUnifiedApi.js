@@ -198,7 +198,7 @@ __d(
               await o("WAWebIdentityReplacementLog").recordIdentityReplacement(
                 t,
                 s,
-                S(n, i != null),
+                R(n, i != null),
                 function () {
                   return (
                     l(),
@@ -257,7 +257,7 @@ __d(
             var e = this.$1.IdentityStore.get(t);
             if (!(e == null || e.deleted !== void 0)) return e;
           }),
-          (n.bulkGetIdentityWithRowId = async function (t) {
+          (n.bulkGetIdentityWithRowId = async function (t, n) {
             var e = this;
             if (t == null)
               throw r("err")(
@@ -265,7 +265,7 @@ __d(
               );
             return t.length === 0
               ? []
-              : (await this.bulkLoadIdentityKey(t),
+              : (await this.bulkLoadIdentityKey(t, n),
                 t.map(function (t) {
                   var n = e.$1.IdentityStore.get(t);
                   if (!(n == null || n.deleted !== void 0)) return n;
@@ -297,46 +297,46 @@ __d(
               t
             );
           }),
-          (n.$13 = async function (t) {
+          (n.$13 = async function (t, n) {
             var e = this;
             if (t == null)
               throw r("err")(
                 "Tried to get identity key for undefined/null key",
               );
             if (t.length === 0) return [];
-            var n = new Array(t.length),
-              a = [];
+            var a = new Array(t.length),
+              i = [];
             if (
-              (t.forEach(function (t, r) {
+              (t.forEach(function (t, n) {
                 if (e.$1.IdentityStore.has(t)) {
-                  var o;
-                  n[r] =
-                    (o = e.$1.IdentityStore.get(t)) == null
+                  var r;
+                  a[n] =
+                    (r = e.$1.IdentityStore.get(t)) == null
                       ? void 0
-                      : o.identityKey;
-                } else a.push({ id: t, pos: r });
+                      : r.identityKey;
+                } else i.push({ id: t, pos: n });
               }),
-              a.length > 0)
+              i.length > 0)
             ) {
-              var i = await o(
+              var l = await o(
                 "WAWebSignalStoreApi",
               ).waSignalStore.bulkGetIdentityKeyWithRowId(
-                a.map(function (e) {
+                i.map(function (e) {
                   return e.id;
                 }),
               );
-              i.forEach(function (t, r) {
-                var o = a[r];
-                (e.$1.IdentityStore.set(o.id, t),
-                  (n[o.pos] = t == null ? void 0 : t.identityKey));
+              l.forEach(function (t, r) {
+                var o = i[r];
+                (v(e.$1, o.id, t, n),
+                  (a[o.pos] = t == null ? void 0 : t.identityKey));
               });
             }
-            return n;
+            return a;
           }),
-          (n.bulkLoadIdentityKey = async function (t) {
+          (n.bulkLoadIdentityKey = async function (t, n) {
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              return await this.$13(t);
+              return await this.$13(t, n);
             } finally {
               e.release();
             }
@@ -927,7 +927,7 @@ __d(
             if ((t === void 0 && (t = r("WAWebNoop")), this.$2 === y.Memory))
               return Promise.resolve();
             var e = self.performance.now(),
-              n = self.setTimeout(v, h),
+              n = self.setTimeout(S, h),
               a = [
                 await this.$1.Mutex.identity.acquire(),
                 await this.$1.Mutex.session.acquire(),
@@ -1033,7 +1033,13 @@ __d(
         );
       })(),
       b = new C();
-    function v() {
+    function v(e, t, n, r) {
+      (r != null &&
+        !e.IdentityStore.has(t) &&
+        (n == null ? r.missing++ : r.loaded++),
+        e.IdentityStore.set(t, n));
+    }
+    function S() {
       o("WALogger")
         .WARN(
           g ||
@@ -1045,7 +1051,7 @@ __d(
         )
         .tags("unified-store");
     }
-    function S(e, t) {
+    function R(e, t) {
       return e == null ? "remove" : t ? "replace" : "first_lid";
     }
     l.default = b;

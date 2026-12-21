@@ -87,6 +87,7 @@ __d(
       WEB_SHARABLE_EVENTS_NAV_NUX: "web_sharable_events_nav_nux",
       WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
       NEW_CALL_LINK_AWARENESS_PROMO: "new_call_link_awareness_promo",
+      HD_DOWNLOAD_AUTO_QUALITY: "hd_download_auto_quality",
     };
     function l(e) {
       return "community_admin_promote_" + e;

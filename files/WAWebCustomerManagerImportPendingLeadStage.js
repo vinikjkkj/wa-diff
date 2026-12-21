@@ -31,83 +31,94 @@ __d(
           a,
         ),
         l = ["label-association", "chat"];
-      (n != null && l.push("label_sublist", "label"),
-        await o("WAWebSyncdCoreApi").lockForSync(
-          l,
-          i,
-          async function () {
-            var a = await Promise.all(
-              t.map(function (e) {
-                return o(
-                  "WAWebDBLabelAssociationDatabaseApi",
-                ).queryLocalLabelAssociations([
+      n != null && l.push("label_sublist", "label");
+      var s = [];
+      await o("WAWebSyncdCoreApi").lockForSync(
+        l,
+        i,
+        async function () {
+          var a = await Promise.all(
+            t.map(function (e) {
+              return o(
+                "WAWebDBLabelAssociationDatabaseApi",
+              ).queryLocalLabelAssociations([
+                {
+                  associationId: e,
+                  type: o("WAWebSchemaLabelAssociation").LabelAssociationType
+                    .Jid,
+                },
+              ]);
+            }),
+          );
+          if (
+            a.some(function (t) {
+              return t.some(function (t) {
+                return t.labelId === e;
+              });
+            })
+          )
+            throw r("err")("Label association already exists");
+          var i = new Set(
+              (n != null
+                ? await o("WAWebSchemaLabel").getLabelTable().all()
+                : []
+              )
+                .filter(function (e) {
+                  return o("WAWebLeadListConstants").isLeadListPredefinedId(
+                    e.predefinedId,
+                  );
+                })
+                .map(function (e) {
+                  return e.id;
+                }),
+            ),
+            l = await Promise.all(
+              t.map(async function (t, r) {
+                var l = a[r].some(function (e) {
+                    return i.has(e.labelId);
+                  }),
+                  u = l ? null : n;
+                if (u != null) {
+                  var c = await o(
+                    "WAWebDBLabelSublistDatabaseApi",
+                  ).getLabelSublistByChat(
+                    o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID,
+                    t,
+                  );
+                  (await o("WAWebDBLabelSublistDatabaseApi").removeLabelSublist(
+                    o("WAWebSchemaLabelSublist").createLabelSublistPrimaryKey({
+                      predefinedId: o("WAWebLeadListConstants")
+                        .LEAD_LIST_PREDEFINED_ID,
+                      chatJid: t,
+                    }),
+                  ),
+                    c != null && s.push(t));
+                }
+                return babelHelpers.extends(
                   {
-                    associationId: e,
+                    associationId: t,
+                    labelId: e,
                     type: o("WAWebSchemaLabelAssociation").LabelAssociationType
                       .Jid,
                   },
-                ]);
+                  u != null ? { pendingImportLeadStage: u } : {},
+                );
               }),
             );
-            if (
-              a.some(function (t) {
-                return t.some(function (t) {
-                  return t.labelId === e;
-                });
-              })
-            )
-              throw r("err")("Label association already exists");
-            var i = new Set(
-                (n != null
-                  ? await o("WAWebSchemaLabel").getLabelTable().all()
-                  : []
-                )
-                  .filter(function (e) {
-                    return o("WAWebLeadListConstants").isLeadListPredefinedId(
-                      e.predefinedId,
-                    );
-                  })
-                  .map(function (e) {
-                    return e.id;
-                  }),
-              ),
-              l = await Promise.all(
-                t.map(async function (t, r) {
-                  var l = a[r].some(function (e) {
-                      return i.has(e.labelId);
-                    }),
-                    s = l ? null : n;
-                  return (
-                    s != null &&
-                      (await o(
-                        "WAWebDBLabelSublistDatabaseApi",
-                      ).removeLabelSublist(
-                        o(
-                          "WAWebSchemaLabelSublist",
-                        ).createLabelSublistPrimaryKey({
-                          predefinedId: o("WAWebLeadListConstants")
-                            .LEAD_LIST_PREDEFINED_ID,
-                          chatJid: t,
-                        }),
-                      )),
-                    babelHelpers.extends(
-                      {
-                        associationId: t,
-                        labelId: e,
-                        type: o("WAWebSchemaLabelAssociation")
-                          .LabelAssociationType.Jid,
-                      },
-                      s != null ? { pendingImportLeadStage: s } : {},
-                    )
-                  );
-                }),
-              );
-            await o(
-              "WAWebDBLabelAssociationDatabaseApi",
-            ).addOrEditLabelAssociations(l);
+          await o(
+            "WAWebDBLabelAssociationDatabaseApi",
+          ).addOrEditLabelAssociations(l);
+        },
+        "addImportedLeadMembership",
+      );
+      for (var u of s)
+        o("WAWebBackendApi").frontendFireAndForget(
+          "removeLeadSublistFromCollection",
+          {
+            predefinedId: o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID,
+            chatJid: u,
           },
-          "addImportedLeadMembership",
-        ));
+        );
     }
     async function s(e, t, n) {
       var a = {

@@ -368,7 +368,6 @@ __d(
     }
     D.doc = "Prunes expired orphan tokens older than 30 days";
     async function x(e, t) {
-      r("vulture")("VnQDsNOJhdiEc4vDNx0iA079HzE=");
       var n = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
       if (n == null) {
         o("WALogger").WARN(

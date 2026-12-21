@@ -24,6 +24,7 @@ __d(
     "WAWebUIListener",
     "WAWebWamMemoryStat",
     "WAWebWamOfflineResumeReporter",
+    "WAWebWid",
     "WAWebWidFactory",
     "getErrorSafe",
     "gkx",
@@ -269,7 +270,12 @@ __d(
         : null;
     }
     async function O(e, t, n, a) {
-      var i = o("WAWebApiHydrateWidsUtil").hydrateWids(e.slice(t, t + b)),
+      var i = o("WAWebApiHydrateWidsUtil")
+          .hydrateWids(e.slice(t, t + b))
+          .filter(function (e) {
+            var t = e.id;
+            return t instanceof r("WAWebWid");
+          }),
         l = [],
         s = [];
       for (var u of i)

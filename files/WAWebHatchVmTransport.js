@@ -304,10 +304,10 @@ __d(
       CONNECTOR_ACCOUNTS: function (n) {
         return "/api/connectors/" + encodeURIComponent(n) + "/accounts";
       },
-      CONNECTOR_ACCOUNTS_LINK: function (t, n) {
+      CONNECTOR_ACCOUNTS_LINK: function (t, n, r) {
         return l(
           "/api/connectors/" + encodeURIComponent(t) + "/accounts/link",
-          { callback_client: n },
+          { callback_client: n, session_id: r },
         );
       },
       CONNECTOR_CONNECT: function (n) {

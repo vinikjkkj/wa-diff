@@ -19,8 +19,8 @@ __d(
         );
       return u(t);
     }
-    async function s(e) {
-      var t = await o("WAWebSignalProtocolStore")
+    async function s(e, t) {
+      var n = await o("WAWebSignalProtocolStore")
         .getPersistSignalProtocolStore()
         .bulkGetIdentityWithRowId(
           e.map(function (e) {
@@ -28,8 +28,9 @@ __d(
               o("WAWebWidFactory").asUserWidOrThrow(e),
             );
           }),
+          t,
         );
-      return t.map(u);
+      return n.map(u);
     }
     function u(e) {
       return {
