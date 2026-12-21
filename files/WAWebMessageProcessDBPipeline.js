@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAPromiseTimeout",
     "WAWebDrainOrphansAfterOfflineDelivery",
+    "WAWebGetMessageCache",
     "WAWebHandleOrphansForNewMsg",
     "WAWebMessageProcessorCache",
     "WAWebWamWorkerOfflineProcessReporter",
@@ -64,19 +65,20 @@ __d(
         })
         .catch(function (t) {
           return (
-            o("WALogger")
-              .ERROR(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
-                    "[processRenderableMessages] cache->DB write failed: ",
-                    "",
-                  ])),
-                t,
-              )
-              .tags("messaging")
-              .sendLogs(
-                "processRenderableMessages write to DB from cache, failed",
-              ),
+            t instanceof o("WAWebGetMessageCache").MessageCacheClosedError ||
+              o("WALogger")
+                .ERROR(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "[processRenderableMessages] cache->DB write failed: ",
+                      "",
+                    ])),
+                  t,
+                )
+                .tags("messaging")
+                .sendLogs(
+                  "processRenderableMessages write to DB from cache, failed",
+                ),
             !1
           );
         });

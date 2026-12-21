@@ -14,6 +14,7 @@ __d(
     "WAWebMessageQueueTimeout",
     "WAWebNewsletterStatusUtils",
     "WAWebOfflineHandler",
+    "WAWebWamEnumE2eFailureReason",
     "err",
     "getErrorSafe",
     "nullthrows",
@@ -28,21 +29,21 @@ __d(
             "WASmaxStatusDeliverIncomingNewsletterStatusRPC",
           ).receiveIncomingNewsletterStatusRPC(t),
           l = i.makeIncomingNewsletterStatusResponseSuccess,
-          c = i.parsedRequest,
-          d = l(),
-          f = o("WAWebJidToWid").jidWithTypeToWid({
+          u = i.parsedRequest,
+          c = l(),
+          d = o("WAWebJidToWid").jidWithTypeToWid({
             jidType: "newsletter",
-            newsletterJid: c.from,
+            newsletterJid: u.from,
           }),
-          g = c.newsletterStatusContentTypeMixins;
+          g = u.newsletterStatusContentTypeMixins;
         switch (g.name) {
           case "StatusNewsletterReaction":
           case "StatusNewsletterReactionRevoke":
-            return d;
+            return c;
           default:
             break;
         }
-        var h = ((a = c.offlineMixin) == null ? void 0 : a.offline) != null;
+        var h = ((a = u.offlineMixin) == null ? void 0 : a.offline) != null;
         return (
           h &&
             (o(
@@ -57,75 +58,66 @@ __d(
           (n = h),
           await o("WAWebMessageQueue")
             .onMessageQueue({
-              chatWid: f,
+              chatWid: d,
               isOffline: h,
               msgCategory: null,
               action: async function () {
                 var n;
                 try {
-                  n = m({
+                  n = p({
                     adminProfileId: o(
                       "WAWebNewsletterStatusUtils",
-                    ).getNewsletterStatusAdminProfileId(p(t)),
+                    ).getNewsletterStatusAdminProfileId(_(t)),
                     content: g,
-                    from: f,
+                    from: d,
                     isOffline: h,
-                    parsedRequest: c,
+                    parsedRequest: u,
                   });
-                } catch (t) {
+                } catch (e) {
                   if (
                     !(
-                      t instanceof
+                      e instanceof
                       o("WAWebHandleMsgError").MessageValidationError
                     )
                   )
-                    throw t;
+                    throw e;
                   return (
-                    o("WALogger")
-                      .ERROR(
-                        e ||
-                          (e = babelHelpers.taggedTemplateLiteralLoose([
-                            "[newsletter][status] Invalid status content, skipping",
-                          ])),
-                      )
-                      .catching(r("getErrorSafe")(t))
-                      .tags("newsletter", "status")
-                      .sendLogs("newsletter-status-invalid-content-skipped"),
-                    _({ ack: d, from: f, isOffline: h, parsedRequest: c })
+                    m(e),
+                    f({ ack: c, from: d, isOffline: h, parsedRequest: u })
                   );
                 }
                 try {
                   (await o(
                     "WAWebHandleSingleMsgWorkerCompatible",
                   ).handleSingleMsg({
-                    chatId: f,
+                    chatId: d,
                     newMsg: n,
                     handleSingleMsgOrigin: "addStatusMessages",
                   }),
-                    c.serverId != null &&
+                    u.serverId != null &&
                       o("WAWebBackendApi").frontendFireAndForget(
                         "fillGapFromIncomingStanza",
                         {
-                          newsletterJid: c.from,
-                          incomingServerId: c.serverId,
-                          sentTime: c.t,
+                          newsletterJid: u.from,
+                          incomingServerId: u.serverId,
+                          sentTime: u.t,
                         },
                       ));
-                } catch (e) {
+                } catch (t) {
                   o("WALogger")
                     .ERROR(
-                      s ||
-                        (s = babelHelpers.taggedTemplateLiteralLoose([
+                      e ||
+                        (e = babelHelpers.taggedTemplateLiteralLoose([
                           "[newsletter][status] Failed to process status stanza",
                         ])),
                     )
-                    .catching(r("getErrorSafe")(e))
+                    .catching(r("getErrorSafe")(t))
                     .tags("newsletter", "status")
                     .sendLogs(
                       "newsletter-status-failed-to-process-status-stanza",
                     );
                 }
-                return _({ ack: d, from: f, isOffline: h, parsedRequest: c });
+                return f({ ack: c, from: d, isOffline: h, parsedRequest: u });
               },
             })
             .catch(function (e) {
@@ -146,8 +138,8 @@ __d(
         throw (
           o("WALogger")
             .ERROR(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
                   "[newsletter][status] Failed to handle newsletter status",
                 ])),
             )
@@ -159,6 +151,21 @@ __d(
       }
     }
     function m(e) {
+      e.e2eFailureReason !==
+        o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+          .INVALID_IMAGE_MEDIA_URL &&
+        o("WALogger")
+          .ERROR(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[newsletter][status] Invalid status content, skipping",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .tags("newsletter", "status")
+          .sendLogs("newsletter-status-invalid-content-skipped");
+    }
+    function p(e) {
       var t = e.adminProfileId,
         n = e.content,
         a = e.from,
@@ -208,13 +215,13 @@ __d(
           );
       }
     }
-    function p(e) {
+    function _(e) {
       var t = o(
         "WASmaxInNewslettersStatusAdminProfileMetaMixin",
       ).parseStatusAdminProfileMetaMixin(e);
       return t.success ? t.value.id : null;
     }
-    function _(e) {
+    function f(e) {
       var t = e.ack,
         n = e.from,
         a = e.isOffline,

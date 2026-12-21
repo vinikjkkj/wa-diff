@@ -1,6 +1,7 @@
 __d(
   "WAWebPaymentDetailsGating",
   [
+    "WAWebBrazilGroupPaymentRequest",
     "WAWebBrazilPaymentState",
     "WAWebInteractiveMessageType",
     "WAWebInteractiveMessagesNativeFlowName",
@@ -13,77 +14,86 @@ __d(
     var e = ["msgKey"],
       s = ["msgKey"];
     function u(e) {
-      return c(babelHelpers.extends({}, R(e), { msgKey: e.id }));
+      return c(babelHelpers.extends({}, L(e), { msgKey: e.id }));
     }
     function c(t) {
       var n = t.msgKey,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e);
       return (
-        m(n, r) &&
-        o("WAWebPaymentsGatingUtils").isBrazilPaymentDetailsAvailable()
+        (p(n, r) &&
+          o("WAWebPaymentsGatingUtils").isBrazilPaymentDetailsAvailable()) ||
+        d(n, r)
       );
     }
-    function d(e) {
+    function d(e, t) {
+      var n = E(t);
       return (
-        m(e.id, R(e)) &&
+        n != null &&
+        !o("WAWebMobilePlatforms").isSMB() &&
+        o("WAWebBrazilGroupPaymentRequest").showsGroupPaymentDetails(e, n)
+      );
+    }
+    function m(e) {
+      return (
+        p(e.id, L(e)) &&
         o("WAWebPaymentsGatingUtils").isBrazilPaymentStateSyncAvailable()
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = e.remote,
-        r = L(t);
+        r = E(t);
       return (
         n.isUser() &&
         !n.isBot() &&
         (!o("WAWebMobilePlatforms").isSMB() || e.fromMe) &&
-        p(r)
+        _(r)
       );
     }
-    function p(e) {
+    function _(e) {
       return (
         o("WAWebBrazilPaymentState").isReceiptAndStateStamped(e) ||
         (o("WAWebBrazilPaymentState").isAppSwitchReceiptAndStateStamped(e) &&
-          _()) ||
+          f()) ||
         (o("WAWebBrazilPaymentState").isPixNativeReceiptAndStateStamped(e) &&
-          f())
+          g())
       );
     }
-    function _() {
+    function f() {
       return r("justknobx")._("7531");
     }
-    function f() {
+    function g() {
       return r("justknobx")._("4255");
     }
-    function g(e) {
-      return h(babelHelpers.extends({}, R(e), { msgKey: e.id }));
-    }
     function h(e) {
+      return y(babelHelpers.extends({}, L(e), { msgKey: e.id }));
+    }
+    function y(e) {
       var t = e.msgKey,
         n = babelHelpers.objectWithoutPropertiesLoose(e, s),
-        a = L(n);
+        a = E(n);
       return (
         r("justknobx")._("7565") &&
         a != null &&
-        y(a) &&
-        b(t) &&
+        C(a) &&
+        v(t) &&
         o("WAWebPaymentsGatingUtils").isBrazilPaymentDetailsAvailable()
-      );
-    }
-    function y(e) {
-      return (
-        o("WAWebBrazilPaymentState").getReceiptAndStateBubbleVersion(e) !=
-          null &&
-        !o("WAWebBrazilPaymentState").isBubbleViewLogged(e) &&
-        C(e)
       );
     }
     function C(e) {
       return (
-        (!o("WAWebBrazilPaymentState").isAppSwitchPaymentRequest(e) || _()) &&
-        (!o("WAWebBrazilPaymentState").isPixNativePaymentRequest(e) || f())
+        o("WAWebBrazilPaymentState").getReceiptAndStateBubbleVersion(e) !=
+          null &&
+        !o("WAWebBrazilPaymentState").isBubbleViewLogged(e) &&
+        b(e)
       );
     }
     function b(e) {
+      return (
+        (!o("WAWebBrazilPaymentState").isAppSwitchPaymentRequest(e) || f()) &&
+        (!o("WAWebBrazilPaymentState").isPixNativePaymentRequest(e) || g())
+      );
+    }
+    function v(e) {
       var t = e.remote;
       return (
         !e.fromMe &&
@@ -92,16 +102,16 @@ __d(
         !o("WAWebMobilePlatforms").isSMB()
       );
     }
-    function v(e) {
+    function S(e) {
       return (
         (!o("WAWebMobilePlatforms").isSMB() || e) &&
         o("WAWebPaymentsGatingUtils").isBrazilPaymentDetailsAvailable()
       );
     }
-    function S(e) {
-      return L(R(e));
-    }
     function R(e) {
+      return E(L(e));
+    }
+    function L(e) {
       return {
         interactivePayload: e.interactivePayload,
         interactiveType: e.interactiveType,
@@ -109,7 +119,7 @@ __d(
         type: e.type,
       };
     }
-    function L(e) {
+    function E(e) {
       var t = e.interactivePayload,
         n = e.interactiveType,
         a = e.nativeFlowName,
@@ -121,9 +131,9 @@ __d(
       )
         return null;
       var l = t;
-      return E(a, l) ? l : null;
+      return k(a, l) ? l : null;
     }
-    function E(e, t) {
+    function k(e, t) {
       return (
         e === r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_INFO ||
         (e === r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS &&
@@ -132,10 +142,10 @@ __d(
     }
     ((l.isPaymentDetailsEnabledForMsg = u),
       (l.isPaymentDetailsEnabledFor = c),
-      (l.isPaymentStateSyncEnabledForMsg = d),
-      (l.canLogPaymentBubbleView = g),
-      (l.isPaymentDetailsEnabledForReceiptNotice = v),
-      (l.getPaymentRequestPayload = S));
+      (l.isPaymentStateSyncEnabledForMsg = m),
+      (l.canLogPaymentBubbleView = h),
+      (l.isPaymentDetailsEnabledForReceiptNotice = S),
+      (l.getPaymentRequestPayload = R));
   },
   98,
 );

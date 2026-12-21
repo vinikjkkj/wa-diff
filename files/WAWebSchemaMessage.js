@@ -224,6 +224,7 @@ __d(
             a("disappearingModeInitiatedByMe"),
             a("botResponseTargetId"),
             a("botResponseId"),
+            a("botMessageOrigins"),
             a("botPluginType"),
             a("botPluginReferenceIndex"),
             a("botPluginSearchProvider"),

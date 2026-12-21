@@ -1,36 +1,58 @@
 __d(
   "WAWebForwardDrag",
-  ["WAWebEnvironment"],
+  ["WAWebEnvironment", "WAWebUA"],
   function (t, n, r, o, a, i, l) {
     var e = "application/x-whatsapp-forward-drag",
       s = null;
     function u(e, t) {
       (e.clearData(), c(e, t), (e.effectAllowed = "copy"));
     }
-    function c(t, n) {
-      _();
-      var r = f();
-      ((s = { msgs: n, token: r }),
-        t.setData(e, r),
-        window.addEventListener("pointerdown", _, !0),
-        window.addEventListener("blur", _));
+    function c(t, n, r) {
+      y();
+      var a = C(),
+        i = o("WAWebUA").UA.isSafari ? r : null;
+      ((s = { msgs: n, safari: i != null, token: a }),
+        t.setData(e, a),
+        window.addEventListener("pointerdown", y, !0),
+        window.addEventListener("blur", y),
+        i == null ||
+          i.addEventListener(
+            "dragend",
+            function () {
+              return _(a);
+            },
+            { once: !0 },
+          ));
     }
     function d() {
-      r("WAWebEnvironment").isWindows || _();
+      r("WAWebEnvironment").isWindows || y();
     }
-    function m(t) {
-      return s != null && t.types.includes(e);
+    function m(e) {
+      return s != null && f(e, s);
     }
-    function p(t) {
-      var n = s;
-      return (_(), n == null || t.getData(e) !== n.token ? [] : n.msgs);
+    function p(e) {
+      var t = s;
+      return (y(), t == null || !g(e, t) ? [] : t.msgs);
     }
-    function _() {
+    function _(e) {
+      var t;
+      ((t = s) == null ? void 0 : t.token) === e && y();
+    }
+    function f(t, n) {
+      return t.types.includes(e) || h(t, n);
+    }
+    function g(t, n) {
+      return t.types.includes(e) ? t.getData(e) === n.token : h(t, n);
+    }
+    function h(e, t) {
+      return t.safari && e.types.includes("text/uri-list");
+    }
+    function y() {
       ((s = null),
-        window.removeEventListener("pointerdown", _, !0),
-        window.removeEventListener("blur", _));
+        window.removeEventListener("pointerdown", y, !0),
+        window.removeEventListener("blur", y));
     }
-    function f() {
+    function C() {
       var e = new Uint8Array(16);
       return (
         self.crypto.getRandomValues(e),

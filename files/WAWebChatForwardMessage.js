@@ -550,6 +550,7 @@ __d(
           "botRespOrInvocationRevokeBotWid",
           "botResponseTargetId",
           "botResponseId",
+          "botMessageOrigins",
           "botPluginType",
           "botPluginReferenceIndex",
           "botPluginSearchProvider",

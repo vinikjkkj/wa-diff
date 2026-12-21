@@ -35,34 +35,57 @@ __d(
       b = null,
       v = new Map(),
       S = new Map(),
-      R = new EventTarget(),
-      L = S,
-      E = null;
-    function k() {
-      return (I(), R);
+      R = 0,
+      L = null,
+      E = new EventTarget(),
+      k = S,
+      I = null;
+    function T() {
+      return E;
     }
-    var I = r("once")(function () {
-      (new (o("WAWebUIListener").Listener)(
-        o("WAWebPresenceCollection").PresenceCollection,
-        "add remove reset change:isOnline",
-        T,
-      ).engage(),
+    function D() {
+      (R++, R === 1 && x());
+      var e = !0;
+      return function () {
+        e && ((e = !1), R--, R === 0 && $());
+      };
+    }
+    function x() {
+      var e = [
+        new (o("WAWebUIListener").Listener)(
+          o("WAWebPresenceCollection").PresenceCollection,
+          "add remove reset change:isOnline",
+          P,
+        ),
         new (o("WAWebUIListener").Listener)(
           o("WAWebPresenceCollection").PresenceCollection,
           "change:chatstate.t change:chatstate.deny",
-          D,
-        ).engage());
-    });
-    function T() {
-      (D(), R.dispatchEvent(new Event(d)));
+          N,
+        ),
+      ];
+      (e.forEach(function (e) {
+        return e.engage();
+      }),
+        (L = e));
     }
-    function D() {
-      R.dispatchEvent(new Event(c));
+    function $() {
+      var e;
+      ((e = L) == null ||
+        e.forEach(function (e) {
+          return e.disengage();
+        }),
+        (L = null));
     }
-    function x(e) {
-      return $(e.id);
+    function P() {
+      (N(), E.dispatchEvent(new Event(d)));
     }
-    function $(e) {
+    function N() {
+      E.dispatchEvent(new Event(c));
+    }
+    function M(e) {
+      return w(e.id);
+    }
+    function w(e) {
       var t;
       return e.isUser()
         ? e.isLid()
@@ -72,12 +95,12 @@ __d(
             : null
         : null;
     }
-    function P(e) {
-      return M(e, "row");
+    function A(e) {
+      return O(e, "row");
     }
-    function N(e) {
+    function F(e) {
       var t = e.map(function (e) {
-        return M(e, "prefetch");
+        return O(e, "prefetch");
       });
       return function () {
         t.forEach(function (e) {
@@ -85,34 +108,34 @@ __d(
         });
       };
     }
-    function M(e, t) {
+    function O(e, t) {
       var n,
         o,
         a,
         i = e.toString();
-      b == null && A();
+      b == null && W();
       var l =
         (n =
           (o = (a = g.get(i)) != null ? a : t === "row" ? h.get(i) : null) !=
           null
             ? o
-            : q(i, t)) != null
+            : G(i, t)) != null
           ? n
-          : U(e, t);
+          : z(e, t);
       if (l == null) return r("WAWebNoop");
       var s = l.rowHolds > 0;
       return (
-        w(l, t, 1),
-        b === "batch" && t === "row" && !s && g.get(i) === l && G(i, l),
+        B(l, t, 1),
+        b === "batch" && t === "row" && !s && g.get(i) === l && Q(i, l),
         function () {
-          (w(l, t, -1),
+          (B(l, t, -1),
             l.prefetchHolds + l.rowHolds <= 0
-              ? Y(i, l)
-              : l.rowHolds <= 0 && J());
+              ? te(i, l)
+              : l.rowHolds <= 0 && ne());
         }
       );
     }
-    function w(e, t, n) {
+    function B(e, t, n) {
       e: {
         if (t === "prefetch") {
           e.prefetchHolds += n;
@@ -128,19 +151,19 @@ __d(
         );
       }
     }
-    function A() {
-      if (!F()) {
+    function W() {
+      if (!q()) {
         b = "subscribe";
         return;
       }
       ((b = "batch"),
         o("WAWebContactsAndGroupsOnlineStatus").startOnlineStatusVisit({
-          getHeldKeys: O,
-          onChange: T,
-          onFailure: B,
+          getHeldKeys: U,
+          onChange: P,
+          onFailure: V,
         }));
     }
-    function F() {
+    function q() {
       try {
         return r("justknobx")._("9125");
       } catch (t) {
@@ -157,13 +180,13 @@ __d(
         );
       }
     }
-    function O() {
+    function U() {
       var e = [];
       return (
         g.forEach(function (t, n) {
           var r;
           t.rowHolds === 0 &&
-            !z(n) &&
+            !X(n) &&
             ((r = o("WAWebPresenceCollection").PresenceCollection.get(
               t.presenceKey,
             )) == null
@@ -174,17 +197,17 @@ __d(
         e
       );
     }
-    function B() {
+    function V() {
       b === "batch" &&
         ((b = "subscribe"),
         o("WAWebContactsAndGroupsOnlineStatus").endOnlineStatusVisit(),
         g.forEach(function (e, t) {
-          z(t) || j(t, e);
+          X(t) || Y(t, e);
         }),
-        K(),
-        T());
+        J(),
+        P());
     }
-    function W() {
+    function H() {
       b == null ||
         g.size > 0 ||
         h.size > 0 ||
@@ -193,44 +216,44 @@ __d(
           o("WAWebContactsAndGroupsOnlineStatus").endOnlineStatusVisit(),
         (b = null));
     }
-    function q(e, t) {
+    function G(e, t) {
       var n = y.get(e);
       return (
         n == null ||
           t === "prefetch" ||
-          (y.delete(e), V("row") ? H(e, n, "row") : h.set(e, n)),
+          (y.delete(e), j("row") ? K(e, n, "row") : h.set(e, n)),
         n
       );
     }
-    function U(e, t) {
+    function z(e, t) {
       var n = e.toString(),
         r = { presenceKey: e, prefetchHolds: 0, rowHolds: 0 };
-      return V(t)
-        ? (H(n, r, t), r)
+      return j(t)
+        ? (K(n, r, t), r)
         : t === "prefetch"
           ? null
           : (h.set(n, r), r);
     }
-    function V(e) {
-      return h.size > 0 ? !1 : g.size < u || (e === "row" && X());
+    function j(e) {
+      return h.size > 0 ? !1 : g.size < u || (e === "row" && ee());
     }
-    function H(e, t, n) {
+    function K(e, t, n) {
       if ((g.set(e, t), b === "batch" && n === "prefetch")) {
         o("WAWebContactsAndGroupsOnlineStatus").requestOnlineStatus(
           t.presenceKey,
         );
         return;
       }
-      G(e, t);
+      Q(e, t);
     }
-    function G(e, t) {
-      (z(e) || j(e, t), K());
+    function Q(e, t) {
+      (X(e) || Y(e, t), J());
     }
-    function z(e) {
+    function X(e) {
       var t = v.get(e);
       return t != null && o("WATimeUtils").unixTime() - t.at < m;
     }
-    function j(e, t) {
+    function Y(e, t) {
       var n = { at: o("WATimeUtils").unixTime() };
       (v.set(e, n),
         o("WAWebPresenceCollection")
@@ -249,14 +272,14 @@ __d(
             ) {
               v.delete(e);
               var i = g.get(e);
-              i != null && i !== t && j(e, i);
+              i != null && i !== t && Y(e, i);
             }
-            Y(e, t);
+            te(e, t);
           }));
     }
-    var K = r("once")(function () {
-      (o("WAWebStreamModel").Stream.on("change:available", Q),
-        o("WAWebSocketModel").Socket.on("change:stream", Q),
+    var J = r("once")(function () {
+      (o("WAWebStreamModel").Stream.on("change:available", Z),
+        o("WAWebSocketModel").Socket.on("change:stream", Z),
         o("WAWebPresenceCollection").PresenceCollection.on(
           "reset",
           function () {
@@ -264,16 +287,16 @@ __d(
           },
         ));
     });
-    function Q() {
+    function Z() {
       !o("WAWebStreamModel").Stream.available ||
         o("WAWebSocketModel").Socket.stream !==
           o("WAWebSocketConstants").SOCKET_STREAM.CONNECTED ||
         (v.clear(),
         g.forEach(function (e, t) {
-          (b !== "batch" || e.rowHolds > 0) && j(t, e);
+          (b !== "batch" || e.rowHolds > 0) && Y(t, e);
         }));
     }
-    function X() {
+    function ee() {
       var e = null;
       g.forEach(function (t, n) {
         t.rowHolds === 0 && (e = n);
@@ -283,40 +306,40 @@ __d(
       var n = g.get(t);
       return (g.delete(t), b === "batch" && n != null && y.set(t, n), !0);
     }
-    function Y(e, t) {
+    function te(e, t) {
       (h.get(e) === t
         ? h.delete(e)
         : y.get(e) === t
           ? y.delete(e)
-          : g.get(e) === t && (g.delete(e), J()),
-        W());
+          : g.get(e) === t && (g.delete(e), ne()),
+        H());
     }
-    function J() {
-      C || (h.size === 0 && y.size === 0) || ((C = !0), queueMicrotask(Z));
+    function ne() {
+      C || (h.size === 0 && y.size === 0) || ((C = !0), queueMicrotask(re));
     }
-    function Z() {
+    function re() {
       C = !1;
       for (var e of h) {
         var t = e[0],
           n = e[1];
-        if (g.size >= u && !X()) return;
-        (h.delete(t), H(t, n, "row"));
+        if (g.size >= u && !ee()) return;
+        (h.delete(t), K(t, n, "row"));
       }
       for (var r of y) {
         var o = r[0],
           a = r[1];
         if (g.size >= u) return;
-        (y.delete(o), H(o, a, "prefetch"));
+        (y.delete(o), K(o, a, "prefetch"));
       }
     }
-    function ee(e) {
+    function oe(e) {
       var t, n;
       return e == null
         ? !1
-        : ((t = oe(e)) == null ? void 0 : t.isOnline) === !0 ||
-            ((n = re(e)) == null ? void 0 : n.isOnline) === !0;
+        : ((t = se(e)) == null ? void 0 : t.isOnline) === !0 ||
+            ((n = le(e)) == null ? void 0 : n.isOnline) === !0;
     }
-    function te() {
+    function ae() {
       return new Set(
         [].concat(
           o("WAWebPresenceCollection")
@@ -331,14 +354,14 @@ __d(
                 .getOnlineStatusKeys()
                 .filter(function (e) {
                   var t;
-                  return ((t = oe(e)) == null ? void 0 : t.isOnline) === !0;
+                  return ((t = se(e)) == null ? void 0 : t.isOnline) === !0;
                 })
             : [],
-          Array.from(ae().values())
+          Array.from(ue().values())
             .filter(function (e) {
               var t,
                 n = e.key;
-              return ((t = re(n)) == null ? void 0 : t.isOnline) === !0;
+              return ((t = le(n)) == null ? void 0 : t.isOnline) === !0;
             })
             .map(function (e) {
               var t = e.key;
@@ -347,43 +370,43 @@ __d(
         ),
       );
     }
-    function ne(e) {
+    function ie(e) {
       var t,
-        n = e == null ? null : oe(e);
+        n = e == null ? null : se(e);
       return (n == null ? void 0 : n.isOnline) === !0
         ? n
-        : (t = re(e)) != null
+        : (t = le(e)) != null
           ? t
           : n;
     }
-    function re(e) {
+    function le(e) {
       var t,
         n =
           e == null
             ? null
-            : (t = ae().get(e.toString())) == null
+            : (t = ue().get(e.toString())) == null
               ? void 0
               : t.presence;
-      return n == null || e == null ? null : oe(e) == null ? n : null;
+      return n == null || e == null ? null : se(e) == null ? n : null;
     }
-    function oe(e) {
+    function se(e) {
       var t = o("WAWebPresenceCollection").PresenceCollection.get(e),
-        n = t == null ? null : ie(t);
+        n = t == null ? null : ce(t);
       return n == null &&
         b === "batch" &&
         (t == null ? void 0 : t.hasData) !== !0
         ? o("WAWebContactsAndGroupsOnlineStatus").getOnlineStatus(e)
         : n;
     }
-    function ae() {
+    function ue() {
       if (!o("WAWebContactsAndGroupsSampleData").isSampleDataOn()) return S;
       var e = o("WAWebContactsAndGroupsSampleData").getSampleDataSession();
-      if (L.size === 0 || E !== e) {
+      if (k.size === 0 || I !== e) {
         var t = o("WATimeUtils").unixTime();
-        ((L = new Map(
+        ((k = new Map(
           r("compactMap")(
             o("WAWebContactsAndGroupsSampleData").getSampleContacts(),
-            x,
+            M,
           )
             .slice(0, p + _)
             .map(function (e, n) {
@@ -402,11 +425,11 @@ __d(
               ];
             }),
         )),
-          (E = e));
+          (I = e));
       }
-      return L;
+      return k;
     }
-    function ie(e) {
+    function ce(e) {
       if (e.isOnline === !0) return { isOnline: !0, lastSeen: null };
       var t = e.chatstate,
         n = t != null && t.deny !== !0 ? t.t : null;
@@ -415,14 +438,15 @@ __d(
     ((l.MAX_PRESENCE_ROWS = u),
       (l.PRESENCE_CHANGE = c),
       (l.ONLINE_CHANGE = d),
-      (l.getPresenceEvents = k),
-      (l.getContactPresenceKey = x),
-      (l.getContactPresenceKeyForId = $),
-      (l.requestContactPresence = P),
-      (l.prefetchContactPresence = N),
-      (l.isContactOnline = ee),
-      (l.getOnlinePresenceKeys = te),
-      (l.getContactPresence = ne));
+      (l.getPresenceEvents = T),
+      (l.holdPresenceEvents = D),
+      (l.getContactPresenceKey = M),
+      (l.getContactPresenceKeyForId = w),
+      (l.requestContactPresence = A),
+      (l.prefetchContactPresence = F),
+      (l.isContactOnline = oe),
+      (l.getOnlinePresenceKeys = ae),
+      (l.getContactPresence = ie));
   },
   98,
 );

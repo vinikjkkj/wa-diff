@@ -41,7 +41,24 @@ __d(
       );
     }
     function d(e, t, n, r) {
-      o("WAWebContactsAndGroupsLogging").logPeopleAction({
+      o("WAWebContactsAndGroupsLogging").logPeopleAction(p(e, t, n, r));
+    }
+    function m(e, t, n, r) {
+      var a = null;
+      return {
+        onConfirmed: function () {
+          ((a = o("WAWebContactsAndGroupsLogging").notePeopleTap()), r());
+        },
+        onDone: function (i) {
+          return o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
+            p(e, t, n, i),
+            a,
+          );
+        },
+      };
+    }
+    function p(e, t, n, r) {
+      return {
         action: e,
         errorCode: r == null ? void 0 : r.errorCode,
         failedCount: r == null ? void 0 : r.failedCount,
@@ -49,13 +66,14 @@ __d(
         itemCount: n,
         surface: "selection_bar",
         target: t,
-      });
+      };
     }
     ((l.logSelectionFirstTick = e),
       (l.logSelectionCancel = s),
       (l.logSelectionLeft = u),
       (l.logAddedToGroups = c),
-      (l.logSelectionBarAction = d));
+      (l.logSelectionBarAction = d),
+      (l.logSelectionBarRun = m));
   },
   98,
 );

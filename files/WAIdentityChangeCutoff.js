@@ -23,7 +23,7 @@ __d(
     function u(t, n, r) {
       if (
         t == null ||
-        !o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
+        !o("WASenderKeyRotationGating").isSenderKeyDistributionRecordEnabled()
       )
         return new Set();
       var a = new Set(
@@ -59,7 +59,7 @@ __d(
       var a = new Set();
       if (
         !c(t) ||
-        !o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
+        !o("WASenderKeyRotationGating").isSenderKeyDistributionRecordEnabled()
       )
         return a;
       var i = r.permittedIdentitiesPerDevice;

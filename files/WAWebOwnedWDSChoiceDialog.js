@@ -1,10 +1,8 @@
 __d(
   "WAWebOwnedWDSChoiceDialog",
-  ["WAWebModalManager", "WDSDialogBridge", "react"],
+  ["WAWebModalManager", "WDSDialogBridge"],
   function (t, n, r, o, a, i, l) {
-    var e,
-      s = e || (e = o("react"));
-    function u(e, t) {
+    function e(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.closeSupportModal,
         a = r === void 0 ? !1 : r,
@@ -37,7 +35,7 @@ __d(
         );
       return u;
     }
-    l.openOwnedWDSChoiceDialog = u;
+    l.openOwnedWDSChoiceDialog = e;
   },
   98,
 );

@@ -5,6 +5,7 @@ __d(
     "WAWebChatGetters",
     "WAWebContactsAndGroupsLogging",
     "WAWebFrontendContactGetters",
+    "WAWebMuteGetters",
     "WAWebUIListener",
   ],
   function (t, n, r, o, a, i, l) {
@@ -66,7 +67,16 @@ __d(
         key: "left:" + e.id.toString(),
       };
     }
-    function d(e, t) {
+    function d(e) {
+      return {
+        events: [{ event: "change:expiration", source: e.mute }],
+        isDone: function () {
+          return o("WAWebMuteGetters").getIsMuted(e.mute);
+        },
+        key: "muted:" + e.id.toString(),
+      };
+    }
+    function m(e, t) {
       return {
         events: [{ event: "change:isContactBlocked", source: e }],
         isDone: function () {
@@ -75,7 +85,7 @@ __d(
         key: "blocked:" + e.id.toString(),
       };
     }
-    function m(e) {
+    function p(e) {
       return {
         events: [{ event: "change:membershipApprovalRequest", source: e }],
         isDone: function () {
@@ -84,7 +94,7 @@ __d(
         key: "join_requested:" + e.id.toString(),
       };
     }
-    function p(e) {
+    function _(e) {
       return {
         events: [
           { event: "add", source: o("WAWebChatCollection").ChatCollection },
@@ -102,9 +112,10 @@ __d(
     }
     ((l.watchPeopleOutcome = u),
       (l.getLeftWatch = c),
-      (l.getBlockedWatch = d),
-      (l.getJoinRequestedWatch = m),
-      (l.getJoinedWatch = p));
+      (l.getMutedWatch = d),
+      (l.getBlockedWatch = m),
+      (l.getJoinRequestedWatch = p),
+      (l.getJoinedWatch = _));
   },
   98,
 );

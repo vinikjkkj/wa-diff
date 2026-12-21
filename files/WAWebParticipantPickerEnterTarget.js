@@ -71,7 +71,7 @@ __d(
           return !n.has(u(o("WAWebPersonRowPolicy").toPersonLid(e)));
         }),
         directoryContacts: t.directoryContacts.filter(function (e) {
-          return !n.has(u(e.lid));
+          return !n.has(u(e.id));
         }),
         canSelectUnknown: t.canSelectUnknown,
       });

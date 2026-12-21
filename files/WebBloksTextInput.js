@@ -282,12 +282,15 @@ __d(
             !ft.current &&
             !gt.current
           ) {
-            gt.current = !0;
-            var e = Ie.current;
-            (e instanceof HTMLInputElement ||
-              e instanceof HTMLTextAreaElement) &&
-              (e.value !== tt && lt(e.value),
-              document.activeElement === e && be != null && Fe(Y, be, [Y, Ae]));
+            var e;
+            ((gt.current = !0),
+              (e = document.getElementById("wbloks_text_input_label_state")) ==
+                null || e.remove());
+            var t = Ie.current;
+            (t instanceof HTMLInputElement ||
+              t instanceof HTMLTextAreaElement) &&
+              (t.value !== tt && lt(t.value),
+              document.activeElement === t && be != null && Fe(Y, be, [Y, Ae]));
           }
         },
         [Ae, Fe, Y, be, lt, Ie, tt],

@@ -11,13 +11,10 @@ __d(
     "WDSIconIcSchedule.react",
     "WDSIconIcScheduleFilled.react",
     "WDSIconIcWarning.react",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e,
-      u = e || (e = o("react"));
-    function c(e) {
+    function e(e) {
       var t,
         n = e.liveData,
         r = e.snapshotDisplayText,
@@ -29,7 +26,7 @@ __d(
             boostingStatusDisplayText: n.displayText,
           };
     }
-    function d(e) {
+    function u(e) {
       switch (e) {
         case o("WAWebCommonAdsTypes").BoostingStatus.ACTIVE:
           return {
@@ -74,7 +71,7 @@ __d(
           return null;
       }
     }
-    function m(e) {
+    function c(e) {
       switch (e) {
         case o("WAWebCommonAdsTypes").BoostingStatus.PENDING:
           return {
@@ -124,7 +121,7 @@ __d(
           };
       }
     }
-    function p(e) {
+    function d(e) {
       return e === o("WAWebCommonAdsTypes").BoostingStatus.ACTIVE ||
         e === o("WAWebCommonAdsTypes").BoostingStatus.SCHEDULED
         ? "secondaryPositive"
@@ -134,7 +131,7 @@ __d(
           ? "secondaryNegative"
           : "contentDeemphasized";
     }
-    function _(e, t) {
+    function m(e, t) {
       return t != null &&
         e !== o("WAWebCommonAdsTypes").BoostingStatus.PAUSING &&
         e !== o("WAWebCommonAdsTypes").BoostingStatus.RESUMING
@@ -151,11 +148,11 @@ __d(
                   ? s._(/*BTDS*/ "")
                   : null;
     }
-    ((l.applyLiveBoostingStatus = c),
-      (l.getAdStatusIcon = d),
-      (l.getStatusIconConfig = m),
-      (l.getBoostingStatusColorName = p),
-      (l.getBoostingStatusDisplayText = _));
+    ((l.applyLiveBoostingStatus = e),
+      (l.getAdStatusIcon = u),
+      (l.getStatusIconConfig = c),
+      (l.getBoostingStatusColorName = d),
+      (l.getBoostingStatusDisplayText = m));
   },
   226,
 );

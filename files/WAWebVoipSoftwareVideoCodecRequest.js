@@ -23,7 +23,6 @@ __d(
     }
     ((i.SOFTWARE_VIDEO_SOURCE_CAMERA = e),
       (i.SOFTWARE_VIDEO_SOURCE_SCREEN_SHARE = l),
-      (i.SOFTWARE_VIDEO_CODEC_UNAVAILABLE = s),
       (i.isSoftVideoCodecFailure = u),
       (i.requestSoftwareVideoEncoderOnWasm = c),
       (i.requestSoftwareVideoDecoderOnWasm = d),

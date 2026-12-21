@@ -1,10 +1,8 @@
 __d(
   "WAWebGroupAdminDecisionDialog",
-  ["WDSDialogBridge", "react"],
+  ["WDSDialogBridge"],
   function (t, n, r, o, a, i, l) {
-    var e,
-      s = e || (e = o("react"));
-    function u(e, t) {
+    function e(e, t) {
       var n = !1;
       o("WDSDialogBridge").openWDSDialogWithLifetime(
         e(function () {
@@ -15,7 +13,7 @@ __d(
         },
       );
     }
-    l.openDecisionDialog = u;
+    l.openDecisionDialog = e;
   },
   98,
 );

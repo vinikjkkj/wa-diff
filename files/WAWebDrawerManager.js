@@ -136,32 +136,34 @@ __d(
       })(),
       s = new e();
     function u() {
-      var e;
+      return c("left");
+    }
+    function c(e) {
+      var t;
       return {
         close: async function () {
-          var t = e,
-            n = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
-              "left",
-            );
-          return t == null || n == null || !n.isCurrentDrawer(t)
+          var n = t,
+            r = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(e);
+          return n == null || r == null || !r.isCurrentDrawer(n)
             ? !0
-            : n.closeDrawer(t);
+            : r.closeDrawer(n);
         },
         onDrawerIdAssigned: function (n) {
-          e = n;
+          t = n;
         },
       };
     }
-    function c() {
+    function d() {
       s.closeDrawerRight();
     }
-    function d() {
+    function m() {
       s.closeDrawerLeft();
     }
     ((l.DrawerManager = s),
       (l.createOwnedLeftDrawerClose = u),
-      (l.closeDrawerRight = c),
-      (l.closeDrawerLeft = d));
+      (l.createOwnedDrawerClose = c),
+      (l.closeDrawerRight = d),
+      (l.closeDrawerLeft = m));
   },
   98,
 );

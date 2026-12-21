@@ -3,6 +3,14 @@ __d(
   ["bx"],
   function (t, n, r, o, a, i, l) {
     var e = {
+      d3bcd525b22ecbcc5141a81703906efdf335804289ce3a9928116b563acab409: {
+        wasm: function () {
+          return r("bx")("112083");
+        },
+        workerGlue: function () {
+          return r("bx")("112084");
+        },
+      },
       f2e3c4c3d15d2bddac2e23a6cea7fd65a7f0d534c3089f0ac34bc53cf7280a82: {
         wasm: function () {
           return r("bx")("112081");
@@ -121,14 +129,6 @@ __d(
         },
         workerGlue: function () {
           return r("bx")("111371");
-        },
-      },
-      fdfc37eab5074a0f36acb420da40cf80670a8719dc656dc452233b86d29f36b8: {
-        wasm: function () {
-          return r("bx")("111361");
-        },
-        workerGlue: function () {
-          return r("bx")("111362");
         },
       },
     };

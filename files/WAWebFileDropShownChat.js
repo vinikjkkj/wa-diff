@@ -2,10 +2,10 @@ __d(
   "WAWebFileDropShownChat",
   [
     "WALogger",
-    "WAWebChatCollection",
     "WAWebChatEntryPoint",
     "WAWebCmd",
     "WAWebGetConversationPanelKey",
+    "WAWebGetMaybeActiveChat",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -41,7 +41,7 @@ __d(
       var e;
       return u > 0
         ? c
-        : (e = o("WAWebChatCollection").ChatCollection.getActive()) == null
+        : (e = o("WAWebGetMaybeActiveChat").getMaybeActiveChat()) == null
           ? void 0
           : e.id;
     }

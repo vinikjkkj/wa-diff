@@ -76,7 +76,12 @@ __d(
       var n = _(e.length),
         r = o("WAWebContactsAndGroupsRequestPacers").startDeleteBatch(e.length),
         a = o("WAWebContactsAndGroupsOneByOne")
-          .runOneByOneForResult(e, f, r.pacer)
+          .runOneByOneForResult(
+            e,
+            f,
+            r.pacer,
+            o("WAWebContactsAndGroupsRequestPacers").deleteRateLimit.waitOut,
+          )
           .finally(r.end),
         i = a.then(function (t) {
           var n = t.failedCount;

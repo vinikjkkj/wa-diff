@@ -3,11 +3,11 @@ __d(
   [
     "fbt",
     "WALogger",
+    "WAWebChatSelectModal.react",
     "WAWebMediaOpaqueData",
     "WAWebModalManager",
     "WAWebMsgType",
     "WAWebPrepRawMedia",
-    "WAWebSelectModal.react",
     "WAWebSelectModalFooter.react",
     "WAWebSendMsgResultAction",
     "WAWebServerPropConstants",
@@ -26,9 +26,8 @@ __d(
       _ = 1;
     function f(e) {
       o("WAWebModalManager").ModalManager.openSupportModal(
-        d.jsx(o("WAWebSelectModal.react").SelectModal, {
+        d.jsx(o("WAWebChatSelectModal.react").ChatSelectModal, {
           excludeAcp2RestrictedChats: !0,
-          listType: o("WAWebSelectModal.react").ListType.ChatSelectModal,
           maxItems: o("WAWebServerPropConstants").MULTICAST_LIMIT_GLOBAL,
           multipleSelectionFooterType: o("WAWebSelectModalFooter.react")
             .FooterType.SEND,

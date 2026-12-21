@@ -711,6 +711,7 @@ __d(
           );
         }),
         o("WAWebSyncdConst").SyncActionState.Success,
+        o("WAWebSyncdConst").Actions.BusinessBroadcastList,
       );
       await o("WAWebSyncdDbCallbacksApi").writeSyncdLog(
         e,

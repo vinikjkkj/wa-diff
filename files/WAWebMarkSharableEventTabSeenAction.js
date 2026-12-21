@@ -9,32 +9,32 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     function e() {
-      var e = o("WATimeUtils").unixTime(),
-        t = babelHelpers.extends(
-          {},
-          o(
-            "WAWebSharableEventTabSeenChanges",
-          ).getSharableEventTabSeenChanges(),
-        );
-      (o("WAWebSharableEventCollection").SharableEventCollection.forEach(
-        function (n) {
-          n.unseenChangeFlags > 0 &&
-          n.status !==
-            o("WAWebSharableEventStorageEnums").SharableEventStoredStatus
-              .Canceled &&
-          o("WAWebSharableEventTiming").computeSharableEventEffectiveEndTsSec(
-            n,
-          ) > e
-            ? (t[n.id] = n.lastChangeTsUsec)
-            : delete t[n.id];
-        },
-      ),
-        o("WAWebSharableEventTabSeenChanges").saveSharableEventTabSeenChanges(
-          t,
+      var e = o(
+        "WAWebSharableEventTabSeenChanges",
+      ).readSharableEventTabSeenChanges();
+      if (e != null) {
+        var t = o("WATimeUtils").unixTime(),
+          n = babelHelpers.extends({}, e);
+        (o("WAWebSharableEventCollection").SharableEventCollection.forEach(
+          function (e) {
+            e.unseenChangeFlags > 0 &&
+            e.status !==
+              o("WAWebSharableEventStorageEnums").SharableEventStoredStatus
+                .Canceled &&
+            o("WAWebSharableEventTiming").computeSharableEventEffectiveEndTsSec(
+              e,
+            ) > t
+              ? (n[e.id] = e.lastChangeTsUsec)
+              : delete n[e.id];
+          },
         ),
-        o(
-          "WAWebSharableEventCollection",
-        ).SharableEventCollection.updateUnseenChangesEnd());
+          o("WAWebSharableEventTabSeenChanges").saveSharableEventTabSeenChanges(
+            n,
+          ),
+          o(
+            "WAWebSharableEventCollection",
+          ).SharableEventCollection.updateUnseenChangesEnd());
+      }
     }
     l.markSharableEventTabSeen = e;
   },

@@ -3,8 +3,10 @@ __d(
   [
     "WALogger",
     "WAWebChatCollection",
+    "WAWebContactsAndGroupsActivityMedia",
     "WAWebContactsAndGroupsDBStoredMessages",
     "WAWebContactsAndGroupsLastSeen",
+    "WAWebContactsAndGroupsMediaAlbums",
     "WAWebContactsAndGroupsNewMediaRules",
     "WAWebContactsAndGroupsSession",
     "WAWebContactsAndGroupsSuggestionDismissals",
@@ -15,31 +17,34 @@ __d(
     "WAWebMsgCollection",
     "WAWebMsgGetters",
     "WAWebPonyfillsIdleCallback",
+    "compactMap",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u,
-      c = 100,
-      d = 2 * o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL,
-      m = (u = o(
+      c,
+      d,
+      m = 100,
+      p = (d = o(
         "WAWebContactsAndGroupsSession",
       )).createContactsAndGroupsSessionValue(null),
-      p = u.createContactsAndGroupsSessionValue(null),
-      _ = new Map(),
-      f = u.createContactsAndGroupsSessionValue(_),
-      g = u.createContactsAndGroupsSessionValue(null),
+      _ = d.createContactsAndGroupsSessionValue(null),
+      f = d.createContactsAndGroupsSessionValue(null),
+      g = d.createContactsAndGroupsSessionValue(null),
       h = new Set(),
-      y = u.createContactsAndGroupsSessionValue(h),
-      C = new (r("WAWebEventEmitter"))();
-    function b() {
-      return m.get();
+      y = d.createContactsAndGroupsSessionValue(h),
+      C = new Set(),
+      b = new Set(),
+      v = new (r("WAWebEventEmitter"))();
+    function S() {
+      return p.get();
     }
-    function v(e) {
+    function R(e) {
       return g.get() === e;
     }
-    function S(t) {
+    function L(t) {
       var n,
         a,
         i = o(
@@ -47,60 +52,55 @@ __d(
         ).getContactsAndGroupsLastSeenBeforeThisVisit();
       if (
         !(
-          ((n = m.get()) == null ? void 0 : n.lastSeen) === i ||
-          ((a = p.get()) == null ? void 0 : a.lastSeen) === i
+          ((n = p.get()) == null ? void 0 : n.lastSeen) === i ||
+          ((a = _.get()) == null ? void 0 : a.lastSeen) === i
         )
       ) {
-        var l = { lastSeen: i };
-        (p.set(l), f.set(_), y.set(h));
+        var l = { lastSeen: i, pending: new Map(), removed: new Set() };
+        _.set(l);
         var s = t - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS;
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-          P(s, t, function () {
-            return p.get() === l;
+          B(s, t, function () {
+            return _.get() === l;
           })
             .then(function (e) {
-              if (p.get() === l) {
-                p.set(null);
-                var n = y.get(),
-                  r = Array.from(f.get().values()).filter(function (e) {
-                    return !n.has(e.id.toString());
+              var n = e.albumChats,
+                r = e.entries;
+              if (_.get() === l) {
+                (_.set(null), y.set(n), b.clear());
+                var o = l.removed,
+                  a = Array.from(l.pending.values()).filter(function (e) {
+                    return !o.has(e.id.toString());
                   });
-                (f.set(_),
-                  y.set(h),
-                  m.set(
-                    I(
-                      {
-                        entries: e.filter(function (e) {
-                          var t = e.key;
-                          return !n.has(t);
-                        }),
-                        lastSeen: i,
-                        since: s,
-                      },
-                      r,
-                      t,
-                    ),
+                (p.set(
+                  $(
+                    {
+                      entries: r.filter(function (e) {
+                        var t = e.key;
+                        return !o.has(t);
+                      }),
+                      lastSeen: i,
+                      since: s,
+                    },
+                    a,
+                    t,
                   ),
-                  C.trigger("change"));
-                var o = new Set(
-                  e.map(function (e) {
+                ),
+                  v.trigger("change"));
+                var u = new Set(
+                  r.map(function (e) {
                     var t = e.key;
                     return t;
                   }),
                 );
-                E(function (e) {
+                T(function (e) {
                   var t = e.key;
-                  return o.has(t);
+                  return u.has(t);
                 });
               }
             })
             .catch(function (t) {
-              (p.get() === l &&
-                (p.set(null),
-                f.set(_),
-                y.set(h),
-                g.set(i),
-                C.trigger("change")),
+              (_.get() === l && (_.set(null), g.set(i), v.trigger("change")),
                 o("WALogger")
                   .WARN(
                     e ||
@@ -113,21 +113,81 @@ __d(
         });
       }
     }
-    function R(e, t) {
-      if (p.get() != null) {
-        f.set(new Map(f.get()).set(e.id.toString(), e));
+    function E(e, t) {
+      var n = _.get();
+      if (n != null) {
+        n.pending.set(e.id.toString(), e);
         return;
       }
-      var n = m.get(),
-        r = n != null ? I(n, [e], t) : null;
-      r != null && r !== n && (m.set(r), C.trigger("change"));
+      var a = p.get();
+      if (!(a == null || !M(e, a.since, t))) {
+        var i = f.get();
+        if (i != null && i.lastSeen === a.lastSeen) {
+          i.msgs.push(e);
+          return;
+        }
+        var l = { lastSeen: a.lastSeen, msgs: [e], now: t };
+        (f.set(l),
+          Promise.resolve()
+            .then(function () {
+              return D(l);
+            })
+            .catch(function (e) {
+              o("WALogger")
+                .WARN(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "addNewMedia: adding arrived media failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e));
+            }));
+      }
     }
-    function L(e) {
-      k(new Set([e]));
+    function k(e) {
+      x(new Set([e]));
     }
-    async function E(e) {
-      var t = m.get();
-      if (!(t == null || p.get() != null)) {
+    function I(e) {
+      var t = p.get(),
+        n = y.get();
+      if (t == null || n.size === 0) return h;
+      var r = new Map(
+          Array.from(
+            o("WAWebContactsAndGroupsMediaAlbums").getUnloadedAlbumMedia(
+              t,
+              n,
+              e,
+            ),
+          )
+            .map(function (e) {
+              var t = e[0],
+                n = e[1];
+              return [
+                t,
+                n.filter(function (e) {
+                  return !b.has(e);
+                }),
+              ];
+            })
+            .filter(function (e) {
+              var t = e[1];
+              return t.length > 0;
+            }),
+        ),
+        a = Array.from(r.values())
+          .flat()
+          .filter(function (e) {
+            return (
+              !o("WAWebContactsAndGroupsActivityMedia").isActivityMediaLoading(
+                e,
+              ) && !C.has(e)
+            );
+          });
+      return (a.length > 0 && O(t.lastSeen, a), new Set(r.keys()));
+    }
+    async function T(e) {
+      var t = p.get();
+      if (!(t == null || _.get() != null)) {
         var n = t.entries.filter(e).map(function (e) {
           var t = e.key;
           return t;
@@ -138,8 +198,8 @@ __d(
               i = await o(
                 "WAWebContactsAndGroupsDBStoredMessages",
               ).getStoredMsgIds(n);
-            ((a = m.get()) == null ? void 0 : a.lastSeen) === t.lastSeen &&
-              k(
+            ((a = p.get()) == null ? void 0 : a.lastSeen) === t.lastSeen &&
+              x(
                 new Set(
                   n.filter(function (e) {
                     return !i.has(e);
@@ -149,8 +209,8 @@ __d(
           } catch (e) {
             o("WALogger")
               .WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
                     "recheckNewMedia: checking stored media failed",
                   ])),
               )
@@ -158,78 +218,94 @@ __d(
           }
       }
     }
-    function k(e) {
-      if (e.size !== 0) {
-        p.get() != null &&
-          y.set(new Set([].concat(Array.from(y.get()), Array.from(e))));
-        var t = f.get();
-        Array.from(e).some(function (e) {
-          return t.has(e);
-        }) &&
-          f.set(
-            new Map(
-              Array.from(t).filter(function (t) {
-                var n = t[0];
-                return !e.has(n);
-              }),
-            ),
-          );
-        var n = m.get();
-        n != null &&
-          n.entries.some(function (t) {
-            var n = t.key;
-            return e.has(n);
-          }) &&
-          (m.set(
-            babelHelpers.extends({}, n, {
-              entries: n.entries.filter(function (t) {
-                var n = t.key;
-                return !e.has(n);
-              }),
-            }),
-          ),
-          C.trigger("change"));
+    function D(e) {
+      if (f.get() === e) {
+        f.set(null);
+        var t = p.get();
+        if (!(t == null || t.lastSeen !== e.lastSeen)) {
+          var n = $(t, e.msgs, e.now);
+          n !== t && (p.set(n), v.trigger("change"));
+        }
       }
     }
-    function I(e, t, n) {
-      var r = new Set(
+    function x(e) {
+      var t = _.get();
+      e.forEach(function (e) {
+        (t == null || t.removed.add(e), t == null || t.pending.delete(e));
+      });
+      var n = f.get();
+      n != null &&
+        (n.msgs = n.msgs.filter(function (t) {
+          return !e.has(t.id.toString());
+        }));
+      var r = p.get();
+      r != null &&
+        r.entries.some(function (t) {
+          var n = t.key;
+          return e.has(n);
+        }) &&
+        (p.set(
+          babelHelpers.extends({}, r, {
+            entries: r.entries.filter(function (t) {
+              var n = t.key;
+              return !e.has(n);
+            }),
+          }),
+        ),
+        v.trigger("change"));
+    }
+    function $(e, t, n) {
+      var r = t.filter(function (t) {
+        return M(t, e.since, n);
+      });
+      if (r.length === 0) return e;
+      var a = new Set(
           e.entries.map(function (e) {
             var t = e.key;
             return t;
           }),
         ),
-        a = o(
+        i = o(
           "WAWebContactsAndGroupsSuggestionDismissals",
         ).createAttentionItemDismissedCheck("newMedia", n),
-        i = t
-          .filter(function (t) {
-            return T(t, e.since, n, a);
-          })
-          .map(D)
-          .filter(function (e) {
-            var t = e.key;
-            return !r.has(t);
-          });
-      return i.length > 0
-        ? babelHelpers.extends({}, e, {
-            entries: [].concat(i, e.entries).sort($),
-          })
-        : e;
+        l = [];
+      return (
+        r.forEach(function (e) {
+          var t = o("WAWebMsgGetters").getId(e).toString();
+          !a.has(t) && !i(t) && (a.add(t), l.push(w(e)));
+        }),
+        l.length > 0
+          ? babelHelpers.extends({}, e, {
+              entries: P(l.reverse().sort(F), e.entries),
+            })
+          : e
+      );
     }
-    function T(e, t, n, r) {
-      var a = o("WAWebChatCollection").ChatCollection.get(
+    function P(e, t) {
+      for (var n = [], r = 0, o = 0; r < e.length || o < t.length; )
+        o >= t.length || (r < e.length && F(e[r], t[o]) <= 0)
+          ? n.push(e[r++])
+          : n.push(t[o++]);
+      return n;
+    }
+    function N(e, t, n, r) {
+      return M(e, t, n) && !r(o("WAWebMsgGetters").getId(e).toString());
+    }
+    function M(e, t, n) {
+      if (
+        !o("WAWebContactsAndGroupsNewMediaRules").isNewMediaMsg(e, t, n) ||
+        o("WAWebContactsAndGroupsNewMediaRules").getNewMediaKind(e) ===
+          "document"
+      )
+        return !1;
+      var r = o("WAWebChatCollection").ChatCollection.get(
         o("WAWebMsgGetters").getId(e).remote,
       );
       return (
-        a != null &&
-        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaChat(a) &&
-        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaMsg(e, t, n) &&
-        o("WAWebContactsAndGroupsNewMediaRules").getNewMediaKind(e) !==
-          "document" &&
-        !r(o("WAWebMsgGetters").getId(e).toString())
+        r != null && o("WAWebContactsAndGroupsNewMediaRules").isNewMediaChat(r)
       );
     }
-    function D(e) {
+    function w(e) {
       return {
         author: o("WAWebMsgGetters").getAuthor(e),
         chatId: o("WAWebMsgGetters").getId(e).remote,
@@ -245,7 +321,7 @@ __d(
         t: o("WAWebMsgGetters").getT(e),
       };
     }
-    function x(e) {
+    function A(e) {
       var t = o("WAWebMsgGetters").getId(e),
         n = t.remote,
         r = o("WAWebChatCollection").ChatCollection.get(n);
@@ -255,75 +331,142 @@ __d(
           o("WAWebContactsAndGroupsNewMediaRules").hasNewMediaPersonTrust(r))
       );
     }
-    function $(e, t) {
+    function F(e, t) {
       return t.t - e.t;
     }
-    async function P(e, t, n) {
-      var r = new Map(),
-        a = new Map(),
-        i = o(
+    async function O(e, t) {
+      var n = function () {
+        var t;
+        return ((t = p.get()) == null ? void 0 : t.lastSeen) === e;
+      };
+      t.forEach(function (e) {
+        return C.add(e);
+      });
+      try {
+        var a = await o(
+          "WAWebContactsAndGroupsActivityMedia",
+        ).loadActivityMediaByKey(t, n);
+        n() &&
+          x(
+            new Set(
+              t.filter(function (e) {
+                return !a.has(e);
+              }),
+            ),
+          );
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "refillNewMedia: loading what albums show failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e));
+      } finally {
+        (n() &&
+          t
+            .filter(function (e) {
+              return o("WAWebMsgCollection").MsgCollection.get(e) == null;
+            })
+            .forEach(function (e) {
+              return b.add(e);
+            }),
+          t.forEach(function (e) {
+            return C.delete(e);
+          }),
+          v.trigger("change"));
+      }
+    }
+    async function B(e, t, n) {
+      var a = new Map(),
+        i = new Map(),
+        l = o(
           "WAWebContactsAndGroupsSuggestionDismissals",
         ).createAttentionItemDismissedCheck("newMedia", t),
-        l = function (o) {
-          o.filter(function (n) {
-            return T(n, e, t, i);
+        s = function (r) {
+          r.filter(function (n) {
+            return N(n, e, t, l);
           }).forEach(function (e) {
-            var t = D(e);
-            (r.set(t.key, t), N(a, e));
+            var t = w(e);
+            (a.set(t.key, t), W(i, e));
           });
         };
-      (await M(!1, e, n, l), await M(!0, e, n, l));
-      var s = Array.from(a.values())
-        .flat()
-        .filter(function (e) {
-          return (
-            o("WAWebMsgCollection").MsgCollection.get(e.id) == null && x(e)
-          );
-        });
+      (await q(!1, e, n, s), await q(!0, e, n, s));
+      var u = new Map(
+          Array.from(i.values())
+            .flat()
+            .filter(A)
+            .map(function (e) {
+              return [o("WAWebMsgGetters").getId(e).toString(), e];
+            }),
+        ),
+        c = Array.from(a.values()).sort(F),
+        d = new Set(
+          Array.from(u.values(), function (e) {
+            return o("WAWebMsgGetters").getId(e).remote.toString();
+          }),
+        ),
+        m = o("WAWebContactsAndGroupsMediaAlbums").getUnloadedAlbumMedia(
+          { entries: c, lastSeen: 0, since: e },
+          d,
+          t,
+        );
       return (
-        s.length > 0 &&
-          n() &&
-          (await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
-            void 0,
-            s,
-            { add: "search" },
-            "msgCollectionGetAllMedia",
-          )),
-        Array.from(r.values()).sort($)
+        await o("WAWebContactsAndGroupsActivityMedia").loadActivityMedia(
+          r("compactMap")(Array.from(m.values()).flat(), function (e) {
+            return u.get(e);
+          }),
+          n,
+        ),
+        { albumChats: d, entries: c }
       );
     }
-    function N(e, t) {
+    function W(e, t) {
       var n,
         r = o("WAWebMsgGetters").getId(t).remote.toString(),
         a = [t].concat((n = e.get(r)) != null ? n : []).sort(function (e, t) {
           return o("WAWebMsgGetters").getT(e) - o("WAWebMsgGetters").getT(t);
         });
-      e.set(r, a.length > 2 * d ? [].concat(a.slice(0, d), a.slice(-d)) : a);
+      e.set(
+        r,
+        a.length >
+          o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL + 1
+          ? [].concat(
+              a.slice(
+                0,
+                o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL,
+              ),
+              [a[a.length - 1]],
+            )
+          : a,
+      );
     }
-    async function M(e, t, n, r, a) {
+    async function q(e, t, n, r, a) {
       if ((a === void 0 && (a = null), !!n())) {
         var i = await o("WAWebDBMessageFindLocal").getMediaMessagesWithLinkFlag(
-          c,
+          m,
           a,
           e,
           t,
         );
         (r(i.msgs),
-          i.msgs.length === c &&
+          i.msgs.length === m &&
             i.cursor != null &&
             (await new Promise(function (e) {
               return o("WAWebPonyfillsIdleCallback").requestIdleCallback(e);
             }),
-            await M(e, t, n, r, i.cursor)));
+            await q(e, t, n, r, i.cursor)));
       }
     }
-    ((l.newMediaChanges = C),
-      (l.getNewMediaVisit = b),
-      (l.hasNewMediaFailed = v),
-      (l.requestNewMedia = S),
-      (l.addNewMedia = R),
-      (l.removeNewMedia = L),
-      (l.recheckNewMedia = E));
+    ((l.newMediaChanges = v),
+      (l.getNewMediaVisit = S),
+      (l.hasNewMediaFailed = R),
+      (l.requestNewMedia = L),
+      (l.addNewMedia = E),
+      (l.removeNewMedia = k),
+      (l.refillNewMedia = I),
+      (l.recheckNewMedia = T));
   },
   98,
 );

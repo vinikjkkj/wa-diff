@@ -2,10 +2,10 @@ __d(
   "WAWebShareQRCodeImageAction",
   [
     "WALogger",
+    "WAWebChatSelectModal.react",
     "WAWebMediaOpaqueData",
     "WAWebModalManager",
     "WAWebPrepRawMedia",
-    "WAWebSelectModal.react",
     "WAWebSelectModalFooter.react",
     "WAWebSendMsgResultAction",
     "WAWebServerPropConstants",
@@ -27,9 +27,8 @@ __d(
         i = e.onComplete,
         l = e.pickerTitle;
       o("WAWebModalManager").ModalManager.openSupportModal(
-        c.jsx(o("WAWebSelectModal.react").SelectModal, {
+        c.jsx(o("WAWebChatSelectModal.react").ChatSelectModal, {
           excludeAcp2RestrictedChats: !0,
-          listType: o("WAWebSelectModal.react").ListType.ChatSelectModal,
           maxItems: o("WAWebServerPropConstants").MULTICAST_LIMIT_GLOBAL,
           multipleSelectionFooterType: o("WAWebSelectModalFooter.react")
             .FooterType.SEND,

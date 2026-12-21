@@ -127,7 +127,9 @@ __d(
           var e = A().enqueue(
             function () {
               return u != null &&
-                o("WAWebCommsConnection").isInboundConnectionStale(t)
+                o(
+                  "WAWebOneQueueConnectionAbortGuard",
+                ).shouldSkipOneQueueOfflineWork(t)
                 ? (_e(), Promise.resolve(u.skipOnAbort()))
                 : (u == null || u.markStarted(), a(_e()));
             },
@@ -183,7 +185,9 @@ __d(
           var e = A().handleStanza(async function () {
             if (
               p != null &&
-              o("WAWebCommsConnection").isInboundConnectionStale(d)
+              o(
+                "WAWebOneQueueConnectionAbortGuard",
+              ).shouldSkipOneQueueOfflineWork(d)
             )
               return (_e(), p.skipOnAbort());
             p == null || p.markStarted();
@@ -403,7 +407,8 @@ __d(
       return e.size === 0 ? t() : Promise.allSettled(Array.from(e)).then(t);
     }
     function ae(e, t, n, r, a, i) {
-      return a != null && o("WAWebCommsConnection").isInboundConnectionStale(i)
+      return a != null &&
+        o("WAWebOneQueueConnectionAbortGuard").shouldSkipOneQueueOfflineWork(i)
         ? Promise.resolve(a())
         : n != null
           ? ie(e, t, n, r, a, i)
@@ -418,14 +423,19 @@ __d(
         d = Promise.all([P, c]).then(async function () {
           if (
             !(
-              i != null && o("WAWebCommsConnection").isInboundConnectionStale(l)
+              i != null &&
+              o(
+                "WAWebOneQueueConnectionAbortGuard",
+              ).shouldSkipOneQueueOfflineWork(l)
             ) &&
             s()
           ) {
             if (
               (await ce(),
               i != null &&
-                o("WAWebCommsConnection").isInboundConnectionStale(l))
+                o(
+                  "WAWebOneQueueConnectionAbortGuard",
+                ).shouldSkipOneQueueOfflineWork(l))
             )
               return;
             await u();
@@ -482,7 +492,9 @@ __d(
         n && (me(D, l), me(x, r != null ? r : l)),
         l.then(function () {
           return a != null &&
-            o("WAWebCommsConnection").isInboundConnectionStale(i)
+            o(
+              "WAWebOneQueueConnectionAbortGuard",
+            ).shouldSkipOneQueueOfflineWork(i)
             ? a()
             : t();
         })

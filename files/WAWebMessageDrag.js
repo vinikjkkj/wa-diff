@@ -84,7 +84,7 @@ __d(
         ? v(e, r)
         : n &&
           I(t) &&
-          o("WAWebForwardDrag").addForwardDrag(e.dataTransfer, [t]);
+          o("WAWebForwardDrag").addForwardDrag(e.dataTransfer, [t], e.target);
     }
     function y(e, t) {
       var n = C(t);
@@ -96,7 +96,7 @@ __d(
       (r.clearData(),
         (r.effectAllowed = "copy"),
         L(e),
-        E(t) && o("WAWebForwardDrag").addForwardDrag(r, [t]),
+        E(t) && o("WAWebForwardDrag").addForwardDrag(r, [t], e.target),
         o("WAWebMediaDragOut").addMediaDragOut(r, t));
     }
     function C(e) {

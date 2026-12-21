@@ -4,11 +4,10 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = u(!1),
-      d = c;
-    l.default = d;
+      s = (e || (e = o("react"))).createContext,
+      u = s(!1),
+      c = u;
+    l.default = c;
   },
   98,
 );

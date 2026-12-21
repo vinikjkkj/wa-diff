@@ -2,6 +2,7 @@ __d(
   "WAWebContactsAndGroupsGroupSuggestions",
   [
     "WALogger",
+    "WATimeUtils",
     "WAWebCellRequestState",
     "WAWebContactsAndGroupsSampleData",
     "WAWebContactsAndGroupsSession",
@@ -13,26 +14,25 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 3600,
-      u = 2,
-      c = [
+      s = 2,
+      u = [
         { members: 2, subject: "Sunday League Football" },
         { members: 5, subject: "Yoga in the Park" },
       ],
-      d = "1203630000000099",
-      m = o(
+      c = "1203630000000099",
+      d = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue(new Set()),
-      p = o(
+      m = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue(null);
-    function _(e) {
-      var t = m.get(),
+    function p(e) {
+      var t = d.get(),
         n = e.filter(function (e) {
           return !t.has(e.id.toString());
         });
       n.length !== 0 &&
-        (m.set(
+        (d.set(
           new Set(
             [].concat(
               Array.from(t),
@@ -43,15 +43,15 @@ __d(
           ),
         ),
         n.forEach(function (e) {
-          return f(e, u);
+          return _(e, s);
         }));
     }
-    function f(t, n) {
+    function _(t, n) {
       o("WAWebRestoreSubgroupSuggestionsAction")
         .restoreSubgroupSuggestionsFromDb(t)
         .catch(function (a) {
           if (n > 0) {
-            f(t, n - 1);
+            _(t, n - 1);
             return;
           }
           o("WALogger")
@@ -63,11 +63,11 @@ __d(
             )
             .catching(r("getErrorSafe")(a))
             .sendLogs("contacts-and-groups-group-suggestions-read-failed");
-          var i = new Set(m.get());
-          (i.delete(t.id.toString()), m.set(i));
+          var i = new Set(d.get());
+          (i.delete(t.id.toString()), d.set(i));
         });
     }
-    function g(e) {
+    function f(e) {
       return e
         .flatMap(function (e) {
           var t,
@@ -80,17 +80,17 @@ __d(
                 ? t
                 : []
             )
-              .filter(b)
+              .filter(C)
               .sort(function (e, t) {
                 return t.t - e.t;
               });
           return r.length === 0 ? [] : [{ community: e, suggestions: r }];
         })
         .sort(function (e, t) {
-          return h(t) - h(e);
+          return g(t) - g(e);
         });
     }
-    function h(e) {
+    function g(e) {
       var t = e.suggestions;
       return Math.max.apply(
         Math,
@@ -102,7 +102,7 @@ __d(
         ),
       );
     }
-    function y(e, t) {
+    function h(e, t) {
       var n,
         a =
           (n = e.find(o("WAWebFrontendChatGetters").getIsCommunity)) != null
@@ -110,7 +110,7 @@ __d(
             : e[0],
         i = o("WAWebContactsAndGroupsSampleData").getSampleContacts();
       if (a == null || i.length === 0) return [];
-      var l = p.get();
+      var l = m.get();
       (l == null ||
         l.communityId !== a.id.toString() ||
         l.sampleDataSession !==
@@ -120,33 +120,33 @@ __d(
           sampleDataSession: o(
             "WAWebContactsAndGroupsSampleData",
           ).getSampleDataSession(),
-          suggestions: c.map(function (e, n) {
+          suggestions: u.map(function (e, n) {
             var l = e.members,
-              u = e.subject;
+              s = e.subject;
             return new (r("WAWebSubgroupSuggestionModel"))({
               desc: "",
-              groupId: o("WAWebWidFactory").createWid("" + d + n + "@g.us"),
+              groupId: o("WAWebWidFactory").createWid("" + c + n + "@g.us"),
               id: "sample-group-suggestion-" + n,
               isExistingGroup: !1,
               owner: i[n % i.length].id,
               parentGroupId: a.id,
               participantCount: l,
-              subject: u,
-              t: t - (n + 1) * s,
+              subject: s,
+              t: t - (n + 1) * o("WATimeUtils").HOUR_SECONDS,
             });
           }),
         }),
-        p.set(l));
-      var u = l.suggestions.filter(b);
-      return u.length === 0 ? [] : [{ community: a, suggestions: u }];
+        m.set(l));
+      var s = l.suggestions.filter(C);
+      return s.length === 0 ? [] : [{ community: a, suggestions: s }];
     }
-    function C(e) {
+    function y(e) {
       var t;
       return (
-        ((t = p.get()) == null ? void 0 : t.suggestions.includes(e)) === !0
+        ((t = m.get()) == null ? void 0 : t.suggestions.includes(e)) === !0
       );
     }
-    function b(e) {
+    function C(e) {
       var t = e.currentState;
       return (
         t === o("WAWebCellRequestState").State.Pending ||
@@ -154,11 +154,11 @@ __d(
         t === o("WAWebCellRequestState").State.Error
       );
     }
-    ((l.restoreGroupSuggestions = _),
-      (l.getPendingGroupSuggestions = g),
-      (l.getNewestTime = h),
-      (l.getSampleGroupSuggestions = y),
-      (l.isSampleGroupSuggestion = C));
+    ((l.restoreGroupSuggestions = p),
+      (l.getPendingGroupSuggestions = f),
+      (l.getNewestTime = g),
+      (l.getSampleGroupSuggestions = h),
+      (l.isSampleGroupSuggestion = y));
   },
   98,
 );

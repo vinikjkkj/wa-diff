@@ -1,6 +1,6 @@
 __d(
   "WAWebContactsAndGroupsDBStoredMessages",
-  ["WAWebSchemaMessage"],
+  ["WAWebDBMsgUtils", "WAWebSchemaMessage"],
   function (t, n, r, o, a, i, l) {
     async function e(e) {
       var t = await o("WAWebSchemaMessage")
@@ -8,7 +8,10 @@ __d(
         .anyOfPrimaryKeys(["id"], e);
       return new Set(t);
     }
-    l.getStoredMsgIds = e;
+    function s(e) {
+      return o("WAWebDBMsgUtils").getMsgsByMsgKey([].concat(e));
+    }
+    ((l.getStoredMsgIds = e), (l.getStoredMsgRows = s));
   },
   98,
 );

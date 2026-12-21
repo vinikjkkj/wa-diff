@@ -118,7 +118,7 @@ __d(
         );
       });
       var i = a.then(function (e) {
-        return new (o("WAWebActionToast.react").ActionType)(L(e));
+        return new (o("WAWebActionToast.react").ActionType)(R(e));
       });
       return (
         o("WAWebToastManager").ToastManager.open(
@@ -149,7 +149,9 @@ __d(
             ).getContactsAndGroupsGroupTitle(e);
           }),
           "NONE",
-          i.some(C) ? "SEMICOLON" : "COMMA",
+          i.some(o("WAWebContactsAndGroupsGroupTitle").isGroupNamedAfterMembers)
+            ? "SEMICOLON"
+            : "COMMA",
         ),
         u = n.length - d;
       return c.jsxs(c.Fragment, {
@@ -164,14 +166,14 @@ __d(
                   ])
                 : l,
           }),
-          S(n).map(function (e) {
+          v(n).map(function (e) {
             var t = e.community,
               n = e.groups;
             return c.jsx(
               "div",
               {
                 "data-testid": "contacts-and-groups-leave-groups-community",
-                children: c.jsx(b, { community: t, groups: n }),
+                children: c.jsx(C, { community: t, groups: n }),
               },
               t.id.toString(),
             );
@@ -195,18 +197,11 @@ __d(
     }
     y.displayName = y.name + " [from " + i.id + "]";
     function C(e) {
-      return (
-        o("WAWebContactsAndGroupsGroupTitle").getUnnamedGroupMetadata(
-          e.groupMetadata,
-        ) != null
-      );
-    }
-    function b(e) {
       var t = e.community,
         n = e.groups,
         r = t.title();
       return n.length === 1
-        ? c.jsx(v, {
+        ? c.jsx(b, {
             communityName: r,
             groupName: o(
               "WAWebContactsAndGroupsGroupTitle",
@@ -219,8 +214,8 @@ __d(
             ])
           : s._(/*BTDS*/ "", [s._plural(n.length, "count")]);
     }
-    b.displayName = b.name + " [from " + i.id + "]";
-    function v(e) {
+    C.displayName = C.name + " [from " + i.id + "]";
+    function b(e) {
       var t = e.communityName,
         n = e.groupName;
       return t !== ""
@@ -230,8 +225,8 @@ __d(
           ])
         : s._(/*BTDS*/ "", [s._param("group_name", n)]);
     }
-    v.displayName = v.name + " [from " + i.id + "]";
-    function S(e) {
+    b.displayName = b.name + " [from " + i.id + "]";
+    function v(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
@@ -249,11 +244,11 @@ __d(
         }).filter(function (e) {
           var t = e.community,
             n = e.groups;
-          return R(t, n);
+          return S(t, n);
         })
       );
     }
-    function R(e, t) {
+    function S(e, t) {
       var n,
         r,
         o =
@@ -270,7 +265,7 @@ __d(
         })
       );
     }
-    function L(e) {
+    function R(e) {
       var t = e.failedCount,
         n = e.leftCount,
         r = e.stoppedAtLimit;
@@ -286,7 +281,7 @@ __d(
               s._param("failedCount", t, [0]),
             ]);
     }
-    ((L.displayName = L.name + " [from " + i.id + "]"),
+    ((R.displayName = R.name + " [from " + i.id + "]"),
       (l.getLeavableGroups = m),
       (l.leaveGroupsFromContactsAndGroups = p),
       (l.leaveGroups = _));

@@ -5,35 +5,40 @@ __d(
     "use strict";
     var e = 0,
       s = null,
-      u = new WeakSet();
-    function c() {
+      u = null,
+      c = new WeakSet();
+    function d() {
       e++;
     }
-    function d() {
+    function m() {
       var t;
       return {
         rebuildCount: e,
         socketId: (t = o("WAComms").getComms()) == null ? void 0 : t.socketId,
       };
     }
-    function m() {
-      return s != null ? s : d();
+    function p() {
+      return s != null ? s : m();
     }
-    function p(e, t, n) {
+    function _(e, t, n) {
       var r = s;
-      s = n != null ? n : _(e);
+      s = n != null ? n : f(e);
       try {
         return t();
       } finally {
         s = r;
       }
     }
-    function _(t) {
-      if (t <= o("WAComms").DEFAULT_SOCKET_ID) return d();
+    function f(t) {
+      if (t <= o("WAComms").DEFAULT_SOCKET_ID) return m();
       var n = { rebuildCount: e, socketId: t };
-      return (o("WAComms").getComms() == null && u.add(n), n);
+      return (
+        o("WAComms").getComms() == null && c.add(n),
+        (u == null || S(n, u)) && (u = n),
+        n
+      );
     }
-    function f(e) {
+    function g(e) {
       if (
         e == null ||
         e.socketId == null ||
@@ -41,45 +46,68 @@ __d(
       )
         return !1;
       var t = o("WAComms").getComms();
-      return C(t) ? h(e, d()) : !1;
+      return R(t) ? C(e, m()) : !1;
     }
-    function g(t) {
+    function h(t) {
       return t == null ||
         t.socketId == null ||
         t.socketId <= o("WAComms").DEFAULT_SOCKET_ID
         ? !1
         : o("WAComms").getComms() == null
-          ? u.has(t)
+          ? c.has(t)
             ? t.rebuildCount !== e
             : !0
-          : !f(t);
+          : !g(t);
     }
-    function h(e, t) {
+    function y(t) {
+      return t == null ||
+        t.socketId == null ||
+        t.socketId <= o("WAComms").DEFAULT_SOCKET_ID ||
+        g(t)
+        ? !1
+        : o("WAComms").getComms() == null
+          ? c.has(t)
+            ? t.rebuildCount !== e
+            : !0
+          : v(t) || g(m());
+    }
+    function C(e, t) {
       return (
         e != null &&
         e.rebuildCount === t.rebuildCount &&
         e.socketId === t.socketId
       );
     }
-    function y(e) {
+    function b(e) {
       var t;
       return e.rebuildCount + ":" + String((t = e.socketId) != null ? t : "");
     }
-    function C(e) {
+    function v(e) {
+      return u != null && S(u, e);
+    }
+    function S(e, t) {
+      var n, r;
+      return e.rebuildCount !== t.rebuildCount
+        ? e.rebuildCount > t.rebuildCount
+        : ((n = e.socketId) != null ? n : o("WAComms").DEFAULT_SOCKET_ID) >
+            ((r = t.socketId) != null ? r : o("WAComms").DEFAULT_SOCKET_ID);
+    }
+    function R(e) {
       return e == null
         ? !1
         : typeof e.isSocketConnected == "function"
           ? e.isSocketConnected()
           : !0;
     }
-    ((l.countCommsRebuild = c),
-      (l.getCommsConnection = d),
-      (l.getInboundCommsConnection = m),
-      (l.withInboundStanzaConnection = p),
-      (l.isCommsConnectionOpen = f),
-      (l.isInboundConnectionStale = g),
-      (l.isSameCommsConnection = h),
-      (l.getCommsConnectionKey = y));
+    ((l.countCommsRebuild = d),
+      (l.getCommsConnection = m),
+      (l.getInboundCommsConnection = p),
+      (l.withInboundStanzaConnection = _),
+      (l.isCommsConnectionOpen = g),
+      (l.isInboundConnectionStale = h),
+      (l.isInboundConnectionReplaced = y),
+      (l.isSameCommsConnection = C),
+      (l.getCommsConnectionKey = b));
   },
   98,
 );

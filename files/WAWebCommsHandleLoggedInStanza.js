@@ -47,6 +47,7 @@ __d(
     "WAWebHandleVoipCall",
     "WAWebHandleWaChat",
     "WAWebMaibaWASSMigration",
+    "WAWebMessageQueueImpl",
     "WAWebPaymentNotificationHandler",
     "WAWebPostUnknownStanzaMetric",
     "WAWebShortcakeLinkingHandleNotification",
@@ -63,13 +64,14 @@ __d(
       u,
       c,
       d,
-      m = r("requireDeferred")(
+      m,
+      p = r("requireDeferred")(
         "WAWebHandleBizThreadDataBulkNotification",
       ).__setRef("WAWebCommsHandleLoggedInStanza"),
-      p = r("requireDeferred")("WAWebHandleBizThreadDataNotification").__setRef(
+      _ = r("requireDeferred")("WAWebHandleBizThreadDataNotification").__setRef(
         "WAWebCommsHandleLoggedInStanza",
       ),
-      _ = o("WACreateHandleChatState").createHandleChatState({
+      f = o("WACreateHandleChatState").createHandleChatState({
         groupMessage: {
           handleGroupChatState: o("WAWebHandleChatState").handleGroupChatState,
         },
@@ -78,7 +80,7 @@ __d(
             .handleIndividualChatState,
         },
       });
-    async function f(t, n) {
+    async function g(t, n) {
       var a = t.attrs;
       switch (t.tag) {
         case "receipt":
@@ -151,8 +153,8 @@ __d(
               case "encrypt": {
                 var d = t.content;
                 if (!Array.isArray(d) || !d.length) break;
-                var f = d[0].tag;
-                switch (f) {
+                var m = d[0].tag;
+                switch (m) {
                   case "count":
                   case "pq_count":
                     return await r("WAWebHandlePreKeyLow")(t, n);
@@ -180,9 +182,9 @@ __d(
                   a.from != null &&
                   a.from.toString() === o("WAJids").PSA_JID
                 ) {
-                  var y = t.content;
-                  if (!Array.isArray(y) || !y.length) break;
-                  var C = y[0].tag;
+                  var g = t.content;
+                  if (!Array.isArray(g) || !g.length) break;
+                  var C = g[0].tag;
                   return C === "surfaces"
                     ? await o(
                         "WAWebHandleQPSurfacesNotification",
@@ -228,14 +230,14 @@ __d(
                 ).handleHostedNotification(t);
             }
             if (a.type != null && String(a.type) === "biz_thread_data") {
-              var b = await p.load(),
-                v = b.handleBizThreadDataNotification;
-              return v(t);
+              var b = await _.load(),
+                S = b.handleBizThreadDataNotification;
+              return S(t);
             }
             if (a.type != null && String(a.type) === "biz_thread_data_bulk") {
-              var S = await m.load(),
-                R = S.handleBizThreadDataBulkNotification;
-              return R(t);
+              var R = await p.load(),
+                L = R.handleBizThreadDataBulkNotification;
+              return L(t);
             }
             if (a.type != null && String(a.type) === "passkey_prologue_request")
               return await o(
@@ -254,22 +256,23 @@ __d(
                 ))
               : e instanceof
                   o("WAWebHandleMexNotification").MissingMEXNotificationHandler
-                ? g(t)
-                : o("WAWebCreateNackFromStanza").createNackFromStanza(
+                ? h(t)
+                : (v(a.type, r("getErrorSafe")(e)),
+                  o("WAWebCreateNackFromStanza").createNackFromStanza(
                     t,
                     o("WAWebCreateNackFromStanza").NackReason.UnhandledError,
-                  );
+                  ));
           }
-          return g(t);
+          return h(t);
         case "chatstate": {
-          var L = h(t);
-          if (L != null) return L;
-          var E = o(
+          var E = y(t);
+          if (E != null) return E;
+          var k = o(
             "WAWebHandleCoexV2ChatState",
           ).maybeHandleCoexV2ChatStateStanza(t);
-          return E != null
-            ? E
-            : o("WAHandleDecisionTreeResult").handleDecisionTreeResult(t, _(t));
+          return k != null
+            ? k
+            : o("WAHandleDecisionTreeResult").handleDecisionTreeResult(t, f(t));
         }
         case "presence":
           return r("WAWebHandlePresence")(t);
@@ -311,7 +314,7 @@ __d(
         )
       );
     }
-    function g(e) {
+    function h(e) {
       return (
         o("WALogger").DEV_XMPP(
           c ||
@@ -327,14 +330,14 @@ __d(
         )
       );
     }
-    function h(e) {
+    function y(e) {
       var t,
-        n = C((t = e.attrs.from) == null ? void 0 : t.toString());
+        n = b((t = e.attrs.from) == null ? void 0 : t.toString());
       if (n == null) return null;
       var r = o("WAWebMaibaWASSMigration").getMaibaAiHubLidForFbidThread(n);
-      return r == null ? null : y(e, r);
+      return r == null ? null : C(e, r);
     }
-    async function y(e, t) {
+    async function C(e, t) {
       try {
         var n = o(
             "WASmaxChatstateServerNotificationRPC",
@@ -363,11 +366,28 @@ __d(
         );
       }
     }
-    function C(e) {
+    function b(e) {
       var t = o("WAWebDecodeJid").decodeJid(e);
       return t instanceof r("WAWebWid") ? t : null;
     }
-    l.handleLoggedInStanza = f;
+    function v(e, t) {
+      o("WALogger")
+        .WARN(
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
+              "handleLoggedInStanza: notification handler failed: type=",
+              " error=",
+              " queue=",
+              "",
+            ])),
+          String(e),
+          t.name,
+          o("WAWebMessageQueueImpl").getMessageQueueImpl(),
+        )
+        .tags("messaging")
+        .sendLogs("notification-handler-unhandled-error", { sampling: 0.01 });
+    }
+    l.handleLoggedInStanza = g;
   },
   98,
 );

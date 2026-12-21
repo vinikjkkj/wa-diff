@@ -1,6 +1,7 @@
 __d(
   "WAWebContactsAndGroupsEventRows",
   [
+    "WATimeUtils",
     "WAWebChatGetters",
     "WAWebContactsAndGroupsSampleData",
     "WAWebFrontendChatGetters",
@@ -15,22 +16,20 @@ __d(
         "change:isParentGroup",
         "change:groupMetadata",
       ],
-      s = 3600,
-      u = 24 * s,
-      c = 2 * s,
-      d = [{ days: -5, going: 9, hour: 11, name: "Book swap" }],
-      m = [
+      s = 2 * o("WATimeUtils").HOUR_SECONDS,
+      u = [{ days: -5, going: 9, hour: 11, name: "Book swap" }],
+      c = [
         { days: 1, going: 12, hour: 18, name: "Monthly catch-up" },
         { days: 3, going: 5, hour: 12, name: "Team lunch" },
         { days: 6, going: 8, hour: 19, name: "Movie night" },
       ];
-    function p(e, t) {
-      return f(m, e, t);
+    function d(e, t) {
+      return p(c, e, t);
     }
-    function _(e, t) {
-      return f(d, e, t);
+    function m(e, t) {
+      return p(u, e, t);
     }
-    function f(e, t, n) {
+    function p(e, t, n) {
       var r = t.filter(function (e) {
         return !o("WAWebFrontendChatGetters").getIsCommunity(e);
       });
@@ -39,10 +38,13 @@ __d(
       a.setHours(0, 0, 0, 0);
       var i = Math.floor(a.getTime() / 1e3);
       return e.map(function (e, t) {
-        var n = i + e.days * u + e.hour * s;
+        var n =
+          i +
+          e.days * o("WATimeUtils").DAY_SECONDS +
+          e.hour * o("WATimeUtils").HOUR_SECONDS;
         return {
           chat: r[t % r.length],
-          endTime: n + c,
+          endTime: n + s,
           key: "sample-event-" + t,
           msgKey: null,
           name: e.name,
@@ -52,7 +54,7 @@ __d(
         };
       });
     }
-    function g(e, t) {
+    function _(e, t) {
       var n;
       return {
         chat: e.chat,
@@ -67,7 +69,7 @@ __d(
         startTime: e.msg.eventStartTime,
       };
     }
-    function h(e) {
+    function f(e) {
       return !o("WAWebChatGetters").getIsGroup(e) ||
         e.groupMetadata == null ||
         e.isLocked ||
@@ -77,10 +79,10 @@ __d(
             o("WAWebFrontendChatGetters").getShouldAppearInList(e);
     }
     ((l.EVENT_CHAT_EVENTS = e),
-      (l.getSampleEventRows = p),
-      (l.getSamplePastEventRows = _),
-      (l.toEventRow = g),
-      (l.isEventGroupChat = h));
+      (l.getSampleEventRows = d),
+      (l.getSamplePastEventRows = m),
+      (l.toEventRow = _),
+      (l.isEventGroupChat = f));
   },
   98,
 );

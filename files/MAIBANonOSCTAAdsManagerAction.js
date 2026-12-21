@@ -27,16 +27,13 @@ __d(
     "adsExperimentsCreativeMulticellTestEligibility",
     "gkx",
     "immutable",
-    "react",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = e || (e = o("react"));
-    function u() {
+    function e() {
       return r("gkx")("26103");
     }
-    var c = new Set([
+    var s = new Set([
       "AB_TEST",
       "DUPLICATE",
       "EDIT_AD_CREATIVE",
@@ -44,34 +41,34 @@ __d(
       "EDIT_BUDGET",
       "EDIT_PLACEMENT",
     ]);
-    function d(e) {
+    function u(t) {
       return (
-        e.action === "AB_TEST" &&
-        u() &&
-        o("MAIBAURIUtils").normalizeMAIBAAdObjectType(e.ad_object_type) === "AD"
+        t.action === "AB_TEST" &&
+        e() &&
+        o("MAIBAURIUtils").normalizeMAIBAAdObjectType(t.ad_object_type) === "AD"
       );
     }
-    function m(e) {
-      var t;
-      e === void 0 && (e = null);
-      var n = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
-        r = n.selectedAdAccount,
-        a = (t = r.account_status) != null ? t : e,
-        i = o("AdsFluxHooks").useAdsSelector(
+    function c(t) {
+      var n;
+      t === void 0 && (t = null);
+      var r = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
+        a = r.selectedAdAccount,
+        i = (n = a.account_status) != null ? n : t,
+        l = o("AdsFluxHooks").useAdsSelector(
           o("AdsPEAdgroupSelectors").getByFieldsSelector,
         ),
-        l = o("AdsFluxHooks").useAdsSelector(
+        s = o("AdsFluxHooks").useAdsSelector(
           o("AdsPECampaignSelectors").getByFieldsSelector,
         ),
-        s = o("AdsFluxHooks").useAdsSelector(
+        c = o("AdsFluxHooks").useAdsSelector(
           o("AdsPECampaignGroupSelectors").getByFieldsSelector,
         ),
-        c = function (t) {
+        d = function (t) {
           var e;
-          if (!d(t)) return "regular";
+          if (!u(t)) return "regular";
           var n =
               t.ad_object_ids[0] != null
-                ? i(t.ad_object_ids[0], {
+                ? l(t.ad_object_ids[0], {
                     adset_id: null,
                     include_in_ad_study_id: null,
                     lightweight_split_test: null,
@@ -79,7 +76,7 @@ __d(
                 : null,
             r =
               (n == null ? void 0 : n.adset_id) != null
-                ? l(n.adset_id, {
+                ? s(n.adset_id, {
                     bid_strategy: null,
                     campaign_id: null,
                     end_time: null,
@@ -88,7 +85,7 @@ __d(
                 : null,
             a =
               (r == null ? void 0 : r.campaign_id) != null
-                ? s(r.campaign_id, { bid_strategy: null }).getValue()
+                ? c(r.campaign_id, { bid_strategy: null }).getValue()
                 : null;
           return (r == null ? void 0 : r.end_time) != null &&
             new Date(r.end_time) < new Date()
@@ -113,50 +110,50 @@ __d(
               ? "ineligible"
               : "creative";
         },
-        m = function (t) {
-          var e = t.action;
+        m = function (n) {
+          var t = n.action;
           if (
-            e === "EDIT_AD_CREATIVE" &&
-            o("MAIBACTAActionability").isAnyAdIGBoosted(t.ad_object_ids, i)
+            t === "EDIT_AD_CREATIVE" &&
+            o("MAIBACTAActionability").isAnyAdIGBoosted(n.ad_object_ids, l)
           )
             return "IG-boosted post (edit in Instagram app)";
-          if (!o("MAIBACTAActionability").HIDE_ON_DEAD_ACTIONS.has(e) && !d(t))
+          if (!o("MAIBACTAActionability").HIDE_ON_DEAD_ACTIONS.has(t) && !u(n))
             return null;
-          if (o("MAIBACTAActionability").isAccountBlocked(a))
+          if (o("MAIBACTAActionability").isAccountBlocked(i))
             return "account blocked";
-          if (e === "DUPLICATE" && u()) {
+          if (t === "DUPLICATE" && e()) {
             if (
               o("MAIBACTAActionability").isEveryAdObjectNonDuplicatable(
-                t.ad_object_type,
-                t.ad_object_ids,
-                i,
+                n.ad_object_type,
+                n.ad_object_ids,
                 l,
                 s,
+                c,
               )
             )
               return "targeted ad object(s) non-duplicatable";
           } else if (
             o("MAIBACTAActionability").isEveryAdObjectDead(
-              t.ad_object_type,
-              t.ad_object_ids,
-              i,
+              n.ad_object_type,
+              n.ad_object_ids,
               l,
               s,
+              c,
             )
           )
             return "targeted ad object(s) non-actionable";
-          return c(t) === "ineligible"
+          return d(n) === "ineligible"
             ? "ineligible for the creative test"
             : null;
         };
       return {
         getHideReason: m,
         opensCreativeTest: function (t) {
-          return c(t) === "creative";
+          return d(t) === "creative";
         },
       };
     }
-    function p(e) {
+    function d(e) {
       var t,
         n = e.children,
         a =
@@ -165,13 +162,13 @@ __d(
             .getValue()) == null
             ? void 0
             : t.account_status;
-      return n(m(a == null ? null : String(a)));
+      return n(c(a == null ? null : String(a)));
     }
-    p.displayName = p.name + " [from " + i.id + "]";
-    var _ = o("AdsFluxHooks").adsFluxContainer(p, null, {
+    d.displayName = d.name + " [from " + i.id + "]";
+    var m = o("AdsFluxHooks").adsFluxContainer(d, null, {
       containerName: i.id,
     });
-    function f(e) {
+    function p(e) {
       return e === "AD"
         ? {
             duplicateSource: r("AdDraftFragmentSource").CLICK_AD_DUPLICATE,
@@ -192,7 +189,7 @@ __d(
               objectLevel: "campaign",
             };
     }
-    function g(e, t) {
+    function _(e, t) {
       var n = e.ad_object_type === "CAMPAIGN",
         a = n ? "campaign" : "ad_set",
         l = n
@@ -248,7 +245,7 @@ __d(
             );
           }, 2e3));
     }
-    function h(e, t) {
+    function f(e, t) {
       if (e.ad_object_ids.length === 0) {
         o("AdsHelpTrayIPChatUILogger").logAdsAIMarkdownRenderingError(
           "click",
@@ -264,7 +261,7 @@ __d(
         );
         return;
       }
-      var n = f(e.ad_object_type),
+      var n = p(e.ad_object_type),
         a = n.duplicateSource,
         l = n.navSection,
         s = n.objectLevel,
@@ -352,7 +349,7 @@ __d(
         })
         .navigate();
     }
-    function y(e, t, n, a, i) {
+    function g(e, t, n, a, i) {
       var l = o("MAIBAURIUtils").buildAdsManagerDeeplink({
         accountId: t,
         adObjectIds: e.ad_object_ids,
@@ -390,7 +387,7 @@ __d(
               n,
             )()));
     }
-    function C(e, t) {
+    function h(e, t) {
       (o("AdsMgmtDrawerActions").openTarget(
         "EDITOR_DRAWER",
         e.ad_object_ids,
@@ -422,7 +419,7 @@ __d(
               );
         }, 2e3));
     }
-    function b(e, t) {
+    function y(e, t) {
       var n = t.accountID,
         a = t.botResponseId,
         i = t.externalConversationId,
@@ -430,15 +427,15 @@ __d(
       e: {
         var s = e.action;
         if (s === "AB_TEST") {
-          y(e, n, a, i, l);
+          g(e, n, a, i, l);
           break e;
         }
         if (s === "DUPLICATE") {
-          h(e, a);
+          f(e, a);
           break e;
         }
         if (s === "EDIT_AD_CREATIVE") {
-          C(e, a);
+          h(e, a);
           break e;
         }
         if (s === "EDIT_AUDIENCE") {
@@ -456,7 +453,7 @@ __d(
           break e;
         }
         if (s === "EDIT_BUDGET") {
-          g(e, a);
+          _(e, a);
           break e;
         }
         if (s === "EDIT_PLACEMENT") {
@@ -476,11 +473,11 @@ __d(
         break e;
       }
     }
-    ((l.MAIBA_ADS_MANAGER_CTA_ACTIONS = c),
-      (l.isMAIBALLMRecABTestAdLevel = d),
-      (l.useMAIBAAdsManagerCTAChecks = m),
-      (l.MAIBAAdsManagerCTAChecksContainer = _),
-      (l.runMAIBANonOSCTAAdsManagerAction = b));
+    ((l.MAIBA_ADS_MANAGER_CTA_ACTIONS = s),
+      (l.isMAIBALLMRecABTestAdLevel = u),
+      (l.useMAIBAAdsManagerCTAChecks = c),
+      (l.MAIBAAdsManagerCTAChecksContainer = m),
+      (l.runMAIBANonOSCTAAdsManagerAction = y));
   },
   98,
 );

@@ -12,68 +12,65 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = 3,
       s = 8,
-      u = 3600,
-      c = "Which neighbourhood?",
-      d = ["Oak Hollow", "Maple Street"],
-      m = new (r("WAWebEventEmitter"))(),
-      p = new WeakSet(),
-      _ = new Set(),
+      u = "Which neighbourhood?",
+      c = ["Oak Hollow", "Maple Street"],
+      d = new (r("WAWebEventEmitter"))(),
+      m = new WeakSet(),
+      p = new Set(),
+      _ = [],
       f = [],
-      g = [],
-      h = null;
-    function y(e) {
+      g = null;
+    function h(e) {
       var t = o("WAWebContactsAndGroupsSampleData").getSampleDataSession();
       return (
-        (f.length === 0 ||
-          h !== t ||
-          f.some(function (t) {
+        (_.length === 0 ||
+          g !== t ||
+          _.some(function (t) {
             return !e.includes(t.chat);
           })) &&
-          (h !== t && (_ = new Set()), (f = E(e)), (g = R()), (h = t)),
-        g
+          (g !== t && (p = new Set()), (_ = L(e)), (f = S()), (g = t)),
+        f
       );
     }
-    function C(e) {
-      return p.has(e);
+    function y(e) {
+      return m.has(e);
     }
-    function b(e) {
-      (f
-        .filter(function (t) {
-          return e.includes(t.request);
-        })
-        .forEach(function (e) {
-          return _.add(L(e));
-        }),
-        (g = R()),
-        m.trigger("change"),
+    function C(e) {
+      (_.filter(function (t) {
+        return e.includes(t.request);
+      }).forEach(function (e) {
+        return p.add(R(e));
+      }),
+        (f = S()),
+        d.trigger("change"),
         o("WAWebContactsAndGroupsSampleData").showSampleDataToast());
     }
-    function v(e, t, n) {
-      if (e.some(C)) {
-        (b(e), n(e.length, 0, null));
+    function b(e, t, n) {
+      if (e.some(y)) {
+        (C(e), n(e.length, 0, null));
         return;
       }
       t();
     }
-    function S(e, t) {
-      if (e.some(C)) {
+    function v(e, t) {
+      if (e.some(y)) {
         o("WAWebContactsAndGroupsSampleData").showSampleDataToast();
         return;
       }
       t();
     }
-    function R() {
-      return f.filter(function (e) {
-        return !_.has(L(e));
+    function S() {
+      return _.filter(function (e) {
+        return !p.has(R(e));
       });
     }
-    function L(e) {
+    function R(e) {
       var t = e.chat,
         n = e.request;
       return t.id.toString() + ":" + n.id.toString();
     }
-    function E(e) {
-      var t = k(e),
+    function L(e) {
+      var t = E(e),
         n = o("WAWebContactsAndGroupsSampleData")
           .getSampleContacts()
           .slice(0, s);
@@ -91,37 +88,37 @@ __d(
         var n,
           l = e[0],
           s = e[1],
-          m = t % 2 === 1 ? i[(t + 1) % i.length][1] : null,
-          _ = new (r("WAWebGroupMembershipApprovalRequestModel"))({
+          d = t % 2 === 1 ? i[(t + 1) % i.length][1] : null,
+          p = new (r("WAWebGroupMembershipApprovalRequestModel"))({
             addedBy:
-              (n = m == null ? void 0 : m.id) != null
+              (n = d == null ? void 0 : d.id) != null
                 ? n
                 : o("WAWebUserUtils").getMeUserOrThrow(),
             id: s.id,
             requestMethod:
-              m != null
+              d != null
                 ? o("WAWebRequestMethodType").RequestMethod.NonAdminAdd
                 : o("WAWebRequestMethodType").RequestMethod.InviteLink,
-            t: a - (t + 1) * u,
+            t: a - (t + 1) * o("WATimeUtils").HOUR_SECONDS,
           });
         return (
-          t < d.length &&
-            _.set({
+          t < c.length &&
+            p.set({
               membershipFormResponse: {
                 answers: {
-                  answers: [{ question: c, text: d[t] }],
+                  answers: [{ question: u, text: c[t] }],
                   memberTag: null,
                   memberTagPrompt: null,
                 },
                 type: "loaded",
               },
             }),
-          p.add(_),
-          { chat: l, request: _ }
+          m.add(p),
+          { chat: l, request: p }
         );
       });
     }
-    function k(t) {
+    function E(t) {
       var n = t.filter(function (e) {
         return !e.isLocked;
       });
@@ -134,12 +131,12 @@ __d(
         )
         .slice(0, e);
     }
-    ((l.sampleJoinRequestDecisions = m),
-      (l.getSampleJoinRequestRows = y),
-      (l.isSampleJoinRequest = C),
-      (l.decideSampleJoinRequests = b),
-      (l.approveAllUnlessSample = v),
-      (l.openRequestsUnlessSample = S));
+    ((l.sampleJoinRequestDecisions = d),
+      (l.getSampleJoinRequestRows = h),
+      (l.isSampleJoinRequest = y),
+      (l.decideSampleJoinRequests = C),
+      (l.approveAllUnlessSample = b),
+      (l.openRequestsUnlessSample = v));
   },
   98,
 );

@@ -191,7 +191,7 @@ __d(
           _ = function () {
             return o(
               "WAWebMessageProcessorCache",
-            ).messageProcessorCache.expireCheckpointHolds();
+            ).messageProcessorCache.cancelCheckpointHolds();
           };
         n.addEventListener("abort", _);
         try {
@@ -295,7 +295,7 @@ __d(
               ),
               o(
                 "WAWebMessageProcessorCache",
-              ).messageProcessorCache.expireCheckpointHolds()),
+              ).messageProcessorCache.cancelCheckpointHolds()),
             u
               ? (o("WAWebMessageProcessorCache").messageProcessorCache.close(),
                 await k(t))

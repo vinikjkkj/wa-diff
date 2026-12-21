@@ -1,14 +1,12 @@
 __d(
   "WAWebChatlistCallActionSlot",
-  ["react"],
-  function (t, n, r, o, a, i, l) {
-    var e,
-      s = e || (e = o("react"));
-    function u(e, t, n) {
+  [],
+  function (t, n, r, o, a, i) {
+    function e(e, t, n) {
       var r;
       return (r = e != null ? e : t) != null ? r : n;
     }
-    l.selectChatlistCallAction = u;
+    i.selectChatlistCallAction = e;
   },
-  98,
+  66,
 );

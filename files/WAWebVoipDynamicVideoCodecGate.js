@@ -51,9 +51,7 @@ __d(
         );
       }
     }
-    ((l.initDynamicVideoCodecGate = c),
-      (l.isDynamicVideoCodecEnabled = d),
-      (l.hasSoftwareVideoCodecEmbinds = m));
+    ((l.initDynamicVideoCodecGate = c), (l.isDynamicVideoCodecEnabled = d));
   },
   98,
 );

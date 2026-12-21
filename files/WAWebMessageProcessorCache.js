@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAShiftTimer",
     "WAWebDuplicateOriginalRegistry",
+    "WAWebGetMessageCache",
     "WAWebMessageBatchWriter",
     "WAWebMessageReceiveFlow",
     "WAWebNoop",
@@ -22,8 +23,9 @@ __d(
       d,
       m,
       p,
-      _ = 75e3,
-      f = (function () {
+      _,
+      f = 75e3,
+      g = (function () {
         function t() {
           var t = this;
           ((this.$1 = []),
@@ -152,7 +154,7 @@ __d(
             var n = new (o("WAShiftTimer").ShiftTimer)(function () {
               return e.expireCheckpointHolds();
             });
-            n.onOrBefore(_);
+            n.onOrBefore(f);
             var r = { msgKey: t, expiry: n, rowStaged: !1 };
             return (
               this.$8.add(r),
@@ -177,13 +179,35 @@ __d(
             }),
               this.$18());
           }),
+          (n.cancelCheckpointHolds = function () {
+            this.$11 != null ||
+              this.$8.size === 0 ||
+              (o("WALogger").LOG(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[message-cache] cancelled holds=",
+                    " deferred=",
+                    " cached=",
+                    "",
+                  ])),
+                this.$8.size,
+                this.$9.size,
+                this.$1.length,
+              ),
+              this.$19({
+                reason: "checkpoint_hold_expired",
+                error: new (o("WAWebGetMessageCache").MessageCacheClosedError)(
+                  "Message cache closed",
+                ),
+              }));
+          }),
           (n.expireCheckpointHolds = function () {
             this.$11 != null ||
               this.$8.size === 0 ||
               (o("WALogger")
                 .WARN(
-                  u ||
-                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                  c ||
+                    (c = babelHelpers.taggedTemplateLiteralLoose([
                       "[message-cache] checkpoint hold expired: holds=",
                       " deferred=",
                       " cached=",
@@ -207,7 +231,9 @@ __d(
               }),
               this.$19({
                 reason: "closed",
-                error: r("err")("Message cache closed"),
+                error: new (o("WAWebGetMessageCache").MessageCacheClosedError)(
+                  "Message cache closed",
+                ),
               }));
           }),
           (n.stopCommits = function () {
@@ -347,8 +373,8 @@ __d(
                 l = i + r.length;
               if (((this.$4 = l), r.length !== 0)) {
                 o("WALogger").LOG(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
                       "[message-cache] createSnapshot ",
                       "-",
                       ": ",
@@ -367,8 +393,8 @@ __d(
                       : function (e) {
                           o("WALogger")
                             .ERROR(
-                              d ||
-                                (d = babelHelpers.taggedTemplateLiteralLoose([
+                              m ||
+                                (m = babelHelpers.taggedTemplateLiteralLoose([
                                   "MessageProcessorCache: missing doneFn",
                                 ])),
                             )
@@ -377,20 +403,20 @@ __d(
                   u = o("WAWebSignalProtocolStore")
                     .getSignalProtocolStore()
                     .generateSnapshot(),
-                  _ = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(r);
+                  c = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(r);
                 (this.$3.enqueue(async function () {
                   try {
                     (n.$20(),
                       await o("WAWebMessageBatchWriter").writeMessageBatch(
                         r,
-                        _.all,
+                        c.all,
                       ),
                       n.$20(),
                       u != null &&
                         (o(
                           "WAWebMessageReceiveFlow",
                         ).markMessageReceiveCheckpoint(
-                          _.all,
+                          c.all,
                           "checkpoint_signal_write_start",
                         ),
                         await o(
@@ -399,7 +425,7 @@ __d(
                         o(
                           "WAWebMessageReceiveFlow",
                         ).markMessageReceiveCheckpoint(
-                          _.all,
+                          c.all,
                           "checkpoint_signal_write_end",
                         )));
                     var e = await o(
@@ -409,15 +435,15 @@ __d(
                       o(
                         "WAWebMessageReceiveFlow",
                       ).endMessageReceiveWithAggregatedReceipt(
-                        _.aggregatedReceipts.filter(function (t) {
+                        c.aggregatedReceipts.filter(function (t) {
                           return !e.includes(t);
                         }),
-                        { batchSize: r.length, signalDirtyCount: h(u) },
+                        { batchSize: r.length, signalDirtyCount: y(u) },
                       ),
                       o("WAWebMessageBatchWriter").processMsgAdditionalInfo(a),
                       o("WALogger").LOG(
-                        m ||
-                          (m = babelHelpers.taggedTemplateLiteralLoose([
+                        p ||
+                          (p = babelHelpers.taggedTemplateLiteralLoose([
                             "[message-cache] createSnapshot ",
                             "-",
                             ": additional info processed",
@@ -427,8 +453,8 @@ __d(
                       ));
                   } catch (e) {
                     (o("WALogger").WARN(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                      _ ||
+                        (_ = babelHelpers.taggedTemplateLiteralLoose([
                           "[message-cache] createSnapshot ",
                           "-",
                           ": failed: ",
@@ -439,7 +465,7 @@ __d(
                       e,
                     ),
                       o("WAWebMessageReceiveFlow").failMessageReceiveCheckpoint(
-                        _.all,
+                        c.all,
                       ),
                       s(e));
                     return;
@@ -458,8 +484,8 @@ __d(
           t
         );
       })(),
-      g = new f();
-    function h(e) {
+      h = new g();
+    function y(e) {
       return e == null
         ? 0
         : e.sessionUpdate.length +
@@ -469,7 +495,7 @@ __d(
             e.sessionRemove.length +
             e.identityRemove.length;
     }
-    l.messageProcessorCache = g;
+    l.messageProcessorCache = h;
   },
   98,
 );

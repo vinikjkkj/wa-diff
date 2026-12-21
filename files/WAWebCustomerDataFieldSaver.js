@@ -202,9 +202,12 @@ __d(
     }
     function S(e) {
       var t = o("WAWebContactCollection").ContactCollection.get(e);
-      return t != null
-        ? o("WAWebFrontendContactGetters").getContactDisplayName(t)
-        : null;
+      if (t == null) return null;
+      var n = o("WAWebFrontendContactGetters").getContactDisplayName(t);
+      return n ===
+        o("WAWebFrontendContactGetters").getFormattedUsernameOrPhone(t)
+        ? null
+        : n;
     }
     ((l.upsertAsCustomer = c),
       (l.upsertAsCustomers = m),

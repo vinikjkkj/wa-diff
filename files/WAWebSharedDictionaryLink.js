@@ -16,20 +16,26 @@ __d(
       d = 7 * c,
       m = 5 * c,
       p = "_nc_cb",
-      _ = 'link[rel="compression-dictionary"]';
-    function f() {
-      for (var e of g()) y(e);
-    }
+      _ = "/rsrc.php/d/",
+      f = 'link[rel="compression-dictionary"]';
     function g() {
-      var t;
+      for (var e of h()) C(e);
+    }
+    function h() {
+      var t, n;
       return [
-        h(),
+        y(),
         {
           attemptStorageKey: "WAWebSharedDictionaryLinkAttempt:css",
           clearUrls:
             (t = (e || (e = r("Env")))
               .wa_web_rsrc_shared_dictionary_css_clear_urls) != null
               ? t
+              : [],
+          unusableClearUrls:
+            (n = (e || (e = r("Env")))
+              .wa_web_rsrc_shared_dictionary_css_unusable_clear_urls) != null
+              ? n
               : [],
           linkType: "css",
           minNetworkFilesForVerdict: 2,
@@ -39,14 +45,19 @@ __d(
         },
       ];
     }
-    function h() {
-      var t;
+    function y() {
+      var t, n;
       return {
         attemptStorageKey: "WAWebSharedDictionaryLinkAttempt",
         clearUrls:
           (t = (e || (e = r("Env")))
             .wa_web_rsrc_shared_dictionary_clear_urls) != null
             ? t
+            : [],
+        unusableClearUrls:
+          (n = (e || (e = r("Env")))
+            .wa_web_rsrc_shared_dictionary_unusable_clear_urls) != null
+            ? n
             : [],
         linkType: "js",
         minNetworkFilesForVerdict: 3,
@@ -55,30 +66,28 @@ __d(
         url: (e || (e = r("Env"))).wa_web_rsrc_shared_dictionary_url,
       };
     }
-    function y(e) {
+    function C(e) {
       var t = e.url;
       if (t != null) {
-        var n = w(t);
-        n !== "" && C(e, n);
+        var n = G(t);
+        n !== "" && b(e, n);
         return;
       }
-      var r = e.clearUrls.filter(function (e) {
-        return w(e) !== "";
-      });
+      var r = O(e);
       r.length > 0 &&
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(
           function () {
-            !I(e) && T(e) && D(e, r);
+            !M(e) && w(e) && A(e, r);
           },
           { timeout: s },
         );
     }
-    function C(e, t) {
-      if (b()) {
+    function b(e, t) {
+      if (v()) {
         document.addEventListener(
           "visibilitychange",
           function () {
-            return C(e, t);
+            return b(e, t);
           },
           { once: !0 },
         );
@@ -86,24 +95,24 @@ __d(
       }
       o("WAWebPonyfillsIdleCallback").requestIdleCallback(
         function () {
-          if (b()) {
-            C(e, t);
+          if (v()) {
+            b(e, t);
             return;
           }
-          L(e, t);
+          E(e, t);
         },
         { timeout: s },
       );
     }
-    function b() {
+    function v() {
       return (
         r("WAWebEnvironment").isWindows && document.visibilityState === "hidden"
       );
     }
-    function v() {
+    function S() {
       var e,
-        t = h(),
-        n = O(t);
+        t = y(),
+        n = Q(t);
       if (n == null)
         return {
           downloadAgeHours: null,
@@ -112,8 +121,8 @@ __d(
         };
       var r = n.downloadedAt,
         o = n.unusableSince,
-        a = S(t, n),
-        i = o != null ? "unusable" : R(n, a);
+        a = R(t, n),
+        i = o != null ? "unusable" : L(n, a);
       return {
         downloadAgeHours:
           i === "downloaded" && r != null
@@ -126,12 +135,12 @@ __d(
         state: i,
       };
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = t.downloadedUrl,
-        r = B(e);
+        r = X(e);
       return r.url != null && r.url === n ? {} : r;
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = e.clearedAt,
         r = e.downloadedAt,
         o = e.downloadedUrl,
@@ -152,81 +161,137 @@ __d(
       }
       return s;
     }
-    function L(e, t) {
-      if (!I(e)) {
-        var n = F(e),
-          r = Date.now();
-        if (!(n.unusableSince != null && r - n.unusableSince < d)) {
-          if (
-            n.downloadedUrl != null &&
-            n.downloadedAt != null &&
-            r - n.downloadedAt < m &&
-            N(e, n.downloadedUrl)
-          ) {
-            (q(e, { held: !0, unusableSince: r }), x(e, "unused"));
-            return;
-          }
-          if (n.downloadedUrl !== t) {
-            var o = n.clearedAt != null ? $(t, n.clearedAt) : t;
-            (E(e, n, t, r),
-              P(
-                e,
-                o,
-                function () {
-                  return q(e, {
-                    downloadedUrl: t,
-                    downloadedAt: Date.now(),
-                    held: !0,
-                  });
-                },
-                function () {
-                  return k(e, t, r);
-                },
-              ),
-              x(e, "link_added"));
-          }
+    function E(e, t) {
+      if (!M(e)) {
+        var n = K(e),
+          r = Date.now(),
+          o = n.unusableSince;
+        if (o != null && r - o < d) {
+          k(e, n.clearedAt, o);
+          return;
         }
+        if (
+          n.downloadedUrl != null &&
+          n.downloadedAt != null &&
+          r - n.downloadedAt < m &&
+          V(e, n.downloadedUrl)
+        ) {
+          (J(e, { held: !0, unusableSince: r }), W(e, "unused"), k(e, null, r));
+          return;
+        }
+        if (n.downloadedUrl === t) {
+          I(e, n);
+          return;
+        }
+        (P(e, n, t, r),
+          U(
+            e,
+            T(t, n),
+            function () {
+              return D(e, t);
+            },
+            function () {
+              return N(e, t, r);
+            },
+          ),
+          W(e, "link_added"));
       }
     }
-    function E(e, t, n, r) {
+    function k(e, t, n) {
+      if (!(t != null && t >= n)) {
+        var r = B(e.unusableClearUrls);
+        r.length > 0 && A(e, r);
+      }
+    }
+    function I(e, t) {
+      t.holdsAllUrlsDictionary === !0 && $(e);
+    }
+    function T(e, t) {
+      var n = t.allUrlsClearedAt,
+        r = t.clearedAt,
+        o = z(e) || n == null ? r : Math.max(r != null ? r : n, n);
+      return o != null ? q(e, o) : e;
+    }
+    function D(e, t) {
+      var n = K(e),
+        r = x(e, n);
+      (J(e, {
+        downloadedUrl: t,
+        downloadedAt: Date.now(),
+        held: !0,
+        holdsAllUrlsDictionary: r ? !0 : void 0,
+        allUrlsClearedAt: n.allUrlsClearedAt,
+      }),
+        r && $(e));
+    }
+    function x(e, t) {
+      if (O(e).length === 0) return !1;
+      if (t.holdsAllUrlsDictionary === !0) return !0;
+      var n = t.downloadedUrl;
+      return n != null ? !z(n) : t.held === !0;
+    }
+    function $(e) {
+      var t = Date.now();
+      F(e, O(e), t, function () {
+        return J(
+          e,
+          babelHelpers.extends({}, K(e), {
+            holdsAllUrlsDictionary: void 0,
+            allUrlsClearedAt: t,
+          }),
+        );
+      });
+    }
+    function P(e, t, n, r) {
       var o = t.clearedAt,
         a = t.downloadedAt,
-        i = B(e),
+        i = X(e),
         l = i.addedAt,
         s = i.count,
         u = l != null && l > Math.max(a != null ? a : 0, o != null ? o : 0);
-      U(e, { url: n, addedAt: r, count: (u && s != null ? s : 0) + 1 });
+      Z(e, { url: n, addedAt: r, count: (u && s != null ? s : 0) + 1 });
     }
-    function k(e, t, n) {
-      x(e, "link_error");
-      var r = B(e);
+    function N(e, t, n) {
+      W(e, "link_error");
+      var r = X(e);
       r.url === t &&
         r.addedAt === n &&
-        U(e, babelHelpers.extends({}, r, { failedAt: Date.now() }));
+        Z(e, babelHelpers.extends({}, r, { failedAt: Date.now() }));
     }
-    function I(e) {
+    function M(e) {
       var t =
         e.linkType === "css"
-          ? _ + '[data-wa-dictionary="css"]'
-          : _ + ':not([data-wa-dictionary="css"])';
+          ? f + '[data-wa-dictionary="css"]'
+          : f + ':not([data-wa-dictionary="css"])';
       return document.querySelector(t) != null;
     }
-    function T(e) {
-      var t = F(e);
-      return t.held === !0 || t.downloadedUrl != null || M(e, null).dcb > 0;
+    function w(e) {
+      var t = K(e);
+      return t.held === !0 || t.downloadedUrl != null || H(e, null, !1).dcb > 0;
     }
-    function D(e, t) {
-      var n = Date.now(),
-        r = t.length;
-      for (var o of t)
-        P(e, $(o, n), function () {
-          ((r -= 1),
-            r === 0 &&
-              (q(e, { clearedAt: n, unusableSince: F(e).unusableSince }),
-              x(e, "cleared")));
+    function A(e, t) {
+      var n = Date.now();
+      F(e, t, n, function () {
+        (J(e, { clearedAt: n, unusableSince: K(e).unusableSince }),
+          W(e, "cleared"));
+      });
+    }
+    function F(e, t, n, r) {
+      var o = t.length;
+      for (var a of t)
+        U(e, q(a, n), function () {
+          ((o -= 1), o === 0 && r());
         });
     }
-    function x(e, t) {
+    function O(e) {
+      return B(e.clearUrls);
+    }
+    function B(e) {
+      return e.filter(function (e) {
+        return G(e) !== "";
+      });
+    }
+    function W(e, t) {
       if (e.linkType === "css") {
         e: {
           if (t === "cleared") {
@@ -275,76 +340,89 @@ __d(
         );
       }
     }
-    function $(e, t) {
+    function q(e, t) {
       var n = new URL(e);
       return (n.searchParams.set(p, String(t)), n.toString());
     }
-    function P(e, t, n, r) {
+    function U(e, t, n, r) {
       var o,
         a = document.createElement("link");
       ((a.rel = "compression-dictionary"),
-        (a.href = w(t)),
+        (a.href = G(t)),
         (a.dataset.waDictionary = e.linkType),
         a.addEventListener("load", n, { once: !0 }),
         r != null && a.addEventListener("error", r, { once: !0 }),
         (o = document.head) == null || o.append(a));
     }
-    function N(e, t) {
-      var n = M(e, t),
+    function V(e, t) {
+      var n = H(e, t, z(t)),
         r = n.dcb,
         o = n.total;
       return r === 0 && o >= e.minNetworkFilesForVerdict;
     }
-    function M(e, t) {
-      var n = { dcb: 0, total: 0 },
-        r = self.performance;
-      if (typeof (r == null ? void 0 : r.getEntriesByType) != "function")
-        return n;
-      for (var o of r.getEntriesByType("resource"))
-        o.name === t ||
-          !A(o.name, e.pathSuffix) ||
-          Reflect.get(o, "transferSize") === 0 ||
-          ((n.total += 1),
-          Reflect.get(o, "contentEncoding") === "dcb" && (n.dcb += 1));
-      return n;
+    function H(e, t, n) {
+      var r = { dcb: 0, total: 0 },
+        o = self.performance;
+      if (typeof (o == null ? void 0 : o.getEntriesByType) != "function")
+        return r;
+      for (var a of o.getEntriesByType("resource"))
+        a.name === t ||
+          !j(a.name, e.pathSuffix, n) ||
+          Reflect.get(a, "transferSize") === 0 ||
+          ((r.total += 1),
+          Reflect.get(a, "contentEncoding") === "dcb" && (r.dcb += 1));
+      return r;
     }
-    function w(e) {
+    function G(e) {
       return r("WAWebURLUtils").isHttps(e) === !0 ? e : "";
     }
-    function A(e, t) {
+    function z(e) {
       try {
-        var n = new URL(e),
-          r = n.pathname;
+        return new URL(e).pathname.includes(_);
+      } catch (e) {
+        return !1;
+      }
+    }
+    function j(e, t, n) {
+      try {
+        var r = new URL(e),
+          o = r.pathname;
         return (
-          r.includes("/rsrc.php/") && r.endsWith(t) && !r.includes("/wad/")
+          o.includes(n ? _ : "/rsrc.php/") &&
+          o.endsWith(t) &&
+          !o.includes("/wad/")
         );
       } catch (e) {
         return !1;
       }
     }
-    function F(e) {
+    function K(e) {
       var t;
-      return (t = O(e)) != null ? t : {};
+      return (t = Q(e)) != null ? t : {};
     }
-    function O(e) {
-      var t = W(e.storageKey);
+    function Q(e) {
+      var t = Y(e.storageKey);
       if (t == null) return null;
       var n = Reflect.get(t, "downloadedUrl"),
         r = Reflect.get(t, "downloadedAt"),
         o = Reflect.get(t, "held"),
         a = Reflect.get(t, "clearedAt"),
-        i = Reflect.get(t, "unusableSince");
+        i = Reflect.get(t, "unusableSince"),
+        l = Reflect.get(t, "holdsAllUrlsDictionary"),
+        s = Reflect.get(t, "allUrlsClearedAt");
       return {
         downloadedUrl: typeof n == "string" ? n : void 0,
         downloadedAt: typeof r == "number" ? r : void 0,
         held: typeof o == "boolean" ? o : void 0,
         clearedAt: typeof a == "number" ? a : void 0,
         unusableSince: typeof i == "number" ? i : void 0,
+        holdsAllUrlsDictionary: typeof l == "boolean" ? l : void 0,
+        allUrlsClearedAt: typeof s == "number" ? s : void 0,
       };
     }
-    function B(e) {
+    function X(e) {
       var t,
-        n = (t = W(e.attemptStorageKey)) != null ? t : {},
+        n = (t = Y(e.attemptStorageKey)) != null ? t : {},
         r = Reflect.get(n, "url"),
         o = Reflect.get(n, "addedAt"),
         a = Reflect.get(n, "failedAt"),
@@ -356,7 +434,7 @@ __d(
         count: typeof i == "number" ? i : void 0,
       };
     }
-    function W(e) {
+    function Y(e) {
       var t;
       try {
         if (r("WAWebLocalStorage") == null) return null;
@@ -371,19 +449,19 @@ __d(
         return {};
       }
     }
-    function q(e, t) {
-      V(e.storageKey, t);
+    function J(e, t) {
+      ee(e.storageKey, t);
     }
-    function U(e, t) {
-      V(e.attemptStorageKey, t);
+    function Z(e, t) {
+      ee(e.attemptStorageKey, t);
     }
-    function V(e, t) {
+    function ee(e, t) {
       try {
         r("WAWebLocalStorage") == null ||
           r("WAWebLocalStorage").setItem(e, JSON.stringify(t));
       } catch (e) {}
     }
-    ((l.addSharedDictionaryLinkWhenIdle = f), (l.getSharedDictionaryState = v));
+    ((l.addSharedDictionaryLinkWhenIdle = g), (l.getSharedDictionaryState = S));
   },
   98,
 );

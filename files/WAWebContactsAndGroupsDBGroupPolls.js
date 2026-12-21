@@ -20,23 +20,23 @@ __d(
       o("WAWebDBMessageRangeIndex").MessagePropertyType.Outgoing,
     ];
     async function s(t, n) {
-      var r = await Promise.all(
+      var a = await Promise.all(
           e.map(function (e) {
             return d(t, e, n);
           }),
         ),
-        a = r.flat().map(function (e) {
+        i = a.flat().map(function (e) {
           return e.id;
         });
-      if (a.length === 0) return [];
-      var i = await Promise.all([
-          o("WAWebSchemaMessage").getMessageTable().anyOf(["id"], a),
-          m(a),
+      if (i.length === 0) return [];
+      var l = await Promise.all([
+          o("WAWebSchemaMessage").getMessageTable().anyOf(["id"], i),
+          m(i),
         ]),
-        l = i[0],
-        s = i[1];
-      return l.map(function (e) {
-        return _(e, s.get(e.id));
+        s = l[0],
+        u = l[1];
+      return r("compactMap")(s, function (e) {
+        return _(e, u.get(e.id));
       });
     }
     async function u(e, t) {
@@ -131,24 +131,26 @@ __d(
       var n,
         a,
         i = o("WAWebDBMessageSerialization").messageFromDbRow(e);
-      return {
-        endTimeMs: i.pollEndTime,
-        hideVoterNames: i.pollHideVoterNames === !0,
-        iVoted:
-          (t == null
-            ? void 0
-            : t.some(function (e) {
-                return (
-                  e.selectedOptionLocalIds.length > 0 &&
-                  o("WAWebUserUtils").isMeAccount(e.sender)
-                );
-              })) === !0,
-        msgKey: r("WAWebMsgKey").fromString(e.id),
-        options: (n = i.pollOptions) != null ? n : [],
-        question: (a = i.pollName) != null ? a : "",
-        t: e.t,
-        votes: (t != null ? t : []).map(f),
-      };
+      return i.pollInvalidated === !0
+        ? null
+        : {
+            endTimeMs: i.pollEndTime,
+            hideVoterNames: i.pollHideVoterNames === !0,
+            iVoted:
+              (t == null
+                ? void 0
+                : t.some(function (e) {
+                    return (
+                      e.selectedOptionLocalIds.length > 0 &&
+                      o("WAWebUserUtils").isMeAccount(e.sender)
+                    );
+                  })) === !0,
+            msgKey: r("WAWebMsgKey").fromString(e.id),
+            options: (n = i.pollOptions) != null ? n : [],
+            question: (a = i.pollName) != null ? a : "",
+            t: e.t,
+            votes: (t != null ? t : []).map(f),
+          };
     }
     function f(e) {
       var t = e.selectedOptionLocalIds,

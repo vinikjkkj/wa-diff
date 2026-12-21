@@ -58,6 +58,8 @@ __d(
           async function (e) {
             (await f(e)) || n++;
           },
+          null,
+          o("WAWebContactsAndGroupsRequestPacers").blockRateLimit.waitOut,
         ),
         a = r.then(function (t) {
           var r = t.failedCount;

@@ -90,7 +90,7 @@ __d(
     function _(e, t, n, r) {
       return n
         ? e.filter(function (e) {
-            return L(e.lid, t, n, r);
+            return L(e.id, t, n, r);
           })
         : e;
     }
@@ -109,9 +109,9 @@ __d(
       return !n ||
         o(
           "WAWebParticipantPickerContactUtils",
-        ).findSelectedParticipantPickerContact(t, e.lid) != null
+        ).findSelectedParticipantPickerContact(t, e.id) != null
         ? !1
-        : !f(e.lid, r).allowed;
+        : !f(e.id, r).allowed;
     }
     function h(e) {
       var t = e.directoryContact,
@@ -220,10 +220,10 @@ __d(
         s = e.selectionSizeLimit,
         u = o(
           "WAWebParticipantPickerContactUtils",
-        ).findSelectedParticipantPickerContact(i, n.lid);
+        ).findSelectedParticipantPickerContact(i, n.id);
       if (u != null) return { kind: "remove", contactId: u };
-      if (r || k(n.lid)) return { kind: "none" };
-      var c = f(n.lid, a);
+      if (r || k(n.id)) return { kind: "none" };
+      var c = f(n.id, a);
       if (!c.allowed) return { kind: "none" };
       if (l >= s) return { kind: "limit" };
       var d =

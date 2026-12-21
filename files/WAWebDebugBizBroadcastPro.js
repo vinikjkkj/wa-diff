@@ -66,7 +66,7 @@ __d(
       "Force BB Pro capability and onboarding status to onboarded (E2E)"),
       (u.paramsToExecute = []));
     function c() {
-      (u(), Ee("empty"));
+      (u(), ke("empty"));
     }
     ((c.doc =
       "Set up an onboarded BB Pro account with no campaigns or audiences (E2E)"),
@@ -74,7 +74,7 @@ __d(
     function d(e) {
       (e === void 0 && (e = []),
         p(e, function () {
-          return ut();
+          return dt();
         }));
     }
     ((d.doc =
@@ -82,15 +82,15 @@ __d(
       (d.paramsToExecute = []));
     function m() {
       p([], function () {
-        var e = ut();
+        var e = dt();
         return [].concat(
           e,
-          ut(
+          dt(
             [["SCHEDULED", "SCHEDULED", !1]],
-            o("WATimeUtils").unixTime() + ot,
+            o("WATimeUtils").unixTime() + it,
             e.length,
           ),
-          ut(
+          dt(
             [
               ["SCHEDULED", "PROCESSING", !1],
               ["STOPPED", "OFF", !1],
@@ -106,11 +106,11 @@ __d(
       "Add separate scheduled, processing and already-stopped campaigns to the Stop availability fixture (E2E)"),
       (m.paramsToExecute = []));
     function p(e, t) {
-      (u(), (ge = [].concat(e)), (he = new Set()), Ee("empty", t()));
+      (u(), (he = [].concat(e)), (ye = new Set()), ke("empty", t()));
     }
     function _() {
       (u(),
-        Ee("empty", [
+        ke("empty", [
           o(
             "WAWebDebugBizBroadcastProCampaignInsights",
           ).getMockBizBroadcastProInsightsCampaignEdge(),
@@ -122,17 +122,37 @@ __d(
     function f(e, t, n) {
       (n === void 0 && (n = 1),
         u(),
-        Ee(
+        ke(
           "empty",
-          ct(0, e),
+          mt(0, e),
           Array.from({ length: n }, function (n, r) {
-            return ct(e + r * t, t);
+            return mt(e + r * t, t);
           }),
         ));
     }
     f.doc =
       "Set up an onboarded BB Pro account with consecutive pages of completed campaigns (E2E)";
-    function g(e, t, n, a) {
+    async function g(e, t) {
+      (E(),
+        (ue = []),
+        (Re = o(
+          "WAWebDebugBizBroadcastProCampaignInsights",
+        ).getMockBizBroadcastProTextCampaignInsights(t)),
+        F(),
+        await o(
+          "WAWebDebugBizBroadcastChatUtils",
+        ).createLocalBizBroadcastProCampaignCard({
+          audienceId: V,
+          audienceName: H,
+          campaignId: o(
+            "WAWebDebugBizBroadcastProCampaignInsights",
+          ).getMockBizBroadcastProCampaignId(0),
+          message: e,
+        }));
+    }
+    g.doc =
+      "Seed a local text-only campaign card and intercept its Duplicate source read (E2E)";
+    function h(e, t, n, a) {
       n === void 0 && (n = !1);
       var i = a === void 0 ? {} : a,
         l = i.includeComparisonCampaign,
@@ -141,20 +161,12 @@ __d(
         throw r("err")(
           "The Duplicate and comparison campaign fixtures are separate",
         );
-      var c = babelHelpers.extends(
-        {},
-        o(
-          "WAWebDebugBizBroadcastProCampaignInsights",
-        ).getMockBizBroadcastProMediaCampaignInsights(
-          e,
-          new URL(t, self.location.origin).href,
-        ),
-        n
-          ? {
-              bid_amount_long: o("WAWebDebugBizBroadcastProCampaignInsights")
-                .MOCK_BB_PRO_DUPLICATE_SOURCE_BID_CPM,
-            }
-          : {},
+      var c = o(
+        "WAWebDebugBizBroadcastProCampaignInsights",
+      ).getMockBizBroadcastProMediaCampaignInsights(
+        e,
+        new URL(t, self.location.origin).href,
+        n,
       );
       u();
       var d = s
@@ -189,18 +201,18 @@ __d(
               "WAWebDebugBizBroadcastProCampaignInsights",
             ).getMockBizBroadcastProMediaCampaignEdge(c),
           ];
-      (Ee("empty", d), (Se = n ? c : null));
+      (ke("empty", d), (Re = n ? c : null));
     }
-    g.doc =
+    h.doc =
       "Set up a completed media campaign, optionally after a distinct active campaign, and optionally serve the media campaign as a Duplicate source (E2E)";
-    function h() {
+    function y() {
       var e;
       u();
       var t =
         o("WATimeUtils").unixTime() -
         (e = o("WAWebDebugBizBroadcastProCampaignInsights"))
           .MOCK_BB_PRO_ACTIVE_ELAPSED_S;
-      Ee("empty", [
+      ke("empty", [
         e.getMockBizBroadcastProLifecycleCampaignEdge(
           0,
           "IN_REVIEW",
@@ -225,105 +237,105 @@ __d(
         ),
       ]);
     }
-    ((h.doc =
+    ((y.doc =
       "Set up an onboarded BB Pro account with an in review campaign and an active campaign that started an hour ago: 25 sent, 20 delivered, 10 read, 2 replies (E2E)"),
-      (h.paramsToExecute = []));
-    function y(e) {
+      (y.paramsToExecute = []));
+    function C(e) {
       (e === void 0 && (e = null),
         u(),
-        (ie = !0),
-        (le = e),
-        (se = []),
-        (de = !1),
-        R(),
-        Ee("audience_only"));
+        (le = !0),
+        (se = e),
+        (ue = []),
+        (me = !1),
+        L(),
+        ke("audience_only"));
     }
-    ((y.doc =
+    ((C.doc =
       "Set up an onboarded BB Pro account with an audience and a payment method whose campaign create succeeds in review, optionally capping the max bid at the given CPM in the smallest currency unit (E2E)"),
-      (y.paramsToExecute = []));
-    function C() {
-      return se;
-    }
-    C.doc = "Read start times from intercepted BB Pro campaign creates (E2E)";
+      (C.paramsToExecute = []));
     function b() {
-      (ce == null || ce(),
-        (ue = new Promise(function (e) {
-          ce = e;
+      return ue;
+    }
+    b.doc = "Read start times from intercepted BB Pro campaign creates (E2E)";
+    function v() {
+      (de == null || de(),
+        (ce = new Promise(function (e) {
+          de = e;
         })));
     }
-    ((b.doc =
-      "Hold funded BB Pro campaign create responses until released, listing one in review campaign per create request (E2E)"),
-      (b.paramsToExecute = []));
-    function v() {
-      ce == null || ce();
-    }
     ((v.doc =
-      "Answer held funded BB Pro campaign creates; later creates are answered at once and each still lists a campaign until the next funded setup or restore (E2E)"),
+      "Hold funded BB Pro campaign create responses until released, listing one in review campaign per create request (E2E)"),
       (v.paramsToExecute = []));
     function S() {
-      de = !0;
+      de == null || de();
     }
     ((S.doc =
-      "Reject the next funded BB Pro campaign create like an offline fetch, listing no campaign for it; later creates succeed (E2E)"),
+      "Answer held funded BB Pro campaign creates; later creates are answered at once and each still lists a campaign until the next funded setup or restore (E2E)"),
       (S.paramsToExecute = []));
     function R() {
-      (ce == null || ce(), (ce = null), (ue = null));
+      me = !0;
     }
+    ((R.doc =
+      "Reject the next funded BB Pro campaign create like an offline fetch, listing no campaign for it; later creates succeed (E2E)"),
+      (R.paramsToExecute = []));
     function L() {
-      (u(), Ee("audience_only"));
+      (de == null || de(), (de = null), (ce = null));
     }
-    ((L.doc =
-      "Set up an onboarded BB Pro account with an audience and no campaigns (E2E)"),
-      (L.paramsToExecute = []));
     function E() {
-      (u(), Ee("multi_audience"));
+      (u(), ke("audience_only"));
     }
     ((E.doc =
-      "Set up an onboarded BB Pro account with three audiences, each with its own recipients, and no campaigns (E2E)"),
+      "Set up an onboarded BB Pro account with an audience and no campaigns (E2E)"),
       (E.paramsToExecute = []));
-    function k(e) {
-      (u(), (be = e), Ee("multi_audience"));
+    function k() {
+      (u(), ke("multi_audience"));
     }
-    k.doc =
+    ((k.doc =
+      "Set up an onboarded BB Pro account with three audiences, each with its own recipients, and no campaigns (E2E)"),
+      (k.paramsToExecute = []));
+    function I(e) {
+      (u(), (ve = e), ke("multi_audience"));
+    }
+    I.doc =
       "Set up the multi-audience BB Pro home plus a Loyal customers audience with the given number of recipients, Customer 01 onwards, served one requested page at a time (E2E)";
-    function I() {
-      (E(), (ae = 1));
-    }
-    ((I.doc =
-      "Set up the multi-audience BB Pro home whose first audience details read is still processing and later reads are settled (E2E)"),
-      (I.paramsToExecute = []));
     function T() {
-      (E(), (Re = new Map()));
+      (k(), (ie = 1));
     }
     ((T.doc =
-      "Set up the multi-audience BB Pro home whose audience edits add and remove recipients until the next setup or restore (E2E)"),
+      "Set up the multi-audience BB Pro home whose first audience details read is still processing and later reads are settled (E2E)"),
       (T.paramsToExecute = []));
     function D() {
-      (u(), Ee("deletable_audience"));
+      (k(), (Le = new Map()));
     }
     ((D.doc =
-      "Set up an onboarded BB Pro account with one audience whose delete succeeds and leaves no audiences, and no campaigns (E2E)"),
+      "Set up the multi-audience BB Pro home whose audience edits add and remove recipients until the next setup or restore (E2E)"),
       (D.paramsToExecute = []));
-    function x(e) {
-      (u(), (me = e), Ee("empty"));
+    function x() {
+      (u(), ke("deletable_audience"));
     }
-    x.doc =
-      "Set up an empty onboarded BB Pro account whose Message limits show the given business verification status (E2E)";
+    ((x.doc =
+      "Set up an onboarded BB Pro account with one audience whose delete succeeds and leaves no audiences, and no campaigns (E2E)"),
+      (x.paramsToExecute = []));
     function $(e) {
-      (u(), (pe = e), Ee("audience_only"));
+      (u(), (pe = e), ke("empty"));
     }
     $.doc =
-      "Set up an onboarded BB Pro account with an audience whose ad account pays with the given ad credits balance label (E2E)";
-    function P() {
-      (u(), (_e = !0), Ee("empty"));
+      "Set up an empty onboarded BB Pro account whose Message limits show the given business verification status (E2E)";
+    function P(e) {
+      (u(), (_e = e), ke("audience_only"));
     }
-    ((P.doc =
-      "Set up an empty onboarded BB Pro account whose customer base has 2,100 - 2,500 subscribed recipients (E2E)"),
-      (P.paramsToExecute = []));
+    P.doc =
+      "Set up an onboarded BB Pro account with an audience whose ad account pays with the given ad credits balance label (E2E)";
     function N() {
+      (u(), (fe = !0), ke("empty"));
+    }
+    ((N.doc =
+      "Set up an empty onboarded BB Pro account whose customer base has 2,100 - 2,500 subscribed recipients (E2E)"),
+      (N.paramsToExecute = []));
+    function M() {
       var e;
       (u(),
-        Ee("empty", [
+        ke("empty", [
           (e = o(
             "WAWebDebugBizBroadcastProCampaignInsights",
           )).getMockBizBroadcastProDeliveryIssueCampaignEdge(
@@ -338,136 +350,136 @@ __d(
           ),
         ]));
     }
-    ((N.doc =
+    ((M.doc =
       "Set up an onboarded BB Pro account with a sending limited campaign (25 sent, 20 delivered, 10 read, 2 replies) and a not sending campaign (8 sent, 4 delivered, 3 read, 1 reply), both started more than two days ago (E2E)"),
-      (N.paramsToExecute = []));
-    function M(e, t) {
+      (M.paramsToExecute = []));
+    function w(e, t) {
       (t === void 0 && (t = "none"),
         u(),
-        Ee("audience_only"),
+        ke("audience_only"),
         o(
           "WAWebDebugBizBroadcastProCampaignIssues",
         ).startMockBizBroadcastProCampaignIssues(e, t, {
-          audienceId: U,
-          audienceName: V,
+          audienceId: V,
+          audienceName: H,
           insights: o("WAWebDebugBizBroadcastProCampaignInsights")
             .MOCK_BB_PRO_NOT_SENDING_INSIGHTS,
-          paymentMethodLabel: Q,
+          paymentMethodLabel: X,
         }));
     }
-    ((M.doc =
-      "Set up a BB Pro campaign with a delivery issues fixture and billing (E2E)"),
-      (M.paramsToExecute = ["several_issues", "none"]));
-    function w() {
-      (d(), (ve = 1));
-    }
     ((w.doc =
-      "Set up BB Pro campaigns Home whose first campaigns query fails with a network error (E2E)"),
-      (w.paramsToExecute = []));
+      "Set up a BB Pro campaign with a delivery issues fixture and billing (E2E)"),
+      (w.paramsToExecute = ["several_issues", "none"]));
     function A() {
-      if (ee == null)
+      (d(), (Se = 1));
+    }
+    ((A.doc =
+      "Set up BB Pro campaigns Home whose first campaigns query fails with a network error (E2E)"),
+      (A.paramsToExecute = []));
+    function F() {
+      if (te == null)
         throw r("err")(
           "seedBizBroadcastProMockAdAccountToken needs a Debug.setupBizBroadcastPro*() GraphQL mock first",
         );
-      O() ||
+      B() ||
         (o("WAWebFetchAdAccountToken").setToken(
-          o("WAWebCommonAdsTypes").asAdAccountToken({ bp_id: j, token: K }),
+          o("WAWebCommonAdsTypes").asAdAccountToken({ bp_id: K, token: Q }),
         ),
-        (te = !0));
-    }
-    ((A.doc =
-      "Seed a fake ad-account token for mocked BB Pro screens only; it persists to prefs, so never use it for real Core sends and clear it after (E2E)"),
-      (A.paramsToExecute = []));
-    function F() {
-      var e,
-        t =
-          (e = o("WAWebUserPrefsCTWA").getAdAccountToken()) == null
-            ? void 0
-            : e.token,
-        n = t === K || (t == null && te);
-      ((te = !1), n && o("WAWebFetchAdAccountToken").markTokenAsInvalid());
+        (ne = !0));
     }
     ((F.doc =
-      "Clear the fake BB Pro ad-account token, also after a reload (E2E)"),
+      "Seed a fake ad-account token for mocked BB Pro screens only; it persists to prefs, so never use it for real Core sends and clear it after (E2E)"),
       (F.paramsToExecute = []));
     function O() {
       var e,
         t =
           (e = o("WAWebUserPrefsCTWA").getAdAccountToken()) == null
             ? void 0
-            : e.token;
-      return t != null && t !== K;
+            : e.token,
+        n = t === Q || (t == null && ne);
+      ((ne = !1), n && o("WAWebFetchAdAccountToken").markTokenAsInvalid());
     }
-    var B = "1234567890123456",
-      W = "1234567890123457",
-      q = "1234567890123458",
-      U = "1234567890123459",
-      V = "Recording audience",
-      H = 25,
-      G = "1234567890123460",
-      z = "1234567890123461",
-      j = "1234567890123462",
-      K = "bb-pro-mock-ad-account-token",
-      Q = "Visa ending in 4242",
-      X = 250,
-      Y = {
+    ((O.doc =
+      "Clear the fake BB Pro ad-account token, also after a reload (E2E)"),
+      (O.paramsToExecute = []));
+    function B() {
+      var e,
+        t =
+          (e = o("WAWebUserPrefsCTWA").getAdAccountToken()) == null
+            ? void 0
+            : e.token;
+      return t != null && t !== Q;
+    }
+    var W = "1234567890123456",
+      q = "1234567890123457",
+      U = "1234567890123458",
+      V = "1234567890123459",
+      H = "Recording audience",
+      G = 25,
+      z = "1234567890123460",
+      j = "1234567890123461",
+      K = "1234567890123462",
+      Q = "bb-pro-mock-ad-account-token",
+      X = "Visa ending in 4242",
+      Y = 250,
+      J = {
         phone_number_status: { waba_display_phone_number: "+1 555-010-0199" },
       },
-      J = {
+      Z = {
         business_object_name: null,
         is_subscriber_pool_empty: !1,
         name: null,
         subscriber_pool_audience_size: { lower_bound: 2100, upper_bound: 2500 },
       },
-      Z = 1767182400,
-      ee = null,
-      te = !1,
-      ne = [],
+      ee = 1767182400,
+      te = null,
+      ne = !1,
       re = [],
-      oe = "empty",
-      ae = 0,
-      ie = !1,
-      le = null,
-      se = [],
-      ue = null,
+      oe = [],
+      ae = "empty",
+      ie = 0,
+      le = !1,
+      se = null,
+      ue = [],
       ce = null,
-      de = !1,
-      me = null,
+      de = null,
+      me = !1,
       pe = null,
-      _e = !1,
+      _e = null,
       fe = !1,
-      ge = [],
-      he = new Set(),
-      ye = null,
-      Ce = new Map(),
-      be = null,
-      ve = 0,
-      Se = null,
-      Re = null;
-    function Le(e) {
+      ge = !1,
+      he = [],
+      ye = new Set(),
+      Ce = null,
+      be = new Map(),
+      ve = null,
+      Se = 0,
+      Re = null,
+      Le = null;
+    function Ee(e) {
       var t = e === void 0 ? {} : e,
         n = t.subscriberPoolEmpty,
         r = n === void 0 ? !1 : n;
-      ((fe = r), Ee("empty"));
+      ((ge = r), ke("empty"));
     }
-    function Ee(e, t, n) {
+    function ke(e, t, n) {
       if (
         (t === void 0 && (t = []),
         n === void 0 && (n = []),
-        (oe = e),
-        (ae = 0),
-        (ne = t),
+        (ae = e),
+        (ie = 0),
+        (re = t),
         o(
           "WAWebDebugBizBroadcastProCampaignIssues",
         ).clearMockBizBroadcastProCampaignIssues(),
-        (re = n),
-        (Se = null),
+        (oe = n),
         (Re = null),
-        ee == null)
+        (Le = null),
+        te == null)
       ) {
         var a = self.fetch.bind(self),
           i = o("WAWebGraphQLConstants").generateFacebookGraphqlEndpoint();
-        ee = function () {
+        te = function () {
           Reflect.set(self, "fetch", a);
         };
         var l = 0;
@@ -477,19 +489,19 @@ __d(
             u = e instanceof Request ? e.url : String(e);
           if (u !== i) return a(e, t);
           var c = t == null ? void 0 : t.body;
-          if (Ae(c)) return Promise.reject(r("err")("Failed to fetch"));
-          var d = (n = (s = Fe(c)) != null ? s : tt(c)) != null ? n : Oe(c);
+          if (Fe(c)) return Promise.reject(r("err")("Failed to fetch"));
+          var d = (n = (s = Oe(c)) != null ? s : rt(c)) != null ? n : Be(c);
           if (d != null) return d;
-          var m = We(c) ? ue : null,
+          var m = qe(c) ? ce : null,
             p = "234567890123456" + String(l);
           return (
             (l += 1),
-            De(
+            xe(
               babelHelpers.extends(
                 {
                   data: babelHelpers.extends(
                     {},
-                    Ie.reduce(function (e, t) {
+                    Te.reduce(function (e, t) {
                       return babelHelpers.extends({}, e, t(c));
                     }, {}),
                     {
@@ -518,39 +530,43 @@ __d(
         });
       }
     }
-    ((Le.doc = "Mock BB Pro audience GraphQL responses (E2E)"),
-      (Le.paramsToExecute = []));
-    var ke = "bb-pro-campaigns-next-page",
-      Ie = [
-        Ke,
-        Qe,
-        Je,
-        Ne,
-        dt,
-        Ze,
+    ((Ee.doc = "Mock BB Pro audience GraphQL responses (E2E)"),
+      (Ee.paramsToExecute = []));
+    var Ie = "bb-pro-campaigns-next-page",
+      Te = [
+        Xe,
+        Ye,
+        et,
+        Me,
+        function (e) {
+          return o(
+            "WAWebDebugBizBroadcastProCampaignInsights",
+          ).getMockBizBroadcastProDuplicateSource(e, Re);
+        },
+        tt,
         o("WAWebDebugBizBroadcastProCampaignIssues")
           .getMockBizBroadcastProCampaignIssuesStatus,
-        nt,
-        Be,
-        Te,
+        ot,
+        We,
+        De,
       ];
-    function Te(e) {
+    function De(e) {
       var t, n;
       return {
         viewer: {
           backing_waba: babelHelpers.extends(
             {},
-            Me(),
+            we(),
             {
-              id: B,
+              id: W,
               is_custom_param_restricted_for_first_party_paid_messaging: !1,
               name: "BB Pro test business",
               owner_business: {
-                id: W,
+                id: q,
                 marketing_message_whatsapp_event_sharing_consent: null,
               },
             },
-            _e ? Y : {},
+            fe ? J : {},
             {
               wa_bb_pro_campaigns: {
                 edges:
@@ -558,23 +574,23 @@ __d(
                     "WAWebDebugBizBroadcastProCampaignIssues",
                   ).getMockBizBroadcastProCampaignIssuesEdges(e)) != null
                     ? t
-                    : ne,
-                page_info: $e(),
+                    : re,
+                page_info: Pe(),
               },
               wa_bb_pro_custom_audiences: {
                 edges:
-                  oe === "audience_only"
+                  ae === "audience_only"
                     ? [
                         {
                           node: {
-                            id: U,
-                            name: V,
+                            id: V,
+                            name: H,
                             operation_status: { status_code: "NO_STATUS" },
-                            subscriber_size: H,
+                            subscriber_size: G,
                           },
                         },
                       ]
-                    : Ye(),
+                    : Ze(),
               },
             },
           ),
@@ -582,26 +598,26 @@ __d(
         xfb_whatsapp_bb_pro: babelHelpers.extends(
           {
             ad_account: babelHelpers.extends(
-              { id: G },
+              { id: z },
               (n = o(
                 "WAWebDebugBizBroadcastProCampaignIssues",
               ).getMockBizBroadcastProCampaignIssuesBilling()) != null
                 ? n
-                : qe(ie, pe),
+                : Ve(le, _e),
               { currency_code_enum: "USD" },
             ),
-            default_subscriber_pool: xe(),
+            default_subscriber_pool: $e(),
             sending_restriction: {
               is_sending_allowed: !0,
               minimum_scheduled_send_lead_time_seconds: 3600,
               upsell_business_verification: !1,
             },
           },
-          Ue(me),
+          He(pe),
         ),
       };
     }
-    function De(e) {
+    function xe(e) {
       return Promise.resolve(
         new Response(JSON.stringify(e), {
           headers: { "Content-Type": "application/json" },
@@ -609,42 +625,42 @@ __d(
         }),
       );
     }
-    function xe() {
-      return _e
-        ? babelHelpers.extends({ id: q }, J)
-        : fe
-          ? { id: q, is_subscriber_pool_empty: !0 }
-          : { id: q };
-    }
-    function $e(e) {
-      e === void 0 && (e = 0);
-      var t = e < re.length;
-      return { end_cursor: t ? Pe(e) : null, has_next_page: t };
+    function $e() {
+      return fe
+        ? babelHelpers.extends({ id: U }, Z)
+        : ge
+          ? { id: U, is_subscriber_pool_empty: !0 }
+          : { id: U };
     }
     function Pe(e) {
-      return ke + "-" + String(e);
+      e === void 0 && (e = 0);
+      var t = e < oe.length;
+      return { end_cursor: t ? Ne(e) : null, has_next_page: t };
     }
     function Ne(e) {
+      return Ie + "-" + String(e);
+    }
+    function Me(e) {
       if (typeof e != "string") return {};
       var t = e,
-        n = re.findIndex(function (e, n) {
-          return t.includes('"after":"' + Pe(n) + '"');
+        n = oe.findIndex(function (e, n) {
+          return t.includes('"after":"' + Ne(n) + '"');
         }),
-        r = re[n];
+        r = oe[n];
       return r == null
         ? {}
         : {
             node: {
               __typename: "WhatsAppBusinessAccount",
-              id: B,
-              wa_bb_pro_campaigns: { edges: r, page_info: $e(n + 1) },
+              id: W,
+              wa_bb_pro_campaigns: { edges: r, page_info: Pe(n + 1) },
             },
           };
     }
-    function Me() {
-      return le != null ? { audience_send_max_bid_amount: le } : {};
+    function we() {
+      return se != null ? { audience_send_max_bid_amount: se } : {};
     }
-    function we(e) {
+    function Ae(e) {
       return e == null
         ? {
             payment_section_details: null,
@@ -668,8 +684,8 @@ __d(
             required_action: null,
           };
     }
-    function Ae(e) {
-      if (ve === 0 || typeof e != "string") return !1;
+    function Fe(e) {
+      if (Se === 0 || typeof e != "string") return !1;
       var t;
       try {
         var n;
@@ -677,11 +693,11 @@ __d(
       } catch (e) {
         return !1;
       }
-      return t == null || !Object.hasOwn(t, "after") ? !1 : ((ve -= 1), !0);
+      return t == null || !Object.hasOwn(t, "after") ? !1 : ((Se -= 1), !0);
     }
-    function Fe(e) {
+    function Oe(e) {
       var t;
-      if (ge.length === 0 || typeof e != "string") return null;
+      if (he.length === 0 || typeof e != "string") return null;
       var n;
       try {
         var a;
@@ -689,7 +705,7 @@ __d(
       } catch (e) {
         return null;
       }
-      var i = at.findIndex(function (e, t) {
+      var i = lt.findIndex(function (e, t) {
         var r;
         return (
           o(
@@ -703,15 +719,15 @@ __d(
       var l = o(
           "WAWebDebugBizBroadcastProCampaignInsights",
         ).getMockBizBroadcastProCampaignId(i),
-        s = ge.shift();
+        s = he.shift();
       if (s === "network_error")
         return Promise.reject(r("err")("Failed to fetch"));
-      s === "stopped" && (he.add(l), (ne = ut()));
-      var u = at[i],
+      s === "stopped" && (ye.add(l), (re = dt()));
+      var u = lt[i],
         c = u[0],
         d = u[2],
-        m = mt(i);
-      return De({
+        m = pt(i);
+      return xe({
         data: {
           update_wa_bb_pro_campaign: {
             bb_pro_can_stop: d && !m,
@@ -721,19 +737,24 @@ __d(
         },
       });
     }
-    function Oe(e) {
-      return !de || !We(e)
-        ? null
-        : ((de = !1), Promise.reject(r("err")("Failed to fetch")));
-    }
     function Be(e) {
-      if (typeof e != "string" || !We(e)) return {};
+      return Re != null && !le && Ue(e)
+        ? (ue.push(null),
+          Promise.reject(
+            r("err")("Unexpected create in the BB Pro duplicate fixture"),
+          ))
+        : !me || !qe(e)
+          ? null
+          : ((me = !1), Promise.reject(r("err")("Failed to fetch")));
+    }
+    function We(e) {
+      if (typeof e != "string" || !qe(e)) return {};
       var t = JSON.parse(e).variables.start_time,
-        n = typeof t == "number" ? ["SCHEDULED", "SCHEDULED", !0] : at[0];
+        n = typeof t == "number" ? ["SCHEDULED", "SCHEDULED", !0] : lt[0];
       return (
-        se.push(t != null ? t : null),
-        (ne = ut(
-          new Array(ue != null ? se.length : 1).fill(n),
+        ue.push(t != null ? t : null),
+        (re = dt(
+          new Array(ce != null ? ue.length : 1).fill(n),
           typeof t == "number"
             ? t
             : o("WAWebDebugBizBroadcastProCampaignInsights")
@@ -749,8 +770,11 @@ __d(
         }
       );
     }
-    function We(e) {
-      if (!ie || typeof e != "string") return !1;
+    function qe(e) {
+      return le && Ue(e);
+    }
+    function Ue(e) {
+      if (typeof e != "string") return !1;
       try {
         var t;
         return (
@@ -760,14 +784,14 @@ __d(
         return !1;
       }
     }
-    function qe(e, t) {
+    function Ve(e, t) {
       return e
         ? {
             billing_info: {
               payment_section_details: {
                 inline_action: null,
-                label: Q,
-                label_ax: Q,
+                label: X,
+                label_ax: X,
                 logos: [],
                 primary_action: null,
               },
@@ -775,17 +799,17 @@ __d(
             },
             payment_account: {
               __typename: "AdsPaymentAccountRawDoNotUse",
-              id: z,
+              id: j,
             },
           }
-        : { billing_info: we(t), payment_account: null };
+        : { billing_info: Ae(t), payment_account: null };
     }
-    function Ue(e) {
+    function He(e) {
       if (e == null) return {};
       var t = e === "NOT_STARTED" || e === "PENDING_SUBMISSION";
       return {
         business_verification: {
-          completion_time: e === "VERIFIED" ? Z : null,
+          completion_time: e === "VERIFIED" ? ee : null,
           status_card: {
             cta_list: t
               ? [
@@ -803,19 +827,19 @@ __d(
             first_subtitle_text: null,
             icon_text: null,
           },
-          submitted_time: e === "PENDING_REVIEW" ? Z : null,
+          submitted_time: e === "PENDING_REVIEW" ? ee : null,
           verification_status: e,
         },
         messaging_limits: {
-          current_daily_limit: X,
+          current_daily_limit: Y,
           is_business_verified: e === "VERIFIED",
-          minimum_daily_limit: X,
+          minimum_daily_limit: Y,
           unique_recipients_last_24h: 0,
           upgrade_requirements: [],
         },
       };
     }
-    var Ve = [
+    var Ge = [
         {
           id: "1234567890123470",
           name: "Spring sale",
@@ -832,15 +856,15 @@ __d(
           recipientNames: ["Jo", "Kai", "Lea", "Mo"],
         },
       ],
-      He = 1767182400,
-      Ge = "1234567890123473";
-    function ze() {
-      var e = be;
+      ze = 1767182400,
+      je = "1234567890123473";
+    function Ke() {
+      var e = ve;
       return e == null
-        ? Ve
-        : [].concat(Ve, [
+        ? Ge
+        : [].concat(Ge, [
             {
-              id: Ge,
+              id: je,
               name: "Loyal customers",
               recipientNames: Array.from({ length: e }, function (e, t) {
                 return "Customer " + String(t + 1).padStart(2, "0");
@@ -848,33 +872,33 @@ __d(
             },
           ]);
     }
-    function je() {
-      return oe === "multi_audience"
-        ? ze()
-        : oe === "deletable_audience"
-          ? Ve.slice(0, 1)
-          : oe === "audience_only" || oe === "empty"
+    function Qe() {
+      return ae === "multi_audience"
+        ? Ke()
+        : ae === "deletable_audience"
+          ? Ge.slice(0, 1)
+          : ae === "audience_only" || ae === "empty"
             ? []
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    oe,
+                    ae,
                 );
               })();
     }
-    function Ke(e) {
-      var t = Ve[0];
-      return oe !== "deletable_audience" ||
+    function Xe(e) {
+      var t = Ge[0];
+      return ae !== "deletable_audience" ||
         typeof e != "string" ||
         !e.includes('"customAudienceId":"' + t.id + '"')
         ? {}
-        : ((oe = "empty"),
+        : ((ae = "empty"),
           { delete_wa_marketing_messages_custom_audience: { success: !0 } });
     }
-    function Qe(e) {
+    function Ye(e) {
       var t,
         n,
-        r = Re;
+        r = Le;
       if (
         r == null ||
         typeof e != "string" ||
@@ -882,7 +906,7 @@ __d(
       )
         return {};
       var o = JSON.parse(e).variables.input,
-        a = je().find(function (e) {
+        a = Qe().find(function (e) {
           var t = e.id;
           return t === String(o == null ? void 0 : o.custom_audience_id);
         });
@@ -892,7 +916,7 @@ __d(
         r.set(
           a.id,
           [].concat(
-            Xe(a).filter(function (e) {
+            Je(a).filter(function (e) {
               var t = e.phone_number;
               return !i.has(t);
             }),
@@ -915,9 +939,9 @@ __d(
         }
       );
     }
-    function Xe(e) {
+    function Je(e) {
       var t, n;
-      return (t = (n = Re) == null ? void 0 : n.get(e.id)) != null
+      return (t = (n = Le) == null ? void 0 : n.get(e.id)) != null
         ? t
         : e.recipientNames.map(function (t, n) {
             return {
@@ -927,38 +951,38 @@ __d(
             };
           });
     }
-    function Ye() {
-      return je().map(function (e) {
+    function Ze() {
+      return Qe().map(function (e) {
         return {
           node: {
             id: e.id,
             name: e.name,
             operation_status: { status_code: "NO_STATUS" },
-            subscriber_size: Xe(e).length,
+            subscriber_size: Je(e).length,
           },
         };
       });
     }
-    function Je(e) {
-      var t = je().find(function (t) {
+    function et(e) {
+      var t = Qe().find(function (t) {
         var n = t.id;
         return typeof e == "string" && e.includes('"audienceId":"' + n + '"');
       });
       if (t == null || typeof e != "string") return {};
-      var n = Xe(t),
+      var n = Je(t),
         r = JSON.parse(e).variables,
         o = r.after,
         a = r.first,
         i = o == null ? 0 : Number(o) + 1,
         l = a == null ? n.length : i + Number(a),
         s = l < n.length,
-        u = ae > 0;
+        u = ie > 0;
       return (
-        u && (ae -= 1),
+        u && (ie -= 1),
         {
           node: {
             __typename: "AdCustomAudience",
-            creation_time: He,
+            creation_time: ze,
             id: t.id,
             name: t.name,
             operation_status: { status_code: u ? "UPDATING" : "NO_STATUS" },
@@ -983,18 +1007,18 @@ __d(
         }
       );
     }
-    function Ze(e) {
-      var t = ye;
+    function tt(e) {
+      var t = Ce;
       if (t == null || typeof e != "string") return {};
       var n = o(
         "WAWebDebugBizBroadcastProCampaignInsights",
       ).getMockBizBroadcastProCampaignId(t);
       if (!e.includes('"campaignId":"' + n + '"')) return {};
-      var r = at[t],
+      var r = lt[t],
         a = r[0],
         i = r[1],
         l = r[2],
-        s = mt(t);
+        s = pt(t);
       return {
         node: {
           __typename: "XFBWhatsAppBusinessMMLiteCampaign",
@@ -1006,66 +1030,66 @@ __d(
         },
       };
     }
-    function et(e) {
+    function nt(e) {
       if (typeof e != "string") return null;
-      for (var t of Ce) {
+      for (var t of be) {
         var n = t[0],
           r = t[1];
         if (e.includes('"campaignId":"' + n + '"')) return r;
       }
       return null;
     }
-    function tt(e) {
-      return et(e) === "request_failed"
+    function rt(e) {
+      return nt(e) === "request_failed"
         ? Promise.resolve(
-            new Response(JSON.stringify({ error: lt }), { status: st }),
+            new Response(JSON.stringify({ error: ut }), { status: ct }),
           )
         : null;
     }
-    function nt(e) {
-      return et(e) === "campaign_missing" ? { node: null } : {};
+    function ot(e) {
+      return nt(e) === "campaign_missing" ? { node: null } : {};
     }
-    function rt() {
-      (F(),
-        ee == null || ee(),
-        (ee = null),
-        (me = null),
+    function at() {
+      (O(),
+        te == null || te(),
+        (te = null),
         (pe = null),
-        (_e = !1),
+        (_e = null),
         (fe = !1),
-        (ge = []),
-        (he = new Set()),
-        (re = []),
-        (ie = !1),
-        (le = null),
-        (ye = null),
-        (ae = 0),
-        (se = []),
-        R(),
-        (Ce = new Map()),
-        (be = null),
-        (ve = 0),
-        (Se = null),
+        (ge = !1),
+        (he = []),
+        (ye = new Set()),
+        (oe = []),
+        (le = !1),
+        (se = null),
+        (Ce = null),
+        (ie = 0),
+        (ue = []),
+        L(),
+        (be = new Map()),
+        (ve = null),
+        (Se = 0),
         (Re = null),
+        (Le = null),
         o(
           "WAWebDebugBizBroadcastProCampaignIssues",
         ).clearMockBizBroadcastProCampaignIssues());
     }
-    ((rt.doc = "Restore GraphQL responses after a BB Pro audience E2E mock"),
-      (rt.paramsToExecute = []));
-    var ot = 1440 * 60,
-      at = [
+    ((at.doc = "Restore GraphQL responses after a BB Pro audience E2E mock"),
+      (at.paramsToExecute = []));
+    var it = 1440 * 60,
+      lt = [
         ["IN_REVIEW", "IN_REVIEW", !0],
         ["ACTIVE", "ACTIVE", !0],
         ["COMPLETED", "COMPLETED", !1],
         ["NOT_APPROVED", "REJECTED", !1],
       ],
-      it = "BBPROCARD",
-      lt = { code: 2, message: "Service temporarily unavailable" },
-      st = 500;
-    function ut(e, t, n) {
+      st = "BBPROCARD",
+      ut = { code: 2, message: "Service temporarily unavailable" },
+      ct = 500;
+    function dt(e, t, n) {
       return (
-        e === void 0 && (e = at),
+        e === void 0 && (e = lt),
         t === void 0 &&
           (t = o(
             "WAWebDebugBizBroadcastProCampaignInsights",
@@ -1080,8 +1104,8 @@ __d(
             cursor: String(s),
             node: {
               __typename: "XFBWhatsAppBusinessMMLiteCampaign",
-              bb_pro_can_stop: l && !mt(s),
-              bb_pro_display_status: mt(s) ? "STOPPED" : a,
+              bb_pro_can_stop: l && !pt(s),
+              bb_pro_display_status: pt(s) ? "STOPPED" : a,
               broadcast_insights: {
                 ads_amount_spent: null,
                 ads_delivered: null,
@@ -1110,63 +1134,41 @@ __d(
         })
       );
     }
-    function ct(e, t) {
-      return ut(
+    function mt(e, t) {
+      return dt(
         Array.from({ length: e + t }, function () {
           return ["COMPLETED", "COMPLETED", !1];
         }),
       ).slice(e);
     }
-    function dt(e) {
-      var t = Se,
-        n = o(
-          "WAWebDebugBizBroadcastProCampaignInsights",
-        ).getMockBizBroadcastProCampaignId(0);
-      return t == null ||
-        typeof e != "string" ||
-        !e.includes('"campaignId":"' + n + '"')
-        ? {}
-        : {
-            node: {
-              __typename: "XFBWhatsAppBusinessMMLiteCampaign",
-              broadcast_insights: babelHelpers.extends({}, t, {
-                template: babelHelpers.extends({}, t.template, {
-                  cta_url_link_tracking_opted_out: null,
-                }),
-              }),
-              campaignType: "XFBWhatsAppBusinessMMLiteCampaign",
-              id: n,
-            },
-          };
-    }
-    function mt(e) {
-      return he.has(
+    function pt(e) {
+      return ye.has(
         o(
           "WAWebDebugBizBroadcastProCampaignInsights",
         ).getMockBizBroadcastProCampaignId(e),
       );
     }
-    async function pt() {
+    async function _t() {
       var e = await o("WAWebBroadcastListAction").createBroadcastListAction({
-        broadcastListName: V,
+        broadcastListName: H,
         contacts: [],
-        customAudienceFbid: U,
+        customAudienceFbid: V,
       });
       return (
         await o("WAWebDebugBizBroadcastChatUtils").whenBroadcastChatVisible(e),
         e
       );
     }
-    ((pt.doc =
+    ((_t.doc =
       "Create the local chat of the mocked BB Pro audience, no UI (E2E)"),
-      (pt.paramsToExecute = []));
-    async function _t(e, t, n, a) {
+      (_t.paramsToExecute = []));
+    async function ft(e, t, n, a) {
       a === void 0 && (a = "home_status");
       var i = o("WAWebDebugBizBroadcastChatUtils").getActiveBroadcastJid(),
         l = o(
           "WAWebDebugBizBroadcastProCampaignInsights",
         ).getMockBizBroadcastProCampaignId(e);
-      (a === "home_status" ? (ye = e) : Ce.set(l, a),
+      (a === "home_status" ? (Ce = e) : be.set(l, a),
         await r("WAWebBizBroadcastProLocalCampaignCardAction")({
           broadcastJid: i,
           campaignId: l,
@@ -1176,61 +1178,62 @@ __d(
             message: t,
           },
           campaignTimestamp: o("WATimeUtils").unixTime(),
-          messageId: "" + it + l,
+          messageId: "" + st + l,
         }));
     }
-    _t.doc =
+    ft.doc =
       "Seed the active Pro chat with a mocked campaign card with a quick reply (E2E)";
-    function ft(e, t) {
+    function gt(e, t) {
       return o(
         "WAWebBizBroadcastProUpdateCampaignAction",
       ).rescheduleBizBroadcastProCampaign(e, t);
     }
-    ft.doc =
+    gt.doc =
       "Reschedule a BB Pro campaign: new start (epoch s); stop auto-set to +5d";
-    var gt = {
-      clearBizBroadcastProMockAdAccountToken: F,
-      createBizBroadcastProMockAudienceChat: pt,
-      createBizBroadcastProMockCampaignCardForActiveChat: _t,
-      failNextBizBroadcastProCampaignCreate: S,
+    var ht = {
+      clearBizBroadcastProMockAdAccountToken: O,
+      createBizBroadcastProMockAudienceChat: _t,
+      createBizBroadcastProMockCampaignCardForActiveChat: ft,
+      setupBizBroadcastProThreadDuplicate: g,
+      failNextBizBroadcastProCampaignCreate: R,
       failNextBizBroadcastProCampaignIssuesRead: o(
         "WAWebDebugBizBroadcastProCampaignIssues",
       ).failNextBizBroadcastProCampaignIssuesRead,
-      getBizBroadcastProCampaignCreateStartTimes: C,
+      getBizBroadcastProCampaignCreateStartTimes: b,
       getBizBroadcastProCampaignIssuesBillingLaunches: o(
         "WAWebDebugBizBroadcastProCampaignIssues",
       ).getBizBroadcastProCampaignIssuesBillingLaunches,
-      holdBizBroadcastProCampaignCreates: b,
-      mockBizBroadcastProAudienceGraphQLResponses: Le,
-      releaseBizBroadcastProCampaignCreates: v,
-      rescheduleBizBroadcastProCampaign: ft,
-      restoreBizBroadcastProAudienceGraphQLResponses: rt,
-      seedBizBroadcastProMockAdAccountToken: A,
+      holdBizBroadcastProCampaignCreates: v,
+      mockBizBroadcastProAudienceGraphQLResponses: Ee,
+      releaseBizBroadcastProCampaignCreates: S,
+      rescheduleBizBroadcastProCampaign: gt,
+      restoreBizBroadcastProAudienceGraphQLResponses: at,
+      seedBizBroadcastProMockAdAccountToken: F,
       setBizBroadcastProFirstTimeSetup: s,
       setBizBroadcastProNuxEligible: e,
       setBizBroadcastProOnboarded: u,
-      setupBizBroadcastProAdCreditsHome: $,
-      setupBizBroadcastProAudienceOnlyHome: L,
-      setupBizBroadcastProCampaignIssuesHome: M,
+      setupBizBroadcastProAdCreditsHome: P,
+      setupBizBroadcastProAudienceOnlyHome: E,
+      setupBizBroadcastProCampaignIssuesHome: w,
       setupBizBroadcastProCampaignsHome: d,
-      setupBizBroadcastProCampaignsHomeFailingOnce: w,
-      setupBizBroadcastProDeletableAudienceHome: D,
-      setupBizBroadcastProDeliveryIssuesHome: N,
-      setupBizBroadcastProEditableAudienceHome: T,
+      setupBizBroadcastProCampaignsHomeFailingOnce: A,
+      setupBizBroadcastProDeletableAudienceHome: x,
+      setupBizBroadcastProDeliveryIssuesHome: M,
+      setupBizBroadcastProEditableAudienceHome: D,
       setupBizBroadcastProEmptyHome: c,
-      setupBizBroadcastProFundedAccount: y,
+      setupBizBroadcastProFundedAccount: C,
       setupBizBroadcastProInsightsHome: _,
-      setupBizBroadcastProLifecycleInsightsHome: h,
-      setupBizBroadcastProMediaCampaignHome: g,
-      setupBizBroadcastProMultiAudienceHome: E,
-      setupBizBroadcastProPagedAudienceHome: k,
+      setupBizBroadcastProLifecycleInsightsHome: y,
+      setupBizBroadcastProMediaCampaignHome: h,
+      setupBizBroadcastProMultiAudienceHome: k,
+      setupBizBroadcastProPagedAudienceHome: I,
       setupBizBroadcastProPagedCampaignsHome: f,
-      setupBizBroadcastProProcessingAudienceHome: I,
+      setupBizBroadcastProProcessingAudienceHome: T,
       setupBizBroadcastProStopAvailabilityHome: m,
-      setupBizBroadcastProSubscribedRecipientsHome: P,
-      setupBizBroadcastProVerificationHome: x,
+      setupBizBroadcastProSubscribedRecipientsHome: N,
+      setupBizBroadcastProVerificationHome: $,
     };
-    l.default = gt;
+    l.default = ht;
   },
   98,
 );

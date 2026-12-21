@@ -1,1 +1,9 @@
-__d("FocusRegionType",["$InternalEnum","react"],(function(t,n,r,o,a,i,l){var e,s=e||(e=o("react")),u=n("$InternalEnum").Mirrored(["Nearest","First"]);l.RecoverFocusStrategy=u}),98);
+__d(
+  "FocusRegionType",
+  ["$InternalEnum"],
+  function (t, n, r, o, a, i) {
+    var e = n("$InternalEnum").Mirrored(["Nearest", "First"]);
+    i.RecoverFocusStrategy = e;
+  },
+  66,
+);

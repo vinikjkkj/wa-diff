@@ -3,6 +3,8 @@ __d(
   [
     "WAWebBotInteractionQPLEvents",
     "WAWebBotUtils",
+    "WAWebEncryptedRid",
+    "WAWebMeEpdCountry",
     "WAWebMsgType",
     "WAWebProtobufsAICommon.pb",
     "WAWebWamEnumAgentEngagementEnumType",
@@ -118,7 +120,7 @@ __d(
         r,
         a,
         i = o("WAWebWamMsgUtils").getWamMessageType(e);
-      (i != null && (t.message_type = i), (t.request_media_type = h(e)));
+      (i != null && (t.message_type = i), (t.request_media_type = y(e)));
       var l =
         (n = e.aiMediaCollectionInfo) == null ? void 0 : n.expectedMediaCount;
       l != null && (t.request_media_count = l);
@@ -139,9 +141,20 @@ __d(
       (i != null && (t.entry_point = i),
         e.botMsgBodyType != null && (t.request_source = e.botMsgBodyType),
         ((r = e.aiThreadInfo) == null ? void 0 : r.aiThreadType) != null &&
-          (t.ai_thread_type = e.aiThreadInfo.aiThreadType));
+          (t.ai_thread_type = e.aiThreadInfo.aiThreadType),
+        h(e, t));
     }
-    function h(e) {
+    function h(e, t) {
+      var n;
+      if (!o("WAWebMeEpdCountry").isMeInEpdCountryOrUnknown()) {
+        t.request_id = e.id.id;
+        var r = o("WAWebEncryptedRid").getEncryptedRid();
+        r != null && (t.encrypted_rid = r);
+        var a = (n = e.botMetricsMetadata) == null ? void 0 : n.destinationId;
+        a != null && (t.prompter_session_id = a);
+      }
+    }
+    function y(e) {
       var t;
       if (
         ((t = e.aiMediaCollectionInfo) == null
@@ -159,7 +172,7 @@ __d(
       (l.getBotInteractionQplRequestKey = s),
       (l.getBotInteractionQplRequestKeyForResponse = u),
       (l.getBotInteractionQplCollectionKey = c),
-      (l.getBotInteractionQplRequestMediaType = h));
+      (l.getBotInteractionQplRequestMediaType = y));
   },
   98,
 );

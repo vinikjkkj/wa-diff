@@ -9,6 +9,7 @@ __d(
     "WAWebContactGetters",
     "WAWebFormatMessageHistoryBundleBody",
     "WAWebFrontendContactGetters",
+    "WAWebGroupHistoryGating",
     "WAWebL10N",
     "WAWebUserUtils",
   ],
@@ -31,21 +32,15 @@ __d(
       var n,
         a,
         i = t.author,
-        l = t.metadata;
+        l = t.metadata,
+        s = o("WAWebGroupHistoryGating").isGroupHistoryViewDetailsEnabled();
       if (o("WAWebUserUtils").isMeAccount(i))
         return o(
           "WAWebFormatMessageHistoryBundleBody",
         ).formatMessageHistoryBundleBodyFor({ author: i, metadata: l }, null);
-      var s = l == null ? void 0 : l.oldestMessageTimestampInWindow;
-      if (l == null || s == null || i == null) return d();
-      var u = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-          hour: "numeric",
-          minute: "2-digit",
-        }).format(Number(o("WALongInt").longIntToDecimalString(s)) * 1e3),
-        c = (n = l.historyReceivers) != null ? n : [],
+      var u = l == null ? void 0 : l.oldestMessageTimestampInWindow;
+      if (l == null || u == null || i == null) return m();
+      var c = (n = l.historyReceivers) != null ? n : [],
         h = c.map(function (t) {
           return o(
             "WAWebFormatMessageHistoryBundleBody",
@@ -54,32 +49,62 @@ __d(
         y = o("WAWebContactCollection").ContactCollection.get(i),
         C = y ? e(y) : i.toString(),
         b = h[0] || "",
-        v = (a = l.nonHistoryReceivers) != null ? a : [],
-        S = g(v);
+        S = (a = l.nonHistoryReceivers) != null ? a : [],
+        R = v(S);
+      if (s)
+        return d({
+          authorName: C,
+          firstReceiverName: b,
+          historyReceiverCount: c.length,
+          nonHistoryReceiverName: R,
+        });
+      var L = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(Number(o("WALongInt").longIntToDecimalString(u)) * 1e3);
       return c.length === 1
-        ? S != null
-          ? _(C, b, u, S)
-          : m(C, b, u)
-        : S != null
-          ? f(C, b, c.length - 1, u, S)
-          : p({
+        ? R != null
+          ? f(C, b, L, R)
+          : p(C, b, L)
+        : R != null
+          ? g(C, b, c.length - 1, L, R)
+          : _({
               authorName: C,
               firstReceiverName: b,
               otherReceiverCount: c.length - 1,
-              timestampString: u,
+              timestampString: L,
             });
     }
-    function d() {
+    function d(e) {
+      var t = e.authorName,
+        n = e.firstReceiverName,
+        r = e.historyReceiverCount,
+        o = e.nonHistoryReceiverName;
+      if (r === 1) return o != null ? C(t, n, o) : h(t, n);
+      var a = r - 1;
+      return o != null
+        ? b({
+            authorName: t,
+            firstReceiverName: n,
+            nonHistoryReceiverName: o,
+            otherReceiverCount: a,
+          })
+        : y({ authorName: t, firstReceiverName: n, otherReceiverCount: a });
+    }
+    function m() {
       return s._(/*BTDS*/ "");
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._param("author name", e),
         s._param("receiver name", t),
         s._param("timestamp", n),
       ]);
     }
-    function p(e) {
+    function _(e) {
       var t = e.authorName,
         n = e.firstReceiverName,
         o = e.otherReceiverCount,
@@ -91,7 +116,7 @@ __d(
         s._param("timestamp", a),
       ]);
     }
-    function _(e, t, n, r) {
+    function f(e, t, n, r) {
       return s._(/*BTDS*/ "", [
         s._param("author name", e),
         s._param("receiver name", t),
@@ -99,7 +124,7 @@ __d(
         s._param("name of the non-history receiver", r),
       ]);
     }
-    function f(e, t, n, o, a) {
+    function g(e, t, n, o, a) {
       return s._(/*BTDS*/ "", [
         s._plural(n, "number", r("WAWebL10N").n(n)),
         s._param("author name", e),
@@ -108,7 +133,42 @@ __d(
         s._param("name of the non-history receiver", a),
       ]);
     }
-    function g(t) {
+    function h(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("author name", e),
+        s._param("receiver name", t),
+      ]);
+    }
+    function y(e) {
+      var t = e.authorName,
+        n = e.firstReceiverName,
+        o = e.otherReceiverCount;
+      return s._(/*BTDS*/ "", [
+        s._plural(o, "number", r("WAWebL10N").n(o)),
+        s._param("author name", t),
+        s._param("receiver name", n),
+      ]);
+    }
+    function C(e, t, n) {
+      return s._(/*BTDS*/ "", [
+        s._param("author name", e),
+        s._param("receiver name", t),
+        s._param("name of the non-history receiver", n),
+      ]);
+    }
+    function b(e) {
+      var t = e.authorName,
+        n = e.firstReceiverName,
+        o = e.nonHistoryReceiverName,
+        a = e.otherReceiverCount;
+      return s._(/*BTDS*/ "", [
+        s._plural(a, "number", r("WAWebL10N").n(a)),
+        s._param("author name", t),
+        s._param("receiver name", n),
+        s._param("name of the non-history receiver", o),
+      ]);
+    }
+    function v(t) {
       return t.length === 0
         ? null
         : o("WAWebFormatMessageHistoryBundleBody").getHistoryReceiverName(
@@ -117,7 +177,11 @@ __d(
           );
     }
     ((l.formatMessageHistoryNoticeBody = u),
-      (l.formatMessageHistoryNoticeBodyFor = c));
+      (l.formatMessageHistoryNoticeBodyFor = c),
+      (l.oneReceiverNoticeWithoutDate = h),
+      (l.manyReceiversNoticeWithoutDate = y),
+      (l.oneReceiverWithNonReceiverNoticeWithoutDate = C),
+      (l.manyReceiversWithNonReceiverNoticeWithoutDate = b));
   },
   226,
 );

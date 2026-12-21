@@ -3,6 +3,7 @@ __d(
   [
     "JSResourceForInteraction",
     "WALogger",
+    "WAWebBrazilGroupPaymentRequest",
     "WAWebBrazilPaymentState",
     "WAWebFrontendContactGetters",
     "WAWebFrontendMsgGetters",
@@ -28,24 +29,31 @@ __d(
           .load();
       }, "WAWebPaymentDetailsDialogs");
     function m(e, t) {
-      var n = e.interactivePayload,
-        a = e.msgKey,
-        i = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(a.fromMe),
-        l = o("WAWebBrazilPaymentState").getBrazilPaymentState(n),
-        s = o("WAWebBrazilPaymentState").getPaymentDetailsFlow(n),
-        u = o("WAWebPaymentDetailsStatusPolicy").getShownPaymentStatus(
-          i,
-          s,
-          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(l, s),
+      var n,
+        a = e.interactivePayload,
+        i = e.msgKey,
+        l = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(i.fromMe),
+        s = o("WAWebBrazilPaymentState").getBrazilPaymentState(a),
+        u =
+          (n = o("WAWebBrazilGroupPaymentRequest").getGroupPaymentDetailsFlow(
+            i,
+            a,
+          )) != null
+            ? n
+            : o("WAWebBrazilPaymentState").getPaymentDetailsFlow(a),
+        c = o("WAWebPaymentDetailsStatusPolicy").getShownPaymentStatus(
+          l,
+          u,
+          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(s, u),
         ),
-        c = [];
+        d = [];
       return (
-        o("WAWebPaymentDetailsStatusPolicy").canMarkAsPaid(i, u) &&
-          c.push({
+        o("WAWebPaymentDetailsStatusPolicy").canMarkAsPaid(l, c) &&
+          d.push({
             label: o("WAWebPaymentDetailsStrings").getMarkAsPaidLabel(),
             onClick: function () {
               p(
-                a,
+                i,
                 function (e, t, n) {
                   var r = e.confirmMarkAsPaidFromBubble;
                   return r(t, n);
@@ -56,21 +64,21 @@ __d(
             testid: "payment-details-bubble-mark-as-paid",
           }),
         t != null &&
-          o("WAWebPaymentDetailsStatusPolicy").showsCopyCta(i, u) &&
-          c.push(t),
+          o("WAWebPaymentDetailsStatusPolicy").showsCopyCta(l, c) &&
+          d.push(t),
         o("WAWebPaymentDetailsStatusPolicy").canAttachReceiptFromBubble(
-          i,
-          s,
+          l,
           u,
-          l.receiptMsgId,
+          c,
+          s.receiptMsgId,
         ) &&
-          o("WAWebBrazilPaymentState").hasBubbleAddReceipt(n) &&
-          c.push({
+          o("WAWebBrazilPaymentState").hasBubbleAddReceipt(a) &&
+          d.push({
             label: o("WAWebPaymentDetailsStrings").getAddReceiptLabel(),
             Icon: r("WDSIconIcAdd.react"),
             onClick: function () {
               p(
-                a,
+                i,
                 function (e, t, n) {
                   var r = e.openAddReceiptDialogFromBubble;
                   return r(t, n);
@@ -80,7 +88,7 @@ __d(
             },
             testid: "payment-details-bubble-add-receipt",
           }),
-        c
+        d
       );
     }
     function p(t, n, a) {

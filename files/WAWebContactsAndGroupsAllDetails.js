@@ -40,8 +40,9 @@ __d(
           var r = e.chat;
           return String(
             c(
-              o("WAWebContactsAndGroupsMyCommunities").getCommunityGroups(r)
-                .length,
+              o("WAWebContactsAndGroupsMyCommunities").getCommunityGroupCount(
+                r,
+              ),
             ),
           );
         }

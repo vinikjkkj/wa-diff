@@ -11,9 +11,11 @@ __d(
     "WAWebContactCollection",
     "WAWebFrontendContactGetters",
     "WAWebGroupAgentAuthorName",
+    "WAWebGroupHistoryGating",
     "WAWebGroupHistoryMsgData.flow",
     "WAWebL10N",
     "WAWebUserUtils",
+    "fbs",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -29,11 +31,11 @@ __d(
         u = function (t) {
           return o("WAWebFrontendContactGetters").getDisplayName(t);
         },
-        L =
+        d =
           l != null
             ? o("WAWebContactCollection").ContactCollection.get(l)
             : null,
-        E = L ? u(L) : (n = l == null ? void 0 : l.toString()) != null ? n : "";
+        m = d ? u(d) : (n = l == null ? void 0 : l.toString()) != null ? n : "";
       if (
         t ===
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
@@ -42,13 +44,13 @@ __d(
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
             .FAILED_NO_RETRY
       )
-        return d(E);
+        return h(m);
       if (
         t ===
         o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
           .DEDUPED
       )
-        return m(E);
+        return y(m);
       if (
         t ===
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
@@ -57,69 +59,111 @@ __d(
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
             .PROCESSING
       )
-        return p(E);
-      var k = s == null ? void 0 : s.oldestMessageTimestampInWindow;
-      if (s == null || k == null) return c();
-      var I = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
+        return C(m);
+      var _ = s == null ? void 0 : s.oldestMessageTimestampInWindow;
+      if (s == null || _ == null) return g();
+      var f = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
           month: "short",
           day: "numeric",
           year: "numeric",
           hour: "numeric",
           minute: "2-digit",
-        }).format(Number(o("WALongInt").longIntToDecimalString(k)) * 1e3),
-        T = (a = s.historyReceivers) != null ? a : [],
-        D = T.map(function (e) {
-          return R(e, u);
+        }).format(Number(o("WALongInt").longIntToDecimalString(_)) * 1e3),
+        b = (a = s.historyReceivers) != null ? a : [],
+        v = b.map(function (e) {
+          return O(e, u);
         }),
-        x = D[0] || "",
-        $ = (i = s.nonHistoryReceivers) != null ? i : [],
-        P = S($, u);
-      if (l != null && o("WAWebUserUtils").isMeAccount(l)) {
-        if (T.length === 1) return P != null ? C(x, I, P) : _(x, I);
-        if (T.length === 2) {
-          var N = D[1] || "";
-          return P != null ? b(x, N, I, P) : f(x, N, I);
-        }
-        return P != null
-          ? v(x, T.length - 1, I, P)
-          : g({
-              firstReceiverName: x,
-              otherReceiverCount: T.length - 1,
-              timestampString: I,
-            });
+        S = (i = s.nonHistoryReceivers) != null ? i : [],
+        R = F(S, u);
+      return l != null && o("WAWebUserUtils").isMeAccount(l)
+        ? c({ receiverNames: v, nonHistoryReceiverName: R, timestampString: f })
+        : p(m, t, f);
+    }
+    function c(e) {
+      var t = e.nonHistoryReceiverName,
+        n = e.receiverNames,
+        r = e.timestampString;
+      return o("WAWebGroupHistoryGating").isGroupHistoryViewDetailsEnabled()
+        ? m(n, t)
+        : d({
+            receiverNames: n,
+            nonHistoryReceiverName: t,
+            timestampString: r,
+          });
+    }
+    function d(e) {
+      var t = e.nonHistoryReceiverName,
+        n = e.receiverNames,
+        r = e.timestampString,
+        o = n[0] || "";
+      if (n.length === 1) return t != null ? E(o, r, t) : b(o, r);
+      if (n.length === 2) {
+        var a = n[1] || "";
+        return t != null ? k(o, a, r, t) : v(o, a, r);
       }
+      return t != null
+        ? I(o, n.length - 1, r, t)
+        : S({
+            firstReceiverName: o,
+            otherReceiverCount: n.length - 1,
+            timestampString: r,
+          });
+    }
+    function m(e, t) {
+      var n = e[0] || "";
+      if (e.length === 1) return t != null ? $(n, t) : T(n);
+      if (e.length === 2) {
+        var r = e[1] || "";
+        return t != null ? P(n, r, t) : D(n, r);
+      }
+      var o = e.length - 1;
+      return t != null ? N(n, o, t) : x(n, o);
+    }
+    function p(e, t, n) {
+      return o("WAWebGroupHistoryGating").isGroupHistoryViewDetailsEnabled()
+        ? f(e, t)
+        : _(e, t, n);
+    }
+    function _(e, t, n) {
       return t ===
         o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
           .INJECTED_PARTIAL
-        ? h(E, I)
-        : y(E, I);
+        ? R(e, n)
+        : L(e, n);
     }
-    function c() {
+    function f(e, t) {
+      return t ===
+        o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
+          .INJECTED_PARTIAL
+        ? w(e)
+        : M(e);
+    }
+    function g() {
       return s._(/*BTDS*/ "");
     }
-    function d(e) {
+    function h(e) {
       return s._(/*BTDS*/ "", [s._param("sender contact name", e)]);
     }
-    function m(e) {
+    function y(e) {
       return s._(/*BTDS*/ "", [s._param("sender contact name", e)]);
     }
-    function p(e) {
+    function C(e) {
       return s._(/*BTDS*/ "", [s._param("sender contact name", e)]);
     }
-    function _(e, t) {
+    function b(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("name of the group history receiver", e),
         s._param("timestamp", t),
       ]);
     }
-    function f(e, t, n) {
+    function v(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._param("name of the group history receiver", e),
         s._param("name of the second group history receiver", t),
         s._param("timestamp", n),
       ]);
     }
-    function g(e) {
+    function S(e) {
       var t = e.firstReceiverName,
         n = e.otherReceiverCount,
         o = e.timestampString;
@@ -129,26 +173,26 @@ __d(
         s._param("timestamp", o),
       ]);
     }
-    function h(e, t) {
+    function R(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("author name", e),
         s._param("timestamp", t),
       ]);
     }
-    function y(e, t) {
+    function L(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("author name", e),
         s._param("timestamp", t),
       ]);
     }
-    function C(e, t, n) {
+    function E(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._param("name of the group history receiver", e),
         s._param("timestamp", t),
         s._param("name of the non-history receiver", n),
       ]);
     }
-    function b(e, t, n, r) {
+    function k(e, t, n, r) {
       return s._(/*BTDS*/ "", [
         s._param("name of the group history receiver", e),
         s._param("name of the second group history receiver", t),
@@ -156,7 +200,7 @@ __d(
         s._param("name of the non-history receiver", r),
       ]);
     }
-    function v(e, t, n, o) {
+    function I(e, t, n, o) {
       return s._(/*BTDS*/ "", [
         s._plural(t, "number", r("WAWebL10N").n(t)),
         s._param("name of the group history receiver", e),
@@ -164,24 +208,70 @@ __d(
         s._param("name of the non-history receiver", o),
       ]);
     }
-    function S(e, t) {
-      return e.length === 0 ? null : R(e[0], t);
+    function T(e) {
+      return s._(/*BTDS*/ "", [
+        s._param("name of the group history receiver", e),
+      ]);
     }
-    function R(e, t) {
+    function D(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("name of the group history receiver", e),
+        s._param("name of the second group history receiver", t),
+      ]);
+    }
+    function x(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._plural(t, "number", r("WAWebL10N").n(t)),
+        s._param("name of the group history receiver", e),
+      ]);
+    }
+    function $(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("name of the group history receiver", e),
+        s._param("name of the non-history receiver", t),
+      ]);
+    }
+    function P(e, t, n) {
+      return s._(/*BTDS*/ "", [
+        s._param("name of the group history receiver", e),
+        s._param("name of the second group history receiver", t),
+        s._param("name of the non-history receiver", n),
+      ]);
+    }
+    function N(e, t, n) {
+      return s._(/*BTDS*/ "", [
+        s._plural(t, "number", r("WAWebL10N").n(t)),
+        s._param("name of the group history receiver", e),
+        s._param("name of the non-history receiver", n),
+      ]);
+    }
+    function M(e) {
+      return s._(/*BTDS*/ "", [s._param("author name", e)]);
+    }
+    function w(e) {
+      return s._(/*BTDS*/ "", [s._param("author name", e)]);
+    }
+    function A() {
+      return r("fbs")._(/*BTDS*/ "");
+    }
+    function F(e, t) {
+      return e.length === 0 ? null : O(e[0], t);
+    }
+    function O(e, t) {
       if (
-        E(e) &&
+        W(e) &&
         o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
       )
-        return L(e);
+        return B(e);
       var n = o("WAWebContactCollection").ContactCollection.get(e);
       return n != null
         ? t(n)
-        : E(e) &&
+        : W(e) &&
             o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
-          ? L(e)
+          ? B(e)
           : e.toString();
     }
-    function L(e) {
+    function B(e) {
       var t = o("WAWebBotProfileCollection").BotProfileCollection.get(e);
       return o("WAWebGroupAgentAuthorName").getGroupAgentAuthorName({
         agentWid: e,
@@ -190,7 +280,7 @@ __d(
         pushname: null,
       });
     }
-    function E(e) {
+    function W(e) {
       return (
         o("WAWebBotUtils").isWidGroupAgentFbidWid(e) &&
         !o("WAWebBotStaticProfiles").isStaticProfile(e)
@@ -198,7 +288,16 @@ __d(
     }
     ((l.formatMessageHistoryBundleBody = e),
       (l.formatMessageHistoryBundleBodyFor = u),
-      (l.getHistoryReceiverName = R));
+      (l.oneReceiverBodyWithoutDate = T),
+      (l.twoReceiversBodyWithoutDate = D),
+      (l.manyReceiversBodyWithoutDate = x),
+      (l.oneReceiverWithNonReceiverBodyWithoutDate = $),
+      (l.twoReceiversWithNonReceiverBodyWithoutDate = P),
+      (l.manyReceiversWithNonReceiverBodyWithoutDate = N),
+      (l.historyReceivedBodyWithoutDate = M),
+      (l.partialHistoryReceivedBodyWithoutDate = w),
+      (l.viewDetailsCTAText = A),
+      (l.getHistoryReceiverName = O));
   },
   226,
 );

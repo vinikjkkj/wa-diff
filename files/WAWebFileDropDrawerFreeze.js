@@ -1,11 +1,12 @@
 __d(
   "WAWebFileDropDrawerFreeze",
   [
-    "WAWebChatCollection",
     "WAWebDrawerManagerGlobalContext",
     "WAWebDrawerOpeningOwnership",
     "WAWebFileDropDrawerInput",
     "WAWebFileDropShownChat",
+    "WAWebGetMaybeActiveChat",
+    "WAWebGetMaybeChatById",
     "WAWebWid",
   ],
   function (t, n, r, o, a, i, l) {
@@ -232,7 +233,7 @@ __d(
           if (d.has(e)) return;
           E(
             e,
-            (l = o("WAWebChatCollection").ChatCollection.getActive()) == null
+            (l = o("WAWebGetMaybeActiveChat").getMaybeActiveChat()) == null
               ? void 0
               : l.id,
           );
@@ -286,7 +287,7 @@ __d(
             : o("WAWebFileDropShownChat").getShownChatChanges() > a.changes
               ? q(a.chatId, o("WAWebFileDropShownChat").getShownChatId())
               : a.chatId == null ||
-                  ((t = o("WAWebChatCollection").ChatCollection.get(
+                  ((t = o("WAWebGetMaybeChatById").getMaybeChatById(
                     a.chatId,
                   )) == null
                     ? void 0
@@ -294,7 +295,7 @@ __d(
                 ? !1
                 : q(
                     a.chatId,
-                    (n = o("WAWebChatCollection").ChatCollection.getActive()) ==
+                    (n = o("WAWebGetMaybeActiveChat").getMaybeActiveChat()) ==
                       null
                       ? void 0
                       : n.id,

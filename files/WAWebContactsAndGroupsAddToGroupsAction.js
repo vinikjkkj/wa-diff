@@ -145,8 +145,7 @@ __d(
               t instanceof
                 o("WAWebBackendErrors")
                   .GroupAddParticipantCountRateLimitServerError ||
-              (t instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
-                t.status === m);
+              o("WAWebContactsAndGroupsOneByOne").isRateLimited(t);
             (a || (a = d),
               i != null || (i = L(t)),
               l != null ||

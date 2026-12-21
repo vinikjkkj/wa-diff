@@ -24,7 +24,6 @@ __d(
     "WATagsLogger",
     "WATimeUtils",
     "encodeProtobuf",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -43,17 +42,17 @@ __d(
       C = new (o("WAPromiseQueue").PromiseQueue)();
     function b(e, t, n) {
       return C.enqueue(function () {
-        return R(e, t, n);
+        return S(e, t, n);
       });
     }
     function v(e, t, n, r) {
-      var o = L(t);
-      return !n || E(r.groupParticipants, o)
+      var o = R(t);
+      return !n || L(r.groupParticipants, o)
         ? Promise.resolve()
-        : R(
+        : S(
             e,
             r.senderKeyId,
-            k(
+            E(
               o.filter(function (e) {
                 return r.needsSenderKey.has(e);
               }),
@@ -61,13 +60,7 @@ __d(
             ),
           );
     }
-    function S() {
-      return (
-        o("WASenderKeyRotationGating").isStaleHolderRotationEnabled() ||
-        o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
-      );
-    }
-    async function R(e, t, n) {
+    async function S(e, t, n) {
       if (Object.keys(n).length !== 0) {
         if (
           o("WASenderKeyRotationGating").isSenderKeyDistributionRecordEnabled()
@@ -78,8 +71,8 @@ __d(
             ).recordSenderKeyDistribution(e, t, n);
             return;
           } catch (t) {
-            if (
-              (h.ERROR(
+            throw (
+              h.ERROR(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
                     "Failed to record the sender key hand-out for ",
@@ -93,9 +86,8 @@ __d(
                 entity: o("WAOdsEnums").Entity.GROUP_SKS_INVALID,
                 key: "sender-key-record-failed",
               }),
-              S())
-            )
-              throw t;
+              t
+            );
           }
         try {
           await o(
@@ -119,7 +111,7 @@ __d(
         }
       }
     }
-    function L(e) {
+    function R(e) {
       return e
         .flatMap(function (e) {
           return e.devicesInfo;
@@ -128,7 +120,7 @@ __d(
           return e.jid;
         });
     }
-    function E(e, t) {
+    function L(e, t) {
       var n = new Set(e);
       return (
         n.delete(o("WAGlobals").getMyDeviceJid()),
@@ -138,7 +130,7 @@ __d(
         )
       );
     }
-    function k(e, t) {
+    function E(e, t) {
       var n = new Set(e),
         r = {};
       return (
@@ -149,17 +141,17 @@ __d(
           .forEach(function (e) {
             var t = e.identity,
               o = e.jid;
-            n.has(o) && (r[o] = I(t));
+            n.has(o) && (r[o] = k(t));
           }),
         r
       );
     }
-    function I(e) {
+    function k(e) {
       return o("WAHex").toLowerCaseHex(
         o("WAIdentityUtils").removeKeyTypeIfNeeded(e),
       );
     }
-    async function T(e, t, n) {
+    async function I(e, t, n) {
       var r = e.senderKeyId;
       if (
         r == null ||
@@ -180,17 +172,17 @@ __d(
           ? o("WAResultOrError").makeError("sender-key-id-mismatch")
           : o("WAResultOrError").makeResult({ senderKeyId: r });
     }
-    function D(e) {
+    function T(e) {
       return e.senderKeyId == null
         ? "sender-key-not-created"
         : e.rotateSenderKey
           ? "sender-key-rotation-requested"
           : "sender-key-expired";
     }
-    function x(e, t) {
-      return e === "sender-key-invalid" && r("gkx")("30687") ? D(t) : e;
+    function D(e, t) {
+      return e === "sender-key-invalid" ? T(t) : e;
     }
-    async function $(e, t) {
+    async function x(e, t) {
       var n = await o("WACryptoManager").rotateGroupSenderKey(
         t.cryptoManager,
         e,
@@ -201,29 +193,33 @@ __d(
           e,
           n.senderKeyId,
           o("WATimeUtils").unixTime(),
-          S(),
+          o("WASenderKeyRotationGating").isSenderKeyDistributionRecordEnabled(),
         ),
         { senderKeyId: n.senderKeyId }
       );
     }
-    function P(e, t, n, r, a, i, l) {
+    function $(e, t, n, r, a, i, l) {
       var s;
       if (e.success === !1) return { rotate: !0, reason: e.error };
       var u =
-        (s = o("WASenderKeyRotationGating").isStaleHolderRotationEnabled()
-          ? w(t, n, r)
+        (s = o(
+          "WASenderKeyRotationGating",
+        ).isSenderKeyDistributionRecordEnabled()
+          ? M(t, n, r)
           : null) != null
           ? s
-          : o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
-            ? N(t, n, a, i, l)
+          : o(
+                "WASenderKeyRotationGating",
+              ).isSenderKeyDistributionRecordEnabled()
+            ? P(t, n, a, i, l)
             : null;
       return u != null
         ? { rotate: !0, reason: u }
         : { rotate: !1, senderKeyId: e.value.senderKeyId };
     }
-    function N(e, t, n, r, o) {
+    function P(e, t, n, r, o) {
       if (e == null) return "sender-key-record-unknown";
-      if (M(e, t)) return "sender-key-unrecorded-holder";
+      if (N(e, t)) return "sender-key-unrecorded-holder";
       var a =
         Array.from(r).some(function (t) {
           return e[t] != null;
@@ -236,13 +232,13 @@ __d(
               i = e[a];
             return (
               i != null &&
-              (i !== I(r) || i !== I((n = o.get(a)) != null ? n : r))
+              (i !== k(r) || i !== k((n = o.get(a)) != null ? n : r))
             );
           });
         });
       return a ? "sender-key-identity-changed" : null;
     }
-    function M(e, t) {
+    function N(e, t) {
       return (
         t != null &&
         Array.from(t).some(function (t) {
@@ -250,10 +246,10 @@ __d(
         })
       );
     }
-    function w(e, t, n) {
+    function M(e, t, n) {
       return e == null
         ? "sender-key-record-unknown"
-        : M(e, t)
+        : N(e, t)
           ? "sender-key-unrecorded-holder"
           : Object.keys(e).every(function (e) {
                 return n.has(e);
@@ -261,7 +257,7 @@ __d(
             ? null
             : "sender-key-stale-holder";
     }
-    function A(e, t) {
+    function w(e, t) {
       var n = e.map(function (e) {
         return e.user;
       });
@@ -274,7 +270,7 @@ __d(
         Array.from(r)
       );
     }
-    function F(e, t) {
+    function A(e, t) {
       return t.size === 0
         ? e
         : e.map(function (e) {
@@ -286,7 +282,7 @@ __d(
             });
           });
     }
-    function O(e, t, n, r, a, i) {
+    function F(e, t, n, r, a, i) {
       var l,
         s =
           (l = r == null ? void 0 : r.excludedDevices) != null ? l : new Set();
@@ -294,31 +290,33 @@ __d(
         var l = await o("WADbPersonalSenderKeyStatusTxns").getSenderKeyStatus(
             e,
           ),
-          u = await T(l, e, a),
+          u = await I(l, e, a),
           d = await o("WAGetUserDevices").getUserDevices(
-            A(t, s),
+            w(t, s),
             a.cryptoManager,
           ),
           m = o("WAIdentityChangeCutoff").excludeChangedBeforeRotation(r, d),
           p = m.changedSinceReceipt,
           _ = m.excluded,
-          f = F(t, p);
+          f = A(t, p);
         o("WAIdentityChangeCutoff").failIfNoContactLeft(
           "rotation",
-          L(t).filter(function (e) {
+          R(t).filter(function (e) {
             return p.has(e);
           }),
-          L(f),
+          R(f),
         );
-        var g = P(
+        var g = $(
             u,
             l.distributedTo,
             l.hasSenderKey,
             new Set(d),
             f,
             _,
-            o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
-              ? await W(f, a)
+            o(
+              "WASenderKeyRotationGating",
+            ).isSenderKeyDistributionRecordEnabled()
+              ? await B(f, a)
               : new Map(),
           ),
           y = d.filter(function (e) {
@@ -330,8 +328,8 @@ __d(
             return _.has(e);
           });
         if (!g.rotate) {
-          var R;
-          (((R = l.hasSenderKey) != null ? R : []).forEach(function (e) {
+          var L;
+          (((L = l.hasSenderKey) != null ? L : []).forEach(function (e) {
             return b.delete(e);
           }),
             i.addPoint("no_sk_rotation", {
@@ -358,32 +356,32 @@ __d(
         ),
           o("MAWODSProxy").odsBumpEntityKey({
             entity: o("WAOdsEnums").Entity.GROUP_SKS_INVALID,
-            key: x(g.reason, l),
+            key: D(g.reason, l),
           }),
           i.addPoint("sender_key_rotation_start"));
-        var k = await $(e, a);
+        var k = await x(e, a);
         i.addPoint("sender_key_rotation_end");
-        var I = {
+        var T = {
           senderKeyId: k.senderKeyId,
           needsSenderKey: b,
           groupParticipants: C,
           recipients: f,
           excludedGroupDevices: S,
         };
-        return (await v(e, f, n, I), I);
+        return (await v(e, f, n, T), T);
       });
     }
-    async function B(t, n, r, a, i, l, s, u, c) {
+    async function O(t, n, r, a, i, l, s, u, c) {
       s.addPoint("enc_group_start");
       var y = a.type === "text" && a.isRevoked,
         C =
           u === !0 &&
-          o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled()
-            ? q(n)
+          o("WASenderKeyRotationGating").isSenderKeyDistributionRecordEnabled()
+            ? W(n)
             : null,
-        v = await O(t, n, !y, c, i, s),
+        v = await F(t, n, !y, c, i, s),
         S = v.groupParticipants,
-        R = v.needsSenderKey,
+        k = v.needsSenderKey,
         I = v.senderKeyId,
         T = babelHelpers.objectWithoutPropertiesLoose(v, e),
         D = T.recipients;
@@ -397,8 +395,8 @@ __d(
       var x = null,
         $,
         P,
-        N = L(D),
-        M = E(S, N);
+        N = R(D),
+        M = L(S, N);
       S.delete(o("WAGlobals").getMyDeviceJid());
       var w =
         a.type === "media"
@@ -406,7 +404,7 @@ __d(
           : null;
       if (M || y) {
         var A = new Set(),
-          F = await o("WAEncUserMsg").encryptGroupFanoutMsg(
+          O = await o("WAEncUserMsg").encryptGroupFanoutMsg(
             N,
             {
               type: "message",
@@ -424,12 +422,12 @@ __d(
             "encrypt_fanout",
             N,
             N,
-            F != null ? F : [],
+            O != null ? O : [],
             A,
           ),
-          F &&
+          O &&
             !(a.type === "text" && a.isInvisible === !0) &&
-            (($ = F),
+            (($ = O),
             (P = {
               encType: "group",
               to: t,
@@ -448,9 +446,9 @@ __d(
       } else {
         var B;
         if (r.version === "v3") {
-          var W = o("WAAsMessageTransport").asMessageTransport(r.bytes);
+          var U = o("WAAsMessageTransport").asMessageTransport(r.bytes);
           B = o("encodeProtobuf")
-            .encodeProtobuf(o("WAMsgTransport.pb").MessageTransportSpec, W)
+            .encodeProtobuf(o("WAMsgTransport.pb").MessageTransportSpec, U)
             .readByteArrayView();
         } else B = r.bytes;
         var V = await o("WACryptoManagerUtils").encryptGroupContentWithMetrics(
@@ -479,9 +477,9 @@ __d(
           if (
             (G &&
               S.forEach(function (e) {
-                return R.add(e);
+                return k.add(e);
               }),
-            R.size > 0)
+            k.size > 0)
           ) {
             var z = {
               groupId: t,
@@ -496,10 +494,10 @@ __d(
                 ])),
             );
             var j = N.filter(function (e) {
-              return R.has(e);
+              return k.has(e);
             });
-            G && (await b(t, H.senderKeyId, k(j, D)));
-            var K = await U(j, z, i, C),
+            G && (await b(t, H.senderKeyId, E(j, D)));
+            var K = await q(j, z, i, C),
               Q = K.nodes,
               X = K.pinSkipped;
             (h.LOG(
@@ -560,7 +558,7 @@ __d(
         { phash: Y, participants: $, encNode: P, senderKeyDistributionInfo: x }
       );
     }
-    async function W(e, t) {
+    async function B(e, t) {
       var n = await t.cryptoManager.storage.bulkLoadIdentities(
           e.map(function (e) {
             return e.user;
@@ -576,7 +574,7 @@ __d(
         r
       );
     }
-    function q(e) {
+    function W(e) {
       return new Map(
         e
           .flatMap(function (e) {
@@ -589,7 +587,7 @@ __d(
           }),
       );
     }
-    function U(e, t, n, r) {
+    function q(e, t, n, r) {
       var a = o("WAAsMessageTransport").asMessageTransport(null, null, t),
         i = o("encodeProtobuf")
           .encodeProtobuf(o("WAMsgTransport.pb").MessageTransportSpec, a)
@@ -629,7 +627,7 @@ __d(
           );
         });
     }
-    ((l.getIdentityFingerprint = I), (l.encryptGroupMsg = B));
+    ((l.getIdentityFingerprint = k), (l.encryptGroupMsg = O));
   },
   98,
 );

@@ -566,9 +566,9 @@ __d(
           for (var n of v) e = n(e);
           return e;
         }),
-        (t.$2 = function (t, n) {
+        (t.$2 = function (t, n, r) {
           var e = n;
-          for (var r of S) e = r(t, e);
+          for (var o of S) e = o(t, e, r);
           return e;
         }),
         (n.$3 = function (n, r) {
@@ -584,7 +584,11 @@ __d(
                 path: this.path,
                 port: this.port,
                 protocol: this.protocol,
-                queryParams: t.$2(this.domain, this.queryParams),
+                queryParams: t.$2(
+                  this.domain,
+                  this.queryParams,
+                  this.getProtocol(),
+                ),
                 serializer: n,
                 subdomain: this.subdomain,
                 userInfo: "",

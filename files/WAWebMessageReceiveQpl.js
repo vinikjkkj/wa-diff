@@ -23,27 +23,28 @@ __d(
         }),
       ),
       _ = new WeakMap(),
-      f = null,
+      f = new Map(),
       g = null,
       h = null,
-      y = {
-        start: C,
-        addPoint: v,
-        annotate: S,
-        addCheckpointPoint: R,
-        addInboundDrainWait: E,
-        handOffMessageWrite: k,
-        isMessageWriteHandedOff: I,
-        settleQueue: T,
-        cancelBeforeEnqueue: D,
-        endWithReceipt: x,
-        endWithFailure: $,
-        addToOfflineResumeTotals: P,
-        recordOfflineAck: N,
-        resetOfflineResumeTotals: M,
-        takeOfflineResumeTotals: w,
+      y = null,
+      C = {
+        start: b,
+        addPoint: L,
+        annotate: E,
+        addCheckpointPoint: k,
+        addInboundDrainWait: T,
+        handOffMessageWrite: D,
+        isMessageWriteHandedOff: x,
+        settleQueue: $,
+        cancelBeforeEnqueue: P,
+        endWithReceipt: N,
+        endWithFailure: M,
+        addToOfflineResumeTotals: w,
+        recordOfflineAck: A,
+        resetOfflineResumeTotals: F,
+        takeOfflineResumeTotals: O,
       };
-    function C(t) {
+    function b(t) {
       var n = t.chatType,
         r = t.isOffline,
         a = t.persistedQueue,
@@ -51,11 +52,11 @@ __d(
         l = t.queueImpl,
         u = t.stanzaId,
         c = t.stanzaType;
-      (B(u, "superseded"), W(), r && (F("rx_stanza_count", 1), A(l)));
+      (U(u, "superseded"), V(), r && (W("rx_stanza_count", 1), B(l)));
       var d = o("QPLFlow").startQPLFlow(e, {
         annotations: {
           bool: {
-            is_hidden_at_start: b(),
+            is_hidden_at_start: R(),
             is_offline: r,
             persisted_queue: a === !0,
           },
@@ -64,7 +65,7 @@ __d(
         },
         timeoutInMs: s,
       });
-      d.addPoint("queue_wait_start");
+      (d.addPoint("queue_wait_start"), v(d, u));
       var p = {};
       return (
         m.set(u, {
@@ -79,20 +80,37 @@ __d(
         p
       );
     }
-    function b() {
+    function v(e, t) {
+      var n = f.get(t);
+      n != null &&
+        (f.delete(t),
+        e.addAnnotations({
+          bool: { redelivered_after_drop: !0 },
+          int: {
+            drop_to_redelivery_ms: Math.round(self.performance.now() - n),
+          },
+        }));
+    }
+    function S(e) {
+      if ((f.delete(e), f.set(e, self.performance.now()), f.size > u)) {
+        var t = f.keys().next().value;
+        t != null && f.delete(t);
+      }
+    }
+    function R() {
       return globalThis.document != null ? globalThis.document.hidden : null;
     }
-    function v(e, t) {
+    function L(e, t) {
       var n = m.get(e);
       n != null &&
         (n.flow.addPoint(t), t === "handler_end" && (n.handlerEnded = !0));
     }
-    function S(e, t) {
+    function E(e, t) {
       var n;
       (n = m.get(e)) == null || n.flow.addAnnotations(t);
     }
-    function R(e, t) {
-      (L(e, t),
+    function k(e, t) {
+      (I(e, t),
         e.forEach(function (e) {
           var n = m.get(e);
           n != null &&
@@ -100,18 +118,18 @@ __d(
             t === "storage_commit_end" && (n.storageCommitted = !0));
         }));
     }
-    function L(e, t) {
+    function I(e, t) {
       var n = self.performance.now();
-      t === "storage_commit_start" && F("rx_checkpoint_count", 1);
+      t === "storage_commit_start" && W("rx_checkpoint_count", 1);
       var r = d[t];
       if (r == null) {
         _.set(e, n);
         return;
       }
       var o = _.get(e);
-      o != null && F(r, n - o);
+      o != null && W(r, n - o);
     }
-    function E(e, t) {
+    function T(e, t) {
       var n = m.get(e);
       n != null &&
         ((n.inboundDrainWaitMs += t),
@@ -119,115 +137,116 @@ __d(
           int: { inbound_drain_wait_ms: Math.round(n.inboundDrainWaitMs) },
         }));
     }
-    function k(e) {
+    function D(e) {
       e.forEach(function (e) {
         var t = m.get(e);
         t != null && (t.messageWriteHandedOff = !0);
       });
     }
-    function I(e) {
+    function x(e) {
       var t;
       return ((t = m.get(e)) == null ? void 0 : t.messageWriteHandedOff) === !0;
     }
-    function T(e, t) {
+    function $(e, t) {
       var n = m.get(e);
       n != null &&
         (n.flow.addPoint("queue_settled"),
         n.handlerEnded ||
           n.flow.addAnnotations({ bool: { queue_timed_out: !0 } }),
-        t && $(e, "nack"));
+        t && M(e, "nack"));
     }
-    function D(e, t, n) {
+    function P(e, t, n) {
       if (t) {
         var r,
           o = (r = p.get("rx_stanza_count")) != null ? r : 0;
         o > 0 && p.set("rx_stanza_count", o - 1);
       }
       var a = m.get(e);
-      (a != null && n !== void 0 && a.token !== n) || B(e, "admission_dropped");
+      (a != null && n !== void 0 && a.token !== n) ||
+        (S(e), U(e, "admission_dropped"));
     }
-    function x(e, t) {
-      var n = q(e);
+    function N(e, t) {
+      var n = H(e);
       n != null &&
         (n.flow.addPoint("receipt_sent"),
         n.flow.addAnnotations({
           bool: { storage_committed_before_receipt: n.storageCommitted },
         }),
-        O(n),
+        q(n),
         n.flow.endSuccess(t));
     }
-    function $(e, t) {
-      var n = q(e);
-      n != null && (O(n), n.flow.endFail(t));
+    function M(e, t) {
+      var n = H(e);
+      n != null && (q(n), n.flow.endFail(t));
     }
-    function P(e) {
+    function w(e) {
       o("WAWebMessageReceiveFlow").OFFLINE_RESUME_TOTAL_KEYS.forEach(
         function (t) {
           var n = e[t];
-          n != null && F(t, n);
+          n != null && W(t, n);
         },
       );
     }
-    function N() {
+    function A() {
       var e = self.performance.now();
-      (f != null || (f = e), (g = e));
+      (g != null || (g = e), (h = e));
     }
-    function M() {
+    function F() {
       (c.forEach(function (e) {
         return p.set(e, 0);
       }),
-        (f = null),
         (g = null),
-        (h = null));
+        (h = null),
+        (y = null));
     }
-    function w(e) {
+    function O(e) {
       var t = {};
       p.forEach(function (e, n) {
         t[n] = Math.round(e);
       });
-      var n = f,
-        r = g;
+      var n = g,
+        r = h;
       n != null &&
         r != null &&
         ((t.rx_first_ack_offset_ms = Math.round(n - e)),
         (t.rx_last_ack_offset_ms = Math.round(r - e)));
-      var o = h;
+      var o = y;
       return (
-        M(),
+        F(),
         o == null
           ? { int: t }
           : { int: t, string: { rx_message_queue_impl: o } }
       );
     }
-    function A(e) {
-      h = h == null || h === e ? e : "mixed";
+    function B(e) {
+      y = y == null || y === e ? e : "mixed";
     }
-    function F(e, t) {
+    function W(e, t) {
       var n;
       p.set(e, ((n = p.get(e)) != null ? n : 0) + t);
     }
-    function O(e) {
+    function q(e) {
       var t = o("WAWebLongTaskAccumulator").getLongTaskAnnotationsSince(
         e.longTasksAtStart,
       );
       t != null && e.flow.addAnnotations(t);
     }
-    function B(e, t) {
+    function U(e, t) {
       var n;
-      (n = q(e)) == null ||
+      (n = H(e)) == null ||
         n.flow.endCancel(4, { string: { cancel_reason: t } });
     }
-    function W() {
+    function V() {
       if (!(m.size < u)) {
         var e = m.keys().next().value;
-        e != null && (B(e, "evicted"), F("rx_evicted_flow_count", 1));
+        e != null && (U(e, "evicted"), W("rx_evicted_flow_count", 1));
       }
     }
-    function q(e) {
+    function H(e) {
       var t = m.get(e);
       return (m.delete(e), t);
     }
-    ((l.MAX_OPEN_MESSAGE_RECEIVE_FLOWS = u), (l.messageReceiveQplTracker = y));
+    ((l.MAX_OPEN_MESSAGE_RECEIVE_FLOWS = u), (l.messageReceiveQplTracker = C));
   },
   98,
 );

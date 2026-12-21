@@ -2,6 +2,7 @@ __d(
   "WAWebPaymentDetailsModelFactory",
   [
     "WAWebBizOrderDetailsParams",
+    "WAWebBrazilGroupPaymentRequest",
     "WAWebBrazilPaymentState",
     "WAWebBrazilPaymentStateKeys",
     "WAWebCurrencyUtils",
@@ -16,15 +17,17 @@ __d(
         n,
         r,
         a,
-        i = e.isPaymentFromMe,
-        l = e.payload,
-        u = o("WAWebOrderDetails").paramsJsonToOrderInfo(
-          o("WAWebBrazilPaymentState").getPaymentRequestButtonName(l),
-          o("WAWebBrazilPaymentState").getPaymentRequestParamsJson(l),
+        i,
+        l = e.isPaymentFromMe,
+        u = e.msgKey,
+        c = e.payload,
+        d = o("WAWebOrderDetails").paramsJsonToOrderInfo(
+          o("WAWebBrazilPaymentState").getPaymentRequestButtonName(c),
+          o("WAWebBrazilPaymentState").getPaymentRequestParamsJson(c),
         ),
-        c =
-          u == null ||
-          (t = u.paymentSettings) == null ||
+        m =
+          d == null ||
+          (t = d.paymentSettings) == null ||
           (t = t.find(function (e) {
             return (
               e.type ===
@@ -36,37 +39,46 @@ __d(
                 o("WAWebBizOrderDetailsParams").PaymentSettingType
                   .PIX_STATIC_CODE
               ],
-        d = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(i),
-        m = o("WAWebBrazilPaymentState").getBrazilPaymentState(l),
-        p = o("WAWebBrazilPaymentState").getPaymentDetailsFlow(l),
-        _ = s(u);
+        p = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(l),
+        _ = o("WAWebBrazilPaymentState").getBrazilPaymentState(c),
+        f =
+          (n =
+            u != null
+              ? o("WAWebBrazilGroupPaymentRequest").getGroupPaymentDetailsFlow(
+                  u,
+                  c,
+                )
+              : null) != null
+            ? n
+            : o("WAWebBrazilPaymentState").getPaymentDetailsFlow(c),
+        g = s(d);
       return {
-        pov: d,
-        flow: p,
-        state: m,
+        pov: p,
+        flow: f,
+        state: _,
         status: o("WAWebPaymentDetailsStatusPolicy").getShownPaymentStatus(
-          d,
           p,
-          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(m, p),
+          f,
+          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(_, f),
         ),
         recipientName:
-          (n = c == null ? void 0 : c.merchant_name) != null ? n : "",
-        pixKey: (r = c == null ? void 0 : c.key) != null ? r : "",
+          (r = m == null ? void 0 : m.merchant_name) != null ? r : "",
+        pixKey: (a = m == null ? void 0 : m.key) != null ? a : "",
         pixKeyType:
-          (a = o("WAWebUserPrefsTypes").PixKeyType.cast(
-            c == null ? void 0 : c.key_type,
+          (i = o("WAWebUserPrefsTypes").PixKeyType.cast(
+            m == null ? void 0 : m.key_type,
           )) != null
-            ? a
+            ? i
             : null,
-        note: o("WAWebBrazilPaymentState").getPaymentNote(l),
+        note: o("WAWebBrazilPaymentState").getPaymentNote(c),
         amount:
-          _ != null
+          g != null
             ? o("WAWebCurrencyUtils").formatAmount1000({
-                amount: _.amount1000,
-                currency: _.currency,
+                amount: g.amount1000,
+                currency: g.currency,
               })
             : null,
-        requestedAmount: _,
+        requestedAmount: g,
       };
     }
     function s(e) {

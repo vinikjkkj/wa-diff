@@ -158,7 +158,7 @@ __d(
                 (c ||
                   o(
                     "WASenderKeyRotationGating",
-                  ).isIdentityChangeRotationEnabled())
+                  ).isSenderKeyDistributionRecordEnabled())
                   ? await n.$10(e, u)
                   : { failed: !1, identity: null },
               m = d.failed,
@@ -170,7 +170,7 @@ __d(
               m &&
                 o(
                   "WASenderKeyRotationGating",
-                ).isIdentityChangeRotationEnabled() &&
+                ).isSenderKeyDistributionRecordEnabled() &&
                 (n.$4.recordIdentityChange(e),
                 o("MAWODSProxy").odsBumpEntityKey({
                   entity:
@@ -252,7 +252,9 @@ __d(
         }),
         (t.storeIdentity = function (t, n) {
           n &&
-            (o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled() &&
+            (o(
+              "WASenderKeyRotationGating",
+            ).isSenderKeyDistributionRecordEnabled() &&
               this.$4.isKnownIdentityReplaced(t, n) &&
               (this.$4.recordIdentityChange(t),
               S.LOG(

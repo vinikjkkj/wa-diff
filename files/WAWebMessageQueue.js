@@ -594,7 +594,9 @@ __d(
         : null;
     }
     function j(e) {
-      return o("WAWebCommsConnection").isInboundConnectionStale(e)
+      return o(
+        "WAWebOneQueueConnectionAbortGuard",
+      ).shouldSkipOneQueueOfflineWork(e)
         ? (o(
             "WAWebOneQueueConnectionAbortGuard",
           ).markOneQueueOfflineWorkSkippedOnAbort(e),

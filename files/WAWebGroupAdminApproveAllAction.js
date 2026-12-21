@@ -7,8 +7,8 @@ __d(
     "WAWebBackendRuntime",
     "WAWebFindCommonGroupsContactAction",
     "WAWebFrontendContactGetters",
-    "WAWebGroupAdminRequestPacer",
     "WAWebGroupGetMembershipApprovalRequestsJob",
+    "WAWebGroupMembersRateLimitRetry",
     "WAWebGroupMembershipRequestsService",
     "WAWebMembershipApprovalRequestAction",
     "getErrorSafe",
@@ -130,31 +130,36 @@ __d(
       );
     }
     async function v(e, t, n, r) {
-      var a = [];
+      var a = [],
+        i = function () {
+          var r = [];
+          return (
+            (a = r),
+            o(
+              "WAWebMembershipApprovalRequestAction",
+            ).approveMembershipApprovalRequests(
+              e,
+              t,
+              function (t) {
+                return k(t, e);
+              },
+              n,
+              function (e) {
+                r.push(e);
+              },
+            )
+          );
+        };
       try {
-        await o(
-          "WAWebGroupAdminRequestPacer",
-        ).joinRequestDecisionPacer.waitForTurn();
-        var i = await o(
-          "WAWebMembershipApprovalRequestAction",
-        ).approveMembershipApprovalRequests(
-          e,
-          t,
-          function (t) {
-            return k(t, e);
-          },
-          n,
-          function (e) {
-            a.push(e);
-          },
-        );
-        return (a.forEach(r), i);
-      } catch (i) {
+        return await o(
+          "WAWebGroupMembersRateLimitRetry",
+        ).sendWithRateLimitRetry(i);
+      } catch (t) {
         if (
           !(
-            i instanceof o("WAWebMembershipApprovalRequestAction").GroupError
+            t instanceof o("WAWebMembershipApprovalRequestAction").GroupError
           ) ||
-          i.status !== f ||
+          t.status !== f ||
           !S(e) ||
           (o("WALogger").WARN(
             u ||
@@ -165,23 +170,12 @@ __d(
           await o("WAPromiseDelays").delayMs(g),
           !S(e))
         )
-          throw (a.forEach(r), i);
-        return (
-          await o(
-            "WAWebGroupAdminRequestPacer",
-          ).joinRequestDecisionPacer.waitForTurn(),
-          o(
-            "WAWebMembershipApprovalRequestAction",
-          ).approveMembershipApprovalRequests(
-            e,
-            t,
-            function (t) {
-              return k(t, e);
-            },
-            n,
-            r,
-          )
-        );
+          throw t;
+        return await o(
+          "WAWebGroupMembersRateLimitRetry",
+        ).sendWithRateLimitRetry(i);
+      } finally {
+        a.forEach(r);
       }
     }
     function S(e) {

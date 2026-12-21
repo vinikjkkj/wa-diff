@@ -15,7 +15,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = {
-      members: S,
+      members: k,
       membersAscending: function (t, n) {
         var e, r;
         return (
@@ -26,15 +26,15 @@ __d(
             ((r = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(n)) !=
             null
               ? r
-              : 0) || v(t, n)
+              : 0) || E(t, n)
         );
       },
-      name: v,
+      name: E,
       nameDescending: function (t, n) {
-        return v(n, t);
+        return E(n, t);
       },
-      recent: R,
-      recentAscending: L,
+      recent: I,
+      recentAscending: T,
       role: function (t, n) {
         return (
           o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
@@ -42,7 +42,7 @@ __d(
           ) -
             o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
               n.groupMetadata,
-            ) || v(t, n)
+            ) || E(t, n)
         );
       },
       roleAscending: function (t, n) {
@@ -52,12 +52,12 @@ __d(
           ) -
             o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
               t.groupMetadata,
-            ) || v(t, n)
+            ) || E(t, n)
         );
       },
     };
     function s() {
-      return o("WAWebChatCollection").ChatCollection.filter(u).sort(v);
+      return o("WAWebChatCollection").ChatCollection.filter(u).sort(E);
     }
     function u(e) {
       return (
@@ -88,7 +88,7 @@ __d(
       var n = new Map(),
         r = function (t) {
           var e,
-            r = (e = n.get(t)) != null ? e : f(t).length;
+            r = (e = n.get(t)) != null ? e : g(t);
           return (n.set(t, r), r);
         },
         o = t === "groupCountAscending";
@@ -97,7 +97,7 @@ __d(
           a = r(t);
         if ((n === 0) != (a === 0)) return n === 0 ? 1 : -1;
         var i = a - n;
-        return (o ? -i : i) || v(e, t);
+        return (o ? -i : i) || E(e, t);
       };
     }
     function m(e) {
@@ -125,7 +125,7 @@ __d(
       );
     }
     function _(e) {
-      return b(e).reduce(function (e, t) {
+      return L(e).reduce(function (e, t) {
         return Math.max(e, o("WAWebChatSortTime").getChatSortTime(t));
       }, 0);
     }
@@ -135,7 +135,7 @@ __d(
         ? []
         : []
             .concat(
-              b(e).map(function (e) {
+              L(e).map(function (e) {
                 return {
                   chat: e,
                   isAnnouncements: o(
@@ -146,29 +146,48 @@ __d(
               }),
               t
                 .getUnjoinedSubgroupsMetadata()
-                .filter(function (e) {
-                  return (
-                    o("WAWebGroupMetadataTypeUtils").getGroupTypeForMetadata(
-                      e,
-                    ) !==
-                    o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP
-                  );
-                })
+                .filter(C)
                 .map(function (e) {
                   return { isAnnouncements: !1, kind: "unjoined", metadata: e };
                 }),
             )
-            .sort(h);
+            .sort(b);
     }
     function g(e) {
+      var t = e.groupMetadata;
+      return t == null
+        ? 0
+        : L(e).length +
+            t.getUnjoinedSubgroupsMetadata().reduce(function (e, t) {
+              return C(t) ? e + 1 : e;
+            }, 0);
+    }
+    function h(e) {
+      var t;
+      return (t = e.subject) != null ? t : "";
+    }
+    function y(e) {
       return e.kind === "joined"
         ? e.chat.id.toString()
         : e.metadata.id.toString();
     }
-    function h(e, t) {
-      return y(e) - y(t) || C(e).localeCompare(C(t));
+    function C(e) {
+      return (
+        o("WAWebGroupMetadataTypeUtils").getGroupTypeForMetadata(e) !==
+        o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP
+      );
     }
-    function y(e) {
+    function b(e, t) {
+      return S(e) - S(t) || v(R(e), R(t));
+    }
+    function v(e, t) {
+      return (e === "") != (t === "")
+        ? e === ""
+          ? 1
+          : -1
+        : e.localeCompare(t);
+    }
+    function S(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -196,10 +215,10 @@ __d(
         );
       })(e);
     }
-    function C(e) {
-      return e.kind === "joined" ? e.chat.title() : e.metadata.subject;
+    function R(e) {
+      return e.kind === "joined" ? e.chat.title() : h(e.metadata);
     }
-    function b(e) {
+    function L(e) {
       var t, n;
       return (
         (t =
@@ -212,10 +231,10 @@ __d(
         return !e.isLocked;
       });
     }
-    function v(e, t) {
+    function E(e, t) {
       return e.title().localeCompare(t.title());
     }
-    function S(e, t) {
+    function k(e, t) {
       var n, r;
       return (
         ((n = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(t)) !=
@@ -225,16 +244,16 @@ __d(
           ((r = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(e)) !=
           null
             ? r
-            : 0) || v(e, t)
+            : 0) || E(e, t)
       );
     }
-    function R(e, t) {
-      return _(t) - _(e) || v(e, t);
+    function I(e, t) {
+      return _(t) - _(e) || E(e, t);
     }
-    function L(e, t) {
+    function T(e, t) {
       var n = _(e),
         r = _(t);
-      return (n === 0) != (r === 0) ? (n === 0 ? 1 : -1) : n - r || v(e, t);
+      return (n === 0) != (r === 0) ? (n === 0 ? 1 : -1) : n - r || E(e, t);
     }
     ((l.getMyCommunities = s),
       (l.isMyCommunity = u),
@@ -243,8 +262,10 @@ __d(
       (l.getCommunityParticipantLists = p),
       (l.getCommunityLastActive = _),
       (l.getCommunityGroups = f),
-      (l.getCommunityGroupId = g),
-      (l.getVisibleJoinedGroups = b));
+      (l.getCommunityGroupCount = g),
+      (l.getUnjoinedGroupName = h),
+      (l.getCommunityGroupId = y),
+      (l.getVisibleJoinedGroups = L));
   },
   98,
 );

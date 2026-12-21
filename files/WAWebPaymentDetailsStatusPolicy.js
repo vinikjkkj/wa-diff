@@ -88,13 +88,20 @@ __d(
         t !== o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PENDING
       );
     }
-    function C(e) {
-      return d(e);
+    function C(e, t) {
+      return (
+        e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
+        (t === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PENDING ||
+          t === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.FAILED)
+      );
     }
     function b(e) {
       return d(e);
     }
-    function v(t) {
+    function v(e) {
+      return d(e);
+    }
+    function S(t) {
       return t ===
         o("WAWebPaymentDetailsModels").PaymentDetailsStatus.NOT_CONFIRMED ||
         t ===
@@ -116,14 +123,14 @@ __d(
                   );
                 })();
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
         t === o("WAWebPaymentDetailsModels").PaymentDetailsFlow.APP_SWITCH &&
         n === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.FAILED
       );
     }
-    function R(e, t, n) {
+    function L(e, t, n) {
       var r = n.bankName,
         a = n.transactionE2eId;
       return (
@@ -149,11 +156,12 @@ __d(
       (l.canAttachReceiptFromBubble = g),
       (l.canDeleteReceipt = h),
       (l.showsCopyCta = y),
-      (l.showsSentFrom = C),
-      (l.showsDownloadAndShare = b),
-      (l.getPaymentStatusTone = v),
-      (l.showsCopyCodeRetry = S),
-      (l.showsPaymentInformation = R));
+      (l.showsGroupCopyAction = C),
+      (l.showsSentFrom = b),
+      (l.showsDownloadAndShare = v),
+      (l.getPaymentStatusTone = S),
+      (l.showsCopyCodeRetry = R),
+      (l.showsPaymentInformation = L));
   },
   98,
 );

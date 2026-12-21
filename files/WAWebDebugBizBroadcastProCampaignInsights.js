@@ -37,23 +37,56 @@ __d(
     }
     var u = 7500;
     function c(e, t) {
+      var n = h(0);
+      return t == null ||
+        typeof e != "string" ||
+        !e.includes('"campaignId":"' + n + '"')
+        ? {}
+        : {
+            node: {
+              __typename: "XFBWhatsAppBusinessMMLiteCampaign",
+              broadcast_insights: babelHelpers.extends({}, t, {
+                template: babelHelpers.extends({}, t.template, {
+                  cta_url_link_tracking_opted_out: null,
+                }),
+              }),
+              campaignType: "XFBWhatsAppBusinessMMLiteCampaign",
+              id: n,
+            },
+          };
+    }
+    function d(e) {
       return babelHelpers.extends({}, l, {
         template: {
           element: null,
-          header_type: "IMAGE",
+          header_type: null,
           hsm_components: [
-            {
-              buttons: null,
-              example: { header_handle: null, header_url: [t] },
-              text: null,
-              type: "HEADER",
-            },
             { buttons: null, example: null, text: e, type: "BODY" },
           ],
         },
       });
     }
-    function d(e, t) {
+    function m(e, t, n) {
+      return (
+        n === void 0 && (n = !1),
+        babelHelpers.extends({}, l, n ? { bid_amount_long: u } : {}, {
+          template: {
+            element: null,
+            header_type: "IMAGE",
+            hsm_components: [
+              {
+                buttons: null,
+                example: { header_handle: null, header_url: [t] },
+                text: null,
+                type: "HEADER",
+              },
+              { buttons: null, example: null, text: e, type: "BODY" },
+            ],
+          },
+        })
+      );
+    }
+    function p(e, t) {
       return (
         t === void 0 && (t = 0),
         {
@@ -65,14 +98,14 @@ __d(
             broadcast_insights: e,
             campaign_name: "Media campaign",
             delivery_status_info: { extra_data: null, status: "COMPLETED" },
-            id: f(t),
+            id: h(t),
           },
         }
       );
     }
-    var m = 3600,
-      p = 0.5;
-    function _(e, t, n) {
+    var _ = 3600,
+      f = 0.5;
+    function g(e, t, n) {
       return {
         cursor: String(e),
         node: {
@@ -82,14 +115,14 @@ __d(
           broadcast_insights: n,
           campaign_name: "Campaign " + String(e + 1),
           delivery_status_info: { extra_data: null, status: t },
-          id: f(e),
+          id: h(e),
         },
       };
     }
-    function f(e) {
+    function h(e) {
       return "34567890123456" + String(e);
     }
-    var g = babelHelpers.extends({}, l, {
+    var y = babelHelpers.extends({}, l, {
       ads_amount_spent: 0.4,
       ads_delivered: { count: 4 },
       first_customer_reply: { count: 1 },
@@ -98,7 +131,7 @@ __d(
       reply_rate: 25,
       sent: { count: 8 },
     });
-    function h(e, t, n) {
+    function C(e, t, n) {
       return {
         cursor: String(e),
         node: {
@@ -108,7 +141,7 @@ __d(
           broadcast_insights: n,
           campaign_name: "Campaign " + String(e + 1),
           delivery_status_info: { extra_data: null, status: "ACTIVE" },
-          id: f(e),
+          id: h(e),
         },
       };
     }
@@ -116,14 +149,16 @@ __d(
       (i.MOCK_BB_PRO_INSIGHTS = l),
       (i.getMockBizBroadcastProInsightsCampaignEdge = s),
       (i.MOCK_BB_PRO_DUPLICATE_SOURCE_BID_CPM = u),
-      (i.getMockBizBroadcastProMediaCampaignInsights = c),
-      (i.getMockBizBroadcastProMediaCampaignEdge = d),
-      (i.MOCK_BB_PRO_ACTIVE_ELAPSED_S = m),
-      (i.MOCK_BB_PRO_ACTIVE_AMOUNT_SPENT = p),
-      (i.getMockBizBroadcastProLifecycleCampaignEdge = _),
-      (i.getMockBizBroadcastProCampaignId = f),
-      (i.MOCK_BB_PRO_NOT_SENDING_INSIGHTS = g),
-      (i.getMockBizBroadcastProDeliveryIssueCampaignEdge = h));
+      (i.getMockBizBroadcastProDuplicateSource = c),
+      (i.getMockBizBroadcastProTextCampaignInsights = d),
+      (i.getMockBizBroadcastProMediaCampaignInsights = m),
+      (i.getMockBizBroadcastProMediaCampaignEdge = p),
+      (i.MOCK_BB_PRO_ACTIVE_ELAPSED_S = _),
+      (i.MOCK_BB_PRO_ACTIVE_AMOUNT_SPENT = f),
+      (i.getMockBizBroadcastProLifecycleCampaignEdge = g),
+      (i.getMockBizBroadcastProCampaignId = h),
+      (i.MOCK_BB_PRO_NOT_SENDING_INSIGHTS = y),
+      (i.getMockBizBroadcastProDeliveryIssueCampaignEdge = C));
   },
   66,
 );

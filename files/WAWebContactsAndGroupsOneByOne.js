@@ -1,27 +1,39 @@
 __d(
   "WAWebContactsAndGroupsOneByOne",
-  ["WALogger", "WAWebBackendErrors", "getErrorSafe"],
+  ["WALogger", "WAWebBackendErrors", "WAWebNoop", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
     var e,
       s = 429,
       u = 0;
-    function c(e, t, n) {
-      return _(e, t, n, 0);
+    function c(e, t, n, o) {
+      return _(
+        {
+          items: e,
+          onFailure: r("WAWebNoop"),
+          pacer: n,
+          run: t,
+          waitOutRateLimit: o,
+        },
+        0,
+        !1,
+      );
     }
-    async function d(e, t, n) {
-      var r = null,
-        o = await c(
-          e,
-          async function (e) {
-            try {
-              await t(e);
-            } catch (e) {
-              throw (r != null || (r = p(e)), e);
-            }
+    async function d(e, t, n, r) {
+      var o = null,
+        a = await _(
+          {
+            items: e,
+            onFailure: function (t) {
+              o != null || (o = p(t));
+            },
+            pacer: n,
+            run: t,
+            waitOutRateLimit: r,
           },
-          n,
+          0,
+          !1,
         );
-      return m(e.length - o, r);
+      return m(e.length - a, o);
     }
     function m(e, t) {
       return { errorCode: e > 0 ? (t != null ? t : u) : null, failedCount: e };
@@ -31,11 +43,13 @@ __d(
         ? e.status
         : u;
     }
-    async function _(t, n, a, i) {
-      if (i >= t.length) return 0;
+    async function _(t, n, a) {
+      if (n >= t.items.length) return 0;
       try {
-        (await (a == null ? void 0 : a.waitForTurn()), await n(t[i]));
-      } catch (l) {
+        var i;
+        (await ((i = t.pacer) == null ? void 0 : i.waitForTurn()),
+          await t.run(t.items[n]));
+      } catch (i) {
         return (
           o("WALogger")
             .WARN(
@@ -44,13 +58,18 @@ __d(
                   "runOneByOne: an item failed",
                 ])),
             )
-            .catching(r("getErrorSafe")(l)),
-          f(l) ? 0 : _(t, n, a, i + 1)
+            .catching(r("getErrorSafe")(i)),
+          f(t, n, a, i)
         );
       }
-      return 1 + (await _(t, n, a, i + 1));
+      return 1 + (await _(t, n + 1, !1));
     }
-    function f(e) {
+    async function f(e, t, n, r) {
+      if (!g(r)) return (e.onFailure(r), _(e, t + 1, !1));
+      var o = e.waitOutRateLimit;
+      return o == null || n ? (e.onFailure(r), 0) : (await o(), _(e, t, !0));
+    }
+    function g(e) {
       return (
         e instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
         e.status === s
@@ -60,7 +79,7 @@ __d(
       (l.runOneByOneForResult = d),
       (l.getBulkActionResult = m),
       (l.getBulkErrorCode = p),
-      (l.isRateLimited = f));
+      (l.isRateLimited = g));
   },
   98,
 );

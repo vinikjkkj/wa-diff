@@ -4,8 +4,10 @@ __d(
     "WAComms",
     "WAWebBoolFunc",
     "WAWebCommsConnection",
+    "WAWebInboundMsgPersistedQueueAdapter",
     "WAWebMessageQueueImpl",
     "WAWebNoop",
+    "WAWebOfflineResumeCounters",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -13,11 +15,13 @@ __d(
       s = new Map(),
       u = new Set(),
       c = new Map(),
-      d = {};
-    function m() {
+      d = {},
+      m = !1,
+      p = 0;
+    function _() {
       d = {};
     }
-    var p = (function () {
+    var f = (function () {
       function e(e, t, n) {
         (t === void 0 && (t = o("WAWebBoolFunc").returnFalse),
           n === void 0 && (n = r("WAWebNoop")),
@@ -25,6 +29,7 @@ __d(
           (this.$5 = null),
           (this.$6 = null),
           (this.$7 = null),
+          (this.$8 = 0),
           (this.$1 = e),
           (this.$2 = t),
           (this.$3 = n));
@@ -33,8 +38,11 @@ __d(
       return (
         (t.onPreview = function () {
           var e = this.$6;
-          (e != null && y(this.$7) && (this.$8(e), this.$1()),
-            (this.$4 = {}),
+          if (e != null && L(this.$7)) {
+            var t = this.$8;
+            (this.$9(e), this.$10(t));
+          }
+          ((this.$4 = {}),
             (d = {}),
             (this.$5 = o("WAWebCommsConnection").getInboundCommsConnection()));
         }),
@@ -50,56 +58,68 @@ __d(
           );
         }),
         (t.beginSession = function (t) {
-          var e = this,
-            n = t
+          var e = this;
+          C(t);
+          var n = t
               ? null
               : o("WAWebCommsConnection").getInboundCommsConnection(),
             a = d,
             i = this.$4,
-            l = {};
-          ((this.$6 = l), (this.$7 = n));
-          var s = !1,
-            u = function () {
-              s || d !== a || ((s = !0), e.$8(l), e.$1());
-            },
+            l = {},
+            s = ++p;
+          ((this.$6 = l), (this.$8 = s), (this.$7 = n));
+          var u = !1,
             c = function () {
-              return e.$6 === l;
+              u || d !== a || ((u = !0), e.$9(l), e.$10(s));
             },
             m = function () {
+              return e.$6 === l;
+            },
+            _ = function () {
               return !o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() ||
                 n == null
                 ? !1
-                : !c() || s
+                : !m() || u
                   ? !0
-                  : y(n)
+                  : L(n)
                     ? d === a
-                      ? (u(), !0)
-                      : e.$9(i)
-                        ? (e.$8(l), e.$4 === i && e.$3(), !0)
+                      ? (c(), !0)
+                      : e.$11(i)
+                        ? (e.$9(l), b(s), e.$4 === i && e.$3(), !0)
                         : !1
                     : !1;
             },
-            p = function () {
-              return e.$8(l);
+            f = function () {
+              return e.$9(l);
             },
-            _ = function () {
-              return n == null ? r("WAWebNoop") : C(n, u);
+            g = function () {
+              return n == null ? r("WAWebNoop") : E(n, c);
             };
-          return { deferIfAborted: m, finish: p, isActive: c, watch: _ };
+          return { deferIfAborted: _, finish: f, isActive: m, watch: g };
         }),
-        (t.$8 = function (t) {
-          this.$6 === t && ((this.$6 = null), (this.$7 = null));
+        (t.$10 = function (t) {
+          (b(t), this.$1());
         }),
         (t.$9 = function (t) {
+          this.$6 === t && ((this.$6 = null), (this.$7 = null));
+        }),
+        (t.$11 = function (t) {
           return this.$4 === t || !this.$2();
         }),
         e
       );
     })();
-    function _(e) {
-      var t = g(e);
+    function g(e) {
+      return !o("WAWebMessageQueueImpl").isOneQueueDropOnReconnectEnabled() ||
+        o("WAWebInboundMsgPersistedQueueAdapter").isInboundMsgQueueStopped()
+        ? o("WAWebCommsConnection").isInboundConnectionStale(e)
+        : o("WAWebCommsConnection").isInboundConnectionReplaced(e) ||
+            (v(e) && !o("WAWebCommsConnection").isCommsConnectionOpen(e));
+    }
+    function h(e) {
+      var t = S(e);
       if (t != null) {
-        h(t);
+        R(t);
         var n = c.get(t);
         n == null ||
           n.size === 0 ||
@@ -109,9 +129,9 @@ __d(
           }));
       }
     }
-    function f(e, t) {
+    function y(e, t) {
       var n,
-        r = g(e);
+        r = S(e);
       if (r == null || t == null) return null;
       var o = !0;
       s.set(r, ((n = s.get(r)) != null ? n : 0) + 1);
@@ -126,37 +146,51 @@ __d(
       return {
         markStarted: a,
         skipOnAbort: function () {
-          return (a(), _(e), t());
+          return (a(), h(e), t());
         },
       };
     }
-    function g(e) {
+    function C(e) {
+      m &&
+        ((m = !1),
+        o("WAWebOfflineResumeCounters").logOneQueueDeferredResumeEnded(
+          e ? "timeout" : "next_connection",
+        ));
+    }
+    function b(e) {
+      e === p &&
+        !m &&
+        ((m = !0), o("WAWebOfflineResumeCounters").logOneQueueResumeDeferred());
+    }
+    function v(e) {
+      var t = S(e);
+      return t != null && u.has(t);
+    }
+    function S(e) {
       return e == null ||
         e.socketId == null ||
         e.socketId <= o("WAComms").DEFAULT_SOCKET_ID
         ? null
         : o("WAWebCommsConnection").getCommsConnectionKey(e);
     }
-    function h(t) {
+    function R(t) {
       if ((u.delete(t), u.add(t), u.size > e)) {
         var n = u.values().next().value;
         n != null && u.delete(n);
       }
     }
-    function y(e) {
+    function L(e) {
       var t,
-        n = g(e);
+        n = S(e);
       return n == null
         ? !1
-        : u.has(n) ||
-            (o("WAWebCommsConnection").isInboundConnectionStale(e) &&
-              ((t = s.get(n)) != null ? t : 0) > 0);
+        : u.has(n) || (g(e) && ((t = s.get(n)) != null ? t : 0) > 0);
     }
-    function C(e, t) {
-      var n = g(e);
+    function E(e, t) {
+      var n = S(e);
       if (!o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() || n == null)
         return r("WAWebNoop");
-      if (y(e)) return (t(), r("WAWebNoop"));
+      if (L(e)) return (t(), r("WAWebNoop"));
       var a = !1,
         i = c.get(n);
       i == null && ((i = new Set()), c.set(n, i));
@@ -169,10 +203,11 @@ __d(
         };
       return (i.add(l), s);
     }
-    ((l.bumpOneQueueOfflinePreviewToken = m),
-      (l.OneQueueConnectionAbortGuard = p),
-      (l.markOneQueueOfflineWorkSkippedOnAbort = _),
-      (l.trackOneQueueConnectionAbortSkip = f));
+    ((l.bumpOneQueueOfflinePreviewToken = _),
+      (l.OneQueueConnectionAbortGuard = f),
+      (l.shouldSkipOneQueueOfflineWork = g),
+      (l.markOneQueueOfflineWorkSkippedOnAbort = h),
+      (l.trackOneQueueConnectionAbortSkip = y));
   },
   98,
 );
