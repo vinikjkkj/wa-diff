@@ -8,6 +8,7 @@ __d(
       u = {
         approvalHistoryLogo: e,
         connectorArtwork: e,
+        groupMuseConnectorArtwork: [".whatsapp.net"],
         linkedAccountAvatar: s,
         peerRecommendationPhoto: s,
         shoppingProductPhoto: [".fbcdn.net"],

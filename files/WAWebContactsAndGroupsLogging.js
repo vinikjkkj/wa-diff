@@ -115,14 +115,14 @@ __d(
         be(e.adminGroupCount, y),
       ].join(":");
     }
-    function N(e) {
+    function N(e, t) {
       re(
         { action: "impression", surface: "rail", target: ye(e) },
         {
           admin_group_count_bucket: be(e.adminGroupCount, y),
           is_group_admin: e.adminGroupCount > 0,
           new_dot_shown: e.hasNewDot,
-          pending_request_count_bucket: be(e.pendingRequestCount, C),
+          pending_request_count_bucket: t ? be(e.pendingRequestCount, C) : null,
           visit_id: null,
         },
       );
@@ -160,7 +160,9 @@ __d(
             new_dot_shown:
               (t = n == null ? void 0 : n.hasNewDot) != null ? t : null,
             pending_request_count_bucket:
-              n != null ? be(n.pendingRequestCount, C) : null,
+              (n == null ? void 0 : n.pendingRequestCount) != null
+                ? be(n.pendingRequestCount, C)
+                : null,
           },
         ));
     }

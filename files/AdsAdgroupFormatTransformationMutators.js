@@ -197,7 +197,7 @@ __d(
     }
     function b(e) {
       return !o("AdsFlexibleFormatAdexUtils").isSASingleCollageSurface(e) ||
-        !o("AdsFlexibleFormatAdexUtils").passGKForSASingleCollage(!0) ||
+        !o("AdsFlexibleFormatAdexUtils").isSASingleCollageDefaultOnAllowed() ||
         C(e) ||
         v(e)
         ? e

@@ -56,6 +56,15 @@ __d(
         });
     }
     function g(e, t) {
+      return e === o("WAWebListUtils").META_AI_LIST_ID ||
+        t.type === o("WAWebSchemaLabel").ListType.META_AI_THREAD
+        ? !0
+        : o("WAWebMobilePlatforms").isSMB() &&
+            t.type ===
+              o("WAWebProtobufSyncAction.pb")
+                .SyncActionValue$LabelEditAction$ListType.BUSINESS;
+    }
+    function h(e, t) {
       if (
         t ===
         o("WAWebProtobufSyncAction.pb").SyncActionValue$LabelEditAction$ListType
@@ -73,7 +82,7 @@ __d(
           { merge: !0 },
         );
     }
-    async function h() {
+    async function y() {
       try {
         await o(
           "WAWebDBLabelSublistDatabaseApi",
@@ -92,7 +101,7 @@ __d(
           .sendLogs("label-sync-clear-legacy-lead-sublists-failed");
       }
     }
-    function y(e, t) {
+    function C(e, t) {
       var n = t.isActive,
         r = t.type;
       if ((n != null && (e.isActive = n), r != null)) {
@@ -111,7 +120,7 @@ __d(
             );
       }
     }
-    var C = (function (e) {
+    var b = (function (e) {
         function t() {
           for (var t, n = arguments.length, r = new Array(n), a = 0; a < n; a++)
             r[a] = arguments[a];
@@ -139,8 +148,8 @@ __d(
               l = 0,
               s = [],
               u = 0,
-              y = [],
-              C = Promise.all(
+              C = [],
+              b = Promise.all(
                 t.map(async function (t, c) {
                   try {
                     if (t.operation === "set") {
@@ -152,14 +161,14 @@ __d(
                       var f = p.labelEditAction;
                       if (!f) {
                         n++;
-                        var C = await o(
+                        var b = await o(
                           "WAWebWamLabelSyncTrackingReporter",
                         ).generateLabelEditHash(_);
                         return (
                           o(
                             "WAWebWamLabelSyncTrackingReporter",
                           ).logLabelSyncEvent(
-                            C,
+                            b,
                             o("WAWebWamEnumLabelSyncTypeEnum")
                               .LABEL_SYNC_TYPE_ENUM.LABEL_EDIT,
                             o("WAWebWamEnumLabelSyncDirectionType")
@@ -174,29 +183,26 @@ __d(
                           )
                         );
                       }
-                      if (
-                        _ === o("WAWebListUtils").META_AI_LIST_ID ||
-                        f.type === o("WAWebSchemaLabel").ListType.META_AI_THREAD
-                      )
+                      if (g(_, f))
                         return {
                           actionState:
                             o("WAWebSyncdConst").SyncActionState.Skipped,
                         };
                       if (f.deleted === !0) {
-                        var b = await o("WAWebSchemaLabel")
+                        var v = await o("WAWebSchemaLabel")
                           .getLabelTable()
                           .get(_);
                         (await o("WAWebSchemaLabel").getLabelTable().remove(_),
                           o("WAWebLabelCollection").LabelCollection.remove(_),
-                          (b == null ? void 0 : b.predefinedId) ===
+                          (v == null ? void 0 : v.predefinedId) ===
                             o("WAWebLeadListConstants")
-                              .LEGACY_LEAD_LIST_PREDEFINED_ID && (await h()));
-                        var v = f.predefinedId;
+                              .LEGACY_LEAD_LIST_PREDEFINED_ID && (await y()));
+                        var S = f.predefinedId;
                         return (
-                          (y[c] = {
+                          (C[c] = {
                             isDeleted: !0,
                             labelId: _,
-                            predefinedId: v,
+                            predefinedId: S,
                           }),
                           o("WAWebWamLabelSyncTrackingReporter")
                             .generateLabelEditHash(_)
@@ -214,7 +220,7 @@ __d(
                                 !1,
                                 Date.now(),
                                 void 0,
-                                v,
+                                S,
                               );
                             }),
                           {
@@ -223,61 +229,61 @@ __d(
                           }
                         );
                       }
-                      var S = f.color,
-                        R = f.isActive,
-                        L = f.isImmutable,
-                        E = f.predefinedId,
-                        k = f.type,
-                        I = (d = f.name) != null ? d : "";
-                      (I === "" && a++,
-                        o("WAWebMobilePlatforms").isSMB() && S == null && i++);
-                      var T = I;
+                      var R = f.color,
+                        L = f.isActive,
+                        E = f.isImmutable,
+                        k = f.predefinedId,
+                        I = f.type,
+                        T = (d = f.name) != null ? d : "";
+                      (T === "" && a++,
+                        o("WAWebMobilePlatforms").isSMB() && R == null && i++);
+                      var D = T;
                       if (
-                        L === !0 &&
+                        E === !0 &&
                         o("WAWebABProps").getABPropConfigValue(
                           "smb_do_label_localize_on_create_enabled_code",
                         )
                       ) {
-                        var D = o(
+                        var x = o(
                           "WAWebLabelConstants",
-                        ).getLocalizedDoLabelNameByPredefinedId(E);
-                        D != null && (T = D);
+                        ).getLocalizedDoLabelNameByPredefinedId(k);
+                        x != null && (D = x);
                       }
-                      var x = {
+                      var $ = {
                         id: _,
-                        name: T,
-                        colorIndex: S,
-                        predefinedId: E,
+                        name: D,
+                        colorIndex: R,
+                        predefinedId: k,
                       };
                       if (
-                        (f.orderIndex != null && (x.orderIndex = f.orderIndex),
-                        k != null)
+                        (f.orderIndex != null && ($.orderIndex = f.orderIndex),
+                        I != null)
                       ) {
-                        var $ = o("WAWebSchemaLabel").ListType.cast(k);
-                        if ($ != null) x.type = $;
+                        var P = o("WAWebSchemaLabel").ListType.cast(I);
+                        if (P != null) $.type = P;
                         else
                           return (
                             l++,
-                            s.length < 3 && s.push(k),
+                            s.length < 3 && s.push(I),
                             {
                               actionState:
                                 o("WAWebSyncdConst").SyncActionState.Skipped,
                             }
                           );
                       }
-                      (R != null && (x.isActive = R),
-                        L != null && (x.isImmutable = L));
-                      var P =
-                        k ===
+                      (L != null && ($.isActive = L),
+                        E != null && ($.isImmutable = E));
+                      var N =
+                        I ===
                           o("WAWebProtobufSyncAction.pb")
                             .SyncActionValue$LabelEditAction$ListType
                             .AI_HANDOFF ||
-                        k ===
+                        I ===
                           o("WAWebProtobufSyncAction.pb")
                             .SyncActionValue$LabelEditAction$ListType
                             .AI_RESPONDING;
-                      if (r("justknobx")._("1781") && P && f.deleted !== !0) {
-                        var N = await o("WAWebModelStorageUtils")
+                      if (r("justknobx")._("1781") && N && f.deleted !== !0) {
+                        var M = await o("WAWebModelStorageUtils")
                           .getStorage()
                           .lock(
                             ["label"],
@@ -285,12 +291,12 @@ __d(
                               var t = e[0],
                                 n = await t.all();
                               return n.find(function (e) {
-                                return e.id !== _ && e.type === x.type;
+                                return e.id !== _ && e.type === $.type;
                               });
                             },
                             "findExistingStaticLabel",
                           );
-                        if (N != null)
+                        if (M != null)
                           return {
                             actionState:
                               o("WAWebSyncdConst").SyncActionState.Success,
@@ -299,38 +305,38 @@ __d(
                       if (
                         r("justknobx")._("1781") &&
                         f.deleted !== !0 &&
-                        k ===
+                        I ===
                           o("WAWebProtobufSyncAction.pb")
                             .SyncActionValue$LabelEditAction$ListType.CUSTOM
                       ) {
-                        var M =
+                        var w =
                             o("WAWebListUtils").getExpectedAiLabelName(
                               "AI_HANDOFF",
                             ),
-                          w =
+                          A =
                             o("WAWebListUtils").getExpectedAiLabelName(
                               "AI_RESPONDING",
                             ),
-                          A = I === M || I === w;
-                        if (A)
+                          F = T === w || T === A;
+                        if (F)
                           return {
                             actionState:
                               o("WAWebSyncdConst").SyncActionState.Success,
                           };
                       }
-                      var F = await o("WAWebModelStorageUtils")
+                      var O = await o("WAWebModelStorageUtils")
                         .getStorage()
                         .lock(
                           ["label", "label-association", "chat"],
                           async function (e) {
                             var t = e[0];
-                            if (x.orderIndex == null) {
+                            if ($.orderIndex == null) {
                               var n = await t.get(_);
                               (n == null ? void 0 : n.orderIndex) != null &&
-                                (x.orderIndex = n.orderIndex);
+                                ($.orderIndex = n.orderIndex);
                             }
                             return (
-                              await t.createOrReplace(x),
+                              await t.createOrReplace($),
                               o(
                                 "WAWebDBLabelAssociationDatabaseApi",
                               ).queryLabelAssociationsForLabelIds([_])
@@ -338,19 +344,19 @@ __d(
                           },
                           "replaceSyncedLabel",
                         );
-                      g(x, k);
-                      var O = o("WAWebLabelCollection").LabelCollection.get(_);
-                      if (O != null && F.length > 0) {
-                        var B = O.labelItemCollection.reduce(function (e, t) {
+                      h($, I);
+                      var B = o("WAWebLabelCollection").LabelCollection.get(_);
+                      if (B != null && O.length > 0) {
+                        var W = B.labelItemCollection.reduce(function (e, t) {
                             return (e.add(t.id), e);
                           }, new Set()),
-                          W = F.filter(function (e) {
-                            return !B.has(e.associationId);
+                          q = O.filter(function (e) {
+                            return !W.has(e.associationId);
                           });
-                        W.length > 0 &&
+                        q.length > 0 &&
                           o(
                             "WAWebLabelCollection",
-                          ).LabelCollection.initializeAssociationsFromCache(W);
+                          ).LabelCollection.initializeAssociationsFromCache(q);
                       }
                       return (
                         o("WAWebWamLabelSyncTrackingReporter")
@@ -369,10 +375,10 @@ __d(
                               !0,
                               Date.now(),
                               void 0,
-                              E,
+                              k,
                             );
                           }),
-                        (y[c] = { isDeleted: !1, labelId: _, predefinedId: E }),
+                        (C[c] = { isDeleted: !1, labelId: _, predefinedId: k }),
                         {
                           actionState:
                             o("WAWebSyncdConst").SyncActionState.Success,
@@ -393,7 +399,7 @@ __d(
                   }
                 }),
               );
-            return C.then(function (e) {
+            return b.then(function (e) {
               (n > 0 &&
                 o("WALogger").WARN(
                   c ||
@@ -444,7 +450,7 @@ __d(
               var t = new Map();
               return (
                 e.forEach(function (e, n) {
-                  var r = y[n];
+                  var r = C[n];
                   if (
                     !(
                       e.actionState !==
@@ -492,7 +498,7 @@ __d(
             return (
               e != null && (s.color = e),
               i != null && (s.predefinedId = i),
-              t.deleted || y(s, t),
+              t.deleted || C(s, t),
               o("WAWebWamLabelSyncTrackingReporter")
                 .generateLabelEditHash(r)
                 .then(function (e) {
@@ -525,8 +531,8 @@ __d(
           t
         );
       })(o("WAWebSyncdAction").AccountSyncdActionBase),
-      b = new C();
-    l.default = b;
+      v = new b();
+    l.default = v;
   },
   98,
 );

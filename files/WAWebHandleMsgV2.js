@@ -183,37 +183,40 @@ __d(
       var C = o(
           "WAWebCoexV2UsernameInfoUpdate",
         ).maybeGetCoexV2UsernameInfoUpdatePlan(c, d),
-        b = [];
+        b = o(
+          "WAWebLearnUsernamesFromIncomingMsg",
+        ).getPeerRecipientsWithoutPhoneNumber(c, C),
+        v = [];
       p ||
         (await o("WAWebProcessMsgInfoForLid").maybeProcessMsgInfoForLid({
           entryPoint: "pq-intake",
-          deferredWrites: m != null ? { lidMetadataUpdates: b } : void 0,
+          deferredWrites: m != null ? { lidMetadataUpdates: v } : void 0,
           msgInfo: c,
           msgMeta: d,
         }));
-      var v = p
+      var S = p
         ? []
         : o(
             "WAWebLearnUsernamesFromIncomingMsg",
-          ).collectUsernameInfoUpdatesFromIncomingMsg(c, C);
-      v.length > 0 &&
+          ).collectUsernameInfoUpdatesFromIncomingMsg(c, C, b);
+      S.length > 0 &&
         (await o(
           "WAWebLearnUsernamesFromIncomingMsg",
         ).storeUsernamesLearnedFromIncomingMsg(
-          v,
+          S,
           m != null
             ? function () {
                 return h(c.externalId);
               }
             : null,
         ));
-      var S = o("WAWebMsgProcessingApiUtils").messageInfoToKey(c);
+      var R = o("WAWebMsgProcessingApiUtils").messageInfoToKey(c);
       if (
         (l != null &&
           l.length > 0 &&
           (await o(
             "WAWebGroupHistoryReportingTokenDBUtils",
-          ).storeGroupHistoryReportingTokenInfos(S.toString(), l, !1),
+          ).storeGroupHistoryReportingTokenInfos(R.toString(), l, !1),
           o("WALogger")
             .LOG(
               s ||
@@ -231,14 +234,14 @@ __d(
         return (
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
             incomingMsgReportingTokenInfo: r.reportingTokenInfo,
-            msgKey: S,
+            msgKey: R,
             msgTs: c.ts,
             stanzaId: c.externalId,
           }),
           f(m, {
             input: r,
-            lidMetadataUpdates: b,
-            msgKey: S,
+            lidMetadataUpdates: v,
+            msgKey: R,
             node: i,
             placeholderType: o(
               "WAWebUnavailableFanoutPlaceholderType",
@@ -248,20 +251,20 @@ __d(
             }),
           })
         );
-      var R = g(r);
+      var L = g(r);
       return m == null
         ? o("WAWebHandleMsgV2InPlace").processMsgInPlace({
             input: r,
-            msgKey: S,
+            msgKey: R,
             node: i,
-            sessionScope: R,
+            sessionScope: L,
           })
         : m({
             input: r,
-            lidMetadataUpdates: b,
-            msgKey: S,
+            lidMetadataUpdates: v,
+            msgKey: R,
             node: i,
-            sessionScope: R,
+            sessionScope: L,
           });
     }
     async function _(e, t, n) {

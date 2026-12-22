@@ -1,6 +1,7 @@
 __d(
   "WAWebContactsAndGroupsActivityMedia",
   [
+    "WAWebBoolFunc",
     "WAWebContactsAndGroupsDBStoredMessages",
     "WAWebMsgCollection",
     "WAWebPonyfillsIdleCallback",
@@ -12,10 +13,7 @@ __d(
       return s.has(e);
     }
     async function c(e, t) {
-      t === void 0 &&
-        (t = function () {
-          return !0;
-        });
+      t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       var n = e.filter(function (e) {
           return (
             o("WAWebMsgCollection").MsgCollection.get(e.id) == null &&

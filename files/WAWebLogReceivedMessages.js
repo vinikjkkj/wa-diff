@@ -143,6 +143,11 @@ __d(
                     o("WAWebWamMsgUtils").getWamAiInvisibleMessageCategory(e),
                   botInteractionStage:
                     o("WAWebWamMsgUtils").getWamBotInteractionStage(e),
+                  stickerHasSound:
+                    o("WAWebMsgGetters").getType(e) ===
+                    o("WAWebMsgType").MSG_TYPE.STICKER
+                      ? e.stickerAudio != null
+                      : void 0,
                 },
               ),
               T = o("WAWebWamMessageUtils").getVcardMsgWamData(e, "receive");

@@ -688,8 +688,9 @@ __d(
             )
           );
         }),
-        (r.browserTaskPost = function (t, n) {
+        (r.browserTaskPost = function (t, n, r) {
           return this.$1.send({
+            body: r === void 0 ? void 0 : v(r),
             method: "POST",
             path: o("WAWebHatchVmTransport").JarvisPaths.BROWSER_TASK(t, n),
             timeoutMs: s,

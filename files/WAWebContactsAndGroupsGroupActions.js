@@ -56,9 +56,12 @@ __d(
     function d(e) {
       o("WAWebSetArchiveChatAction").setArchive(e, !e.archive, !0);
     }
-    function m(e) {
-      var t;
-      if (o("WAWebFrontendChatGetters").getIsCommunity(e)) {
+    function m(e, t) {
+      var n;
+      if (
+        (t === void 0 && (t = "row"),
+        o("WAWebFrontendChatGetters").getIsCommunity(e))
+      ) {
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
           chat: e,
         });
@@ -69,23 +72,32 @@ __d(
       ) {
         o(
           "WAWebOpenLeaveAndReportGroupModalLoadable",
-        ).openLeaveAndReportGroupModal(
-          e.id,
-          o("WAWebSpamConstants").SpamFlow.GroupInfoLeaveReportUpsell,
-        );
+        ).openLeaveAndReportGroupModal(e.id, p(t));
         return;
       }
-      var n = (t = e.groupMetadata) == null ? void 0 : t.getParentGroupChat();
+      var r = (n = e.groupMetadata) == null ? void 0 : n.getParentGroupChat();
       if (
-        n != null &&
+        r != null &&
         o("WAWebChatGroupUtils").isCommunityAnnouncementGroup(e)
       ) {
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
-          chat: n,
+          chat: r,
         });
         return;
       }
       o("WAWebCmd").Cmd.deleteOrExitChat(e);
+    }
+    function p(e) {
+      return e === "row"
+        ? o("WAWebSpamConstants").SpamFlow.GroupChatlistLeaveReportUpsell
+        : e === "groupInfo"
+          ? o("WAWebSpamConstants").SpamFlow.GroupInfoLeaveReportUpsell
+          : (function () {
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e,
+              );
+            })();
     }
     ((l.openGroupFromContactsAndGroups = e),
       (l.openGroupInContactsAndGroups = s),

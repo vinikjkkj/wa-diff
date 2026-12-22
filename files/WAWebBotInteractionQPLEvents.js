@@ -8,6 +8,7 @@ __d(
     "WAWebBotInteractionQPLRenderReporting",
     "WAWebBotTypes",
     "WAWebBotUtils",
+    "WAWebHatchInteractionQPLGating",
     "WAWebQplAbsoluteTime",
     "WAWebWamEnumMediaType",
     "WAWebWamMsgUtils",
@@ -258,7 +259,11 @@ __d(
       return (
         [e.botGroupParticipant, e.to, e.invokedBotWid].some(function (e) {
           return e != null && o("WAWebBotUtils").isAnyMetaAiBot(e);
-        }) && !o("WAWebBotBaseGating").isBotInteractionQplKilled()
+        }) &&
+        !o("WAWebBotBaseGating").isBotInteractionQplKilled() &&
+        !o("WAWebHatchInteractionQPLGating").isHatchInteractionLoggingChat(
+          e.id.remote,
+        )
       );
     }
     function q(t) {

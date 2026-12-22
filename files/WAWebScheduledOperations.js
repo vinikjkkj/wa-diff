@@ -11,7 +11,6 @@ __d(
         DELETE_ADD_ONS: "deleteAddOns",
         DELETE_JOBS_STORAGE: "deleteJobsStorage",
         DISMISS_QUICK_PROMOTION: "dismissQuickPromotion",
-        GET_PUBLIC_KEY: "getPublicKey",
         GET_SIGNED_USER_INFO: "getSignedUserInfo",
         IMPRESSION_ON_QUICK_PROMOTION: "impressionOnQuickPromotion",
         INCREMENT_NEWSLETTER_FORWARD_COUNTER:
@@ -30,7 +29,6 @@ __d(
         SEND_REQUESTED_KEY_SHARE: "sendRequestedKeyShare",
         SET_TEXT_STATUS: "setTextStatus",
         USER_EXPOSURE_TO_QUICK_PROMOTION: "userExposureToQuickPromotion",
-        VERIFY_POSTCODE: "verifyPostcode",
       }),
       s = 8,
       u = 3e4,
@@ -44,9 +42,7 @@ __d(
         ? o("TaskSchedulerPriority").NORMAL_PRIORITY
         : t === e.DELETE_JOBS_STORAGE || t === e.DISMISS_QUICK_PROMOTION
           ? o("TaskSchedulerPriority").BACKGROUND_PRIORITY
-          : t === e.GET_PUBLIC_KEY ||
-              t === e.GET_SIGNED_USER_INFO ||
-              t === e.VERIFY_POSTCODE ||
+          : t === e.GET_SIGNED_USER_INFO ||
               t === e.RESEND_GROUP_MSG ||
               t === e.RESEND_USER_MSG ||
               t === e.SEND_REQUESTED_KEY_SHARE

@@ -9,18 +9,20 @@ __d(
         return function () {};
       };
     function c() {
-      return s(u, m, d);
+      return s(
+        u,
+        function () {
+          return !0;
+        },
+        function () {
+          return !1;
+        },
+      );
     }
     function d() {
-      return !1;
-    }
-    function m() {
-      return !0;
-    }
-    function p() {
       return !c();
     }
-    ((l.useIsClientRendering = c), (l.useIsServerRenderingOrHydrating = p));
+    ((l.useIsClientRendering = c), (l.useIsServerRenderingOrHydrating = d));
   },
   98,
 );

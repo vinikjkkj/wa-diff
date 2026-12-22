@@ -101,7 +101,13 @@ __d(
               L,
               f,
             ),
-            b({ durationMs: R - c, outcome: t, wakeAtDial: d, wakeAtEnd: E })
+            b({
+              durationMs: R - c,
+              outcome: t,
+              wakeAtDial: d,
+              wakeAtEnd: E,
+              wakeTiming: s == null ? void 0 : s.timing,
+            })
           );
         }
       };
@@ -236,8 +242,10 @@ __d(
       var t = e.durationMs,
         n = e.outcome,
         r = e.wakeAtDial,
-        o = e.wakeAtEnd;
-      if (n !== "ready") return { duration: v(t), wakeAtDial: r, wakeAtEnd: o };
+        o = e.wakeAtEnd,
+        a = e.wakeTiming;
+      if (n !== "ready")
+        return { duration: v(t), wakeAtDial: r, wakeAtEnd: o, wakeTiming: a };
     }
     function v(e) {
       return e < 250

@@ -255,7 +255,7 @@ __d(
           attempts: 0,
           cycleStartedAtMs: g,
           deadlineReached: !1,
-          lastDialWakeState: "not_applicable",
+          lastDial: null,
           lastFailureCause: null,
           lastFailureKind: null,
           retryThrew: !1,
@@ -279,30 +279,31 @@ __d(
             timeoutIncludesTaskDuration: !1,
           },
           async function (e, t) {
-            var n;
+            var o;
             if ((t === 1 && fe(m), t > 0 && !r("WAWebNetworkStatus").online)) {
-              var o = m;
+              var a = m;
               if (((m = pe(m, "offline")), !(await me(s.signal)))) return m;
-              m = o;
+              m = a;
             }
             if (f()) return m;
             h.attempts = t + 1;
-            var a = await ce(s.signal, {
+            var i = await ce(s.signal, {
               attempt: h.attempts,
               cycleStartedAtMs: g,
+              singleAttempt: n,
             });
             if (
-              (ge(h, a),
-              (m = a.result),
+              (ge(h, i),
+              (m = i.result),
               m.kind === "ready" ||
                 ((p =
-                  p || ((n = a.failure) == null ? void 0 : n.slowWake) === !0),
+                  p || ((o = i.failure) == null ? void 0 : o.slowWake) === !0),
                 f() || !C(m, t)))
             )
               return m;
             if (d == null || (p && !d.slow)) {
-              var i;
-              ((i = d) == null || i.clear(),
+              var l;
+              ((l = d) == null || l.clear(),
                 (d = { clear: _e(y, p ? k : L), slow: p }));
             }
             return e(_);
@@ -417,17 +418,14 @@ __d(
       var n = t.failure,
         r = t.result;
       if (r.kind === "failed" && !P.has(r.failure)) {
-        var o, a, i;
+        var o, a;
         ((e.lastFailureCause = (o = r.cause) != null ? o : r.failure),
           (e.lastFailureKind = r.failure),
           (e.retryThrew = r.failure === "threw"),
-          (e.lastDialWakeState =
-            (a =
-              n == null || (i = n.dialDiagnostics) == null
-                ? void 0
-                : i.wakeAtEnd) != null
+          (e.lastDial =
+            (a = n == null ? void 0 : n.dialDiagnostics) != null
               ? a
-              : e.lastDialWakeState));
+              : e.lastDial));
       }
     }
     function he(e, t) {
@@ -508,7 +506,7 @@ __d(
         var n = ke(e, t),
           a = e.attempts,
           i = e.cycleStartedAtMs,
-          l = e.lastDialWakeState,
+          l = e.lastDial,
           s = e.lastFailureCause;
         o("WAWebHatchVmConnectTimeline").logHatchVmCycleTimeline({
           attempts: a,
@@ -522,17 +520,33 @@ __d(
           var u = n;
           if (u == null || u === "recovered") return;
           {
-            var c = u,
-              p = Ie(e, t.answer),
-              _ = o("WAWebHatchVmConnectTimeline").readHatchVmCycleFailureStage(
+            var c,
+              p,
+              _,
+              f = u,
+              g = Ie(e, t.answer),
+              h = o("WAWebHatchVmConnectTimeline").readHatchVmCycleFailureStage(
                 e.lastFailureKind,
-                p,
+                g,
               ),
-              f = o("WAWebHatchVmConnectTimeline").readHatchVmCycleStopReason({
-                result: c,
+              y = o("WAWebHatchVmConnectTimeline").readHatchVmCycleStopReason({
+                result: f,
                 deadlineReached: e.deadlineReached,
                 retryThrew: e.retryThrew,
-              });
+              }),
+              C =
+                (c = l == null ? void 0 : l.wakeAtEnd) != null
+                  ? c
+                  : "not_applicable",
+              b =
+                (p =
+                  l == null ||
+                  (_ = l.wakeTiming) == null ||
+                  (_ = _.settled) == null
+                    ? void 0
+                    : _.outcome) != null
+                  ? p
+                  : C;
             o("WALogger")
               .LOG(
                 d ||
@@ -543,16 +557,18 @@ __d(
                     " failure_stage=",
                     " stop_reason=",
                     " last_dial_wake_state=",
-                    "",
+                    " (same wake at cycle end: ",
+                    ")",
                   ])),
-                c,
-                a,
-                p,
-                _,
                 f,
-                l,
+                a,
+                g,
+                h,
+                y,
+                C,
+                b,
               )
-              .sendLogs(Te(c, a));
+              .sendLogs(Te(f, a));
             break e;
           }
         }
@@ -863,11 +879,12 @@ __d(
           d = i.visible,
           m = e.attempt,
           p = e.dialDiagnostics,
-          h = qe(p),
-          y = h.duration,
-          C = h.wakeAtDial,
-          b = h.wakeAtEnd,
-          v = (function (e) {
+          h = e.timeline,
+          y = qe(p),
+          C = y.duration,
+          b = y.wakeAtDial,
+          v = y.wakeAtEnd,
+          S = (function (e) {
             if (
               ((typeof e == "object" && e !== null) ||
                 typeof e == "function") &&
@@ -921,7 +938,8 @@ __d(
                     " wake_at_dial=",
                     " wake_at_failure=",
                     " dial_duration=",
-                    "",
+                    " (started by background redial: ",
+                    ")",
                   ])),
                 n,
                 t,
@@ -933,9 +951,10 @@ __d(
                 l,
                 r,
                 a,
-                C,
                 b,
-                y,
+                v,
+                C,
+                h.singleAttempt,
               );
             }
             return o("WALogger").WARN(
@@ -961,7 +980,7 @@ __d(
               l,
             );
           })(e);
-        v.sendLogs("hatch-vm-connect-failed");
+        S.sendLogs("hatch-vm-connect-failed");
       }
     }
     function Ve() {

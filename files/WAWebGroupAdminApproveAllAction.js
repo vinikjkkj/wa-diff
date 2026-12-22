@@ -34,19 +34,20 @@ __d(
         c = [],
         d = [],
         m = [],
-        p = 0,
+        p = [],
         f = 0,
-        g = null,
+        g = 0,
         b = null,
         S = null,
-        E = !1,
-        k = !1;
+        E = null,
+        k = !1,
+        I = !1;
       return (
         await o("WAConcurrentIterate").concurrentIterate(
           i.length,
           async function (n) {
-            if (E) {
-              f += i[n].length;
+            if (k) {
+              g += i[n].length;
               return;
             }
             u.push.apply(u, i[n]);
@@ -64,18 +65,23 @@ __d(
                     : n.status === _ && d.push(r),
                   n == null || n.status === _)
                 ) {
-                  p++;
+                  f++;
                   return;
                 }
-                (f++,
+                (g++,
                   n.status === h
                     ? m.push(r)
                     : n.status === y
-                      ? ((E = !0), (b = n.status), (S = n.status))
-                      : (k || (k = n.status === C),
-                        b != null || (b = n.status),
-                        S != null ||
-                          (S = o(
+                      ? ((k = !0),
+                        (S = n.status),
+                        (E = n.status),
+                        p.push({ request: r, status: n.status }))
+                      : (n.status === C &&
+                          p.push({ request: r, status: n.status }),
+                        I || (I = n.status === C),
+                        S != null || (S = n.status),
+                        E != null ||
+                          (E = o(
                             "WAWebMembershipApprovalRequestAction",
                           ).getJoinRequestDecisionErrorCode(n))),
                   o("WALogger").WARN(
@@ -88,13 +94,13 @@ __d(
                   ));
               });
             } catch (e) {
-              ((E = !0),
-                (g =
+              ((k = !0),
+                (b =
                   e instanceof
                   o("WAWebMembershipApprovalRequestAction").GroupError
                     ? e.status
                     : null),
-                (f += i[n].length),
+                (g += i[n].length),
                 o("WALogger")
                   .WARN(
                     s ||
@@ -108,7 +114,7 @@ __d(
           1,
         ),
         L(u, l),
-        f > 0 &&
+        g > 0 &&
           (o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupMembershipRequestsService")
@@ -119,13 +125,14 @@ __d(
         {
           alreadyAdded: d,
           approved: c,
-          approvedCount: p,
-          communityFull: k,
-          failedCount: f,
+          approvedCount: f,
+          communityFull: I,
+          failedCount: g,
           gone: m,
-          groupErrorStatus: g,
-          requestErrorCode: S,
-          requestErrorStatus: b,
+          groupErrorStatus: b,
+          memberLimitRefusals: p.length > 0 ? p : void 0,
+          requestErrorCode: E,
+          requestErrorStatus: S,
         }
       );
     }

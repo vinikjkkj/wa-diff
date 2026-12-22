@@ -33,11 +33,12 @@ __d(
       T = 503,
       D = /^[A-Za-z0-9+/]*={0,2}$/,
       x = ["slug", "subpath"],
-      $ = /^\uFEFF?\s*\{/,
-      P = { detail: "VM exchange threw", kind: "failure", reason: "TRANSPORT" },
-      N = (function () {
+      $ = ["action", "actionCallId", "args"],
+      P = /^\uFEFF?\s*\{/,
+      N = { detail: "VM exchange threw", kind: "failure", reason: "TRANSPORT" },
+      M = (function () {
         function t(e) {
-          var t;
+          var t, n;
           ((this.$4 = new Set()),
             (this.$5 = 0),
             (this.$6 = !1),
@@ -50,7 +51,8 @@ __d(
                   }),
             (this.$2 = e.emit),
             (this.$3 = e.exchange),
-            (this.$8 = e.slug));
+            (this.$8 = e.slug),
+            (this.$9 = (n = e.targetKind) != null ? n : "own"));
         }
         var r = t.prototype;
         return (
@@ -60,12 +62,9 @@ __d(
             try {
               return this.$3(
                 "GET",
-                o("WAWebHatchVmTransport").JarvisPaths.SPACE_CVM(
-                  this.$8,
-                  o("WAWebHatchSpaceRoute").HATCH_SPACE_BUNDLE_PATH,
-                ),
+                this.$10(o("WAWebHatchSpaceRoute").HATCH_SPACE_BUNDLE_PATH),
                 { timeoutMs: y },
-              ).then(U, function () {
+              ).then(H, function () {
                 return { kind: "failed" };
               });
             } catch (t) {
@@ -73,35 +72,37 @@ __d(
             }
           }),
           (r.handleMessage = function (t) {
-            var e = M(t);
-            if (!(e == null || !this.$9(e.id))) {
-              var n = this.$10(e);
+            var e = A(t);
+            if (!(e == null || !this.$11(e.id))) {
+              var n = this.$12(e);
               if (n.kind === "refused") {
-                this.$11(q(e.id, n.status));
+                this.$13(V(e.id, n.status));
                 return;
               }
-              this.$12(e, n.resolved, n.body);
+              this.$14(e, n.resolved, n.body);
             }
           }),
           (r.close = function () {
             this.$6 = !0;
           }),
-          (r.$9 = function (t) {
+          (r.$11 = function (t) {
             return !this.$6 && t !== "" && t.length <= s && !this.$4.has(t);
           }),
-          (r.$10 = function (t) {
-            if (!this.$13()) return { kind: "refused", status: I };
-            var e = w(t.bodyB64, this.$5);
-            if (e.kind === "refused") return e;
-            var n = o("WAWebHatchSpaceRoute").resolveHatchSpacePath(
-              t.path,
-              t.method,
-            );
-            return n == null
-              ? { kind: "refused", status: E }
-              : { body: e.bytes, kind: "admitted", resolved: n };
+          (r.$12 = function (t) {
+            if (!this.$15()) return { kind: "refused", status: I };
+            var e = o("WAWebHatchSpaceRoute").resolveHatchSpacePath(
+                t.path,
+                t.method,
+                this.$9,
+              ),
+              n = F(t.bodyB64, this.$5, w(this.$9, e));
+            return n.kind === "refused"
+              ? n
+              : e == null
+                ? { kind: "refused", status: E }
+                : { body: n.bytes, kind: "admitted", resolved: e };
           }),
-          (r.$13 = function () {
+          (r.$15 = function () {
             if (this.$4.size >= u) return !1;
             var e = this.$1();
             return (
@@ -111,41 +112,65 @@ __d(
               this.$7.length >= c ? !1 : (this.$7.push(e), !0)
             );
           }),
-          (r.$12 = function (t, n, r) {
+          (r.$14 = function (t, n, r) {
             var e,
-              a,
-              i = this,
-              l = t.id,
-              s =
-                (e = (a = t.bodyB64) == null ? void 0 : a.length) != null
+              o,
+              a = this,
+              i = t.id,
+              l =
+                (e = (o = t.bodyB64) == null ? void 0 : o.length) != null
                   ? e
                   : 0;
-            (this.$4.add(l), (this.$5 += s));
-            var u = function (t) {
-                (i.$4.delete(l), (i.$5 -= s), i.$11(B(l, t)));
+            (this.$4.add(i), (this.$5 += l));
+            var s = function (t) {
+                (a.$4.delete(i), (a.$5 -= l), a.$13(q(i, t)));
               },
-              c;
+              u;
             try {
-              c = this.$3(
-                n.method,
-                o("WAWebHatchVmTransport").JarvisPaths.SPACE_CVM(this.$8, n),
-                { body: r, timeoutMs: n.route === "actions_stream" ? b : C },
-              );
+              u = this.$3(n.method, this.$10(n), {
+                body: r,
+                timeoutMs: n.route === "actions_stream" ? b : C,
+              });
             } catch (e) {
-              u(P);
+              s(N);
               return;
             }
-            c.then(u, function () {
-              return u(P);
+            u.then(s, function () {
+              return s(N);
             });
           }),
-          (r.$11 = function (t) {
+          (r.$10 = function (t) {
+            var e = o("WAWebHatchVmTransport").JarvisPaths.SPACE_CVM(
+              this.$8,
+              t,
+            );
+            return this.$9 === "group_member"
+              ? o("WAWebHatchVmTransport").toGroupMemberPath(e)
+              : e;
+          }),
+          (r.$13 = function (t) {
             if (!this.$6) for (var e of t) this.$2(e);
           }),
           t
         );
       })();
-    function M(e) {
+    function w(e, t) {
+      return e === "group_member" &&
+        (t == null ? void 0 : t.route) === "actions"
+        ? {
+            keepsKey: function (t) {
+              return $.includes(t);
+            },
+            needsObject: !0,
+          }
+        : {
+            keepsKey: function (t) {
+              return !x.includes(t);
+            },
+            needsObject: !1,
+          };
+    }
+    function A(e) {
       if (o("WAWebHatchJsonReaders").readString(e, "type") !== "http.req")
         return null;
       var t = o("WAWebHatchJsonReaders").readStringOrEmpty(e, "bodyB64");
@@ -156,48 +181,48 @@ __d(
         path: o("WAWebHatchJsonReaders").readStringOrEmpty(e, "path"),
       };
     }
-    function w(e, t) {
+    function F(e, t, n) {
       if (e == null) return { bytes: void 0, kind: "body" };
       if (e.length > f) return { kind: "refused", status: k };
       if (t + e.length > g) return { kind: "refused", status: I };
       if (e.length % p !== 0 || !D.test(e))
         return { kind: "refused", status: L };
-      var n = new Uint8Array(o("WABase64").decodeB64(e));
-      if (n.length > _) return { kind: "refused", status: k };
-      var r = A(n);
-      return r == null
+      var r = new Uint8Array(o("WABase64").decodeB64(e));
+      if (r.length > _) return { kind: "refused", status: k };
+      var a = O(r, n);
+      return a == null
         ? { kind: "refused", status: L }
-        : { bytes: r, kind: "body" };
+        : { bytes: a, kind: "body" };
     }
-    function A(e) {
-      var t = new TextDecoder().decode(e),
-        n = F(t);
-      if (n == null) return $.test(t) ? null : e;
-      var r = Object.entries(n),
-        o = r.filter(function (e) {
-          var t = e[0];
-          return !x.includes(t);
+    function O(e, t) {
+      var n = new TextDecoder().decode(e),
+        r = B(n);
+      if (r == null) return t.needsObject || P.test(n) ? null : e;
+      var o = Object.entries(r),
+        a = o.filter(function (e) {
+          var n = e[0];
+          return t.keepsKey(n);
         });
-      if (o.length === r.length) return e;
+      if (a.length === o.length) return e;
       try {
-        return new TextEncoder().encode(JSON.stringify(Object.fromEntries(o)));
+        return new TextEncoder().encode(JSON.stringify(Object.fromEntries(a)));
       } catch (e) {
         return null;
       }
     }
-    function F(e) {
+    function B(e) {
       var t;
       try {
         t = JSON.parse(e);
       } catch (e) {
         return null;
       }
-      return O(t) ? t : null;
+      return W(t) ? t : null;
     }
-    function O(e) {
+    function W(e) {
       return e != null && typeof e == "object" && !Array.isArray(e);
     }
-    function B(e, t) {
+    function q(e, t) {
       return (function (t) {
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
@@ -207,14 +232,14 @@ __d(
         ) {
           var n = t.body,
             r = t.statusCode;
-          return W(e, r, n);
+          return U(e, r, n);
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "failure" &&
           t.reason === "NO_CHANNEL"
         )
-          return q(e, T);
+          return V(e, T);
         if (
           (((typeof t == "object" && t !== null) || typeof t == "function") &&
             t.kind === "failure") ||
@@ -230,9 +255,9 @@ __d(
         );
       })(t);
     }
-    function W(e, t, n) {
+    function U(e, t, n) {
       return t >= R || n.length === 0
-        ? q(e, t)
+        ? V(e, t)
         : n.length > h
           ? [{ id: e, type: "http.err" }]
           : [
@@ -245,13 +270,13 @@ __d(
               { id: e, type: "http.end" },
             ];
     }
-    function q(e, t) {
+    function V(e, t) {
       return [
         { id: e, status: t, type: "http.res" },
         { id: e, type: "http.end" },
       ];
     }
-    function U(e) {
+    function H(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -261,7 +286,7 @@ __d(
         ) {
           var t = e.body,
             n = e.statusCode;
-          return V(n, t);
+          return G(n, t);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -290,7 +315,7 @@ __d(
         );
       })(e);
     }
-    function V(e, t) {
+    function G(e, t) {
       if (e < v || e > S || t.length === 0) return { kind: "failed" };
       if (t.length > h) return { kind: "too_large" };
       try {
@@ -302,7 +327,7 @@ __d(
         return { kind: "failed" };
       }
     }
-    l.WAWebHatchSpaceTunnel = N;
+    l.WAWebHatchSpaceTunnel = M;
   },
   98,
 );

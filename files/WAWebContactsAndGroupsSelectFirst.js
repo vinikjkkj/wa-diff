@@ -6,7 +6,10 @@ __d(
     "WAWebContactsAndGroupsViewPrefs",
   ],
   function (t, n, r, o, a, i, l) {
-    function e() {
+    function e(e) {
+      return e.isSelecting && (e.selected.size > 0 || !s());
+    }
+    function s() {
       return (
         o("WAWebContactsAndGroupsGatingUtils").isContactsAndGroupsEnabled() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -14,7 +17,7 @@ __d(
         )
       );
     }
-    function s(e, t, n) {
+    function u(e, t, n) {
       if (e == null || !e.isResting || !n) return e;
       var r = o("WAWebContactsAndGroupsViewPrefs").getContactsAndGroupsView(
         o("WAWebContactsAndGroupsViewPrefs").getSavedContactsAndGroupsViews(),
@@ -24,7 +27,9 @@ __d(
         ? babelHelpers.extends({}, e, { isResting: !1, isSelecting: !1 })
         : e;
     }
-    ((l.isSelectFirstOn = e), (l.getShownContactSelection = s));
+    ((l.hasContactSelectionStarted = e),
+      (l.isSelectFirstOn = s),
+      (l.getShownContactSelection = u));
   },
   98,
 );

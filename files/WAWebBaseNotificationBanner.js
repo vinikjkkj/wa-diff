@@ -2,6 +2,7 @@ __d(
   "WAWebBaseNotificationBanner",
   [
     "WALogger",
+    "WAResolvable",
     "WATypeUtils",
     "WAWebBannerContextMenuActions",
     "WAWebChatCollection",
@@ -192,10 +193,13 @@ __d(
             (this.canBlock = l.canBlock),
             (this.doNotOpenChat = l.doNotOpenChat),
             (this.isReplyable = l.isReplyable));
-          var d = new Promise(function (e) {
-            t.waitingPromise = { resolver: e };
-          });
-          this.waitingPromise.promise = d;
+          var d = new (o("WAResolvable").Resolvable)();
+          this.waitingPromise = {
+            resolver: function (t) {
+              return d.resolve(t);
+            },
+            promise: d.promise,
+          };
           try {
             this.$7(a, s, l);
           } catch (e) {

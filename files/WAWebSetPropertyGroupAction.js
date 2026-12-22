@@ -176,15 +176,15 @@ __d(
         return (c || (c = n("Promise"))).reject(
           new (o("WAWebMiscErrors").ActionError)(),
         );
-      var R = s._(/*BTDS*/ ""),
-        L = function (t) {
+      var L = s._(/*BTDS*/ ""),
+        E = function (t) {
           return (
             t === void 0 && (t = !0),
             new (o("WAWebActionToast.react").ActionType)(
               s._(/*BTDS*/ ""),
               t
                 ? {
-                    actionText: R,
+                    actionText: L,
                     actionHandler: function () {
                       return b({
                         chat: i,
@@ -198,19 +198,19 @@ __d(
             )
           );
         },
-        E =
+        k =
           f === o("WAWebGroupConstants").GROUP_SETTING_TYPE.ANNOUNCEMENT ||
           f === o("WAWebGroupConstants").GROUP_SETTING_TYPE.RESTRICT ||
           f ===
             o("WAWebGroupConstants").GROUP_SETTING_TYPE.NO_FREQUENTLY_FORWARDED
             ? 1
             : 0,
-        k = C === E ? "off" : "on",
-        I = y(i, f, k),
-        T = I[0],
-        D = I[1],
-        x = new (o("WAWebActionToast.react").ActionType)(T),
-        $ = function () {
+        I = C === k ? "off" : "on",
+        T = y(i, f, I),
+        D = T[0],
+        x = T[1],
+        $ = new (o("WAWebActionToast.react").ActionType)(D),
+        P = function () {
           if (f !== o("WAWebGroupConstants").GROUP_SETTING_TYPE.LIMIT_SHARING) {
             var e;
             (e = i.groupMetadata) == null || e.set(p[f], _(f, C));
@@ -241,9 +241,9 @@ __d(
               chat: i,
             }).commit();
           }
-          return new (o("WAWebActionToast.react").ActionType)(D);
+          return new (o("WAWebActionToast.react").ActionType)(x);
         },
-        P = function (n, r, a) {
+        N = function (n, r, a) {
           return (
             a === void 0 && (a = !0),
             o("WALogger").WARN(
@@ -254,10 +254,10 @@ __d(
                 ])),
               f,
             ),
-            L(a)
+            E(a)
           );
         },
-        N = function (t) {
+        M = function (t) {
           var e = o("WAPromiseEach").promiseEach(t, function (e) {
             return (
               o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -271,24 +271,25 @@ __d(
             action: e,
             pendingAction: e
               .then(function (e) {
-                return $();
+                return P();
               })
               .catch(function (e) {
                 var t = !0,
-                  n = e.code;
+                  n = R(e),
+                  r = n.code;
                 return (
                   e instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
-                    ((n = e.status),
+                    ((r = e.status),
                     (e.status === 403 ||
                       e.status === 405 ||
                       e.status === 429) &&
                       (t = !1)),
-                  P(n, e.message, t)
+                  N(r, n.text, t)
                 );
               }),
           };
         },
-        M = function () {
+        w = function () {
           var e = (
             o("WAWebBackendRuntime").isWebDiBackendEnabled()
               ? o("WAWebBackendRuntime").runtime(
@@ -303,18 +304,18 @@ __d(
                 function (e) {
                   switch (e == null ? void 0 : e.name) {
                     case "SetPropertyResponseSuccess":
-                      return $();
+                      return P();
                     case "SetPropertyResponseClientError": {
                       var t = e.value.errorSetPropertyClientErrors.value,
                         n = t.code,
                         r = t.text;
-                      return P(n, r);
+                      return N(n, r);
                     }
                     case "SetPropertyResponseServerError": {
                       var o = e.value.errorServerErrors.value,
                         a = o.code,
                         i = o.text;
-                      return P(a, i);
+                      return N(a, i);
                     }
                   }
                 },
@@ -322,7 +323,7 @@ __d(
                   var t = e.value.errorServerErrors.value,
                     n = t.code,
                     r = t.text;
-                  return P(n, r);
+                  return N(n, r);
                 },
               )
               .catch(
@@ -346,19 +347,19 @@ __d(
                         "Error while setting property",
                       ])),
                   ),
-                  L()
+                  E()
                 );
               }),
           };
         },
-        w;
+        A;
       switch (f) {
         case o("WAWebGroupConstants").GROUP_SETTING_TYPE
           .ALLOW_NON_ADMIN_SUB_GROUP_CREATION:
-          w = N([{ allow_non_admin_sub_group_creation: C === 1 }]);
+          A = M([{ allow_non_admin_sub_group_creation: C === 1 }]);
           break;
         case o("WAWebGroupConstants").GROUP_SETTING_TYPE.LIMIT_SHARING:
-          w = N([
+          A = M([
             {
               limit_sharing: {
                 limit_sharing_enabled: C === 1,
@@ -368,24 +369,24 @@ __d(
           ]);
           break;
         case o("WAWebGroupConstants").GROUP_SETTING_TYPE.MEMBER_ADD_MODE: {
-          var A,
-            F = [{ member_add_mode: C === 1 ? "ALL_MEMBER_ADD" : "ADMIN_ADD" }];
+          var F,
+            O = [{ member_add_mode: C === 1 ? "ALL_MEMBER_ADD" : "ADMIN_ADD" }];
           (C === 0 &&
             !i.isCAG() &&
-            ((A = i.groupMetadata) == null ? void 0 : A.memberLinkMode) !==
+            ((F = i.groupMetadata) == null ? void 0 : F.memberLinkMode) !==
               o("WAWebGroupMemberLinkMode").MemberLinkMode.ADMIN_LINK &&
-            F.push({ member_link_mode: "ADMIN_LINK" }),
-            (w = N(F)));
+            O.push({ member_link_mode: "ADMIN_LINK" }),
+            (A = M(O)));
           break;
         }
         case o("WAWebGroupConstants").GROUP_SETTING_TYPE.MEMBER_LINK_MODE:
-          w = N([
+          A = M([
             { member_link_mode: C === 1 ? "ALL_MEMBER_LINK" : "ADMIN_LINK" },
           ]);
           break;
         case o("WAWebGroupConstants").GROUP_SETTING_TYPE
           .MEMBER_SHARE_GROUP_HISTORY_MODE:
-          w = N([
+          A = M([
             {
               member_share_group_history_mode:
                 C === 1 ? "ALL_MEMBER_SHARE" : "ADMIN_SHARE",
@@ -393,25 +394,35 @@ __d(
           ]);
           break;
       }
-      w || (w = M());
-      var O = w,
-        B = O.action,
-        W = O.pendingAction;
+      A || (A = w());
+      var B = A,
+        W = B.action,
+        q = B.pendingAction;
       return (
         d(
           m.jsx(o("WAWebActionToast.react").ActionToast, {
             id: h,
-            initialAction: x,
-            pendingAction: W,
+            initialAction: $,
+            pendingAction: q,
           }),
         ),
-        B
+        W
       );
     }
     function v(e) {
       o("WAWebToastManager").ToastManager.open(e);
     }
     function S(e) {}
+    function R(e) {
+      if (e == null || typeof e != "object")
+        return { code: void 0, text: void 0 };
+      var t = e.code,
+        n = e.message;
+      return {
+        code: typeof t == "number" ? t : void 0,
+        text: typeof n == "string" ? n : void 0,
+      };
+    }
     ((l.setGroupProperty = f),
       (l.setGroupPropertyWithoutToast = g),
       (l.getActionString = h));

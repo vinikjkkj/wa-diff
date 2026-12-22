@@ -7,22 +7,21 @@ __d(
       var e = [
           { defaultValue: null, kind: "LocalArgument", name: "adAccountID" },
         ],
-        t = { vultureHash: "Y-eolPoBb3UbpsMhcCzY-LtXvYM=" },
-        n = [
+        t = [
           {
             kind: "Variable",
             name: "legacy_account_id",
             variableName: "adAccountID",
           },
         ],
-        r = {
+        n = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tax_country",
           storageKey: null,
         },
-        o = {
+        r = {
           alias: "can_manage_agency_fee",
           args: [
             {
@@ -35,7 +34,7 @@ __d(
           name: "has_capability",
           storageKey: 'has_capability(capability:"CAN_MANAGE_AGENCY_FEE")',
         },
-        a = {
+        o = {
           alias: "can_see_agency_fee",
           args: [
             {
@@ -48,21 +47,21 @@ __d(
           name: "has_capability",
           storageKey: 'has_capability(capability:"CAN_SEE_AGENCY_FEE")',
         },
-        i = {
+        a = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "default_agency_fee_pct",
           storageKey: null,
         },
-        l = {
+        i = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_agency_fee_disabled",
           storageKey: null,
         },
-        s = {
+        l = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -73,20 +72,20 @@ __d(
         fragment: {
           argumentDefinitions: e,
           kind: "Fragment",
-          metadata: t,
+          metadata: null,
           name: "AdsBulkEditCampaignGroupAgencyFeeBulkContainerQuery",
           selections: [
             {
               alias: null,
-              args: n,
+              args: t,
               concreteType: "AdAccount",
               kind: "LinkedField",
               name: "ad_account",
               plural: !1,
               selections: [
+                n,
                 r,
                 o,
-                a,
                 {
                   alias: null,
                   args: null,
@@ -94,7 +93,7 @@ __d(
                   kind: "LinkedField",
                   name: "agency_fee_config",
                   plural: !1,
-                  selections: [i, l],
+                  selections: [a, i],
                   storageKey: null,
                 },
               ],
@@ -112,15 +111,15 @@ __d(
           selections: [
             {
               alias: null,
-              args: n,
+              args: t,
               concreteType: "AdAccount",
               kind: "LinkedField",
               name: "ad_account",
               plural: !1,
               selections: [
+                n,
                 r,
                 o,
-                a,
                 {
                   alias: null,
                   args: null,
@@ -128,10 +127,10 @@ __d(
                   kind: "LinkedField",
                   name: "agency_fee_config",
                   plural: !1,
-                  selections: [i, l, s],
+                  selections: [a, i, l],
                   storageKey: null,
                 },
-                s,
+                l,
               ],
               storageKey: null,
             },
@@ -139,7 +138,7 @@ __d(
         },
         params: {
           id: "25592298897124600",
-          metadata: t,
+          metadata: {},
           name: "AdsBulkEditCampaignGroupAgencyFeeBulkContainerQuery",
           operationKind: "query",
           text: null,

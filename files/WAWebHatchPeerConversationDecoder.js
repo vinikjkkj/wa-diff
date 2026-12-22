@@ -4,22 +4,24 @@ __d(
     "WALogger",
     "WAWebHatchJsonReaders",
     "WAWebHatchPeerConnectionsDecoder",
+    "WAWebHatchPeerHistoryFiles",
     "WAWebHatchPeerInvite",
     "WAWebMuseAgentChatDecoder",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e;
-    function s(e, t) {
-      var n = o("WAWebHatchJsonReaders").readArray(e, "chat_events"),
-        r = o("WAWebHatchJsonReaders").readString(e, "chat_id");
-      return n == null || (r != null && r !== t)
+    function s(e, t, n) {
+      n === void 0 && (n = !1);
+      var r = o("WAWebHatchJsonReaders").readArray(e, "chat_events"),
+        a = o("WAWebHatchJsonReaders").readString(e, "chat_id");
+      return r == null || (a != null && a !== t)
         ? null
         : C(
             e,
-            n,
-            n.map(function (e) {
-              return L(e, !1);
+            r,
+            r.map(function (e) {
+              return E(L(e, !1), e, t, n);
             }),
           );
     }
@@ -35,14 +37,14 @@ __d(
         return null;
       var r = n
         .map(function (e) {
-          return T(e, null);
+          return x(e, null);
         })
         .filter(Boolean);
       return {
         hostRowSeqs: r.flatMap(function (e) {
           return e.kind === "host_row" ? [e.seq] : [];
         }),
-        memberships: M(
+        memberships: A(
           r.flatMap(function (e) {
             return e.kind === "membership" ? [e.row] : [];
           }),
@@ -66,13 +68,13 @@ __d(
       if (n === h) return { kind: "status_changed" };
       var o = v(e, t);
       if (o == null) return null;
-      var a = T(o, n);
+      var a = x(o, n);
       if (a != null) return a;
       var i = L(o, !0);
       return (i == null ? void 0 : i.kind) === "message" &&
         i.message.author === "peer_agent" &&
         ((r = i.message.sender) == null ? void 0 : r.agentName) == null
-        ? { kind: "unnamed_message", message: k(i.message) }
+        ? { kind: "unnamed_message", message: T(i.message) }
         : (i == null ? void 0 : i.kind) === "textless"
           ? null
           : i;
@@ -84,12 +86,12 @@ __d(
           return [e.id, e];
         }),
       );
-      return M(
+      return A(
         [].concat(
           e,
           t.map(function (e) {
-            var t;
-            return I(e, (t = n.get(e.id)) == null ? void 0 : t.sender);
+            var t = n.get(e.id);
+            return k(D(e, t == null ? void 0 : t.sender), t);
           }),
         ),
       );
@@ -101,7 +103,7 @@ __d(
           return e.seq;
         }),
       );
-      return M(
+      return A(
         [].concat(
           e.filter(function (e) {
             return !n.has(e.seq);
@@ -122,7 +124,7 @@ __d(
       });
       return {
         hasMore: o("WAWebHatchJsonReaders").readField(e, "has_more") === !0,
-        messages: M(
+        messages: A(
           n.flatMap(function (e) {
             return (e == null ? void 0 : e.kind) === "message"
               ? [e.message]
@@ -130,8 +132,8 @@ __d(
           }),
         ),
         oldestSeq: r.length > 0 ? Math.min.apply(Math, r) : null,
-        removedIds: P(n, "removed"),
-        textlessIds: P(n, "textless"),
+        removedIds: M(n, "removed"),
+        textlessIds: M(n, "textless"),
       };
     }
     function b(e, t) {
@@ -177,11 +179,11 @@ __d(
           : n.toUpperCase()) === f
       )
         return { id: r, kind: "removed" };
-      if ($(e)) return { id: r, kind: "textless" };
+      if (N(e)) return { id: r, kind: "textless" };
       var a = o("WAWebHatchJsonReaders").readInteger(e, "seq"),
         i = o("WAWebHatchJsonReaders").readString(e, "display_text"),
         l = o("WAWebHatchJsonReaders").readObject(e, "author"),
-        s = N(o("WAWebHatchJsonReaders").readString(l, "kind"));
+        s = w(o("WAWebHatchJsonReaders").readString(l, "kind"));
       if (
         a == null ||
         a < 0 ||
@@ -203,10 +205,29 @@ __d(
       };
       return {
         kind: "message",
-        message: t ? babelHelpers.extends({}, u, { sender: E(l) }) : u,
+        message: t ? babelHelpers.extends({}, u, { sender: I(l) }) : u,
       };
     }
-    function E(e) {
+    function E(e, t, n, r) {
+      return r && (e == null ? void 0 : e.kind) === "message"
+        ? {
+            kind: "message",
+            message: babelHelpers.extends({}, e.message, {
+              files: o(
+                "WAWebHatchPeerHistoryFiles",
+              ).decodeHatchPeerHistoryFiles(t, n),
+            }),
+          }
+        : e;
+    }
+    function k(e, t) {
+      return e.files == null &&
+        (t == null ? void 0 : t.files) != null &&
+        t.text === e.text
+        ? babelHelpers.extends({}, e, { files: t.files })
+        : e;
+    }
+    function I(e) {
       var t = o("WAWebHatchJsonReaders").readNonEmptyString(e, "sender_id");
       return {
         agentName: o("WAWebHatchPeerInvite").boundedHatchPeerName(
@@ -225,7 +246,7 @@ __d(
         museId: t,
       };
     }
-    function k(e) {
+    function T(e) {
       var t = e.sender;
       return t == null
         ? e
@@ -233,7 +254,7 @@ __d(
             sender: babelHelpers.extends({}, t, { label: null }),
           });
     }
-    function I(e, t) {
+    function D(e, t) {
       var n = e.sender;
       return t == null ||
         n == null ||
@@ -248,13 +269,13 @@ __d(
             }),
           });
     }
-    function T(e, t) {
+    function x(e, t) {
       var n,
         r,
         a,
         i = o("WAWebHatchJsonReaders").readTrimmedString(e, "event_name");
       if ((i !== "" ? i : t) !== g) return null;
-      var l = D(e),
+      var l = $(e),
         s =
           (n = o("WAWebHatchJsonReaders").readInteger(e, "seq")) != null
             ? n
@@ -265,7 +286,7 @@ __d(
         o("WAWebHatchJsonReaders").readString(l, "kind") !== y
       )
         return null;
-      var u = x(l, "data");
+      var u = P(l, "data");
       if (o("WAWebMuseAgentChatDecoder").isMuseAgentChatHostChange(u))
         return { kind: "host_row", seq: s };
       var c = o(
@@ -297,12 +318,12 @@ __d(
             }),
           };
     }
-    function D(e) {
+    function $(e) {
       return o("WAWebHatchJsonReaders").readField(e, "payload") == null
         ? e
-        : x(e, "payload");
+        : P(e, "payload");
     }
-    function x(t, n) {
+    function P(t, n) {
       var r = o("WAWebHatchJsonReaders").readField(t, n);
       if (typeof r != "string") return r;
       try {
@@ -324,7 +345,7 @@ __d(
         );
       }
     }
-    function $(e) {
+    function N(e) {
       var t;
       return (
         ((t = o("WAWebHatchJsonReaders").readString(e, "display_text")) != null
@@ -334,12 +355,12 @@ __d(
         o("WAWebHatchJsonReaders").readBool(e, "display_text_ready") !== !1
       );
     }
-    function P(e, t) {
+    function M(e, t) {
       return e.flatMap(function (e) {
         return e != null && e.kind === t && e.kind !== "message" ? [e.id] : [];
       });
     }
-    function N(e) {
+    function w(e) {
       return e === "own_agent"
         ? "own_agent"
         : e === "peer_agent"
@@ -348,7 +369,7 @@ __d(
             ? "peer_human"
             : null;
     }
-    function M(e) {
+    function A(e) {
       var t = new Map();
       for (var n of e) t.set(n.id, n);
       return Array.from(t.values()).sort(function (e, t) {

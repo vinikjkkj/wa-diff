@@ -5,31 +5,38 @@ __d(
     "WAErrors",
     "WALogger",
     "WAWap",
+    "WAWebClientPayloadForLoginWorkerCompatible",
     "WAWebCommsConnection",
     "WAWebCommsUnifiedSessionId",
     "WAWebCommsWorkerReady",
+    "WAWebEnvironment",
     "WAWebLoginTimings",
     "WAWebUserPrefsMultiDevice",
     "err",
     "getErrorSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
       u,
-      c = (function () {
+      c,
+      d = (function () {
         function e(e) {
           var t = this;
           ((this.socketId = o("WAComms").DEFAULT_SOCKET_ID),
             (this.$2 = !1),
-            (this.$3 = o("WAComms").DEFAULT_SOCKET_ID),
+            (this.$3 = !1),
             (this.$4 = 1),
             (this.$5 = !1),
             (this.trySoftCloseSocket = async function (e) {
-              return t.$1.sendAndReceive("comms", "trySoftCloseSocket", {
-                reason: e,
-              });
+              return (
+                (t.$2 = !1),
+                t.$1.sendAndReceive("comms", "trySoftCloseSocket", {
+                  reason: e,
+                })
+              );
             }),
             (this.handleStanza = function () {
               throw r("err")(
@@ -61,42 +68,54 @@ __d(
               );
             }),
             (this.stopComms = function (e) {
-              t.$1.fireAndForget("comms", "stopComms", { reason: e });
+              ((t.$2 = !1),
+                t.$1.fireAndForget("comms", "stopComms", { reason: e }));
             }),
             (this.closeSocket = function (e) {
-              t.$1.fireAndForget("comms", "closeSocket", { reason: e });
+              ((t.$2 = !1),
+                t.$1.fireAndForget("comms", "closeSocket", { reason: e }));
             }),
             (this.closeSocketInDebugMode = function () {
-              t.$1.fireAndForget("comms", "closeSocketInDebugMode", void 0);
+              ((t.$2 = !1),
+                t.$1.fireAndForget("comms", "closeSocketInDebugMode", void 0));
             }),
             (this.closeSocketAndPreventRetry = function (e) {
-              t.$1.fireAndForget("comms", "closeSocketAndPreventRetry", {
-                reason: e,
-              });
+              ((t.$2 = !1),
+                t.$1.fireAndForget("comms", "closeSocketAndPreventRetry", {
+                  reason: e,
+                }));
             }),
             (this.closeSocketAndPause = function (e) {
-              ((t.$3 = t.socketId),
+              ((t.$2 = !1),
+                (t.$3 = !0),
                 t.$1.fireAndForget("comms", "closeSocketAndPause", {
                   reason: e,
                 }));
             }),
             (this.closeSocketAndResume = function (e) {
-              ((t.$3 = t.socketId),
+              ((t.$2 = !1),
+                (t.$3 = !1),
                 t.$1.fireAndForget("comms", "closeSocketAndResume", {
                   reason: e,
                 }));
             }),
             (this.openSocketLoop = function () {
-              t.$1.fireAndForget("comms", "openSocketLoop");
+              ((t.$3 = !1), t.$1.fireAndForget("comms", "openSocketLoop"));
             }),
             (this.maybeResetSocketLoop = function () {
               t.$1.fireAndForget("comms", "maybeResetSocketLoop");
             }),
             (this.forceResetSocketLoop = function () {
-              t.$1.fireAndForget("comms", "forceResetSocketLoop");
+              ((t.$3 = !1),
+                t.$1.fireAndForget("comms", "forceResetSocketLoop"));
             }),
             (this.forceAbortSocketConnection = function () {
-              t.$1.fireAndForget("comms", "forceAbortSocketConnection", void 0);
+              ((t.$2 = !1),
+                t.$1.fireAndForget(
+                  "comms",
+                  "forceAbortSocketConnection",
+                  void 0,
+                ));
             }),
             (this.onStreamErrorReceived = function () {
               t.$1.fireAndForget("comms", "onStreamErrorReceived");
@@ -116,13 +135,13 @@ __d(
               n != null && (this.socketId = o("WAComms").toSocketId(n)));
           }),
           (t.isSocketConnected = function () {
-            return this.$2 && this.socketId !== this.$3;
+            return this.$2 && !this.$3;
           }),
           (t.rebuildInRestartedWorker = function (t) {
             ((this.$2 = !1),
+              (this.$3 = !1),
               (this.socketId = o("WAComms").DEFAULT_SOCKET_ID),
-              (this.$3 = o("WAComms").DEFAULT_SOCKET_ID),
-              S(this.$1, t, !1),
+              R(this.$1, t, !1),
               this.setUnifiedSessionId(
                 o("WAWebCommsUnifiedSessionId").getCommsUnifiedSessionId(),
               ),
@@ -231,53 +250,58 @@ __d(
           e
         );
       })(),
-      d = null,
-      m = null;
-    function p(e, t) {
-      if (m == null)
+      m = null,
+      p = null;
+    function _(e, t) {
+      var n = p;
+      if (n == null)
         throw r("err")("[WAWebCommsWorkerProxy] comms startup args are null");
-      S(e, m, t);
-      var n = new c(e);
+      var a = !r("WAWebEnvironment").isWindows && r("justknobx")._("4708");
+      if ((R(e, n, t, a), a)) {
+        var i;
+        L(e, (i = n.pull) != null ? i : !1);
+      }
+      var l = new d(e);
       return (
-        n.setUnifiedSessionId(
+        l.setUnifiedSessionId(
           o("WAWebCommsUnifiedSessionId").getCommsUnifiedSessionId(),
         ),
         o("WAWebCommsUnifiedSessionId").setCommsUnifiedSessionIdListener(
           function (e) {
-            return n.setUnifiedSessionId(e);
+            return l.setUnifiedSessionId(e);
           },
         ),
-        (d = n),
+        (m = l),
         o("WAWebCommsWorkerReady").setCommsWorkerReady(!0),
-        n
+        l
       );
     }
-    function _() {
-      var t = d;
+    function f() {
+      var t = m;
       t == null ||
-        m == null ||
+        p == null ||
         (o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
               "[comms] rebuilding comms in restarted backend worker",
             ])),
         ),
-        t.rebuildInRestartedWorker(m),
+        t.rebuildInRestartedWorker(p),
         o("WAWebCommsConnection").countCommsRebuild());
     }
-    var f = 0,
-      g = new Map();
-    function h(e) {
-      var t = ++f;
-      return (g.set(t, e), t);
-    }
+    var g = 0,
+      h = new Map();
     function y(e) {
-      g.delete(e);
+      var t = ++g;
+      return (h.set(t, e), t);
     }
     function C(e) {
+      h.delete(e);
+    }
+    function b(e) {
       var t = e.frameQueueNotificationId,
-        n = g.get(t);
-      g.delete(t);
+        n = h.get(t);
+      h.delete(t);
       try {
         n == null || n();
       } catch (e) {
@@ -289,36 +313,65 @@ __d(
         );
       }
     }
-    function b(e, t) {
+    function v(e, t) {
       var n;
-      (n = d) == null || n.updateSocketState(e, t);
+      (n = m) == null || n.updateSocketState(e, t);
     }
-    function v(e) {
-      m = e;
+    function S(e) {
+      p = e;
     }
-    function S(e, t, n) {
-      e.fireAndForget(
-        "comms",
-        "createComms",
-        babelHelpers.extends({}, t, {
-          openSocket: n,
-          postedAt: o("WAWebLoginTimings").crossRealmNow(),
-          routingInfo: R(),
-          workerGeneration: o(
-            "WAWebCommsWorkerReady",
-          ).getCommsWorkerGeneration(),
-        }),
-      );
+    function R(e, t, n, r) {
+      (r === void 0 && (r = !1),
+        e.fireAndForget(
+          "comms",
+          "createComms",
+          babelHelpers.extends({}, t, {
+            firstLoginPayloadPushed: r,
+            openSocket: n,
+            postedAt: o("WAWebLoginTimings").crossRealmNow(),
+            routingInfo: E(),
+            workerGeneration: o(
+              "WAWebCommsWorkerReady",
+            ).getCommsWorkerGeneration(),
+          }),
+        ));
     }
-    function R() {
+    function L(e, t) {
+      o("WAWebClientPayloadForLoginWorkerCompatible")
+        .prepareClientPayloadForLogin({ pull: t })
+        .then(
+          function (t) {
+            var n = t.passive,
+              r = t.payload;
+            e.fireAndForget("comms", "pushFirstLoginPayload", {
+              firstLoginPayload: { passive: n, payload: r },
+            });
+          },
+          function (t) {
+            (o("WALogger")
+              .ERROR(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[comms] building the first login payload for the worker failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(t))
+              .sendLogs("comms-first-login-payload-failed"),
+              e.fireAndForget("comms", "pushFirstLoginPayload", {
+                firstLoginPayload: null,
+              }));
+          },
+        );
+    }
+    function E() {
       try {
         return o("WAWebUserPrefsMultiDevice").getRoutingInfo();
       } catch (e) {
         return (
           o("WALogger")
             .ERROR(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "[comms] reading the routing token for createComms failed",
                 ])),
             )
@@ -328,13 +381,13 @@ __d(
         );
       }
     }
-    ((l.createCommsWorkerProxy = p),
-      (l.rebuildCommsInRestartedWorker = _),
-      (l.registerStanzaFrameQueued = h),
-      (l.forgetStanzaFrameQueued = y),
-      (l.notifyStanzaFrameQueued = C),
-      (l.updateCommsProxySocketState = b),
-      (l.setStartCommsArgs = v));
+    ((l.createCommsWorkerProxy = _),
+      (l.rebuildCommsInRestartedWorker = f),
+      (l.registerStanzaFrameQueued = y),
+      (l.forgetStanzaFrameQueued = C),
+      (l.notifyStanzaFrameQueued = b),
+      (l.updateCommsProxySocketState = v),
+      (l.setStartCommsArgs = S));
   },
   98,
 );

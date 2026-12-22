@@ -257,14 +257,14 @@ __d(
             }),
           ));
       } catch (e) {
-        var t;
+        var t = e != null && typeof e == "object" ? e.reason : void 0;
         o("WALogger").LOG(
           h ||
             (h = babelHelpers.taggedTemplateLiteralLoose([
               "Keep operation not complete. Reason: ",
               "",
             ])),
-          (t = e.reason) != null ? t : "unknown",
+          t != null ? t : "unknown",
         );
       }
     }
@@ -281,14 +281,14 @@ __d(
             }),
           ));
       } catch (e) {
-        var t;
+        var t = e != null && typeof e == "object" ? e.reason : void 0;
         o("WALogger").LOG(
           y ||
             (y = babelHelpers.taggedTemplateLiteralLoose([
               "UndoKeep operation not complete. Reason: ",
               "",
             ])),
-          (t = e.reason) != null ? t : "unknown",
+          t != null ? t : "unknown",
         );
       }
     }

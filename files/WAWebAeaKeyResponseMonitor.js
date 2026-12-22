@@ -320,7 +320,8 @@ __d(
     }
     async function k(e) {
       var t = o("WAWebAeaIdentityLookupWrites").getAeaIdentityLookupWrites(e);
-      if (t == null) return !1;
+      if (t == null)
+        return (o("WAWebAeaStallActivity").markAeaLookupFallback(e.length), !1);
       if (t.length === 0) return !0;
       var n = await o("WAWebAeaAccountStateStore")
           .recordAeaAccountStates(
@@ -343,8 +344,9 @@ __d(
         r = [];
       return (
         t.forEach(function (e, t) {
-          var a = e.response,
-            i = n[t],
+          var a = e.response;
+          o("WAWebAeaStallActivity").markAeaFanout("lookupEffects", t);
+          var i = n[t],
             l = i.changed,
             s = i.result;
           (o("WAWebAeaSignalSaveOds").incrAeaFieldOnlySaveOds(

@@ -186,7 +186,11 @@ __d(
           o("WAWebMediaFastForwardUtils").canEnableFastForward(
             o("WAWebFrontendMsgGetters").getChat(A).contact,
           ),
-        oe = {
+        oe = o("WAWebSoundStickerUtils").getSendableStickerAudio(
+          o("WAWebStickerSoundLink").getLinkedStickerAudio(A),
+          P.id,
+        ),
+        ae = {
           parentMsgKey: $ == null ? void 0 : $.parentMsgKey,
           associationType: $ == null ? void 0 : $.associationType,
           viewMode: $ == null ? void 0 : $.viewMode,
@@ -218,10 +222,7 @@ __d(
           productMsgOptions: J,
           isAvatar: (d = A.isAvatar) != null ? d : !1,
           isAiSticker: A.isAiSticker === !0 ? !0 : void 0,
-          stickerAudio: o("WAWebSoundStickerUtils").getSendableStickerAudio(
-            o("WAWebStickerSoundLink").getLinkedStickerAudio(A),
-            P.id,
-          ),
+          stickerAudio: oe,
           forwardedNewsletterMessageInfo: o(
             "WAWebGetNewsletterContextForForwardedMsg",
           ).getNewsletterContextForForwardedMsg(A),
@@ -260,7 +261,7 @@ __d(
               : void 0,
           nativeFlowName: (T = A.nativeFlowName) != null ? T : void 0,
         },
-        ae = await new (r("WAWebMediaPrep"))(
+        ie = await new (r("WAWebMediaPrep"))(
           r("nullthrows")(H.type),
           Promise.resolve(H),
         ).sendToChat({
@@ -268,7 +269,7 @@ __d(
           options: o(
             "WAWebGetNewsletterContextForForwardedMsg",
           ).maybeStripNewsletterForwardMetadata({
-            forwardable: oe,
+            forwardable: ae,
             destination: P.id,
             source: A.id.remote,
             isOriginalMsgForwarded: A.isForwarded,
@@ -277,34 +278,35 @@ __d(
           }),
         });
       if (H.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER) {
-        var ie,
-          le,
+        var le,
           se,
           ue,
           ce,
           de,
-          me = {
+          me,
+          pe = {
             stickerSendOrigin: o("WAWebWamEnumStickerSendOriginType")
               .STICKER_SEND_ORIGIN_TYPE.FORWARD,
             stickerIsAi:
               A.isAiSticker === !0 ||
-              ((ie = A.mediaData) == null ? void 0 : ie.isAiSticker) === !0,
-            stickerIsAnimated: !!((le = A.mediaData) != null && le.isAnimated),
+              ((le = A.mediaData) == null ? void 0 : le.isAiSticker) === !0,
+            stickerIsAnimated: !!((se = A.mediaData) != null && se.isAnimated),
             stickerIsFirstParty: !!(
-              (se = A.mediaData) != null && se.isFirstParty
+              (ue = A.mediaData) != null && ue.isFirstParty
             ),
             stickerIsFromStickerMaker: !!(
-              (ue = A.mediaData) != null && ue.isFromStickerMaker
+              (ce = A.mediaData) != null && ce.isFromStickerMaker
             ),
-            stickerIsLottie: !!((ce = A.mediaData) != null && ce.isLottie),
+            stickerIsLottie: !!((de = A.mediaData) != null && de.isLottie),
+            stickerHasSound: oe != null,
           },
-          pe = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(me),
-          _e = o("WAWebWebpMetadata").getStickerMakerSourceType(
-            (de = A.mediaData) == null ? void 0 : de.stickerMakerSourceType,
+          _e = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(pe),
+          fe = o("WAWebWebpMetadata").getStickerMakerSourceType(
+            (me = A.mediaData) == null ? void 0 : me.stickerMakerSourceType,
           );
-        (_e != null && (pe.stickerMakerSourceType = _e), pe.commit());
+        (fe != null && (_e.stickerMakerSourceType = fe), _e.commit());
       }
-      return ae;
+      return ie;
     }
     async function _(e, t) {
       if (

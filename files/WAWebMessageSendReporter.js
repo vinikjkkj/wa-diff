@@ -249,9 +249,10 @@ __d(
               (this.$2.isPremium = !!e.isWamoSub),
             o("WAWebMsgGetters").getType(e) ===
               o("WAWebMsgType").MSG_TYPE.STICKER &&
+              ((this.$2.stickerHasSound = e.stickerAudio != null),
               (this.$2.stickerIsPremium =
                 e.stickerPremiumStatus ===
-                o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM));
+                o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM)));
         }
         var a = t.prototype;
         return (

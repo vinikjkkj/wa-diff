@@ -594,11 +594,11 @@ __d(
             },
           );
         },
-        removeGroupParticipants: function (n, r) {
+        removeGroupParticipants: function (n, r, a) {
           return e(
             o("WAWebGroupParticipantsService").GroupParticipantsService,
             function (e) {
-              return e.removeGroupParticipants(n, r);
+              return e.removeGroupParticipants(n, r, a);
             },
           );
         },

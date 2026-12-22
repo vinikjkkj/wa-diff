@@ -79,6 +79,7 @@ __d(
       FAVORITES: o("WAWebSchemaLabel").ListType.FAVORITES,
       COMMUNITY: o("WAWebSchemaLabel").ListType.COMMUNITY,
       MENTIONS_AND_REPLIES: o("WAWebSchemaLabel").ListType.MENTIONS_AND_REPLIES,
+      BUSINESS: o("WAWebSchemaLabel").ListType.BUSINESS,
       SERVER_ASSIGNED: o("WAWebSchemaLabel").ListType.SERVER_ASSIGNED,
       CHANNELS: o("WAWebSchemaLabel").ListType.CHANNELS,
       AI_HANDOFF: o("WAWebSchemaLabel").ListType.AI_HANDOFF,

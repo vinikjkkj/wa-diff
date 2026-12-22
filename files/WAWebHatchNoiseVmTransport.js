@@ -5,6 +5,7 @@ __d(
     "WAWebBoolFunc",
     "WAWebHatchNoiseFramer",
     "WAWebHatchNoiseServiceCodec",
+    "WAWebHatchNoiseVmHeaders",
     "WAWebHatchVmTransport",
     "WAWebNoop",
     "cr:23103",
@@ -71,11 +72,14 @@ __d(
       };
       var a = t.prototype;
       return (
+        (a.hasFailed = function () {
+          return this.$8;
+        }),
         (a.send = function (t) {
           var e = this,
             r = n("cr:23103") == null ? void 0 : n("cr:23103").startRequest(t);
           if (this.$8)
-            return v(r, {
+            return b(r, {
               detail: "Noise channel is unavailable",
               kind: "failure",
               reason: "NO_CHANNEL",
@@ -84,7 +88,7 @@ __d(
           if (o == null)
             return (
               this.$11("Noise stream ID space exhausted"),
-              v(r, {
+              b(r, {
                 detail: "Noise stream ID space exhausted",
                 kind: "failure",
                 reason: "TRANSPORT",
@@ -109,6 +113,7 @@ __d(
               bodyParts: [],
               bodySize: 0,
               debug: r,
+              headers: new Map(),
               isWritten: !1,
               resolve: i,
               service: a,
@@ -414,7 +419,13 @@ __d(
                     this.$27(y, "VM sent a second response for one request", f);
                     return;
                   }
-                  if (((g.statusCode = C.status), !this.$28(y, g, C.body)))
+                  if (
+                    ((g.statusCode = C.status),
+                    (g.headers = o("WAWebHatchNoiseVmHeaders").responseHeaders(
+                      C.headers,
+                    )),
+                    !this.$28(y, g, C.body))
+                  )
                     return;
                   C.endBody && this.$29(y, g);
                   break e;
@@ -459,17 +470,20 @@ __d(
               }
           }
         }),
-        (a.$24 = function (t, r, o) {
+        (a.$24 = function (t, r, a) {
           if (r.statusCode != null) {
             this.$25(t, r, "VM sent a second response for one request");
             return;
           }
-          ((r.statusCode = o.status),
+          ((r.statusCode = a.status),
             n("cr:23103") == null ||
-              n("cr:23103").noteStreamStatus(r.debug, o.status),
+              n("cr:23103").noteStreamStatus(r.debug, a.status),
             this.$30(t, r, function () {
-              return r.handlers.onResponse(o.status);
-            }) && this.$26(t, r, o.body, o.endBody));
+              return r.handlers.onResponse(
+                a.status,
+                o("WAWebHatchNoiseVmHeaders").responseHeaders(a.headers),
+              );
+            }) && this.$26(t, r, a.body, a.endBody));
         }),
         (a.$26 = function (t, r, o, a) {
           (o.length > 0 &&
@@ -546,7 +560,12 @@ __d(
           var r = new Uint8Array(n.bodySize),
             o = 0;
           for (var a of n.bodyParts) (r.set(a, o), (o += a.length));
-          this.$17(t, { body: r, kind: "response", statusCode: e });
+          this.$17(t, {
+            body: r,
+            headers: n.headers,
+            kind: "response",
+            statusCode: e,
+          });
         }),
         (a.$27 = function (t, n, r, o) {
           var e;
@@ -592,7 +611,7 @@ __d(
       );
     })();
     function y(e, t, n) {
-      var r = b(e);
+      var r = o("WAWebHatchNoiseVmHeaders").authorizationHeaders(e);
       return (
         n !== "GET" &&
           r.push({ key: "Content-Type", value: "application/json" }),
@@ -601,7 +620,7 @@ __d(
       );
     }
     function C(e, t, n) {
-      var r = b(e);
+      var r = o("WAWebHatchNoiseVmHeaders").authorizationHeaders(e);
       return (
         n.body != null &&
           r.push({ key: "Content-Type", value: "application/json" }),
@@ -610,10 +629,7 @@ __d(
         r
       );
     }
-    function b(e) {
-      return e == null ? [] : [{ key: "Authorization", value: "Bearer " + e }];
-    }
-    function v(e, t) {
+    function b(e, t) {
       return (
         n("cr:23103") == null || n("cr:23103").finishRequest(e, t),
         Promise.resolve(t)

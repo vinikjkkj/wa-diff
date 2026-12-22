@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBotInteractionQPLEvents",
     "WAWebFrontendMsgGetters",
+    "WAWebHatchInteractionQPLEvents",
     "WAWebMediaUploadEvents",
     "WAWebMessageEditEvents",
     "WAWebMsgCollection",
@@ -76,11 +77,16 @@ __d(
       );
     }
     function p(e) {
-      h(function () {
+      (h(function () {
         return o("WAWebBotInteractionQPLEvents").maybeStartBotInteractionQpl(
           e.unsafe(),
         );
-      });
+      }),
+        h(function () {
+          return o("WAWebHatchInteractionQPLEvents").markHatchInteractionSend(
+            e.unsafe(),
+          );
+        }));
     }
     function _(e) {
       h(function () {
@@ -91,20 +97,30 @@ __d(
     }
     function f(e, t) {
       var n = t.isAccepted;
-      h(function () {
+      (h(function () {
         return o("WAWebBotInteractionQPLEvents").markBotInteractionRequestAck(
           e.unsafe(),
           { isAccepted: n },
         );
-      });
+      }),
+        h(function () {
+          return o(
+            "WAWebHatchInteractionQPLEvents",
+          ).markHatchInteractionSendAck(e.unsafe(), { isAccepted: n });
+        }));
     }
     function g(e, t) {
-      h(function () {
+      (h(function () {
         return o("WAWebBotInteractionQPLEvents").failBotInteractionRequest(
           e.unsafe(),
           t,
         );
-      });
+      }),
+        h(function () {
+          return o("WAWebHatchInteractionQPLEvents").failHatchInteractionSend(
+            e.unsafe(),
+          );
+        }));
     }
     function h(t) {
       try {
@@ -122,21 +138,28 @@ __d(
       }
     }
     function y(e) {
-      h(function () {
-        if (!(e.recvFresh !== !0 || e.botResponseTargetId == null)) {
-          var t = e.clientReceivedTsMillis;
-          v(e)
-            ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
-                e.unsafe(),
-                { clientReceivedTsMillis: t },
-              )
-            : o(
-                "WAWebBotInteractionQPLEvents",
-              ).recordUnrenderedBotInteractionResponse(e.unsafe(), {
-                clientReceivedTsMillis: t,
-              });
-        }
-      });
+      (h(function () {
+        e.recvFresh === !0 &&
+          o("WAWebHatchInteractionQPLEvents").recordHatchInteractionReply(
+            e.unsafe(),
+            { clientReceivedTsMillis: e.clientReceivedTsMillis },
+          );
+      }),
+        h(function () {
+          if (!(e.recvFresh !== !0 || e.botResponseTargetId == null)) {
+            var t = e.clientReceivedTsMillis;
+            v(e)
+              ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
+                  e.unsafe(),
+                  { clientReceivedTsMillis: t },
+                )
+              : o(
+                  "WAWebBotInteractionQPLEvents",
+                ).recordUnrenderedBotInteractionResponse(e.unsafe(), {
+                  clientReceivedTsMillis: t,
+                });
+          }
+        }));
     }
     function C(e) {
       var t = e.messageEdit,
@@ -144,26 +167,40 @@ __d(
         r = t.editedMsgData,
         a = t.parentMsg,
         i = e.msg;
-      h(function () {
-        i != null && v(i)
-          ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
-              i.unsafe(),
-              { clientReceivedTsMillis: n },
-            )
-          : o(
-              "WAWebBotInteractionQPLEvents",
-            ).recordUnrenderedBotInteractionResponse(a, {
-              clientReceivedTsMillis: n,
-              content: r,
-            });
-      });
+      (h(function () {
+        var e, t;
+        return o("WAWebHatchInteractionQPLEvents").recordHatchInteractionReply(
+          (e = i == null ? void 0 : i.unsafe()) != null ? e : a,
+          {
+            botEditType: (t = r.botEditType) != null ? t : null,
+            clientReceivedTsMillis: n,
+          },
+        );
+      }),
+        h(function () {
+          i != null && v(i)
+            ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
+                i.unsafe(),
+                { clientReceivedTsMillis: n },
+              )
+            : o(
+                "WAWebBotInteractionQPLEvents",
+              ).recordUnrenderedBotInteractionResponse(a, {
+                clientReceivedTsMillis: n,
+                content: r,
+              });
+        }));
     }
     function b() {
       document.visibilityState === "hidden" &&
-        h(
+        (h(
           o("WAWebBotInteractionQPLEvents")
             .cancelOpenBotInteractionsForHiddenPage,
-        );
+        ),
+        h(
+          o("WAWebHatchInteractionQPLEvents")
+            .cancelHatchInteractionsForHiddenPage,
+        ));
     }
     function v(e) {
       var t;

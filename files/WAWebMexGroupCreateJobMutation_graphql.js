@@ -4,21 +4,16 @@ __d(
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
-      var e = {
-          defaultValue: null,
-          kind: "LocalArgument",
-          name: "include_username",
-        },
-        t = { defaultValue: null, kind: "LocalArgument", name: "input" },
-        n = [{ kind: "Variable", name: "input", variableName: "input" }],
-        r = {
+      var e = [{ defaultValue: null, kind: "LocalArgument", name: "input" }],
+        t = [{ kind: "Variable", name: "input", variableName: "input" }],
+        n = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "error_code",
           storageKey: null,
         },
-        o = {
+        r = {
           alias: null,
           args: null,
           concreteType: "XWA2GroupCreateOrAddRateLimitedError",
@@ -26,7 +21,7 @@ __d(
           name: "rate_limited",
           plural: !1,
           selections: [
-            r,
+            n,
             {
               alias: null,
               args: null,
@@ -51,21 +46,21 @@ __d(
           ],
           storageKey: null,
         },
-        a = {
+        o = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "jid",
           storageKey: null,
         },
-        i = {
+        a = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "creation_time",
           storageKey: null,
         },
-        l = {
+        i = {
           alias: null,
           args: null,
           concreteType: "XWA2GroupSubject",
@@ -83,35 +78,35 @@ __d(
           ],
           storageKey: null,
         },
-        s = {
+        l = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "__typename",
           storageKey: null,
         },
-        u = {
+        s = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "role",
           storageKey: null,
         },
-        c = {
+        u = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "join_time",
           storageKey: null,
         },
-        d = {
+        c = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "pn",
           storageKey: null,
         },
-        m = {
+        d = {
           kind: "InlineFragment",
           selections: [
             {
@@ -125,7 +120,7 @@ __d(
           type: "XWA2Username",
           abstractKey: null,
         },
-        p = {
+        m = {
           kind: "InlineFragment",
           selections: [
             {
@@ -139,7 +134,7 @@ __d(
           type: "XWA2Bot",
           abstractKey: null,
         },
-        _ = {
+        p = {
           alias: null,
           args: null,
           concreteType: null,
@@ -150,34 +145,27 @@ __d(
             {
               kind: "InlineFragment",
               selections: [
-                a,
-                d,
+                o,
+                c,
                 {
-                  condition: "include_username",
-                  kind: "Condition",
-                  passingValue: !0,
-                  selections: [
-                    {
-                      alias: null,
-                      args: null,
-                      concreteType: null,
-                      kind: "LinkedField",
-                      name: "username_info",
-                      plural: !1,
-                      selections: [m],
-                      storageKey: null,
-                    },
-                  ],
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "username_info",
+                  plural: !1,
+                  selections: [d],
+                  storageKey: null,
                 },
               ],
               type: "XWA2User",
               abstractKey: null,
             },
-            p,
+            m,
           ],
           storageKey: null,
         },
-        f = {
+        _ = {
           alias: null,
           args: null,
           concreteType: "XWA2AddParticipantCodeRequestInfo",
@@ -209,14 +197,14 @@ __d(
           ],
           storageKey: null,
         },
-        g = {
+        f = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        h = {
+        g = {
           alias: null,
           args: null,
           concreteType: null,
@@ -224,54 +212,47 @@ __d(
           name: "participant",
           plural: !1,
           selections: [
-            s,
+            l,
             {
               kind: "InlineFragment",
               selections: [
-                a,
-                d,
+                o,
+                c,
                 {
-                  condition: "include_username",
-                  kind: "Condition",
-                  passingValue: !0,
-                  selections: [
-                    {
-                      alias: null,
-                      args: null,
-                      concreteType: null,
-                      kind: "LinkedField",
-                      name: "username_info",
-                      plural: !1,
-                      selections: [s, m],
-                      storageKey: null,
-                    },
-                  ],
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "username_info",
+                  plural: !1,
+                  selections: [l, d],
+                  storageKey: null,
                 },
-                g,
+                f,
               ],
               type: "XWA2User",
               abstractKey: null,
             },
-            p,
+            m,
           ],
           storageKey: null,
         };
       return {
         fragment: {
-          argumentDefinitions: [e, t],
+          argumentDefinitions: e,
           kind: "Fragment",
           metadata: null,
           name: "WAWebMexGroupCreateJobMutation",
           selections: [
             {
               alias: null,
-              args: n,
+              args: t,
               concreteType: "XWA2GroupCreateResponse",
               kind: "LinkedField",
               name: "xwa2_group_create",
               plural: !1,
               selections: [
-                o,
+                r,
                 {
                   alias: null,
                   args: null,
@@ -280,8 +261,8 @@ __d(
                   name: "group",
                   plural: !1,
                   selections: [
+                    o,
                     a,
-                    i,
                     {
                       alias: null,
                       args: null,
@@ -289,10 +270,10 @@ __d(
                       kind: "LinkedField",
                       name: "creator",
                       plural: !1,
-                      selections: [a],
+                      selections: [o],
                       storageKey: null,
                     },
-                    l,
+                    i,
                   ],
                   storageKey: null,
                 },
@@ -304,16 +285,16 @@ __d(
                   name: "participant_responses",
                   plural: !0,
                   selections: [
-                    s,
+                    l,
                     {
                       kind: "InlineFragment",
-                      selections: [u, c, _],
+                      selections: [s, u, p],
                       type: "XWA2ParticipantSuccess",
                       abstractKey: null,
                     },
                     {
                       kind: "InlineFragment",
-                      selections: [r, f, _],
+                      selections: [n, _, p],
                       type: "XWA2ParticipantError",
                       abstractKey: null,
                     },
@@ -329,19 +310,19 @@ __d(
         },
         kind: "Request",
         operation: {
-          argumentDefinitions: [t, e],
+          argumentDefinitions: e,
           kind: "Operation",
           name: "WAWebMexGroupCreateJobMutation",
           selections: [
             {
               alias: null,
-              args: n,
+              args: t,
               concreteType: "XWA2GroupCreateResponse",
               kind: "LinkedField",
               name: "xwa2_group_create",
               plural: !1,
               selections: [
-                o,
+                r,
                 {
                   alias: null,
                   args: null,
@@ -350,9 +331,9 @@ __d(
                   name: "group",
                   plural: !1,
                   selections: [
-                    s,
+                    l,
+                    o,
                     a,
-                    i,
                     {
                       alias: null,
                       args: null,
@@ -360,11 +341,11 @@ __d(
                       kind: "LinkedField",
                       name: "creator",
                       plural: !1,
-                      selections: [a, g],
+                      selections: [o, f],
                       storageKey: null,
                     },
-                    l,
-                    g,
+                    i,
+                    f,
                   ],
                   storageKey: null,
                 },
@@ -376,16 +357,16 @@ __d(
                   name: "participant_responses",
                   plural: !0,
                   selections: [
-                    s,
+                    l,
                     {
                       kind: "InlineFragment",
-                      selections: [u, c, h],
+                      selections: [s, u, g],
                       type: "XWA2ParticipantSuccess",
                       abstractKey: null,
                     },
                     {
                       kind: "InlineFragment",
-                      selections: [r, f, h],
+                      selections: [n, _, g],
                       type: "XWA2ParticipantError",
                       abstractKey: null,
                     },
@@ -398,7 +379,7 @@ __d(
           ],
         },
         params: {
-          id: "29652146351081768",
+          id: "29046093075066249",
           metadata: {},
           name: "WAWebMexGroupCreateJobMutation",
           operationKind: "mutation",

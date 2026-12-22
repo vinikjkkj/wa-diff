@@ -83,17 +83,18 @@ __d(
         o = e.errorFallback,
         a = e.fallback,
         i = e.isForwardedCopy,
-        l = e.msgKey,
-        s = e.onContentCommit,
-        c = e.unrenderableFallback,
-        d = _(
+        l = e.isGroupMuseMemberCard,
+        s = e.msgKey,
+        c = e.onContentCommit,
+        d = e.unrenderableFallback,
+        m = _(
           function () {
-            return { fallback: a, msgId: l.toString() };
+            return { fallback: a, msgId: s.toString() };
           },
-          [a, l],
+          [a, s],
         );
       return u.jsx(g.Provider, {
-        value: d,
+        value: m,
         children: u.jsx(v, {
           contentRef: t,
           displayAuthor: n,
@@ -101,9 +102,10 @@ __d(
           errorFallback: o,
           fallback: a,
           isForwardedCopy: i,
-          msgKey: l,
-          onContentCommit: s,
-          unrenderableFallback: c,
+          isGroupMuseMemberCard: l,
+          msgKey: s,
+          onContentCommit: c,
+          unrenderableFallback: d,
         }),
       });
     }

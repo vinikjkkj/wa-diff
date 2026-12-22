@@ -1,8 +1,8 @@
 __d(
   "WAWebGroupMembersAddedBy",
   [
-    "WAWebApiContact",
     "WAWebCommonMsgSubtypeTypes",
+    "WAWebGroupMembersAlternateId",
     "WAWebMsgType",
     "WAWebWid",
     "WAWebWidFactory",
@@ -52,10 +52,10 @@ __d(
     }
     function c(e, t) {
       var n = e.get(t),
-        r = f(t),
-        o = r == null ? null : e.get(r),
-        a = n == null || (o != null && o.t > n.t) ? o : n;
-      return a == null || a.type === "left" ? null : a;
+        r = o("WAWebGroupMembersAlternateId").getGroupMemberAlternateId(t),
+        a = r == null ? null : e.get(r),
+        i = n == null || (a != null && a.t > n.t) ? a : n;
+      return i == null || i.type === "left" ? null : i;
     }
     function d(e, t, n, r) {
       return e === "author" && t != null && t.isUser() && !_(t, n)
@@ -86,14 +86,13 @@ __d(
     }
     function _(e, t) {
       var n;
-      return e.equals(t) || ((n = f(t)) == null ? void 0 : n.equals(e)) === !0;
-    }
-    function f(e) {
-      return e.isUser()
-        ? o("WAWebApiContact").getAlternateUserWid(
-            o("WAWebWidFactory").asUserWidOrThrow(e),
-          )
-        : null;
+      return (
+        e.equals(t) ||
+        ((n = o("WAWebGroupMembersAlternateId").getGroupMemberAlternateId(t)) ==
+        null
+          ? void 0
+          : n.equals(e)) === !0
+      );
     }
     ((l.readGroupMembersAddedBy = u), (l.getGroupMemberAddedBy = c));
   },

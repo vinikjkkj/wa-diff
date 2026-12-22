@@ -152,22 +152,20 @@ __d(
           n.mediaData.mediaBlob.retain());
       var g = a.stickerSendOrigin,
         C = babelHelpers.objectWithoutPropertiesLoose(a, e),
-        v = await o("WAWebMediaStickers")
+        v =
+          (l = _ == null ? void 0 : _.stickerAudio) != null
+            ? l
+            : o("WAWebSoundStickerUtils").getSendableStickerAudio(d, t.id),
+        S = await o("WAWebMediaStickers")
           .prepSticker(n)
           .sendToChat({
             chat: t,
             options: babelHelpers.extends({}, C, {
-              stickerAudio:
-                (l = _ == null ? void 0 : _.stickerAudio) != null
-                  ? l
-                  : o("WAWebSoundStickerUtils").getSendableStickerAudio(
-                      d,
-                      t.id,
-                    ),
+              stickerAudio: v,
               stickerAudioMediaHandle: _ == null ? void 0 : _.mediaHandle,
             }),
           }),
-        S = {
+        R = {
           stickerSendOrigin: g,
           stickerIsAi: !!n.mediaData.isAiSticker,
           stickerIsAnimated: !!n.mediaData.isAnimated,
@@ -177,12 +175,13 @@ __d(
           stickerIsPremium:
             ((u = n.mediaData) == null ? void 0 : u.stickerPremiumStatus) ===
             o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM,
+          stickerHasSound: v != null,
         },
-        R = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(S),
-        L = o("WAWebWebpMetadata").getStickerMakerSourceType(
+        L = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(R),
+        E = o("WAWebWebpMetadata").getStickerMakerSourceType(
           n.mediaData.stickerMakerSourceType,
         );
-      return (L != null && (R.stickerMakerSourceType = L), R.commit(), v);
+      return (E != null && (L.stickerMakerSourceType = E), L.commit(), S);
     }
     async function h(e, t) {
       if (

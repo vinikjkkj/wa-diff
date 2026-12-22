@@ -89,6 +89,7 @@ __d(
         GroupHistoryToggle: "group_history_toggle",
         BBProPendingCustomerBaseAction: "bb_pro_pending_customer_base_action",
         ChannelsFolderChatPreference: "channels_folder_chat_preference",
+        BusinessFolderActivation: "business_folder_activation",
       }),
       C = e({
         Regular: "regular",

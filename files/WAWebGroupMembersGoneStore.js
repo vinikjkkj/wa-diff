@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBackendRuntime",
     "WAWebGetMaybeChatById",
+    "WAWebGroupMembersAlternateId",
     "WAWebGroupQueryJob",
     "WAWebGroupQueryService",
     "getErrorSafe",
@@ -26,23 +27,20 @@ __d(
           .map(function (e) {
             var t = e.code,
               n = e.userWid;
-            return s.has(t) ? n : null;
+            return s.has(t) ? y(o, n) : null;
           })
-          .filter(Boolean)
-          .filter(function (e) {
-            return o.get(e) != null;
-          });
+          .filter(Boolean);
         if (a.length !== 0) {
-          var i = (r = m.get(o)) != null ? r : y(e.id, o);
+          var i = (r = m.get(o)) != null ? r : C(e.id, o);
           _++;
           var l = _;
           (a.forEach(function (e) {
             i.batchOf.set(e, l);
           }),
             (i.members = new Set(i.batchOf.keys())),
-            L(),
+            E(),
             self.setTimeout(function () {
-              return b(o, a, l);
+              return v(o, a, l);
             }, u));
         }
       }
@@ -60,28 +58,35 @@ __d(
       );
     }
     function y(e, t) {
+      var n,
+        r = e.get(t);
+      if (r != null) return r.id;
+      var a = o("WAWebGroupMembersAlternateId").getGroupMemberAlternateId(t);
+      return a != null ? ((n = e.get(a)) == null ? void 0 : n.id) : null;
+    }
+    function C(e, t) {
       var n = {
         batchOf: new Map(),
         chatId: e,
         members: d,
         onParticipantsChange: function () {
-          return C(t);
+          return b(t);
         },
         query: null,
       };
       return (t.on(c, n.onParticipantsChange), m.set(t, n), n);
     }
-    function C(e) {
+    function b(e) {
       var t = m.get(e);
       t != null &&
-        S(
+        R(
           e,
           Array.from(t.batchOf.keys()).filter(function (t) {
             return e.get(t) == null;
           }),
         );
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       var r,
         a = m.get(e);
       if (a != null) {
@@ -91,7 +96,7 @@ __d(
             ? void 0
             : r.participants) !== e
         ) {
-          R(e);
+          L(e);
           return;
         }
         var i = t.filter(function (e) {
@@ -99,14 +104,14 @@ __d(
         });
         if (i.length !== 0) {
           var l =
-            a.query != null && a.query.lastBatchBefore >= n ? a.query : v(a);
+            a.query != null && a.query.lastBatchBefore >= n ? a.query : S(a);
           l.done.finally(function () {
-            return S(e, i, n);
+            return R(e, i, n);
           });
         }
       }
     }
-    function v(t) {
+    function S(t) {
       var n = (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
@@ -132,7 +137,7 @@ __d(
         a
       );
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       var r = m.get(e);
       if (r != null) {
         var o = t.filter(function (e) {
@@ -146,18 +151,18 @@ __d(
             (r.members = new Set(r.batchOf.keys())),
             r.batchOf.size === 0)
           ) {
-            R(e);
+            L(e);
             return;
           }
-          L();
+          E();
         }
       }
     }
-    function R(e) {
+    function L(e) {
       var t = m.get(e);
-      t != null && (e.off(c, t.onParticipantsChange), m.delete(e), L());
+      t != null && (e.off(c, t.onParticipantsChange), m.delete(e), E());
     }
-    function L() {
+    function E() {
       p.forEach(function (e) {
         return e();
       });

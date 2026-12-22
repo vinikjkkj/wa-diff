@@ -25,9 +25,9 @@ __d(
         "WAWebHatchPeerInviteLinkIntercept",
       );
     function f(t, n) {
-      var a;
+      var a, i, l;
       try {
-        a = h(t);
+        l = h(t);
       } catch (t) {
         return (
           o("WALogger")
@@ -42,8 +42,8 @@ __d(
           !1
         );
       }
-      if (a === "not_invite_host") return !1;
-      if (a !== "claim")
+      if (l === "not_invite_host") return !1;
+      if (l !== "claim")
         return (
           o("WALogger").LOG(
             u ||
@@ -51,7 +51,7 @@ __d(
                 "[hatch-peer-invite] link not claimed: ",
                 "",
               ])),
-            a,
+            l,
           ),
           !1
         );
@@ -61,15 +61,22 @@ __d(
             "[hatch-peer-invite] link claimed",
           ])),
       );
-      var i = y(n)
-        ? o(
-            "WAWebHatchConnectionsAiSession",
-          ).readHatchConnectionsTapAiSessionId()
-        : null;
+      var s = y(n)
+          ? o(
+              "WAWebHatchConnectionsAiSession",
+            ).readHatchConnectionsTapAiSessionId()
+          : null,
+        p =
+          (a =
+            (i = o("WAWebChatCollection").ChatCollection.getActive()) == null
+              ? void 0
+              : i.id) != null
+            ? a
+            : null;
       return (
         _.load().then(
           function (e) {
-            e.openHatchPeerInviteInMuse(t, i).catch(function (e) {
+            e.openHatchPeerInviteInMuse(t, s, p).catch(function (e) {
               o("WALogger")
                 .ERROR(
                   d ||

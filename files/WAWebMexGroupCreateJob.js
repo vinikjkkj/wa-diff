@@ -42,9 +42,6 @@ __d(
         i,
         l = await o("WAWebMexClient").fetchQueryWithoutRetry(p, {
           input: g(e, t),
-          include_username: o(
-            "WAWebUsernameGatingUtils",
-          ).usernameDisplayedEnabled(),
         }),
         s = l.xwa2_group_create,
         u = s == null ? void 0 : s.group;
@@ -225,7 +222,11 @@ __d(
         ? null
         : {
             phoneNumber: a != null ? o("WAWebWidFactory").createWid(a) : null,
-            username: (t = i == null ? void 0 : i.username) != null ? t : null,
+            username:
+              o("WAWebUsernameGatingUtils").usernameDisplayedEnabled() &&
+              (t = i == null ? void 0 : i.username) != null
+                ? t
+                : null,
             wid: o("WAWebWidFactory").createWid(l),
           };
     }

@@ -45,6 +45,7 @@ __d(
                 o("WAWebWamEnumSearchUjChatRanking").SEARCH_UJ_CHAT_RANKING,
               ],
               searchUjChatsCount: [3, e.TYPES.INTEGER],
+              searchUjChatsRowCount: [47, e.TYPES.INTEGER],
               searchUjContactsCount: [4, e.TYPES.INTEGER],
               searchUjCriteriaType: [
                 5,
@@ -73,6 +74,7 @@ __d(
               searchUjPeopleRankChanged: [42, e.TYPES.BOOLEAN],
               searchUjPeopleRankingEligible: [43, e.TYPES.BOOLEAN],
               searchUjPeopleRankingStrategy: [44, e.TYPES.INTEGER],
+              searchUjPeopleRowCount: [48, e.TYPES.INTEGER],
               searchUjPeopleSeeAllClicked: [45, e.TYPES.BOOLEAN],
               searchUjPeopleSelectedRank: [46, e.TYPES.INTEGER],
               searchUjPushnamesCount: [34, e.TYPES.INTEGER],
@@ -80,6 +82,9 @@ __d(
               searchUjRecentSearchesIndividualCount: [30, e.TYPES.INTEGER],
               searchUjResultCount: [13, e.TYPES.INTEGER],
               searchUjSelectedItemRank: [14, e.TYPES.INTEGER],
+              searchUjSelectedSection: [49, e.TYPES.INTEGER],
+              searchUjSelectedSectionRank: [50, e.TYPES.INTEGER],
+              searchUjTopResultsRowCount: [51, e.TYPES.INTEGER],
               searchUniqueSessionId: [27, e.TYPES.STRING],
               searchUseCase: [
                 15,

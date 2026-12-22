@@ -27,6 +27,7 @@ __d(
     "WAWebBootstrapOrgsWhenEnabled",
     "WAWebBootstrapPremiumMessages",
     "WAWebBuildConstants",
+    "WAWebBusinessFolderKillSwitchListener",
     "WAWebCallsOnlyGating",
     "WAWebCartDbLidMigration",
     "WAWebClientPayloadLoginShared",
@@ -549,6 +550,9 @@ __d(
         o(
           "WAWebAfterReadSendingRollbackListener",
         ).registerAfterReadSendingRollbackListener(),
+        o(
+          "WAWebBusinessFolderKillSwitchListener",
+        ).registerBusinessFolderKillSwitchListener(),
         await o(
           "WAWebLid1x1MigrationManager",
         ).ThreadMigrationManager.executeMigrationIfNeeded(),

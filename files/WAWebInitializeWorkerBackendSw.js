@@ -35,18 +35,19 @@ __d(
       h,
       y,
       C,
-      b = 9,
-      v = new Set([
+      b,
+      v = 9,
+      S = new Set([
         "offline_push_limit",
         "sw_version_behind",
         "main_app_version_missing",
       ]);
-    async function S() {
+    async function R() {
       await o("WAWebWorkerStorage").initialize({
         clearPushOfflineResumeTreatment: !0,
       });
     }
-    async function R() {
+    async function L() {
       try {
         return (
           await o("WAWebDbRolloutUtil").loadSchemaVersions(),
@@ -59,7 +60,8 @@ __d(
           ]),
           !0
         );
-      } catch (t) {
+      } catch (n) {
+        var t = r("getErrorSafe")(n);
         return (
           o("WALogger")
             .ERROR(
@@ -68,35 +70,47 @@ __d(
                   "[push-notification] db init failed",
                 ])),
             )
-            .catching(r("getErrorSafe")(t))
+            .catching(t)
             .sendLogs("push-notification-db-init-error"),
-          await L(),
+          await E(t),
           !1
         );
       }
     }
-    async function L() {
+    async function E(e) {
+      if (
+        e.name === "VersionError" &&
+        o("WAWebDbRolloutUtil").isServiceWorkerLocalVersionCapEnabled()
+      ) {
+        o("WALogger").LOG(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[push-notification] keep push subscription after a db version change",
+            ])),
+        );
+        return;
+      }
       try {
-        var e = r("justknobx")._("1050");
-        if (e === !1) {
-          var t, n;
+        var t = r("justknobx")._("1050");
+        if (t === !1) {
+          var n, a;
           o("WALogger").LOG(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] unsubscribe push mgr (db fail)",
               ])),
           );
-          var a = await ((t = await ((n = self.registration) == null ||
-          (n = n.pushManager) == null ||
-          n.getSubscription == null
+          var i = await ((n = await ((a = self.registration) == null ||
+          (a = a.pushManager) == null ||
+          a.getSubscription == null
             ? void 0
-            : n.getSubscription())) == null || t.unsubscribe == null
+            : a.getSubscription())) == null || n.unsubscribe == null
             ? void 0
-            : t.unsubscribe());
-          a === !0
+            : n.unsubscribe());
+          i === !0
             ? (o("WALogger").LOG(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
                     "[push-notification] unsubscribed from push mgr +",
                   ])),
               ),
@@ -104,8 +118,8 @@ __d(
                 "db_init_failed",
               ))
             : o("WALogger").LOG(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
                     "[push-notification] Failed to unsubscribe from push manager",
                   ])),
               );
@@ -113,31 +127,31 @@ __d(
       } catch (e) {
         o("WALogger")
           .ERROR(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] Failed to unsubscribe from push manager",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    async function E(e, t, n) {
+    async function k(e, t, n) {
       var a = n === void 0 ? {} : n,
         i = a.keepPushSubscriptionOnSkip,
         l = i === void 0 ? !1 : i;
       try {
         var s = await Promise.all([
+            x(),
             D(),
-            T(),
             o("WAWebUserPrefsGeneral").getOfflinePushDisabled(),
           ]),
           u = s[0],
           c = s[1],
           d = s[2];
         if ((e == null ? void 0 : e.aborted) === !0) return;
-        var _ = I(u, c, d);
-        if (_ != null) {
-          await k(_, l, d);
+        var m = T(u, c, d);
+        if (m != null) {
+          await I(m, l, d);
           return;
         }
         if (
@@ -154,8 +168,8 @@ __d(
           o("WAWebWorkerResumeManager").OfflineWorkerResumeInterruptedError
         ) {
           o("WALogger").LOG(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] backend interrupted",
               ])),
           );
@@ -163,8 +177,8 @@ __d(
         }
         o("WALogger")
           .ERROR(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] backend start failed",
               ])),
           )
@@ -172,11 +186,11 @@ __d(
           .sendLogs("push-notification-init-error");
       }
     }
-    async function k(e, t, n) {
-      if (t && n !== !0 && v.has(e)) {
+    async function I(e, t, n) {
+      if (t && n !== !0 && S.has(e)) {
         o("WALogger").LOG(
-          _ ||
-            (_ = babelHelpers.taggedTemplateLiteralLoose([
+          f ||
+            (f = babelHelpers.taggedTemplateLiteralLoose([
               "[push-notification] skip backend, keep push subscription: ",
               "",
             ])),
@@ -184,7 +198,7 @@ __d(
         );
         return;
       }
-      var r = x(e);
+      var r = $(e);
       try {
         await o(
           "WAWebNotificationWorkerBackend",
@@ -193,7 +207,7 @@ __d(
         await r;
       }
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       return e != null
         ? e
         : n === !0
@@ -202,7 +216,7 @@ __d(
             ? "offline_push_limit"
             : null;
     }
-    async function T() {
+    async function D() {
       var e,
         t =
           (e = await o("WAWebUserPrefsGeneral").getOfflinePushCount()) != null
@@ -214,17 +228,17 @@ __d(
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
+                g ||
+                  (g = babelHelpers.taggedTemplateLiteralLoose([
                     "[push-notification] failed to update offline push count",
                   ])),
               )
               .catching(r("getErrorSafe")(e));
           }),
-        t > b
+        t > v
           ? (o("WALogger").LOG(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
                   "[push-notification] offline push limit exceeded",
                 ])),
             ),
@@ -232,7 +246,7 @@ __d(
           : !1
       );
     }
-    async function D() {
+    async function x() {
       var e = await o("WAWebUserPrefsGeneral").getAppVersionBase();
       if (e == null) return "main_app_version_missing";
       var t = new (o("WAWebUpdaterVersion").Version)(e),
@@ -242,8 +256,8 @@ __d(
       return n.lt(t)
         ? (o("WALogger")
             .ERROR(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "Service worker (",
                   ") version is less than main app (",
                   ") version",
@@ -255,7 +269,7 @@ __d(
           "sw_version_behind")
         : null;
     }
-    async function x(e) {
+    async function $(e) {
       try {
         var t;
         (o("WAWebABPropsCache").initializeABPropsCache(),
@@ -268,8 +282,8 @@ __d(
         if (n) {
           var a = await (n.unsubscribe == null ? void 0 : n.unsubscribe());
           (o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "Push subscription unsubscribed ",
                 ".",
               ])),
@@ -284,8 +298,8 @@ __d(
         var i = r("getErrorSafe")(e);
         o("WALogger")
           .ERROR(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
                 "unsubscribe-push-subscription-failure",
               ])),
           )
@@ -295,9 +309,9 @@ __d(
     }
     ((l.hasPushOfflineResumeTreatment =
       o("WAWebWorkerStorage").hasPushOfflineResumeTreatment),
-      (l.clearWorkerPushOfflineResumeTreatment = S),
-      (l.initializeDb = R),
-      (l.handlePushNotification = E));
+      (l.clearWorkerPushOfflineResumeTreatment = R),
+      (l.initializeDb = L),
+      (l.handlePushNotification = k));
   },
   98,
 );

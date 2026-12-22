@@ -158,7 +158,9 @@ __d(
     }
     ((l.decodeHatchConnectorsList = e),
       (l.decodeHatchConnectorsPage = s),
-      (l.decodeHatchConnectorRows = u));
+      (l.decodeHatchConnectorRows = u),
+      (l.readHatchConnectorManagementKind = m),
+      (l.decodeHatchConnectConsent = p));
   },
   98,
 );

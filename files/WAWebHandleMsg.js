@@ -190,8 +190,11 @@ __d(
             if (v != null) return (C(T.offline), f(t, v, S));
           }
           var R = o(
-            "WAWebCoexV2UsernameInfoUpdate",
-          ).maybeGetCoexV2UsernameInfoUpdatePlan(T, D);
+              "WAWebCoexV2UsernameInfoUpdate",
+            ).maybeGetCoexV2UsernameInfoUpdatePlan(T, D),
+            P = o(
+              "WAWebLearnUsernamesFromIncomingMsg",
+            ).getPeerRecipientsWithoutPhoneNumber(T, R);
           (await h(),
             i ||
               (await o("WAWebProcessMsgInfoForLid").maybeProcessMsgInfoForLid({
@@ -203,22 +206,22 @@ __d(
                 T,
                 D.isWorkSender,
               )));
-          var P = i
+          var w = i
             ? []
             : o(
                 "WAWebLearnUsernamesFromIncomingMsg",
-              ).collectUsernameInfoUpdatesFromIncomingMsg(T, R);
-          P.length > 0 &&
+              ).collectUsernameInfoUpdatesFromIncomingMsg(T, R, P);
+          w.length > 0 &&
             (await o(
               "WAWebLearnUsernamesFromIncomingMsg",
-            ).storeUsernamesLearnedFromIncomingMsg(P));
-          var w = o("WAWebMsgProcessingApiUtils").messageInfoToKey(T);
+            ).storeUsernamesLearnedFromIncomingMsg(w));
+          var A = o("WAWebMsgProcessingApiUtils").messageInfoToKey(T);
           if (
             (k != null &&
               k.length > 0 &&
               (await o(
                 "WAWebGroupHistoryReportingTokenDBUtils",
-              ).storeGroupHistoryReportingTokenInfos(w.toString(), k, !1),
+              ).storeGroupHistoryReportingTokenInfos(A.toString(), k, !1),
               o("WALogger")
                 .LOG(
                   s ||
@@ -228,13 +231,13 @@ __d(
                       "",
                     ])),
                   k.length,
-                  w.toString(),
+                  A.toString(),
                 )
                 .tags("messaging", "wa-ice", "group-history")),
             D.isUnavailable)
           ) {
             (o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
-              msgKey: w,
+              msgKey: A,
               stanzaId: T.externalId,
               msgTs: T.ts,
               incomingMsgReportingTokenInfo: L.reportingTokenInfo,
@@ -249,20 +252,20 @@ __d(
                   T.externalId,
                 )
                 .tags("messaging"));
-            var A = o(
+            var F = o(
                 "WAWebUnavailableFanoutPlaceholderType",
               ).getUnavailableFanoutPlaceholderType({
                 msgBotInfo: I,
                 msgMeta: D,
               }),
-              F = await p.load(),
-              O = F.processPlaceholderMsg;
+              O = await p.load(),
+              B = O.processPlaceholderMsg;
             return (
-              await O({
+              await B({
                 type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
                 msgMeta: D,
                 msgInfo: T,
-                placeholderType: A,
+                placeholderType: F,
               }),
               o("WAWebMessageReceiveFlow")
                 .trackMessageReceiveReceipt(
@@ -296,10 +299,10 @@ __d(
                   isStatusStanza: S,
                 })) === !0
           ) {
-            var B = await p.load(),
-              W = B.processPlaceholderMsg;
+            var W = await p.load(),
+              q = W.processPlaceholderMsg;
             return (
-              await W({
+              await q({
                 type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
                 msgMeta: D,
                 msgInfo: T,
@@ -325,28 +328,28 @@ __d(
               null
             );
           }
-          var q = o("WAWebMsgProcessingApiUtils").getFrom(T),
-            U = o(
+          var U = o("WAWebMsgProcessingApiUtils").getFrom(T),
+            V = o(
               "WAWebStatusSessionGatingUtils",
             ).isIncomingStatusSessionContext({
-              from: q,
+              from: U,
               isGroupStatus: D.isGroupStatus,
               metaSessionScope: D.metaSessionScope,
             }),
-            V;
+            H;
           if (
-            (U
-              ? (V = o(
+            (V
+              ? (H = o(
                   "WAWebStatusSessionGatingUtils",
                 ).shouldUseStatusSessionForIncomingMessage(D.metaSessionScope)
                   ? o("WAWebSessionScope").SessionScope.STATUS
                   : void 0)
               : E.some(function (e) {
                   return e.sessionType === "pq";
-                }) && (V = o("WAWebSessionScope").SessionScope.PQ),
-            q.isStatus() || D.isGroupStatus === !0)
+                }) && (H = o("WAWebSessionScope").SessionScope.PQ),
+            U.isStatus() || D.isGroupStatus === !0)
           ) {
-            var H;
+            var G;
             o("WALogger")
               .LOG(
                 m ||
@@ -357,47 +360,47 @@ __d(
                     "",
                   ])),
                 String(D.isGroupStatus === !0),
-                V != null ? V : o("WAWebSessionScope").SessionScope.DEFAULT,
-                (H = D.metaSessionScope) != null ? H : "none",
+                H != null ? H : o("WAWebSessionScope").SessionScope.DEFAULT,
+                (G = D.metaSessionScope) != null ? G : "none",
               )
               .tags("messaging");
           }
-          var G = await p.load(),
-            z = G.processDecryptedMessageProto,
-            j = M ? g(w) : r("WAWebNoop");
-          if (j == null) return null;
-          var K = !1;
+          var z = await p.load(),
+            j = z.processDecryptedMessageProto,
+            K = M ? g(A) : r("WAWebNoop");
+          if (K == null) return null;
+          var Q = !1;
           try {
-            var Q = o("WAWebMessageQueueImpl").getMessageQueueImpl();
-            o("WAWebMessageQueuePath").setMessageQueuePath(T, Q);
-            var X = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
+            var X = o("WAWebMessageQueueImpl").getMessageQueueImpl();
+            o("WAWebMessageQueuePath").setMessageQueuePath(T, X);
+            var Y = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
               L,
-              z,
-              V,
+              j,
+              H,
               {
-                awaitMessageWrites: Q === "one_queue",
+                awaitMessageWrites: X === "one_queue",
                 deferCheckpointUntilMessageStaged: M,
-                msgKey: w,
+                msgKey: A,
               },
             );
             return (
               (M &&
                 o("WAWebGetMessageCache").getMessageCache().isFailClosed()) ||
-                (K = await o("WAWebHandleMsgDecryptResult").handleDecryptResult(
+                (Q = await o("WAWebHandleMsgDecryptResult").handleDecryptResult(
                   {
-                    decryptResult: X,
+                    decryptResult: Y,
                     deferCheckpointUntilMessageStaged: M,
                     input: L,
-                    msgKey: w,
+                    msgKey: A,
                     node: t,
-                    releaseCheckpointHold: j,
+                    releaseCheckpointHold: K,
                     windowsIngressSocketId: x,
                   },
                 )),
               null
             );
           } finally {
-            K || j();
+            Q || K();
           }
         },
       );

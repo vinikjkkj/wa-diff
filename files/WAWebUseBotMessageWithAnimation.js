@@ -4,6 +4,7 @@ __d(
     "WAWebBotInteractionQPLEvents",
     "WAWebBotTypes",
     "WAWebCmd",
+    "WAWebHatchInteractionQPLEvents",
     "WAWebMsgGetters",
     "WAWebRichResponse.flow",
     "isStringNullOrEmpty",
@@ -36,64 +37,70 @@ __d(
         l = i[0],
         s = i[1],
         y = i[2],
-        v = i[3],
-        S = i[4],
-        R = m([]),
-        L = p(0),
-        E = L[0],
-        k = L[1],
-        I =
+        S = i[3],
+        R = i[4],
+        L = m([]),
+        E = p(0),
+        k = E[0],
+        I = E[1],
+        T =
           a &&
           o("WAWebMsgGetters").getIsMetaBotResponse(e.unsafe()) &&
           l === !0,
-        T = s;
-      I && (T = v != null ? s.slice(0, v) : s);
-      var D = p(T),
-        x = D[0],
-        $ = D[1],
-        P = m(0),
-        N = m(null),
+        D = s;
+      T && (D = S != null ? s.slice(0, S) : s);
+      var x = p(D),
+        $ = x[0],
+        P = x[1],
+        N = m(0),
         M = m(null),
-        w = c(function () {
-          M.current = null;
+        w = m(null),
+        A = c(function () {
+          w.current = null;
           var e =
               y === o("WAWebBotTypes").BotMsgEditType.LAST
-                ? R.current.length
-                : E + h,
-            t = R.current.slice(E, e).join(" ");
-          ($(function (e) {
+                ? L.current.length
+                : k + h,
+            t = L.current.slice(k, e).join(" ");
+          (P(function (e) {
             return e.trim() + " " + t.trim();
           }),
-            k(e));
+            I(e));
         }),
-        A = c(function () {
-          M.current = self.setTimeout(function () {
-            w();
+        F = c(function () {
+          w.current = self.setTimeout(function () {
+            A();
           }, _);
         });
       u(
         function () {
-          if (I)
+          if (T)
             return function () {
-              M.current != null &&
-                (self.clearTimeout(M.current), (M.current = null));
+              w.current != null &&
+                (self.clearTimeout(w.current), (w.current = null));
             };
         },
-        [I],
+        [T],
       );
-      var F = m(null),
-        O = S == null ? void 0 : S.parseState;
+      var O = m(null),
+        B = m(null),
+        W = R == null ? void 0 : R.parseState;
       return (
         d(
           function () {
-            I ||
-              b(e, {
+            T ||
+              (b(e, {
                 botEditType: y,
-                recordedRenderPhase: F,
-                richResponseParseState: O,
-              });
+                recordedRenderPhase: O,
+                richResponseParseState: W,
+              }),
+              v(e, {
+                botEditType: y,
+                recordedHatchRender: B,
+                richResponseParseState: W,
+              }));
           },
-          [y, e, O, I],
+          [y, e, W, T],
         ),
         d(
           function () {
@@ -103,35 +110,40 @@ __d(
         ),
         u(
           function () {
-            if (I) {
-              if (v != null && P.current !== v) {
+            if (T) {
+              if (S != null && N.current !== S) {
                 var t;
-                P.current = v;
+                N.current = S;
                 var n = s
-                  .slice((t = N.current) != null ? t : v)
+                  .slice((t = M.current) != null ? t : S)
                   .trim()
                   .split(" ");
-                ((N.current = s.length),
-                  (R.current = R.current.concat(n).filter(function (e) {
+                ((M.current = s.length),
+                  (L.current = L.current.concat(n).filter(function (e) {
                     return !r("isStringNullOrEmpty")(e) && e !== " ";
                   })));
               }
-              if (v != null && E < R.current.length) {
-                if (M.current != null) return;
-                (A(), E % g && o("WAWebCmd").Cmd.scrollChatHeight(f));
+              if (S != null && k < L.current.length) {
+                if (w.current != null) return;
+                (F(), k % g && o("WAWebCmd").Cmd.scrollChatHeight(f));
                 return;
               }
               (b(e, {
                 botEditType: y,
-                recordedRenderPhase: F,
-                richResponseParseState: O,
+                recordedRenderPhase: O,
+                richResponseParseState: W,
               }),
+                v(e, {
+                  botEditType: y,
+                  recordedHatchRender: B,
+                  richResponseParseState: W,
+                }),
                 C(e, { activeBotMsgStreamingInProgress: l, botEditType: y }));
             }
           },
-          [l, E, s, y, v, e, O, I],
+          [l, k, s, y, S, e, W, T],
         ),
-        I ? x : s
+        T ? $ : s
       );
     }
     function C(e, t) {
@@ -156,6 +168,19 @@ __d(
           ),
         (r.current = n),
         o("WAWebBotInteractionQPLEvents").markBotInteractionRenderEnd(
+          e.unsafe(),
+          { responsePhase: n },
+        ));
+    }
+    function v(e, t) {
+      var n = t.botEditType,
+        r = t.recordedHatchRender,
+        a = t.richResponseParseState,
+        i = r.current;
+      a === o("WAWebRichResponse.flow").RichResponseParseState.Unparsed ||
+        (i != null && i.phase === n) ||
+        ((r.current = { phase: n }),
+        o("WAWebHatchInteractionQPLEvents").markHatchInteractionRender(
           e.unsafe(),
           { responsePhase: n },
         ));

@@ -25,25 +25,28 @@ __d(
       d = (function () {
         function t() {
           ((this.loggingEnabled = !1),
-            (this.$5 = !1),
             (this.$6 = !1),
             (this.$7 = !1),
+            (this.$8 = !1),
             (this.loggingEnabled = o("WAWebABProps").getABPropConfigValue(
               "search_user_journey_logging_wam_enabled",
             )));
         }
         var n = t.prototype;
         return (
+          (n.updateSections = function (t) {
+            this.$4 = this.$1 == null ? null : t;
+          }),
           (n.chatChanged = function (t, n) {
             var e;
-            (e = this.$4) == null || e.chatChanged(t, n);
+            (e = this.$5) == null || e.chatChanged(t, n);
           }),
           (n.clearSelection = function () {
             var e;
-            ((e = this.$4) == null || e.clear(), (this.$4 = null));
+            ((e = this.$5) == null || e.clear(), (this.$5 = null));
           }),
           (n.messageSent = function (t, n) {
-            var e = this.$4;
+            var e = this.$5;
             if (!(!this.loggingEnabled || e == null || !e.hasSelection()))
               try {
                 e.sent(t, n);
@@ -58,23 +61,23 @@ __d(
           }),
           (n.searchCtaClicked = function (t) {
             t == null ||
-              this.$7 ||
-              ((this.$7 = !0),
-              this.$8({
+              this.$8 ||
+              ((this.$8 = !0),
+              this.$9({
                 uiSurface: t,
                 action: o("WAWebWamEnumSearchUserJourneyAction")
                   .SEARCH_USER_JOURNEY_ACTION.SEARCH_CTA_CLICKED,
               }));
           }),
           (n.nullStateShow = function (t) {
-            this.$8({
+            this.$9({
               action: o("WAWebWamEnumSearchUserJourneyAction")
                 .SEARCH_USER_JOURNEY_ACTION.NULL_STATE_SHOW,
               aiSuggestionCount: t,
             });
           }),
           (n.nullStateItemClick = function (t, n, r) {
-            this.$8({
+            this.$9({
               action: o("WAWebWamEnumSearchUserJourneyAction")
                 .SEARCH_USER_JOURNEY_ACTION.NULL_STATE_ITEM_CLICK,
               itemType: t,
@@ -83,16 +86,16 @@ __d(
             });
           }),
           (n.recentSearchesClearAllClick = function () {
-            this.$8({
+            this.$9({
               action: o("WAWebWamEnumSearchUserJourneyAction")
                 .SEARCH_USER_JOURNEY_ACTION.RECENT_SEARCHES_CLEAR_ALL_CLICK,
             });
           }),
           (n.searchStart = function (t, n) {
             t == null ||
-              this.$5 ||
-              ((this.$5 = !0),
-              this.$8({
+              this.$6 ||
+              ((this.$6 = !0),
+              this.$9({
                 action: o("WAWebWamEnumSearchUserJourneyAction")
                   .SEARCH_USER_JOURNEY_ACTION.SEARCH_START,
                 criteriaType: n,
@@ -102,20 +105,21 @@ __d(
             this.$3 = this.$1 == null ? null : t;
           }),
           (n.resultPageShow = function (t) {
-            if (!this.$6) {
-              this.$6 = !0;
+            if (!this.$7) {
+              this.$7 = !0;
               var e =
                 t.chatsCount +
                 t.contactsCount +
                 t.messagesCount +
                 t.groupsInCommonCount +
                 t.ftsMessagesCount;
-              this.$8(
+              this.$9(
                 babelHelpers.extends(
                   {
                     action: o("WAWebWamEnumSearchUserJourneyAction")
                       .SEARCH_USER_JOURNEY_ACTION.RESULT_PAGE_SHOW,
                     people: this.$3,
+                    sections: this.$4,
                     resultCount: e,
                   },
                   t,
@@ -152,7 +156,7 @@ __d(
               );
               return;
             }
-            this.$8(
+            this.$9(
               babelHelpers.extends(
                 {
                   action: o("WAWebWamEnumSearchUserJourneyAction")
@@ -165,14 +169,15 @@ __d(
             );
           }),
           (n.dismiss = function (t) {
-            this.$8({
+            this.$9({
               action: o("WAWebWamEnumSearchUserJourneyAction")
                 .SEARCH_USER_JOURNEY_ACTION.DISMISS,
               people: this.$3,
+              sections: this.$4,
               dismissType: t,
             });
           }),
-          (n.$8 = function (t) {
+          (n.$9 = function (t) {
             var e;
             if (this.loggingEnabled) {
               var n = o(
@@ -187,7 +192,7 @@ __d(
                 );
                 return;
               }
-              m(t.action) &&
+              p(t.action) &&
                 this.$1 == null &&
                 (this.clearSelection(),
                 (this.$1 = r("WAWebPonyfillsCryptoRandomUUID")()),
@@ -247,6 +252,7 @@ __d(
                   t.hasSemanticSearchResults != null &&
                     (i.searchHasSemanticSearchResults =
                       t.hasSemanticSearchResults),
+                  m(i, t.sections, t.selection),
                   o("WAWebGlobalSearchPeopleWam").applyPeopleMetrics(
                     i,
                     t.people,
@@ -258,22 +264,31 @@ __d(
                 (s != null &&
                   (u == null ? void 0 : u.selectedRank) != null &&
                   d != null &&
-                  (this.$4 =
+                  (this.$5 =
                     t.trackSend == null ? void 0 : t.trackSend(s, a, d, l)),
-                  p(t.action) &&
+                  _(t.action) &&
                     ((this.$3 = null),
+                    (this.$4 = null),
                     (this.$1 = null),
                     (this.$2 = null),
-                    (this.$7 = !1),
-                    (this.$5 = !1),
-                    (this.$6 = !1)));
+                    (this.$8 = !1),
+                    (this.$6 = !1),
+                    (this.$7 = !1)));
               }
             }
           }),
           t
         );
       })();
-    function m(e) {
+    function m(e, t, n) {
+      t != null &&
+        ((e.searchUjChatsRowCount = t.chats),
+        (e.searchUjPeopleRowCount = t.people),
+        n != null &&
+          ((e.searchUjSelectedSection = n.section),
+          n.rank != null && (e.searchUjSelectedSectionRank = n.rank)));
+    }
+    function p(e) {
       return (
         e ===
           o("WAWebWamEnumSearchUserJourneyAction").SEARCH_USER_JOURNEY_ACTION
@@ -283,7 +298,7 @@ __d(
             .SEARCH_START
       );
     }
-    function p(e) {
+    function _(e) {
       return (
         e ===
           o("WAWebWamEnumSearchUserJourneyAction").SEARCH_USER_JOURNEY_ACTION
@@ -296,8 +311,8 @@ __d(
             .RESULT_ITEM_CLICK
       );
     }
-    var _ = new d();
-    l.SearchUserJourneyLogger = _;
+    var f = new d();
+    l.SearchUserJourneyLogger = f;
   },
   98,
 );

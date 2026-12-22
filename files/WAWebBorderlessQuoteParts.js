@@ -3,9 +3,12 @@ __d(
   [
     "WAWebBorderlessBubbleRouting",
     "WAWebClock",
+    "WAWebFormat",
+    "WAWebFormatConfiguration",
     "WAWebMediaOpaqueData",
     "WAWebMsgType",
     "WAWebQuotedMsgUtils",
+    "WAWebUnformatSerializer",
     "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
@@ -19,9 +22,20 @@ __d(
         : null;
     }
     function u(e, t) {
-      return c(t) + o("WAWebQuotedMsgUtils").formatQuotedMsg(e).toString();
+      return p(t) + o("WAWebQuotedMsgUtils").formatQuotedMsg(e).toString();
     }
-    function c(e) {
+    function c(e, t) {
+      return p(t) + r("WAWebFormat")(e, m(), r("WAWebUnformatSerializer"));
+    }
+    var d;
+    function m() {
+      return (
+        d != null ||
+          (d = o("WAWebFormatConfiguration").Unformat({ mentions: {} })),
+        d
+      );
+    }
+    function p(e) {
       var t = e.caption,
         n = e.duration,
         r = e.isGif,
@@ -34,13 +48,13 @@ __d(
             (t == null || t === ""));
       return l && i > 0 ? o("WAWebClock").Clock.durationStr(i) + " " : "";
     }
-    function d(t, n) {
-      var r = n != null ? n : m(t);
+    function _(t, n) {
+      var r = n != null ? n : f(t);
       return r != null
         ? { thumbnail: { alt: "", height: e, src: r, width: e } }
         : {};
     }
-    function m(e) {
+    function f(e) {
       var t = e.body,
         n = e.linkThumbnail,
         a = e.mediaPreview,
@@ -57,7 +71,8 @@ __d(
     }
     ((l.getQuoteMediaType = s),
       (l.getQuoteText = u),
-      (l.getQuoteThumbnail = d));
+      (l.getQuoteSnapshotTextFor = c),
+      (l.getQuoteThumbnail = _));
   },
   98,
 );

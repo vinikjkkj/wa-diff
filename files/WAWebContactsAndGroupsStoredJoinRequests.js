@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebApiMembershipApprovalRequestStore",
     "WAWebBackendRuntime",
+    "WAWebContactsAndGroupsGroupJoinRequests",
     "WAWebGroupMembershipApprovalRequestModel",
     "WAWebGroupMembershipRequestsService",
     "WAWebReleaseToEventLoop",
@@ -15,24 +16,26 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = 1e4,
-      c = 6,
-      d = 100,
-      m = new WeakMap();
-    async function p(t) {
+      u,
+      c = 1e4,
+      d = 6,
+      m = 100,
+      p = new WeakMap(),
+      _ = new WeakMap();
+    async function f(t) {
       var n = t.filter(function (e) {
-          return !m.has(e);
+          return !p.has(e);
         }),
-        a = _(n);
+        a = g(n);
       n.forEach(function (e) {
-        m.set(
+        p.set(
           e,
           a.then(
             function (t) {
-              if (t.has(e)) throw (m.delete(e), t.get(e));
+              if (t.has(e)) throw (p.delete(e), t.get(e));
             },
             function (t) {
-              throw (m.delete(e), t);
+              throw (p.delete(e), t);
             },
           ),
         );
@@ -40,7 +43,7 @@ __d(
       var i = await Promise.allSettled(
           t.map(function (e) {
             var t;
-            return (t = m.get(e)) != null ? t : Promise.resolve();
+            return (t = p.get(e)) != null ? t : Promise.resolve();
           }),
         ),
         l = i.flatMap(function (e) {
@@ -63,46 +66,74 @@ __d(
         );
       }
     }
-    async function _(e) {
-      var t = r("once")(y),
-        n = new Map(),
-        o = [],
-        a = [].concat(e),
-        i = function () {
-          var e = a.shift();
-          return e == null
-            ? Promise.resolve()
-            : g(e, t)
-                .then(f)
-                .then(
-                  function (t) {
-                    t.length > 0 && o.push({ chat: e, models: t });
-                  },
-                  function (t) {
-                    n.set(e, t);
-                  },
-                )
-                .then(i);
-        };
+    async function g(e) {
+      var t = r("once")(L),
+        n = r("once")(L),
+        a = new Map(),
+        i = [];
+      await h(e, function (e) {
+        return S(e, t)
+          .then(function (t) {
+            return (b(e, t), y(t));
+          })
+          .then(
+            function (t) {
+              t.length > 0 && i.push({ chat: e, models: t });
+            },
+            function (t) {
+              a.set(e, t);
+            },
+          );
+      });
+      var l = i.filter(function (e) {
+        var t = e.chat,
+          n = e.models,
+          r = o("WAWebContactsAndGroupsGroupJoinRequests").getGroupJoinRequests(
+            t,
+          );
+        if (r == null) return !1;
+        try {
+          return (r.add(n, { merge: !0 }), !0);
+        } catch (e) {
+          return (a.set(t, e), !1);
+        }
+      });
+      await h(l, function (e) {
+        return C(e, n).catch(function (t) {
+          a.set(e.chat, t);
+        });
+      });
+      var u = e.filter(function (e) {
+        return (
+          o("WAWebContactsAndGroupsGroupJoinRequests").getGroupJoinRequests(
+            e,
+          ) == null
+        );
+      }).length;
       return (
-        await Promise.all(Array.from({ length: c }, i)),
-        o.forEach(function (e) {
-          var t = e.chat,
-            r = e.models;
-          try {
-            var o;
-            (o = t.groupMetadata) == null ||
-              o.membershipApprovalRequests.add(r, { merge: !0 });
-          } catch (e) {
-            n.set(t, e);
-          }
-        }),
-        n
+        u > 0 &&
+          o("WALogger").WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "loadStoredJoinRequests: skipped ",
+                " groups whose join requests aren't a collection",
+              ])),
+            u,
+          ),
+        a
       );
     }
-    function f(e) {
+    async function h(e, t) {
+      var n = [].concat(e),
+        r = function () {
+          var e = n.shift();
+          return e == null ? Promise.resolve() : t(e).then(r);
+        };
+      await Promise.all(Array.from({ length: d }, r));
+    }
+    function y(e) {
       var t = [];
-      return r("chunkArray")(e, d)
+      return r("chunkArray")(e, m)
         .reduce(function (e, n) {
           return e
             .then(function () {
@@ -118,12 +149,49 @@ __d(
           return t;
         });
     }
-    function g(e, t) {
+    function C(e, t) {
+      var n = e.chat,
+        r = e.models,
+        o = r.map(function (e) {
+          var t = e.id;
+          return t;
+        });
+      return S(n, t).then(
+        function (e) {
+          return v(n, o, e);
+        },
+        function (e) {
+          throw (_.set(n, o), e);
+        },
+      );
+    }
+    function b(e, t) {
+      var n = _.get(e);
+      n != null && (_.delete(e), v(e, n, t));
+    }
+    function v(e, t, n) {
+      var r = new Set(
+          n.map(function (e) {
+            var t = e.id;
+            return t.toString();
+          }),
+        ),
+        a = t.filter(function (e) {
+          return !r.has(e.toString());
+        });
+      if (a.length > 0) {
+        var i;
+        (i = o("WAWebContactsAndGroupsGroupJoinRequests").getGroupJoinRequests(
+          e,
+        )) == null || i.remove(a);
+      }
+    }
+    function S(e, t) {
       return new Promise(function (n, o) {
         var a = window.setTimeout(function () {
           return o(r("err")("reading stored join requests timed out"));
-        }, u);
-        h(e, t).then(
+        }, c);
+        R(e, t).then(
           function (e) {
             (window.clearTimeout(a), n(e));
           },
@@ -133,7 +201,7 @@ __d(
         );
       });
     }
-    function h(e, t) {
+    function R(e, t) {
       return (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
@@ -146,8 +214,8 @@ __d(
         return (
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "readStoredRequests: a group's read failed, reading every stored request",
                 ])),
             )
@@ -159,12 +227,12 @@ __d(
         );
       });
     }
-    function y() {
+    function L() {
       return o("WAWebApiMembershipApprovalRequestStore")
         .getAllMembershipApprovalRequests()
-        .then(C);
+        .then(E);
     }
-    function C(e) {
+    function E(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
@@ -177,7 +245,7 @@ __d(
         t
       );
     }
-    l.loadStoredJoinRequests = p;
+    l.loadStoredJoinRequests = f;
   },
   98,
 );

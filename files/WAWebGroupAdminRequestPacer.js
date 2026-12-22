@@ -9,8 +9,11 @@ __d(
       s = 500,
       u = 4,
       c = 5e3,
-      d = m(u, c);
-    function m(t, n, r) {
+      d = 7,
+      m = 5e3,
+      p = f(u, c),
+      _ = f(d, m);
+    function f(t, n, r) {
       r === void 0 && (r = e);
       var o = n + s,
         a = [],
@@ -35,7 +38,9 @@ __d(
         },
       };
     }
-    ((l.joinRequestDecisionPacer = d), (l.createRequestPacer = m));
+    ((l.joinRequestDecisionPacer = p),
+      (l.memberRemovalPacer = _),
+      (l.createRequestPacer = f));
   },
   98,
 );

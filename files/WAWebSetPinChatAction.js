@@ -161,7 +161,8 @@ __d(
           })
           .catch(o("WAAbortError").catchAbort(r("WAWebNoop")))
           .catch(async function (r) {
-            if (r.status === 405) {
+            var i = r != null && typeof r == "object" ? r.status : void 0;
+            if (i === 405) {
               if (
                 (o("WAWebPinnedChatsWamUtils").logPinnedChatsMaxAlert(),
                 p(t.id),
@@ -179,9 +180,9 @@ __d(
                 );
               if (C) {
                 o("WAWebToastManager").ToastManager.close(a);
-                var i = await d.load();
+                var l = await d.load();
                 return (
-                  o("WAWebModalManager").ModalManager.openAlert(c.jsx(i, {})),
+                  o("WAWebModalManager").ModalManager.openAlert(c.jsx(l, {})),
                   new (o("WAWebActionToast.react").ActionType)(
                     g.getFailedToPinText(t),
                   )
@@ -190,7 +191,7 @@ __d(
               return new (o("WAWebActionToast.react").ActionType)(
                 g.getPinLimitExceededText(t),
               );
-            } else if (r.status >= 400)
+            } else if (typeof i == "number" && i >= 400)
               return n
                 ? new (o("WAWebActionToast.react").ActionType)(
                     g.getFailedToPinText(t),
@@ -204,8 +205,8 @@ __d(
                   "models:chat:setPin dropped",
                 ])),
             );
-            var l = n ? g.getFailedToPinText(t) : g.getFailedToUnpinText(t);
-            return new (o("WAWebActionToast.react").ActionType)(l, {
+            var u = n ? g.getFailedToPinText(t) : g.getFailedToUnpinText(t);
+            return new (o("WAWebActionToast.react").ActionType)(u, {
               actionText: s._(/*BTDS*/ ""),
               actionHandler: function () {
                 return f(t, n, a);

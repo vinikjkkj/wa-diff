@@ -58,7 +58,9 @@ __d(
             ._(/*BTDS*/ "", [r("fbs")._param("task name", e)])
             .toString();
     }
-    ((l.useIsStalledBrowserTaskAge = p), (l.unknownBrowserTaskStateFields = _));
+    ((l.useIsStalledBrowserTaskAge = p),
+      (l.unknownBrowserTaskStateFields = _),
+      (l.browserTaskName = f));
   },
   226,
 );

@@ -1,17 +1,16 @@
 __d(
   "WAWebDebugRaTls",
-  ["WATheiaRaTls", "WAWebTeeRaTlsConnection", "vulture"],
+  ["WATheiaRaTls", "WAWebTeeRaTlsConnection"],
   function (t, n, r, o, a, i, l) {
     var e = "rc";
-    async function s(t, n, a) {
+    async function s(t, n, r) {
       return (
         t === void 0 && (t = o("WATheiaRaTls").WATheiaRaTlsClientPolicy.DEBUG),
         n === void 0 && (n = !0),
-        a === void 0 && (a = e),
-        r("vulture")("U6xdoTMDVjiK4v0tosmgto-RVyQ="),
+        r === void 0 && (r = e),
         o("WAWebTeeRaTlsConnection").checkTheiaRaTlsHandshake({
           clientPolicy: t,
-          env: a,
+          env: r,
           shouldVerifyCert: n,
         })
       );

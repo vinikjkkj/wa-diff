@@ -70,6 +70,8 @@ __d(
         o("WAWebStateUtils").unproxy(e),
         t,
         n == null ? void 0 : n.formatNames,
+        o("WAWebActionToast.react").genId(),
+        n,
       );
     }
     function b(e, t, n) {
@@ -77,6 +79,8 @@ __d(
         o("WAWebStateUtils").unproxy(e),
         t,
         n == null ? void 0 : n.formatNames,
+        o("WAWebActionToast.react").genId(),
+        n,
       );
     }
     function v(e, t, n) {
@@ -84,6 +88,8 @@ __d(
         o("WAWebStateUtils").unproxy(e),
         t,
         n == null ? void 0 : n.formatNames,
+        o("WAWebActionToast.react").genId(),
+        n,
       );
     }
     function S(e, t) {
@@ -509,20 +515,20 @@ __d(
             }),
           };
     }
-    async function P(e, t, n, r) {
-      var a;
+    async function P(e, t, n, r, a) {
+      var i, l;
       (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
         r === void 0 && (r = o("WAWebActionToast.react").genId()));
-      var i = (a = e.groupMetadata) == null ? void 0 : a.participants;
-      if (i == null)
+      var u = (i = e.groupMetadata) == null ? void 0 : i.participants;
+      if (u == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
       if (
         t.some(function (e) {
-          return !i.canRemove(e);
+          return !u.canRemove(e);
         })
       )
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-      var l = (
+      var d = (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupParticipantsService").GroupParticipantsService,
@@ -533,50 +539,68 @@ __d(
           t.map(function (e) {
             return o("WAWebWidFactory").asUserWidOrThrow(e.id);
           }),
+          ((l = e.groupMetadata) == null ? void 0 : l.isLidAddressingMode) ===
+            !0,
         ),
-        u = n(
+        m = n(
           t.map(function (e) {
             return e.contact;
           }),
         ),
-        d = new (o("WAWebActionToast.react").ActionType)(
-          o("WAWebGroupStringsAction").removingString(u, t.length),
+        p = new (o("WAWebActionToast.react").ActionType)(
+          o("WAWebGroupStringsAction").removingString(m, t.length),
         ),
-        m = l
+        _ = d
           .then(function (r) {
             return N(e, r, t, n);
           })
-          .catch(function (a) {
-            return (
-              o("WALogger").WARN(
+          .catch(function (i) {
+            var l, u;
+            if (
+              (o("WALogger").WARN(
                 c ||
                   (c = babelHelpers.taggedTemplateLiteralLoose([
                     "[groupMeta] removeParticipants dropped",
                   ])),
               ),
-              new (o("WAWebActionToast.react").ActionType)(
-                s._(/*BTDS*/ "", [
-                  s._plural(t.length),
-                  s._param("participantNames", u),
-                ]),
-                {
-                  actionText: s._(/*BTDS*/ ""),
-                  actionHandler: function () {
-                    return P(e, t, n, r);
+              (a == null || a.isRetriedByCaller == null
+                ? void 0
+                : a.isRetriedByCaller(i)) === !0)
+            )
+              return null;
+            var d =
+              a == null || a.getFailureMessage == null
+                ? void 0
+                : a.getFailureMessage(i);
+            return new (o("WAWebActionToast.react").ActionType)(
+              (l = d == null ? void 0 : d.message) != null
+                ? l
+                : s._(/*BTDS*/ "", [
+                    s._plural(t.length),
+                    s._param("participantNames", m),
+                  ]),
+              (d == null ? void 0 : d.allowRetry) === !1
+                ? null
+                : {
+                    actionText: s._(/*BTDS*/ ""),
+                    actionHandler:
+                      (u = a == null ? void 0 : a.onTryAgain) != null
+                        ? u
+                        : function () {
+                            return P(e, t, n, r, a);
+                          },
                   },
-                },
-              )
             );
           });
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
             id: r,
-            initialAction: d,
-            pendingAction: m,
+            initialAction: p,
+            pendingAction: _,
           }),
         ),
-        l
+        d
       );
     }
     function N(e, t, n, a) {
@@ -628,20 +652,20 @@ __d(
             ),
           );
     }
-    async function M(e, t, n, r) {
-      var a, i;
+    async function M(e, t, n, r, a) {
+      var i, l;
       (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
         r === void 0 && (r = o("WAWebActionToast.react").genId()));
-      var l = (a = e.groupMetadata) == null ? void 0 : a.participants;
-      if (l == null)
+      var u = (i = e.groupMetadata) == null ? void 0 : i.participants;
+      if (u == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
       if (
         t.some(function (e) {
-          return !l.canPromote(e);
+          return !u.canPromote(e);
         })
       )
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-      var u = (
+      var c = (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
               o("WAWebGroupParticipantsService").GroupParticipantsService,
@@ -652,28 +676,28 @@ __d(
         t.map(function (e) {
           return o("WAWebWidFactory").asUserWidOrThrow(e.id);
         }),
-        ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) === !0,
+        ((l = e.groupMetadata) == null ? void 0 : l.isLidAddressingMode) === !0,
       );
       O(
         e,
-        u,
+        c,
         t.map(function (e) {
           return e.id;
         }),
         null,
       );
-      var c = n(
+      var d = n(
           t.map(function (e) {
             return e.contact;
           }),
         ),
-        d = new (o("WAWebActionToast.react").ActionType)(
+        p = new (o("WAWebActionToast.react").ActionType)(
           s._(/*BTDS*/ "", [
             s._plural(t.length),
-            s._param("participantNames", c),
+            s._param("participantNames", d),
           ]),
         ),
-        p = u
+        _ = c
           .then(function (e) {
             var r,
               a = (r = o("WAWebGroupStringsAction")).formatResult(
@@ -688,53 +712,69 @@ __d(
               );
             return new (o("WAWebActionToast.react").ActionType)(a);
           })
-          .catch(function (a) {
-            return (
-              o("WALogger").WARN(
+          .catch(function (i) {
+            var l, u;
+            if (
+              (o("WALogger").WARN(
                 m ||
                   (m = babelHelpers.taggedTemplateLiteralLoose([
                     "[groupMeta] promoteParticipants dropped",
                   ])),
               ),
-              new (o("WAWebActionToast.react").ActionType)(
-                s._(/*BTDS*/ "", [
-                  s._plural(t.length),
-                  s._param("participantNames", c),
-                ]),
-                {
-                  actionText: s._(/*BTDS*/ ""),
-                  actionHandler: function () {
-                    return M(e, t, n, r);
+              (a == null || a.isRetriedByCaller == null
+                ? void 0
+                : a.isRetriedByCaller(i)) === !0)
+            )
+              return null;
+            var c =
+              a == null || a.getFailureMessage == null
+                ? void 0
+                : a.getFailureMessage(i);
+            return new (o("WAWebActionToast.react").ActionType)(
+              (l = c == null ? void 0 : c.message) != null
+                ? l
+                : s._(/*BTDS*/ "", [
+                    s._plural(t.length),
+                    s._param("participantNames", d),
+                  ]),
+              (c == null ? void 0 : c.allowRetry) === !1
+                ? null
+                : {
+                    actionText: s._(/*BTDS*/ ""),
+                    actionHandler:
+                      (u = a == null ? void 0 : a.onTryAgain) != null
+                        ? u
+                        : function () {
+                            return M(e, t, n, r, a);
+                          },
                   },
-                },
-              )
             );
           });
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
             id: r,
-            initialAction: d,
-            pendingAction: p,
+            initialAction: p,
+            pendingAction: _,
           }),
         ),
-        u
+        c
       );
     }
-    async function w(e, t, n, r) {
-      var a, i;
+    async function w(e, t, n, r, a) {
+      var i, l;
       (n === void 0 && (n = o("WAWebGroupStringsAction").formatMemberNames),
         r === void 0 && (r = o("WAWebActionToast.react").genId()));
-      var l = (a = e.groupMetadata) == null ? void 0 : a.participants;
-      if (l == null)
+      var u = (i = e.groupMetadata) == null ? void 0 : i.participants;
+      if (u == null)
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
       if (
         t.some(function (e) {
-          return !l.canDemote(e);
+          return !u.canDemote(e);
         })
       )
         return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-      var u = (
+      var c = (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupParticipantsService").GroupParticipantsService,
@@ -745,21 +785,21 @@ __d(
           t.map(function (e) {
             return o("WAWebWidFactory").asUserWidOrThrow(e.id);
           }),
-          ((i = e.groupMetadata) == null ? void 0 : i.isLidAddressingMode) ===
+          ((l = e.groupMetadata) == null ? void 0 : l.isLidAddressingMode) ===
             !0,
         ),
-        c = n(
+        d = n(
           t.map(function (e) {
             return e.contact;
           }),
         ),
-        d = new (o("WAWebActionToast.react").ActionType)(
+        m = new (o("WAWebActionToast.react").ActionType)(
           s._(/*BTDS*/ "", [
             s._plural(t.length),
-            s._param("participantNames", c),
+            s._param("participantNames", d),
           ]),
         ),
-        m = u
+        _ = c
           .then(function (e) {
             var r,
               a = (r = o("WAWebGroupStringsAction")).formatResult(
@@ -774,37 +814,53 @@ __d(
               );
             return new (o("WAWebActionToast.react").ActionType)(a);
           })
-          .catch(function (a) {
-            return (
-              o("WALogger").WARN(
+          .catch(function (i) {
+            var l, u;
+            if (
+              (o("WALogger").WARN(
                 p ||
                   (p = babelHelpers.taggedTemplateLiteralLoose([
                     "[groupMeta] demoteParticipants dropped",
                   ])),
               ),
-              new (o("WAWebActionToast.react").ActionType)(
-                s._(/*BTDS*/ "", [
-                  s._plural(t.length),
-                  s._param("participantNames", c),
-                ]),
-                {
-                  actionText: s._(/*BTDS*/ ""),
-                  actionHandler: function () {
-                    return w(e, t, n, r);
+              (a == null || a.isRetriedByCaller == null
+                ? void 0
+                : a.isRetriedByCaller(i)) === !0)
+            )
+              return null;
+            var c =
+              a == null || a.getFailureMessage == null
+                ? void 0
+                : a.getFailureMessage(i);
+            return new (o("WAWebActionToast.react").ActionType)(
+              (l = c == null ? void 0 : c.message) != null
+                ? l
+                : s._(/*BTDS*/ "", [
+                    s._plural(t.length),
+                    s._param("participantNames", d),
+                  ]),
+              (c == null ? void 0 : c.allowRetry) === !1
+                ? null
+                : {
+                    actionText: s._(/*BTDS*/ ""),
+                    actionHandler:
+                      (u = a == null ? void 0 : a.onTryAgain) != null
+                        ? u
+                        : function () {
+                            return w(e, t, n, r, a);
+                          },
                   },
-                },
-              )
             );
           });
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
             id: r,
-            initialAction: d,
-            pendingAction: m,
+            initialAction: m,
+            pendingAction: _,
           }),
         ),
-        u
+        c
       );
     }
     function A(e, t, n) {

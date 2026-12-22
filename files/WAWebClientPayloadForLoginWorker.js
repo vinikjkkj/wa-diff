@@ -1,19 +1,24 @@
 __d(
   "WAWebClientPayloadForLoginWorker",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebCommsFirstLoginPayload"],
+  function (t, n, r, o, a, i, l) {
     function e(e) {
       return {
-        prepareClientPayloadForLogin: function (n) {
-          return e.sendAndReceive(
-            "mainthread_clientPayload",
-            "prepareClientPayloadForLogin",
-            n,
-          );
+        prepareClientPayloadForLogin: async function (n) {
+          var t;
+          return (t = await o(
+            "WAWebCommsFirstLoginPayload",
+          ).takeFirstLoginPayload()) != null
+            ? t
+            : e.sendAndReceive(
+                "mainthread_clientPayload",
+                "prepareClientPayloadForLogin",
+                n,
+              );
         },
       };
     }
-    i.createClientPayloadForLoginWorker = e;
+    l.createClientPayloadForLoginWorker = e;
   },
-  66,
+  98,
 );

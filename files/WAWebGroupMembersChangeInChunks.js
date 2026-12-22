@@ -4,9 +4,12 @@ __d(
     "WAConcurrentIterate",
     "WALogger",
     "WAWebActionToast.react",
+    "WAWebBackendErrors",
     "WAWebBackendRuntime",
     "WAWebGroupMemberListLogger",
     "WAWebGroupMembersGoneStore",
+    "WAWebGroupMembersLostRights",
+    "WAWebGroupMembersRateLimitRetry",
     "WAWebGroupModifyParticipantsJob",
     "WAWebGroupParticipantsService",
     "WAWebGroupStringsAction",
@@ -24,20 +27,21 @@ __d(
       d = 207,
       m = "0";
     async function p(t, n, a, i) {
-      var l = _(a),
+      var l = f(a),
         s = [],
         c = null,
-        m = !1;
+        m = null,
+        p = !1;
       await o("WAConcurrentIterate").concurrentIterate(
         l.length,
         async function (a) {
           var i = l[a];
-          if (m) {
-            s.push.apply(s, i.map(g));
+          if (p) {
+            s.push.apply(s, i.map(h));
             return;
           }
           try {
-            var u = await f(t, n, i);
+            var u = await g(t, n, i);
             (n === "remove" &&
               o("WAWebGroupMembersGoneStore").hideGoneGroupMembers(t, u),
               s.push.apply(s, u.participants),
@@ -47,13 +51,17 @@ __d(
                   null,
                 )));
           } catch (t) {
-            ((m = !0),
+            ((p = !0),
               c != null ||
                 (c = o("WAWebGroupMemberListLogger").getFailedMembersErrorCode(
                   null,
                   t,
                 )),
-              s.push.apply(s, i.map(g)),
+              (m =
+                t instanceof o("WAWebBackendErrors").ServerStatusCodeError
+                  ? t.statusCode
+                  : null),
+              s.push.apply(s, i.map(h)),
               o("WALogger")
                 .WARN(
                   e ||
@@ -68,29 +76,53 @@ __d(
         },
         1,
       );
-      var p = { status: d, participants: s };
+      var C = { status: d, participants: s },
+        b = o("WAWebGroupMembersLostRights").getGroupMembersLostRightsMessage(
+          m,
+        );
       return (
         o("WAWebToastManager").ToastManager.open(
           u.jsx(o("WAWebActionToast.react").ActionToast, {
             id: o("WAWebActionToast.react").genId(),
             initialAction: null,
-            pendingAction: Promise.resolve(h(t, n, p, a, i)),
+            pendingAction: Promise.resolve(
+              b == null ? y(t, n, C, a, i) : _(t, n, C, a, i, b),
+            ),
           }),
         ),
         {
           errorCode: c,
           failedCount: o("WAWebGroupMemberListLogger").countFailedMembers(
-            p,
+            C,
             a.length,
           ),
+          groupErrorStatus: m,
         }
       );
     }
-    function _(e) {
+    function _(e, t, n, r, a, i) {
+      var l = n.participants.filter(function (e) {
+          var t = e.code;
+          return t !== m;
+        }),
+        s =
+          l.length === 0
+            ? null
+            : y(e, t, babelHelpers.extends({}, n, { participants: l }), r, a);
+      return new (o("WAWebActionToast.react").ActionType)(
+        s == null
+          ? i
+          : String(s.text) +
+              `
+` +
+              String(i),
+      );
+    }
+    function f(e) {
       for (var t = [], n = 0; n < e.length; n += c) t.push(e.slice(n, n + c));
       return t;
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       var r,
         a = n.map(function (e) {
           return o("WAWebWidFactory").asUserWidOrThrow(e.id);
@@ -119,14 +151,19 @@ __d(
               i,
             )
           : t === "remove"
-            ? (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-                ? o("WAWebBackendRuntime").runtime(
-                    o("WAWebGroupParticipantsService").GroupParticipantsService,
-                  ).removeGroupParticipants
-                : o("WAWebGroupModifyParticipantsJob").removeGroupParticipants)(
-                e.id,
-                a,
-              )
+            ? o(
+                "WAWebGroupMembersRateLimitRetry",
+              ).sendMemberRemovalWithRateLimitRetry(function () {
+                return (
+                  o("WAWebBackendRuntime").isWebDiBackendEnabled()
+                    ? o("WAWebBackendRuntime").runtime(
+                        o("WAWebGroupParticipantsService")
+                          .GroupParticipantsService,
+                      ).removeGroupParticipants
+                    : o("WAWebGroupModifyParticipantsJob")
+                        .removeGroupParticipants
+                )(e.id, a, i);
+              })
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -134,7 +171,7 @@ __d(
                 );
               })();
     }
-    function g(e) {
+    function h(e) {
       return {
         code: m,
         invite_code: null,
@@ -143,7 +180,7 @@ __d(
         username: null,
       };
     }
-    function h(e, t, n, r, a) {
+    function y(e, t, n, r, a) {
       var i = r.map(function (e) {
         return e.contact;
       });

@@ -68,11 +68,11 @@ __d(
                 .objectStore(this.storeName),
               o = r[t].apply(r, n);
             return new Promise(function (e, t) {
-              ((o.onsuccess = function (t) {
-                e(t.target.result);
+              ((o.onsuccess = function () {
+                e(o.result);
               }),
-                (o.onerror = function (e) {
-                  t(e.target.error);
+                (o.onerror = function () {
+                  t(o.error);
                 }));
             });
           }),

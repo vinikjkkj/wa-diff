@@ -75,41 +75,43 @@ __d(
         var u = s.userId,
           c = s.username,
           d = s.usernameCountryCode,
-          m = n.get(u.toJid()),
-          _ = !u.isLid() || o("WAWebApiContact").getPhoneNumber(u) != null,
-          f =
-            (c != null &&
-              ((m == null ? void 0 : m.username) !== c ||
-                (m == null ? void 0 : m.usernameSoftDeleted) === !0)) ||
-            (s.deleteUsername === !0 &&
-              ((_ && (m == null ? void 0 : m.username) != null) ||
-                (!_ && (m == null ? void 0 : m.username) !== c))),
-          g = d != null && (m == null ? void 0 : m.usernameCountryCode) !== d,
-          h = f || g,
-          y = !!(_ || (m == null ? void 0 : m.username) != null),
-          C = {
-            usernameChanged: !!f,
-            countryCodeChanged: !!g,
-            wasPreviouslyKnown: y,
-            isPhoneNumberKnown: !!_,
-          };
-        if (f) {
-          var b;
-          C.oldUsername =
-            (b = m == null ? void 0 : m.username) != null ? b : void 0;
-        }
-        if ((a.set(u.toString(), C), !!h)) {
-          (i++, l.length < 3 && l.push(u.toLogString()));
-          var v = u.toJid(),
-            S = { id: v };
-          (c != null
-            ? (S.username = c)
-            : s.deleteUsername === !0 &&
-              (_ ? (S.username = void 0) : (S.usernameSoftDeleted = !0),
-              s.displayNameLID != null &&
-                (S.displayNameLID = s.displayNameLID)),
-            d != null && (S.usernameCountryCode = d),
-            r.push(S));
+          m = n.get(u.toJid());
+        if (!p(s, m == null ? void 0 : m.username)) {
+          var f = !u.isLid() || o("WAWebApiContact").getPhoneNumber(u) != null,
+            g =
+              (c != null &&
+                ((m == null ? void 0 : m.username) !== c ||
+                  (m == null ? void 0 : m.usernameSoftDeleted) === !0)) ||
+              (s.deleteUsername === !0 &&
+                ((f && (m == null ? void 0 : m.username) != null) ||
+                  (!f && (m == null ? void 0 : m.username) !== c))),
+            h = d != null && (m == null ? void 0 : m.usernameCountryCode) !== d,
+            y = g || h,
+            C = !!(f || (m == null ? void 0 : m.username) != null),
+            b = {
+              usernameChanged: !!g,
+              countryCodeChanged: !!h,
+              wasPreviouslyKnown: C,
+              isPhoneNumberKnown: !!f,
+            };
+          if (g) {
+            var v;
+            b.oldUsername =
+              (v = m == null ? void 0 : m.username) != null ? v : void 0;
+          }
+          if ((a.set(u.toString(), b), !!y)) {
+            (i++, l.length < 3 && l.push(u.toLogString()));
+            var S = u.toJid(),
+              R = { id: S };
+            (c != null
+              ? (R.username = c)
+              : s.deleteUsername === !0 &&
+                (f ? (R.username = void 0) : (R.usernameSoftDeleted = !0),
+                s.displayNameLID != null &&
+                  (R.displayNameLID = s.displayNameLID)),
+              d != null && (R.usernameCountryCode = d),
+              r.push(R));
+          }
         }
       }
       return (
@@ -126,22 +128,30 @@ __d(
           ),
         r.length === 0 ||
           (await o("WAWebApiContactUsernameFields").bulkUpdateUsernamesInDb(r),
-          await p(r)),
+          await _(r)),
         a
       );
     }
     async function m(e) {
       return s.enqueue(async function () {
-        var t = await f(e);
+        var t = await g(e);
         return d(e, t);
       });
     }
-    async function p(e) {
+    function p(e, t) {
+      if (e.learnOnlyIfUnidentified !== !0) return !1;
+      var n = e.phoneNumberFromMsg,
+        r = e.userId;
+      if (t != null || !r.isLid()) return !0;
+      var a = o("WAWebApiContact").getPhoneNumber(r);
+      return a != null && !a.equals(n);
+    }
+    async function _(e) {
       await o("WAWebBackendApi").frontendSendAndReceive("bulkUpdateUsernames", {
         usernameUpdates: e,
       });
     }
-    async function _(e) {
+    async function f(e) {
       return m(
         e.map(function (e) {
           var t = e.displayNameLID,
@@ -150,7 +160,7 @@ __d(
         }),
       );
     }
-    function f(e) {
+    function g(e) {
       return o("WAWebApiContactUsernameFields").bulkGetContactToUsernameInfoMap(
         e.map(function (e) {
           var t = e.userId;
@@ -161,7 +171,7 @@ __d(
     ((l.setUsernameQueryJob = u),
       (l.maybeCreateSetUsernameInfoJobArg = c),
       (l.setUsernamesJob = m),
-      (l.deleteUsernamesJob = _));
+      (l.deleteUsernamesJob = f));
   },
   98,
 );

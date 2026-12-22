@@ -785,7 +785,7 @@ __d(
             ).getShownCustomFieldValue(
               t.item.customFieldValues,
               e,
-              t.item.hasProfile === !0,
+              t.item.hasProfile,
             ),
             e,
           ),

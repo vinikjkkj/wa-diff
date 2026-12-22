@@ -10,6 +10,7 @@ __d(
           e.FAVORITES,
           e.COMMUNITY,
           e.MENTIONS_AND_REPLIES,
+          e.BUSINESS,
         ]),
         n = function (n) {
           return n != null && t.has(n);

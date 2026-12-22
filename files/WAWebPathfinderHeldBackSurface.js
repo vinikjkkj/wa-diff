@@ -34,7 +34,9 @@ __d(
         "mi-logout menu-item",
         "mi-screen-lock menu-item",
         "navbar-item-locked",
+        "screen-lock-setting-menu",
         "screen-lock-settings-item",
+        "screen-lock-timer-menu",
       ]),
       c = new Set([
         "mi-chatlock",

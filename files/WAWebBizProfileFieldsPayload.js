@@ -2,10 +2,11 @@ __d(
   "WAWebBizProfileFieldsPayload",
   [],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e = { latitude: 0, longitude: 0 };
+    function s(e) {
       var t = e.currentValues,
         n = e.selectedLocation,
-        r = u(e.originalValues, t),
+        r = c(e.originalValues, t),
         o = {};
       if (
         (r.address &&
@@ -26,7 +27,7 @@ __d(
         n != null && ((o.latitude = n.latitude), (o.longitude = n.longitude)),
         r.serviceArea)
       ) {
-        var l = d(e);
+        var l = _(e);
         o.serviceAreas = [
           {
             radius: l.radius,
@@ -38,60 +39,71 @@ __d(
       }
       return (
         r.websites &&
-          (o.website = c(t).map(function (e) {
+          (o.website = p(t).map(function (e) {
             return { url: e };
           })),
         o
       );
     }
-    function s(e) {
+    function u(e) {
       var t = e.currentValues,
-        n = e.selectedLocation,
-        r = u(e.originalValues, t),
-        o = {};
+        n = c(e.originalValues, t),
+        r = {};
+      if (n.description) {
+        var o;
+        r.description = (o = t.description) != null ? o : "";
+      }
+      if (n.email) {
+        var a;
+        r.email = (a = t.email) != null ? a : "";
+      }
+      if (n.address) {
+        var i;
+        r.address = (i = t.address) != null ? i : "";
+      }
+      n.priceTier && (r.price_tier = f(t.priceTier));
+      var l = m(e, n.address);
       if (
-        (r.description &&
-          (o.description =
-            t.description == null || t.description === ""
-              ? null
-              : t.description),
-        r.email &&
-          (o.email = t.email == null || t.email === "" ? null : t.email),
-        r.address &&
-          (o.address =
-            t.address == null || t.address === "" ? null : t.address),
-        r.priceTier && (o.price_tier = m(t.priceTier)),
-        n != null && ((o.latitude = n.latitude), (o.longitude = n.longitude)),
-        r.websites && (o.websites = c(t)),
-        r.serviceArea)
+        (l != null && ((r.latitude = l.latitude), (r.longitude = l.longitude)),
+        n.websites && (r.websites = p(t)),
+        n.serviceArea)
       ) {
-        var a = d(e);
-        o.service_areas = [
+        var s = _(e);
+        r.service_areas = [
           {
-            radius_meters: a.radius,
-            center_latitude: a.latitude,
-            center_longitude: a.longitude,
-            description: a.description,
+            radius_meters: s.radius,
+            center_latitude: s.latitude,
+            center_longitude: s.longitude,
+            description: s.description,
           },
         ];
       }
-      return o;
+      return r;
     }
-    function u(e, t) {
+    function c(e, t) {
       return {
-        address: e.address !== t.address,
-        description: e.description !== t.description,
-        email: e.email !== t.email,
-        priceTier: e.priceTier !== t.priceTier,
+        address: d(e.address, t.address),
+        description: d(e.description, t.description),
+        email: d(e.email, t.email),
+        priceTier: d(e.priceTier, t.priceTier),
         serviceArea:
-          e.serviceAreaRadius !== t.serviceAreaRadius ||
-          e.locationNotes !== t.locationNotes,
+          d(e.serviceAreaRadius, t.serviceAreaRadius) ||
+          d(e.locationNotes, t.locationNotes),
         websites:
-          e.primaryWebsite !== t.primaryWebsite ||
-          e.secondaryWebsite !== t.secondaryWebsite,
+          d(e.primaryWebsite, t.primaryWebsite) ||
+          d(e.secondaryWebsite, t.secondaryWebsite),
       };
     }
-    function c(e) {
+    function d(e, t) {
+      return (e != null ? e : "") !== (t != null ? t : "");
+    }
+    function m(t, n) {
+      var r,
+        o = t.currentValues,
+        a = t.selectedLocation;
+      return ((r = o.address) != null ? r : "") !== "" ? a : n ? e : null;
+    }
+    function p(e) {
       var t = [];
       return (
         e.primaryWebsite != null &&
@@ -103,7 +115,7 @@ __d(
         t
       );
     }
-    function d(e) {
+    function _(e) {
       var t,
         n,
         r,
@@ -136,7 +148,7 @@ __d(
         description: l.locationNotes,
       };
     }
-    function m(e) {
+    function f(e) {
       return e === "1"
         ? "BUDGET"
         : e === "2"
@@ -147,8 +159,8 @@ __d(
               ? "LUXURY"
               : null;
     }
-    ((l.buildLegacyProfileFieldsUpdate = e),
-      (l.buildGraphQLProfileFieldsUpdate = s));
+    ((l.buildLegacyProfileFieldsUpdate = s),
+      (l.buildGraphQLProfileFieldsUpdate = u));
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "WAWebSettingsBridgeApi",
   [
     "WALogger",
+    "WAWebBusinessFolderUserPrefs",
     "WAWebChatCollection",
     "WAWebChatPreferenceCollection",
     "WAWebMediaAutoDownloadQualitySync",
@@ -339,6 +340,11 @@ __d(
               );
               return;
             }
+            case "businessFolderActivation":
+              o(
+                "WAWebBusinessFolderUserPrefs",
+              ).applyBusinessFolderSyncedActivatedFromBridge(!!a);
+              return;
             default:
               o("WALogger").WARN(
                 _ ||

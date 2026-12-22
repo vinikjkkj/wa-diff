@@ -12,6 +12,7 @@ __d(
     "WAWebBroadcastCampaignSync",
     "WAWebBroadcastListSync",
     "WAWebBusinessBroadcastInsightsSync",
+    "WAWebBusinessFolderActivationSync",
     "WAWebCallLogSync",
     "WAWebChannelsFolderChatPreferenceSync",
     "WAWebChatAssignmentOpenedStatusSync",
@@ -144,6 +145,7 @@ __d(
       r("WAWebWASARootSecretSync"),
       r("WAWebGroupHistoryToggleSync"),
       r("WAWebChannelsFolderChatPreferenceSync"),
+      r("WAWebBusinessFolderActivationSync"),
     ];
     l.ActionHandlers = e;
   },

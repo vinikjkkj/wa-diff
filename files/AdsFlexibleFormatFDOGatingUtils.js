@@ -12,9 +12,17 @@ __d(
     function u(e) {
       return e === !0 ? r("gkx")("27451") : r("gkx")("27452");
     }
+    function c(e) {
+      return e === !0 ? r("gkx")("22187") : r("gkx")("12123");
+    }
+    function d() {
+      return r("gkx")("25532");
+    }
     ((l.isBig6AgencyFDOEntryEnabled = e),
       (l.isSensitiveTierFDOEntryEnabled = s),
-      (l.isFDOConsentBasedSourceLabelEnabled = u));
+      (l.isFDOConsentBasedSourceLabelEnabled = u),
+      (l.passGKForFDOSection = c),
+      (l.isSASingleCollageFDOSectionRequired = d));
   },
   98,
 );

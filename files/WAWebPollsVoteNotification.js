@@ -156,8 +156,8 @@ __d(
           );
         }),
         (n.getBannerOptions = function () {
-          var e = this.$PollVoteNotification$p_1,
-            t = o("WAWebFrontendMsgGetters").getChat(e.unsafe());
+          var e = this.$PollVoteNotification$p_1.unsafe(),
+            t = o("WAWebFrontendMsgGetters").getChat(e);
           return {
             wid: t.id,
             msgId: e.id.toString(),

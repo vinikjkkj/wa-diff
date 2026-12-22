@@ -200,6 +200,7 @@ __d(
             e.type === "idea_card" ||
             e.type === "letter" ||
             e.type === "map" ||
+            e.type === "member_browser_task" ||
             e.type === "options" ||
             e.type === "pairing_launcher" ||
             e.type === "pairing_share" ||

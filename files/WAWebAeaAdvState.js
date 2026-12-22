@@ -85,12 +85,15 @@ __d(
       if (!o("WAWebAeaRollout").isAeaMonitoringEnabled()) return a;
       try {
         await Promise.all(
-          k(n).map(function (e) {
-            var t = e.advState,
-              n = e.user;
-            return o(
-              "WAWebAeaThreadStateStore",
-            ).updateAeaThreadStateFromUnsignedSource(n, t);
+          k(n).map(function (e, t) {
+            var n = e.advState,
+              r = e.user;
+            return (
+              o("WAWebAeaStallActivity").markAeaFanout("advFanout", t),
+              o(
+                "WAWebAeaThreadStateStore",
+              ).updateAeaThreadStateFromUnsignedSource(r, n)
+            );
           }),
         );
       } catch (e) {

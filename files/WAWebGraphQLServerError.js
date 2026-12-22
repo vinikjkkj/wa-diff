@@ -13,6 +13,7 @@ __d(
         CONTENT_POLICY_VIOLATION: 5001006,
         WASS_BOT_NOT_FOUND: 5171003,
         WASS_ACCOUNT_API_NOT_ENABLED: 5171004,
+        WASS_REGISTRATION_ALREADY_IN_PROGRESS: 5171006,
       }),
       l = (function (e) {
         function t(t) {
@@ -57,9 +58,12 @@ __d(
       return s(t, e.WASS_ACCOUNT_API_NOT_ENABLED);
     }
     function f(t) {
+      return s(t, e.WASS_REGISTRATION_ALREADY_IN_PROGRESS);
+    }
+    function g(t) {
       return s(t, e.CONTACT_MANAGER_SUBSCRIPTION_REQUIRED);
     }
-    function g(e) {
+    function h(e) {
       var t,
         n,
         r = (t = (n = e.source) == null ? void 0 : n.errors) != null ? t : [];
@@ -83,8 +87,9 @@ __d(
       (i.isAudienceGeoRequiresPaymentMethodError = m),
       (i.isWassBotNotFoundError = p),
       (i.isWassAccountApiNotEnabledError = _),
-      (i.isContactManagerSubscriptionRequiredError = f),
-      (i.formatGraphQLServerError = g));
+      (i.isWassRegistrationInProgressError = f),
+      (i.isContactManagerSubscriptionRequiredError = g),
+      (i.formatGraphQLServerError = h));
   },
   66,
 );

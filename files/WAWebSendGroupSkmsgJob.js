@@ -23,6 +23,7 @@ __d(
     "WAWebE2EProtoUtils",
     "WAWebEncryptMsgProtobuf",
     "WAWebGetGroupKeyDistributionMsg",
+    "WAWebGroupAgentCopyCapabilities",
     "WAWebGroupAgentStanzaBotProduct",
     "WAWebGroupHandleAddressingModeMismatch",
     "WAWebGroupMuseSenderTimezone",
@@ -931,7 +932,10 @@ __d(
           (v = o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(v)),
         m &&
           f.isFbidBot() &&
-          (v = o("WAWebE2EProtoGenerator").updateFbidBotInvokeProtobuf(v)));
+          (v = o("WAWebE2EProtoGenerator").updateFbidBotInvokeProtobuf(v)),
+        (v = await o(
+          "WAWebGroupAgentCopyCapabilities",
+        ).withGroupAgentCapabilities(v, _)));
       var S = await o("WAWebEncryptMsgProtobuf").encryptMsgProtobuf(
           f,
           0,

@@ -28,10 +28,10 @@ __d(
         Icon: r("WDSIconWdsIcChat.react"),
         buttonTestid: "contacts-and-groups-contact-message-button",
         disabled: !1,
-        label: h(),
+        label: C(),
         menuTestid: "contacts-and-groups-contact-message-item",
         onPress: function (n) {
-          var t = f(e, "message");
+          var t = h(e, "message");
           t != null &&
             (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
               i,
@@ -52,10 +52,10 @@ __d(
           buttonTestid: "contacts-and-groups-contact-voice-call",
           disabled: a || !n.canCall,
           isUnavailable: !n.canCall,
-          label: g(),
+          label: y(),
           menuTestid: "contacts-and-groups-contact-voice-call-item",
           onPress: function (n) {
-            var t = f(e, "voice call");
+            var t = h(e, "voice call");
             t != null &&
               (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
                 i,
@@ -75,7 +75,7 @@ __d(
           label: o("WAWebCallButtonStrings").getVideoCallLabel(),
           menuTestid: "contacts-and-groups-contact-video-call-item",
           onPress: function (n) {
-            var t = f(e, "video call");
+            var t = h(e, "video call");
             t != null &&
               (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
                 i,
@@ -113,10 +113,10 @@ __d(
             Icon: r(t ? "WDSIconIcEdit.react" : "WDSIconIcPersonAdd.react"),
             buttonTestid: "contacts-and-groups-contact-edit-button",
             disabled: !1,
-            label: t ? y() : C(),
+            label: t ? b() : v(),
             menuTestid: "contacts-and-groups-contact-edit-item",
             onPress: function (i) {
-              var r = f(e, "edit contact");
+              var r = h(e, "edit contact");
               r != null &&
                 (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
                   a,
@@ -127,10 +127,17 @@ __d(
             },
           };
     }
-    function m(e, t, n, r) {
+    var m = 4;
+    function p(e, t) {
+      var n = t.filter(function (e) {
+        return e.isUnavailable !== !0;
+      });
+      return (e != null ? [e].concat(n) : n).slice(0, m);
+    }
+    function _(e, t, n, r) {
       return t ? null : d(e, !1, n, r);
     }
-    function p(e, t, n) {
+    function f(e, t, n) {
       return {
         Icon: r("WDSIconWdsIcStatus.react"),
         buttonTestid: "contacts-and-groups-contact-view-status",
@@ -149,13 +156,13 @@ __d(
         },
       };
     }
-    function _(e) {
+    function g(e) {
       return [
         {
           Icon: r("WDSIconWdsIcChat.react"),
           buttonTestid: "contacts-and-groups-contact-message-button",
           disabled: !1,
-          label: h(),
+          label: C(),
           menuTestid: "contacts-and-groups-contact-message-item",
           onPress: function (n) {
             (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
@@ -173,7 +180,7 @@ __d(
         },
       ];
     }
-    function f(t, n) {
+    function h(t, n) {
       var r = o("WAWebContactCollection").ContactCollection.get(t);
       return (
         r == null &&
@@ -188,24 +195,25 @@ __d(
         r
       );
     }
-    function g() {
-      return s._(/*BTDS*/ "");
-    }
-    function h() {
-      return s._(/*BTDS*/ "");
-    }
     function y() {
       return s._(/*BTDS*/ "");
     }
     function C() {
       return s._(/*BTDS*/ "");
     }
+    function b() {
+      return s._(/*BTDS*/ "");
+    }
+    function v() {
+      return s._(/*BTDS*/ "");
+    }
     ((l.getContactRowActionsFor = u),
       (l.getContactAddToGroupAction = c),
       (l.getContactEditAction = d),
-      (l.getContactSaveAction = m),
-      (l.getContactViewStatusAction = p),
-      (l.getMeRowActions = _));
+      (l.getContactQuickActions = p),
+      (l.getContactSaveAction = _),
+      (l.getContactViewStatusAction = f),
+      (l.getMeRowActions = g));
   },
   226,
 );

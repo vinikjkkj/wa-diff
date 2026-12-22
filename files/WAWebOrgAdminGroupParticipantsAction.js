@@ -230,7 +230,7 @@ __d(
                 o("WAWebGroupParticipantsService").GroupParticipantsService,
               ).removeGroupParticipants
             : o("WAWebGroupModifyParticipantsJob").removeGroupParticipants
-        )(r, [d]),
+        )(r, [d], a),
         p = m.participants.find(function (e) {
           return e.code !== "200";
         });

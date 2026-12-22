@@ -17,20 +17,23 @@ __d(
       u = 50,
       c = 15e3,
       d = 404;
-    function m(e, t) {
-      return g(
-        o("WAWebHatchVmRun").createHatchVmCurrentCheck(
-          o("WAWebBoolFunc").returnTrue,
-        ),
-        function (n) {
-          return n.chatHistory(e, u, t, { timeoutMs: c });
-        },
-        function (t) {
-          return o(
-            "WAWebHatchPeerConversationDecoder",
-          ).decodeHatchPeerConversationHistory(t, e);
-        },
-        v,
+    function m(e, t, n) {
+      return (
+        n === void 0 && (n = !1),
+        g(
+          o("WAWebHatchVmRun").createHatchVmCurrentCheck(
+            o("WAWebBoolFunc").returnTrue,
+          ),
+          function (n) {
+            return n.chatHistory(e, u, t, { timeoutMs: c });
+          },
+          function (t) {
+            return o(
+              "WAWebHatchPeerConversationDecoder",
+            ).decodeHatchPeerConversationHistory(t, e, n);
+          },
+          v,
+        )
       );
     }
     function p(e, t) {
@@ -127,8 +130,8 @@ __d(
           return n.openChatSubscription(
             e,
             babelHelpers.extends({}, r, {
-              onResponse: function (t) {
-                (r.onResponse(t), t >= 200 && t <= 299 && a());
+              onResponse: function (t, n) {
+                (r.onResponse(t, n), t >= 200 && t <= 299 && a());
               },
             }),
           );

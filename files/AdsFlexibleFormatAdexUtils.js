@@ -55,7 +55,7 @@ __d(
             ? e.filter(function (e) {
                 return e !== "collage";
               })
-            : ue(!0)
+            : ce()
               ? [].concat(e)
               : e.filter(function (e) {
                   return e !== "collage";
@@ -111,10 +111,10 @@ __d(
       );
     }
     function y(e, t) {
-      return h(t) ? !1 : r("gkx")("12020") || O(e) || fe(t);
+      return h(t) ? !1 : r("gkx")("12020") || O(e) || ge(t);
     }
     function C(e, t, n) {
-      return h(n) ? !1 : O(t) || fe(n);
+      return h(n) ? !1 : O(t) || ge(n);
     }
     function b(e, t, n, a) {
       return o("AdsPCAUnifiedFormatEligibilityUtils").isEligiblePCAUnifiedL1(
@@ -282,7 +282,7 @@ __d(
       );
     }
     function O(e) {
-      return r("gkx")("12123")
+      return o("AdsFlexibleFormatFDOGatingUtils").passGKForFDOSection()
         ? (o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals(), !0)
         : !1;
     }
@@ -428,7 +428,7 @@ __d(
               )) ||
             (!g(n) &&
               o("AdsAPIAdgroupRecordUtils").isExistingPostAd(n) &&
-              !_e(n) &&
+              !fe(n) &&
               (ie(n, r) === "multi_photo" ||
                 o(
                   "AdsMetadataConnectedSourcesUtils",
@@ -439,7 +439,7 @@ __d(
                 o(
                   "AdsMetadataConnectedSourcesUtils",
                 ).isEligibleForWebsiteMediaByCampaignAndAdgroup(e, t, n)) &&
-              ve());
+              Se());
     }
     function Z(e, t, n) {
       return g(e) ||
@@ -544,15 +544,23 @@ __d(
     function ue(e) {
       return e === !0 ? r("gkx")("1642") : r("gkx")("2450");
     }
-    var ce = e - 1;
-    function de(t) {
+    function ce() {
+      return o(
+        "AdsFlexibleFormatFDOGatingUtils",
+      ).isSASingleCollageFDOSectionRequired() &&
+        !o("AdsFlexibleFormatFDOGatingUtils").passGKForFDOSection(!0)
+        ? !1
+        : ue(!0);
+    }
+    var de = e - 1;
+    function me(t) {
       return t != null &&
         o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(t)
         ? e
-        : ce;
+        : de;
     }
-    var me = "site_links";
-    function pe(e, t) {
+    var pe = "site_links";
+    function _e(e, t) {
       var n, r;
       if (e == null) return [];
       var a = !o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(e),
@@ -572,7 +580,7 @@ __d(
       var s = F(e);
       return (
         P(e) &&
-          s >= de(e) &&
+          s >= me(e) &&
           o(
             "AdsFlexibleFormatCollageTemplateFitUtils",
           ).canComposeCollagePreview({
@@ -585,7 +593,7 @@ __d(
         i
       );
     }
-    function _e(e) {
+    function fe(e) {
       var t;
       if (e == null) return !1;
       var n =
@@ -609,14 +617,14 @@ __d(
       }
       return !1;
     }
-    function fe(e, t) {
+    function ge(e, t) {
       return e == null ||
         !o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) ||
-        _e(e)
+        fe(e)
         ? !1
         : re(!0, t);
     }
-    function ge(e) {
+    function he(e) {
       var t = e == null ? void 0 : e.creative;
       return e == null ||
         t == null ||
@@ -629,30 +637,30 @@ __d(
         ? !1
         : re(!0, "entrypoint");
     }
-    function he(e, t) {
+    function ye(e, t) {
       return (
         !o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
         o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) &&
         ie(e, t) === "not_multi_photo"
       );
     }
-    function ye(e, t, n) {
-      return e == null || !he(e, t) || _e(e) ? !1 : re(!0, n);
-    }
     function Ce(e, t, n) {
-      return e == null || ie(e, t) !== "multi_photo" || _e(e) ? !1 : re(!0, n);
+      return e == null || !ye(e, t) || fe(e) ? !1 : re(!0, n);
     }
-    function be(e) {
+    function be(e, t, n) {
+      return e == null || ie(e, t) !== "multi_photo" || fe(e) ? !1 : re(!0, n);
+    }
+    function ve(e) {
       return (
         e === "sa_single_image" ||
         e === "epa_single_media" ||
         e === "epa_multi_medias"
       );
     }
-    function ve() {
+    function Se() {
       return re(void 0, "entrypoint");
     }
-    function Se(e) {
+    function Re(e) {
       return e == null ||
         (!o("AdsObjectTypeUtils").isDynamicProductAd(e) &&
           (o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) ||
@@ -660,13 +668,13 @@ __d(
               o("AdsFlexibleFormatPacCarouselUtils").passGKForPACCarousel(
                 !0,
               )))) ||
-        ye(e) ||
-        Ce(e)
+        Ce(e) ||
+        be(e)
         ? !1
         : o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(e) &&
             !o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAd(e);
     }
-    function Re(e, t, n, r, o) {
+    function Le(e, t, n, r, o) {
       var a = e.originalFormat;
       if (a == null) return null;
       var i =
@@ -751,14 +759,14 @@ __d(
                 return babelHelpers.extends({}, e, { sticky_settings: u });
               });
     }
-    function Le(e) {
+    function Ee(e) {
       return (
         e === void 0 && (e = !1),
         o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals() ||
           e === !0
       );
     }
-    function Ee(e, t, n) {
+    function ke(e, t, n) {
       var r = e.originalFormat;
       if (r == null) return null;
       var o =
@@ -785,7 +793,7 @@ __d(
                   });
             });
     }
-    function ke(e, t, n, r) {
+    function Ie(e, t, n, r) {
       if (e.hasValue()) {
         var o,
           a = e.getValue(),
@@ -807,7 +815,7 @@ __d(
       }
       return null;
     }
-    function Ie(e) {
+    function Te(e) {
       switch (e) {
         case "DEFAULT":
           return "DEFAULT";
@@ -819,7 +827,7 @@ __d(
           return null;
       }
     }
-    function Te(e, t) {
+    function De(e, t) {
       var n, r;
       if (e == null || !t.isPCAUnifiedScaledAlpha) return e;
       var o =
@@ -850,10 +858,10 @@ __d(
         },
       });
     }
-    function De(e, t, n, r) {
+    function xe(e, t, n, r) {
       if (q(t, e)) return [];
       var a = [],
-        i = fe(e, r);
+        i = ge(e, r);
       return (
         (o(
           "AdsMetadataConnectedSourcesUtils",
@@ -878,10 +886,10 @@ __d(
         a
       );
     }
-    function xe() {
+    function $e() {
       return r("gkx")("23611");
     }
-    function $e(e, t) {
+    function Pe(e, t) {
       return !(
         e == null ||
         t == null ||
@@ -945,24 +953,25 @@ __d(
       (l.isExcludedFromEPACollageRollout = le),
       (l.isExcludedFromSASingleCollageRollout = se),
       (l.passGKForSASingleCollage = ue),
-      (l.MIXED_COLLAGE_STICKY_DATA_SOURCE = me),
-      (l.getEligibleMixedCollageDataSources = pe),
-      (l.isMultiPostExistingPostAd = _e),
-      (l.isEligibleForEPAFDOSurface = fe),
-      (l.isEPAFlowAwaitingPostSelection = ge),
-      (l.isEligibleForEPASingleMediaSurface = ye),
-      (l.isEligibleForEPAMultiMediaSurface = Ce),
-      (l.usesPECarouselIntroCardSplit = be),
-      (l.isSASingleCollageSurface = Se),
-      (l.getUpdatedReactiveControlSettingsForSticky = Re),
-      (l.shouldBlockReactiveControlDefaultOn = Le),
-      (l.getUpdatedReactiveControlSettingsForFeedbackSurvey = Ee),
-      (l.getStickyStatusFromUserSettingsLoadObject = ke),
-      (l.coerceFeatureActionToSourceAction = Ie),
-      (l.applyProfileCardMutationToPreviewConfig = Te),
-      (l.getEligibleDataSources = De),
-      (l.passGKForFDODebugger = xe),
-      (l.isAutoConvertedFfToMmuAd = $e));
+      (l.isSASingleCollageDefaultOnAllowed = ce),
+      (l.MIXED_COLLAGE_STICKY_DATA_SOURCE = pe),
+      (l.getEligibleMixedCollageDataSources = _e),
+      (l.isMultiPostExistingPostAd = fe),
+      (l.isEligibleForEPAFDOSurface = ge),
+      (l.isEPAFlowAwaitingPostSelection = he),
+      (l.isEligibleForEPASingleMediaSurface = Ce),
+      (l.isEligibleForEPAMultiMediaSurface = be),
+      (l.usesPECarouselIntroCardSplit = ve),
+      (l.isSASingleCollageSurface = Re),
+      (l.getUpdatedReactiveControlSettingsForSticky = Le),
+      (l.shouldBlockReactiveControlDefaultOn = Ee),
+      (l.getUpdatedReactiveControlSettingsForFeedbackSurvey = ke),
+      (l.getStickyStatusFromUserSettingsLoadObject = Ie),
+      (l.coerceFeatureActionToSourceAction = Te),
+      (l.applyProfileCardMutationToPreviewConfig = De),
+      (l.getEligibleDataSources = xe),
+      (l.passGKForFDODebugger = $e),
+      (l.isAutoConvertedFfToMmuAd = Pe));
   },
   98,
 );

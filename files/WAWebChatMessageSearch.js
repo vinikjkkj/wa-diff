@@ -45,8 +45,9 @@ __d(
         d = o("WAWebMsgCollection").MsgCollection.get(l),
         m = l,
         p = s,
-        _ = (t = d) == null ? void 0 : t.parentMsgKey;
-      _ &&
+        _ = p == null,
+        f = (t = d) == null ? void 0 : t.parentMsgKey;
+      f &&
         ((n = d) == null ? void 0 : n.associationType) ===
           o("WAWebMessageAssociation.flow").MessageAssociationType
             .MEDIA_ALBUM &&
@@ -54,69 +55,72 @@ __d(
           o("WAWebViewMode.flow").ViewModeSurface.CHAT,
           (a = d) == null ? void 0 : a.viewMode,
         ) &&
-        ((d = o("WAWebMsgCollection").MsgCollection.get(_)), (m = _), (p = d));
-      var f = o("WAWebThreadModelResolver").resolveThreadOrChat(c, u),
-        g = f !== c,
-        h = g ? u : void 0,
-        y = d != null ? d.getMsgChunk(h) : void 0,
-        C = Math.trunc((o("WAWebCollectionConstants").PAGE_SIZE / 3) * 2);
-      if (!y || !y.msgLoadState.contextLoaded) {
-        var b;
-        y ||
-          ((y = new (o("WAWebChatMsgsCollection").ChatMsgsCollection)()),
-          h != null && (y.threadId = h),
-          f.msgChunks.push(y),
-          d && y.add(d));
-        var v = {
+        ((d = o("WAWebMsgCollection").MsgCollection.get(f)),
+        (m = f),
+        (p = d),
+        (_ = !1));
+      var g = o("WAWebThreadModelResolver").resolveThreadOrChat(c, u),
+        h = g !== c,
+        y = h ? u : void 0,
+        C = d != null ? d.getMsgChunk(y) : void 0,
+        b = Math.trunc((o("WAWebCollectionConstants").PAGE_SIZE / 3) * 2);
+      if (!C || !C.msgLoadState.contextLoaded) {
+        var v;
+        C ||
+          ((C = new (o("WAWebChatMsgsCollection").ChatMsgsCollection)()),
+          y != null && (C.threadId = y),
+          g.msgChunks.push(C),
+          d && C.add(d));
+        var S = {
             anchor: d != null ? d.id : m,
-            count: C,
-            serverId: (b = d) == null ? void 0 : b.serverId,
-            threadId: h,
+            count: b,
+            serverId: (v = d) == null ? void 0 : v.serverId,
+            threadId: y,
           },
-          S = function () {
-            if (d) return d.getMsgChunk(h);
+          R = function () {
+            if (d) return d.getMsgChunk(y);
             if (m != null) {
               var e,
                 t = o("WAWebMsgCollection").MsgCollection.get(m);
-              return (e = t == null ? void 0 : t.getMsgChunk(h)) != null
+              return (e = t == null ? void 0 : t.getMsgChunk(y)) != null
                 ? e
-                : y;
+                : C;
             }
-            return y;
+            return C;
           },
-          R = o("WAWebMsgCountReporter").newMessageQueryEvent(
+          L = o("WAWebMsgCountReporter").newMessageQueryEvent(
             o("WAWebWamEnumWebcQueryTriggerType").WEBC_QUERY_TRIGGER_TYPE
               .SEARCH_RESULT_CLICK,
           );
         o("WAWebChatLoadMessages")
           .loadMsgsPromiseLoop({
             chat: c,
-            chatMightBeEmpty: p == null,
-            cmc: y,
+            chatMightBeEmpty: _,
+            cmc: C,
             dir: "around",
-            event: R,
+            event: L,
             msg: d,
             reqPromise: function () {
-              return o("WAWebMsgCollection").MsgCollection.getContext(v, S);
+              return o("WAWebMsgCollection").MsgCollection.getContext(S, R);
             },
           })
           .then(function (e) {
-            var t = S();
+            var t = R();
             t &&
-              y &&
-              t !== y &&
-              f.notifyMsgCollectionMerge({ cmc1: t, cmc2: y, cmcResult: t });
+              C &&
+              t !== C &&
+              g.notifyMsgCollectionMerge({ cmc1: t, cmc2: C, cmcResult: t });
             var n = e[0],
               a = m ? o("WAWebMsgCollection").MsgCollection.get(m) : d;
-            if (a && Array.isArray(n) && n.length < C) {
-              var i = a.getMsgChunk(h);
+            if (a && Array.isArray(n) && n.length < b) {
+              var i = a.getMsgChunk(y);
               ((r("nullthrows")(i).msgLoadState.noEarlierMsgs =
                 c.endOfHistoryTransferType !==
                 o("WAWebChatConstants")
                   .ConversationEndOfHistoryTransferModelPropType.INCOMPLETE),
-                y &&
-                  i !== y &&
-                  (y.msgLoadState.noEarlierMsgs =
+                C &&
+                  i !== C &&
+                  (C.msgLoadState.noEarlierMsgs =
                     c.endOfHistoryTransferType !==
                     o("WAWebChatConstants")
                       .ConversationEndOfHistoryTransferModelPropType
@@ -127,7 +131,7 @@ __d(
             p && (p.isQuotedMsgAvailable = !1);
           });
       }
-      return { collection: y, msg: d, key: m, highlightMsg: !0 };
+      return { collection: C, msg: d, key: m, highlightMsg: !0 };
     }
     function u(e) {
       var t = e.chat,

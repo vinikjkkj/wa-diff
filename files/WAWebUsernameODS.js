@@ -14,10 +14,18 @@ __d(
     function c() {
       r("WAWebODS").incr("web.username.key_row.read_only_click");
     }
+    function d() {
+      r("WAWebODS").incr("web.username.phone_number_row.read_only_view");
+    }
+    function m() {
+      r("WAWebODS").incr("web.username.phone_number_row.read_only_click");
+    }
     ((l.logUsernameSideSubHashCollision = e),
       (l.logUsernameSideSubNoLidForHash = s),
       (l.logUsernameKeyRowReadOnlyView = u),
-      (l.logUsernameKeyRowReadOnlyClick = c));
+      (l.logUsernameKeyRowReadOnlyClick = c),
+      (l.logUsernamePhoneNumberRowReadOnlyView = d),
+      (l.logUsernamePhoneNumberRowReadOnlyClick = m));
   },
   98,
 );
