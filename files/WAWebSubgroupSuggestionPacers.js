@@ -30,7 +30,6 @@ __d(
     }
     ((l.approveSuggestionPacer = d),
       (l.rejectSuggestionPacer = m),
-      (l.cancelSuggestionPacer = p),
       (l.getSubgroupSuggestionPacer = _));
   },
   98,

@@ -119,34 +119,45 @@ __d(
       });
     }
     function c(e) {
-      var t = e.message,
-        n = e.originMetadata,
-        r = n == null ? void 0 : n.origins;
-      r != null &&
-        r.length > 0 &&
-        (t.botMessageOrigins = r.map(function (e) {
-          var t = e.type;
-          return d(t);
-        }));
+      var t,
+        n = e.message,
+        r = e.originMetadata,
+        o = ((t = r == null ? void 0 : r.origins) != null ? t : [])
+          .map(function (e) {
+            var t = e.type;
+            return d(t);
+          })
+          .filter(Boolean);
+      o.length > 0 && (n.botMessageOrigins = o);
     }
     function d(e) {
-      return e ===
-        o("WAWebProtobufsAICommon.pb").BotMessageOrigin$BotMessageOriginType
-          .BOT_MESSAGE_ORIGIN_TYPE_META_AI_THREAD_WELCOME
-        ? "meta_ai_thread_welcome"
-        : e ===
+      return e == null
+        ? "ai_initiated"
+        : (function (e) {
+            if (
+              e ===
               o("WAWebProtobufsAICommon.pb")
                 .BotMessageOrigin$BotMessageOriginType
-                .BOT_MESSAGE_ORIGIN_TYPE_AI_INITIATED ||
-            e === null ||
-            e === void 0
-          ? "ai_initiated"
-          : (function () {
-              throw Error(
-                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                  e,
-              );
-            })();
+                .BOT_MESSAGE_ORIGIN_TYPE_AI_INITIATED
+            )
+              return "ai_initiated";
+            if (
+              e ===
+              o("WAWebProtobufsAICommon.pb")
+                .BotMessageOrigin$BotMessageOriginType
+                .BOT_MESSAGE_ORIGIN_TYPE_META_AI_THREAD_WELCOME
+            )
+              return "meta_ai_thread_welcome";
+            if (e === void 0) return null;
+            throw Error(
+              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                e,
+            );
+          })(
+            o(
+              "WAWebProtobufsAICommon.pb",
+            ).BotMessageOrigin$BotMessageOriginType.cast(e),
+          );
     }
     function m(e, t) {
       var n = [];

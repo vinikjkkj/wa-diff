@@ -16,8 +16,12 @@ __d(
     var e,
       s = 3e4,
       u = 16,
-      c = new Set(["accepted", "accepted_chip_pinned"]),
-      d = (function () {
+      c = 1005,
+      d = 1006,
+      m = 1015,
+      p = new Set([c, d, m]),
+      _ = new Set(["accepted", "accepted_chip_pinned"]),
+      f = (function () {
         function t(e) {
           var t, n, r, a, i, l;
           ((this.$4 = null),
@@ -96,19 +100,19 @@ __d(
                 d = function (t, n) {
                   return c({ cause: n, detail: t, status: "failed" }, !0);
                 },
-                p = function (n) {
-                  return d(f(n), _(n, t.$9));
+                m = function (n) {
+                  return d(v(n), b(n, t.$9));
                 },
-                g = !1,
-                h = [],
-                y = function (t) {
+                p = !1,
+                _ = [],
+                f = function (t) {
                   t instanceof ArrayBuffer
-                    ? h.length >= u
+                    ? _.length >= u
                       ? d(
                           "Noise channel received too many early frames",
                           "handshake_failed",
                         )
-                      : h.push(t.slice(0))
+                      : _.push(t.slice(0))
                     : d(
                         "Noise channel received non-binary data",
                         "handshake_failed",
@@ -118,70 +122,67 @@ __d(
                 d("channel closed", "closed");
                 return;
               }
-              var C =
-                n.privateAuth == null
-                  ? null
-                  : {
-                      auth: n.privateAuth,
-                      clientNonce: o(
-                        "WAWebHatchNoiseRvAuth",
-                      ).createNoiseClientNonce(),
-                      message1Hash: null,
-                      notaryToken: n.notaryToken,
-                    };
               try {
-                var b = t.$6(),
-                  v = o("WAWebHatchNoiseIngressUrl").buildNoiseWsUrl({
+                var C = y(n.privateAuth, n.notaryToken),
+                  S = t.$6(),
+                  R = o("WAWebHatchNoiseIngressUrl").buildNoiseWsUrl({
                     abraToken: n.abraToken,
                     notaryToken: C == null ? n.notaryToken : null,
                     vmId: n.vmId,
-                    appId: m(),
+                    appId: h(),
                     appVersion: o("WAWebBuildConstants")
                       .VERSION_BASE_WITH_WINDOWS_BUILD,
-                    requestId: b,
+                    requestId: S,
                   }),
-                  S = t.$13(v);
-                t.$10 = S;
-                var R = t.$5();
-                ((t.$4 = R),
-                  (S.binaryType = "arraybuffer"),
+                  L = t.$13(R);
+                t.$10 = L;
+                var E = t.$5();
+                ((t.$4 = E),
+                  (L.binaryType = "arraybuffer"),
                   (l = t.$7(function () {
                     return d("Noise handshake timed out", "handshake_timeout");
                   }, s)));
-                var L = function (t, n) {
+                var k = function (t, n, r) {
                   return c(
-                    g
-                      ? { cause: "ws_dropped", detail: n, status: "failed" }
+                    p
+                      ? {
+                          cause: "ws_dropped",
+                          close: r,
+                          detail: n,
+                          status: "failed",
+                        }
                       : {
                           cause: "unreachable",
                           detail: n,
-                          preOpenFailure: { event: t, requestId: b },
+                          preOpenFailure: { event: t, requestId: S },
                           status: "failed",
                         },
                     !0,
                   );
                 };
-                ((S.onerror = function () {
-                  return L("error", "Noise WebSocket failed");
+                ((L.onerror = function () {
+                  return k("error", "Noise WebSocket failed");
                 }),
-                  (S.onclose = function () {
-                    return L(
+                  (L.onclose = function (e) {
+                    var t = g(e);
+                    k(
                       "close",
                       "Noise WebSocket closed during handshake",
+                      t == null ? void 0 : { code: t, reason: e.reason },
                     );
                   }),
-                  (S.onopen = function () {
-                    ((g = !0), t.$16(S, R, C).catch(p));
+                  (L.onopen = function () {
+                    ((p = !0), t.$16(L, E, C).catch(m));
                   }));
-                var E = !1;
-                S.onmessage = function (n) {
-                  if (E) {
-                    y(n.data);
+                var I = !1;
+                L.onmessage = function (n) {
+                  if (I) {
+                    f(n.data);
                     return;
                   }
-                  ((E = !0),
+                  ((I = !0),
                     t
-                      .$17(S, R, n.data, h, C)
+                      .$17(L, E, n.data, _, C)
                       .then(function (n) {
                         if (t.$14) {
                           d("channel closed", "closed");
@@ -197,7 +198,7 @@ __d(
                         ),
                           c({ status: "ready", transport: n }, !1));
                       })
-                      .catch(p));
+                      .catch(m));
                 };
               } catch (e) {
                 d("Noise channel setup failed", "setup_failed");
@@ -233,91 +234,95 @@ __d(
             var c =
               i == null
                 ? await this.$19(s, n)
-                : await p(i, l, s, n.handshakeHash().slice());
+                : await C(i, l, s, n.handshakeHash().slice());
             (this.$18(), t.send(await n.writeMessage3(c)), this.$18());
             var d = await n.split(),
               m = d[0],
-              _ = d[1];
+              p = d[1];
             if ((n.destroy(), this.$14))
               throw (
                 m.destroy(),
-                _.destroy(),
+                p.destroy(),
                 r("err")("WAWebHatchNoiseChannel: closed during handshake")
               );
-            var f = null,
-              g = !1,
+            var _ = null,
+              f = !1,
               h = null,
-              y = function (t) {
+              y = null,
+              b = function (t) {
                 var e;
-                h == null &&
-                  ((h = t), (a.length = 0), (e = f) == null || e.onFailure(t));
-              },
-              C = function (n) {
-                (y(n), e.close());
-              },
-              b = function () {
-                if (((a.length = 0), h == null)) {
-                  var e;
-                  (e = f) == null || e.onClose();
-                }
+                y == null &&
+                  ((y = t),
+                  (a.length = 0),
+                  (e = _) == null || e.onFailure(t, h));
               },
               v = function (n) {
-                if (!(h != null || e.$14)) {
+                (b(n), e.close());
+              },
+              S = function () {
+                if (((a.length = 0), y == null)) {
+                  var e;
+                  (e = _) == null || e.onClose(h);
+                }
+              },
+              R = function (n) {
+                if (!(y != null || e.$14)) {
                   if (!(n instanceof ArrayBuffer)) {
-                    C("Noise channel received non-binary data");
+                    v("Noise channel received non-binary data");
                     return;
                   }
-                  var t = f;
+                  var t = _;
                   t != null
                     ? t.onMessage(n)
                     : a.length >= u
-                      ? C("Noise channel received too many early frames")
+                      ? v("Noise channel received too many early frames")
                       : a.push(n.slice(0));
                 }
               },
-              S = {
+              L = {
                 attach: function (n) {
-                  if (g)
+                  if (f)
                     throw r("err")(
                       "WAWebHatchNoiseChannel: transport already attached",
                     );
-                  if (((g = !0), h != null)) {
-                    n.onFailure(h);
+                  if (((f = !0), y != null)) {
+                    n.onFailure(y, h);
                     return;
                   }
                   if (e.$14) {
-                    n.onClose();
+                    n.onClose(h);
                     return;
                   }
-                  f = n;
+                  _ = n;
                   var t = a.splice(0);
                   for (var o of t) {
-                    if (h != null || e.$14) break;
+                    if (y != null || e.$14) break;
                     n.onMessage(o);
                   }
                 },
                 close: function () {
                   return e.close();
                 },
-                decryptCipher: _,
+                decryptCipher: p,
                 encryptCipher: m,
                 socket: t,
               };
             return (
-              (this.$12 = b),
-              (this.$11 = S),
+              (this.$12 = S),
+              (this.$11 = L),
               (this.$4 = null),
               (t.onopen = null),
               (t.onmessage = function (e) {
-                return v(e.data);
+                return R(e.data);
               }),
               (t.onerror = function () {
-                return C("Noise WebSocket failed");
+                return v("Noise WebSocket failed");
               }),
               (t.onclose = function (t) {
-                t.wasClean ? e.close() : C("Noise WebSocket closed");
+                ((h = g(t)),
+                  t.wasClean ? e.close() : v("Noise WebSocket closed"));
               }),
-              S
+              L
             );
           }),
           (n.$19 = async function (t, n) {
@@ -359,44 +364,60 @@ __d(
           t
         );
       })();
-    function m() {
+    function g(e) {
+      return p.has(e.code) ? null : e.code;
+    }
+    function h() {
       return o("WAWebMobilePlatforms").isSMB()
         ? (656096963291760).toString()
         : (0x97e965c4439a).toString();
     }
-    async function p(e, t, n, a) {
+    function y(e, t) {
+      if (e == null) return null;
+      if (t == null)
+        throw r("err")(
+          "WAWebHatchNoiseChannel: a confidential VM needs a notary token",
+        );
+      return {
+        auth: e,
+        clientNonce: o("WAWebHatchNoiseRvAuth").createNoiseClientNonce(),
+        message1Hash: null,
+        notaryToken: t,
+      };
+    }
+    async function C(e, t, n, a) {
       var i = e.auth,
         l = e.clientNonce,
         s = e.message1Hash,
         u = e.notaryToken,
-        d = o("WAWebHatchNoiseRvAuth").decodeRvChallenge(t);
+        c = o("WAWebHatchNoiseRvAuth").decodeRvChallenge(t);
       if (s == null)
         throw r("err")("WAWebHatchNoiseChannel: msg1 hash missing");
-      var m = await i.verifyAttestation({
-        attestationBundle: d.attestation,
+      var d = await i.verifyAttestation({
+        attestationBundle: c.attestation,
         clientNonce: l.slice(),
         serverStaticPublicKey: n,
       });
-      if (!c.has(m))
+      if (!_.has(d))
         throw new (o("WAWebHatchAttestationErrors").HatchAttestationError)(
           "PolicyViolation",
           "attestation verdict was not accepted",
         );
-      var p = await i.resolveRvKey();
+      var m = await i.resolveRvKey();
       try {
         return await o("WAWebHatchNoiseRvAuth").buildRvMessage3({
-          challenge: d,
+          challenge: c,
           clientNonce: l,
           message1Hash: s,
           message2Hash: a,
           notaryToken: u,
-          rvKey: p,
+          rvKey: m,
         });
       } finally {
-        o("WAWebHatchNoiseBytes").zeroBytes(p);
+        o("WAWebHatchNoiseBytes").zeroBytes(m);
       }
     }
-    function _(e, t) {
+    function b(e, t) {
       return t || o("WAWebHatchAttestationErrors").isHatchAttestationError(e)
         ? "attestation_rejected"
         : e instanceof o("WAWebHatchNoiseRvAuth").WAWebHatchNoiseRvError
@@ -414,14 +435,14 @@ __d(
                   })()
           : "handshake_failed";
     }
-    function f(e) {
+    function v(e) {
       return e instanceof o("WAWebHatchNoiseRvAuth").WAWebHatchNoiseRvError
         ? "Noise handshake failed: " + e.code
         : o("WAWebHatchAttestationErrors").isHatchAttestationError(e)
           ? "Noise handshake failed: attestation " + e.kind
           : "Noise handshake failed";
     }
-    ((l.HANDSHAKE_TIMEOUT_MS = s), (l.WAWebHatchNoiseChannel = d));
+    ((l.HANDSHAKE_TIMEOUT_MS = s), (l.WAWebHatchNoiseChannel = f));
   },
   98,
 );

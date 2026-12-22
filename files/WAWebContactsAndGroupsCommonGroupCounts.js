@@ -46,7 +46,6 @@ __d(
     }
     ((l.NO_COMMON_GROUP_COUNTS = e),
       (l.getCommonGroupChats = s),
-      (l.isCommonGroupChat = u),
       (l.getCommonGroupCounts = c),
       (l.getCommonGroupCount = d));
   },

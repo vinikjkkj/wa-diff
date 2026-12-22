@@ -1,7 +1,6 @@
 __d(
   "WAWebMultiStepFormPayloadParser",
   [
-    "WAWebABProps",
     "WAWebMultiStepFormChoiceParser",
     "WAWebMultiStepFormData",
     "WAWebMultiStepFormInputFieldsParser",
@@ -67,11 +66,8 @@ __d(
           : e.component === "ChoicePicker"
             ? o("WAWebMultiStepFormChoiceParser").parseChoicePicker(t, e, !0)
             : e.component === "CompositePillWithChoicePicker"
-              ? o("WAWebABProps").getABPropConfigValue("im_a2ui_appt_web")
-                ? o("WAWebMultiStepFormPillParser").parseCompositePill(t, e)
-                : null
-              : e.component === "InputFields" &&
-                  o("WAWebABProps").getABPropConfigValue("im_a2ui_appt_web")
+              ? o("WAWebMultiStepFormPillParser").parseCompositePill(t, e)
+              : e.component === "InputFields"
                 ? o("WAWebMultiStepFormInputFieldsParser").parseInputFields(
                     t,
                     e,

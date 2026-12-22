@@ -2,7 +2,6 @@ __d(
   "WAWebPowerAdminHubDirectAddMembersAction",
   [
     "WALogger",
-    "WATimeUtils",
     "WAWebABProps",
     "WAWebBackendErrors",
     "WAWebBackendRuntime",
@@ -44,7 +43,7 @@ __d(
         u = s.alreadyMembers,
         c = s.candidates,
         d = u.map(function (e) {
-          return S(e, "alreadyMember", null);
+          return v(e, "alreadyMember", null);
         }),
         m = _(c.length, f(a));
       if (m != null) return { reason: m, receipts: d, type: "blocked" };
@@ -52,13 +51,13 @@ __d(
           ((r = a.groupMetadata) == null ? void 0 : r.isLidAddressingMode) ===
           !0,
         b = h(c, C),
-        v = b.recipients,
+        S = b.recipients,
         R = b.unresolved,
         L = R.map(function (e) {
-          return S(e, "failed", null);
+          return v(e, "failed", null);
         });
-      if (v.length === 0) return { receipts: [].concat(d, L), type: "sent" };
-      var E = await y(a.id, v);
+      if (S.length === 0) return { receipts: [].concat(d, L), type: "sent" };
+      var E = await y(a.id, S);
       return { receipts: [].concat(d, L, E), type: "sent" };
     }
     function p(e) {
@@ -169,7 +168,7 @@ __d(
             ),
           t.map(function (e) {
             var t = e.wid;
-            return S(t, i == null ? "unknown" : "failed", i);
+            return v(t, i == null ? "unknown" : "failed", i);
           })
         );
       }
@@ -195,7 +194,7 @@ __d(
           if (a != null) {
             var i,
               s = (i = c[a.code]) != null ? i : "failed";
-            return S(o, s, a.code, s === "privacyRestricted" ? v(a) : null);
+            return v(o, s, a.code, s === "privacyRestricted" ? a : null);
           }
           var d =
             (t = u.get(n.toString())) != null
@@ -203,7 +202,7 @@ __d(
               : r.phoneNumber == null
                 ? null
                 : u.get(b(r.phoneNumber).toString());
-          return d == null ? S(o, "unknown", null) : S(o, "failed", d);
+          return d == null ? v(o, "unknown", null) : v(o, "failed", d);
         })
       );
     }
@@ -220,18 +219,10 @@ __d(
       var t;
       return (t = o("WAWebLidMigrationUtils").toUserLid(e)) != null ? t : e;
     }
-    function v(e) {
-      var t = e.invite_code,
-        n = e.invite_code_exp,
-        r = Number(n);
-      return t == null || t === "" || !(r > o("WATimeUtils").unixTime())
-        ? null
-        : { code: t, expiration: r };
-    }
-    function S(e, t, n, r) {
+    function v(e, t, n, r) {
       return r == null
         ? { code: n, status: t, wid: e }
-        : { code: n, invite: r, status: t, wid: e };
+        : { code: n, participant: r, status: t, wid: e };
     }
     ((l.MAX_DIRECT_ADD_MEMBERS = u),
       (l.getDirectAddMembersBlockedReason = d),

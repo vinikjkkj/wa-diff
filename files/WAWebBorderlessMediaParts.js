@@ -14,14 +14,12 @@ __d(
     "getErrorSafe",
     "isStringNullOrEmpty",
     "nullthrows",
-    "react",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = s || (s = o("react")),
-      c = 1e3,
-      d = {
+      u = 1e3,
+      c = {
         canPlay: !1,
         isPlaying: !1,
         isRequested: !1,
@@ -29,42 +27,42 @@ __d(
         play: r("WAWebNoop"),
         stop: r("WAWebNoop"),
       };
-    function m(e, t) {
+    function d(e, t) {
       return e === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? "photo"
         : t
           ? "gif"
           : "video";
     }
-    function p(e, t) {
+    function m(e, t) {
       return e === "video" && parseInt(t, 10)
         ? o("WAWebClock").Clock.durationStr(t)
         : null;
     }
-    function _(e) {
+    function p(e) {
       var t = e.durationStr,
         n = e.mediaKind,
         r = e.mediaStage,
         o = e.mediaTransfer,
         a = e.previewUrl;
       if (a == null) return "media_no_preview";
-      var i = n === "video" ? f(t, r) : null;
+      var i = n === "video" ? _(t, r) : null;
       return i != null
         ? i
-        : n !== "photo" && L.includes(r)
+        : n !== "photo" && R.includes(r)
           ? "media_not_downloaded"
-          : o == null && !E.includes(r)
+          : o == null && !L.includes(r)
             ? "media_not_ready"
             : null;
     }
-    function f(e, t) {
+    function _(e, t) {
       return e == null
         ? "media_no_duration"
         : t === o("WAWebMediaTypes").MediaDataStage.RESOLVED
           ? "media_pip"
           : null;
     }
-    function g(e) {
+    function f(e) {
       var t = e.accessibilityLabel,
         n = e.aspectRatio,
         r = e.fullHeight,
@@ -72,12 +70,12 @@ __d(
         a = e.src;
       return {
         alt: t != null ? t : "",
-        height: r != null ? r : c,
+        height: r != null ? r : u,
         src: a,
-        width: o != null ? o : Math.round(c * (n > 0 ? n : 1)),
+        width: o != null ? o : Math.round(u * (n > 0 ? n : 1)),
       };
     }
-    function h(e, t, n) {
+    function g(e, t, n) {
       return e === "photo"
         ? o("WAWebHDMediaUtils").isHdPhoto(t, n)
         : e === "video"
@@ -91,7 +89,7 @@ __d(
                 );
               })();
     }
-    function y(e) {
+    function h(e) {
       var t = e.durationStr,
         n = e.handlers,
         o = e.image,
@@ -122,7 +120,7 @@ __d(
                 );
               })();
     }
-    function C(e, t, n) {
+    function y(e, t, n) {
       var r,
         a = n.loadedSize,
         i = n.size;
@@ -138,7 +136,7 @@ __d(
           ? {
               isUploading: e.isUploading,
               onPress: l,
-              progress: (r = b(a, i)) != null ? r : void 0,
+              progress: (r = C(a, i)) != null ? r : void 0,
               state: "inProgress",
             }
           : e.state === "failed"
@@ -150,12 +148,12 @@ __d(
                 );
               })();
     }
-    function b(e, t) {
+    function C(e, t) {
       return t == null || t <= 0 || e == null || e <= 0
         ? null
         : Math.min(1, e / t);
     }
-    function v(e) {
+    function b(e) {
       var t,
         n = e.gif,
         r = e.isMsgVisible,
@@ -167,7 +165,7 @@ __d(
           var e = o("WAWebMsgCollection").MsgCollection.get(l.id);
           e != null &&
             o("WAWebCmd").Cmd.mediaViewerModal(
-              a === "photo" ? { getZoomNode: R(r), msg: e } : { msg: e },
+              a === "photo" ? { getZoomNode: S(r), msg: e } : { msg: e },
             );
         };
       if (i != null) {
@@ -176,16 +174,16 @@ __d(
             c == null
               ? void 0
               : function () {
-                  T(l, c);
+                  I(l, c);
                 };
         return babelHelpers.extends({}, s, {
-          keyActivation: S(a, d, u),
+          keyActivation: v(a, d, u),
           onPress: i.state === "downloadable" ? d : void 0,
           onTransferPress: d,
         });
       }
       var m = (t = s.onPlay) != null ? t : u,
-        p = S(a, m, u);
+        p = v(a, m, u);
       return n.isPlaying
         ? babelHelpers.extends({}, s, { keyActivation: p })
         : babelHelpers.extends({}, s, {
@@ -194,7 +192,7 @@ __d(
             onPress: m,
           });
     }
-    function S(e, t, n) {
+    function v(e, t, n) {
       return e === "photo"
         ? null
         : e === "video"
@@ -210,7 +208,7 @@ __d(
                 );
               })();
     }
-    function R(e) {
+    function S(e) {
       return function (t) {
         var n = e == null ? void 0 : e(t);
         return n != null && typeof n != "boolean" && "getImgNode" in n
@@ -218,15 +216,12 @@ __d(
           : null;
       };
     }
-    var L = [
-        o("WAWebMediaTypes").MediaDataStage.INIT,
-        o("WAWebMediaTypes").MediaDataStage.EXISTS,
+    var R = [
+        (s = o("WAWebMediaTypes")).MediaDataStage.INIT,
+        s.MediaDataStage.EXISTS,
       ],
-      E = [
-        o("WAWebMediaTypes").MediaDataStage.RESOLVED,
-        o("WAWebMediaTypes").MediaDataStage.PROGRESSIVE_READY,
-      ];
-    function k(e, t, n) {
+      L = [s.MediaDataStage.RESOLVED, s.MediaDataStage.PROGRESSIVE_READY];
+    function E(e, t, n) {
       return e === o("WAWebMediaTypes").MediaDataStage.INIT ||
         e === o("WAWebMediaTypes").MediaDataStage.EXISTS ||
         e === o("WAWebMediaTypes").MediaDataStage.NEED_POKE
@@ -239,7 +234,7 @@ __d(
               ? { action: "cancelUpload", isUploading: !0, state: "inProgress" }
               : e === o("WAWebMediaTypes").MediaDataStage.FINALIZING ||
                   e === o("WAWebMediaTypes").MediaDataStage.REUPLOADING
-                ? { action: I(n, e), isUploading: !0, state: "inProgress" }
+                ? { action: k(n, e), isUploading: !0, state: "inProgress" }
                 : e === o("WAWebMediaTypes").MediaDataStage.PREPARING ||
                     e === o("WAWebMediaTypes").MediaDataStage.REMOTE_UPLOADING
                   ? { action: null, isUploading: !0, state: "inProgress" }
@@ -262,7 +257,7 @@ __d(
                           }
                         : null;
     }
-    function I(e, t) {
+    function k(e, t) {
       return e === "photo"
         ? "cancelUpload"
         : e === "video"
@@ -278,13 +273,13 @@ __d(
                 );
               })();
     }
-    function T(e, t) {
+    function I(e, t) {
       var n = o("WAWebMsgCollection").MsgCollection.get(e.id);
       if (n != null)
         e: {
           if (t === "download") {
             n.forceDownloadMediaEvenIfExpensive().catch(
-              D("borderless-media-download-failed"),
+              T("borderless-media-download-failed"),
             );
             break e;
           }
@@ -297,12 +292,12 @@ __d(
             break e;
           }
           if (t === "resumeUpload") {
-            n.resumeUpload().catch(D("borderless-media-resume-upload-failed"));
+            n.resumeUpload().catch(T("borderless-media-resume-upload-failed"));
             break e;
           }
           if (t === "resumeRemoteUpload") {
             n.resumeRemoteUpload().catch(
-              D("borderless-media-resume-remote-upload-failed"),
+              T("borderless-media-resume-remote-upload-failed"),
             );
             break e;
           }
@@ -312,7 +307,7 @@ __d(
           );
         }
     }
-    function D(t) {
+    function T(t) {
       return function (n) {
         o("WALogger")
           .ERROR(
@@ -327,7 +322,7 @@ __d(
           .sendLogs(t);
       };
     }
-    function x(e, t, n, a, i) {
+    function D(e, t, n, a, i) {
       var l = t instanceof r("WAWebMediaOpaqueData") ? t.url() : null;
       return e === "video" || l != null
         ? l
@@ -339,19 +334,19 @@ __d(
             ? i
             : null;
     }
-    ((l.MEDIA_RATIO_BASE = c),
-      (l.NO_GIF_PLAYBACK = d),
-      (l.getMediaKind = m),
-      (l.getVideoDurationStr = p),
-      (l.getMediaFallbackReason = _),
-      (l.getMediaImage = g),
-      (l.getIsHd = h),
-      (l.getBorderlessMedia = y),
-      (l.getTransfer = C),
-      (l.getMediaHandlers = v),
-      (l.READY_MEDIA_STAGES = E),
-      (l.getMediaTransfer = k),
-      (l.getPreviewUrl = x));
+    ((l.MEDIA_RATIO_BASE = u),
+      (l.NO_GIF_PLAYBACK = c),
+      (l.getMediaKind = d),
+      (l.getVideoDurationStr = m),
+      (l.getMediaFallbackReason = p),
+      (l.getMediaImage = f),
+      (l.getIsHd = g),
+      (l.getBorderlessMedia = h),
+      (l.getTransfer = y),
+      (l.getMediaHandlers = b),
+      (l.READY_MEDIA_STAGES = L),
+      (l.getMediaTransfer = E),
+      (l.getPreviewUrl = D));
   },
   98,
 );

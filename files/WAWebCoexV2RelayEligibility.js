@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebABProps",
+    "WAWebAeaModuleLoadObserver",
     "WAWebAeaRollout",
     "WAWebApiVerifiedBusinessName",
     "WAWebCoexV2GatingUtils",
@@ -22,8 +23,18 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d;
-    async function m(t) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "ThreadStateStore",
+        function () {
+          return n("cr:17538");
+        },
+      );
+    async function p(t) {
       var n = t.chatId,
         a = t.stanzaTo;
       if (
@@ -75,7 +86,7 @@ __d(
         );
       }
     }
-    function p(e, t) {
+    function _(e, t) {
       return (
         (e == null ? void 0 : e.statelessSessionEnabled) === !0 &&
         (t.isHosted() ||
@@ -83,30 +94,30 @@ __d(
             o("WAWebSendMsgCommonApi").isPrimaryDevice(t)))
       );
     }
-    async function _(e, t) {
+    async function f(e, t) {
       await Promise.all(
         t
           .filter(function (t) {
-            return !t.isHosted() && p(e, t);
+            return !t.isHosted() && _(e, t);
           })
           .map(function (e) {
             return o("WAWebSignalSessionApi").deleteRemoteSession(e);
           }),
       );
     }
-    async function f(e) {
+    async function g(e) {
       if (!e.isUser() || e.isBot() || e.isFbidBot()) return !1;
       var t =
         ((await o("WAWebCoexV2HostedContactUtils").isPeerCoexV2HostedContact(
           e,
         )) &&
           !(await o("WAWebCoexV2HostedContactUtils").isPeerCoexV2Blocked(e))) ||
-        (await L());
+        (await E());
       return t ? o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled() : !1;
     }
-    async function g(e, t) {
+    async function h(e, t) {
       if (
-        !v(e, t) ||
+        !S(e, t) ||
         !(await o("WAWebCoexV2UserAgentEligibility").isSelfCoexV2Hosted())
       )
         return null;
@@ -115,7 +126,7 @@ __d(
         ? null
         : { agentCopyIsRequired: !0, kind: "user_agent", selfLid: n };
     }
-    function h(e) {
+    function y(e) {
       var t = e.hasFbidBotDevice,
         n = e.isBotInvokeMessage,
         r = e.isResendingMsg,
@@ -125,22 +136,22 @@ __d(
         ? null
         : { agentCopyIsRequired: !1, kind: "invoked_agent", relayPlan: a };
     }
-    function y(e, t) {
+    function C(e, t) {
       return (e == null ? void 0 : e.agentCopyIsRequired) === !0 && t === 0;
     }
-    async function C(e) {
+    async function b(e) {
       var t = e.chat,
         n = e.chatId,
         r = e.isAeaE2eeSend,
         a = e.msgProtobuf,
         i = e.option,
         l = e.stanzaTo;
-      if (!S(a, l, i)) return null;
+      if (!R(a, l, i)) return null;
       var c = await Promise.all([
           o("WAWebCoexV2UserAgentEligibility").isSelfCoexV2Hosted(),
           o("WAWebCoexV2HostedContactUtils").isPeerCoexV2Hosted(n),
           o("WAWebCoexV2HostedContactUtils").isPeerCoexV2Blocked(n),
-          r != null ? r : b(n, a),
+          r != null ? r : v(n, a),
         ]),
         d = c[0],
         m = c[1],
@@ -162,7 +173,7 @@ __d(
       )
         return null;
       var g = d ? o("WAWebUserPrefsMeUser").getMaybeMeLidUser() : null,
-        h = f && !p ? R(t == null ? void 0 : t.accountLid, l) : null,
+        h = f && !p ? L(t == null ? void 0 : t.accountLid, l) : null,
         y =
           h != null &&
           (await o("WAWebCoexV2HostedContactUtils").isPeerCoexV2Blocked(h));
@@ -181,19 +192,20 @@ __d(
         ? null
         : { peerLid: C, selfIsCoexV2: d, selfLid: g };
     }
-    async function b(e, t) {
-      var a,
-        i = (a = t.protocolMessage) == null ? void 0 : a.type;
+    async function v(e, t) {
+      var n,
+        a = (n = t.protocolMessage) == null ? void 0 : n.type,
+        i = m();
       if (
-        n("cr:17538") == null ||
-        i === o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type.REVOKE ||
-        i ===
+        i == null ||
+        a === o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type.REVOKE ||
+        a ===
           o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
             .MESSAGE_UNSCHEDULE
       )
         return !1;
       try {
-        return await n("cr:17538").isAeaEnforcedE2eeChat(e);
+        return await i.isAeaEnforcedE2eeChat(e);
       } catch (e) {
         return (
           o("WALogger")
@@ -209,14 +221,14 @@ __d(
         );
       }
     }
-    function v(e, t) {
+    function S(e, t) {
       return (
         o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled() &&
         o("WAWebCoexV2UserAgentEligibility").isCoexV2UserAgentTarget(e) &&
         o("WAWebCoexV2SupportedMsgTypes").isCoexV2SupportedProtobuf(t)
       );
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       return (
         o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled() &&
         n.fanoutType === o("WAWebMsgFanoutTypes").FanoutType.CHAT &&
@@ -227,7 +239,7 @@ __d(
         o("WAWebCoexV2SupportedMsgTypes").isCoexV2SupportedProtobuf(e)
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       var n =
         e != null && e.isLid() ? e : o("WAWebLidMigrationUtils").toUserLid(t);
       return (
@@ -243,20 +255,20 @@ __d(
         n
       );
     }
-    function L() {
+    function E() {
       return o("WAWebUserPrefsMeUser").getMaybeMeLidUser() == null
         ? Promise.resolve(!1)
         : o("WAWebCoexV2UserAgentEligibility").isSelfCoexV2Hosted();
     }
-    ((l.resolveCoexV2SimpleSignalPolicy = m),
-      (l.shouldUseCoexV2StatelessSession = p),
-      (l.deleteCoexV2SimpleSignalPrimarySessions = _),
-      (l.genIsCoexV2RelayEligibleSend = f),
-      (l.getCoexV2AgentSendPlan = g),
-      (l.getCoexV2InvokedAgentSendPlan = h),
-      (l.shouldRejectCoexV2AgentSend = y),
-      (l.getCoexV2RelaySendPlan = C),
-      (l.shouldAeaStopRelayCopy = b));
+    ((l.resolveCoexV2SimpleSignalPolicy = p),
+      (l.shouldUseCoexV2StatelessSession = _),
+      (l.deleteCoexV2SimpleSignalPrimarySessions = f),
+      (l.genIsCoexV2RelayEligibleSend = g),
+      (l.getCoexV2AgentSendPlan = h),
+      (l.getCoexV2InvokedAgentSendPlan = y),
+      (l.shouldRejectCoexV2AgentSend = C),
+      (l.getCoexV2RelaySendPlan = b),
+      (l.shouldAeaStopRelayCopy = v));
   },
   98,
 );

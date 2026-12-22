@@ -50,7 +50,11 @@ __d(
       ).publishStoredAiResponseReceipts(e);
     }
     function p(e) {
-      return (delete e.pollNameHashHistory, e);
+      return (
+        delete e.pollNameHashHistory,
+        delete e.pollOriginalOptionHashes,
+        e
+      );
     }
     async function _(e) {
       e.length !== 0 &&

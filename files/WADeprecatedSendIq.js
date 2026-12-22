@@ -1,12 +1,12 @@
 __d(
   "WADeprecatedSendIq",
   [
-    "Promise",
     "WAAckParser",
     "WAComms",
     "WAErrors",
     "WALogger",
     "WAParseIqResponse",
+    "WAResolvable",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -42,56 +42,39 @@ __d(
     function p(e, t) {
       return _(e, t).then(function () {});
     }
-    function _(t, r, a) {
-      return new (s || (s = n("Promise")))(function (i) {
-        var l = o("WAComms").singletonOrThrowIfUninitialized(
+    function _(t, n, r) {
+      return new Promise(function (a) {
+        var i = o("WAComms").singletonOrThrowIfUninitialized(
           "deprecatedSendStanzaAndReturnAck",
         );
-        if (a != null && !l.isSocketConnected()) {
-          i(
-            (s || (s = n("Promise"))).reject(
-              new (o("WAErrors").Disconnected)(),
-            ),
-          );
+        if (r != null && !i.isSocketConnected()) {
+          a(Promise.reject(new (o("WAErrors").Disconnected)()));
           return;
         }
-        var u = a == null ? null : a - Date.now();
-        if (u != null && u <= 0) {
-          i((s || (s = n("Promise"))).reject(new (o("WAErrors").Offline)()));
+        var l = r == null ? null : r - Date.now();
+        if (l != null && l <= 0) {
+          a(Promise.reject(new (o("WAErrors").Offline)()));
           return;
         }
-        var c = function (t) {
-            var e = o("WAAckParser").AckParser.parse(t);
-            return !e.error && o("WAAckParser").ackMatchesTemplate(e.success, r)
-              ? t
-              : null;
-          },
-          d = null,
-          m = {
-            type: "ack",
-            parseAndTest: c,
-            resolve: function (t) {
-              (d != null && self.clearTimeout(d), i(t));
+        var s = null,
+          u = g(
+            t,
+            n,
+            l == null ? o("WAComms").DEFAULT_SOCKET_ID : i.socketId,
+            function (e) {
+              (s != null && self.clearTimeout(s), a(e));
             },
-            stanza: t,
-            attachedToSocketId:
-              u == null ? o("WAComms").DEFAULT_SOCKET_ID : l.socketId,
-            orderedId: o("WAComms").getAndIncrementNextOrderedId(),
-          };
+          );
         if (
-          ((d =
-            u == null
+          ((s =
+            l == null
               ? null
               : self.setTimeout(function () {
-                  (l.removeAckHandler(m),
-                    m.resolve(
-                      (s || (s = n("Promise"))).reject(
-                        new (o("WAErrors").Offline)(),
-                      ),
-                    ));
-                }, u)),
-          l.addAckHandler(m),
-          !l.isSocketConnected())
+                  (i.removeAckHandler(u),
+                    u.resolve(Promise.reject(new (o("WAErrors").Offline)())));
+                }, l)),
+          i.addAckHandler(u),
+          !i.isSocketConnected())
         ) {
           o("WALogger").LOG(
             e ||
@@ -101,13 +84,68 @@ __d(
           );
           return;
         }
-        l.callStanza(t).catch(function (e) {
-          (l.removeAckHandler(m),
-            m.resolve((s || (s = n("Promise"))).reject(e)));
-        });
+        var c = function (t) {
+          (i.removeAckHandler(u), u.resolve(Promise.reject(t)));
+        };
+        try {
+          i.callStanza(t).catch(c);
+        } catch (e) {
+          c(e);
+        }
       });
     }
-    function f(e, t) {
+    async function f(e, t, n, r) {
+      var a = r === void 0 ? {} : r,
+        i = a.onFrameQueued,
+        l = o("WAComms").getComms();
+      if (
+        !(l instanceof o("WAComms").Comms) ||
+        n === o("WAComms").DEFAULT_SOCKET_ID ||
+        l.socketId !== n ||
+        !l.isSocketConnected()
+      )
+        return null;
+      var u = new (o("WAResolvable").Resolvable)(),
+        c = g(e, t, n, function (e) {
+          return u.resolve(e);
+        });
+      (l.addAckHandler(c), u.promise.catch(function () {}));
+      try {
+        var d = await l.callStanza(e, void 0, n);
+        if (d === !1) return null;
+        if (d === !0)
+          try {
+            i == null || i();
+          } catch (e) {
+            o("WALogger").LOG(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "Failed to report a queued frame",
+                ])),
+            );
+          }
+        return await u.promise;
+      } finally {
+        l.removeAckHandler(c);
+      }
+    }
+    function g(e, t, n, r) {
+      var a = function (n) {
+        var e = o("WAAckParser").AckParser.parse(n);
+        return !e.error && o("WAAckParser").ackMatchesTemplate(e.success, t)
+          ? n
+          : null;
+      };
+      return {
+        type: "ack",
+        parseAndTest: a,
+        resolve: r,
+        stanza: e,
+        attachedToSocketId: n,
+        orderedId: o("WAComms").getAndIncrementNextOrderedId(),
+      };
+    }
+    function h(e, t) {
       o("WAComms").castSmaxStanza(e, t);
     }
     ((l.deprecatedSendIq = u),
@@ -116,7 +154,8 @@ __d(
       (l.deprecatedSendIqWithoutRetry = m),
       (l.deprecatedSendStanzaAndWaitForAck = p),
       (l.deprecatedSendStanzaAndReturnAck = _),
-      (l.deprecatedCastStanza = f));
+      (l.sendStanzaOnSocketAndReturnAck = f),
+      (l.deprecatedCastStanza = h));
   },
   98,
 );

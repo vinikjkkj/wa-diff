@@ -278,18 +278,20 @@ __d(
         },
         chatDeleteMessages: function (t) {
           var e = t.chatId,
-            n = t.messageIds,
-            r = t.removeLoaded,
-            a = o("WAWebChatCollection").ChatCollection.get(
+            n = t.committed,
+            r = t.messageIds,
+            a = t.removeLoaded,
+            i = o("WAWebChatCollection").ChatCollection.get(
               o("WAWebWidFactory").createWid(e),
             );
-          a != null &&
-            (r === !0
+          i != null &&
+            (a === !0
               ? o("WAWebRemoveDeletedMsgsFromChat").removeDeletedMsgsFromChat(
-                  a,
+                  i,
+                  r,
                   n,
                 )
-              : a.deleteMessages(n));
+              : i.deleteMessages(r));
         },
         chatDelete: function (t) {
           var e = t.chatId,

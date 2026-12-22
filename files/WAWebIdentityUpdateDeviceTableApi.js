@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebAdvDeviceNotificationApi",
     "WAWebAdvUpdateParticipantApi",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiContact",
     "WAWebApiDeviceList",
     "WAWebApiGetDeviceUpdateLock",
@@ -26,8 +27,22 @@ __d(
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f;
-    function g(e, t) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m,
+      p,
+      _,
+      f,
+      g = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "AdvState",
+        function () {
+          return n("cr:16885");
+        },
+      );
+    function h(e, t) {
       return e == null
         ? t === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED
           ? t
@@ -49,7 +64,7 @@ __d(
                   );
                 })();
     }
-    async function h(t, n, a, i, l) {
+    async function y(t, n, a, i, l) {
       (a === void 0 && (a = !1),
         await Promise.all(
           n
@@ -57,7 +72,7 @@ __d(
               return e.id !== o("WAJids").DEFAULT_DEVICE_ID;
             })
             .map(function (e) {
-              return v(
+              return S(
                 o("WAWebWidFactory").createDeviceWidFromUserAndDevice(
                   t.user,
                   t.server,
@@ -74,7 +89,7 @@ __d(
           .filter(function (e) {
             return e !== o("WAJids").DEFAULT_DEVICE_ID;
           }),
-        d = g(i, l);
+        d = h(i, l);
       d === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED &&
         (o("WALogger").LOG(
           e ||
@@ -88,7 +103,7 @@ __d(
           "WAWebBizCoexHostedAddVerification",
         ).assertThrowsWidAdvTypeFromVerificationCache(t),
         await o("WAWebUserPrefsMultiDevice").setHaveProcessedCoexAdv());
-      var m = await b(
+      var m = await v(
           [
             {
               wid: t,
@@ -161,8 +176,9 @@ __d(
           ),
         o("WAWebBizCoexUtils").sendWamCoexPrivacySysMsgInsertSuccess(_));
     }
-    async function y(e) {
-      var t = e.deviceUpdateResult,
+    async function C(e) {
+      var t,
+        n = e.deviceUpdateResult,
         a = e.offline,
         i = a === void 0 ? !1 : a,
         l = e.shouldAddHostedSystemMsgIfApplicable,
@@ -170,10 +186,10 @@ __d(
         p = [],
         _ = [],
         f = !1,
-        h = !1,
         y = !1,
-        S = [];
-      (t.forEach(function (e) {
+        C = !1,
+        R = [];
+      (n.forEach(function (e) {
         var t = e.currentRecord,
           n = e.update,
           r = e.wid,
@@ -198,17 +214,17 @@ __d(
             },
           ),
           c = t == null,
-          d = g(
+          d = h(
             t == null ? void 0 : t.advAccountType,
             n == null ? void 0 : n.advAccountType,
           );
         (d === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED &&
-          (S.length < 3 && S.push(r == null ? void 0 : r.toLogString()),
+          (R.length < 3 && R.push(r == null ? void 0 : r.toLogString()),
           o(
             "WAWebBizCoexHostedAddVerification",
           ).assertThrowsWidAdvTypeFromVerificationCache(r)),
-          d != null && (h = !0),
-          d === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED && (y = !0),
+          d != null && (y = !0),
+          d === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED && (C = !0),
           p.push({
             wid: r,
             added: s,
@@ -227,7 +243,7 @@ __d(
           }),
           o("WAWebUserUtils").isMeAccount(r) && u.length > 0 && (f = !0));
       }),
-        S.length > 0 &&
+        R.length > 0 &&
           o("WALogger").LOG(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -235,17 +251,17 @@ __d(
                 " wids => ",
                 "",
               ])),
-            S.length,
-            S,
+            R.length,
+            R,
           ),
-        y === !0 &&
+        C === !0 &&
           (await o("WAWebUserPrefsMultiDevice").setHaveProcessedCoexAdv()));
-      var R = await b(p, i, (i || s) && h),
-        L = R.chatIds,
-        E = R.encryptedNotifications;
+      var L = await v(p, i, (i || s) && y),
+        E = L.chatIds,
+        k = L.encryptedNotifications;
       Promise.all(
         _.map(function (e) {
-          return v(e);
+          return S(e);
         }),
       ).catch(function (e) {
         o("WALogger")
@@ -260,24 +276,24 @@ __d(
             "remove identity of deleted devices failed when applying device update",
           );
       });
-      var k = C(t, p, E.length > 0),
-        I = [];
+      var I = b(n, p, k.length > 0),
+        T = [];
       await o("WAWebApiGetDeviceUpdateLock").getDeviceUpdateLock({
         callback: async function () {
           var e =
-              E.length > 0
+              k.length > 0
                 ? o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
+                    k,
                     E,
-                    L,
                     !1,
                   )
                 : Promise.resolve(),
-            n = o(
+            t = o(
               "WAWebAdvUpdateParticipantApi",
             ).bulkUpdateGroupParticipantsInTransaction(p),
             a = o("WAWebApiDeviceList")
               .bulkCreateOrReplaceDeviceRecord(
-                t.map(function (e) {
+                n.map(function (e) {
                   return e.update;
                 }),
               )
@@ -314,38 +330,38 @@ __d(
                     });
                 })
               : Promise.resolve(),
-            l = k.map(function (e) {
+            l = I.map(function (e) {
               var t = e.advAccountType,
                 n = e.wid;
               return (
-                I.push({
+                T.push({
                   contactId: o("WAWebWidFactory").asUserWidOrThrow(n),
                   advAccountType: t,
                 }),
                 o("WAWebApiContact").updateContactAdvHostedType(n, t)
               );
             });
-          await Promise.all([e, n, a, i].concat(l));
+          await Promise.all([e, t, a, i].concat(l));
         },
-        hasAdvAccountTypeChange: k.length > 0,
-        hasNewNotification: E.length > 0,
+        hasAdvAccountTypeChange: I.length > 0,
+        hasNewNotification: k.length > 0,
         shouldUpdateSyncdMissingKeyDevices: f,
       });
-      for (var T of I)
+      for (var D of T)
         o("WAWebBackendApi").frontendFireAndForget(
           "updateContactAdvAccountType",
-          T,
+          D,
         );
-      (n("cr:16885") == null ||
-        n("cr:16885").observeAeaAdvStates(
-          t.flatMap(function (e) {
+      ((t = g()) == null ||
+        t.observeAeaAdvStates(
+          n.flatMap(function (e) {
             var t = e.update,
               n = e.wid;
             return t.advAccountType == null
               ? []
               : [{ user: n, advAccountType: t.advAccountType }];
           }),
-          t.some(function (e) {
+          n.some(function (e) {
             var t = e.currentRecord,
               n = e.update;
             return (
@@ -355,9 +371,9 @@ __d(
             );
           }),
         ),
-        o("WAWebBizCoexUtils").sendWamCoexPrivacySysMsgInsertSuccess(E));
+        o("WAWebBizCoexUtils").sendWamCoexPrivacySysMsgInsertSuccess(k));
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       if (!r("justknobx")._("247"))
         return n
           ? t.flatMap(function (e) {
@@ -385,7 +401,7 @@ __d(
           : [];
       });
     }
-    async function b(e, t, n) {
+    async function v(e, t, n) {
       n === void 0 && (n = !1);
       var r = n,
         a =
@@ -404,7 +420,7 @@ __d(
       if (!t || s) {
         var u = await o("WAWebDBEncryptMultipleMsgs").encryptMultipleDBMsgs(l);
         return (
-          S(l).catch(function (e) {
+          R(l).catch(function (e) {
             o("WALogger")
               .ERROR(
                 p ||
@@ -441,7 +457,7 @@ __d(
         { chatIds: [], encryptedNotifications: [] }
       );
     }
-    async function v(e) {
+    async function S(e) {
       try {
         await Promise.all([
           o("WAWebSignalSessionApi").deleteRemoteInfo(e),
@@ -458,7 +474,7 @@ __d(
         );
       }
     }
-    function S(e) {
+    function R(e) {
       return Promise.all(
         e.map(function (e) {
           return o("WAWebBackendApi").frontendSendAndReceive(
@@ -475,7 +491,7 @@ __d(
         }),
       );
     }
-    ((l.clearDeviceRecord = h), (l.bulkApplyDeviceUpdate = y));
+    ((l.clearDeviceRecord = y), (l.bulkApplyDeviceUpdate = C));
   },
   98,
 );

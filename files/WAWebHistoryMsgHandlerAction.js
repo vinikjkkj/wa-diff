@@ -9,6 +9,7 @@ __d(
     "WAWebAddonProcessMsgs",
     "WAWebAddonProcessMsgsUtils",
     "WAWebAdvHostedAccountTypeSystemMsg",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiContact",
     "WAWebApiFilterAndReplaceMessages",
     "WAWebAsISOCountryCode",
@@ -102,16 +103,24 @@ __d(
       M,
       w,
       A,
-      F;
-    async function O(t) {
-      var a = t.chunkDownloadFinishTimestamp,
-        i = t.chunkInfo,
-        l = t.historyLidPnMappings,
-        I = t.historySyncDataAppliedMetric,
-        T = t.historySyncDownloadMetric,
-        D = t.newLidMetadata,
-        x = t.newUsernameUpdates,
-        $ = t.proto;
+      F,
+      O = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "HistorySync",
+        function () {
+          return n("cr:21347");
+        },
+      );
+    async function B(t) {
+      var n,
+        a,
+        i = t.chunkDownloadFinishTimestamp,
+        l = t.chunkInfo,
+        I = t.historyLidPnMappings,
+        T = t.historySyncDataAppliedMetric,
+        D = t.historySyncDownloadMetric,
+        x = t.newLidMetadata,
+        $ = t.newUsernameUpdates,
+        P = t.proto;
       o("WALogger")
         .LOG(
           e ||
@@ -119,24 +128,24 @@ __d(
               "[history sync][initial bootstrap] preprocessing started, ",
               "",
             ])),
-          o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(i),
+          o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(l),
         )
         .tags("history-sync");
-      var P = [],
-        N = {},
+      var N = [],
         M = {},
-        w = new Map(),
-        A = {},
-        F = [],
-        O = new Map(),
-        B = new Set(),
-        W = 0,
-        j = [],
-        K = [],
+        w = {},
+        A = new Map(),
+        F = {},
+        B = [],
+        W = new Map(),
+        q = new Set(),
+        K = 0,
         Q = [],
-        X = o(
+        X = [],
+        Y = [],
+        J = o(
           "WAWebHistorySyncNotificationCommonUtils",
-        ).getLidMappingAsStringSet(l);
+        ).getLidMappingAsStringSet(I);
       o("WAWebCurrentUser").isEmployee() &&
         o("WALogger")
           .LOG(
@@ -146,29 +155,29 @@ __d(
                 ". ",
                 "...",
               ])),
-            X == null ? void 0 : X.size,
-            o("WAWebHistorySyncNotificationCommonUtils").getLidsForLogging(X),
+            J == null ? void 0 : J.size,
+            o("WAWebHistorySyncNotificationCommonUtils").getLidsForLogging(J),
           )
           .verbose();
-      var Y = new Map(),
-        J = [],
-        Z = 0,
-        ee = 0,
+      var Z = new Map(),
+        ee = [],
         te = 0,
-        ne = [],
-        re =
+        ne = 0,
+        re = 0,
+        oe = [],
+        ae =
           o(
             "WAWebBizCoexGatingUtils",
           ).smbHostedLazySystemMsgInsertInHistorySyncEnabled() &&
           (await o("WAWebUserPrefsMultiDevice").getIsHostedMeAccount()) === !0,
-        oe = async function (t) {
+        ie = async function (t) {
           var e,
             n,
             a,
+            i,
             s,
             u,
-            c,
-            d = t.id;
+            c = t.id;
           o("WAWebCurrentUser").isEmployee() &&
             o("WALogger").LOG(
               v ||
@@ -177,16 +186,16 @@ __d(
                   " with ",
                   " messages",
                 ])),
-              d,
+              c,
               t.messages.length,
             );
-          var m = o("WAWebWidFactory").createWid(d);
-          if (m.isNewsletter()) return 0;
-          var p = U(m, t);
-          if (p.result === "skip-chat") return 0;
-          if (p.result === "extracted") {
-            var _ = p.accountLid;
-            if (w.has(_))
+          var d = o("WAWebWidFactory").createWid(c);
+          if (d.isNewsletter()) return 0;
+          var m = V(d, t);
+          if (m.result === "skip-chat") return 0;
+          if (m.result === "extracted") {
+            var p = m.accountLid;
+            if (A.has(p))
               return (
                 o("WALogger")
                   .ERROR(
@@ -198,65 +207,65 @@ __d(
                   .sendLogs("duplicated-account-lid-in-history-sync"),
                 0
               );
-            w.set(_, m);
-          } else p.result;
-          var f = m,
-            g,
-            h =
+            A.set(p, d);
+          } else m.result;
+          var _ = d,
+            f,
+            g =
               o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat() &&
-              m.isRegularUserPn() &&
-              p.accountLid != null;
+              d.isRegularUserPn() &&
+              m.accountLid != null;
           if (
-            (h &&
-              p.accountLid != null &&
-              (Z++,
-              J.length < 3 &&
-                J.push(m.toLogString() + " -> " + p.accountLid.toLogString()),
-              (f = p.accountLid),
-              (g = m.toString())),
-            m.isUser())
+            (g &&
+              m.accountLid != null &&
+              (te++,
+              ee.length < 3 &&
+                ee.push(d.toLogString() + " -> " + m.accountLid.toLogString()),
+              (_ = m.accountLid),
+              (f = d.toString())),
+            d.isUser())
           ) {
-            if (m.isLid()) {
-              var y = t.pnJid;
-              y != null &&
-                P.push({
-                  lid: m,
-                  pn: o("WAWebWidFactory").createUserWidOrThrow(y),
+            if (d.isLid()) {
+              var h = t.pnJid;
+              h != null &&
+                N.push({
+                  lid: d,
+                  pn: o("WAWebWidFactory").createUserWidOrThrow(h),
                 });
-              var C = t.displayName,
-                b = t.shareOwnPn;
-              if (C != null || b != null) {
-                var I = {};
-                (C != null && (I.displayNameLID = C),
-                  b != null && (I.shareOwnPn = b),
-                  D.push({ lid: m, data: I }));
+              var y = t.displayName,
+                C = t.shareOwnPn;
+              if (y != null || C != null) {
+                var b = {};
+                (y != null && (b.displayNameLID = y),
+                  C != null && (b.shareOwnPn = C),
+                  x.push({ lid: d, data: b }));
               }
             } else if (t.lidJid != null) {
               var T = o("WAWebWidFactory").createUserLidOrThrow(t.lidJid);
-              P.push({ lid: T, pn: m });
+              N.push({ lid: T, pn: d });
             }
           }
-          var x = t.name;
-          f.isBot() && x != null && x !== "" && K.push({ name: x, wid: f });
+          var D = t.name;
+          _.isBot() && D != null && D !== "" && X.push({ name: D, wid: _ });
           var $ = [];
-          W += t.messages.length;
-          var q = [],
-            V = new Set(),
-            H = [];
-          (t.messages.length === 0 && (N[d] = -1),
-            r("isStringNullOrEmpty")(t.pHash) || (A[d] = t.pHash));
-          var oe,
-            ae = !1,
+          K += t.messages.length;
+          var P = [],
+            O = new Set(),
+            U = [];
+          (t.messages.length === 0 && (M[c] = -1),
+            r("isStringNullOrEmpty")(t.pHash) || (F[c] = t.pHash));
+          var H,
+            G = !1,
             ie = [],
             le = 0,
             se = 0;
           (t.messages.forEach(function (e, n) {
-            var a, s, u, c;
+            var a, i, s, u;
             if (n === t.messages.length - 1) {
-              var p = o("WALongInt").maybeNumberOrThrowIfTooLarge(e.msgOrderId);
-              p != null && (N[d] = p);
+              var m = o("WALongInt").maybeNumberOrThrowIfTooLarge(e.msgOrderId);
+              m != null && (M[c] = m);
             }
-            var _ =
+            var p =
               (e == null ||
               (a = e.message) == null ||
               (a = a.message) == null ||
@@ -265,20 +274,20 @@ __d(
                 : a.type) ===
               o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
                 .REQUEST_WELCOME_MESSAGE;
-            if (_) {
+            if (p) {
               le++;
               return;
             }
-            var g =
+            var f =
               (e == null ||
-              (s = e.message) == null ||
-              (s = s.message) == null ||
-              (s = s.protocolMessage) == null
+              (i = e.message) == null ||
+              (i = i.message) == null ||
+              (i = i.protocolMessage) == null
                 ? void 0
-                : s.type) ===
+                : i.type) ===
               o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
                 .BOT_MEMU_ONBOARDING_MESSAGE;
-            if (g) {
+            if (f) {
               se++;
               return;
             }
@@ -293,146 +302,146 @@ __d(
                   "WAWebBizCoexGatingUtils",
                 ).smbHostedLazySystemMsgInsertInHistorySyncEnabled() &&
                 n === 0 &&
-                f.isUser() &&
+                _.isUser() &&
                 t.systemMessageToInsert != null
               )
                 switch (t.systemMessageToInsert) {
                   case o("WAWebProtobufsHistorySync.pb").PrivacySystemMessage
                     .E2EE_MSG: {
-                    if (re) break;
-                    var h = o(
+                    if (ae) break;
+                    var g = o(
                       "WAWebAdvHostedAccountTypeSystemMsg",
                     ).genAdvAccountTypeChangeNotificationMsg({
                       accountTypeChangedUser:
                         o("WAWebUserUtils").getMeUserOrThrow(),
-                      chatId: f,
+                      chatId: _,
                       newAdvAccountType: o("WAWebProtobufsAdv.pb")
                         .ADVEncryptionType.E2EE,
                     });
-                    (q.push(h),
+                    (P.push(g),
+                      o(
+                        "WAWebBizCoexUtils",
+                      ).sendWamCoexPrivacySysMsgHistorySyncInsert(g));
+                    break;
+                  }
+                  case o("WAWebProtobufsHistorySync.pb").PrivacySystemMessage
+                    .NE2EE_SELF: {
+                    if (!ae) break;
+                    var h = o(
+                      "WAWebAdvHostedAccountTypeSystemMsg",
+                    ).genAdvAccountTypeSelfTransitionToCoexNotificationMsg(
+                      _,
+                      o("WAWebUserUtils").getMeUserOrThrow(),
+                    );
+                    (P.push(h),
                       o(
                         "WAWebBizCoexUtils",
                       ).sendWamCoexPrivacySysMsgHistorySyncInsert(h));
                     break;
                   }
                   case o("WAWebProtobufsHistorySync.pb").PrivacySystemMessage
-                    .NE2EE_SELF: {
-                    if (!re) break;
-                    var y = o(
-                      "WAWebAdvHostedAccountTypeSystemMsg",
-                    ).genAdvAccountTypeSelfTransitionToCoexNotificationMsg(
-                      f,
-                      o("WAWebUserUtils").getMeUserOrThrow(),
-                    );
-                    (q.push(y),
-                      o(
-                        "WAWebBizCoexUtils",
-                      ).sendWamCoexPrivacySysMsgHistorySyncInsert(y));
-                    break;
-                  }
-                  case o("WAWebProtobufsHistorySync.pb").PrivacySystemMessage
                     .NE2EE_OTHER: {
-                    var C = o(
+                    var y = o(
                       "WAWebAdvHostedAccountTypeSystemMsg",
                     ).genAdvAccountTypeChangeNotificationMsg({
                       accountTypeChangedUser:
                         o("WAWebUserUtils").getMeUserOrThrow(),
-                      chatId: f,
+                      chatId: _,
                       newAdvAccountType: o("WAWebProtobufsAdv.pb")
                         .ADVEncryptionType.HOSTED,
                     });
-                    (q.push(C),
+                    (P.push(y),
                       o(
                         "WAWebBizCoexUtils",
-                      ).sendWamCoexPrivacySysMsgHistorySyncInsert(C));
+                      ).sendWamCoexPrivacySysMsgHistorySyncInsert(y));
                   }
                 }
-              var b = o(
+              var C = o(
                   "WAWebHistorySyncNotificationCommonUtils",
                 ).parseWebMsgInfoAndReturnNullOnFailure({
-                  protobufChatId: m,
+                  protobufChatId: d,
                   message: e.message,
-                  chunkInfo: i,
-                  allLidMapping: X,
-                  totalMissingMapping: Y,
-                  historyLidPnMappings: l,
-                  dbChatId: f,
+                  chunkInfo: l,
+                  allLidMapping: J,
+                  totalMissingMapping: Z,
+                  historyLidPnMappings: I,
+                  dbChatId: _,
                 }),
-                v =
-                  ((u = e.message) == null ||
-                  (u = u.message) == null ||
-                  (u = u.commentMessage) == null
+                b =
+                  ((s = e.message) == null ||
+                  (s = s.message) == null ||
+                  (s = s.commentMessage) == null
                     ? void 0
-                    : u.targetMessageKey) == null,
-                S = (b == null ? void 0 : b.associationType) != null;
-              if (v) {
-                var R;
-                (b != null &&
-                  V.has(b.id.toString()) &&
-                  V.delete(b == null ? void 0 : b.id.toString()),
-                  (b != null &&
-                    b.type === o("WAWebMsgType").MSG_TYPE.INTERACTIVE &&
-                    b.ctwaContext != null) ||
-                    q.push(b));
-                var L =
-                    (R = e.message) == null ||
-                    (R = R.message) == null ||
-                    (R = R.extendedTextMessage) == null ||
-                    (R = R.contextInfo) == null
+                    : s.targetMessageKey) == null,
+                v = (C == null ? void 0 : C.associationType) != null;
+              if (b) {
+                var S;
+                (C != null &&
+                  O.has(C.id.toString()) &&
+                  O.delete(C == null ? void 0 : C.id.toString()),
+                  (C != null &&
+                    C.type === o("WAWebMsgType").MSG_TYPE.INTERACTIVE &&
+                    C.ctwaContext != null) ||
+                    P.push(C));
+                var R =
+                    (S = e.message) == null ||
+                    (S = S.message) == null ||
+                    (S = S.extendedTextMessage) == null ||
+                    (S = S.contextInfo) == null
                       ? void 0
-                      : R.externalAdReply,
-                  E = b != null ? b : {},
-                  k = E.from,
-                  I = E.id,
-                  T = E.to;
+                      : S.externalAdReply,
+                  L = C != null ? C : {},
+                  E = L.from,
+                  k = L.id,
+                  T = L.to;
                 if (
-                  L != null &&
-                  (I == null ? void 0 : I.fromMe) != null &&
-                  k != null &&
+                  R != null &&
+                  (k == null ? void 0 : k.fromMe) != null &&
+                  E != null &&
                   T != null &&
                   o("WAWebCTWAGatingUtils").shouldGenerateAGMMsgs(
-                    L,
-                    I.fromMe,
-                    f,
+                    R,
+                    k.fromMe,
+                    _,
                   )
                 ) {
                   var D,
                     x = new (r("WAWebMsgKey"))({
-                      fromMe: !I.fromMe,
-                      remote: f,
+                      fromMe: !k.fromMe,
+                      remote: _,
                       id: r("WAWebMsgKey").newId_DEPRECATED(),
                     }),
-                    P = o(
+                    N = o(
                       "WAWebMsgAGMProcessing",
                     ).genHistoryAutomatedGreetingMsg({
                       msgKey: x,
-                      ctwaContext: L,
-                      to: k,
+                      ctwaContext: R,
+                      to: E,
                       from: T,
                       msgTimestamp:
                         (D = e.message) == null ? void 0 : D.messageTimestamp,
                     });
-                  q.push(P);
+                  P.push(N);
                 }
               }
-              if (b != null && S) {
-                var M = b.parentMsgKey.toString();
-                (V.add(M), H.push(b));
+              if (C != null && v) {
+                var w = C.parentMsgKey.toString();
+                (O.add(w), U.push(C));
               }
               (($ = $.concat(
                 o("WAWebAddonProcessMsgsUtils").parseHistorySyncMsg({
                   webMsgInfo: e.message,
-                  parsedWebMsgInfo: b,
-                  isFromCag: (c = t.isDefaultSubgroup) != null ? c : !1,
+                  parsedWebMsgInfo: C,
+                  isFromCag: (u = t.isDefaultSubgroup) != null ? u : !1,
                 }),
               )),
-                (b == null ? void 0 : b.subtype) === "biz_bot_1p_disclosure" &&
-                  (oe = o("WAWebBotTypes").BizBotType.BIZ_1P),
-                (b == null ? void 0 : b.subtype) === "biz_bot_3p_disclosure" &&
-                  (oe = o("WAWebBotTypes").BizBotType.BIZ_3P),
-                (b == null ? void 0 : b.subtype) ===
+                (C == null ? void 0 : C.subtype) === "biz_bot_1p_disclosure" &&
+                  (H = o("WAWebBotTypes").BizBotType.BIZ_1P),
+                (C == null ? void 0 : C.subtype) === "biz_bot_3p_disclosure" &&
+                  (H = o("WAWebBotTypes").BizBotType.BIZ_3P),
+                (C == null ? void 0 : C.subtype) ===
                   "ctwa_consumer_data_sharing_disclosure_system_message" &&
-                  (ae = !0),
+                  (G = !0),
                 (ie = o(
                   "WAWebMmSignalSharingExpirationWindowUtils",
                 ).getUpdatedMmSignalSharingExpirationWindowFromHistorySync(
@@ -460,12 +469,12 @@ __d(
                 se,
               ));
           var ue;
-          if (V.size > 0) {
+          if (O.size > 0) {
             var ce = o(
               "WAWebProcessMessageAssociationMessages",
             ).classifyAssociatedMsgsFromHistorySyncUsingMissingParentsCache(
-              H,
-              V,
+              U,
+              O,
             );
             ce != null &&
               ce.validAssociatedMsgs &&
@@ -473,36 +482,36 @@ __d(
                 ce == null ? void 0 : ce.validAssociatedMsgs,
               ));
           }
-          ((q = o(
+          ((P = o(
             "WAWebApiFilterAndReplaceMessages",
-          ).filterAndReplaceMessagesInitialHistorySync(q, ue)),
-            (q = q.reverse()));
+          ).filterAndReplaceMessagesInitialHistorySync(P, ue)),
+            (P = P.reverse()));
           var de = o(
             "WAWebLimitSharingProtoUtils",
           ).getAcp2SettingFromProtocolHistorySyncConversation(t);
           if (
             de != null &&
-            (O.set(f.toString(), de),
+            (W.set(_.toString(), de),
             o("WAWebLimitSharingProtoUtils").shouldInjectAcp2HistorySyncNotice(
               de,
-              f,
-              q,
+              _,
+              P,
             ))
           ) {
             var me = babelHelpers.extends(
               {},
-              o("WAWebContactSystemMsg").genAcp2UpdateSystemMsg(f, de),
+              o("WAWebContactSystemMsg").genAcp2UpdateSystemMsg(_, de),
               { t: Math.floor(Number(de.settingTimestamp) / 1e3) },
             );
-            q.push(me);
+            P.push(me);
           }
           var pe = t.contactPrimaryIdentityKey;
-          if (pe && r("WAWebWid").isUser(f)) {
+          if (pe && r("WAWebWid").isUser(_)) {
             var _e = o("WAWebSignalCommonUtils").bufferToStr(
               o("WAWebCryptoCurve25519").toSignalCurvePubKey(pe),
             );
-            j.push({
-              userId: o("WAWebWidFactory").asUserWidOrThrow(f),
+            Q.push({
+              userId: o("WAWebWidFactory").asUserWidOrThrow(_),
               identityKey: _e,
               aeaAccountType: t.contactAccountEncryptionAttestationType,
               nonE2EeType: t.nonE2EeType,
@@ -510,8 +519,8 @@ __d(
           }
           var fe = t.nonE2EeType;
           fe != null &&
-            p.accountLid != null &&
-            Q.push({ user: p.accountLid, nonE2EeType: fe });
+            m.accountLid != null &&
+            Y.push({ user: m.accountLid, nonE2EeType: fe });
           var ge, he, ye;
           if (((e = t.disappearingMode) == null ? void 0 : e.initiator) != null)
             switch (t.disappearingMode.initiator) {
@@ -563,26 +572,26 @@ __d(
                   ", ",
                   "",
                 ])),
-              m,
-              f,
-              (ve = p.accountLid) != null ? ve : "n/a",
-              f.isRegularUser()
+              d,
+              _,
+              (ve = m.accountLid) != null ? ve : "n/a",
+              _.isRegularUser()
                 ? o("WAWebApiContact").getAlternateUserWid(
-                    o("WAWebWidFactory").asUserWidOrThrow(f),
+                    o("WAWebWidFactory").asUserWidOrThrow(_),
                   )
                 : "n/a",
             );
           }
-          var Se = p.accountLid,
+          var Se = m.accountLid,
             Re = babelHelpers.extends(
               {
                 t: o("WALongInt").maybeNumberOrThrowIfTooLarge(
-                  (s = t.conversationTimestamp) != null
-                    ? s
+                  (i = t.conversationTimestamp) != null
+                    ? i
                     : t.lastMsgTimestamp,
                 ),
                 accountLid: Se,
-                id: f,
+                id: _,
                 unreadCount: t.unreadCount,
                 ephemeralDuration: t.ephemeralExpiration,
                 ephemeralSettingTimestamp: t.ephemeralSettingTimestamp,
@@ -590,8 +599,8 @@ __d(
                 disappearingModeTrigger: he,
                 disappearingModeInitiatedByMe: ye,
                 endOfHistoryTransferType:
-                  (u = t.endOfHistoryTransferType) != null
-                    ? u
+                  (s = t.endOfHistoryTransferType) != null
+                    ? s
                     : o("WAWebChatConstants")
                         .ConversationEndOfHistoryTransferModelPropType
                         .INCOMPLETE,
@@ -607,18 +616,18 @@ __d(
                 tcToken: be ? t.tcToken : null,
                 tcTokenTimestamp: be ? t.tcTokenTimestamp : null,
                 tcTokenSenderTimestamp: t.tcTokenSenderTimestamp,
-                bizBotSystemMsgType: oe,
-                hasCtwaConsumerDataSharingDisclosureSystemMsg: ae || void 0,
+                bizBotSystemMsgType: H,
+                hasCtwaConsumerDataSharingDisclosureSystemMsg: G || void 0,
                 isLocked: t.locked,
                 limitSharing: o(
                   "WAWebLimitSharingProtoUtils",
                 ).getLimitSharingFromProtocolHistorySyncConversation(t),
-                capiThreadControl: G(t.maibaAiThreadEnabled),
-                historyChatId: g,
+                capiThreadControl: z(t.maibaAiThreadEnabled),
+                historyChatId: f,
               },
             );
           if (
-            (f.isLid() && (Re.lidOriginType = z(t.lidOriginType)),
+            (_.isLid() && (Re.lidOriginType = j(t.lidOriginType)),
             t.archived != null && (Re.archive = t.archived),
             t.authAgentParentCompanyName != null)
           ) {
@@ -627,12 +636,12 @@ __d(
               (Re.obaPhoneNumber =
                 (Le = t.authAgentObaPhoneNumber) != null ? Le : ""));
           }
-          ((c = ie) != null &&
-            c.length &&
+          ((u = ie) != null &&
+            u.length &&
             (Re.mmSignalSharingExpirationWindow = o(
               "WAWebMmSignalSharingExpirationWindowUtils",
             ).getSortedMmSignalSharingExpirationWindowFromHistorySync(ie)),
-            ne.push(
+            oe.push(
               o("WAWebHistorySyncNotificationUtils")
                 .saveGroupMetadataForLeftGroup(t, Re.id)
                 .catch(function (e) {
@@ -646,16 +655,16 @@ __d(
                     .tags("history-sync");
                 }),
             ));
-          var Ee = f.toString(),
-            ke = B.has(d);
-          ke ? ee++ : B.add(d);
-          var Ie = Object.prototype.hasOwnProperty.call(M, Ee);
-          (Ie ? te++ : ke || F.push(Re),
-            (M[Ee] = { chatInfo: Re, msgs: q, unifiedAddons: $ }));
+          var Ee = _.toString(),
+            ke = q.has(c);
+          ke ? ne++ : q.add(c);
+          var Ie = Object.prototype.hasOwnProperty.call(w, Ee);
+          (Ie ? re++ : ke || B.push(Re),
+            (w[Ee] = { chatInfo: Re, msgs: P, unifiedAddons: $ }));
         },
-        ae;
-      for (var ie of $.conversations) ae = await oe(ie);
-      (Z > 0 &&
+        le;
+      for (var se of P.conversations) le = await ie(se);
+      (te > 0 &&
         o("WALogger").LOG(
           u ||
             (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -663,35 +672,35 @@ __d(
               " chat ids => ",
               "",
             ])),
-          Z,
-          J,
+          te,
+          ee,
         ),
-        ee > 0 &&
+        ne > 0 &&
           o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
                 "[history sync] found ",
                 " duplicated protobuf conversation ids during initial sync",
               ])),
-            ee,
+            ne,
           ),
-        te > 0 &&
+        re > 0 &&
           o("WALogger").LOG(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
                 "[history sync] found ",
                 " duplicated db conversation ids during initial sync",
               ])),
-            te,
+            re,
           ));
-      for (var le of $.accounts) {
-        var se = V(le);
-        se && x.push(se);
+      for (var ue of P.accounts) {
+        var ce = H(ue);
+        ce && $.push(ce);
       }
-      var ue = o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(
-        i,
-        W,
-        F.length,
+      var de = o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(
+        l,
+        K,
+        B.length,
       );
       (o("WALogger")
         .LOG(
@@ -700,40 +709,40 @@ __d(
               "[history sync][initial bootstrap] preprocessing completed, ",
               "",
             ])),
-          ue,
+          de,
         )
         .tags("history-sync"),
-        P.length > 0 &&
+        N.length > 0 &&
           (o("WALogger").LOG(
             p ||
               (p = babelHelpers.taggedTemplateLiteralLoose([
                 "[history sync] saving ",
                 " LIDxPN mappings obtained from conversations",
               ])),
-            P.length,
+            N.length,
           ),
           await o("WAWebDBCreateLidPnMappings").createLidPnMappings({
-            mappings: P,
+            mappings: N,
             write: "now",
             identityChangeHandlingEnabled: !1,
             learningSource: "history-msg-handler",
           })),
-        (T.mdBootstrapMessagesCount = W),
-        (T.mdBootstrapChatsCount = $.conversations.length),
+        (D.mdBootstrapMessagesCount = K),
+        (D.mdBootstrapChatsCount = P.conversations.length),
         o("WAWebHistorySyncNotificationUtils").commitHistoryDownloadedMetric({
-          chunkDownloadFinishTimestamp: a,
-          historySyncDownloadMetric: T,
+          chunkDownloadFinishTimestamp: i,
+          historySyncDownloadMetric: D,
           isSuccess: !0,
-          startTs: i.historySyncStepStartedTs,
+          startTs: l.historySyncStepStartedTs,
         }),
         r("WAWebSyncBootstrap").markInitialHistorySyncCountDebugStats(
-          W,
-          F.length,
+          K,
+          B.length,
         ));
-      var ce = 0,
-        de = [],
-        me = [];
-      (j.forEach(function (e) {
+      var me = 0,
+        pe = [],
+        _e = [];
+      (Q.forEach(function (e) {
         var t = e.aeaAccountType,
           n = e.identityKey,
           r = e.nonE2EeType,
@@ -741,7 +750,7 @@ __d(
         !a.isLid() &&
           o("WAWebApiContact").getCurrentLid(a) == null &&
           a.isRegularUser() &&
-          ce++;
+          me++;
         try {
           var i = o("WAWebSignalCommonUtils").createSignalAddress(a).toString();
           o("WAWebUserUtils").isMeAccount(a)
@@ -762,9 +771,9 @@ __d(
                     )
                     .sendLogs("failed-self-identity-check-from-history-sync");
                 })
-            : (de.push({ identifier: i, identityKey: n }),
+            : (pe.push({ identifier: i, identityKey: n }),
               t != null &&
-                me.push({
+                _e.push({
                   user: a,
                   identityKey: n,
                   accountType: t,
@@ -786,8 +795,8 @@ __d(
       }),
         await o("WAWebSignalProtocolStore")
           .getPersistSignalProtocolStore()
-          .bulkCreateIdentity(de),
-        ce > 0 &&
+          .bulkCreateIdentity(pe),
+        me > 0 &&
           o("WALogger")
             .ERROR(
               g ||
@@ -795,14 +804,14 @@ __d(
                   "[history sync] handleInitialSyncMsgs: there are Identities with missing LIDs: ",
                   "",
                 ])),
-              ce,
+              me,
             )
             .sendLogs(
               "handleInitialSyncMsgs: there are Identities with missing LIDs",
               { sampling: 0.01 },
             ));
       try {
-        await Promise.all(ne);
+        await Promise.all(oe);
       } catch (e) {
         o("WALogger")
           .WARN(
@@ -815,22 +824,18 @@ __d(
       }
       (await o(
         "WAWebSeedBotProfilesFromHistorySync",
-      ).seedBotProfilesFromHistorySync(K),
-        await r("WAWebHandleAddChats")(F),
-        await (n("cr:21347") == null
-          ? void 0
-          : n("cr:21347").applyAeaHistoryChatTypes(Q)),
+      ).seedBotProfilesFromHistorySync(X),
+        await r("WAWebHandleAddChats")(B),
+        await ((n = O()) == null ? void 0 : n.applyAeaHistoryChatTypes(Y)),
         await o(
           "WAWebWorkAccountHistoryAction",
-        ).rememberWorkAccountsFromHistory(Q),
-        await o("WAWebLimitSharingProtoUtils").applyAcp2HistorySyncAdoptions(O),
+        ).rememberWorkAccountsFromHistory(Y),
+        await o("WAWebLimitSharingProtoUtils").applyAcp2HistorySyncAdoptions(W),
         await o("WAWebGroupRootKeyEntryPoints").stageHistorySyncGroupRootKeys(
-          $.conversations,
+          P.conversations,
         ),
-        await q(M, ue),
-        await (n("cr:21347") == null
-          ? void 0
-          : n("cr:21347").applyAeaHistoryAccountStates(me)),
+        await U(w, de),
+        await ((a = O()) == null ? void 0 : a.applyAeaHistoryAccountStates(_e)),
         o("WALogger")
           .LOG(
             y ||
@@ -838,12 +843,12 @@ __d(
                 "[history sync][initial bootstrap] data applied, ",
                 "",
               ])),
-            ue,
+            de,
           )
           .tags("history-sync"),
         o("WAWebHistorySyncNotificationUtils").commitHistoryDataAppliedMetric({
-          historySyncDataAppliedMetric: I,
-          startTs: i.historySyncStepStartedTs,
+          historySyncDataAppliedMetric: T,
+          startTs: l.historySyncStepStartedTs,
           isSuccess: !0,
           forceFlushWamBuffer: !0,
         }),
@@ -854,9 +859,9 @@ __d(
               "",
             ])),
           o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(
-            i,
-            W,
-            F.length,
+            l,
+            K,
+            B.length,
           ),
         ),
         o("WALogger").LOG(
@@ -865,25 +870,25 @@ __d(
               "[history sync] set history initial sync boundary with length ",
               "",
             ])),
-          Object.keys(N).length,
+          Object.keys(M).length,
         ),
         await Promise.all([
           o(
             "WAWebHistorySyncNotificationUtils",
-          ).handleChatThreadLoggingMetadata($),
-          o("WAWebUserPrefsHistorySync").setHistoryInitialSyncBoundary(N),
-          $.companionMetaNonce != null
+          ).handleChatThreadLoggingMetadata(P),
+          o("WAWebUserPrefsHistorySync").setHistoryInitialSyncBoundary(M),
+          P.companionMetaNonce != null
             ? o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
                 "WAWebCompanionMetaNonce",
-                $.companionMetaNonce,
+                P.companionMetaNonce,
               )
             : null,
-          H($.nctSalt),
+          G(P.nctSalt),
         ]),
-        o("WAWebUserPrefsModelStorage").setInitialGroupPhash(A),
-        o("WAWebHistorySyncNotificationCommonUtils").reportMissingMapping(Y));
+        o("WAWebUserPrefsModelStorage").setInitialGroupPhash(F),
+        o("WAWebHistorySyncNotificationCommonUtils").reportMissingMapping(Z));
     }
-    async function B(e) {
+    async function W(e) {
       var t = e.chunkDownloadFinishTimestamp,
         n = e.chunkInfo,
         r = e.historySyncDataAppliedMetric,
@@ -909,7 +914,7 @@ __d(
           )),
         i.callLogRecords != null &&
           i.callLogRecords.length > 0 &&
-          (await W(i, n)),
+          (await q(i, n)),
         i.conversations != null &&
           (await o("WAWebMemberLabelHistorySync").processMemberLabels(i)),
         o("WAWebHistorySyncStickers").processRecentStickers(i, n),
@@ -919,7 +924,7 @@ __d(
           isSuccess: !0,
         }));
     }
-    async function W(e, t) {
+    async function q(e, t) {
       (o("WALogger").LOG(
         T ||
           (T = babelHelpers.taggedTemplateLiteralLoose([
@@ -956,7 +961,7 @@ __d(
           ),
         ));
     }
-    function q(e, t) {
+    function U(e, t) {
       if (o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled())
         return Promise.resolve();
       var n = { add: "last", isHistory: !0 },
@@ -1063,7 +1068,7 @@ __d(
             );
         });
     }
-    function U(e, t) {
+    function V(e, t) {
       if (!o("WAWebLidMigrationUtils").shouldHaveAccountLid(e))
         return { result: "not-needed" };
       if (t.accountLid != null) {
@@ -1082,7 +1087,7 @@ __d(
             .sendLogs("missing-account-lid-in-history-sync"),
           { result: "skip-chat" });
     }
-    function V(e) {
+    function H(e) {
       var t = e.lid,
         n = e.username,
         a = e.countryCode;
@@ -1129,7 +1134,7 @@ __d(
         else if (l != null) return { userId: i, usernameCountryCode: l };
       }
     }
-    function H(e) {
+    function G(e) {
       return e != null
         ? (o("WALogger").LOG(
             w ||
@@ -1145,7 +1150,7 @@ __d(
           ))
         : null;
     }
-    function G(e) {
+    function z(e) {
       return e === !0
         ? o("WAWebProtobufsE2E.pb")
             .Message$CloudAPIThreadControlNotification$CloudAPIThreadControl
@@ -1161,7 +1166,7 @@ __d(
               );
             })();
     }
-    function z(e) {
+    function j(e) {
       if (e != null) {
         var t = o("WAWebUsernameTypes").LidOriginType.cast(e);
         return t == null
@@ -1195,12 +1200,12 @@ __d(
       }
       return o("WAWebUsernameTypes").LidOriginType.GENERAL;
     }
-    ((l.handleInitialSyncMsgs = O),
-      (l.handleNonBlockingData = B),
-      (l.getUsernameUpdate = V),
-      (l.storeNctSaltFromHistorySync = H),
-      (l.getCapiThreadControlForHistorySync = G),
-      (l.determineLidOriginTypeForHistorySync = z));
+    ((l.handleInitialSyncMsgs = B),
+      (l.handleNonBlockingData = W),
+      (l.getUsernameUpdate = H),
+      (l.storeNctSaltFromHistorySync = G),
+      (l.getCapiThreadControlForHistorySync = z),
+      (l.determineLidOriginTypeForHistorySync = j));
   },
   98,
 );

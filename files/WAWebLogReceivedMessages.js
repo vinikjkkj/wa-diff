@@ -20,6 +20,7 @@ __d(
     "WAWebLogReceivedPaymentLinks",
     "WAWebLogReceivedPaymentRequests",
     "WAWebLogReceivedSignupConfirmations",
+    "WAWebMessageReceiveFlow",
     "WAWebMessageReceiveWamEvent",
     "WAWebMsgGetters",
     "WAWebMsgType",
@@ -241,7 +242,8 @@ __d(
                 (z == null ? void 0 : z.deviceSizeBucket) != null &&
                   (k.deviceSizeBucket = z.deviceSizeBucket));
             }
-            k.commit();
+            (k.commit(),
+              o("WAWebMessageReceiveFlow").observeMessageQueueWait(a, i, u));
           }
         }),
       );
@@ -468,7 +470,8 @@ __d(
             ((u.messageReceiveT0 = r - l),
             (u.messageReceiveT1 = o("WATimeUtils").unixTimeMs() - r),
             a != null && (u.messageQueueTime = a - r)),
-          u.commit());
+          u.commit(),
+          o("WAWebMessageReceiveFlow").observeMessageQueueWait(t, r, a));
       } catch (e) {
         o("WALogger").WARN(
           s ||

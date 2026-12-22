@@ -4,6 +4,7 @@ __d(
     "WAArrayDifferenceBy",
     "WALogger",
     "WATimeUtils",
+    "WAWebAeaModuleLoadObserver",
     "WAWebBizCoexUtils",
     "WAWebDBDeviceListFanout",
     "WAWebDBUpdateMessageTable",
@@ -19,8 +20,23 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f, g;
-    async function h(t) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m,
+      p,
+      _,
+      f,
+      g,
+      h = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "SendReconciler",
+        function () {
+          return n("cr:627");
+        },
+      );
+    async function y(t) {
       var n = t.ackTime,
         a = t.chatId,
         i = t.excludeList,
@@ -28,7 +44,7 @@ __d(
         f = t.msgProtobuf,
         g = t.msgRecord,
         h = t.scheduledMsgMetadata,
-        b = g.data.to,
+        y = g.data.to,
         v = g.data.id.id;
       o("WALogger")
         .LOG(
@@ -39,7 +55,7 @@ __d(
               "",
             ])),
           v,
-          b.toString(),
+          y.toString(),
         )
         .tags("messaging");
       var S = o("WAWebSendMsgCommonApi").getResendTimeoutInSeconds();
@@ -69,13 +85,13 @@ __d(
       try {
         var L = o("WAWebUserUtils").getMeDeviceLidOrThrow(),
           E = await o("WAWebDBDeviceListFanout").getFanOutList({
-            chatWidSetToIncludeHostedInFanoutOneToOneChatOnly: b,
-            wids: [b, L],
+            chatWidSetToIncludeHostedInFanoutOneToOneChatOnly: y,
+            wids: [y, L],
           }),
-          k = await y(b, o("WAArrayDifferenceBy").differenceBy(E, i, String));
+          k = await C(y, o("WAArrayDifferenceBy").differenceBy(E, i, String));
         if (k.length === 0) {
           var I;
-          if (await C(b, L, i)) {
+          if (await b(y, L, i)) {
             var T;
             (o("WALogger")
               .LOG(
@@ -180,7 +196,7 @@ __d(
             )
             .tags("messaging"),
           o("WAWebSyncDeviceAdvDeviceListJob").syncDeviceListJob(
-            [b, L],
+            [y, L],
             "message",
             $,
           ));
@@ -199,16 +215,17 @@ __d(
       }
       await o("WAWebMsgUtilsBridge").logMessageSendForChatThreadLogging(g.data);
     }
-    async function y(e, t) {
+    async function C(e, t) {
+      var n = h();
       if (
-        n("cr:627") == null ||
+        n == null ||
         !o("WAWebBizCoexUtils").fanoutListContainsHostedDevice(t)
       )
         return t;
       try {
         return o("WAArrayDifferenceBy").differenceBy(
           t,
-          await n("cr:627").getAeaExcludedSendDevices(e, t),
+          await n.getAeaExcludedSendDevices(e, t),
           String,
         );
       } catch (n) {
@@ -230,18 +247,19 @@ __d(
         );
       }
     }
-    async function C(e, t, a) {
-      if (n("cr:627") == null || !e.isUser()) return !1;
+    async function b(e, t, n) {
+      var a = h();
+      if (a == null || !e.isUser()) return !1;
       try {
         var i = o("WAArrayDifferenceBy").differenceBy(
             await o("WAWebDBDeviceListFanout").getFanOutList({
               wids: [e, t],
               chatWidSetToIncludeHostedInFanoutOneToOneChatOnly: e,
             }),
-            a,
+            n,
             String,
           ),
-          l = await n("cr:627").getAeaExcludedSendDevices(e, i);
+          l = await a.getAeaExcludedSendDevices(e, i);
         return i.length > 0 && l.length === i.length;
       } catch (t) {
         return (
@@ -260,7 +278,7 @@ __d(
         );
       }
     }
-    l.resendUserMsg = h;
+    l.resendUserMsg = y;
   },
   98,
 );

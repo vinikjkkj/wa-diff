@@ -167,7 +167,7 @@ __d(
       (l.getReadNoReplyToLastBroadcastTitle = I),
       (l.getReadNoReplyToLastBroadcastDescription = T),
       (l.getStatusNoLongerAvailableToast = D),
-      (l.getSuggestedAudienceNoLongerAvailableToast = x),
+      (l.getAudienceNoLongerAvailableToast = x),
       (l.getSuggestedAudiencesSectionTitle = $),
       (l.getRecommendedSuggestedAudienceLabel = P),
       (l.getDurationLabelForDays = N),

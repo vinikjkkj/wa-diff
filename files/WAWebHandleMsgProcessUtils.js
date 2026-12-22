@@ -2,6 +2,7 @@ __d(
   "WAWebHandleMsgProcessUtils",
   [
     "WALogger",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApplyBrazilPaymentStateUpdatesWithRetries",
     "WAWebBackendApi",
     "WAWebBrazilPaymentStateUpdateMsgUtils",
@@ -23,8 +24,16 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u;
-    function c(e, t, n, r) {
+    var e,
+      s,
+      u,
+      c = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "GossipMonitor",
+        function () {
+          return n("cr:402");
+        },
+      );
+    function d(e, t, n, r) {
       r === void 0 && (r = o("WAWebGetMessageCache").getMessageCache());
       var a = t.category === o("WAWebHandleMsgCommon").MSG_CATEGORY.peer,
         i = {
@@ -38,9 +47,9 @@ __d(
         l = a ? { msg: e } : { msg: e, receiptInfo: i };
       return { written: r.addMessages([l], !1) };
     }
-    async function d(t, a, i) {
+    async function m(t, n, a) {
       if (
-        (i === void 0 && (i = !1),
+        (a === void 0 && (a = !1),
         t.offline == null &&
           o("WALogger")
             .LOG(
@@ -52,23 +61,23 @@ __d(
               t.externalId,
             )
             .tags("messaging"),
-        !t.isHsm && a.highlyStructuredMessage)
+        !t.isHsm && n.highlyStructuredMessage)
       )
         throw new (o("WAWebHandleMsgCommon").HsmMismatchError)();
-      var l = null;
+      var i = null;
       if (!(await o("WAWebHandleMsgValidate").isFromKnownDevice(t.author))) {
-        var u = o("WAWebWidFactory").asUserWidOrThrow(t.author);
+        var l = o("WAWebWidFactory").asUserWidOrThrow(t.author);
         throw (
           t.offline == null
             ? o("WAWebSyncDeviceAdvDeviceListJob").syncDeviceListJob(
-                [u],
+                [l],
                 null,
                 null,
               )
             : o(
                 "WAWebOfflineDeviceCache",
               ).OfflinePendingDeviceCache.addOfflinePendingDevice(
-                String(u),
+                String(l),
                 null,
               ),
           new (o("WAWebHandleMsgError").UnknownDeviceMessageError)(
@@ -78,23 +87,22 @@ __d(
           )
         );
       }
-      var c = a.messageContextInfo;
-      if (c) {
-        l = t.chat.isUser()
+      var u = n.messageContextInfo;
+      if (u) {
+        var d;
+        i = t.chat.isUser()
           ? await o("WAWebIcdcHandlerApi").handleHostedIcdcMetadataInline(
               t.chat,
               t.author,
-              c,
+              u,
             )
           : null;
-        var d =
-          n("cr:402") == null
+        var m =
+          (d = c()) == null
             ? void 0
-            : n("cr:402").monitorAeaMessageGossip(t, c, {
-                signalSaveFollows: i,
-              });
-        if (d != null) {
-          var m = d.catch(function (e) {
+            : d.monitorAeaMessageGossip(t, u, { signalSaveFollows: a });
+        if (m != null) {
+          var p = m.catch(function (e) {
             o("WALogger")
               .WARN(
                 s ||
@@ -105,29 +113,15 @@ __d(
               .catching(r("getErrorSafe")(e))
               .sendLogs("aea-message-gossip-fail");
           });
-          t.offline != null && (await m);
+          t.offline != null && (await p);
         }
         o("WAWebIcdcHandlerApi").handleICDCData(
           t.author,
           t.chat.isUser() ? t.chat : null,
-          c,
+          u,
         );
       }
-      return l;
-    }
-    async function m(e) {
-      var t = e.messageWriter,
-        n = e.msg,
-        r = e.msgInfo,
-        a = e.msgMeta,
-        i = e.reparsing;
-      return r.offline != null && !i
-        ? c(n, r, a, t)
-        : (await o("WAWebBackendApi").frontendSendAndReceive(
-            "processEphemeralSyncResponse",
-            { msg: n },
-          ),
-          null);
+      return i;
     }
     async function p(e) {
       var t = e.messageWriter,
@@ -136,10 +130,10 @@ __d(
         a = e.msgMeta,
         i = e.reparsing;
       return r.offline != null && !i
-        ? c(n, r, a, t)
+        ? d(n, r, a, t)
         : (await o("WAWebBackendApi").frontendSendAndReceive(
-            "processKeepInChatMessage",
-            { keepInChatMessage: n, allowNotification: !0 },
+            "processEphemeralSyncResponse",
+            { msg: n },
           ),
           null);
     }
@@ -148,17 +142,31 @@ __d(
         n = e.msg,
         r = e.msgInfo,
         a = e.msgMeta,
+        i = e.reparsing;
+      return r.offline != null && !i
+        ? d(n, r, a, t)
+        : (await o("WAWebBackendApi").frontendSendAndReceive(
+            "processKeepInChatMessage",
+            { keepInChatMessage: n, allowNotification: !0 },
+          ),
+          null);
+    }
+    async function f(e) {
+      var t = e.messageWriter,
+        n = e.msg,
+        r = e.msgInfo,
+        a = e.msgMeta,
         i = e.reparsing,
         l = n;
       return r.offline != null && !i
-        ? c(l, r, a, t)
+        ? d(l, r, a, t)
         : (await o("WAWebDBProcessEditProtocolMsgs").processEditProtocolMsgs(
             [l],
             { messageWriter: t, reparsing: i, useArrivalTime: !i },
           ),
           null);
     }
-    function f(e) {
+    function g(e) {
       var t = e.messageWriter,
         n = e.msg,
         r = e.msgInfo,
@@ -173,13 +181,13 @@ __d(
             "WAWebBrazilPaymentStateUpdateMsgUtils",
           ).awaitBrazilPaymentStateUpdateReceipt(n),
           r.offline != null && !i
-            ? Promise.resolve(c(n, r, a, t))
+            ? Promise.resolve(d(n, r, a, t))
             : o("WAWebKeepAndApplyBrazilPaymentStateUpdates")
                 .keepAndApplyBrazilPaymentStateUpdate(n, i)
                 .then(o("WAWebNullFunc").returnNull));
     }
-    function g(e) {
-      return h(e).catch(function (t) {
+    function h(e) {
+      return y(e).catch(function (t) {
         return (
           o("WALogger")
             .ERROR(
@@ -194,16 +202,16 @@ __d(
         );
       });
     }
-    async function h(e) {
+    async function y(e) {
       var t = e.messageWriter,
         n = e.msgInfo,
         r = e.msgMeta,
         a = e.msgs,
         i = e.reparsing;
-      y(n, i);
+      C(n, i);
       var l =
         a.length === 1
-          ? f({
+          ? g({
               messageWriter: t,
               msg: a[0],
               msgInfo: n,
@@ -222,19 +230,19 @@ __d(
           }
         : { msgs: [], staged: await l };
     }
-    function y(e, t) {
+    function C(e, t) {
       (e.offline != null && !t) ||
         (o("WAWebPaymentsGatingUtils").isBrazilPaymentStateUpdateSupported() &&
           o(
             "WAWebApplyBrazilPaymentStateUpdatesWithRetries",
           ).replayPendingBrazilPaymentStateUpdates([]));
     }
-    ((l.preProcessMsg = d),
-      (l.processEphemeralSyncResponseMsg = m),
-      (l.processKeepInChatMsg = p),
-      (l.processEditProtocolMsg = _),
-      (l.maybeProcessBrazilPaymentStateUpdateMsg = f),
-      (l.withoutProcessedBrazilPaymentStateUpdate = g));
+    ((l.preProcessMsg = m),
+      (l.processEphemeralSyncResponseMsg = p),
+      (l.processKeepInChatMsg = _),
+      (l.processEditProtocolMsg = f),
+      (l.maybeProcessBrazilPaymentStateUpdateMsg = g),
+      (l.withoutProcessedBrazilPaymentStateUpdate = h));
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "WAWebMessageProcessorCache",
   [
     "WALogger",
+    "WAPromiseTimeout",
     "WAShiftTimer",
     "WAWebDuplicateOriginalRegistry",
     "WAWebGetMessageCache",
@@ -10,6 +11,7 @@ __d(
     "WAWebNoop",
     "WAWebPromiseQueue",
     "WAWebSendOfflineDeliveryReceiptJob",
+    "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "WAWebSignalSnapshotWriter",
     "err",
@@ -44,6 +46,35 @@ __d(
             (this.$13 = null),
             (this.$21 = function () {
               return t.$20();
+            }),
+            (this.waitForSessionCheckpoint = async function (e) {
+              if (t.$11 != null || t.$13 != null)
+                throw new (o("WAWebGetMessageCache").MessageCacheClosedError)(
+                  "Message cache unavailable",
+                );
+              var n = o("WAWebSignalCommonUtils").createSignalAddress(e),
+                a = t.$14(),
+                i = r("nullthrows")(t.$6.get(t.$4));
+              if (i.onSnapshot != null)
+                throw r("err")("Already waiting for a session checkpoint");
+              var l = !1;
+              i.onSnapshot = function (e) {
+                l =
+                  (e == null
+                    ? void 0
+                    : e.sessionUpdate.some(function (e) {
+                        return e.address === n;
+                      })) === !0;
+              };
+              try {
+                if (
+                  (await o("WAPromiseTimeout").promiseTimeout(a, 1e4),
+                  !l || t.$11 != null || t.$13 != null)
+                )
+                  throw r("err")("Session checkpoint not confirmed");
+              } finally {
+                delete i.onSnapshot;
+              }
             }),
             (this.$5 = new (o("WAShiftTimer").ShiftTimer)(function () {
               (o("WALogger").LOG(
@@ -354,7 +385,8 @@ __d(
           (n.createSnapshot = function () {
             var e,
               t,
-              n = this;
+              n,
+              r = this;
             if (this.$13 != null) {
               this.$13.createSnapshot();
               return;
@@ -364,14 +396,14 @@ __d(
                 this.$9.add(this.$10);
                 return;
               }
-              var r = this.$1,
-                a = this.$2;
+              var a = this.$1,
+                i = this.$2;
               ((this.$1 = []),
                 (this.$2 = []),
                 this.$5.isScheduled() && this.$5.cancel());
-              var i = this.$4,
-                l = i + r.length;
-              if (((this.$4 = l), r.length !== 0)) {
+              var l = this.$4,
+                s = l + a.length;
+              if (((this.$4 = s), a.length !== 0)) {
                 o("WALogger").LOG(
                   d ||
                     (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -380,13 +412,13 @@ __d(
                       ": ",
                       " messages/receipts",
                     ])),
-                  i,
                   l,
-                  r.length,
+                  s,
+                  a.length,
                 );
-                var s =
+                var u =
                     (e =
-                      (t = this.$6.get(i)) == null
+                      (t = this.$6.get(l)) == null
                         ? void 0
                         : t.markCheckpointDone) != null
                       ? e
@@ -400,47 +432,50 @@ __d(
                             )
                             .sendLogs("message-cache-missing-doneFn");
                         },
-                  u = o("WAWebSignalProtocolStore")
+                  c = o("WAWebSignalProtocolStore")
                     .getSignalProtocolStore()
-                    .generateSnapshot(),
-                  c = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(r);
+                    .generateSnapshot();
+                (n = this.$6.get(l)) == null ||
+                  n.onSnapshot == null ||
+                  n.onSnapshot(c);
+                var f = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(a);
                 (this.$3.enqueue(async function () {
                   try {
-                    (n.$20(),
+                    (r.$20(),
                       await o("WAWebMessageBatchWriter").writeMessageBatch(
-                        r,
-                        c.all,
+                        a,
+                        f.all,
                       ),
-                      n.$20(),
-                      u != null &&
+                      r.$20(),
+                      c != null &&
                         (o(
                           "WAWebMessageReceiveFlow",
                         ).markMessageReceiveCheckpoint(
-                          c.all,
+                          f.all,
                           "checkpoint_signal_write_start",
                         ),
                         await o(
                           "WAWebSignalSnapshotWriter",
-                        ).writeSignalSnapshot(u, n.$21),
+                        ).writeSignalSnapshot(c, r.$21),
                         o(
                           "WAWebMessageReceiveFlow",
                         ).markMessageReceiveCheckpoint(
-                          c.all,
+                          f.all,
                           "checkpoint_signal_write_end",
                         )));
                     var e = await o(
                       "WAWebSendOfflineDeliveryReceiptJob",
-                    ).sendAggregateOfflineReceipts(r);
+                    ).sendAggregateOfflineReceipts(a);
                     (o("WAWebMessageReceiveFlow").endMessageReceiveWithNack(e),
                       o(
                         "WAWebMessageReceiveFlow",
                       ).endMessageReceiveWithAggregatedReceipt(
-                        c.aggregatedReceipts.filter(function (t) {
+                        f.aggregatedReceipts.filter(function (t) {
                           return !e.includes(t);
                         }),
-                        { batchSize: r.length, signalDirtyCount: y(u) },
+                        { batchSize: a.length, signalDirtyCount: y(c) },
                       ),
-                      o("WAWebMessageBatchWriter").processMsgAdditionalInfo(a),
+                      o("WAWebMessageBatchWriter").processMsgAdditionalInfo(i),
                       o("WALogger").LOG(
                         p ||
                           (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -448,8 +483,8 @@ __d(
                             "-",
                             ": additional info processed",
                           ])),
-                        i,
                         l,
+                        s,
                       ));
                   } catch (e) {
                     (o("WALogger").WARN(
@@ -460,22 +495,22 @@ __d(
                           ": failed: ",
                           "",
                         ])),
-                      i,
                       l,
+                      s,
                       e,
                     ),
                       o("WAWebMessageReceiveFlow").failMessageReceiveCheckpoint(
-                        c.all,
+                        f.all,
                       ),
-                      s(e));
+                      u(e));
                     return;
                   }
-                  s();
+                  u();
                 }),
                   o("WAWebMessageBatchWriter").handleChangedAddressingMode(
-                    r,
+                    a,
                     function () {
-                      return !n.$7;
+                      return !r.$7;
                     },
                   ));
               }

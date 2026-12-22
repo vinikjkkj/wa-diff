@@ -7,6 +7,7 @@ __d(
     "WAWebDBDeleteReactions",
     "WAWebDBGetReactions",
     "WAWebDBMessageDelete",
+    "WAWebDBPollOptionReplayDelete",
     "WAWebDBPollsDeleteVotes",
     "WAWebDeleteLastAddOnsPreview",
     "WAWebMsgKey",
@@ -43,6 +44,7 @@ __d(
           o(
             "WAWebPollPendingUpdatesCleanup",
           ).deletePollPendingUpdatesForParents(a),
+          o("WAWebDBPollOptionReplayDelete").deletePollOptionReplayData(a),
         ));
       var l = await Promise.allSettled(i);
       o("WALogger").LOG(

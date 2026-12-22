@@ -3,11 +3,10 @@ __d(
   ["react"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = u(null),
-      d = c;
-    l.default = d;
+      s = (e || (e = o("react"))).createContext,
+      u = s(null),
+      c = u;
+    l.default = c;
   },
   98,
 );

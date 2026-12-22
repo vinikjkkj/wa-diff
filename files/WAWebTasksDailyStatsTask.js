@@ -9,6 +9,7 @@ __d(
     "WAWebABPropsGlobals",
     "WAWebAboutConsumptionDailyWamEvent",
     "WAWebAboutCreationDailyWamEvent",
+    "WAWebAeaModuleLoadObserver",
     "WAWebAfterReadUtils",
     "WAWebApiContact",
     "WAWebApiPrivacyDisallowedList",
@@ -107,12 +108,18 @@ __d(
       C,
       b,
       v,
-      S = 3e4,
-      R = (e = n("cr:7293")) != null ? e : {},
-      L = R.getNotificationToneGroupSetting,
-      E = R.getNotificationToneSetting,
-      k = R.getNotificationToneStatusSetting;
-    function I(e) {
+      S = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "ConsumerBackfillStatus",
+        function () {
+          return n("cr:17587");
+        },
+      ),
+      R = 3e4,
+      L = (e = n("cr:7293")) != null ? e : {},
+      E = L.getNotificationToneGroupSetting,
+      k = L.getNotificationToneSetting,
+      I = L.getNotificationToneStatusSetting;
+    function T(e) {
       if (
         e.goldenBoxContactNarrativeAppearCount > 0 ||
         e.goldenBoxContactDialogAppearCount > 0 ||
@@ -228,7 +235,7 @@ __d(
         l.commit();
       }
     }
-    function T() {
+    function D() {
       var e = !o("WAWebMuteCollection").MuteCollection.globalReactionsMute(),
         t = !!o("WAWebUserPrefsNotifications").getIgnoreNondirectGroupMsg(),
         n = o("WAWebABProps").getABPropConfigValue(
@@ -241,8 +248,8 @@ __d(
         var a = void 0,
           i = void 0,
           l = void 0;
-        (E && L && k
-          ? ((a = E()), (i = L()), (l = k()))
+        (k && E && I
+          ? ((a = k()), (i = E()), (l = I()))
           : (o("WAWebMuteCollection").MuteCollection.getGlobalSoundsEnabled() &&
               (a = o("WAWebWamEnumNotificationSoundTone")
                 .NOTIFICATION_SOUND_TONE.DEFAULT),
@@ -287,7 +294,7 @@ __d(
                   "WAWebUserPrefsNotifications",
                 ).getGlobalOfflineNotifications(),
               },
-              D(),
+              x(),
             ),
           ));
       } else
@@ -312,12 +319,12 @@ __d(
                 "WAWebUserPrefsNotifications",
               ).getGlobalOfflineNotifications(),
             },
-            D(),
+            x(),
           ),
         );
       r.commit();
     }
-    function D() {
+    function x() {
       return !o(
         "WAWebMuteCollection",
       ).MuteCollection.isGlobalSettingsRestored() ||
@@ -332,7 +339,7 @@ __d(
             ).MuteCollection.getGlobalCallNotifications(),
           };
     }
-    function x() {
+    function $() {
       var e = Date.now(),
         t = o("WAWebDailyAggregatedStatsCollection")
           .DailyAggregatedStatsCollection.toArray()
@@ -341,11 +348,11 @@ __d(
           });
       t != null && (t.forwardReachTracked = !0);
     }
-    async function $(e, t) {
+    async function P(e, t) {
       o("WAWebABProps").getABPropConfigValue(
         "forward_reach_stats_logging_enabled",
       ) &&
-        (x(),
+        ($(),
         await Promise.all(
           e.map(function (e) {
             return o("WAPromiseDelays")
@@ -357,7 +364,7 @@ __d(
                   o("WAWebCountryCodeUtils").getMyCountryCode,
                   t,
                 ),
-                S,
+                R,
                 function () {
                   o("WALogger")
                     .WARN(
@@ -383,7 +390,7 @@ __d(
           }),
         ));
     }
-    function P(e) {
+    function N(e) {
       return o("WAWebABProps").getABPropConfigValue(
         "forward_reach_stats_logging_enabled",
       )
@@ -396,30 +403,30 @@ __d(
           })
         : e;
     }
-    async function N(e) {
+    async function M(e) {
       (o("WAWebABPropsGlobals").logClientExposurePulseEventFromDailyStatsTask(),
         o(
           "WAWebGroupABPropsGlobals",
         ).logGroupExposurePulseEventFromDailyStatsTask());
-      var t = await Promise.all([M(), q(), G(), z(), Q(), Z(), J(), K()]),
-        a = t[0],
-        i = t[1],
-        l = t[2],
-        s = t[3],
-        u = t[4],
-        m = t[5],
-        p = t[6],
-        _ = t[7],
-        f = j(),
-        g = babelHelpers.extends({}, a, i, l, f, u, m, p, _, {
+      var t = await Promise.all([w(), U(), z(), j(), X(), ee(), Z(), Q()]),
+        n = t[0],
+        a = t[1],
+        i = t[2],
+        l = t[3],
+        s = t[4],
+        u = t[5],
+        m = t[6],
+        p = t[7],
+        _ = K(),
+        f = babelHelpers.extends({}, n, a, i, _, s, u, m, p, {
           isCanonicalEntPresent: o("WAWebCanonicalUtils").isCanonicalPresent(),
         }),
-        h = new (o("WAWebDailyWamEvent").DailyWamEvent)();
-      (h.set(g), h.commit(), T());
+        g = new (o("WAWebDailyWamEvent").DailyWamEvent)();
+      (g.set(f), g.commit(), D());
       try {
-        var y = await w({ includeGroupComposition: !0 });
+        var h = await A({ includeGroupComposition: !0 });
         new (o("WAWebLidMigrationDailyWamEvent").LidMigrationDailyWamEvent)(
-          y,
+          h,
         ).commit();
       } catch (e) {
         o("WALogger")
@@ -433,15 +440,15 @@ __d(
           .sendLogs("lid-migration-daily-dropped");
       }
       o("WAWebTasksExperienceIdDailyReport").reportExperienceIdDailyStats();
-      var C = new (o("WAWebWebcFtsStorageWamEvent").WebcFtsStorageWamEvent)();
-      (C.set({ ftsTotalSize: s }), C.commit());
-      var b = new (o(
+      var y = new (o("WAWebWebcFtsStorageWamEvent").WebcFtsStorageWamEvent)();
+      (y.set({ ftsTotalSize: l }), y.commit());
+      var C = new (o(
         "WAWebScreenLockSettingsDataWamEvent",
       ).ScreenLockSettingsDataWamEvent)();
-      (b.set(X()), b.commit());
+      (C.set(Y()), C.commit());
       try {
-        n("cr:17587") == null ||
-          n("cr:17587").reportAeaConsumerBackfillStatus();
+        var b;
+        (b = S()) == null || b.reportAeaConsumerBackfillStatus();
       } catch (e) {
         o("WALogger")
           .WARN(
@@ -454,60 +461,60 @@ __d(
           .sendLogs("aea-backfill-status-report-fail");
       }
       var v = o("WAWebUserPrefsMultiDevice").getPairingTimestamp(),
-        S = new (o("WAWebWebcStorageStatWamEvent").WebcStorageStatWamEvent)();
-      (S.set({
-        webcStorageQuota: l.storageTotalSize,
-        webcStorageUsage: l.storageUsed,
+        R = new (o("WAWebWebcStorageStatWamEvent").WebcStorageStatWamEvent)();
+      (R.set({
+        webcStorageQuota: i.storageTotalSize,
+        webcStorageUsage: i.storageUsed,
         webcAgeOfStorage:
           v != null
             ? o("WATimeUtils").unixTimeWithoutClockSkewCorrection() - v
             : -1,
         webcPackingEnabled: !1,
       }),
-        S.commit());
-      var R = await o(
+        R.commit());
+      var L = await o(
         "WAWebUserPrefsGeneral",
       ).getOfflineNotificationEngagement();
-      if (R) {
-        var L, E;
+      if (L) {
+        var E, k;
         (new (o(
           "WAWebNotificationEngagementWamEvent",
         ).NotificationEngagementWamEvent)({
           isWebBackgroundSyncNotif: !0,
-          totalNotifShown: (L = R.totalNotifShown) != null ? L : 0,
-          totalNotifTapToOpen: (E = R.totalNotifTapToOpen) != null ? E : 0,
+          totalNotifShown: (E = L.totalNotifShown) != null ? E : 0,
+          totalNotifTapToOpen: (k = L.totalNotifTapToOpen) != null ? k : 0,
         }).commit(),
           o(
             "WAWebUserPrefsGeneral",
           ).clearOfflineNotificationContentEngagement());
       }
-      var k = await o("WAWebUserPrefsGeneral").getNotificationEngagement();
-      if (k) {
-        var D, x, N, A;
+      var I = await o("WAWebUserPrefsGeneral").getNotificationEngagement();
+      if (I) {
+        var x, $, M, F;
         (new (o(
           "WAWebNotificationEngagementWamEvent",
         ).NotificationEngagementWamEvent)({
           totalNotifRtcVoipAccept:
-            (D = k.totalNotifRtcVoipAccept) != null ? D : 0,
+            (x = I.totalNotifRtcVoipAccept) != null ? x : 0,
           totalNotifRtcVoipDecline:
-            (x = k.totalNotifRtcVoipDecline) != null ? x : 0,
-          totalNotifShown: (N = k.totalNotifShown) != null ? N : 0,
-          totalNotifTapToOpen: (A = k.totalNotifTapToOpen) != null ? A : 0,
+            ($ = I.totalNotifRtcVoipDecline) != null ? $ : 0,
+          totalNotifShown: (M = I.totalNotifShown) != null ? M : 0,
+          totalNotifTapToOpen: (F = I.totalNotifTapToOpen) != null ? F : 0,
         }).commit(),
           o("WAWebUserPrefsGeneral").clearNotificationContentEngagement());
       }
       o("WAWebWamPrivateStatsUtils").logDailyPrivateStatsTestEvents();
-      var F = o("WAWebDailyAggregatedStatsCollection")
+      var O = o("WAWebDailyAggregatedStatsCollection")
         .DailyAggregatedStatsCollection.toArray()
         .filter(function (e) {
           return e.shouldBeSubmitted();
         });
-      (await $(F, e),
-        (F = P(F)),
+      (await P(O, e),
+        (O = N(O)),
         o(
           "WAWebDailyAggregatedStatsCollection",
-        ).DailyAggregatedStatsCollection.remove(F),
-        F.forEach(function (e) {
+        ).DailyAggregatedStatsCollection.remove(O),
+        O.forEach(function (e) {
           var t = new (o("WAWebPttDailyWamEvent").PttDailyWamEvent)({
             pttCancelBroadcast: e.pttCancelBroadcast,
             pttCancelGroup: e.pttCancelGroup,
@@ -547,7 +554,7 @@ __d(
             pttPausedRecordNewsletter: e.pttPausedRecordNewsletter,
           });
           (t.commit(),
-            I(e),
+            T(e),
             new (o(
               "WAWebCommunityTabActionWamEvent",
             ).CommunityTabActionWamEvent)({
@@ -636,7 +643,7 @@ __d(
           "WAWebWebDynamicSamplingTestEventWithSamplingWamEvent",
         ).WebDynamicSamplingTestEventWithSamplingWamEvent)().commit());
     }
-    async function M() {
+    async function w() {
       var e = await o("WAWebBackendApi").frontendSendAndReceive(
         "getDeviceInfo",
         void 0,
@@ -649,7 +656,7 @@ __d(
         simMnc: parseInt(e.mnc, 10),
       };
     }
-    async function w(e) {
+    async function A(e) {
       var t,
         n,
         a,
@@ -820,7 +827,7 @@ __d(
           o("WAWebABProps").getABPropConfigValue(
             "lid_migration_daily_group_composition_enabled",
           )
-            ? await F(b)
+            ? await O(b)
             : null,
         P = babelHelpers.extends(
           {
@@ -852,7 +859,7 @@ __d(
         P
       );
     }
-    async function A() {
+    async function F() {
       var e = new Set(),
         t = await o("WAWebDBOutContactDatabaseApi").getAllOutContacts();
       for (var n of t)
@@ -861,7 +868,7 @@ __d(
         } catch (e) {}
       return e;
     }
-    async function F(e) {
+    async function O(e) {
       var t = {
           numberOfPnOnlyGroups: 0,
           numberOfLidOnlyGroups: 0,
@@ -879,13 +886,13 @@ __d(
         .forEach(function (e) {
           n.set(e.groupId, e.participants);
         });
-      var r = await A(),
+      var r = await F(),
         a = 0;
       for (var i of e)
         try {
           var l,
             s = (l = n.get(i.id)) != null ? l : [];
-          B(t, i.defaultSubgroup === !0, O(s), r);
+          W(t, i.defaultSubgroup === !0, B(s), r);
         } catch (e) {
           a++;
         }
@@ -904,7 +911,7 @@ __d(
         t
       );
     }
-    function O(e) {
+    function B(e) {
       var t = !1,
         n = !1,
         r = !1,
@@ -925,7 +932,7 @@ __d(
         unmappedPnWids: a,
       };
     }
-    function B(e, t, n, r) {
+    function W(e, t, n, r) {
       var o = n.hasLidParticipant,
         a = n.hasPnParticipant,
         i = n.isCurrentUserMember;
@@ -941,9 +948,9 @@ __d(
         e.numberOfLidOnlyGroups++;
         return;
       }
-      a && (e.numberOfPnOnlyGroups++, i || W(e, n, r));
+      a && (e.numberOfPnOnlyGroups++, i || q(e, n, r));
     }
-    function W(e, t, n) {
+    function q(e, t, n) {
       e.numberOfPnOnlyGroupsNotMember++;
       var r = t.unmappedPnWids;
       r.length === 0
@@ -954,7 +961,7 @@ __d(
           ? e.numberOfPnOnlyGroupsNotMemberUnmappedOutContacts++
           : e.numberOfPnOnlyGroupsNotMemberUnmappedContacts++;
     }
-    async function q() {
+    async function U() {
       var e, t, n, r;
       o("WALogger").LOG(
         b ||
@@ -963,25 +970,25 @@ __d(
       var a = o("WAWebUserPrefsGeneral").getUserPrivacySettings(),
         i = { receiptsEnabled: a.readReceipts !== "none" },
         l = await o("WAWebApiPrivacyDisallowedList").queryDisallowedLists();
-      ((i.privacySettingsAbout = U(a.about)),
+      ((i.privacySettingsAbout = V(a.about)),
         (i.privacySettingsAboutExceptNum =
           a.about === "contact_blacklist"
-            ? V((e = l.about) == null ? void 0 : e.disallowedList.length)
+            ? H((e = l.about) == null ? void 0 : e.disallowedList.length)
             : null),
-        (i.privacySettingsGroups = U(a.groupAdd)),
+        (i.privacySettingsGroups = V(a.groupAdd)),
         (i.privacySettingsGroupsExceptNum =
           a.groupAdd === "contact_blacklist"
-            ? V((t = l.groupadd) == null ? void 0 : t.disallowedList.length)
+            ? H((t = l.groupadd) == null ? void 0 : t.disallowedList.length)
             : null),
-        (i.privacySettingsLastSeen = U(a.lastSeen)),
+        (i.privacySettingsLastSeen = V(a.lastSeen)),
         (i.privacySettingsLastSeenExceptNum =
           a.lastSeen === "contact_blacklist"
-            ? V((n = l.last) == null ? void 0 : n.disallowedList.length)
+            ? H((n = l.last) == null ? void 0 : n.disallowedList.length)
             : null),
-        (i.privacySettingsProfilePhoto = U(a.profilePicture)),
+        (i.privacySettingsProfilePhoto = V(a.profilePicture)),
         (i.privacySettingsProfilePhotoExceptNum =
           a.profilePicture === "contact_blacklist"
-            ? V((r = l.profile) == null ? void 0 : r.disallowedList.length)
+            ? H((r = l.profile) == null ? void 0 : r.disallowedList.length)
             : null));
       var s = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
         o("WAWebContactCollection").ContactCollection.getMeContact(),
@@ -994,7 +1001,7 @@ __d(
       ((i.defaultAfterReadEnabled = u),
         (i.defaultAfterReadDuration = u ? s : void 0),
         u && (i.defaultDisappearingDuration = 0),
-        (i.defenseMode = H(a.defenseMode)),
+        (i.defenseMode = G(a.defenseMode)),
         (i.isDefaultDisappearingMessagingUser =
           i.defaultDisappearingDuration !== 0));
       var c = await o(
@@ -1010,7 +1017,7 @@ __d(
         i
       );
     }
-    function U(e) {
+    function V(e) {
       return e == null
         ? null
         : e === "all"
@@ -1032,7 +1039,7 @@ __d(
                     );
                   })();
     }
-    function V(e) {
+    function H(e) {
       return e == null
         ? null
         : e === 0
@@ -1080,7 +1087,7 @@ __d(
                                       "WAWebWamEnumPrivacySettingsContactsBuckets",
                                     ).PRIVACY_SETTINGS_CONTACTS_BUCKETS.B100;
     }
-    function H(e) {
+    function G(e) {
       if (e == null) return -1;
       switch (e) {
         case "off":
@@ -1089,7 +1096,7 @@ __d(
           return 1;
       }
     }
-    async function G() {
+    async function z() {
       var e = r("WAWebLidAwareContactsDB")
           .equals(["isAddressBookContact"], 1)
           .then(function (e) {
@@ -1111,7 +1118,7 @@ __d(
         d = l[3];
       return babelHelpers.extends(
         {
-          addressbookWhatsappSize: Y(u.length, 10),
+          addressbookWhatsappSize: J(u.length, 10),
           totalCountInNetworkUniquePhoneNumber: r("countWhere")(
             u,
             function (e) {
@@ -1120,19 +1127,19 @@ __d(
           ),
         },
         o("WAWebDailyStorageEstimate").getDailyStorageEstimate(s, function (e) {
-          return Y(e, 100);
+          return J(e, 100);
         }),
         {
           mediaFolderFileCount: c,
-          webcContactsTableSize: Y(d, 10),
+          webcContactsTableSize: J(d, 10),
           webcFilteredContactsSize: i,
         },
       );
     }
-    function z() {
+    function j() {
       return o("WAWebEstimateFtsStorageApi").getEstimatedFTSDbSize();
     }
-    function j() {
+    function K() {
       var e = o("WAWebWamEnumNotificationSettingType").NOTIFICATION_SETTING_TYPE
         .UNKNOWN;
       if (window.Notification != null)
@@ -1158,7 +1165,7 @@ __d(
         { osNotificationSetting: e, isContactSyncToOsDefaultOn: t }
       );
     }
-    async function K() {
+    async function Q() {
       try {
         if (
           !o(
@@ -1190,7 +1197,7 @@ __d(
         );
       }
     }
-    async function Q() {
+    async function X() {
       var e = [],
         t = [],
         n = window.navigator.mediaCapabilities;
@@ -1259,17 +1266,17 @@ __d(
       }
       return { supportedEncoders: e.join(","), supportedDecoders: t.join(",") };
     }
-    function X() {
+    function Y() {
       return {
         screenAutoLockDuration: o(
           "WAWebUserPrefsScreenLock",
         ).getScreenLockDurationForLogging(),
       };
     }
-    function Y(e, t) {
+    function J(e, t) {
       return r("gkx")("26258") ? Math.round(e / t) * t : e;
     }
-    async function J() {
+    async function Z() {
       var e = await Promise.all([
           o("WAWebChatThreadLoggingUtils").getMeHasUsername(),
           o("WAWebChatThreadLoggingUtils").getMeHasUsernamePin(),
@@ -1286,7 +1293,7 @@ __d(
         { hasUsername: t, hasUsernamePin: n, usernameState: a }
       );
     }
-    async function Z() {
+    async function ee() {
       var e = new Set(),
         t = 0,
         n = new Set(),
@@ -1312,10 +1319,10 @@ __d(
         contactsRequiringSyncBeforeDisplaySize: a,
       };
     }
-    ((l.logDailyStats = N),
-      (l.getLidMigrationStatus = w),
-      (l.classifyGroupParticipants = O),
-      (l.tallyNonMemberPnOnlyGroup = W));
+    ((l.logDailyStats = M),
+      (l.getLidMigrationStatus = A),
+      (l.classifyGroupParticipants = B),
+      (l.tallyNonMemberPnOnlyGroup = q));
   },
   98,
 );

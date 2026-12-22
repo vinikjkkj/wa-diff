@@ -20,7 +20,6 @@ __d(
     "WAWebMdSyncDownloadFailureReason",
     "WAWebMsgKey",
     "WAWebNonMessageDataRequestHistorySyncOnDemandUtils",
-    "WAWebOfflineResumePrimarySnapshotGating",
     "WAWebOmittedConversationMetadataCapabilities",
     "WAWebProtobufsE2E.pb",
     "WAWebProtobufsHistorySync.pb",
@@ -66,10 +65,7 @@ __d(
       ).__setRef("WAWebHandleHistorySyncNotification"),
       I = 11;
     function T(t, n, r) {
-      return D(t) &&
-        o(
-          "WAWebOfflineResumePrimarySnapshotGating",
-        ).isOfflineResumePrimarySnapshotEnabled()
+      return D(t)
         ? (o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([

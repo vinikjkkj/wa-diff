@@ -14,29 +14,29 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s;
-    async function u(t, n, a) {
+    async function u(t, n, a, i) {
       a === void 0 && (a = 0);
-      var i = o("WAComms").toSocketId(n),
-        l = o("WAWebCommsConnection").withInboundStanzaConnection(
-          i,
+      var l = o("WAComms").toSocketId(n),
+        u = o("WAWebCommsConnection").withInboundStanzaConnection(
+          l,
           function () {
             return {
-              handled: c(t, i, a),
+              handled: c(t, l, a, i),
               markProcessed:
                 o("WAWebOneQueue").countOfflineStanzaForPullMode(t),
             };
           },
         ),
-        u = l.handled,
-        d = l.markProcessed,
-        m = o("WAWebOfflineHandler").OfflineMessageHandler.countOfflineEnvelope(
+        d = u.handled,
+        m = u.markProcessed,
+        p = o("WAWebOfflineHandler").OfflineMessageHandler.countOfflineEnvelope(
           t,
         );
       try {
-        var p = await u;
-        if (p != null) return p;
+        var _ = await d;
+        if (_ != null) return _;
       } catch (n) {
-        var _, f;
+        var f, g;
         (o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -46,8 +46,8 @@ __d(
               "",
             ])),
           t.tag,
-          (_ = t.attrs) == null ? void 0 : _.type,
-          (f = t.attrs) == null ? void 0 : f.id,
+          (f = t.attrs) == null ? void 0 : f.type,
+          (g = t.attrs) == null ? void 0 : g.id,
         ),
           o("WALogger")
             .ERROR(
@@ -60,34 +60,39 @@ __d(
             )
             .sendLogs("handle-stanza"));
       } finally {
-        (d(), m());
+        (m(), p());
       }
       return "NO_ACK";
     }
-    async function c(e, t, n) {
-      var r = e.attrs;
-      if (r.offline) {
-        var a = parseInt(String(r.t), 10),
-          i = parseInt(String(r.offline), 10);
+    async function c(e, t, n, r) {
+      var a = e.attrs;
+      if (a.offline) {
+        var i = parseInt(String(a.t), 10),
+          l = parseInt(String(a.offline), 10);
         o("WAWebOfflineHandler").OfflineMessageHandler.newOfflineStanza(
-          a,
-          n,
           i,
+          n,
+          l,
         );
       }
       if (e.tag === "iq") return o("WAWebHandleStanzaCommon").handleIq(e);
-      var l = o(
+      var s = o(
         "WAWebCommsHandleWorkerCompatibleStanza",
       ).handleWorkerCompatibleStanza(e);
-      return l != null
-        ? l
+      return s != null
+        ? s
         : (o(
             "WAWebVoipBackendEnqueueCallOfferPlaceholder",
           ).maybeEnqueueCallOfferPlaceholderFromStanza(e),
           o("WAWebCommsHandleLoggedInStanzaDeferred").handleLoggedInStanza(
             e,
             t,
+            d(e, t, r),
           ));
+    }
+    function d(e, t, n) {
+      if (!(e.tag !== "ib" || n == null))
+        return { socketId: o("WAComms").toSocketId(t), origin: n };
     }
     l.default = u;
   },

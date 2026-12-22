@@ -10,54 +10,51 @@ __d(
     "buildBaseCometRouterStateProvider",
     "buildCometRouter",
     "justknobx",
-    "react",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = e || (e = o("react")),
-      u = {
+    var e = {
         ErrorRoot: r("CometRouterErrorRoot_MISSING_FIXME"),
         LoadingStates: {},
         RouteActorToaster: null,
         RouterFocusRegion: r("CometRouterFocusRegion.react"),
       },
-      c = -1,
-      d = 36e5;
-    function m() {
+      s = -1,
+      u = 36e5;
+    function c() {
       var e = r("justknobx")._("5792");
-      return !Number.isFinite(e) || e <= 0 ? c : Math.max(d, e);
+      return !Number.isFinite(e) || e <= 0 ? s : Math.max(u, e);
     }
-    function p(e) {
-      var t,
-        n,
-        a = babelHelpers.extends({}, e, {
+    function d(t) {
+      var n,
+        a,
+        i = babelHelpers.extends({}, t, {
           cometRouterConstantsOverride: babelHelpers.extends(
             {
-              NAVIGATION_COUNT_THRESHOLD: c,
+              NAVIGATION_COUNT_THRESHOLD: s,
               REFRESH_ON_CLIENT_CONSISTENCY: !1,
-              RELOAD_RESOURCE_THRESHOLD: m(),
+              RELOAD_RESOURCE_THRESHOLD: c(),
             },
-            e.cometRouterConstantsOverride,
+            t.cometRouterConstantsOverride,
           ),
           persistentParameters: [].concat(
             o("WAWebWindowsQueryParams").WINDOWS_QUERY_PARAMS,
-            (t = e.persistentParameters) != null ? t : [],
+            (n = t.persistentParameters) != null ? n : [],
           ),
-          uiComponents: (n = e.uiComponents) != null ? n : u,
+          uiComponents: (a = t.uiComponents) != null ? a : e,
         });
       r("CometRouteCache").install(
         r("absoluteToRelative")(window.location.href),
-        e.initialRootRoute,
+        t.initialRootRoute,
       );
-      var i = r("buildCometRouter")(a, r("CometRouteStore"));
-      return r("buildBaseCometRouterStateProvider")(i, f, a);
+      var l = r("buildCometRouter")(i, r("CometRouteStore"));
+      return r("buildBaseCometRouterStateProvider")(l, p, i);
     }
-    var _ = [function () {}, { current: null }];
-    function f() {
-      return _;
+    var m = [function () {}, { current: null }];
+    function p() {
+      return m;
     }
-    l.default = p;
+    l.default = d;
   },
   98,
 );

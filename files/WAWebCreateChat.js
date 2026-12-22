@@ -4,6 +4,7 @@ __d(
     "JSResourceForInteraction",
     "WAFilterObjectNullishProps",
     "WALogger",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiBusinessProfile",
     "WAWebApiChat",
     "WAWebApiChatCommon",
@@ -61,13 +62,19 @@ __d(
       g,
       h,
       y,
-      C = r("JSResourceForInteraction")(
+      C = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "ThreadStateStore",
+        function () {
+          return n("cr:17538");
+        },
+      ),
+      b = r("JSResourceForInteraction")(
         "WAWebFetchBotProfileOnChatAdd",
       ).__setRef("WAWebCreateChat");
-    async function b(t) {
+    async function v(t) {
       if (!(!t.isFbidBot() || o("WAWebBotStaticProfiles").isStaticProfile(t)))
         try {
-          var n = await C.load(),
+          var n = await b.load(),
             a = n.fetchBotProfileOnChatAdd;
           await a(t);
         } catch (t) {
@@ -82,86 +89,88 @@ __d(
             .sendLogs("bot-chat-add-profile-load-failed");
         }
     }
-    async function v(e) {
-      var t = e.createChatOrigin,
+    async function S(e) {
+      var t,
+        n = e.createChatOrigin,
         a = e.destination,
         i = e.initialProps,
         l = e.options,
         g = l != null ? l : {},
         h = g.createdOffline,
         y = h === void 0 ? !1 : h,
-        C = g.firstIncomingMsg,
-        v = g.forceUsync,
-        L = v === void 0 ? !1 : v,
-        T = g.nextPrivacyMode,
-        P = g.suppressInitialE2EENotice,
-        N = P === void 0 ? !1 : P;
+        b = g.firstIncomingMsg,
+        S = g.forceUsync,
+        E = S === void 0 ? !1 : S,
+        D = g.nextPrivacyMode,
+        N = g.suppressInitialE2EENotice,
+        M = N === void 0 ? !1 : N;
       o("WALogger").LOG(
         s ||
           (s = babelHelpers.taggedTemplateLiteralLoose(["createChat: ", ""])),
-        t,
+        n,
       );
-      var M = a.chatId;
-      if (M.isLid()) {
+      var w = a.chatId;
+      if (w.isLid()) {
         r("nullthrows")(
           i == null ? void 0 : i.lidOriginType,
           "Origin type is missing when creating LID chat",
         );
-        var w = await o("WAWebApiContact").getContactRecord(
+        var A = await o("WAWebApiContact").getContactRecord(
           o("WAWebUserUtils").getMeLidUserOrThrow(),
         );
-        t === "username_contactless_search" &&
-          (w == null ? void 0 : w.username) == null &&
+        n === "username_contactless_search" &&
+          (A == null ? void 0 : A.username) == null &&
           (await o("WAWebUpdateLidMetadataJob").updateLidMetadataJob([
-            { lid: M, data: { shareOwnPn: !0 } },
+            { lid: w, data: { shareOwnPn: !0 } },
           ]));
       }
-      var A =
-          M.isUser() && L
+      var F =
+          w.isUser() && E
             ? await o("WAWebWorkerSafeBackendApi").workerSafeSendAndReceive(
                 "getOrQueryUsyncInfo",
-                { wid: M, forceUsync: !0 },
+                { wid: w, forceUsync: !0 },
               )
             : null,
-        F = A == null ? M : A.wid;
-      if (!M.equals(F)) {
-        var O = await o("WAWebApiChatCommon").getChatRecord(F);
-        if (O != null) return;
+        O = F == null ? w : F.wid;
+      if (!w.equals(O)) {
+        var B = await o("WAWebApiChatCommon").getChatRecord(O);
+        if (B != null) return;
       }
-      var B = !1,
-        W = !1,
-        q = null;
-      if ((A == null ? void 0 : A.bizInfo) != null) {
-        var U, V;
-        ((B = (U = A.bizInfo) == null ? void 0 : U.verifiedName.isApi),
-          (W = (V = A.bizInfo) == null ? void 0 : V.verifiedName.isSmb),
-          (q = o(
+      var W = !1,
+        q = !1,
+        U = null;
+      if ((F == null ? void 0 : F.bizInfo) != null) {
+        var V, H;
+        ((W = (V = F.bizInfo) == null ? void 0 : V.verifiedName.isApi),
+          (q = (H = F.bizInfo) == null ? void 0 : H.verifiedName.isSmb),
+          (U = o(
             "WAWebPrivacyModeSystemMsg",
-          ).getPrivacyModeFromQueryExistResponse(A)));
-      } else if (A == null) {
-        var H = await o(
+          ).getPrivacyModeFromQueryExistResponse(F)));
+      } else if (F == null) {
+        var G = await o(
           "WAWebApiVerifiedBusinessName",
-        ).getVerifiedBusinessNameRecordLidAware(F);
-        H != null &&
-          ((W = H.isSmb),
-          (B = H.isApi),
-          (q =
-            H.privacyMode != null
+        ).getVerifiedBusinessNameRecordLidAware(O);
+        G != null &&
+          ((q = G.isSmb),
+          (W = G.isApi),
+          (U =
+            G.privacyMode != null
               ? o(
                   "WAWebApiVerifiedBusinessName",
-                ).convertPrivacyModeFromStorageType(H.privacyMode)
+                ).convertPrivacyModeFromStorageType(G.privacyMode)
               : null));
       }
-      var G = i != null ? babelHelpers.extends({}, i, { id: F }) : { id: F },
-        z = null;
-      if (o("WAWebLidMigrationUtils").shouldHaveAccountLid(F)) {
-        var j,
-          K,
-          Q = r("nullthrows")(
+      var z = i != null ? babelHelpers.extends({}, i, { id: O }) : { id: O },
+        j = null;
+      if (o("WAWebLidMigrationUtils").shouldHaveAccountLid(O)) {
+        var K,
+          Q,
+          X,
+          Y = r("nullthrows")(
             a.accountLid,
             "account lid not provided for one on one chat creation",
           );
-        ((G.accountLid = Q),
+        ((z.accountLid = Y),
           o("WALogger").LOG(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -170,100 +179,100 @@ __d(
                 " pn=",
                 "",
               ])),
-            F.toLogString(),
-            Q.toLogString(),
-            (j =
-              (K = o("WAWebLidMigrationUtils").toPn(F)) == null
+            O.toLogString(),
+            Y.toLogString(),
+            (K =
+              (Q = o("WAWebLidMigrationUtils").toPn(O)) == null
                 ? void 0
-                : K.toLogString()) != null
-              ? j
+                : Q.toLogString()) != null
+              ? K
               : "n/a",
           ),
-          (z = await (n("cr:17538") == null
+          (j = await ((X = C()) == null
             ? void 0
-            : n("cr:17538").readNewChatNonE2eeState(Q))),
-          z != null && (G.aeaThreadState = String(z.state)));
+            : X.readNewChatNonE2eeState(Y))),
+          j != null && (z.aeaThreadState = String(j.state)));
       }
-      var X =
-        F.isUser() && !F.isBot()
-          ? await x({ firstIncomingMsg: C, id: F, userIsEnterprise: B })
+      var J =
+        O.isUser() && !O.isBot()
+          ? await $({ firstIncomingMsg: b, id: O, userIsEnterprise: W })
           : null;
-      X != null &&
+      J != null &&
         (o("WALogger").LOG(
           c ||
             (c = babelHelpers.taggedTemplateLiteralLoose([
               "[DMResolve] DM settings found for new chat",
             ])),
         ),
-        (G.ephemeralDuration = X.duration),
-        (G.ephemeralSettingTimestamp = X.settingTimestamp),
-        (G.disappearingModeInitiator = X.initiator),
-        (G.disappearingModeTrigger = X.disappearingModeTrigger),
-        (G.disappearingModeInitiatedByMe = X.initiatedByMe),
-        X.afterReadDuration != null &&
-          (G.afterReadDuration = X.afterReadDuration));
-      var Y = o("WAWebPrivacyModeSystemMsg").getLatestPrivacyMode(T, q);
-      F.isUser() &&
+        (z.ephemeralDuration = J.duration),
+        (z.ephemeralSettingTimestamp = J.settingTimestamp),
+        (z.disappearingModeInitiator = J.initiator),
+        (z.disappearingModeTrigger = J.disappearingModeTrigger),
+        (z.disappearingModeInitiatedByMe = J.initiatedByMe),
+        J.afterReadDuration != null &&
+          (z.afterReadDuration = J.afterReadDuration));
+      var Z = o("WAWebPrivacyModeSystemMsg").getLatestPrivacyMode(D, U);
+      O.isUser() &&
         o("WAWebBackendApi").frontendFireAndForget("updateBusinessInfo", {
-          contactId: F,
-          businessInfo: { privacyMode: Y },
+          contactId: O,
+          businessInfo: { privacyMode: Z },
         });
-      var J;
-      (C == null ? void 0 : C.subtype) !== "ephemeral_setting" &&
-        (J = D(
-          F,
-          X == null ? void 0 : X.duration,
-          X == null ? void 0 : X.initiator,
-          X == null ? void 0 : X.afterReadDuration,
+      var ee;
+      (b == null ? void 0 : b.subtype) !== "ephemeral_setting" &&
+        (ee = x(
+          O,
+          J == null ? void 0 : J.duration,
+          J == null ? void 0 : J.initiator,
+          J == null ? void 0 : J.afterReadDuration,
         ));
-      var Z =
-          (C == null ? void 0 : C.ctwaContext) != null
+      var te =
+          (b == null ? void 0 : b.ctwaContext) != null
             ? o(
                 "WAWebGetCTWAEligibilityFromConversion",
               ).getCTWAEligibilityFromConversion({
-                conversionData: C.ctwaContext.conversionData,
-                conversionSource: C.ctwaContext.conversionSource,
-                ctwaSignals: C.ctwaContext.ctwaSignals,
+                conversionData: b.ctwaContext.conversionData,
+                conversionSource: b.ctwaContext.conversionSource,
+                ctwaSignals: b.ctwaContext.ctwaSignals,
               })
             : null,
-        ee = C == null ? void 0 : C.ctwaContext,
-        te =
-          (ee == null ? void 0 : ee.sourceApp) !==
+        ne = b == null ? void 0 : b.ctwaContext,
+        re =
+          (ne == null ? void 0 : ne.sourceApp) !==
           o("WAWebCtwaAGMUtils").AGM_SOURCE_APP.WHATSAPP,
-        ne = t === "signupAGM",
-        re = ee != null && Z != null && !Z.is3pdag,
-        oe = R(C),
-        ae = ee != null && te,
-        ie = await o("WAWebContactSystemMsg").genContactInfoCardMsg(F, {
-          isSmb: W,
+        oe = n === "signupAGM",
+        ae = ne != null && te != null && !te.is3pdag,
+        ie = L(b),
+        le = ne != null && re,
+        se = await o("WAWebContactSystemMsg").genContactInfoCardMsg(O, {
+          isSmb: q,
           isEnterprise:
-            B ||
-            (C == null ? void 0 : C.senderOrRecipientAccountTypeHosted) === !0,
-          iAmStartingChat: oe,
-          isWASupportStartingChat: C != null && F.isCAPISupportAccount(),
-          isFromCTWA: re,
-          isFMXCtWA: ae,
-          isSignupDeeplink: ne,
+            W ||
+            (b == null ? void 0 : b.senderOrRecipientAccountTypeHosted) === !0,
+          iAmStartingChat: ie,
+          isWASupportStartingChat: b != null && O.isCAPISupportAccount(),
+          isFromCTWA: ae,
+          isFMXCtWA: le,
+          isSignupDeeplink: oe,
         });
-      if (F.isUser()) {
-        var le = S(C, ae);
-        ((G.notSpam = le == null ? void 0 : le.notSpam),
-          (G.notSpamReason = le == null ? void 0 : le.notSpamReason));
+      if (O.isUser()) {
+        var ue = R(b, le);
+        ((z.notSpam = ue == null ? void 0 : ue.notSpam),
+          (z.notSpamReason = ue == null ? void 0 : ue.notSpamReason));
       }
-      ie != null &&
+      se != null &&
         new (o("WAWebPsFmxActionWamEvent").PsFmxActionWamEvent)({
           fmxEntryPoint: o("WAWebWamEnumFmxEntryPoint").FMX_ENTRY_POINT
             .FMX_CARD,
           fmxEvent: o("WAWebWamEnumFmxEvent").FMX_EVENT.FMX_CARD_INSERTED,
-          isSenderSmb: W,
+          isSenderSmb: q,
         }).commit();
-      var se;
-      (W || B) && (se = await $(F));
-      var ue = E(Y, z),
-        ce = (await r("WAWebInitialSystemMsg")(F, ue, se)).filter(function (e) {
-          return !N || e.subtype !== "encrypt";
+      var ce;
+      (q || W) && (ce = await P(O));
+      var de = k(Z, j),
+        me = (await r("WAWebInitialSystemMsg")(O, de, ce)).filter(function (e) {
+          return !M || e.subtype !== "encrypt";
         });
-      (z != null &&
+      (j != null &&
         o("WALogger").LOG(
           d ||
             (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -273,96 +282,96 @@ __d(
               " e2ee_notice=",
               "",
             ])),
-          F.toLogString(),
-          z.state,
-          String(z.isEnforced),
+          O.toLogString(),
+          j.state,
+          String(j.isEnforced),
           String(
-            ce.some(function (e) {
+            me.some(function (e) {
               return e.subtype === "encrypt";
             }),
           ),
         ),
-        ce.some(function (e) {
+        me.some(function (e) {
           return e.subtype === "biz_bot_3p_disclosure";
         })
-          ? (G.bizBotSystemMsgType = o("WAWebBotTypes").BizBotType.BIZ_3P)
-          : ce.some(function (e) {
+          ? (z.bizBotSystemMsgType = o("WAWebBotTypes").BizBotType.BIZ_3P)
+          : me.some(function (e) {
               return e.subtype === "biz_bot_1p_disclosure";
             }) &&
-            (G.bizBotSystemMsgType = o("WAWebBotTypes").BizBotType.BIZ_1P));
-      var de = await o("WAWebApiOrphanTcToken").getOrphanTcToken(F);
-      if (de) {
-        var me, pe;
+            (z.bizBotSystemMsgType = o("WAWebBotTypes").BizBotType.BIZ_1P));
+      var pe = await o("WAWebApiOrphanTcToken").getOrphanTcToken(O);
+      if (pe) {
+        var _e, fe;
         (o("WALogger").LOG(
           m ||
             (m = babelHelpers.taggedTemplateLiteralLoose([
               "createChat: found orphan tc token for ",
               "",
             ])),
-          F.toLogString(),
+          O.toLogString(),
         ),
-          (G.tcToken = (me = de.tcToken) != null ? me : null),
-          (G.tcTokenTimestamp = (pe = de.tcTokenTimestamp) != null ? pe : null),
-          await o("WAWebApiOrphanTcToken").removeOrphanTcToken(F));
+          (z.tcToken = (_e = pe.tcToken) != null ? _e : null),
+          (z.tcTokenTimestamp = (fe = pe.tcTokenTimestamp) != null ? fe : null),
+          await o("WAWebApiOrphanTcToken").removeOrphanTcToken(O));
       }
-      var _e;
+      var ge;
       if (
-        F.isLid() &&
+        O.isLid() &&
         o(
           "WAWebUsernameGatingUtils",
         ).usernameAdoptionAndEngagementMonitoringEnabled()
       ) {
-        var fe = o("WAWebLidMigrationUtils").toPn(F) != null;
-        if (fe) G.isUsernameThreadAtCreation = !1;
+        var he = o("WAWebLidMigrationUtils").toPn(O) != null;
+        if (he) z.isUsernameThreadAtCreation = !1;
         else {
-          var ge;
-          ((_e = await o("WAWebApiContact").getContactRecord(F)),
-            (G.isUsernameThreadAtCreation =
-              ((ge = _e) == null ? void 0 : ge.username) != null));
+          var ye;
+          ((ge = await o("WAWebApiContact").getContactRecord(O)),
+            (z.isUsernameThreadAtCreation =
+              ((ye = ge) == null ? void 0 : ye.username) != null));
         }
       }
       (await o("WAWebBackendApi").frontendFireAndForget("chatCollectionGadd", {
-        chat: G,
+        chat: z,
       }),
-        await o("WAWebApiChat").createChatRecord(F, I(G)));
-      var he = G.accountLid,
-        ye =
-          he != null && z == null
-            ? await (n("cr:17538") == null
+        await o("WAWebApiChat").createChatRecord(O, T(z)));
+      var Ce = z.accountLid,
+        be =
+          Ce != null && j == null
+            ? await ((t = C()) == null
                 ? void 0
-                : n("cr:17538").settleNewChatNonE2eeState(he))
+                : t.settleNewChatNonE2eeState(Ce))
             : null;
       if (
-        ((W || B) &&
-          he != null &&
+        ((q || W) &&
+          Ce != null &&
           o(
             "WAWebBusinessHoldoutsNewChatPrefetch",
-          ).prefetchBusinessHoldoutsForNewChat(he),
-        ie != null &&
+          ).prefetchBusinessHoldoutsForNewChat(Ce),
+        se != null &&
+          !q &&
           !W &&
-          !B &&
           o("WAWebFMXGatingUtils").isExpandFmxMexEnabled())
       ) {
-        var Ce = o(
+        var ve = o(
           "WAWebFetchAndSetIntegritySignals",
-        ).fetchAndSetIntegritySignals(F);
+        ).fetchAndSetIntegritySignals(O);
         o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {
-          updates: [{ id: F, integritySignalsPromise: Ce }],
+          updates: [{ id: O, integritySignalsPromise: ve }],
         });
       }
-      var be = o("WAWebHandleMsgTypes").MessageOverwriteOption.NO_OVERWRITE,
-        ve = !1,
-        Se = [z, ye].find(function (e) {
+      var Se = o("WAWebHandleMsgTypes").MessageOverwriteOption.NO_OVERWRITE,
+        Re = !1,
+        Le = [j, be].find(function (e) {
           return (e == null ? void 0 : e.isEnforced) === !0;
         }),
-        Re = []
+        Ee = []
           .concat(
-            Se != null ? k(F, ce, { userIsEnterprise: B, userIsSmb: W }) : ce,
-            [ie, J],
+            Le != null ? I(O, me, { userIsEnterprise: W, userIsSmb: q }) : me,
+            [se, ee],
           )
           .filter(Boolean);
       if (
-        (ye != null &&
+        (be != null &&
           o("WALogger").LOG(
             p ||
               (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -372,12 +381,12 @@ __d(
                 " e2ee_notice_replaced=",
                 "",
               ])),
-            F.toLogString(),
-            ye.state,
-            String(ye.isEnforced),
+            O.toLogString(),
+            be.state,
+            String(be.isEnforced),
             String(
-              ye.isEnforced &&
-                ce.some(function (e) {
+              be.isEnforced &&
+                me.some(function (e) {
                   return e.subtype === "encrypt";
                 }),
             ),
@@ -387,7 +396,7 @@ __d(
         o("WAWebGetMessageCache")
           .getMessageCache()
           .addMessages(
-            Re.map(function (e) {
+            Ee.map(function (e) {
               return { msg: e };
             }),
             !1,
@@ -411,18 +420,18 @@ __d(
               " messages to chat ",
               "",
             ])),
-          Re.length,
-          F.toLogString(),
+          Ee.length,
+          O.toLogString(),
         );
-        for (var Le of Re)
+        for (var ke of Ee)
           await o("WAWebHandleSingleMsgWorkerCompatible").handleSingleMsg({
-            chatId: F,
-            newMsg: Le,
+            chatId: O,
+            newMsg: ke,
             handleSingleMsgOrigin: "createChat",
-            messageOverwriteOption: be,
-            preserveOrder: ve,
+            messageOverwriteOption: Se,
+            preserveOrder: Re,
           });
-        var Ee = Re.find(function (e) {
+        var Ie = Ee.find(function (e) {
           return (
             e.subtype ===
               o("WAWebChatOpeningNotice").CHAT_OPENING_NOTICE.META_PRIVACY ||
@@ -430,38 +439,34 @@ __d(
               o("WAWebChatOpeningNotice").CHAT_OPENING_NOTICE.NON_E2EE_PRIVACY
           );
         });
-        he != null &&
-          Se != null &&
-          Ee != null &&
-          (await (n("cr:17538") == null
+        if (Ce != null && Le != null && Ie != null) {
+          var Te;
+          await ((Te = C()) == null
             ? void 0
-            : n("cr:17538").recordAeaNewChatDisclosure(
-                he,
-                Se.state,
-                Ee.id.toString(),
-              )));
+            : Te.recordAeaNewChatDisclosure(Ce, Le.state, Ie.id.toString()));
+        }
       }
       if (a.chatId.isUser()) {
-        var ke = o("WAWebWidFactory").createUserWidOrThrow(a.chatId.toString()),
-          Ie = ke.toJid(),
-          Te = o("WAWebApiContact").getContactHash(Ie),
-          De = { id: Ie, contactHash: Te },
-          xe;
+        var De = o("WAWebWidFactory").createUserWidOrThrow(a.chatId.toString()),
+          xe = De.toJid(),
+          $e = o("WAWebApiContact").getContactHash(xe),
+          Pe = { id: xe, contactHash: $e },
+          Ne;
         if (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()) {
-          var $e, Pe;
-          ((xe =
-            ($e = (Pe = _e) == null ? void 0 : Pe.usernameCountryCode) != null
-              ? $e
+          var Me, we;
+          ((Ne =
+            (Me = (we = ge) == null ? void 0 : we.usernameCountryCode) != null
+              ? Me
               : await o(
                   "WAWebApiContactUsernameFields",
-                ).getOrFetchContactUsernameCountryCode(F)),
-            xe != null && (De.usernameCountryCode = xe));
+                ).getOrFetchContactUsernameCountryCode(O)),
+            Ne != null && (Pe.usernameCountryCode = Ne));
         }
-        await r("WAWebLidAwareContactsDB").createOrMerge(Ie, De);
+        await r("WAWebLidAwareContactsDB").createOrMerge(xe, Pe);
       }
-      b(a.chatId);
+      v(a.chatId);
     }
-    function S(e, t) {
+    function R(e, t) {
       return e != null &&
         o("WAWebIsUserInitiatedOutgoingMsg").isUserInitiatedOutgoingMsg(e) &&
         !t
@@ -470,25 +475,25 @@ __d(
           )
         : void 0;
     }
-    function R(e) {
+    function L(e) {
       return (
         e == null ||
         o("WAWebIsUserInitiatedOutgoingMsg").isUserInitiatedOutgoingMsg(e)
       );
     }
-    var L = {
+    var E = {
       actualActors: o("WAWebHandleMsgTypes").ActualActorsEnumType.Bsp,
       hostStorage: o("WAWebHandleMsgTypes").HostStorageEnumType.Facebook,
       privacyModeTs: 0,
     };
-    function E(e, t) {
+    function k(e, t) {
       return (t == null ? void 0 : t.isEnforced) === !0 &&
         o("WAWebPrivacyModeSystemMsg").getReducedPrivacyMode(e) ===
           o("WAWebPrivacyModeSystemMsg").ReducedPrivacyMode.E2EE
-        ? L
+        ? E
         : e;
     }
-    function k(e, t, n) {
+    function I(e, t, n) {
       var r = n.userIsEnterprise,
         a = n.userIsSmb,
         i =
@@ -504,7 +509,7 @@ __d(
           : t;
       });
     }
-    function I(e) {
+    function T(e) {
       var t,
         n,
         a,
@@ -568,15 +573,15 @@ __d(
       }
       return d;
     }
-    function T(e) {
+    function D(e) {
       var t;
       return o("WAFilterObjectNullishProps").filterObjectNullishProps(
-        babelHelpers.extends({}, I(e), {
+        babelHelpers.extends({}, T(e), {
           unreadCount: (t = e.unreadCount) != null ? t : void 0,
         }),
       );
     }
-    function D(e, t, n, r) {
+    function x(e, t, n, r) {
       var a = null;
       return (
         t != null &&
@@ -599,7 +604,7 @@ __d(
         a
       );
     }
-    async function x(e) {
+    async function $(e) {
       var t = e.firstIncomingMsg,
         n = e.id,
         r = e.userIsEnterprise;
@@ -633,7 +638,7 @@ __d(
           null
         );
       if (!r && n.isUser() && !n.isPSA()) {
-        var s = R(t);
+        var s = L(t);
         if (s)
           return o("WAWebEphemeralityResolver").resolveNewChatDMSettings(i, l);
         var u = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(i);
@@ -643,7 +648,7 @@ __d(
         );
       }
     }
-    async function $(e) {
+    async function P(e) {
       var t,
         n = await o("WAWebApiBusinessProfile").getBusinessProfileRow(
           e.toString(),
@@ -657,7 +662,7 @@ __d(
         ? void 0
         : t.automated_type;
     }
-    ((l.createChat = v), (l.createNewsletterObjectForStorage = T));
+    ((l.createChat = S), (l.createNewsletterObjectForStorage = D));
   },
   98,
 );

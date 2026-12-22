@@ -6,6 +6,7 @@ __d(
     "WAWebAeaAccountState",
     "WAWebAeaAccountStateStore",
     "WAWebAeaAdvState",
+    "WAWebAeaIdentityBusinessRead",
     "WAWebAeaIdentityChangeBaseline",
     "WAWebAeaIdentityChangeNotice",
     "WAWebAeaIdentityLookupWrites",
@@ -33,7 +34,12 @@ __d(
       try {
         o("WAWebAeaAccountCategory").logAeaGatesOnce();
         var n = o("WAWebWidFactory").asUserWidOrThrow(t.wid),
-          r = await o("WAWebAeaAccountCategory").readAeaAccountGates(n),
+          r = await o("WAWebAeaAccountCategory").readAeaAccountGates(
+            n,
+            void 0,
+            void 0,
+            t.identityBusinessRead,
+          ),
           a = r.isEnforcementEnabled,
           i = r.isReceiveEnabled;
         if (!i) return null;
@@ -440,7 +446,10 @@ __d(
       }
       return t.kind === "reject" ? "reject:" + t.failure : "unchanged";
     }
-    ((l.prepareAeaKeyResponse = h),
+    ((l.createIdentityBusinessRead = o(
+      "WAWebAeaIdentityBusinessRead",
+    ).createIdentityBusinessRead),
+      (l.prepareAeaKeyResponse = h),
       (l.shouldRejectAeaKeyResponse = y),
       (l.isAeaEnforcedForUnevaluatedKeyResponse = C),
       (l.commitAeaKeyResponse = v),

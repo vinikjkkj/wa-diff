@@ -32,8 +32,8 @@ __d(
           a === void 0
             ? o("WAWebContactProximityScorer").DEFAULT_PROXIMITY_WEIGHTS
             : a,
-        l = await f(r);
-      return k(l, { nowTs: r, weights: i });
+        l = await g(r);
+      return I(l, { nowTs: r, weights: i });
     }
     function _(e) {
       var t = e === void 0 ? {} : e,
@@ -44,19 +44,43 @@ __d(
           a === void 0
             ? o("WAWebContactProximityScorer").DEFAULT_PROXIMITY_WEIGHTS
             : a,
-        l = g(r);
-      return l == null ? null : k(l, { nowTs: r, weights: i });
+        l = S(),
+        s = function () {
+          return I(T(l), { nowTs: r, weights: i });
+        },
+        u = function () {
+          return l.every(function (e) {
+            return L(e, r);
+          });
+        };
+      return u()
+        ? s()
+        : y(l, r).then(function () {
+            return u() ? s() : null;
+          });
     }
-    async function f(e) {
-      var t = v();
-      return (await h(t, e), I(t));
+    function f(e) {
+      var t = e === void 0 ? {} : e,
+        n = t.nowTs,
+        r = n === void 0 ? o("WATimeUtils").unixTime() : n,
+        a = t.weights,
+        i =
+          a === void 0
+            ? o("WAWebContactProximityScorer").DEFAULT_PROXIMITY_WEIGHTS
+            : a,
+        l = h(r);
+      return l == null ? null : I(l, { nowTs: r, weights: i });
     }
-    function g(e) {
-      var t = v();
-      return b(t, e) ? I(t) : null;
+    async function g(e) {
+      var t = S();
+      return (await y(t, e), T(t));
     }
-    async function h(e, t) {
-      for (var n = C(); d.get() != null; ) {
+    function h(e) {
+      var t = S();
+      return v(t, e) ? T(t) : null;
+    }
+    async function y(e, t) {
+      for (var n = b(); d.get() != null; ) {
         var r = d.get();
         if (r == null) break;
         try {
@@ -65,10 +89,10 @@ __d(
         if (m.get() !== n) return;
       }
       var o = e.filter(function (e) {
-        return !R(e, t);
+        return !L(e, t);
       });
       if (o.length !== 0) {
-        var a = y(o, t, n);
+        var a = C(o, t, n);
         d.set(a);
         try {
           await a;
@@ -77,7 +101,7 @@ __d(
         }
       }
     }
-    async function y(e, t, n) {
+    async function C(e, t, n) {
       var r = await o(
         "WAWebQueryContactProximitySignals",
       ).queryContactProximitySignalsJob({
@@ -87,27 +111,27 @@ __d(
         }),
         countSinceTs: t - s,
       });
-      m.get() === n && E(e, r, t);
+      m.get() === n && k(e, r, t);
     }
-    function C() {
+    function b() {
       var e = m.get();
       if (e != null) return e;
       var t = {};
       return (m.set(t), t);
     }
-    function b(e, t) {
+    function v(e, t) {
       if (e.length === 0) return !0;
       var n = 0;
-      for (var r of e) L(r, t) && n++;
+      for (var r of e) E(r, t) && n++;
       return n > 0 && n / e.length >= u;
     }
-    function v() {
+    function S() {
       var t = new Set(),
         n = [];
       for (var r of o("WAWebChatCollection").ChatCollection.getModelsArray()) {
         var a,
           i = r.accountLid;
-        if (!(!S(r) || i == null)) {
+        if (!(!R(r) || i == null)) {
           if (r.isLocked) {
             t.add(i.toString());
             continue;
@@ -129,25 +153,25 @@ __d(
         })
         .slice(0, e);
     }
-    function S(e) {
+    function R(e) {
       return (
         e.id.isRegularUser() &&
         o("WAWebSuggestibleContact").isSuggestibleContact(e.contact)
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       var n;
       return (
-        L(e, t) &&
+        E(e, t) &&
         ((n = c.get().get(e.chatId.toString())) == null ? void 0 : n.t) === e.t
       );
     }
-    function L(e, t) {
+    function E(e, t) {
       var n = e.chatId,
         r = c.get().get(n.toString());
       return r != null && t - r.readTs < o("WATimeUtils").DAY_SECONDS;
     }
-    function E(e, t, n) {
+    function k(e, t, n) {
       var r = new Map(
           e.map(function (e) {
             var t = e.chatId,
@@ -165,7 +189,7 @@ __d(
       }
       c.set(o);
     }
-    function k(e, t) {
+    function I(e, t) {
       var n = t.maxOutgoingMessageCount,
         r =
           n === void 0
@@ -200,9 +224,9 @@ __d(
           var t = e.score;
           return Number.isFinite(t.total) && t.total > 0;
         })
-        .sort(D);
+        .sort(x);
     }
-    function I(e) {
+    function T(e) {
       var t = c.get(),
         n = new Map();
       for (var r of e) {
@@ -213,12 +237,12 @@ __d(
         if (l != null) {
           var s = a.toString(),
             u = n.get(s);
-          n.set(s, { accountLid: a, signals: u == null ? l : T(u.signals, l) });
+          n.set(s, { accountLid: a, signals: u == null ? l : D(u.signals, l) });
         }
       }
       return Array.from(n.values());
     }
-    function T(e, t) {
+    function D(e, t) {
       return {
         firstMessageTs: o("WAWebContactProximityTimestamps").earlierTs(
           e.firstMessageTs,
@@ -232,7 +256,7 @@ __d(
         outgoingMessageCount: e.outgoingMessageCount + t.outgoingMessageCount,
       };
     }
-    function D(e, t) {
+    function x(e, t) {
       var n, r;
       if (e.score.total !== t.score.total) return t.score.total - e.score.total;
       var o = (n = e.signals.lastMessageTs) != null ? n : 0,
@@ -244,10 +268,11 @@ __d(
           : 1;
     }
     ((l.rankAccountsByProximity = p),
-      (l.getCachedProximityRanking = _),
-      (l.fetchAccountProximitySignals = f),
-      (l.getCachedAccountProximitySignals = g),
-      (l.rankAccountSignals = k));
+      (l.getCompleteContactProximityRanking = _),
+      (l.getCachedProximityRanking = f),
+      (l.fetchAccountProximitySignals = g),
+      (l.getCachedAccountProximitySignals = h),
+      (l.rankAccountSignals = I));
   },
   98,
 );

@@ -584,6 +584,8 @@ __d(
           {
             namespace: "mainthread_comms",
             handlers: {
+              onStanzaFrameQueued: o("WAWebCommsWorkerProxy")
+                .notifyStanzaFrameQueued,
               onSocketStateChange: function (t) {
                 var e = t.isConnected,
                   n = t.socketId;
@@ -593,15 +595,16 @@ __d(
                 var e = t.size,
                   n = t.socketId,
                   a = t.stanza,
-                  i = o("WAWap").decodeDecompressedStanza(a),
-                  l = await r("WAWebCommsHandleStanza")(i, n, e);
-                if (l instanceof o("WAWap").WapNode) {
-                  var s = o("WAWap").encodeStanza(l);
-                  return o("WATransferableResult").withTransferables(s, [
-                    s.buffer,
+                  i = t.workerGeneration,
+                  l = o("WAWap").decodeDecompressedStanza(a),
+                  s = await r("WAWebCommsHandleStanza")(l, n, e, i);
+                if (s instanceof o("WAWap").WapNode) {
+                  var u = o("WAWap").encodeStanza(s);
+                  return o("WATransferableResult").withTransferables(u, [
+                    u.buffer,
                   ]);
                 }
-                return l;
+                return s;
               },
               getRoutingInfo: function () {
                 return o("WAWebUserPrefsMultiDevice").getRoutingInfo();

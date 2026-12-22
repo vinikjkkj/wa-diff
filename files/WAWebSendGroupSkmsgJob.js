@@ -25,6 +25,7 @@ __d(
     "WAWebGetGroupKeyDistributionMsg",
     "WAWebGroupAgentStanzaBotProduct",
     "WAWebGroupHandleAddressingModeMismatch",
+    "WAWebGroupMuseSenderTimezone",
     "WAWebGroupQueryBridge",
     "WAWebHandleMsgCommon",
     "WAWebHandleMsgError",
@@ -922,8 +923,12 @@ __d(
           o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() && i,
         mentionedJidList: C ? null : s.mentionedJidList,
       });
-      (f.isFbidBot() &&
-        (v = o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(v)),
+      ((v = await o("WAWebGroupMuseSenderTimezone").addGroupMuseSenderTimezone(
+        v,
+        _,
+      )),
+        f.isFbidBot() &&
+          (v = o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(v)),
         m &&
           f.isFbidBot() &&
           (v = o("WAWebE2EProtoGenerator").updateFbidBotInvokeProtobuf(v)));

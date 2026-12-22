@@ -4,10 +4,9 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = u(null);
-    l.MAIBAHostConversationTimingContext = c;
+      s = (e || (e = o("react"))).createContext,
+      u = s(null);
+    l.MAIBAHostConversationTimingContext = u;
   },
   98,
 );

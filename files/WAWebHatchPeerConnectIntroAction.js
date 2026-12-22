@@ -4,9 +4,11 @@ __d(
     "WALogger",
     "WAWebHatchConnectionsLogging",
     "WAWebHatchFrontendGating",
+    "WAWebHatchM2MConsentStatus",
     "WAWebHatchPeerConnectIntroDialog.react",
     "WAWebHatchPeerInviteLocalState",
     "WAWebHatchVmConnection",
+    "WAWebNoop",
     "WDSDialogBridge",
     "react",
   ],
@@ -14,8 +16,9 @@ __d(
     "use strict";
     var e,
       s,
-      u = s || (s = o("react"));
-    function c(t, n, a, i, l, s) {
+      u = s || (s = o("react")),
+      c = { dismissOnWindowResize: !1 };
+    function d(t, n, a, i, l, s, d) {
       if (
         (l === void 0 &&
           (l = o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled),
@@ -24,9 +27,9 @@ __d(
         s == null || s("other");
         return;
       }
-      var c = m(),
-        d = c.identity;
-      if (d == null) {
+      var m = p(),
+        f = m.identity;
+      if (f == null) {
         o("WALogger").WARN(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -35,38 +38,63 @@ __d(
         );
         return;
       }
-      var _ = function () {
-        return l() && p(c, m());
-      };
-      if (o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(d)) {
-        i(_);
+      var g = function () {
+          return l() && _(m, p());
+        },
+        h = function () {
+          var e = o(
+            "WAWebHatchM2MConsentStatus",
+          ).isHatchM2MConsentReadRunning();
+          (o("WAWebHatchM2MConsentStatus").continueAfterHatchM2MConsent(
+            function () {
+              g() && i(g);
+            },
+            function () {
+              return s == null ? void 0 : s("other");
+            },
+          ),
+            !e &&
+              o("WAWebHatchM2MConsentStatus").isHatchM2MConsentReadRunning() &&
+              (d == null || d()));
+        };
+      if (o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(f)) {
+        h();
         return;
       }
-      (o("WDSDialogBridge").openWDSDialog(
+      (o("WDSDialogBridge").openWDSDialogWithLifetime(
         u.jsx(r("WAWebHatchPeerConnectIntroDialog.react"), {
           museName: t,
+          onClose: function () {
+            g() &&
+              o("WAWebHatchPeerInviteLocalState").markHatchPeerConnectIntroSeen(
+                f,
+              );
+          },
           onGetStarted: function () {
             if (!l()) {
               s == null || s("cancelled");
               return;
             }
-            _() &&
+            g() &&
               (o(
                 "WAWebHatchPeerInviteLocalState",
-              ).markHatchPeerConnectIntroSeen(d),
-              i(_));
+              ).markHatchPeerConnectIntroSeen(f),
+              h());
           },
         }),
+        r("WAWebNoop"),
+        null,
+        c,
       ),
         o("WAWebHatchConnectionsLogging").logHatchConnectionIntro(n, a));
     }
-    function d(e) {
+    function m(e) {
       return (
         o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled() &&
         e === o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
       );
     }
-    function m() {
+    function p() {
       return {
         epoch: o(
           "WAWebHatchPeerInviteLocalState",
@@ -77,15 +105,15 @@ __d(
         ).readHatchPeerConnectIntroIdentity(),
       };
     }
-    function p(e, t) {
+    function _(e, t) {
       return (
         e.epoch === t.epoch &&
         e.generation === t.generation &&
         e.identity === t.identity
       );
     }
-    ((l.continueAfterHatchPeerConnectIntro = c),
-      (l.isHatchPeerConnectStillCurrent = d));
+    ((l.continueAfterHatchPeerConnectIntro = d),
+      (l.isHatchPeerConnectStillCurrent = m));
   },
   98,
 );

@@ -9,6 +9,7 @@ __d(
     "WAWebBackendEventBus",
     "WAWebBackgroundPauseGating",
     "WAWebBackgroundPauseState",
+    "WAWebCommsWorkerReady",
     "WAWebEventsWaitForReadyForOffline",
     "WAWebHandleMsgCommon",
     "WAWebHandleOfflineAbProps",
@@ -39,45 +40,48 @@ __d(
       y,
       C,
       b,
-      v,
-      S = 200,
-      R = 10,
-      L = 200,
-      E = 100,
-      k = new Map([
+      v = 200,
+      S = 10,
+      R = 200,
+      L = 100,
+      E = new Map([
         [0, 200],
         [1, 100],
         [2, 50],
         [3, 10],
       ]),
-      I = R,
-      T = 5e3,
-      D = new Set(["message", "receipt", "status"]),
-      x = 60 * 1e3,
-      $ = B(),
-      P = (function () {
+      k = S,
+      I = 5e3,
+      T = new Set(["message", "receipt", "status"]),
+      D = 60 * 1e3,
+      x = O(),
+      $ = (function () {
         function t() {
           ((this.$2 = !1),
             (this.$3 = null),
             (this.$4 = 0),
             (this.$5 = !1),
             (this.$6 = !1),
-            (this.$8 = S),
+            (this.$8 = v),
             (this.$9 = 0),
             (this.$10 = !1),
             (this.$11 = 0),
             (this.$12 = null),
             (this.$14 = null),
-            (this.$15 = 0),
-            (this.$16 = 0),
-            (this.$17 = !1),
-            (this.$18 = !1),
+            (this.$15 = null),
+            (this.$16 = null),
+            (this.$17 = 0),
+            (this.$18 = 0),
             (this.$19 = 0),
-            (this.$20 = 0),
-            (this.$21 = 0),
-            (this.$24 = null),
-            (this.$25 = 0),
-            (this.$26 = 0));
+            (this.$20 = !1),
+            (this.$21 = !1),
+            (this.$22 = 0),
+            (this.$23 = 0),
+            (this.$24 = 0),
+            (this.$27 = null),
+            (this.$28 = 0),
+            (this.$29 = 0),
+            (this.$30 = "receiving"));
         }
         var n = t.prototype;
         return (
@@ -94,10 +98,10 @@ __d(
                 blocking_resume: !0,
               }),
               (this.$1 = n.getNonblockingStageManager),
-              (this.$22 = n.maybeRequestPrimarySnapshot),
-              (this.$23 = n.rcodChunkFinder));
+              (this.$25 = n.maybeRequestPrimarySnapshot),
+              (this.$26 = n.rcodChunkFinder));
           }),
-          (n.processOfflinePreviewIb = function (t) {
+          (n.processOfflinePreviewIb = function (t, n) {
             (o("WAWebPageLoadLogging").addPageLoadQplPoint(
               "offline_preview_received",
             ),
@@ -109,21 +113,21 @@ __d(
               ).annotateCrashWithOfflineResumeMessages(t));
             var e = !this.isResumeFromRestartComplete();
             if (
-              (this.$27(),
+              (this.$31(),
               (this.$10 = !o("WAWebRuntimeEnvironmentUtils").isServiceWorker()),
               this.$1 != null)
             ) {
-              var n = this.$1;
+              var r = this.$1;
               o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd &&
               this.isResumeFromRestartComplete()
-                ? q(t.message)
+                ? W(t.message)
                   ? (o("WALogger").LOG(
                       u ||
                         (u = babelHelpers.taggedTemplateLiteralLoose([
                           "[resume-from-open-tab][non-blocking] resume from current state of app",
                         ])),
                     ),
-                    (this.offlineResumeManager = n({ mainScreenLoaded: !0 })))
+                    (this.offlineResumeManager = r({ mainScreenLoaded: !0 })))
                   : (o("WALogger").LOG(
                       c ||
                         (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -138,25 +142,22 @@ __d(
                     ))
                 : !this.$2 &&
                   !this.isResumeFromRestartComplete() &&
-                  q(t.message) &&
+                  W(t.message) &&
                   (o("WAWebPageLoadLogging").addPageLoadQplAnnotation({
                     blocking_resume: !1,
                   }),
-                  (this.offlineResumeManager = n()));
+                  (this.offlineResumeManager = r()));
             }
             ((this.$2 = !0),
-              W(),
+              B(),
               o("WAWebOneQueue").handleOneQueueOfflineStart(t),
               this.offlineResumeManager.processOfflinePreview(t),
-              this.$28(t),
-              this.$29(e),
-              this.$30(e));
+              this.$32(t, e, n));
           }),
           (n.processMessageDecryptResult = function (t) {
             (this.offlineResumeManager.processDecryptResult(t),
               (this.$4 -= 1),
-              this.$31(),
-              this.$32());
+              this.$33());
           }),
           (n.addOfflinePendingMessage = function () {
             this.isResumeFromRestartComplete() || (this.$4 += 1);
@@ -164,13 +165,13 @@ __d(
           (n.newOfflineStanza = function (t, n, r) {
             var e = this;
             return (
-              (this.$20 = Math.max(this.$20 - 1, 0)),
-              this.$33(),
+              (this.$23 = Math.max(this.$23 - 1, 0)),
+              this.$34(),
               (this.$5 = !1),
               (this.$9 = Math.max(this.$9, r)),
               this.$7 == null &&
                 (this.$7 = self.setTimeout(function () {
-                  (e.$32(),
+                  (e.$33(),
                     (e.$7 = null),
                     o("WALogger").LOG(
                       d ||
@@ -185,15 +186,15 @@ __d(
           (n.countOfflineEnvelope = function (t) {
             var e = this;
             return !t.attrs.offline ||
-              !D.has(t.tag) ||
-              M(t) ||
+              !T.has(t.tag) ||
+              N(t) ||
               !o(
                 "WAWebOfflineResumePrimarySnapshotGating",
               ).isOfflineResumePrimarySnapshotEnabled()
               ? r("WAWebNoop")
-              : ((this.$21 += 1),
+              : ((this.$24 += 1),
                 function () {
-                  ((e.$21 -= 1), e.$34() && e.$32());
+                  ((e.$24 -= 1), e.$35() && e.$33());
                 });
           }),
           (n.offlineStanzaReceivedAfterComplete = function () {
@@ -228,39 +229,42 @@ __d(
           }),
           (n.processOfflineIb = function (t) {
             var e = this;
-            return (
-              (this.$3 = Date.now()),
+            ((this.$3 = Date.now()),
               o("WAWebPageLoadLogging").addPageLoadQplPoint("offline_received"),
               o("WAWebOfflineSyncQplSession").OfflineSyncQpl.mark(
                 o("WAWebOfflineSyncQplSession").OfflineSyncPoint
                   .OfflineIbReceived,
               ),
-              (this.$17 = !1),
-              this.$35(),
-              o("WAWebOneQueue").handleOneQueueOfflineIb(),
-              this.offlineResumeManager
-                .processOfflineSessionComplete(t)
-                .finally(function () {
-                  (o("WAWebAppTracker").AppTracker.stop(
-                    o("WAWebAppTracker").AppTrackerType.OfflineResume,
-                  ),
-                    e.$36());
-                })
-            );
+              (this.$20 = !1),
+              this.$36(),
+              o("WAWebOneQueue").handleOneQueueOfflineIb());
+            var n = this.$17;
+            return this.offlineResumeManager
+              .processOfflineSessionComplete(t)
+              .finally(function () {
+                (o("WAWebAppTracker").AppTracker.stop(
+                  o("WAWebAppTracker").AppTrackerType.OfflineResume,
+                ),
+                  e.$37(n));
+              });
           }),
           (n.queueOfflineMessage = function (t) {
             t !== o("WAWebHandleMsgCommon").MSG_CATEGORY.peer &&
-              (this.$25 += 1);
+              (this.$28 += 1);
           }),
           (n.startOfflineMessage = function (t) {
             t !== o("WAWebHandleMsgCommon").MSG_CATEGORY.peer &&
-              (this.$25 = Math.max(this.$25 - 1, 0));
+              (this.$28 = Math.max(this.$28 - 1, 0));
           }),
           (n.checkForRcodChunk = function (t) {
-            if (this.$37()) {
+            if (this.$38()) {
               var e;
-              (e = this.$23) == null || e.check(t, this.$25);
+              (e = this.$26) == null || e.check(t, this.$28);
             }
+          }),
+          (n.getChosenRcodChunk = function () {
+            var e;
+            return (e = this.$26) == null ? void 0 : e.getChosenChunk(this.$28);
           }),
           (n.shouldUseOfflineResumeScreen = function () {
             return this.offlineResumeManager.shouldUseOfflineResumeScreen();
@@ -281,7 +285,7 @@ __d(
           (n.getResumeType = function () {
             return this.offlineResumeManager.resumeType;
           }),
-          (n.$27 = function () {
+          (n.$31 = function () {
             ((this.$5 = !1), (this.$6 = !1), (this.$11 = 0));
             var e = this.$12;
             e != null &&
@@ -290,37 +294,37 @@ __d(
                 e,
               ));
           }),
-          (n.$38 = function () {
+          (n.$39 = function () {
             var e = o(
               "WAWebOfflineSyncQplSession",
             ).OfflineSyncQpl.markBatchRequest();
             return ((this.$12 = e), e);
           }),
-          (n.$39 = async function (t, n) {
+          (n.$40 = async function (t, n) {
             n === void 0 && (n = !1);
-            var e = this.$38(),
-              r = this.$15;
-            this.$40(t, n);
-            var a = await F(t);
-            r === this.$15 &&
+            var e = this.$39(),
+              r = this.$17;
+            this.$41(t, n);
+            var a = await A(t);
+            r === this.$17 &&
               (a === "sent"
                 ? o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markBatchSent(
                     e,
                   )
-                : (this.$41(t, n), this.$42(e, a)));
+                : (this.$42(t, n), this.$43(e, a)));
           }),
-          (n.$40 = function (t, n) {
+          (n.$41 = function (t, n) {
             o(
               "WAWebOfflineResumePrimarySnapshotGating",
             ).isOfflineResumePrimarySnapshotEnabled() &&
-              ((this.$20 += t),
-              n || ((this.$19 -= t), this.$17 && (this.$17 = this.$19 > 0)));
-          }),
-          (n.$41 = function (t, n) {
-            ((this.$20 = Math.max(this.$20 - t, 0)),
-              n ? ((this.$17 = !1), (this.$18 = !0)) : (this.$19 += t));
+              ((this.$23 += t),
+              n || ((this.$22 -= t), this.$20 && (this.$20 = this.$22 > 0)));
           }),
           (n.$42 = function (t, n) {
+            ((this.$23 = Math.max(this.$23 - t, 0)),
+              n ? ((this.$20 = !1), (this.$21 = !0)) : (this.$22 += t));
+          }),
+          (n.$43 = function (t, n) {
             this.$12 === t &&
               ((this.$12 = null),
               o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markBatchAbandoned(
@@ -328,42 +332,59 @@ __d(
               ),
               n === "failed" && ((this.$5 = !1), (this.$11 = 0)));
           }),
-          (n.$28 = function (t) {
-            var e,
-              n = (e = o("WAComms").getComms()) == null ? void 0 : e.socketId;
-            (n !== this.$14 && this.$43(n),
-              (this.$16 += t.message),
-              (this.$19 += t.count));
+          (n.$32 = function (t, n, r) {
+            var e = o("WAComms").getComms();
+            (r != null &&
+              (e == null ||
+                r.socketId === o("WAComms").DEFAULT_SOCKET_ID ||
+                r.socketId !== e.socketId ||
+                !q(r.origin, e))) ||
+              (this.$44(e, r),
+              (this.$18 += t.message),
+              (this.$22 += t.count),
+              this.$45(n),
+              r != null && ((this.$19 += t.message), this.$46(n, r)));
           }),
-          (n.$43 = function (t) {
-            ((this.$14 = t),
-              (this.$15 += 1),
-              (this.$16 = 0),
-              (this.$17 = !1),
-              (this.$18 = !1),
+          (n.$44 = function (t, n) {
+            var e = t == null ? void 0 : t.socketId;
+            (t !== this.$14 ||
+              e !== this.$15 ||
+              (n != null && n.origin !== this.$16)) &&
+              (this.$47(e),
+              (this.$14 = t),
+              (this.$16 = n == null ? void 0 : n.origin));
+          }),
+          (n.$47 = function (t) {
+            ((this.$15 = t),
+              (this.$17 += 1),
+              (this.$18 = 0),
               (this.$19 = 0),
-              (this.$20 = 0),
-              (this.$25 = 0),
-              this.$36());
+              (this.$20 = !1),
+              (this.$21 = !1),
+              (this.$22 = 0),
+              (this.$23 = 0),
+              (this.$28 = 0),
+              this.$48(),
+              (this.$30 = "receiving"));
           }),
-          (n.$29 = function (t) {
-            this.$18 ||
-              !this.$44(t) ||
+          (n.$45 = function (t) {
+            this.$21 ||
+              !this.$49(t) ||
               (o("WALogger").LOG(
                 m ||
                   (m = babelHelpers.taggedTemplateLiteralLoose([
                     "[offline-resume][rcod] receiving the backlog ahead of processing: ",
                     "",
                   ])),
-                this.$19,
+                this.$22,
               ),
-              (this.$17 = this.$19 > 0),
-              this.$45());
+              (this.$20 = this.$22 > 0),
+              this.$50());
           }),
-          (n.$44 = function (t) {
-            return !q(this.$16) && this.$46(t);
+          (n.$49 = function (t) {
+            return !W(this.$18) && this.$51(t);
           }),
-          (n.$46 = function (t) {
+          (n.$51 = function (t) {
             return (
               t &&
               !o(
@@ -376,80 +397,113 @@ __d(
               ).isOfflineResumePrimarySnapshotEnabled()
             );
           }),
-          (n.$30 = function (t) {
-            var e, n;
-            if (!(this.$26 === this.$15 || q(this.$16) || !this.$46(t))) {
-              ((this.$26 = this.$15),
-                o("WALogger").LOG(
-                  p ||
-                    (p = babelHelpers.taggedTemplateLiteralLoose([
-                      "[offline-resume][rcod] requesting recent conversations at ",
-                      " offline messages",
-                    ])),
-                  this.$16,
-                ));
-              var r = this.$14;
-              ((e = this.$23) == null ||
-                e.start(function () {
-                  return U(r);
-                }),
-                (n = this.$22) == null || n.call(this));
-            }
+          (n.$46 = function (t, n) {
+            this.$29 === this.$17 ||
+              W(this.$19) ||
+              !this.$51(t) ||
+              ((this.$29 = this.$17), this.$52(this.$17, t, n));
           }),
-          (n.$35 = function () {
-            var e,
-              t = this;
-            ((e = this.$23) == null ? void 0 : e.isSearching()) === !0 &&
-              this.$24 == null &&
-              (this.$24 = self.setTimeout(function () {
-                return t.$36();
-              }, x));
+          (n.$52 = function (t, n, r) {
+            var e = this,
+              a,
+              i = r.origin,
+              l = r.socketId,
+              s = {
+                socketId: l,
+                workerGeneration:
+                  typeof i == "number"
+                    ? i
+                    : o("WAWebCommsWorkerReady").getCommsWorkerGeneration(),
+              },
+              u = function () {
+                return e.$53(t, r);
+              };
+            (a = this.$25) == null ||
+              a.call(
+                this,
+                function (r) {
+                  var o;
+                  return !u() || !e.$51(n)
+                    ? null
+                    : ((o = e.$26) == null || o.start(r, u),
+                      function () {
+                        return e.$37(t);
+                      });
+                },
+                s,
+              );
           }),
-          (n.$31 = function () {
-            if (this.$37()) {
-              var e;
-              (e = this.$23) == null || e.onMessageProcessed(this.$25);
-            }
+          (n.$37 = function (t) {
+            t === this.$17 && this.$48();
           }),
-          (n.$37 = function () {
-            var e;
-            return ((e = this.$23) == null ? void 0 : e.isSearching()) !== !0
-              ? !1
-              : this.isResumeComplete() && this.$24 == null
-                ? (this.$36(), !1)
-                : !0;
+          (n.$53 = function (t, n) {
+            var e = n.origin,
+              r = n.socketId,
+              a = o("WAComms").getComms();
+            return (
+              t === this.$17 &&
+              a === this.$14 &&
+              (a == null ? void 0 : a.socketId) === r &&
+              (a == null ? void 0 : a.isSocketConnected()) === !0 &&
+              q(e, a) &&
+              this.$30 !== "closed" &&
+              (!this.isResumeComplete() || this.$30 === "draining")
+            );
           }),
           (n.$36 = function () {
+            var e = this;
+            this.$29 !== 0 &&
+              this.$29 === this.$17 &&
+              this.$30 === "receiving" &&
+              ((this.$30 = "draining"),
+              (this.$27 = self.setTimeout(function () {
+                return e.$54();
+              }, D)));
+          }),
+          (n.$54 = function () {
+            ((this.$27 = null),
+              this.getChosenRcodChunk() == null && this.$48());
+          }),
+          (n.$38 = function () {
             var e;
-            (this.$24 != null &&
-              (self.clearTimeout(this.$24), (this.$24 = null)),
-              (e = this.$23) == null || e.stop());
-          }),
-          (n.$34 = function () {
-            return this.$17 && !this.isResumeComplete();
-          }),
-          (n.$47 = function () {
-            return this.$34() && !w();
-          }),
-          (n.$32 = function () {
-            this.$47() ? this.$45() : this.$48() && this.$49();
+            return ((e = this.$26) == null ? void 0 : e.isSearching()) !== !0
+              ? !1
+              : this.isResumeComplete() && this.$30 !== "draining"
+                ? (this.$48(), !1)
+                : !0;
           }),
           (n.$48 = function () {
-            return !this.$34() || this.$50() >= N(L);
+            var e;
+            ((this.$30 = "closed"),
+              this.$27 != null &&
+                (self.clearTimeout(this.$27), (this.$27 = null)),
+              (e = this.$26) == null || e.stop());
           }),
-          (n.$50 = function () {
-            return T - this.$20 - this.$21;
+          (n.$35 = function () {
+            return this.$20 && !this.isResumeComplete();
           }),
-          (n.$45 = function () {
-            var e = this.$19,
-              t = Math.min(this.$50(), e);
-            t > 0 && t >= Math.min(L, e) && this.$51(t);
-          }),
-          (n.$51 = function (t) {
-            var e = N(t);
-            ((this.$19 -= e), (this.$17 = this.$19 > 0), this.$52(e, !0, !0));
+          (n.$55 = function () {
+            return this.$35() && !M();
           }),
           (n.$33 = function () {
+            this.$55() ? this.$50() : this.$56() && this.$57();
+          }),
+          (n.$56 = function () {
+            return !this.$35() || this.$58() >= P(R);
+          }),
+          (n.$58 = function () {
+            return I - this.$23 - this.$24;
+          }),
+          (n.$50 = function () {
+            var e = this.$22,
+              t = Math.min(this.$58(), e);
+            t > 0 && t >= Math.min(R, e) && this.$59(t);
+          }),
+          (n.$59 = function (t) {
+            var e = P(t);
+            ((this.$22 -= e), (this.$20 = this.$22 > 0), this.$60(e, !0, !0));
+          }),
+          (n.$34 = function () {
             var e = this.$12;
             e != null &&
               ((this.$12 = null),
@@ -457,7 +511,7 @@ __d(
                 e,
               ));
           }),
-          (n.$53 = async function () {
+          (n.$61 = async function () {
             var e = o(
               "WAWebOfflineSyncQplSession",
             ).OfflineSyncQpl.markReadyWaitStart();
@@ -469,37 +523,37 @@ __d(
                   "WAWebOfflineSyncQplSession",
                 ).OfflineSyncQpl.markReadyWaitEnd());
           }),
-          (n.$52 = function (t, n, r) {
+          (n.$60 = function (t, n, r) {
             var e = this;
             (n === void 0 && (n = !1), r === void 0 && (r = !1));
             var a = n === !0 || this.$11 === 0;
             (this.$13 != null && self.clearTimeout(this.$13),
               a
                 ? (o("WALogger").LOG(
-                    _ ||
-                      (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    p ||
+                      (p = babelHelpers.taggedTemplateLiteralLoose([
                         "[offline-resume][adaptive][debounced] _maybeRequestMoreStanza: request next batch, pending message ",
                         "",
                       ])),
                     this.$4,
                   ),
-                  this.$39(t, r),
+                  this.$40(t, r),
                   (this.$11 = Date.now()),
                   (this.$9 = 0),
                   (this.$5 = !0),
                   (this.$6 = !1))
                 : (this.$13 = self.setTimeout(function () {
-                    e.$54();
-                  }, E)));
+                    e.$62();
+                  }, L)));
           }),
-          (n.$54 = async function (t) {
+          (n.$62 = async function (t) {
             t === void 0 && (t = !1);
             var e = Date.now() - this.$11,
               n =
                 t ||
                 (!this.isResumeComplete() &&
-                  this.$4 <= S &&
-                  e >= E &&
+                  this.$4 <= v &&
+                  e >= L &&
                   this.$5 === !1 &&
                   this.$6 === !0);
             if (
@@ -507,8 +561,8 @@ __d(
                 (this.isResumeComplete() || this.$5 || this.$6) &&
                 (this.isResumeComplete() ||
                   o("WALogger").LOG(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    _ ||
+                      (_ = babelHelpers.taggedTemplateLiteralLoose([
                         "[offline-resume][adaptive][debounced] _maybeRequestMoreStanzaDebounced: skipDebouncing: ",
                         ", prevPending: ",
                         ", currentPending: ",
@@ -522,42 +576,42 @@ __d(
                   ),
                 n === !1)
               ) &&
-              this.$4 <= S
+              this.$4 <= v
             ) {
               (o("WALogger").LOG(
-                g ||
-                  (g = babelHelpers.taggedTemplateLiteralLoose([
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose([
                     "[offline-resume][adaptive][debounced] _maybeRequestMoreStanzaDebounced: start request next batch",
                   ])),
               ),
                 (this.$6 = !0),
-                await this.$53());
-              var r = S;
-              ((r = $(this.$9, this.$8)), (this.$8 = r), this.$55(r, n));
+                await this.$61());
+              var r = v;
+              ((r = x(this.$9, this.$8)), (this.$8 = r), this.$63(r, n));
             }
           }),
-          (n.$55 = function (t, n) {
-            var e = N(t);
-            if (!this.$34() || this.$56(e)) {
-              this.$52(e, n);
+          (n.$63 = function (t, n) {
+            var e = P(t);
+            if (!this.$35() || this.$64(e)) {
+              this.$60(e, n);
               return;
             }
-            ((this.$6 = !1), this.$32());
+            ((this.$6 = !1), this.$33());
           }),
-          (n.$56 = function (t) {
-            return w() && this.$50() >= t;
+          (n.$64 = function (t) {
+            return M() && this.$58() >= t;
           }),
-          (n.$49 = async function (t) {
+          (n.$57 = async function (t) {
             if (
               (t === void 0 && (t = !1),
               !o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled())
             ) {
-              if (this.$10) return this.$54(t);
+              if (this.$10) return this.$62(t);
               if (this.isResumeComplete() || this.$5 || this.$6) {
                 this.isResumeComplete() ||
                   o("WALogger").LOG(
-                    h ||
-                      (h = babelHelpers.taggedTemplateLiteralLoose([
+                    g ||
+                      (g = babelHelpers.taggedTemplateLiteralLoose([
                         "[offline-resume][adaptive] _maybeRequestMoreStanza: skip, prevPending: ",
                         ", currentPending: ",
                         ", complete: ",
@@ -569,21 +623,21 @@ __d(
                   );
                 return;
               }
-              this.$4 <= S &&
+              this.$4 <= v &&
                 (o("WALogger").LOG(
-                  y ||
-                    (y = babelHelpers.taggedTemplateLiteralLoose([
+                  h ||
+                    (h = babelHelpers.taggedTemplateLiteralLoose([
                       "[offline-resume][adaptive] _maybeRequestMoreStanza: start request next batch",
                     ])),
                 ),
                 (this.$6 = !0),
-                await this.$53(),
-                this.$39(S),
+                await this.$61(),
+                this.$40(v),
                 (this.$6 = !1),
                 (this.$5 = !0),
                 o("WALogger").LOG(
-                  C ||
-                    (C = babelHelpers.taggedTemplateLiteralLoose([
+                  y ||
+                    (y = babelHelpers.taggedTemplateLiteralLoose([
                       "[offline-resume][adaptive] _maybeRequestMoreStanza: request next batch, pending message ",
                       "",
                     ])),
@@ -594,31 +648,31 @@ __d(
           t
         );
       })();
-    function N(e) {
-      return w() ? Math.min(e, I) : e;
+    function P(e) {
+      return M() ? Math.min(e, k) : e;
     }
-    function M(e) {
+    function N(e) {
       var t = e.attrs.type;
       return e.tag === "receipt" && (t === "retry" || t === "enc_rekey_retry");
     }
-    function w() {
-      return o("WAWebBackgroundPauseState").backgroundPauseState.get() && A();
+    function M() {
+      return o("WAWebBackgroundPauseState").backgroundPauseState.get() && w();
     }
-    function A() {
+    function w() {
       return (
         !o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() &&
         o("WAWebBackgroundPauseGating").isVoipDeprioritizeOfflineResumeEnabled()
       );
     }
-    async function F(e) {
+    async function A(e) {
       try {
         return (await o("WAWebOfflineBatchRequest").sendBatchRequestIfConnected(
           { offlineBatchCount: e },
         ))
           ? "sent"
           : (o("WALogger").LOG(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
+              C ||
+                (C = babelHelpers.taggedTemplateLiteralLoose([
                   "[offline-resume] offline batch not sent: no connected socket",
                 ])),
             ),
@@ -627,8 +681,8 @@ __d(
         return (
           o("WALogger")
             .ERROR(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              b ||
+                (b = babelHelpers.taggedTemplateLiteralLoose([
                   "[offline-resume] offline batch request failed",
                 ])),
             )
@@ -638,27 +692,27 @@ __d(
         );
       }
     }
-    function O(e) {
+    function F(e) {
       var t = e.currentSize,
         n = e.multiplier,
         r = n === void 0 ? 0.2 : n,
         o = e.prevRetryCount,
         a = e.retryCount;
-      if (a === 0) return L;
-      if (a > 3) return R;
+      if (a === 0) return R;
+      if (a > 3) return S;
       var i = null,
         l = a - (o != null ? o : 0);
       if (l === 0) {
         var u;
         ((i = Math.floor(t * r) + t),
-          ((u = k.get(a - 1)) != null ? u : L) <= i && (i = t));
-      } else i = k.get(a);
+          ((u = E.get(a - 1)) != null ? u : R) <= i && (i = t));
+      } else i = E.get(a);
       return (
         i != null || s(0, 75725, a, o != null ? o : "N/A", t),
-        i != null ? i : L
+        i != null ? i : R
       );
     }
-    function B() {
+    function O() {
       var e = null;
       return function (t, n) {
         var r = o("WAWebHandleOfflineAbProps").getOfflineDynamicBatchConfig(),
@@ -668,17 +722,17 @@ __d(
         return (
           (e = t),
           i === "progressive"
-            ? O({
+            ? F({
                 currentSize: n,
                 multiplier: a,
                 prevRetryCount: l,
                 retryCount: t,
               })
-            : L
+            : R
         );
       };
     }
-    function W() {
+    function B() {
       var e = o("WAWebMessageQueueImpl").getMessageQueueImpl();
       (o("WAWebPageLoadLogging").addPageLoadQplAnnotation({
         message_queue_impl: e,
@@ -687,7 +741,7 @@ __d(
           string: { message_queue_impl: e },
         }));
     }
-    function q(e) {
+    function W(e) {
       return !(
         e >=
         o("WAWebABProps").getABPropConfigValue(
@@ -695,18 +749,19 @@ __d(
         )
       );
     }
-    function U(e) {
-      var t = o("WAComms").getComms();
+    function q(e, t) {
       return (
-        (t == null ? void 0 : t.socketId) === e &&
-        (t == null ? void 0 : t.isSocketConnected()) === !0
+        e ===
+        (typeof e == "number"
+          ? o("WAWebCommsWorkerReady").getCommsWorkerGeneration()
+          : t)
       );
     }
-    var V = new P();
-    ((l.DEFAULT_MAX_BATCH_SIZE = L),
-      (l.OfflineMessageHandlerImpl = P),
-      (l.capBatchSizeForActiveCall = N),
-      (l.OfflineMessageHandler = V));
+    var U = new $();
+    ((l.DEFAULT_MAX_BATCH_SIZE = R),
+      (l.OfflineMessageHandlerImpl = $),
+      (l.capBatchSizeForActiveCall = P),
+      (l.OfflineMessageHandler = U));
   },
   98,
 );

@@ -17,19 +17,19 @@ __d(
         u
       );
     }
-    async function d(e, t) {
-      if (s != null) return s.handleLoggedInStanza(e, t);
-      var n = o("WAWebCommsConnection").withInboundStanzaConnection(
+    async function d(e, t, n) {
+      if (s != null) return s.handleLoggedInStanza(e, t, n);
+      var r = o("WAWebCommsConnection").withInboundStanzaConnection(
           t,
           o("WAWebCommsConnection").getInboundCommsConnection,
         ),
-        r = await c();
+        a = await c();
       return o("WAWebCommsConnection").withInboundStanzaConnection(
         t,
         function () {
-          return r.handleLoggedInStanza(e, t);
+          return a.handleLoggedInStanza(e, t, n);
         },
-        n,
+        r,
       );
     }
     l.handleLoggedInStanza = d;

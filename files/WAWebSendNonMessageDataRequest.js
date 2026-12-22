@@ -38,7 +38,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = ["sendBeforeOfflineDeliveryEnd", "skipStoringMessage"],
-      s,
+      s = ["sendBeforeOfflineDeliveryEnd", "skipStoringMessage"],
       u,
       c,
       d,
@@ -53,23 +53,28 @@ __d(
       b,
       v,
       S,
-      R = r("JSResourceForInteraction")(
+      R,
+      L = r("JSResourceForInteraction")("WAWebSendStanzaOnSocket").__setRef(
+        "WAWebSendNonMessageDataRequest",
+      ),
+      E = r("JSResourceForInteraction")(
         "WAWebOmittedHistorySyncOnDemand",
       ).__setRef("WAWebSendNonMessageDataRequest"),
-      L = r("JSResourceForInteraction")(
+      k = r("JSResourceForInteraction")(
         "WAWebOmittedConversationMetadataLookup",
       ).__setRef("WAWebSendNonMessageDataRequest"),
-      E = 3e3;
-    async function k(e, t, n) {
+      I = 3e3;
+    async function T(e, t, n) {
       var a = n != null ? n : {},
-        i = a.sendBeforeOfflineDeliveryEnd,
-        l = a.skipStoringMessage,
-        d = await x(e, t);
-      if (d == null) {
+        i = a.dispatch,
+        l = a.sendBeforeOfflineDeliveryEnd,
+        s = a.skipStoringMessage,
+        m = await M(e, t);
+      if (m == null) {
         if (
           (o("WALogger").WARN(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
                 "[rdu] peer data op request object is null",
               ])),
           ),
@@ -78,12 +83,12 @@ __d(
           throw r("err")("Could not build the omitted-chat ODHS request");
         return;
       }
-      var m = await $(d, n);
-      if (m == null || m.length === 0) {
+      var p = await w(m, n);
+      if (p == null || p.length === 0) {
         if (
           (o("WALogger").WARN(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
                 "[rdu] peer data operation request msg is null/empty",
               ])),
           ),
@@ -94,50 +99,44 @@ __d(
           );
         return;
       }
-      var p =
+      var _ =
         e ===
           o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
             .HISTORY_SYNC_ON_DEMAND && t.omittedHistory === !0
           ? t.chatId
           : null;
-      p != null && F(p);
-      var _ = p == null ? q(e) : "high_force",
-        f = U(e);
+      _ != null && q(_);
+      var f = _ == null ? G(e) : "high_force",
+        g = z(e);
       await Promise.all(
-        m.map(async function (t) {
+        p.map(async function (t) {
           var n = {
             msg: t,
-            pushPriority: _ != null ? _ : void 0,
-            privacySensitive: f != null ? f : void 0,
-            sendBeforeOfflineDeliveryEnd: i,
-            skipStoringMessage: l,
+            pushPriority: f != null ? f : void 0,
+            privacySensitive: g != null ? g : void 0,
+            sendBeforeOfflineDeliveryEnd: l,
+            skipStoringMessage: s,
           };
-          return p != null
-            ? I(p, n)
-            : (B(e, t),
-              o(
-                "WAWebNonMessageDataRequestLoggingUtils",
-              ).logNonMessagePeerDataRequest(e, t),
-              T(n));
+          return _ != null ? D(_, n) : x(e, n, i);
         }),
       );
-      var g = m.slice(0, 3).map(function (e) {
+      var h = p.slice(0, 3).map(function (e) {
         return e.id.id;
       });
       o("WALogger").LOG(
-        c ||
-          (c = babelHelpers.taggedTemplateLiteralLoose([
+        d ||
+          (d = babelHelpers.taggedTemplateLiteralLoose([
             "[rdu] rdu msgs built type=",
             " cnt=",
             " ids=",
             "",
           ])),
         e,
-        m.length,
-        g,
+        p.length,
+        h,
       );
     }
-    async function I(e, t) {
+    async function D(e, t) {
       var n,
         a = t.msg,
         i =
@@ -160,7 +159,7 @@ __d(
       ).inFlightHistorySyncOnDemandRequests.set(a.id.id, i);
       var l = !1;
       try {
-        await T(
+        await $(
           babelHelpers.extends({}, t, {
             dispatchGuard: async function (n) {
               var t = await o("WAWebApiChatCommon").getChatRecord(e);
@@ -171,11 +170,11 @@ __d(
                 )
               )
                 throw r("err")("Omitted history was closed before dispatch");
-              F(e);
+              q(e);
               var i = o("WAWebProtobufsE2E.pb")
                 .Message$PeerDataOperationRequestType.HISTORY_SYNC_ON_DEMAND;
               return (
-                B(i, a),
+                V(i, a),
                 o(
                   "WAWebNonMessageDataRequestLoggingUtils",
                 ).logNonMessagePeerDataRequest(i, a),
@@ -199,8 +198,8 @@ __d(
                 .deletePeerMessage(a.id.id)
                 .catch(function (e) {
                   o("WALogger").WARN(
-                    d ||
-                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
                         "[rdu] could not remove an unsent history request: ",
                         "",
                       ])),
@@ -211,46 +210,101 @@ __d(
         );
       }
     }
-    async function T(t) {
+    function x(e, t, n) {
+      V(e, t.msg);
+      var r = function () {
+        return o(
+          "WAWebNonMessageDataRequestLoggingUtils",
+        ).logNonMessagePeerDataRequest(e, t.msg);
+      };
+      return n != null && t.sendBeforeOfflineDeliveryEnd === !0
+        ? P(t, babelHelpers.extends({}, n, { onFrameQueued: r }))
+        : (r(), $(t));
+    }
+    async function $(t) {
+      if (t.sendBeforeOfflineDeliveryEnd === !0) return P(t);
       var n = t.sendBeforeOfflineDeliveryEnd,
         r = t.skipStoringMessage,
         a = babelHelpers.objectWithoutPropertiesLoose(t, e);
-      if (n !== !0)
-        return (
-          await D(a.msg, r),
-          o("WAWebSendAppStateSyncMsgJob").encryptAndSendKeyMsg(a)
-        );
-      var i = await o(
-        "WAWebSendAppStateSyncMsgJob",
-      ).encryptKeyMsgBeforeOfflineDeliveryEnd(a);
-      await D(a.msg, r);
-      var l = await o("WAWebSendAppStateSyncMsgJob").sendKeyMsgAndReturnAck(
-        i,
-        a.msg,
-        a.dispatchGuard,
+      return (
+        await N(a.msg, r),
+        o("WAWebSendAppStateSyncMsgJob").encryptAndSendKeyMsg(a)
       );
-      l.attrs.error != null &&
+    }
+    async function P(e, t) {
+      var n = e.sendBeforeOfflineDeliveryEnd,
+        r = e.skipStoringMessage,
+        a = babelHelpers.objectWithoutPropertiesLoose(e, s),
+        i =
+          t == null
+            ? null
+            : { dispatch: t, send: (await L.load()).sendStanzaOnSocket },
+        l = await o(
+          "WAWebSendAppStateSyncMsgJob",
+        ).encryptKeyMsgBeforeOfflineDeliveryEnd(
+          a,
+          t == null ? void 0 : t.waitForSessionCheckpoint,
+        );
+      await N(a.msg, r);
+      var u,
+        c = await (i == null
+          ? o("WAWebSendAppStateSyncMsgJob").sendKeyMsgAndReturnAck(
+              l,
+              a.msg,
+              a.dispatchGuard,
+            )
+          : i.send(
+              babelHelpers.extends(
+                {
+                  expectedAck: o("WAWebSendAppStateSyncMsgJob").getKeyMsgAck(
+                    a.msg,
+                  ),
+                  stanza: l,
+                  onFrameQueued: i.dispatch.onFrameQueued,
+                },
+                i.dispatch.socket,
+                {
+                  shouldSend: function () {
+                    return ((u = i.dispatch.onBeforeSend()), u != null);
+                  },
+                },
+              ),
+            ));
+      if (c == null) {
+        (u == null || u(),
+          t == null || t.onNotSent(),
+          o("WAWebNonMessageDataRequestLoggingUtils").sendTimes.delete(
+            a.msg.id.id,
+          ),
+          r !== !0 &&
+            (await o("WAWebApiPeerMessageStore").deletePeerMessage(
+              a.msg.id.id,
+            )));
+        return;
+      }
+      c.attrs.error != null &&
         (o("WALogger").WARN(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "[rdu] peer data request nacked: ",
               "",
             ])),
-          String(l.attrs.error),
+          String(c.attrs.error),
         ),
+        u == null || u(),
         await o("WAWebApiPeerMessageStore").deletePeerMessage(a.msg.id.id));
     }
-    async function D(e, t) {
+    async function N(e, t) {
       (t !== !0 && (await o("WAWebApiPeerMessageStore").storePeerMessages([e])),
         o("WAWebNonMessageDataRequestLoggingUtils").sendTimes.set(
           e.id.id,
           o("WATimeUtils").unixTimeMs(),
         ));
     }
-    async function x(e, t) {
+    async function M(e, t) {
       o("WALogger").LOG(
-        p ||
-          (p = babelHelpers.taggedTemplateLiteralLoose([
+        _ ||
+          (_ = babelHelpers.taggedTemplateLiteralLoose([
             "[rdu] start building rdu request object, ## type: ",
             "",
           ])),
@@ -274,28 +328,28 @@ __d(
           break;
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .UPLOAD_STICKER: {
-          var r = P(t);
+          var r = A(t);
           if (r == null) return null;
           n.requestStickerReupload = r;
           break;
         }
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .GENERATE_LINK_PREVIEW: {
-          var a = N(t);
+          var a = F(t);
           if (a == null) return null;
           n.requestUrlPreview = a;
           break;
         }
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .HISTORY_SYNC_ON_DEMAND: {
-          var i = await A(t);
+          var i = await W(t);
           if (i == null) return null;
           n.historySyncOnDemandRequest = i;
           break;
         }
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .PLACEHOLDER_MESSAGE_RESEND: {
-          var l = O(t);
+          var l = U(t);
           if (l == null) return null;
           n.placeholderMessageResendRequest = l;
           break;
@@ -303,8 +357,8 @@ __d(
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .FULL_HISTORY_SYNC_ON_DEMAND: {
           o("WALogger").WARN(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "full history sync on demand not supported in web",
               ])),
           );
@@ -313,8 +367,8 @@ __d(
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .COMPANION_META_NONCE_FETCH: {
           o("WALogger").WARN(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "companion meta nonce fetch is not supported in web",
               ])),
           );
@@ -332,14 +386,14 @@ __d(
           )
             return (
               o("WALogger").LOG(
-                g ||
-                  (g = babelHelpers.taggedTemplateLiteralLoose([
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
                     "Syncd Snapshot recovery is not enabled",
                   ])),
               ),
               null
             );
-          var s = M(t);
+          var s = O(t);
           if (s == null) return null;
           n.syncdCollectionFatalRecoveryRequest = s;
           break;
@@ -347,8 +401,8 @@ __d(
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .HISTORY_SYNC_CHUNK_RETRY: {
           o("WALogger").WARN(
-            h ||
-              (h = babelHelpers.taggedTemplateLiteralLoose([
+            y ||
+              (y = babelHelpers.taggedTemplateLiteralLoose([
                 "history sync chunk retry is not supported in web",
               ])),
           );
@@ -356,7 +410,7 @@ __d(
         }
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .RECENT_CONVERSATIONS_ON_DEMAND_REQUEST: {
-          var u = w(t);
+          var u = B(t);
           if (u == null) return null;
           n.recentConversationsOnDemandRequest = u;
           break;
@@ -387,7 +441,7 @@ __d(
       }
       return n;
     }
-    async function $(e, t) {
+    async function w(e, t) {
       var n = t != null ? t : {},
         a = n.fanout,
         i = n.msgId;
@@ -425,7 +479,7 @@ __d(
         },
       ];
     }
-    function P(e) {
+    function A(e) {
       var t,
         n = e.fileSha256Arr,
         r =
@@ -438,7 +492,7 @@ __d(
             ? void 0
             : t.map(function (e) {
                 return (
-                  W({
+                  H({
                     inFlightRequests: o(
                       "WAWebNonMessageDataRequestMediaHandlingUtils",
                     ).inFlightStickerRequests,
@@ -451,7 +505,7 @@ __d(
               });
       return (r == null ? void 0 : r.length) === 0 ? null : r;
     }
-    function N(e) {
+    function F(e) {
       var t = e.urls;
       return t == null
         ? void 0
@@ -459,20 +513,20 @@ __d(
             return { url: t, includeHqThumbnail: e.includeHqThumbnail };
           });
     }
-    function M(e) {
+    function O(e) {
       return {
         collectionName: r("nullthrows")(e.collectionName),
         timestamp: e.timestamp,
       };
     }
-    function w(e) {
+    function B(e) {
       var t = e.conversationCount,
         n = e.messagesPerConversation;
       return t == null || n == null || t <= 0 || n <= 0
         ? null
         : { conversationCount: t, messagesPerConversation: n };
     }
-    async function A(e) {
+    async function W(e) {
       var t,
         n,
         a,
@@ -482,7 +536,7 @@ __d(
         !(l
           ? o("WAWebABProps").getABPropConfigValue(
               "md_omitted_conversation_metadata_enabled",
-            ) && (await R.load()).isOmittedHistorySyncOnDemandEnabled()
+            ) && (await E.load()).isOmittedHistorySyncOnDemandEnabled()
           : o("WAWebSyncGatingUtils").isHistorySyncOnDemandEnabled())
       ) {
         if (l) throw r("err")("Omitted-chat ODHS is disabled or unsupported");
@@ -494,8 +548,8 @@ __d(
       ) {
         if (
           (o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "[rdu] history sync on demand disabled: too many failures",
               ])),
           ),
@@ -508,13 +562,13 @@ __d(
       }
       var s = e.chatId;
       if (s == null) return null;
-      l && F(s);
+      l && q(s);
       var u = await o("WAWebApiChatCommon").getChatRecord(s),
         c =
           l && u != null
-            ? await (await L.load()).getOmittedMetadataIdentityForChat(u)
+            ? await (await k.load()).getOmittedMetadataIdentityForChat(u)
             : null,
-        d = l ? await (await R.load()).getOmittedHistorySyncAnchor(s) : null;
+        d = l ? await (await E.load()).getOmittedHistorySyncAnchor(s) : null;
       if (
         l &&
         (c == null ||
@@ -544,8 +598,8 @@ __d(
       ) {
         if (
           (o("WALogger").LOG(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
                 "[rdu] drop history sync on demand request as it's in flight",
               ])),
           ),
@@ -588,7 +642,7 @@ __d(
         supportInlineResponse: !0,
       };
     }
-    function F(e) {
+    function q(e) {
       if (
         o("WAWebHistorySyncClearGuard").isLocalHistoryClearPending(e.toString())
       )
@@ -596,13 +650,13 @@ __d(
           "Cannot request omitted history while clear is in progress",
         );
     }
-    function O(e) {
+    function U(e) {
       var t = e.msgKeys;
       if (t == null || t.length === 0) return null;
       o("WAWebCurrentUser").isEmployee() &&
         o("WALogger").LOG(
-          b ||
-            (b = babelHelpers.taggedTemplateLiteralLoose([
+          v ||
+            (v = babelHelpers.taggedTemplateLiteralLoose([
               "[rdu] send placeholder message backfill request for ",
               "",
             ])),
@@ -617,7 +671,7 @@ __d(
           ).inFlightPlaceholderResendRequests.has(e.id);
         })
         .map(function (e) {
-          W({
+          H({
             inFlightRequests: o(
               "WAWebNonMessageDataRequestPlaceholderMessageResendUtils",
             ).inFlightPlaceholderResendRequests,
@@ -641,7 +695,7 @@ __d(
         });
       return n.length > 0 ? n : null;
     }
-    function B(e, t) {
+    function V(e, t) {
       switch (e) {
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .UPLOAD_STICKER: {
@@ -691,8 +745,8 @@ __d(
               d = function () {
                 var e = r("gkx")("26258") ? "" : t.id.id;
                 (o("WALogger").LOG(
-                  v ||
-                    (v = babelHelpers.taggedTemplateLiteralLoose([
+                  S ||
+                    (S = babelHelpers.taggedTemplateLiteralLoose([
                       "[rdu] history sync on demand timeout key=",
                       "",
                     ])),
@@ -709,7 +763,7 @@ __d(
                     t.id.id,
                   ));
               };
-            W({
+            H({
               inFlightRequests: o(
                 "WAWebNonMessageDataRequestHistorySyncOnDemandUtils",
               ).inFlightHistorySyncOnDemandRequests,
@@ -744,19 +798,19 @@ __d(
           break;
       }
     }
-    function W(e) {
+    function H(e) {
       var t = e.inFlightRequests,
         n = e.key,
         a = e.requestTimeoutMs,
-        i = a === void 0 ? E : a,
+        i = a === void 0 ? I : a,
         l = e.requestType,
         s = e.timeoutHandling;
       new (o("WAShiftTimer").ShiftTimer)(function () {
         if (t.has(n)) {
           var e = r("gkx")("26258") ? "" : n;
           (o("WALogger").LOG(
-            S ||
-              (S = babelHelpers.taggedTemplateLiteralLoose([
+            R ||
+              (R = babelHelpers.taggedTemplateLiteralLoose([
                 "[rdu] clean req key=",
                 " type=",
                 "",
@@ -769,7 +823,7 @@ __d(
         }
       }).onOrAfter(i);
     }
-    function q(e) {
+    function G(e) {
       switch (e) {
         case o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
           .GENERATE_LINK_PREVIEW:
@@ -797,7 +851,7 @@ __d(
           return null;
       }
     }
-    function U(e) {
+    function z(e) {
       if (
         e ===
           o("WAWebProtobufsE2E.pb").Message$PeerDataOperationRequestType
@@ -810,7 +864,7 @@ __d(
         return o("WAWebSendMsgCreateDeviceStanza").PrivacySensitiveType
           .OnDemand;
     }
-    l.sendPeerDataOperationRequest = k;
+    l.sendPeerDataOperationRequest = T;
   },
   98,
 );

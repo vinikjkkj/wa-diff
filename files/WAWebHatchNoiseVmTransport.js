@@ -54,11 +54,11 @@ __d(
         var e = new t(n, r, o, a);
         return (
           n.attach({
-            onClose: function () {
-              return e.$11("Noise channel closed");
+            onClose: function (n) {
+              return e.$11("Noise channel closed", n);
             },
-            onFailure: function (n) {
-              return e.$11(n);
+            onFailure: function (n, r) {
+              return e.$11(n, r);
             },
             onMessage: function (n) {
               e.$12(n).catch(function () {
@@ -563,16 +563,16 @@ __d(
             e.resolve(r),
             n("cr:23103") == null || n("cr:23103").finishRequest(e.debug, r));
         }),
-        (a.$11 = function (t) {
+        (a.$11 = function (t, n) {
           var e;
-          if (!this.$8) {
+          if ((n === void 0 && (n = null), !this.$8)) {
             this.$8 = !0;
-            var n = this.$23();
-            n.close();
-            for (var r of this.$4.keys())
-              this.$17(r, { detail: t, kind: "failure", reason: "TRANSPORT" });
-            for (var o of this.$5.keys()) this.$19(o, t);
-            (e = this.$9) == null || e.call(this);
+            var r = this.$23();
+            r.close();
+            for (var o of this.$4.keys())
+              this.$17(o, { detail: t, kind: "failure", reason: "TRANSPORT" });
+            for (var a of this.$5.keys()) this.$19(a, t);
+            (e = this.$9) == null || e.call(this, n);
           }
         }),
         (a.$23 = function () {
@@ -592,7 +592,7 @@ __d(
       );
     })();
     function y(e, t, n) {
-      var r = [b(e)];
+      var r = b(e);
       return (
         n !== "GET" &&
           r.push({ key: "Content-Type", value: "application/json" }),
@@ -601,7 +601,7 @@ __d(
       );
     }
     function C(e, t, n) {
-      var r = [b(e)];
+      var r = b(e);
       return (
         n.body != null &&
           r.push({ key: "Content-Type", value: "application/json" }),
@@ -611,7 +611,7 @@ __d(
       );
     }
     function b(e) {
-      return { key: "Authorization", value: "Bearer " + e };
+      return e == null ? [] : [{ key: "Authorization", value: "Bearer " + e }];
     }
     function v(e, t) {
       return (

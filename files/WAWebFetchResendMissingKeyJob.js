@@ -6,6 +6,7 @@ __d(
     "WAPromiseQueue",
     "WASmaxPreKeysFetchMissingPreKeysRPC",
     "WAWap",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiDeviceList",
     "WAWebBackendErrors",
     "WAWebDeviceListPk",
@@ -31,8 +32,14 @@ __d(
       f,
       g,
       h,
-      y = new (o("WAPromiseQueue").PromiseQueueMap)();
-    async function C(t) {
+      y = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "KeyResponseRules",
+        function () {
+          return n("cr:475");
+        },
+      ),
+      C = new (o("WAPromiseQueue").PromiseQueueMap)();
+    async function b(t) {
       await o(
         "WAWebEventsWaitForOfflineDeliveryEnd",
       ).waitForOfflineDeliveryEnd();
@@ -58,7 +65,7 @@ __d(
           ])),
         r,
       );
-      var a = y.waitIfPending(r);
+      var a = C.waitIfPending(r);
       return a
         ? (o("WALogger").LOG(
             s ||
@@ -69,9 +76,9 @@ __d(
             r,
           ),
           a)
-        : y.enqueueHandlers(r, b(n));
+        : C.enqueueHandlers(r, v(n));
     }
-    async function b(e) {
+    async function v(e) {
       o("WALogger").LOG(
         u ||
           (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -80,23 +87,23 @@ __d(
           ])),
         e.length,
       );
-      var t = await R(e),
-        r = await L(t),
-        a = new Map();
+      var t = await L(e),
+        n = await E(t),
+        r = new Map();
       t.forEach(function (e, t) {
-        var n = r[t],
+        var a = n[t],
           i = o("WAWebWidFactory").asUserWidOrThrow(e).toString(),
-          l = a.get(i) || [];
-        if (n != null) {
+          l = r.get(i) || [];
+        if (a != null) {
           var s;
-          l.push({ id: (s = e.device) != null ? s : 0, regId: n });
+          l.push({ id: (s = e.device) != null ? s : 0, regId: a });
         }
-        a.set(i, l);
+        r.set(i, l);
       });
-      var i = v(a, t),
-        l = i.args,
-        s = i.remap;
-      if (l.length !== 0) {
+      var a = S(r, t),
+        i = a.args,
+        l = a.remap;
+      if (i.length !== 0) {
         o("WALogger").LOG(
           c ||
             (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -105,32 +112,32 @@ __d(
             ])),
           e.length,
         );
-        var _ = {
-            userArgs: l,
+        var s = {
+            userArgs: i,
             hasKeyFetchPqsupportTrue:
               o("WAWebPQGatingUtils").isPq1on1MessageEnabled(),
           },
-          f = null,
-          g =
-            n("cr:475") == null
+          _ = null,
+          f =
+            y() == null
               ? await o(
                   "WASmaxPreKeysFetchMissingPreKeysRPC",
-                ).sendFetchMissingPreKeysRPC(_)
+                ).sendFetchMissingPreKeysRPC(s)
               : await o(
                   "WASmaxPreKeysFetchMissingPreKeysRPC",
-                ).sendFetchMissingPreKeysRPC(_, {
+                ).sendFetchMissingPreKeysRPC(s, {
                   onResponse: function (t) {
-                    f = t;
+                    _ = t;
                   },
                 });
         e: {
-          var h = g;
+          var g = f;
           if (
-            ((typeof h == "object" && h !== null) || typeof h == "function") &&
-            h.name === "FetchMissingPreKeysResponseSuccess" &&
-            "value" in h
+            ((typeof g == "object" && g !== null) || typeof g == "function") &&
+            g.name === "FetchMissingPreKeysResponseSuccess" &&
+            "value" in g
           ) {
-            var y = h.value;
+            var h = g.value;
             return (
               o("WALogger").LOG(
                 d ||
@@ -140,16 +147,16 @@ __d(
                   ])),
                 e.length,
               ),
-              E(y, f, s)
+              k(h, _, l)
             );
             break e;
           }
           if (
-            ((typeof h == "object" && h !== null) || typeof h == "function") &&
-            h.name === "FetchMissingPreKeysResponseServerError" &&
-            "value" in h
+            ((typeof g == "object" && g !== null) || typeof g == "function") &&
+            g.name === "FetchMissingPreKeysResponseServerError" &&
+            "value" in g
           ) {
-            var C = h.value,
+            var C = g.value,
               b = C.errorServerErrors.value;
             return (
               o("WALogger").LOG(
@@ -172,12 +179,12 @@ __d(
             break e;
           }
           if (
-            ((typeof h == "object" && h !== null) || typeof h == "function") &&
-            h.name === "FetchMissingPreKeysResponseRequestError" &&
-            "value" in h
+            ((typeof g == "object" && g !== null) || typeof g == "function") &&
+            g.name === "FetchMissingPreKeysResponseRequestError" &&
+            "value" in g
           ) {
-            var S = h.value,
-              k = S.errorRequestErrorsFetch.value;
+            var v = g.value,
+              R = v.errorRequestErrorsFetch.value;
             return (
               o("WALogger").LOG(
                 p ||
@@ -186,13 +193,13 @@ __d(
                     ":",
                     "",
                   ])),
-                k.code,
-                k.text,
+                R.code,
+                R.text,
               ),
               Promise.reject(
                 new (o("WAWebBackendErrors").ServerStatusCodeError)(
-                  Number(k.code),
-                  k.text,
+                  Number(R.code),
+                  R.text,
                 ),
               )
             );
@@ -200,12 +207,12 @@ __d(
           }
           throw Error(
             "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-              h,
+              g,
           );
         }
       }
     }
-    function v(e, t) {
+    function S(e, t) {
       var n = new Map();
       e.forEach(function (e, t) {
         var r,
@@ -241,10 +248,10 @@ __d(
             }),
           });
         }),
-        { args: r, remap: S(e, t) }
+        { args: r, remap: R(e, t) }
       );
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = new Map();
       e.forEach(function (e, t) {
         var r = o("WAWebWidFactory").createUserWidOrThrow(t),
@@ -270,7 +277,7 @@ __d(
         { requestedUserByDeviceKey: r, requestedUserByWireKey: n }
       );
     }
-    async function R(e) {
+    async function L(e) {
       o("WALogger").LOG(
         _ ||
           (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -302,7 +309,7 @@ __d(
         Array.from(n.values())
       );
     }
-    function L(e) {
+    function E(e) {
       var t = e.map(function (e) {
         return o("WAWebUserUtils").isMeDevice(e)
           ? o("WAWebSignalProtocolStore")
@@ -327,33 +334,36 @@ __d(
       });
       return Promise.all(t);
     }
-    async function E(e, t, r) {
-      var a =
-          n("cr:475") == null
+    async function k(e, t, n) {
+      var r,
+        a =
+          (r = y()) == null
             ? void 0
-            : n("cr:475").getRawPrekeyUsers(t, e.listUser.length),
+            : r.getRawPrekeyUsers(t, e.listUser.length),
         i = [],
         l = 0,
         s = [];
       if (
         (e.listUser.forEach(function (e, t) {
-          var u =
+          var r =
             e.userFetchMissingPreKeysSuccessOrFetchMissingPreKeysErrorOrFetchMissingPreKeysErrorFallbackMixinGroup;
-          switch (u.name) {
+          switch (r.name) {
             case "FetchMissingPreKeysUserSuccess": {
-              var c = u.value,
+              var u,
+                c = r.value,
                 d = c.device,
                 m = c.jid,
                 p = o("WAWebWidFactory").createWid(m),
                 _ =
-                  n("cr:475") == null
+                  (u = y()) == null
                     ? void 0
-                    : n("cr:475").getRawPrekeyDevices(
+                    : u.getRawPrekeyDevices(
                         a == null ? void 0 : a[t],
                         d.length,
                       );
               d.forEach(function (e, t) {
-                var a,
+                var r,
+                  a,
                   u,
                   c,
                   d = e.deviceSuccessOrFetchMissingPreKeysErrorMixinGroup;
@@ -374,17 +384,17 @@ __d(
                 var f = d.value,
                   g = f.preKeyMixin,
                   h = f.pQKeyMixin,
-                  y = k(p, e.id, r);
+                  C = I(p, e.id, n);
                 i.push({
                   aeaEvidence:
-                    (a =
-                      n("cr:475") == null
+                    (r =
+                      (a = y()) == null
                         ? void 0
-                        : n("cr:475").parseAeaEvidenceFromKeyNode(
+                        : a.parseAeaEvidenceFromKeyNode(
                             f.nonE2EEAttestationOrForceOverrideE2EEStateMixinGroup,
                             _ == null ? void 0 : _[t],
                           )) != null
-                      ? a
+                      ? r
                       : null,
                   identity: f.elementValue,
                   deviceIdentity:
@@ -424,7 +434,7 @@ __d(
                     4,
                   ),
                   wid: o("WAWebWidFactory").createDeviceWidFromDeviceListPk(
-                    o("WAWebDeviceListPk").createDeviceListPK(y),
+                    o("WAWebDeviceListPk").createDeviceListPK(C),
                     e.id,
                     !1,
                   ),
@@ -434,7 +444,7 @@ __d(
             }
             case "FetchMissingPreKeysUserErrorFallback":
             case "FetchMissingPreKeysUserError": {
-              var f = u.value;
+              var f = r.value;
               (l++,
                 s.length < 3 &&
                   s.push(e.jid + ": " + f.errorCode + ":" + f.errorText));
@@ -479,7 +489,7 @@ __d(
         );
       }
     }
-    function k(e, t, n) {
+    function I(e, t, n) {
       var r,
         o,
         a = e.toString();
@@ -490,7 +500,7 @@ __d(
         ? r
         : e;
     }
-    l.fetchResendMissingKeys = C;
+    l.fetchResendMissingKeys = b;
   },
   98,
 );

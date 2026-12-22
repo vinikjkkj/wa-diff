@@ -567,8 +567,8 @@ __d(
             var e = await this.callStanza(t, n);
             return e;
           }),
-          (n.callStanza = function (t, n) {
-            var e = this.castStanza(t, n);
+          (n.callStanza = function (t, n, r) {
+            var e = this.castStanza(t, n, r);
             return (
               this.deadSocketTimer.onOrBefore(
                 this.config.deadSocketTime,
@@ -582,16 +582,16 @@ __d(
             var e = await this.castStanza(t);
             return e;
           }),
-          (n.castStanza = function (t, n) {
+          (n.castStanza = function (t, n, r) {
             var e = this;
             try {
-              var r,
-                a,
-                i =
-                  (r = (a = this.config.handlers).onBeforeCastStanza) == null
+              var a,
+                i,
+                l =
+                  (a = (i = this.config.handlers).onBeforeCastStanza) == null
                     ? void 0
-                    : r.call(a, t, n);
-              if (i != null)
+                    : a.call(i, t, n);
+              if (l != null)
                 return (
                   o("WALogger").DEV_XMPP(
                     k ||
@@ -618,7 +618,7 @@ __d(
                         ],
                         ["--- Receive (via onBeforeCastStanza) ---\\n", ""],
                       )),
-                    i,
+                    l,
                   ),
                   o("WALogger").ERROR(
                     T ||
@@ -626,15 +626,15 @@ __d(
                         "Dropping stanza since onBeforeCastStanza matched.",
                       ])),
                   ),
-                  Array.isArray(i)
+                  Array.isArray(l)
                     ? Promise.all(
-                        i.map(function (t) {
+                        l.map(function (t) {
                           return Promise.resolve(
                             e.handleStanza(t, e.socketId, j),
                           );
                         }),
                       )
-                    : (this.handleStanza(i, this.socketId, j),
+                    : (this.handleStanza(l, this.socketId, j),
                       Promise.resolve())
                 );
             } catch (e) {
@@ -654,7 +654,10 @@ __d(
                 e,
               );
             }
-            var l = this.socketOrThrow("castStanza");
+            if (r != null && (this.socketId !== r || this.socket == null))
+              return Promise.resolve(!1);
+            var s = this.socketOrThrow("castStanza"),
+              u;
             try {
               return (
                 o("WALogger").DEV_XMPP(
@@ -669,11 +672,15 @@ __d(
                     )),
                   t,
                 ),
-                l
-                  .sendFrame(o("WAWap").encodeStanza(t))
-                  .then(function () {
-                    e.config.handlers.onCastStanza == null ||
-                      e.config.handlers.onCastStanza(t, n);
+                (u = o("WAWap").encodeStanza(t)),
+                s
+                  .sendFrame(u, r != null)
+                  .then(function (o) {
+                    return o === !1 && r != null
+                      ? !1
+                      : (e.config.handlers.onCastStanza == null ||
+                          e.config.handlers.onCastStanza(t, n),
+                        r == null ? void 0 : o);
                   })
                   .catch(function (e) {
                     if (
@@ -691,14 +698,18 @@ __d(
                   })
               );
             } catch (e) {
-              o("WALogger").ERROR(
-                P ||
-                  (P = babelHelpers.taggedTemplateLiteralLoose([
-                    "castStanza error ",
-                    "",
-                  ])),
-                e,
-              );
+              if (
+                (o("WALogger").ERROR(
+                  P ||
+                    (P = babelHelpers.taggedTemplateLiteralLoose([
+                      "castStanza error ",
+                      "",
+                    ])),
+                  e,
+                ),
+                r != null && u == null)
+              )
+                return Promise.resolve(!1);
             }
             return Promise.resolve();
           }),

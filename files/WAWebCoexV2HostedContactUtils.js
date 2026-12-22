@@ -2,6 +2,7 @@ __d(
   "WAWebCoexV2HostedContactUtils",
   [
     "WALogger",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiChatCommon",
     "WAWebApiContact",
     "WAWebApiDeviceList",
@@ -13,11 +14,21 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d;
-    async function m(e) {
-      return (await p(e)) && ((await f(e)) || (await g(e)));
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "AccountCategory",
+        function () {
+          return n("cr:17733");
+        },
+      );
+    async function p(e) {
+      return (await _(e)) && ((await g(e)) || (await h(e)));
     }
-    async function p(t) {
+    async function _(t) {
       try {
         var n = await o("WAWebApiContact").getContactRecord(t);
         return (n == null ? void 0 : n.isHosted) === !0;
@@ -36,12 +47,12 @@ __d(
         );
       }
     }
-    async function _(e) {
+    async function f(e) {
       if (!e.isUser()) return !1;
       try {
         return o("WAWebBlocklistMigration").applyBlocklistV2Rules()
-          ? await h(e)
-          : await y(e);
+          ? await y(e)
+          : await C(e);
       } catch (e) {
         return (
           o("WALogger")
@@ -57,10 +68,11 @@ __d(
         );
       }
     }
-    async function f(e) {
-      if (n("cr:17733") == null || !e.isRegularUser()) return !1;
+    async function g(e) {
+      var t = m();
+      if (t == null || !e.isRegularUser()) return !1;
       try {
-        return await n("cr:17733").isAeaEnforcementEnabledForAccount(
+        return await t.isAeaEnforcementEnabledForAccount(
           o("WAWebWidFactory").asUserWidOrThrow(e),
         );
       } catch (e) {
@@ -78,7 +90,7 @@ __d(
         );
       }
     }
-    async function g(e) {
+    async function h(e) {
       try {
         var t = await o("WAWebApiDeviceList").getDeviceRecord(e);
         if (
@@ -114,7 +126,7 @@ __d(
         !1
       );
     }
-    async function h(e) {
+    async function y(e) {
       if (e.isRegularUserPn()) {
         var t,
           n =
@@ -126,25 +138,25 @@ __d(
           : (await o("WAWebSchemaBlocklist").getBlocklistTable().get(n)) !=
               null;
       }
-      return C(e);
+      return b(e);
     }
-    async function y(e) {
-      if (await C(e)) return !0;
+    async function C(e) {
+      if (await b(e)) return !0;
       var t = o("WAWebApiContact").getAlternateUserWid(
         o("WAWebWidFactory").asUserWidOrThrow(e),
       );
-      return t != null && (await C(t));
+      return t != null && (await b(t));
     }
-    async function C(e) {
+    async function b(e) {
       return (
         (await o("WAWebSchemaBlocklist")
           .getBlocklistTable()
           .get(e.toString())) != null
       );
     }
-    ((l.isPeerCoexV2Hosted = m),
-      (l.isPeerCoexV2HostedContact = p),
-      (l.isPeerCoexV2Blocked = _));
+    ((l.isPeerCoexV2Hosted = p),
+      (l.isPeerCoexV2HostedContact = _),
+      (l.isPeerCoexV2Blocked = f));
   },
   98,
 );

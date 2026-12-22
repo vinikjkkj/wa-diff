@@ -3,9 +3,8 @@ __d(
   ["WAWebBoolFunc", "react"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = {
+      s = (e || (e = o("react"))).createContext,
+      u = {
         isAvailable: !1,
         onHoverStart: function () {},
         onHoverEnd: function () {},
@@ -19,9 +18,9 @@ __d(
         menuOwnerMsgId: null,
         hoverBarMsgId: null,
       },
-      d = u(c),
-      m = d;
-    l.default = m;
+      c = s(u),
+      d = c;
+    l.default = d;
   },
   98,
 );

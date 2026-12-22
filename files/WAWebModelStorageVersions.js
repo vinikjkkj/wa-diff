@@ -681,6 +681,18 @@ __d(
     function yr() {
       return o("WAWebModelStorageUtils").getStorage().versions.version(225);
     }
+    function Cr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(226);
+    }
+    function br() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(227);
+    }
+    function vr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(228);
+    }
+    function Sr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(229);
+    }
     ((l.pendingMutationsCreateTable = s),
       (l.collectionVersionCreateTable = u),
       (l.syncActionsCreateTable = c),
@@ -906,7 +918,11 @@ __d(
       (l.newsletterAdminProfileCreateTable = fr),
       (l.groupRootKeyCreateTable = gr),
       (l.groupRootKeyStateCreateTable = hr),
-      (l.groupMetaConfigCreateTable = yr));
+      (l.groupMetaConfigCreateTable = yr),
+      (l.rcodResumeCreateTable = Cr),
+      (l.rcodResumeBoundaryCreateTable = br),
+      (l.pollOptionReplayEntriesCreateTable = vr),
+      (l.pollOptionReplayBaseCreateTable = Sr));
   },
   98,
 );

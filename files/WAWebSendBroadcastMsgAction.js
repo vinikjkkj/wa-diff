@@ -17,6 +17,7 @@ __d(
     "WAWebMessageSendReporter",
     "WAWebMsgCollection",
     "WAWebMsgUtilsBridge",
+    "WAWebOfflineResumeSendBarrier",
     "WAWebOutgoingMessage",
     "WAWebSendMsgResultAction",
     "WAWebSendMsgTypes",
@@ -112,20 +113,26 @@ __d(
       }
       o("WAWebBroadcastODS").bumpBroadcastSend();
       try {
-        await o("WAWebEncryptAndSendBroadcastMsg").encryptAndSendBroadcastMsg({
-          authorId: t,
-          businessMetadata: n,
-          contextSource: a,
-          ephSettingMap: b,
-          msgProtobuf: C,
-          recipients: u,
-          sendMsgRecord: y,
-        });
-        var E = await o(
+        var E = o(
+          "WAWebOfflineResumeSendBarrier",
+        ).getOfflineResumeSendBarrier();
+        (E != null && (await E),
+          await o("WAWebEncryptAndSendBroadcastMsg").encryptAndSendBroadcastMsg(
+            {
+              authorId: t,
+              businessMetadata: n,
+              contextSource: a,
+              ephSettingMap: b,
+              msgProtobuf: C,
+              recipients: u,
+              sendMsgRecord: y,
+            },
+          ));
+        var k = await o(
           "WAWebBatchUpdateBroadcastAck",
         ).batchUpdateAckForBroadcastMessages(s, o("WAWebAck").ACK.SENT);
         return (
-          E != null &&
+          k != null &&
             o("WALogger")
               .WARN(
                 d ||
@@ -133,9 +140,9 @@ __d(
                     "[broadcast:send] Batch ack update failed after send: error=",
                     "",
                   ])),
-                E,
+                k,
               )
-              .sendLogs("broadcast-batch-ack-sent-" + E),
+              .sendLogs("broadcast-batch-ack-sent-" + k),
           o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -148,17 +155,17 @@ __d(
           ),
           o("WAWebBroadcastODS").bumpBroadcastSendSuccess(),
           f.postSuccess(),
-          E == null && v(s),
+          k == null && v(s),
           {
             messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult.OK,
             msgId: g,
           }
         );
       } catch (e) {
-        var k = await o(
+        var I = await o(
           "WAWebBatchUpdateBroadcastAck",
         ).batchUpdateAckForBroadcastMessages(s, o("WAWebAck").ACK.FAILED);
-        (k != null &&
+        (I != null &&
           o("WALogger")
             .ERROR(
               p ||
@@ -166,9 +173,9 @@ __d(
                   "[broadcast:send] batch ack failed post-send err=",
                   "",
                 ])),
-              k,
+              I,
             )
-            .sendLogs("broadcast-batch-ack-failed-" + k),
+            .sendLogs("broadcast-batch-ack-failed-" + I),
           o("WALogger")
             .ERROR(
               _ ||
@@ -188,7 +195,7 @@ __d(
             result: o("WAWebWamEnumMessageSendResultType")
               .MESSAGE_SEND_RESULT_TYPE.ERROR_UNKNOWN,
           }));
-        var I =
+        var T =
           e instanceof o("WAWebHandleMsgError").MessageSentAckError
             ? e.ackErrorCode
             : null;
@@ -196,7 +203,7 @@ __d(
           messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
             .ERROR_UNKNOWN,
           msgId: g,
-          ackErrorCode: I,
+          ackErrorCode: T,
         };
       }
     }

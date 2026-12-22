@@ -225,14 +225,21 @@ __d(
     }
     function S(e, t, n, r, a, i) {
       if (L()) {
-        var l = a != null ? a : o("WAWebGroupDataEpoch").getGroupJoinEpoch(e);
-        T(e, t, n)
-          .then(function (t) {
-            return u().then(function (n) {
-              return n.deleteGroupEncryptionDataAndForget(
-                e,
-                t,
+        var l;
+        try {
+          l = o("WAWebWidFactory").createWidFromWidLike(e);
+        } catch (e) {
+          E(e);
+          return;
+        }
+        var s = a != null ? a : o("WAWebGroupDataEpoch").getGroupJoinEpoch(l);
+        T(l, t, n)
+          .then(function (e) {
+            return u().then(function (t) {
+              return t.deleteGroupEncryptionDataAndForget(
                 l,
+                e,
+                s,
                 r,
                 a != null,
                 i,

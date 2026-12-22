@@ -100,56 +100,60 @@ __d(
               .sendLogs("parseWebMessageInfo failed during history sync"));
       }
       if (
-        (o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat() &&
-        u.isRegularUserPn() &&
-        d != null &&
-        d.id != null
-          ? a.isLid()
-            ? (d = o(
-                "WAWebHistorySyncMsgKeyOverrideUtils",
-              ).maybeOverrideMsgKeyRemoteWithChatId(d, a))
-            : o("WALogger")
-                .ERROR(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
-                      "[history sync] parseWebMsgInfoAndReturnNullOnFailure: expected dbChatId to be LID but got ",
-                      "",
-                    ])),
-                  a.toLogString(),
-                )
-                .sendLogs("history-sync-forced-lid-chat-dbChatId-not-lid")
-          : d != null &&
-            d.id != null &&
-            u.isRegularUserPn() &&
-            (d = o(
-              "WAWebHistorySyncMsgKeyOverrideUtils",
-            ).maybeOverrideMsgKeyRemoteWithChatId(d, u, !0)),
+        ((d = E(d, u, a)),
         d != null &&
           o(
             "WAWebKeepAndApplyBrazilPaymentStateUpdates",
           ).isRoutedBrazilPaymentStateUpdateMsg(d))
       ) {
-        var g = d,
-          h = o(
+        var f = d,
+          g = o(
             "WAWebBrazilPaymentReceiptAddedNoticeMsg",
-          ).awaitHistorySyncReceiptAddedNotice(g, i),
-          y = function () {
+          ).awaitHistorySyncReceiptAddedNotice(f, i),
+          h = function () {
             o(
               "WAWebKeepAndApplyBrazilPaymentStateUpdates",
-            ).keepAndApplyBrazilPaymentStateUpdate(g, !1);
+            ).keepAndApplyBrazilPaymentStateUpdate(f, !1);
           };
         return (
           (i != null
             ? i
             : function (e) {
                 return e();
-              })(y),
-          h
+              })(h),
+          g
         );
       }
       return d;
     }
-    function E(e) {
+    function E(e, t, n) {
+      if (
+        o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat() &&
+        t.isRegularUserPn() &&
+        e != null &&
+        e.id != null
+      ) {
+        if (n.isLid())
+          return o(
+            "WAWebHistorySyncMsgKeyOverrideUtils",
+          ).maybeOverrideMsgKeyRemoteWithChatId(e, n);
+        o("WALogger")
+          .ERROR(
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
+                "[history sync] parseWebMsgInfoAndReturnNullOnFailure: expected dbChatId to be LID but got ",
+                "",
+              ])),
+            n.toLogString(),
+          )
+          .sendLogs("history-sync-forced-lid-chat-dbChatId-not-lid");
+      } else if (e != null && e.id != null && t.isRegularUserPn())
+        return o(
+          "WAWebHistorySyncMsgKeyOverrideUtils",
+        ).maybeOverrideMsgKeyRemoteWithChatId(e, t, !0);
+      return e;
+    }
+    function k(e) {
       o("WALogger").LOG(
         g ||
           (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -206,7 +210,8 @@ __d(
     ((l.getLidMappingAsStringSet = v),
       (l.getLidsForLogging = S),
       (l.parseWebMsgInfoAndReturnNullOnFailure = L),
-      (l.reportMissingMapping = E));
+      (l.remapHistorySyncMsgKey = E),
+      (l.reportMissingMapping = k));
   },
   98,
 );

@@ -225,44 +225,49 @@ __d(
               o.getDbName(),
             );
           }),
-          (n.lock = function (t, n, r) {
+          (n.lock = function (t, n, r, a) {
             var e = this,
-              a;
+              i;
             if (this.state & (f | _))
               return Promise.reject(
                 new S("Initialize storage before attempting to lock tables!"),
               );
-            for (var i = 0; i < t.length; ++i) {
-              var l;
+            for (var l = 0; l < t.length; ++l) {
+              var s;
               if (
                 !(
-                  this.tables.has(t[i]) &&
-                  (l = this.tables.get(t[i])) != null &&
-                  l.tableExists()
+                  this.tables.has(t[l]) &&
+                  (s = this.tables.get(t[l])) != null &&
+                  s.tableExists()
                 )
               )
                 return Promise.reject(
-                  new v('Requested lock of unknown table "' + t[i] + '"'),
+                  new v('Requested lock of unknown table "' + t[l] + '"'),
                 );
             }
-            var s = t.map(function (t) {
+            var u = t.map(function (t) {
                 var n = e.tables.get(t);
                 if (n) return n;
                 throw new v('Requested lock of unknown table "' + t + '"');
               }),
-              u = s.map(function (t) {
+              c = u.map(function (t) {
                 return e.$4(t);
               }),
-              c = this.$3(),
-              d = o("WAWebIdbQpl").measureIdbOperation(
-                { dbAlias: c.getDbName(), operationType: r, stores: t },
+              d = this.$3(),
+              m = o("WAWebIdbQpl").measureIdbOperation(
+                { dbAlias: d.getDbName(), operationType: r, stores: t },
                 function () {
-                  return c.transact(t, async function () {
-                    return n(u);
-                  });
+                  return d.transact(
+                    t,
+                    async function () {
+                      return n(c);
+                    },
+                    void 0,
+                    a == null ? void 0 : a.signal,
+                  );
                 },
               );
-            return d.finally(function () {});
+            return m.finally(function () {});
           }),
           (n.$6 = function (t, n) {
             for (var e = 0; e < t.length; e++)

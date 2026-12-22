@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WATimeUtils",
+    "WAWebAeaModuleLoadObserver",
     "WAWebBizCoexUtils",
     "WAWebBotBaseGating",
     "WAWebDBDeviceListFanout",
@@ -11,6 +12,7 @@ __d(
     "WAWebLidMigrationUtils",
     "WAWebMsgFanoutTypes",
     "WAWebMsgGetters",
+    "WAWebOfflineResumeSendBarrier",
     "WAWebPostMdDeviceSyncAckMetric",
     "WAWebRequestMsgResend",
     "WAWebResendUserMsg",
@@ -23,20 +25,32 @@ __d(
     "cr:627",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d;
-    async function m(t) {
-      var r = t.chatId,
-        a = t.metricReporter,
-        i = t.msgProtobuf,
-        l = t.msgRecord,
-        m = t.scheduledMsgMetadata,
-        f = l.data,
-        g = f.botRespOrInvocationRevokeBotWid,
-        h = f.id,
-        y = f.invokedBotWid,
-        C = f.protocolMessageKey,
-        b = f.subtype,
-        v = f.to;
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "SendReconciler",
+        function () {
+          return n("cr:627");
+        },
+      );
+    async function p(t) {
+      var n = t.chatId,
+        r = t.metricReporter,
+        a = t.msgProtobuf,
+        i = t.msgRecord,
+        l = t.scheduledMsgMetadata,
+        p = o("WAWebOfflineResumeSendBarrier").getOfflineResumeSendBarrier();
+      p != null && (await p);
+      var g = i.data,
+        h = g.botRespOrInvocationRevokeBotWid,
+        y = g.id,
+        C = g.invokedBotWid,
+        b = g.protocolMessageKey,
+        v = g.subtype,
+        S = g.to;
       o("WALogger")
         .LOG(
           e ||
@@ -44,72 +58,73 @@ __d(
               "encryptAndSendUserMsg: sending ",
               "",
             ])),
-          h,
+          y,
         )
         .tags("messaging");
-      var S = o("WAWebUserUtils").getMeDeviceLidOrThrow(),
-        R = { wids: [v, S] };
-      v != null &&
-        v.isUser() &&
-        (R.chatWidSetToIncludeHostedInFanoutOneToOneChatOnly = v);
-      var L = await o("WAWebDBDeviceListFanout").getFanOutList(R);
+      var R = o("WAWebUserUtils").getMeDeviceLidOrThrow(),
+        L = { wids: [S, R] };
+      S != null &&
+        S.isUser() &&
+        (L.chatWidSetToIncludeHostedInFanoutOneToOneChatOnly = S);
+      var E = await o("WAWebDBDeviceListFanout").getFanOutList(L);
       if (o("WAWebBotBaseGating").isBotEnabled())
-        if (o("WAWebMsgGetters").getIsBotFeedbackMessage(l.data) && C != null) {
-          var E;
-          (!v.isBot() && C.participant != null
-            ? (E = C.participant)
-            : l.data.bizBotType != null
-              ? (E = v)
-              : (E = C.remote),
-            (L = [
+        if (o("WAWebMsgGetters").getIsBotFeedbackMessage(i.data) && b != null) {
+          var k;
+          (!S.isBot() && b.participant != null
+            ? (k = b.participant)
+            : i.data.bizBotType != null
+              ? (k = S)
+              : (k = b.remote),
+            (E = [
               o(
                 "WAWebSimpleSignalPNToFBIDMigration",
-              ).maybeReplaceDeprecatedBotPnWithFbid(E),
+              ).maybeReplaceDeprecatedBotPnWithFbid(k),
             ]));
-        } else if (y && y != null && y.isBot()) {
-          var k = y;
-          L = [].concat(L, [k]);
+        } else if (C && C != null && C.isBot()) {
+          var I = C;
+          E = [].concat(E, [I]);
         } else
-          g &&
-            g != null &&
-            g.isBot() &&
-            (b === "sender_revoke" || b === "admin_revoke") &&
-            (L = [].concat(L, [g]));
-      var I =
-          n("cr:627") != null
-            ? await n("cr:627").captureAeaSendBaseline({
-                recipient: v,
-                fanoutDevices: L,
-                message: i,
-                msgRecord: l,
+          h &&
+            h != null &&
+            h.isBot() &&
+            (v === "sender_revoke" || v === "admin_revoke") &&
+            (E = [].concat(E, [h]));
+      var T = m(),
+        D =
+          T != null
+            ? await T.captureAeaSendBaseline({
+                recipient: S,
+                fanoutDevices: E,
+                message: a,
+                msgRecord: i,
               })
             : null,
-        T,
-        D;
+        x,
+        $;
       try {
-        (I == null ? void 0 : I.isEnforced) !== !0 &&
-          o("WAWebBizCoexUtils").fanoutListContainsHostedDevice(L) &&
-          o("WAWebDBUpdateMessageTable").updateMessageTable(l.data.id, {
+        (D == null ? void 0 : D.isEnforced) !== !0 &&
+          o("WAWebBizCoexUtils").fanoutListContainsHostedDevice(E) &&
+          o("WAWebDBUpdateMessageTable").updateMessageTable(i.data.id, {
             senderOrRecipientAccountTypeHosted: !0,
           });
-        var x = await o("WAWebSendMsgToDeviceList").sendMsgToDeviceList({
-          chatId: r,
-          deviceWids: L,
-          metricReporter: a,
-          msgProtobuf: i,
-          msgRecord: l,
+        var P = await o("WAWebSendMsgToDeviceList").sendMsgToDeviceList({
+          chatId: n,
+          deviceWids: E,
+          metricReporter: r,
+          msgProtobuf: a,
+          msgRecord: i,
           option: { fanoutType: o("WAWebMsgFanoutTypes").FanoutType.CHAT },
-          scheduledMsgMetadata: m,
-          aeaBaseline: I,
+          scheduledMsgMetadata: l,
+          aeaBaseline: D,
         });
-        ((T = x.ack), (D = x.fanoutDevices));
+        ((x = P.ack), ($ = P.fanoutDevices));
       } finally {
-        n("cr:627") == null || n("cr:627").releaseAeaSendDecisionTurn(I);
+        T == null || T.releaseAeaSendDecisionTurn(D);
       }
-      p(v, T);
-      var $ = T,
-        P = $.phash;
-      if (P != null) {
+      _(S, x);
+      var N = x,
+        M = N.phash;
+      if (M != null) {
         o("WALogger")
           .LOG(
             s ||
@@ -117,24 +132,24 @@ __d(
                 "encryptAndSendUserMsg: phash mismatch, got server phash ",
                 "",
               ])),
-            P,
+            M,
           )
           .tags("messaging");
-        var N = o("WATimeUtils").unixTime();
+        var w = o("WATimeUtils").unixTime();
         (o("WAWebPostMdDeviceSyncAckMetric").postMdDeviceSyncAckMetric({
-          chatWid: v,
-          msgProtobuf: i,
-          msgRecord: l,
+          chatWid: S,
+          msgProtobuf: a,
+          msgRecord: i,
         }),
-          (a.sendReporter = a.createSendReporter({
+          (r.sendReporter = r.createSendReporter({
             isResend: !0,
-            originalMessage: l.type === "message" ? l.data : void 0,
+            originalMessage: i.type === "message" ? i.data : void 0,
           })),
           Promise.resolve()
             .then(function () {
-              if (!v.isLid())
+              if (!S.isLid())
                 return o("WAWebFetchResendMissingKeyJob")
-                  .fetchResendMissingKeys([v, S])
+                  .fetchResendMissingKeys([S, R])
                   .catch(function () {
                     o("WALogger")
                       .WARN(
@@ -148,20 +163,20 @@ __d(
             })
             .then(function () {
               return o("WAWebSyncDeviceAdvDeviceListJob").syncDeviceListJob(
-                [v, S],
+                [S, R],
                 "message",
-                P,
+                M,
               );
             })
             .then(async function () {
-              return _({
-                ackTime: N,
-                chatId: r,
-                excludeList: D,
-                metricReporter: a,
-                msgProtobuf: i,
-                msgRecord: l,
-                scheduledMsgMetadata: m,
+              return f({
+                ackTime: w,
+                chatId: n,
+                excludeList: $,
+                metricReporter: r,
+                msgProtobuf: a,
+                msgRecord: i,
+                scheduledMsgMetadata: l,
               });
             })
             .catch(function (e) {
@@ -173,8 +188,8 @@ __d(
                       ", type: ",
                       "",
                     ])),
-                  l.data.id.toString(),
-                  l.data.type,
+                  i.data.id.toString(),
+                  i.data.type,
                 )
                 .tags("messaging"),
                 o("WALogger")
@@ -190,9 +205,9 @@ __d(
                   .sendLogs("message-resend-failed", { sampling: 0.01 }));
             }));
       }
-      return T;
+      return x;
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = t.refreshLid;
       if (n) {
         var r = o("WAWebLidMigrationUtils").toPn(e);
@@ -203,7 +218,7 @@ __d(
           );
       }
     }
-    async function _(e) {
+    async function f(e) {
       var t = e.ackTime,
         n = e.chatId,
         r = e.excludeList,
@@ -228,7 +243,7 @@ __d(
         },
       });
     }
-    ((l.encryptAndSendUserMsg = m), (l.maybeRefreshLid = p));
+    ((l.encryptAndSendUserMsg = p), (l.maybeRefreshLid = _));
   },
   98,
 );

@@ -11,6 +11,7 @@ __d(
     "WAWebMsgType",
     "WAWebPollAddonProcessingUtils",
     "WAWebPollEditDecryptedMsgDataConversion",
+    "WAWebPollOriginalOptions",
     "WAWebPollsValidationError",
     "WAWebVerifyProtobufMsgObjectKeys",
     "WAWebWamEnumE2eFailureReason",
@@ -95,8 +96,8 @@ __d(
           t,
         ),
         c = o("WAWebMsgGetters").getOriginalSender(t),
-        d = o("WAWebMsgGetters").getSender(e);
-      if (d == null)
+        m = o("WAWebMsgGetters").getSender(e);
+      if (m == null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .MISSING_MESSAGE_SENDER,
@@ -123,7 +124,7 @@ __d(
       if (
         !r("WAWebWid").equals.apply(
           r("WAWebWid"),
-          o("WAWebLidMigrationUtils").toCommonAddressingMode(d, c),
+          o("WAWebLidMigrationUtils").toCommonAddressingMode(m, c),
         )
       )
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
@@ -144,45 +145,66 @@ __d(
             );
           },
         );
-      var m = await o("WAWebPollAddonProcessingUtils").decryptPollAddonPayload(
+      var p = await o("WAWebPollAddonProcessingUtils").decryptPollAddonPayload(
           o("WAWebMsgType").MsgKind.PollEditEncrypted,
           s,
           {
-            addOnSender: o("WAWebWidFactory").asUserWidOrThrow(d),
+            addOnSender: o("WAWebWidFactory").asUserWidOrThrow(m),
             iv: l,
             messageSecret: u,
             originalMessageSender: c,
             stanzaId: t.id.id,
           },
         ),
-        p = m.arrayBuffer,
-        _ = m.protobuf,
-        f = o(
+        _ = p.arrayBuffer,
+        f = p.protobuf,
+        g = o(
           "WAWebPollEditDecryptedMsgDataConversion",
         ).protobufToPollEditDecryptedMsgData(
           (n = o(
             "WAWebVerifyProtobufMsgObjectKeys",
-          ).getUnwrappedProtobufMessage(_)) != null
+          ).getUnwrappedProtobufMessage(f)) != null
             ? n
-            : _,
+            : f,
           e,
           t,
-        ),
-        g =
-          (a = (i = _.messageContextInfo) == null ? void 0 : i.messageSecret) !=
+        );
+      await d(g, t);
+      var h =
+          (a = (i = f.messageContextInfo) == null ? void 0 : i.messageSecret) !=
           null
             ? a
             : e.messageSecret,
-        h = babelHelpers.extends({}, f, {
-          plainProtobufBytes: new Uint8Array(p),
+        y = babelHelpers.extends({}, g, {
+          plainProtobufBytes: new Uint8Array(_),
         });
       return (
-        g != null && (h.messageSecret = new Uint8Array(g)),
+        h != null && (y.messageSecret = new Uint8Array(h)),
         await o(
           "WAWebHandleMsgValidate",
-        ).validateAndProcessAddonReportingTokenInfo(h),
-        o("WAWebDBProcessEditProtocolMsgs").generateMessageEdit(t, f)
+        ).validateAndProcessAddonReportingTokenInfo(y),
+        o("WAWebDBProcessEditProtocolMsgs").generateMessageEdit(t, g)
       );
+    }
+    async function d(e, t) {
+      var n = e.pollEditOriginalOptionNames;
+      if (n != null) {
+        var r = await Promise.all([
+            Promise.all(
+              n.map(o("WAWebPollOriginalOptions").getOptionIdentityHashHex),
+            ),
+            o("WAWebPollOriginalOptions").getOriginalOptionHashes(t),
+          ]),
+          a = r[0],
+          i = r[1];
+        if (!o("WAWebPollOriginalOptions").isSubsequence(a, i))
+          throw new (o("WAWebPollsValidationError").PollEditValidationError)(
+            o("WAWebPollsValidationError").PollEditValidationErrorCode
+              .INVALID_OPTION_EDITS,
+            o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+              .INVALID_MESSAGE,
+          );
+      }
     }
     l.processEncryptedPollEditMsgs = u;
   },

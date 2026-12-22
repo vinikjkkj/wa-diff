@@ -17,7 +17,19 @@ __d(
       s,
       u = "image/jpeg",
       c = 3e4;
-    async function d(t, n, a) {
+    function d(e, t) {
+      return babelHelpers.extends(
+        {
+          directPath: e.directPath,
+          mediaKey: e.mediaKey,
+          encFilehash: e.fileEncSha256,
+          filehash: e.fileSha256,
+          mediaKeyTimestamp: e.mediaKeyTimestamp,
+        },
+        t,
+      );
+    }
+    async function m(t, n, a) {
       try {
         var i,
           l = (i = t.mimetype) != null ? i : u,
@@ -38,7 +50,7 @@ __d(
         var d = o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
             entryPoint: "DownloadRichResponseMedia",
           }),
-          _ = await m(a, async function (e) {
+          m = await p(a, async function (e) {
             var r = await o(
                 "WAWebDownloadManager",
               ).downloadManager.downloadAndMaybeDecrypt({
@@ -48,7 +60,7 @@ __d(
                 mediaKey: t.mediaKey,
                 mediaKeyTimestamp: t.mediaKeyTimestamp,
                 mimetype: t.mimetype,
-                type: p(t.mediaType),
+                type: _(t.mediaType),
                 signal: e,
                 userDownloadAttemptCount: 0,
                 downloadQpl: d,
@@ -66,7 +78,7 @@ __d(
             );
           });
         e: {
-          var f = _;
+          var f = m;
           if (
             ((typeof f == "object" && f !== null) || typeof f == "function") &&
             f.kind === "completed" &&
@@ -137,7 +149,7 @@ __d(
         );
       }
     }
-    async function m(e, t) {
+    async function p(e, t) {
       var n = new AbortController(),
         a = window.setTimeout(function () {
           n.abort();
@@ -158,7 +170,7 @@ __d(
         window.clearTimeout(a);
       }
     }
-    function p(e) {
+    function _(e) {
       return e === "audio"
         ? o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO
         : e === "document"
@@ -174,7 +186,8 @@ __d(
                   );
                 })();
     }
-    l.fetchRichResponseMediaBytes = d;
+    ((l.toRichResponseMediaDownloadDescriptor = d),
+      (l.fetchRichResponseMediaBytes = m));
   },
   98,
 );

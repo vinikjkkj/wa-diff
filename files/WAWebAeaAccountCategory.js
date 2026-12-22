@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebAeaAccountState",
     "WAWebAeaAdvState",
+    "WAWebAeaIdentityBusinessRead",
     "WAWebAeaOfflineResumeTiming",
     "WAWebAeaRollout",
     "WAWebApiContact",
@@ -94,18 +95,18 @@ __d(
                   })()
         : !1;
     }
-    async function p(e, t, n) {
+    async function p(e, t, n, r) {
       if (!o("WAWebAeaRollout").isAeaMonitoringEnabled())
         return { isReceiveEnabled: !1, isEnforcementEnabled: !1 };
       if (u(e)) return h(s.BOT);
-      var r = await y(e, n);
-      return C(r)
+      var a = await y(e, n, r);
+      return C(a)
         ? {
             isReceiveEnabled: !0,
             isEnforcementEnabled:
               o("WAWebAeaRollout").isAeaEnforcementEnabled(),
           }
-        : h(await d(e, t, r));
+        : h(await d(e, t, a));
     }
     async function _(e) {
       return (await p(e)).isReceiveEnabled;
@@ -136,15 +137,16 @@ __d(
     function h(e) {
       return { isReceiveEnabled: m(e), isEnforcementEnabled: f(e) };
     }
-    async function y(e, t) {
-      var n = await Promise.all([
+    async function y(e, t, n) {
+      var r = await Promise.all([
           o("WAWebAeaOfflineResumeTiming").timeAeaOfflineRead(
             "businessRead",
             t,
             function () {
-              return o(
-                "WAWebApiVerifiedBusinessName",
-              ).bulkGetVerifiedBusinessNameRecordsLidAware([e]);
+              return o("WAWebAeaIdentityBusinessRead").readIdentityBusiness(
+                e,
+                n,
+              );
             },
           ),
           o("WAWebAeaOfflineResumeTiming").timeAeaOfflineRead(
@@ -155,10 +157,10 @@ __d(
             },
           ),
         ]),
-        r = n[0],
         a = r[0],
-        i = n[1];
-      return { business: a, advState: i };
+        i = a[0],
+        l = r[1];
+      return { business: i, advState: l };
     }
     function C(e) {
       var t = e.advState,

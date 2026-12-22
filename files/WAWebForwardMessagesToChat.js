@@ -23,7 +23,9 @@ __d(
     "WAWebMsgActionCapability",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
+    "WAWebMsgType",
     "WAWebNewsletterGatingUtils",
+    "WAWebRichResponseForwardMediaResolver",
     "WAWebStickerPackChannelRefusal.react",
     "WAWebUserUtils",
     "WAWebWamChatPSALogger",
@@ -54,22 +56,29 @@ __d(
       var m = o(
           "WAWebHatchJarvisForwardSend",
         ).createHatchJarvisForwardSendSession(),
-        f = n.filter(function (e) {
+        f = l.some(function (e) {
+          return e.type === o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE;
+        })
+          ? o(
+              "WAWebRichResponseForwardMediaResolver",
+            ).createRichResponseForwardMediaCache()
+          : void 0,
+        g = n.filter(function (e) {
           return (
             e.canSend &&
             !o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(e)
           );
         }),
-        g = o("WAWebForwardReachGating").isForwardReachFeatureEnabled(),
-        h = f.map(function (e) {
+        h = o("WAWebForwardReachGating").isForwardReachFeatureEnabled(),
+        y = g.map(function (e) {
           return babelHelpers.extends(
-            { chat: e, countsAsReach: g && p(e) },
+            { chat: e, countsAsReach: h && p(e) },
             u(l, e),
           );
         }),
-        y = g ? _(l, h) : void 0,
-        C = await Promise.all(
-          h.map(async function (e) {
+        C = h ? _(l, y) : void 0,
+        b = await Promise.all(
+          y.map(async function (e) {
             var n = e.chat,
               r = e.countsAsReach,
               a = e.isTrimmedForDestination,
@@ -85,10 +94,11 @@ __d(
                   chat: n,
                   hatchJarvisSession: m,
                   msgs: l,
-                  forwardReachScores: y != null && d(n, r) ? y : void 0,
+                  forwardReachScores: C != null && d(n, r) ? C : void 0,
                   multicast: !0,
                   includeCaption: i,
                   appendedText: t,
+                  richResponseMediaCache: f,
                 }),
                 isTrimmedForDestination: a,
                 msgsThatCanBeforwarded: l,
@@ -103,7 +113,7 @@ __d(
           "WAWebAiResponseUserJourneyMenuActionLogger",
         ).logAiResponseForwardSuccess(
           l,
-          r("compactMap")(C, function (e) {
+          r("compactMap")(b, function (e) {
             return e.undelivered.length === 0 &&
               !e.isTrimmedForDestination &&
               e.msgsThatCannotBeForwarded.length === 0 &&
@@ -112,7 +122,7 @@ __d(
               : null;
           }),
         );
-      var b = r("compactMap")(C, function (e) {
+      var v = r("compactMap")(b, function (e) {
         var t = e.chat,
           n = e.msgsThatCanBeforwarded,
           o = e.msgsThatCannotBeForwarded,
@@ -129,7 +139,7 @@ __d(
           i != null && i !== "" ? { chat: t, reason: i } : null
         );
       });
-      if (b.length) throw new (r("WAWebForwardErrorChatAction"))(b);
+      if (v.length) throw new (r("WAWebForwardErrorChatAction"))(v);
       return !0;
     }
     function u(e, t) {

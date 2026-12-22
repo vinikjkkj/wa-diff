@@ -26,22 +26,24 @@ __d(
     "WAWebRuntimeEnvironmentUtils",
     "WAWebWaitForInitialChatsSynced",
     "WAWebWorkerOnlineMessageAdmission",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u,
-      c = 2e4,
-      d = {
-        allChatQueue: new (o("WAWebPromiseQueue").PromiseQueue)(),
-        chatQueue: new (o("WAPromiseQueue").PromiseQueueMap)(),
-      },
+      c,
+      d = 2e4,
       m = {
         allChatQueue: new (o("WAWebPromiseQueue").PromiseQueue)(),
         chatQueue: new (o("WAPromiseQueue").PromiseQueueMap)(),
       },
-      p = { offline: 0, online: 0 };
-    function _(e) {
+      p = {
+        allChatQueue: new (o("WAWebPromiseQueue").PromiseQueue)(),
+        chatQueue: new (o("WAPromiseQueue").PromiseQueueMap)(),
+      },
+      _ = { offline: 0, online: 0 };
+    function f(e) {
       if (e) {
         var t;
         (t = o("WAWebWorkerOnlineMessageAdmission").workerOnlineMessageAdmission
@@ -56,12 +58,12 @@ __d(
           "WAWebWorkerOnlineMessageAdmission",
         ).workerOnlineMessageAdmission.queue = null;
     }
-    function f(e) {
-      return o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()
-        ? v(e)
-        : b(e);
-    }
     function g(e) {
+      return o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()
+        ? S(e)
+        : v(e);
+    }
+    function h(e) {
       var t = e.chatWid,
         n = e.msgCategory,
         r = e.onInboundDrainWaited,
@@ -82,13 +84,13 @@ __d(
         ? null
         : (o("WAWebInboundMsgPersistedQueueAdapter").latchInboundMsgOrder(),
           {
-            mustWaitForEarlierInboundMsgs: C,
+            mustWaitForEarlierInboundMsgs: b,
             waitForEarlierInboundMsgs: function () {
-              return y(r, i === !0 ? void 0 : h(t));
+              return C(r, i === !0 ? void 0 : y(t));
             },
           });
     }
-    function h(e) {
+    function y(e) {
       var t = o("WAWebInboundMsgChatKey").toInboundMsgChatKey(e);
       if (t == null) return [];
       if (!e.isRegularUser()) return [t];
@@ -99,7 +101,7 @@ __d(
           n != null ? o("WAWebInboundMsgChatKey").toInboundMsgChatKey(n) : null;
       return r == null ? [] : r === t ? [t] : [t, r];
     }
-    async function y(e, t) {
+    async function C(e, t) {
       var n = o("WAWebOfflineSyncQplSession").OfflineSyncQpl.getFlowId(),
         r = globalThis.performance.now();
       await (t != null && t.length > 0
@@ -115,7 +117,7 @@ __d(
       ).OfflineSyncQpl.recordInboundAdmitOrderDrainWait(a, n),
         e == null || e(a));
     }
-    function C() {
+    function b() {
       return (
         o(
           "WAWebInboundMsgPersistedQueueAdapter",
@@ -125,7 +127,7 @@ __d(
         ).isInboundMsgQueueRegistrationPending()
       );
     }
-    async function b(e) {
+    async function v(e) {
       var t = e.action,
         n = e.chatWid,
         r = e.isOffline,
@@ -137,7 +139,7 @@ __d(
             : null,
         s = (l != null ? l : n).toString();
       return (
-        O(a) &&
+        W(a) &&
           (await o(
             "WAWebWaitForInitialChatsSynced",
           ).waitForInitialChatsSynced()),
@@ -149,7 +151,7 @@ __d(
               "offline",
               "legacy",
             ),
-            w("offline", F(s, t)))
+            A("offline", O(s, t)))
           : (o(
               "WAWebOfflineResumeCounters",
             ).maybeLogOfflineMsgRoutedToOnlineQueue(r, "legacy"),
@@ -157,34 +159,34 @@ __d(
               "online",
               "legacy",
             ),
-            w(
+            A(
               "online",
-              B({
+              q({
                 enqueue: function () {
-                  return q(s, t);
+                  return V(s, t);
                 },
                 skipOfflineWait: i,
               }),
             ))
       );
     }
-    async function v(e) {
+    async function S(e) {
       var t = e.action,
         n = e.dropOnDisconnect,
         r = e.isOffline,
         a = e.msgCategory,
         i = e.skipOfflineWait,
-        l = z(r, n);
+        l = K(r, n);
       if (
-        j(l) ||
-        (O(a) &&
+        Q(l) ||
+        (W(a) &&
           (await o(
             "WAWebWaitForInitialChatsSynced",
           ).waitForInitialChatsSynced(),
-          j(l)))
+          Q(l)))
       )
         return null;
-      var s = g(e);
+      var s = h(e);
       return r &&
         !o(
           "WAWebOfflineHandler",
@@ -193,10 +195,10 @@ __d(
             "offline",
             "one_queue",
           ),
-          M(t, s, n, l))
-        : S(t, s, r, i);
+          w(t, s, n, l))
+        : R(t, s, r, i);
     }
-    function S(e, t, n, r) {
+    function R(e, t, n, r) {
       return (
         o("WAWebOfflineResumeCounters").maybeLogOfflineMsgRoutedToOnlineQueue(
           n,
@@ -206,11 +208,11 @@ __d(
           "online",
           "one_queue",
         ),
-        t != null && T()
-          ? w("online", R(t, e))
-          : w(
+        t != null && D()
+          ? A("online", L(t, e))
+          : A(
               "online",
-              B({
+              q({
                 enqueue: function () {
                   return o("WAWebOneQueue").enqueueOnOneQueue({
                     action: e,
@@ -223,8 +225,8 @@ __d(
             )
       );
     }
-    async function R(e, t) {
-      var n = await D();
+    async function L(e, t) {
+      var n = await x();
       return o("WAWebOneQueue").enqueueOnOneQueue({
         action: t,
         inboundMsgOrder: e,
@@ -234,7 +236,7 @@ __d(
           : o("WAWebEventsWaitForOfflineDeliveryEnd").waitForOfflineDeliveryEnd,
       });
     }
-    async function L(e) {
+    async function E(e) {
       var t = e.dropOnDisconnect,
         n = e.handler,
         r = e.isOffline,
@@ -243,15 +245,15 @@ __d(
         l = e.props,
         s = a === o("WAWebHandleMsgCommon").MSG_CATEGORY.peer,
         u = o("WAWebCommsConnection").getInboundCommsConnection(),
-        c = z(r, t, u);
-      return j(c) ||
-        (O(a) &&
+        c = K(r, t, u);
+      return Q(c) ||
+        (W(a) &&
           (await o(
             "WAWebWaitForInitialChatsSynced",
           ).waitForInitialChatsSynced(),
-          j(c)))
+          Q(c)))
         ? "NO_ACK"
-        : E({
+        : k({
             dropOnDisconnect: t,
             handler: n,
             inboundConnection: u,
@@ -261,7 +263,7 @@ __d(
             props: l,
           });
     }
-    function E(e) {
+    function k(e) {
       var t = e.dropOnDisconnect,
         n = e.handler,
         r = e.inboundConnection,
@@ -272,9 +274,9 @@ __d(
         u = i
           ? null
           : {
-              mustWaitForEarlierInboundMsgs: P,
+              mustWaitForEarlierInboundMsgs: N,
               waitForEarlierInboundMsgs: function () {
-                return y(l);
+                return C(l);
               },
             },
         c = i
@@ -301,7 +303,7 @@ __d(
             isOffline: !0,
             props: s,
             waitForAdmission: async function () {
-              ((d = A("offline")),
+              ((d = F("offline")),
                 await (c == null ? void 0 : c()),
                 await o(
                   "WAWebEventsWaitForReadyForOffline",
@@ -324,9 +326,9 @@ __d(
           "online",
           "one_queue",
         ),
-        w(
+        A(
           "online",
-          k(i, c, function (e) {
+          I(i, c, function (e) {
             return o("WAWebOneQueue").handleStanzaOnOneQueue({
               connection: r,
               handler: n,
@@ -339,27 +341,27 @@ __d(
         )
       );
     }
-    function k(e, t, n) {
-      return e || !T()
-        ? B({
+    function I(e, t, n) {
+      return e || !D()
+        ? q({
             enqueue: function () {
               return n(t);
             },
           })
-        : I(function (e) {
+        : T(function (e) {
             return n(
               e
                 ? o("WAWebInboundMsgPersistedQueueAdapter")
                     .whenInboundMsgQueueRegistered
-                : $,
+                : P,
             );
           });
     }
-    async function I(e) {
-      var t = await D();
+    async function T(e) {
+      var t = await x();
       return e(t);
     }
-    function T() {
+    function D() {
       return (
         !o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd &&
         !o(
@@ -367,7 +369,7 @@ __d(
         ).OfflineMessageHandler.isResumeOnSocketDisconnectInProgress()
       );
     }
-    async function D() {
+    async function x() {
       try {
         return (
           await o("WAPromiseTimeout").promiseTimeout(
@@ -376,7 +378,7 @@ __d(
                 o("WAWebOneQueue").waitForOneQueueOfflineEnd(),
                 r("WAWebEventsWaitForMainStreamReadyMd")(),
               ]),
-              x(),
+              $(),
             ]),
             o("WAWebEventsWaitForOfflineDeliveryEnd")
               .OFFLINE_RESUME_WAIT_TIMEOUT,
@@ -401,7 +403,7 @@ __d(
         );
       }
     }
-    function x() {
+    function $() {
       return o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd
         ? Promise.resolve()
         : new Promise(function (e) {
@@ -412,7 +414,7 @@ __d(
             );
           });
     }
-    async function $() {
+    async function P() {
       (await o(
         "WAWebInboundMsgPersistedQueueAdapter",
       ).whenInboundMsgQueueRegistered(),
@@ -422,7 +424,7 @@ __d(
             "WAWebEventsWaitForOfflineDeliveryEnd",
           ).waitForOfflineDeliveryEnd()));
     }
-    function P() {
+    function N() {
       return (
         o(
           "WAWebInboundMsgPersistedQueueAdapter",
@@ -430,10 +432,10 @@ __d(
         o("WAWebInboundMsgPersistedQueueAdapter").getInboundMsgIntake() == null
       );
     }
-    function N() {
-      return babelHelpers.extends({}, p);
+    function M() {
+      return babelHelpers.extends({}, _);
     }
-    function M(e, t, n, r) {
+    function w(e, t, n, r) {
       var a = null;
       return o("WAWebOneQueue")
         .enqueueDroppableOnOneQueue({
@@ -443,7 +445,7 @@ __d(
           inboundMsgOrder: t,
           isOffline: !0,
           waitForAdmission: async function () {
-            ((a = A("offline")),
+            ((a = F("offline")),
               await o(
                 "WAWebEventsWaitForReadyForOffline",
               ).waitForOfflineProcessReady(),
@@ -456,57 +458,111 @@ __d(
           return a == null ? void 0 : a();
         });
     }
-    function w(e, t) {
-      return t.finally(A(e));
+    function A(e, t) {
+      return t.finally(F(e));
     }
-    function A(e) {
+    function F(e) {
       return (
-        p[e]++,
+        _[e]++,
         function () {
-          p[e]--;
+          _[e]--;
         }
       );
     }
-    function F(e, t) {
-      return m.allChatQueue.enqueue(function () {
-        return m.chatQueue.enqueue(e, async function () {
+    function O(e, t) {
+      return p.allChatQueue.enqueue(function () {
+        return p.chatQueue.enqueue(e, async function () {
           return (
             await o(
               "WAWebEventsWaitForReadyForOffline",
             ).waitForOfflineProcessReady(),
             await o("WAWebOfflineBacklogHold").waitForOfflineBacklogRelease(),
-            o("WAPromiseTimeout")
-              .promiseTimeout(t(), c)
-              .catch(function (e) {
-                if (e instanceof o("WACustomError").TimeoutError)
-                  return (
-                    o("WALogger")
-                      .LOG(
-                        s ||
-                          (s = babelHelpers.taggedTemplateLiteralLoose([
-                            "Offline chat queue MAX_MESSAGE_DELAY exceeded",
-                          ])),
-                      )
-                      .tags("messaging"),
-                    o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
-                      "offline",
-                      "legacy",
-                    ),
-                    null
-                  );
-                throw e;
-              })
+            B(t)
           );
         });
       });
     }
-    function O(e) {
+    function B(e) {
+      var t = o("WAWebOfflineBacklogHold").getLegacyOfflineBacklogRelease();
+      if (t != null)
+        return t.then(function () {
+          return B(e);
+        });
+      o("WAWebOfflineBacklogHold").startLegacyOfflineBacklogAction();
+      var n;
+      try {
+        n = e();
+      } catch (e) {
+        return (
+          o("WAWebOfflineBacklogHold").finishLegacyOfflineBacklogAction(),
+          Promise.reject(e)
+        );
+      }
+      var a = n.then(
+        function (e) {
+          return { ok: !0, result: e };
+        },
+        function (e) {
+          return { ok: !1, error: e };
+        },
+      );
+      return o("WAPromiseTimeout")
+        .promiseTimeout(a, d)
+        .then(
+          function (e) {
+            if (
+              (o("WAWebOfflineBacklogHold").finishLegacyOfflineBacklogAction(),
+              !e.ok)
+            )
+              throw e.error;
+            return e.result;
+          },
+          function (e) {
+            if (!(e instanceof o("WACustomError").TimeoutError))
+              throw (
+                o("WAWebOfflineBacklogHold").finishLegacyOfflineBacklogAction(),
+                e
+              );
+            return (
+              a.then(function (e) {
+                (o(
+                  "WAWebOfflineBacklogHold",
+                ).finishLegacyOfflineBacklogAction(),
+                  e.ok ||
+                    o("WALogger")
+                      .ERROR(
+                        s ||
+                          (s = babelHelpers.taggedTemplateLiteralLoose([
+                            "Legacy offline action failed after timeout",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e.error))
+                      .sendLogs("legacy-message-queue-late-action-failure"));
+              }),
+              o("WALogger")
+                .LOG(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "Offline chat queue MAX_MESSAGE_DELAY exceeded",
+                    ])),
+                )
+                .tags("messaging"),
+              o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
+                "offline",
+                "legacy",
+              ),
+              null
+            );
+          },
+        );
+    }
+    function W(e) {
       return (
         e !== o("WAWebHandleMsgCommon").MSG_CATEGORY.peer &&
         o("WAWebWaitForInitialChatsSynced").isWaitForInitialChatsSyncedPending()
       );
     }
-    async function B(e) {
+    async function q(e) {
       var t = e.enqueue,
         n = e.skipOfflineWait,
         r = o("WAWebWorkerOnlineMessageAdmission").workerOnlineMessageAdmission
@@ -514,14 +570,14 @@ __d(
       return r != null
         ? n === !0
           ? t()
-          : W({ enqueue: t, onlineAdmissionQueue: r })
+          : U({ enqueue: t, onlineAdmissionQueue: r })
         : (n !== !0 &&
             (await o(
               "WAWebEventsWaitForOfflineDeliveryEnd",
             ).waitForOfflineDeliveryEnd()),
           t());
     }
-    async function W(e) {
+    async function U(e) {
       var t = e.enqueue,
         n = e.onlineAdmissionQueue,
         r = o(
@@ -535,18 +591,18 @@ __d(
         a
       );
     }
-    function q(e, t) {
-      return d.allChatQueue.enqueue(function () {
-        return d.chatQueue.enqueue(e, function () {
+    function V(e, t) {
+      return m.allChatQueue.enqueue(function () {
+        return m.chatQueue.enqueue(e, function () {
           return o("WAPromiseTimeout")
-            .promiseTimeout(t(), c)
+            .promiseTimeout(t(), d)
             .catch(function (e) {
               if (e instanceof o("WACustomError").TimeoutError)
                 return (
                   o("WALogger")
                     .LOG(
-                      u ||
-                        (u = babelHelpers.taggedTemplateLiteralLoose([
+                      c ||
+                        (c = babelHelpers.taggedTemplateLiteralLoose([
                           "Online chat queue MAX_MESSAGE_DELAY exceeded",
                         ])),
                     )
@@ -562,19 +618,19 @@ __d(
         });
       });
     }
-    function U() {
+    function H() {
+      return p.allChatQueue.wait();
+    }
+    function G() {
       return m.allChatQueue.wait();
     }
-    function V() {
-      return d.allChatQueue.wait();
-    }
-    function H() {
+    function z() {
       return (
         o("WAWebWorkerOnlineMessageAdmission").workerOnlineMessageAdmission
           .queue != null
       );
     }
-    function G() {
+    function j() {
       var e, t;
       return (e =
         (t = o("WAWebWorkerOnlineMessageAdmission").workerOnlineMessageAdmission
@@ -584,7 +640,7 @@ __d(
         ? e
         : Promise.resolve();
     }
-    function z(e, t, n) {
+    function K(e, t, n) {
       return !o("WAWebRuntimeEnvironmentUtils").isServiceWorker() &&
         e &&
         t === !0
@@ -593,7 +649,7 @@ __d(
           : o("WAWebCommsConnection").getInboundCommsConnection()
         : null;
     }
-    function j(e) {
+    function Q(e) {
       return o(
         "WAWebOneQueueConnectionAbortGuard",
       ).shouldSkipOneQueueOfflineWork(e)
@@ -603,14 +659,14 @@ __d(
           !0)
         : !1;
     }
-    ((l.configureWorkerOnlineMessageQueueTracking = _),
-      (l.onMessageQueue = f),
-      (l.admitStanzaTaskToOneQueue = L),
-      (l.getMessageQueueDepth = N),
-      (l.waitForLegacyOfflineMessageQueue = U),
-      (l.waitForLegacyOnlineMessageQueue = V),
-      (l.isWorkerOnlineMessageQueueTrackingEnabled = H),
-      (l.waitForWorkerOnlineMessageAdmission = G));
+    ((l.configureWorkerOnlineMessageQueueTracking = f),
+      (l.onMessageQueue = g),
+      (l.admitStanzaTaskToOneQueue = E),
+      (l.getMessageQueueDepth = M),
+      (l.waitForLegacyOfflineMessageQueue = H),
+      (l.waitForLegacyOnlineMessageQueue = G),
+      (l.isWorkerOnlineMessageQueueTrackingEnabled = z),
+      (l.waitForWorkerOnlineMessageAdmission = j));
   },
   98,
 );

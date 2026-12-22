@@ -80,12 +80,12 @@ __d(
             .handleIndividualChatState,
         },
       });
-    async function g(t, n) {
-      var a = t.attrs;
+    async function g(t, n, a) {
+      var i = t.attrs;
       switch (t.tag) {
         case "receipt":
           try {
-            if (a.type === "retry" || a.type === "enc_rekey_retry")
+            if (i.type === "retry" || i.type === "enc_rekey_retry")
               return await o(
                 "WAWebHandleMessageRetryRequest",
               ).handleMessageRetryRequest(t);
@@ -96,8 +96,8 @@ __d(
                   "', id: '",
                   "'",
                 ])),
-              a.type,
-              a.id,
+              i.type,
+              i.id,
             );
             break;
           } catch (e) {
@@ -114,7 +114,7 @@ __d(
           }
         case "notification":
           try {
-            switch (a.type) {
+            switch (i.type) {
               case "server_sync":
                 return await o(
                   "WAWebHandleServerSyncNotification",
@@ -132,10 +132,10 @@ __d(
                   "WAWebHandleDigitalCommerceSubscriptionNotification",
                 ).handleDigitalCommerceSubscriptionNotificationJob(t);
               case "contacts": {
-                var i = t.content;
-                if (!Array.isArray(i) || !i.length) break;
-                var l = i[0].tag;
-                if (l === "invite") break;
+                var l = t.content;
+                if (!Array.isArray(l) || !l.length) break;
+                var c = l[0].tag;
+                if (c === "invite") break;
                 return await r("WAWebHandleContactNotification")(t);
               }
               case "devices":
@@ -147,14 +147,14 @@ __d(
                   "WAWebHandleDisappearingModeNotification",
                 ).handleDisappearingModeNotificationJob(t);
               case "mediaretry": {
-                var c = await r("WAWebHandleMediaRetryNotification")(t);
-                return c;
+                var d = await r("WAWebHandleMediaRetryNotification")(t);
+                return d;
               }
               case "encrypt": {
-                var d = t.content;
-                if (!Array.isArray(d) || !d.length) break;
-                var m = d[0].tag;
-                switch (m) {
+                var m = t.content;
+                if (!Array.isArray(m) || !m.length) break;
+                var g = m[0].tag;
+                switch (g) {
                   case "count":
                   case "pq_count":
                     return await r("WAWebHandlePreKeyLow")(t, n);
@@ -179,17 +179,17 @@ __d(
                 ).handlePaymentNotification(t);
               case "psa":
                 if (
-                  a.from != null &&
-                  a.from.toString() === o("WAJids").PSA_JID
+                  i.from != null &&
+                  i.from.toString() === o("WAJids").PSA_JID
                 ) {
-                  var g = t.content;
-                  if (!Array.isArray(g) || !g.length) break;
-                  var C = g[0].tag;
-                  return C === "surfaces"
+                  var C = t.content;
+                  if (!Array.isArray(C) || !C.length) break;
+                  var b = C[0].tag;
+                  return b === "surfaces"
                     ? await o(
                         "WAWebHandleQPSurfacesNotification",
                       ).handleQPSurfacesNotification(t)
-                    : C === "reset_smb_last_qp_prefetch_timestamp"
+                    : b === "reset_smb_last_qp_prefetch_timestamp"
                       ? o(
                           "WAWebHandleQPPrefetchTimestampNotification",
                         ).handleQPPrefetchTimestampNotification(t)
@@ -229,21 +229,21 @@ __d(
                   "WAWebHandleHostedNotification",
                 ).handleHostedNotification(t);
             }
-            if (a.type != null && String(a.type) === "biz_thread_data") {
-              var b = await _.load(),
-                S = b.handleBizThreadDataNotification;
-              return S(t);
+            if (i.type != null && String(i.type) === "biz_thread_data") {
+              var S = await _.load(),
+                R = S.handleBizThreadDataNotification;
+              return R(t);
             }
-            if (a.type != null && String(a.type) === "biz_thread_data_bulk") {
-              var R = await p.load(),
-                L = R.handleBizThreadDataBulkNotification;
-              return L(t);
+            if (i.type != null && String(i.type) === "biz_thread_data_bulk") {
+              var L = await p.load(),
+                E = L.handleBizThreadDataBulkNotification;
+              return E(t);
             }
-            if (a.type != null && String(a.type) === "passkey_prologue_request")
+            if (i.type != null && String(i.type) === "passkey_prologue_request")
               return await o(
                 "WAWebShortcakeLinkingHandlePasskeyPrologueRequest",
               ).handlePasskeyPrologueRequestNotification(t);
-            if (a.type != null && String(a.type) === "crsc_continuation")
+            if (i.type != null && String(i.type) === "crsc_continuation")
               return o(
                 "WAWebShortcakeLinkingHandleNotification",
               ).handleShortcakeLinkingNotification(t);
@@ -257,7 +257,7 @@ __d(
               : e instanceof
                   o("WAWebHandleMexNotification").MissingMEXNotificationHandler
                 ? h(t)
-                : (v(a.type, r("getErrorSafe")(e)),
+                : (v(i.type, r("getErrorSafe")(e)),
                   o("WAWebCreateNackFromStanza").createNackFromStanza(
                     t,
                     o("WAWebCreateNackFromStanza").NackReason.UnhandledError,
@@ -265,19 +265,19 @@ __d(
           }
           return h(t);
         case "chatstate": {
-          var E = y(t);
-          if (E != null) return E;
-          var k = o(
+          var k = y(t);
+          if (k != null) return k;
+          var I = o(
             "WAWebHandleCoexV2ChatState",
           ).maybeHandleCoexV2ChatStateStanza(t);
-          return k != null
-            ? k
+          return I != null
+            ? I
             : o("WAHandleDecisionTreeResult").handleDecisionTreeResult(t, f(t));
         }
         case "presence":
           return r("WAWebHandlePresence")(t);
         case "ib":
-          return r("WAWebHandleInfoBulletin")(t);
+          return r("WAWebHandleInfoBulletin")(t, a);
         case "stream:error":
           return r("WAWebHandleStreamError")(t);
         case "failure":

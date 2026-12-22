@@ -17,6 +17,7 @@ __d(
     "WAWebApiContact",
     "WAWebCreateNackFromStanza",
     "WAWebCriticalEventWamEvent",
+    "WAWebE2EProtoUtils",
     "WAWebGroupHistoryGating",
     "WAWebGroupHistoryReportingTokenDBUtils",
     "WAWebGroupHistoryReportingTokenUtils",
@@ -366,11 +367,18 @@ __d(
       }
     }
     async function F(e, t, n, r, a) {
+      var i;
       if (
         (r === void 0 && (r = "send"),
         a === void 0 && (a = 0),
-        e.type === o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_BUNDLE)
-      ) {
+        e.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
+          e.id.remote.isGroup() &&
+          o("WAWebE2EProtoUtils").isGroupRootKeyProtocolType(
+            (i = t.protocolMessage) == null ? void 0 : i.type,
+          ))
+      )
+        return null;
+      if (e.type === o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_BUNDLE) {
         if (
           o(
             "WAWebGroupHistoryGating",
@@ -378,13 +386,13 @@ __d(
             o("WAWebMsgGetters").getRemote(e),
           )
         ) {
-          var i = await o(
+          var l = await o(
             "WAWebGroupHistoryReportingTokenDBUtils",
           ).getGroupHistoryReportingTokenInfosForBundle(n);
-          if (i != null)
+          if (l != null)
             return o(
               "WAWebGroupHistoryReportingTokenUtils",
-            ).buildGroupHistoryReportingMessageStanza(i);
+            ).buildGroupHistoryReportingMessageStanza(l);
         }
         return null;
       }

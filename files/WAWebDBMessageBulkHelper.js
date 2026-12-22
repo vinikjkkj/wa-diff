@@ -41,21 +41,25 @@ __d(
     "WAWebWidFactory",
     "compactMap",
     "countWhere",
+    "err",
     "getErrorSafe",
     "gkx",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d, m, p, _, f, g, h, y, C, b;
-    async function v(e, t) {
-      var n = await o("WAWebMsgStoreExtensions").prepareNewMsgsForStore(e);
+    async function v(e, t, n) {
+      var a = await o("WAWebMsgStoreExtensions").prepareNewMsgsForStore(e);
       try {
-        await R(n, t);
+        await R(a, t, !1, n);
       } catch (e) {
-        var a = r("getErrorSafe")(e);
-        if (o("WAWebDBStoreEncryptedMsgs").isEligibleForFallback(n.length, a))
-          await R(n, t, !0);
-        else throw a;
+        var i = r("getErrorSafe")(e);
+        if (
+          n == null &&
+          o("WAWebDBStoreEncryptedMsgs").isEligibleForFallback(a.length, i)
+        )
+          await R(a, t, !0);
+        else throw i;
       }
     }
     async function S(t, n) {
@@ -188,7 +192,7 @@ __d(
           .sendLogs("could-not-log-missing-lids");
       }
     }
-    async function R(e, t, n) {
+    async function R(e, t, n, a) {
       (n === void 0 && (n = !1),
         o("WAWebCurrentUser").isEmployee() &&
           o("WALogger").LOG(
@@ -202,82 +206,112 @@ __d(
               return e == null || (t = e.id) == null ? void 0 : t.id;
             }),
           ));
-      var r = o("WAWebQuarantineDataStore").extractQuarantineDataFromMessages(
+      var i = o("WAWebQuarantineDataStore").extractQuarantineDataFromMessages(
         e,
       );
       S(e);
-      var a = await Promise.all([
-          E(e),
+      var l = await Promise.all([
+          a == null ? E(e) : null,
           o("WAWebDBEncryptMultipleMsgs").encryptMultipleDBMsgs(e, !1),
         ]),
-        i = a[0],
-        l = a[1],
-        s = i.capiCallingPermissionUpdates,
-        u = i.chatUpdates,
-        c = ["chat", "fts-indexing-queue", "message", "message-association"],
-        d = r.length > 0 ? [].concat(c, ["quarantine-data"]) : c;
+        s = l[0],
+        u = l[1];
+      if (a != null && u.length !== e.length)
+        throw r("err")("Could not prepare the complete scoped message batch");
+      var c = [],
+        d = ["chat", "fts-indexing-queue", "message", "message-association"],
+        m = i.length > 0 ? [].concat(d, ["quarantine-data"]) : d;
       o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(e) &&
-        d.push("experience-id");
-      var m = o("WAWebBulkMessageWriteTiming").beginBulkMessageWrite(),
-        p = !1;
+        m.push("experience-id");
+      var p = a == null ? m : Array.from(new Set([].concat(m, a.tables))),
+        g = o("WAWebBulkMessageWriteTiming").beginBulkMessageWrite(),
+        h = !1,
+        y;
       try {
-        (await o("WAWebModelStorageUtils")
+        ((y = await o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
-            d,
-            async function (e) {
-              var a = e[0],
-                i = e[1],
-                s = e[2],
-                c = e[3],
-                d = e[4];
-              (o("WALogger")
-                .LOG(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
-                      "persistNewMessagesInBulk: bulkCreateOrMerge",
-                    ])),
-                )
-                .tags("missing-lid"),
+            p,
+            async function (r) {
+              var l = r[0],
+                d = r[1],
+                m = r[2],
+                p = r[3],
+                _ = r[4],
+                g = function () {
+                  return o(
+                    "WAWebDBStoreEncryptedMsgs",
+                  ).storeEncryptedDBMessages(
+                    u,
+                    t,
+                    !1,
+                    n,
+                    null,
+                    void 0,
+                    void 0,
+                    a != null
+                      ? {
+                          tables: a.tables,
+                          prepareRows: a.prepareRows,
+                          afterCommit: c,
+                        }
+                      : void 0,
+                  );
+                };
+              s == null && (await g());
+              var h = s != null ? s : await E(e);
+              return (
+                o("WALogger")
+                  .LOG(
+                    f ||
+                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                        "persistNewMessagesInBulk: bulkCreateOrMerge",
+                      ])),
+                  )
+                  .tags("missing-lid"),
                 o("WAWebDBChatValidation").validateAccountLidInChatRows(
-                  u,
+                  h.chatUpdates,
                   "persistNewMessagesInBulk",
                 ),
-                await a.bulkCreateOrMerge(u),
-                await o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
-                  l,
-                  t,
-                  !1,
-                  n,
-                ),
+                await l.bulkCreateOrMerge(h.chatUpdates),
+                s != null && (await g()),
                 await o(
                   "WAWebQuarantineDataStore",
-                ).bulkCreateOrReplaceQuarantineData(r, d));
+                ).bulkCreateOrReplaceQuarantineData(i, _),
+                await (a == null ? void 0 : a.finishInLock()),
+                h
+              );
             },
             "persistNewMessagesInBulk",
-          ),
-          (p = !0));
+          )),
+          (h = !0));
       } finally {
-        o("WAWebBulkMessageWriteTiming").endBulkMessageWrite(m, p);
+        o("WAWebBulkMessageWriteTiming").endBulkMessageWrite(g, h);
       }
-      s.length > 0 &&
-        o("WAWebBackendApi").frontendFireAndForget(
-          "bulkUpdateChatCapiCallingPermissionType",
-          { updates: s },
-        );
-      var g = [];
-      for (var h of u) {
-        var y = h.chatViewMode,
-          C = h.id,
-          b = h.t;
-        if (y != null) {
-          var v = { id: o("WAWebWidFactory").createWid(C), chatViewMode: y };
-          (b != null && (v.t = b), g.push(v));
+      var C = y,
+        b = C.capiCallingPermissionUpdates,
+        v = C.chatUpdates;
+      (c.forEach(function (e) {
+        return e();
+      }),
+        b.length > 0 &&
+          o("WAWebBackendApi").frontendFireAndForget(
+            "bulkUpdateChatCapiCallingPermissionType",
+            { updates: b },
+          ));
+      var R = [];
+      for (var L of v) {
+        var k = L.chatViewMode,
+          I = L.id,
+          T = L.t;
+        if (k != null) {
+          var D = { id: o("WAWebWidFactory").createWid(I), chatViewMode: k };
+          (T != null && (D.t = T), R.push(D));
         }
       }
-      g.length > 0 &&
+      R.length > 0 &&
         o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {
-          updates: g,
+          updates: R,
         });
     }
     async function L(e) {
@@ -353,63 +387,58 @@ __d(
         i = new Map(),
         l = !1;
       e.forEach(function (e) {
-        var s = e.id,
-          u = s.remote.toString();
+        var r = e.id,
+          s = r.remote.toString();
         if (
-          s.remote.isRegularUser() &&
+          r.remote.isRegularUser() &&
           o(
             "WAWebBizBroadcastProHiddenChatClassifier",
           ).isBizBroadcastProHiddenChatsEnabled()
         ) {
           l = !0;
-          var c = i.get(u);
-          c == null ? i.set(u, [e]) : c.push(e);
+          var u = i.get(s);
+          u == null ? i.set(s, [e]) : u.push(e);
         }
-        var d = t.get(u) || {
+        var c = t.get(s) || {
             unread: 0,
             t: 0,
             unreadMentionsOfMe: [],
             broadcast: e.broadcast === !0,
           },
-          m = o("WAWebMsgGetters").getIsUnreadType(e),
-          p = m || I(e),
-          _ =
-            p ||
-            (r("justknobx")._("6733") &&
-              o("WAWebMsgDataUtils").isChatOrderingGroupEvent(e));
-        if (!o("WAWebMsgGetters").getIsStatus(e) && _) {
+          d = I(e);
+        if (!o("WAWebMsgGetters").getIsStatus(e) && d != null) {
           if (
-            (p && n.add(u),
+            (d === "message" && n.add(s),
             o("WAWebMsgGetters").countsTowardChatUnread(e) &&
-              ((d.unread += 1), o("WAWebMsgGetters").getIsImportantMessage(e)))
+              ((c.unread += 1), o("WAWebMsgGetters").getIsImportantMessage(e)))
           ) {
-            var f = { id: e.id.toString(), timestamp: e.t };
-            d.unreadMentionsOfMe
-              ? d.unreadMentionsOfMe.push(f)
-              : (d.unreadMentionsOfMe = [f]);
+            var m = { id: e.id.toString(), timestamp: e.t };
+            c.unreadMentionsOfMe
+              ? c.unreadMentionsOfMe.push(m)
+              : (c.unreadMentionsOfMe = [m]);
           }
           (e.t != null && e.t > 0 && a.add(e.id.toString()),
-            e.t != null && e.t > d.t && (d.t = Math.max(e.t, d.t)),
-            t.set(u, d));
+            e.t != null && e.t > c.t && (c.t = Math.max(e.t, c.t)),
+            t.set(s, c));
         }
-        var g = o("WAWebDBMessageUtils").isCoexCallingPermissionsRequestMessage(
+        var p = o("WAWebDBMessageUtils").isCoexCallingPermissionsRequestMessage(
             e,
           ),
-          h =
-            !g &&
+          _ =
+            !p &&
             o("WAWebDBMessageUtils").isCoexCallingPermissionsResponseMessage(e);
-        (g || h) &&
+        (p || _) &&
           o("WAWebVoipGatingUtils").isCoexCallingPermissionsEnabled() &&
-          (n.add(u),
-          g
-            ? (d.capiCallingPermissionType = o(
+          (n.add(s),
+          p
+            ? (c.capiCallingPermissionType = o(
                 "WAWebDBCAPIPermissions",
               ).CloudAPICallingPermissionType.PENDING)
-            : h &&
-              (d.capiCallingPermissionType = o(
+            : _ &&
+              (c.capiCallingPermissionType = o(
                 "WAWebDBMessageUtils",
               ).getSelectedCallingPermissions(e)),
-          t.set(u, d));
+          t.set(s, c));
       });
       var s = Array.from(t.keys()),
         u = Array.from(i.keys()).filter(function (e) {
@@ -570,6 +599,14 @@ __d(
           );
     }
     function I(e) {
+      return o("WAWebMsgGetters").getIsUnreadType(e) || T(e)
+        ? "message"
+        : r("justknobx")._("6733") &&
+            o("WAWebMsgDataUtils").isChatOrderingGroupEvent(e)
+          ? "event"
+          : null;
+    }
+    function T(e) {
       return (
         o("WAWebCommonMsgUtils").isFutureproofMsg(
           o("WAWebMsgGetters").getType(e),
@@ -585,7 +622,8 @@ __d(
     }
     ((l.persistNewMessagesInBulk = v),
       (l.logMissingGroupParticipantLids = S),
-      (l.persistNewNewsletterMessagesInBulk = L));
+      (l.persistNewNewsletterMessagesInBulk = L),
+      (l.getChatListMessageMovement = I));
   },
   98,
 );

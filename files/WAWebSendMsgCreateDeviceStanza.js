@@ -20,6 +20,7 @@ __d(
     "WAWebGroupAgentRetryFanout",
     "WAWebGroupAgentStanzaBotProduct",
     "WAWebGroupMsgSendUtils",
+    "WAWebGroupMuseSenderTimezone",
     "WAWebHandleMsgCommon",
     "WAWebICDCMetaApi",
     "WAWebLidMigrationUtils",
@@ -43,59 +44,63 @@ __d(
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
-      u = n("$InternalEnum").Mirrored(["Retry", "AppStateSync"]),
-      c = n("$InternalEnum")({ OnDemand: 1 });
-    async function d(e, t, n, r) {
-      var a = n.option,
-        i = n.recipient,
-        l = n.to,
-        c = t;
+      u = ["sessionOptions"],
+      c = n("$InternalEnum").Mirrored(["Retry", "AppStateSync"]),
+      d = n("$InternalEnum")({ OnDemand: 1 });
+    async function m(e, t, n, r) {
+      var a = n.sessionOptions,
+        i = babelHelpers.objectWithoutPropertiesLoose(n, u),
+        l = i.option,
+        d = i.recipient,
+        m = i.to,
+        p = t;
       return (
         await o("WAWebManageE2ESessionsJob").ensureE2ESessions({
           identityChanged: !1,
+          options: a,
           sessionScope: o("WAWebSessionScope").SessionScope.DEFAULT,
-          wids: [l],
+          wids: [m],
         }),
-        o("WAWebUserUtils").isMeAccount(l) && a.type !== u.AppStateSync
-          ? (i != null || s(0, 56363),
-            (c = o("WAWebDeviceSentMessageProtoUtils").wrapDeviceSentMessage(
+        o("WAWebUserUtils").isMeAccount(m) && l.type !== c.AppStateSync
+          ? (d != null || s(0, 56363),
+            (p = o("WAWebDeviceSentMessageProtoUtils").wrapDeviceSentMessage(
               t,
-              i,
+              d,
             )),
             await o("WAWebICDCMetaApi").populateICDCMeta(
-              o("WAWebWidFactory").asUserWidOrThrow(i),
-              c,
+              o("WAWebWidFactory").asUserWidOrThrow(d),
+              p,
             ))
           : await o("WAWebICDCMetaApi").populateICDCMeta(
-              o("WAWebWidFactory").asUserWidOrThrow(l),
-              c,
+              o("WAWebWidFactory").asUserWidOrThrow(m),
+              p,
             ),
-        p({
-          msgProtobuf: c,
+        _({
+          msgProtobuf: p,
           msgRecord: e,
           origin: r,
-          params: babelHelpers.extends({ type: "user" }, n),
+          params: babelHelpers.extends({ type: "user" }, i),
         })
       );
     }
-    async function m(e) {
+    async function p(e) {
       var t,
         n = e.msgProtobuf,
         a = e.msgRecord,
         i = e.params,
         l = i.option,
         s = i.participant,
-        c = i.sessionScope,
+        u = i.sessionScope,
         d = i.to;
       if (
         (i.expectedIdentityKey == null &&
           (await o("WAWebManageE2ESessionsJob").ensureE2ESessions({
             identityChanged: !1,
             sessionScope:
-              c != null ? c : o("WAWebSessionScope").SessionScope.DEFAULT,
+              u != null ? u : o("WAWebSessionScope").SessionScope.DEFAULT,
             wids: [s],
           })),
-        l.type === u.AppStateSync)
+        l.type === c.AppStateSync)
       )
         return Promise.reject(
           r("err")(
@@ -109,13 +114,13 @@ __d(
             "[messaging] createGroupDeviceMsgStanza: function called for non group WID",
           ),
         );
-      var _ = await o("WAWebGroupMsgSendUtils").getParticipantRecord(
+      var p = await o("WAWebGroupMsgSendUtils").getParticipantRecord(
           m.toString(),
         ),
-        f = await o("WAWebGroupMsgSendUtils").getGroupData(m.toString(), _, a),
+        f = await o("WAWebGroupMsgSendUtils").getGroupData(m.toString(), p, a),
         g = (t = f.groupAgentParticipants) != null ? t : [],
         h = g;
-      if (l.type === u.Retry && s.isBot()) {
+      if (l.type === c.Retry && s.isBot()) {
         var y = await o(
           "WAWebResolveGroupAgentParticipants",
         ).resolveGroupAgentFanoutForGroupSend(f);
@@ -135,7 +140,7 @@ __d(
           );
       }
       var C =
-          l.type === u.Retry
+          l.type === c.Retry
             ? o(
                 "WAWebGroupAgentRetryFanout",
               ).getRetryGroupAgentPolicyParticipants(a, h)
@@ -158,13 +163,16 @@ __d(
         ),
         R = o("WAWebUserUtils").isMeAccount(s)
           ? o("WAWebDeviceSentMessageProtoUtils").wrapDeviceSentMessage(S, d)
-          : S;
+          : await o("WAWebGroupMuseSenderTimezone").addGroupMuseSenderTimezone(
+              S,
+              [s],
+            );
       return (
         await o("WAWebICDCMetaApi").populateICDCMeta(
           o("WAWebWidFactory").asUserWidOrThrow(s),
           R,
         ),
-        p({
+        _({
           msgProtobuf: R,
           msgRecord: a,
           params: babelHelpers.extends(
@@ -179,16 +187,16 @@ __d(
         })
       );
     }
-    async function p(t) {
+    async function _(t) {
       var n,
         a,
         i,
         l,
-        c,
+        u,
         d,
         m,
         p,
-        f,
+        _,
         g,
         h,
         y = t.msgProtobuf,
@@ -227,11 +235,11 @@ __d(
               })) === !0,
         B =
           v.type === "group"
-            ? (c =
+            ? (u =
                 (d = v.groupAgentPolicyParticipants) != null
                   ? d
                   : v.groupData.groupAgentParticipants) != null
-              ? c
+              ? u
               : []
             : [],
         W =
@@ -279,12 +287,12 @@ __d(
             })
           : y,
         Q =
-          W && ((f = T) == null ? void 0 : f.isFbidBot()) === !0
+          W && ((_ = T) == null ? void 0 : _.isFbidBot()) === !0
             ? o("WAWebE2EProtoGenerator").updateFbidBotProtobuf(K)
             : K,
         X =
           v.type === "user" &&
-          E.type === u.Retry &&
+          E.type === c.Retry &&
           !F &&
           !o("WAWebUserUtils").isMeAccount(k),
         Y =
@@ -330,7 +338,7 @@ __d(
         var re = await o("WAWebAdvSignatureApi").getADVEncodedIdentity();
         ne = o("WAWap").wap("device-identity", null, re);
       }
-      (E.type !== u.Retry &&
+      (E.type !== c.Retry &&
         (await o("WAWebSendMsgCommonApi").updateIdentityRange(C, [D])),
         await o("WAWebSignalProtocolStore")
           .getSignalProtocolStore()
@@ -338,7 +346,7 @@ __d(
       var oe;
       E.pushPriority != null
         ? (oe = o("WAWap").CUSTOM_STRING(E.pushPriority))
-        : (oe = E.type === u.AppStateSync ? "high" : o("WAWap").DROP_ATTR);
+        : (oe = E.type === c.AppStateSync ? "high" : o("WAWap").DROP_ATTR);
       var ae = null;
       v.type === "group" &&
         (ae =
@@ -351,7 +359,7 @@ __d(
           includeAttributes: {
             appendHostedSenderIntent: M,
             hasPairwisePayload: v.type === "group",
-            isCategoryPeerMessage: E.type === u.AppStateSync,
+            isCategoryPeerMessage: E.type === c.AppStateSync,
             origin: b,
             sessionScope: v.type === "group" ? Y : void 0,
           },
@@ -384,7 +392,7 @@ __d(
       if (F) {
         var ue = k.isBot() ? k : T;
         ((ue != null && ue.isBot()) || s(0, 75934),
-          (se = await _(ue, se, L, v.type === "group")));
+          (se = await f(ue, se, L, v.type === "group")));
       }
       var ce =
           !o("WAWebUserUtils").isMeAccount(k) &&
@@ -395,7 +403,7 @@ __d(
                 C.data,
                 y,
                 P.toString(),
-                E.type === u.Retry ? "retry" : "send",
+                E.type === c.Retry ? "retry" : "send",
                 x,
               )
             : null,
@@ -453,7 +461,7 @@ __d(
                 )
               : o("WAWap").DROP_ATTR,
           edit: o("WAWebSendMsgCommonApi").editAttribute(y, S.subtype),
-          category: E.type === u.AppStateSync ? "peer" : o("WAWap").DROP_ATTR,
+          category: E.type === c.AppStateSync ? "peer" : o("WAWap").DROP_ATTR,
           push_priority: oe,
           privacy_sensitive:
             E.privacySensitive != null
@@ -470,7 +478,7 @@ __d(
         ce,
       );
     }
-    async function _(e, t, n, r) {
+    async function f(e, t, n, r) {
       var a = r
           ? await o(
               "WAWebGroupAgentStanzaBotProduct",
@@ -487,10 +495,10 @@ __d(
         ),
       );
     }
-    ((l.MsgType = u),
-      (l.PrivacySensitiveType = c),
-      (l.createUserDeviceMsgStanza = d),
-      (l.createGroupDeviceMsgStanza = m));
+    ((l.MsgType = c),
+      (l.PrivacySensitiveType = d),
+      (l.createUserDeviceMsgStanza = m),
+      (l.createGroupDeviceMsgStanza = p));
   },
   98,
 );

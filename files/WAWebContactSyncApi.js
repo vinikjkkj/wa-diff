@@ -8,6 +8,7 @@ __d(
     "WATimeUtils",
     "WAWebABProps",
     "WAWebAdvHandlerApi",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiContact",
     "WAWebApiContactUsernameFields",
     "WAWebApiDeviceList",
@@ -55,9 +56,15 @@ __d(
       b,
       v,
       S,
-      R = 500,
-      L = 20;
-    async function E(t) {
+      R = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "BusinessAccountType",
+        function () {
+          return n("cr:17537");
+        },
+      ),
+      L = 500,
+      E = 20;
+    async function k(t) {
       var n = t.contactIds,
         a = t.mode,
         i = t.shouldDelayBetweenChunks;
@@ -72,7 +79,7 @@ __d(
           .tags("contact-sync");
         return;
       }
-      var l = R,
+      var l = L,
         u = Math.ceil(n.length / l);
       o("WALogger")
         .LOG(
@@ -90,14 +97,14 @@ __d(
         .tags("contact-sync");
       for (var c = 0; c < n.length; c += l) {
         var d = n.slice(c, c + l);
-        (i && (await o("WAPromiseDelays").delayMs(L * 1e3)),
-          await k(
+        (i && (await o("WAPromiseDelays").delayMs(E * 1e3)),
+          await I(
             { contactIds: d, shouldSyncDevice: !0, mode: a },
             o("WAWebContactSyncLogger").SYNC_REQUEST_ORIGIN.PERIODIC_SYNC,
           ));
       }
     }
-    async function k(e, t) {
+    async function I(e, t) {
       var n = e.businessProfileVersion,
         a = e.contactIds,
         i = e.mode,
@@ -119,7 +126,7 @@ __d(
         o("WAWebAppTracker").AppTrackerType.ContactSync,
       );
       try {
-        var s = await M(a),
+        var s = await w(a),
           d = new (o("WAWebUsync").USyncQuery)()
             .withContext("background")
             .withMode(i)
@@ -163,7 +170,7 @@ __d(
             .map(function (e) {
               return e.id;
             }),
-          g = await N(s),
+          g = await M(s),
           h = o("WAWebContactSyncPrivacyHints").usyncPrivacyHintsEnabled()
             ? await o("WAWebContactSyncPrivacyHints").getUsyncPrivacyHints(
                 s.map(function (e) {
@@ -231,21 +238,21 @@ __d(
           E = [];
         for (var k of Object.keys(L)) E.push(L[k]);
         if (E.length > 0) {
-          var A = Math.min.apply(Math, E);
-          w(A);
+          var I = Math.min.apply(Math, E);
+          A(I);
         }
-        await D(y);
+        await x(y);
         var F = o("WAWebContactSyncLogger").createUpdateCounter();
         return (
           await Promise.all([
-            l ? P(y, f, F) : Promise.resolve(),
-            T(y, F),
+            l ? N(y, f, F) : Promise.resolve(),
+            D(y, F),
             o("WAWebHandleUsernameSync").handleUsernameSync(y),
-            I(y),
-            x(y, F),
+            T(y),
+            $(y, F),
           ]),
           o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(m, y, F),
-          await $(a),
+          await P(a),
           n == null || y.error.business == null
         );
       } finally {
@@ -254,7 +261,7 @@ __d(
         );
       }
     }
-    async function I(e) {
+    async function T(e) {
       var t = e.error.text_status;
       if (t) {
         o("WALogger").WARN(
@@ -291,7 +298,7 @@ __d(
         }),
       );
     }
-    async function T(e, t) {
+    async function D(e, t) {
       var n = e.error.disappearing_mode;
       if (n) {
         o("WALogger").WARN(
@@ -322,7 +329,7 @@ __d(
         }),
       );
     }
-    async function D(e) {
+    async function x(e) {
       var t = e.error.lid;
       t &&
         o("WALogger").WARN(
@@ -418,11 +425,12 @@ __d(
           learningSource: "usync",
         }));
     }
-    async function x(e, t) {
-      var r = e.list.filter(function (e) {
-        var t = e.business;
-        return !!t;
-      });
+    async function $(e, t) {
+      var n,
+        r = e.list.filter(function (e) {
+          var t = e.business;
+          return !!t;
+        });
       ((t.businessChange = r.length),
         await o("WAWebBizVerifiedNameAction").handleVerifiedNameSync(
           r.map(function (e) {
@@ -431,8 +439,8 @@ __d(
             return { id: n, verifiedName: t };
           }),
         ),
-        n("cr:17537") == null ||
-          n("cr:17537").observeAeaBusinessAccountTypes(
+        (n = R()) == null ||
+          n.observeAeaBusinessAccountTypes(
             r.map(function (e) {
               var t = e.business.aeaAccountType,
                 n = e.id;
@@ -440,7 +448,7 @@ __d(
             }),
           ));
     }
-    function $(e) {
+    function P(e) {
       var t = e.map(function (e) {
         var t = o("WAWebWidToJid").widToUserJid(e);
         return { id: t, isContactSyncCompleted: 1 };
@@ -462,7 +470,7 @@ __d(
         )
       );
     }
-    async function P(e, t, n) {
+    async function N(e, t, n) {
       var r = e.error.devices;
       r &&
         o("WALogger").WARN(
@@ -508,7 +516,7 @@ __d(
         o("WAWebAdvHandlerApi").handleADVDeviceSyncResult(a)
       );
     }
-    async function N(e) {
+    async function M(e) {
       if (
         o("WAWebABProps").getABPropConfigValue(
           "username_antiscraping_send_cached_un",
@@ -531,7 +539,7 @@ __d(
         t
       );
     }
-    async function M(e) {
+    async function w(e) {
       var t = await o("WAWebApiDeviceList").getDeviceIds(e),
         n = t.map(function (e) {
           return e == null
@@ -554,7 +562,7 @@ __d(
         });
       return a;
     }
-    function w(e) {
+    function A(e) {
       if (Number.isNaN(e) || e <= o("WATimeUtils").HOUR_SECONDS) {
         o("WALogger")
           .WARN(
@@ -583,10 +591,10 @@ __d(
           String(e),
         ));
     }
-    ((l.syncContactListInChunks = E),
-      (l.syncContactList = k),
-      (l.handleLidSync = D),
-      (l.markContactsSyncCompleted = $));
+    ((l.syncContactListInChunks = k),
+      (l.syncContactList = I),
+      (l.handleLidSync = x),
+      (l.markContactsSyncCompleted = P));
   },
   98,
 );

@@ -208,7 +208,13 @@ __d(
     function z(e) {
       return e >= q ? q : e >= W ? Math.trunc(e) : W;
     }
-    var j = Object.freeze({
+    var j = "/api/group-member",
+      K = "/api";
+    function Q(t, n) {
+      var r = H(t);
+      return r == null ? null : j + "/connectors/" + r + "/" + n;
+    }
+    var X = Object.freeze({
       ACTIVITY_PAGE: function (n, r) {
         return (
           "/api/activity?limit=" +
@@ -390,6 +396,26 @@ __d(
         return "/api/foa/accounts?app=" + encodeURIComponent(n);
       },
       FOA_AUTH_CALLBACK: "/api/foa_auth/callback",
+      GROUP_MEMBER_BROWSER_TASK_CARD: function (t, n) {
+        return l(j + "/browser-task/" + B(t), {
+          revision: n == null || _(n) ? null : n,
+        });
+      },
+      GROUP_MEMBER_CONNECTOR_ACCOUNTS: function (t) {
+        return Q(t, "accounts");
+      },
+      GROUP_MEMBER_CONNECTOR_ACCOUNTS_LINK: function (t) {
+        return Q(t, "accounts/link");
+      },
+      GROUP_MEMBER_CONNECTOR_CONNECT_INFO: function (t) {
+        return Q(t, "connect/info");
+      },
+      GROUP_MEMBER_CONNECTOR_DISCONNECT_LINK: function (t) {
+        return Q(t, "disconnect-link");
+      },
+      GROUP_MEMBER_CONNECTORS: function (t, n) {
+        return l(j + "/connectors", { surface: n, icon_cdn: t });
+      },
       IDEA_CARD: function (n) {
         return (
           "/api/idea-cards/" + encodeURIComponent(n) + "?iconPalette=color"
@@ -585,12 +611,22 @@ __d(
       },
       WORKSPACE_WRITE: "/fs/write",
     });
-    function K(e) {
+    function Y(e) {
       return e;
     }
+    function J(t) {
+      if (Z(t)) return t;
+      var n = t.startsWith(K + "/") ? t.slice(K.length) : t;
+      return "" + j + n;
+    }
+    function Z(e) {
+      return e.startsWith(j + "/");
+    }
     ((i.confineWorkspaceMediaPath = p),
-      (i.JarvisPaths = j),
-      (i.serializeJarvisPath = K));
+      (i.JarvisPaths = X),
+      (i.serializeJarvisPath = Y),
+      (i.toGroupMemberPath = J),
+      (i.isGroupMemberPath = Z));
   },
   66,
 );

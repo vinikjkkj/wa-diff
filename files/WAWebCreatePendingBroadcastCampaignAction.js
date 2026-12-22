@@ -3,6 +3,8 @@ __d(
   [
     "WALogger",
     "WAPromiseReduce",
+    "WAWebABProps",
+    "WAWebAudienceResolutionBridge",
     "WAWebBizBroadcastCampaignCollection",
     "WAWebBizBroadcastCampaignStorageUtils",
     "WAWebBizBroadcastSystemMessageManager",
@@ -15,10 +17,18 @@ __d(
     "WAWebPonyfillsCryptoRandomUUID",
     "WAWebSchemaBusinessBroadcastCampaign",
     "WAWebUserUtils",
+    "err",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m;
-    async function p(t) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m,
+      p,
+      _ = "Inbox List audience needs review";
+    async function f(t) {
       var n = t.adGroupId,
         a = t.broadcastJid,
         i = t.campaignName,
@@ -120,18 +130,53 @@ __d(
         m
       );
     }
-    async function _(e) {
-      o("WALogger").LOG(
-        s ||
-          (s = babelHelpers.taggedTemplateLiteralLoose([
-            "[broadcast:pending-campaign] start, audiences=",
-            "",
-          ])),
-        e.audiences.length,
-      );
-      var t = [],
-        n = 0,
-        r = await o("WAPromiseReduce").promiseReduce(
+    async function g(e) {
+      if (
+        (o("WALogger").LOG(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[broadcast:pending-campaign] start, audiences=",
+              "",
+            ])),
+          e.audiences.length,
+        ),
+        o("WAWebABProps").getABPropConfigValue(
+          "smbw_bb_audience_picker_inbox_lists_enabled",
+        ))
+      ) {
+        var t = await o("WAWebAudienceResolutionBridge")
+          .areCoreInboxListAudienceSnapshotsCurrent(
+            e.audiences.map(function (e) {
+              var t = e.broadcastJid,
+                n = e.recipientsCount,
+                r = e.recipientWids;
+              return {
+                broadcastJid: t,
+                recipientJids: r.map(function (e) {
+                  return e.toString();
+                }),
+                recipientsCount: n,
+              };
+            }),
+          )
+          .catch(function () {
+            throw (
+              o("WALogger")
+                .WARN(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "[broadcast:pending-campaign] inbox list snapshot check failed",
+                    ])),
+                )
+                .sendLogs("bb-inbox-list-snapshot-check-failed"),
+              r("err")("Failed to verify Inbox List audience")
+            );
+          });
+        if (!t) throw r("err")(_);
+      }
+      var n = [],
+        a = 0,
+        i = await o("WAPromiseReduce").promiseReduce(
           e.audiences,
           async function (t, n) {
             var r,
@@ -149,40 +194,40 @@ __d(
           },
           [],
         );
-      for (var a of r) {
-        var i = a.audience,
-          l = a.campaignResult,
-          _ = l == null ? void 0 : l.ad_group_id;
-        if (_ == null) {
-          (n++,
+      for (var l of i) {
+        var g = l.audience,
+          h = l.campaignResult,
+          y = h == null ? void 0 : h.ad_group_id;
+        if (y == null) {
+          (a++,
             o("WALogger").LOG(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "[broadcast:pending-campaign] no ad_group_id, skip ",
                   "",
                 ])),
-              i.broadcastJid,
+              g.broadcastJid,
             ));
           continue;
         }
-        t.push({
-          adGroupId: _,
-          broadcastJid: i.broadcastJid,
-          freeReservedMsgs: i.freeReservedMsgs,
+        n.push({
+          adGroupId: y,
+          broadcastJid: g.broadcastJid,
+          freeReservedMsgs: g.freeReservedMsgs,
           sendTimestamp: e.sendTimestamp,
         });
       }
-      if (t.length === 0)
+      if (n.length === 0)
         return (
           o("WALogger").LOG(
-            c ||
-              (c = babelHelpers.taggedTemplateLiteralLoose([
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:pending-campaign] no valid audiences",
               ])),
           ),
           {
             createdCampaignIds: [],
-            failedCampaignCount: n,
+            failedCampaignCount: a,
             pendingBroadcastResult: {
               message: "No valid ad_group_ids returned from campaign creation",
               type: o("WAWebPendingBusinessBroadcastAPI")
@@ -191,12 +236,12 @@ __d(
           }
         );
       try {
-        var f = await Promise.all(
-            t.map(function (t) {
+        var C = await Promise.all(
+            n.map(function (t) {
               return (
                 o("WALogger").LOG(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                  m ||
+                    (m = babelHelpers.taggedTemplateLiteralLoose([
                       "[broadcast:pending-campaign] merged campaign jid=",
                       " ag=",
                       "",
@@ -204,7 +249,7 @@ __d(
                   t.broadcastJid,
                   t.adGroupId,
                 ),
-                p({
+                f({
                   adGroupId: t.adGroupId,
                   broadcastJid: t.broadcastJid,
                   campaignName: e.campaignInput.campaign_name,
@@ -217,14 +262,14 @@ __d(
               );
             }),
           ),
-          g = new Set(
-            t.map(function (e) {
+          b = new Set(
+            n.map(function (e) {
               return e.broadcastJid;
             }),
           );
         return (
           await Promise.all(
-            Array.from(g, function (e) {
+            Array.from(b, function (e) {
               return o(
                 "WAWebBizBroadcastSystemMessageManager",
               ).updateBizBroadcastSystemMessage(e);
@@ -234,14 +279,14 @@ __d(
             o("WAWebBroadcastConsts").BIZ_BROADCAST_CAMPAIGN_UPDATED_EVENT,
           ),
           o("WALogger").LOG(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:pending-campaign] Completed successfully",
               ])),
           ),
           {
-            createdCampaignIds: f,
-            failedCampaignCount: n,
+            createdCampaignIds: C,
+            failedCampaignCount: a,
             pendingBroadcastResult: {
               type: o("WAWebPendingBusinessBroadcastAPI")
                 .CreatePendingBroadcastStatus.OK,
@@ -249,14 +294,14 @@ __d(
           }
         );
       } catch (e) {
-        var h = e instanceof Error ? e.message : String(e);
+        var v = e instanceof Error ? e.message : String(e);
         return (
-          (n = t.length),
+          (a = n.length),
           {
             createdCampaignIds: [],
-            failedCampaignCount: n,
+            failedCampaignCount: a,
             pendingBroadcastResult: {
-              message: h,
+              message: v,
               type: o("WAWebPendingBusinessBroadcastAPI")
                 .CreatePendingBroadcastStatus.FAILURE,
             },
@@ -264,7 +309,8 @@ __d(
         );
       }
     }
-    l.createPendingBroadcastCampaignAction = _;
+    ((l.CORE_INBOX_LIST_AUDIENCE_NEEDS_REVIEW = _),
+      (l.createPendingBroadcastCampaignAction = g));
   },
   98,
 );

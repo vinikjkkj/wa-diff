@@ -99,7 +99,10 @@ __d(
     }
     function g(e, t, n) {
       var r =
-        t === o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD ? null : n;
+        t === o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD ||
+        t === o("WAWebWamEnumTsSurface").TS_SURFACE.VIEW_REPLIES
+          ? null
+          : n;
       return r == null ? h(e) : y(r);
     }
     function h(e) {
@@ -145,11 +148,13 @@ __d(
               : e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY ||
                   e === o("WAWebDisplayType").DISPLAY_TYPE.GALLERY_LINKS
                 ? o("WAWebWamEnumTsSurface").TS_SURFACE.ALL_MEDIA
-                : e === o("WAWebDisplayType").DISPLAY_TYPE.KEPT_MSGS ||
-                    e === o("WAWebDisplayType").DISPLAY_TYPE.REPORTED_MSG ||
-                    e === o("WAWebDisplayType").DISPLAY_TYPE.SCHEDULED_MSGS
-                  ? o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
-                  : null;
+                : e === o("WAWebDisplayType").DISPLAY_TYPE.ALL_REPLIES
+                  ? o("WAWebWamEnumTsSurface").TS_SURFACE.VIEW_REPLIES
+                  : e === o("WAWebDisplayType").DISPLAY_TYPE.KEPT_MSGS ||
+                      e === o("WAWebDisplayType").DISPLAY_TYPE.REPORTED_MSG ||
+                      e === o("WAWebDisplayType").DISPLAY_TYPE.SCHEDULED_MSGS
+                    ? o("WAWebWamEnumTsSurface").TS_SURFACE.UNKNOWN
+                    : null;
     }
     function S(e) {
       return e === "formatParticipantNames" ||

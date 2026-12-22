@@ -1,8 +1,7 @@
 __d(
   "WAWebNewsletterQuizOptionShuffler",
   [
-    "WACryptoSha256BuilderV2",
-    "WAHex",
+    "WACryptoSha256HexSync",
     "WALogger",
     "WAWebNewsletterGatingUtils",
     "WAWebPollOptionAuthoredOrder",
@@ -10,14 +9,13 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = new TextEncoder();
-    function u(t, n) {
+    var e;
+    function s(t, n) {
       var r;
       if (
-        !c(n, t.length) ||
+        !u(n, t.length) ||
         !o("WAWebNewsletterGatingUtils").isQuizOptionReshuffleEnabled() ||
-        !d(t)
+        !c(t)
       )
         return t;
       var a =
@@ -34,20 +32,20 @@ __d(
             )
             .sendLogs("quiz-option-order-no-lid"),
           t)
-        : m(
+        : d(
             o("WAWebPollOptionAuthoredOrder").inAuthoredOrder(t),
             a,
             n.stanzaId,
           );
     }
-    function c(e, t) {
+    function u(e, t) {
       var n = e.isFromMe,
         r = e.isNewsletter,
         o = e.isQuiz,
         a = e.shuffleOptions;
       return o && r && !n && t >= 2 && a === !0;
     }
-    function d(e) {
+    function c(e) {
       var t = new Set();
       return e.every(function (n) {
         var r = n.authoredIndex;
@@ -56,10 +54,10 @@ __d(
           : (t.add(r), !0);
       });
     }
-    function m(e, t, n) {
+    function d(e, t, n) {
       var r = t + "|" + n + "|",
         o = e.map(function (e, t) {
-          return { index: t, key: p(r + String(t)) };
+          return { index: t, key: m(r + String(t)) };
         });
       return (
         o.sort(function (e, t) {
@@ -71,17 +69,13 @@ __d(
         })
       );
     }
-    function p(e) {
-      return o("WAHex").toLowerCaseHex(
-        new (o("WACryptoSha256BuilderV2").Sha256BuilderV2)()
-          .update(s.encode(e))
-          .finish(),
-      );
+    function m(e) {
+      return o("WACryptoSha256HexSync").sha256HexSync(e);
     }
-    ((l.applyViewerQuizOptionOrder = u),
-      (l.hasCompleteAuthoredIndices = d),
-      (l.viewerOptionOrder = m),
-      (l.orderingKey = p));
+    ((l.applyViewerQuizOptionOrder = s),
+      (l.hasCompleteAuthoredIndices = c),
+      (l.viewerOptionOrder = d),
+      (l.orderingKey = m));
   },
   98,
 );

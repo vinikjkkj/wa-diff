@@ -14,6 +14,7 @@ __d(
     "WAWebLidMigrationUtils",
     "WAWebMsgKey",
     "WAWebMsgRcatUtils",
+    "WAWebOfflineResumeSendBarrier",
     "WAWebProtobufsE2E.pb",
     "WAWebRemoveQuotedAttachmentMediaFields",
     "WAWebResolveGroupAgentParticipants",
@@ -57,47 +58,57 @@ __d(
         o("WAWebSendMsgQueueMap").sendMsgQueueMap.enqueue(
           v.toString(),
           async function () {
-            var e, t, n, S, R, L, E;
-            (o("WALogger")
-              .LOG(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "encryptAndSendGroupMsg: sending ",
-                    "",
-                  ])),
-                C,
-              )
-              .tags("messaging"),
+            var e,
+              t,
+              n,
+              S,
+              R,
+              L,
+              E,
+              k = o(
+                "WAWebOfflineResumeSendBarrier",
+              ).getOfflineResumeSendBarrier();
+            (k != null && (await k),
+              o("WALogger")
+                .LOG(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "encryptAndSendGroupMsg: sending ",
+                      "",
+                    ])),
+                  C,
+                )
+                .tags("messaging"),
               (e = r.sendPerfReporter) == null || e.postWaitingToEncryptStage(),
               (t = r.sendPerfReporter) == null || t.startReadyToSendStage());
-            var k = h(a),
-              I = b(a),
-              T = y(a),
-              D = await o("WAWebGroupMsgSendUtils").getParticipantRecord(
+            var I = h(a),
+              T = b(a),
+              D = y(a),
+              x = await o("WAWebGroupMsgSendUtils").getParticipantRecord(
                 v.toString(),
               ),
-              x = await o("WAWebGroupMsgSendUtils").getGroupData(
+              $ = await o("WAWebGroupMsgSendUtils").getGroupData(
                 v.toString(),
-                D,
+                x,
                 i,
               );
-            ((n = r.sendReporter) == null || n.setGroupData(x),
-              (S = r.sendPerfReporter) == null || S.setGroupData(x));
-            var $ =
+            ((n = r.sendReporter) == null || n.setGroupData($),
+              (S = r.sendPerfReporter) == null || S.setGroupData($));
+            var P =
                 (R =
-                  D == null
+                  x == null
                     ? void 0
-                    : D.participants.map(function (e) {
+                    : x.participants.map(function (e) {
                         return o("WAWebWidFactory").createUserWidOrThrow(e);
                       })) != null
                   ? R
                   : [],
-              P = await o("WAWebMsgRcatUtils").genContentBindingForMsg(m, $),
-              N = !!x.isLidAddressingMode,
-              M;
-            if (x.isCag === !0) {
-              var w,
-                A = !!x.amIAdmin;
+              N = await o("WAWebMsgRcatUtils").genContentBindingForMsg(m, P),
+              M = !!$.isLidAddressingMode,
+              w;
+            if ($.isCag === !0) {
+              var A,
+                F = !!$.amIAdmin;
               o("WALogger")
                 .LOG(
                   u ||
@@ -105,48 +116,48 @@ __d(
                       "encryptAndSendGroupMsg: CAG ",
                       " ",
                     ])),
-                  A ? "admin" : "non-admin",
+                  F ? "admin" : "non-admin",
                 )
                 .tags("messaging");
-              var F =
+              var O =
                 a == null ||
-                (w = a.messageHistoryBundle) == null ||
-                (w = w.messageHistoryMetadata) == null
+                (A = a.messageHistoryBundle) == null ||
+                (A = A.messageHistoryMetadata) == null
                   ? void 0
-                  : w.historyReceivers;
-              if (F != null && F.length > 0) {
-                var O = await o(
+                  : A.historyReceivers;
+              if (O != null && O.length > 0) {
+                var B = await o(
                     "WAWebApiParticipantStore",
-                  ).getGroupSenderKeyListFromParticipantRecord(v, D),
-                  B = function (t) {
+                  ).getGroupSenderKeyListFromParticipantRecord(v, x),
+                  W = function (t) {
                     return t.map(
-                      o("WAWebLidMigrationUtils").toAddressingModeFactory(N),
+                      o("WAWebLidMigrationUtils").toAddressingModeFactory(M),
                     );
                   },
-                  W = await o(
+                  q = await o(
                     "WAWebGroupHistorySendGroupMsgJobUtils",
                   ).getGroupSendListForGroupHistoryBundle(
-                    F.map(o("WAWebWidFactory").createWid),
-                    O,
-                    { normalizeAddressingModeFn: B, isLidAddressingMode: N },
+                    O.map(o("WAWebWidFactory").createWid),
+                    B,
+                    { normalizeAddressingModeFn: W, isLidAddressingMode: M },
                   );
-                M = o("WAWebSendGroupMsgJob").filterIncorrectlyAddressedDevices(
-                  W,
-                  x,
+                w = o("WAWebSendGroupMsgJob").filterIncorrectlyAddressedDevices(
+                  q,
+                  $,
                 );
               } else
-                M = await o("WAWebSendGroupMsgJob").getCagMessageSendList({
-                  editedMsgKey: I,
+                w = await o("WAWebSendGroupMsgJob").getCagMessageSendList({
+                  editedMsgKey: T,
                   groupId: v,
-                  isAdmin: A,
-                  isLidAddressingMode: N,
-                  keptMessageKey: T,
+                  isAdmin: F,
+                  isLidAddressingMode: M,
+                  keptMessageKey: D,
                   msgRecord: i,
-                  participantRecord: D,
-                  revokeMsgKey: k,
+                  participantRecord: x,
+                  revokeMsgKey: I,
                 });
             } else {
-              var q;
+              var U;
               o("WALogger")
                 .LOG(
                   c ||
@@ -155,116 +166,116 @@ __d(
                       " group size: ",
                       "",
                     ])),
-                  o("WAWebGroupMsgSendUtils").formatGroupTypeForLog(x),
-                  D == null ? void 0 : D.participants.length,
+                  o("WAWebGroupMsgSendUtils").formatGroupTypeForLog($),
+                  x == null ? void 0 : x.participants.length,
                 )
                 .tags("messaging");
-              var U = await o("WAWebSendGroupMsgJob").getMessageSendList(
+              var V = await o("WAWebSendGroupMsgJob").getMessageSendList(
                 v,
-                D,
-                k,
-                I,
-                N,
-                a == null ||
-                  (q = a.messageHistoryBundle) == null ||
-                  (q = q.messageHistoryMetadata) == null
-                  ? void 0
-                  : q.historyReceivers,
-              );
-              M = o("WAWebSendGroupMsgJob").filterIncorrectlyAddressedDevices(
-                U,
                 x,
+                I,
+                T,
+                M,
+                a == null ||
+                  (U = a.messageHistoryBundle) == null ||
+                  (U = U.messageHistoryMetadata) == null
+                  ? void 0
+                  : U.historyReceivers,
+              );
+              w = o("WAWebSendGroupMsgJob").filterIncorrectlyAddressedDevices(
+                V,
+                $,
               );
             }
-            var V = k != null ? g($, m.botGroupParticipants, x) : [],
-              H = await p({
-                groupData: x,
+            var H = I != null ? g(P, m.botGroupParticipants, $) : [],
+              G = await p({
+                groupData: $,
                 isDirectSend:
-                  M.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.DIRECT,
-                isRevoke: k != null,
+                  w.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.DIRECT,
+                isRevoke: I != null,
                 msgProtobuf: a,
               }),
-              G = await _({
-                groupData: x,
-                historyAgentTargets: H,
-                isRevoke: k != null,
+              z = await _({
+                groupData: $,
+                historyAgentTargets: G,
+                isRevoke: I != null,
                 isSenderKeySend:
-                  M.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.SKMSG,
-                revokeAgentTargets: V,
+                  w.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.SKMSG,
+                revokeAgentTargets: H,
               }),
-              z =
+              j =
                 m.isGroupStatus === !0
                   ? o("WAWebStatusSessionGatingUtils").getStatusSessionScope()
                   : void 0,
-              j =
-                (x == null ? void 0 : x.isCapiGroup) === !0
+              K =
+                ($ == null ? void 0 : $.isCapiGroup) === !0
                   ? o("WAWebE2EProtoGenerator").updateGroupMsgProtoWithCapiFlag(
                       a,
                     )
                   : a,
-              K = o("WAWebGenerateBotGroupMetadata").addGroupAgentBotMetadata(
+              Q = o("WAWebGenerateBotGroupMetadata").addGroupAgentBotMetadata(
                 o(
                   "WAWebRemoveQuotedAttachmentMediaFields",
-                ).isGroupWithAgentParticipant(x)
+                ).isGroupWithAgentParticipant($)
                   ? o(
                       "WAWebRemoveQuotedAttachmentMediaFields",
-                    ).removeQuotedAttachmentMediaFields(j)
-                  : j,
-                (L = x.groupAgentParticipants) != null ? L : [],
+                    ).removeQuotedAttachmentMediaFields(K)
+                  : K,
+                (L = $.groupAgentParticipants) != null ? L : [],
               );
             if (
               (await o(
                 "WAWebGroupAgentRetryFanout",
               ).maybePersistOriginalBotGroupParticipants({
-                groupAgentFanout: G,
-                groupMsgProtobuf: K,
-                isOpenBotGroup: x.isOpenBotGroup === !0,
-                isRevoke: k != null,
+                groupAgentFanout: z,
+                groupMsgProtobuf: Q,
+                isOpenBotGroup: $.isOpenBotGroup === !0,
+                isRevoke: I != null,
                 msgRecord: i,
               }),
-              M.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.DIRECT)
+              w.type === o("WAWebSendGroupMsgJob").GROUP_MSG_TYPE.DIRECT)
             ) {
-              var Q,
-                X,
-                Y = await f({
-                  historyAgentTargets: H,
-                  isRevoke: k != null,
+              var X,
+                Y,
+                J = await f({
+                  historyAgentTargets: G,
+                  isRevoke: I != null,
                   msg: m,
-                  msgProtobuf: K,
-                  revokeAgentTargets: V,
+                  msgProtobuf: Q,
+                  revokeAgentTargets: H,
                 }),
-                J = Y[0],
-                Z = Y[1],
-                ee = H.length > 0 ? [] : M.deviceList;
+                Z = J[0],
+                ee = J[1],
+                te = G.length > 0 ? [] : w.deviceList;
               return (
-                (Q = r.sendReporter) == null || Q.setDeviceCount(ee.length),
-                (X = r.sendPerfReporter) == null || X.setIsDirectedMessage(!0),
+                (X = r.sendReporter) == null || X.setDeviceCount(te.length),
+                (Y = r.sendPerfReporter) == null || Y.setIsDirectedMessage(!0),
                 o("WAWebSendGroupDirectJob").encryptAndSendGroupDirectMsg({
-                  ackParticipant: H[0],
-                  additionalBotBody: J,
-                  additionalBotShouldHaveIdentity: Z,
+                  ackParticipant: G[0],
+                  additionalBotBody: Z,
+                  additionalBotShouldHaveIdentity: ee,
                   canResendToAgent: function () {
                     return o(
                       "WAWebGroupHistoryAgentBundleFilter",
-                    ).isAgentHistoryBundle(H);
+                    ).isAgentHistoryBundle(G);
                   },
-                  deviceList: ee,
-                  groupData: x,
+                  deviceList: te,
+                  groupData: $,
                   metricReporter: r,
-                  msgProtobuf: K,
+                  msgProtobuf: Q,
                   msgRecord: i,
                   scheduledMsgMetadata: l,
-                  sessionScope: z,
+                  sessionScope: j,
                 })
               );
             }
-            var te = M,
-              ne = te.senderKeyList;
+            var ne = w,
+              re = ne.senderKeyList;
             (E = r.sendReporter) == null ||
-              E.setDeviceCount(ne.skList.length + ne.skDistribList.length);
-            var re = await d.load(),
-              oe = re.encryptAndSendSenderKeyMsg;
-            return oe(i, K, ne, x, r, P, l, G, z);
+              E.setDeviceCount(re.skList.length + re.skDistribList.length);
+            var oe = await d.load(),
+              ae = oe.encryptAndSendSenderKeyMsg;
+            return ae(i, Q, re, $, r, N, l, z, j);
           },
         )
       );

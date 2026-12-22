@@ -109,18 +109,16 @@ __d(
       var a,
         i,
         l,
-        s,
-        u,
-        c = o(
+        s = o(
           "WAWebCustomerManagerImportedProfileFields",
         ).readImportedCustomerProfileFields(e),
-        d = [
+        u = [
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_ADDRESS,
-            imported: (a = c.address) == null ? void 0 : a.trim(),
+            imported: s.address,
             stored: _(
-              (i = t == null ? void 0 : t.address) != null
-                ? i
+              (a = t == null ? void 0 : t.address) != null
+                ? a
                 : n == null
                   ? void 0
                   : n.address,
@@ -128,26 +126,26 @@ __d(
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_EMAIL,
-            imported: c.email,
-            stored: t == null || (l = t.email) == null ? void 0 : l.trim(),
+            imported: s.email,
+            stored: t == null || (i = t.email) == null ? void 0 : i.trim(),
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LEAD_STAGE,
-            imported: c.leadStage,
+            imported: s.leadStage,
             stored: r,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils")
               .FBT_ACQUISITION_SOURCE,
-            imported: c.acquisitionSource,
+            imported: s.acquisitionSource,
             stored: t == null ? void 0 : t.acquisitionSource,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_BIRTHDAY,
-            imported: g(c.birthday),
+            imported: g(s.birthday),
             stored: g(
-              (s = t == null ? void 0 : t.birthday) != null
-                ? s
+              (l = t == null ? void 0 : t.birthday) != null
+                ? l
                 : n == null
                   ? void 0
                   : n.birthday,
@@ -155,11 +153,11 @@ __d(
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LAST_ORDER,
-            imported: (u = c.lastOrderDescription) == null ? void 0 : u.trim(),
+            imported: s.lastOrderDescription,
             stored: _(t == null ? void 0 : t.lastOrderDescription),
           },
         ];
-      return d
+      return u
         .filter(function (e) {
           var t = e.imported,
             n = e.stored;

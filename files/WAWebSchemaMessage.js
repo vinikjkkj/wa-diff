@@ -399,9 +399,11 @@ __d(
             a("pollUpdateMessageMetadata"),
             a("instantPlayedSelf"),
             a("pendingReadReceiptOrigin"),
+            a("pollOriginalOptionHashes"),
           ])
           .version(n.messageAddForwardReachScoreColumn(), [
             a("forwardReachScore"),
+            a("rcodSnapshotRequestId"),
           ])
           .view(function (e) {
             return e;

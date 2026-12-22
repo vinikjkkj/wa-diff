@@ -24,6 +24,7 @@ __d(
     "WAWebMsgFanoutTypes",
     "WAWebMsgKey",
     "WAWebNoop",
+    "WAWebOfflineResumeSendBarrier",
     "WAWebPostPrekeysDepletionMetric",
     "WAWebProtobufsE2E.pb",
     "WAWebReportingTokenUtils",
@@ -114,12 +115,14 @@ __d(
         n = e.metricsReporter,
         a = e.msgProtobuf,
         i = e.sendMsgRecord,
-        l = i.data.id,
-        s = o("WAWebWidFactory").createWid(o("WAJids").STATUS_JID),
-        h = o("WAWebUserUtils").getMeDeviceLidOrThrow(),
-        y = X(a),
-        C = o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(a);
-      C === "reaction" &&
+        l = o("WAWebOfflineResumeSendBarrier").getOfflineResumeSendBarrier();
+      l != null && (await l);
+      var s = i.data.id,
+        h = o("WAWebWidFactory").createWid(o("WAJids").STATUS_JID),
+        y = o("WAWebUserUtils").getMeDeviceLidOrThrow(),
+        C = X(a),
+        b = o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(a);
+      b === "reaction" &&
         o("WALogger")
           .ERROR(
             u ||
@@ -127,19 +130,19 @@ __d(
                 "encryptAndSendStatusMsg: unexpected reaction type for status message ",
                 "",
               ])),
-            l.id,
+            s.id,
           )
           .sendLogs("status-unexpected-reaction-type");
-      var b,
-        v,
-        S = null,
-        R = babelHelpers.extends(
+      var v,
+        S,
+        R = null,
+        L = babelHelpers.extends(
           {},
           t != null ? t : await o("WAWebUserPrefsStatus").getStatusList(),
         ),
-        L = r("compactMap")(R.list, o("WAWebLidMigrationUtils").toUserLid);
+        I = r("compactMap")(L.list, o("WAWebLidMigrationUtils").toUserLid);
       if (
-        ((R.list = L.map(function (e) {
+        ((L.list = I.map(function (e) {
           return e;
         })),
         o("WALogger").LOG(
@@ -149,41 +152,41 @@ __d(
               ", revoke: ",
               "",
             ])),
-          l.id,
-          y,
+          s.id,
+          C,
         ),
-        y == null && R.list.length === 0)
+        C == null && L.list.length === 0)
       ) {
-        x(R.setting, R.list);
+        x(L.setting, L.list);
         return;
       }
-      var I = o("WAWebStatusSessionGatingUtils").getStatusSessionScope();
-      if (y) {
-        var T;
-        (T = n.sendPerfReporter) == null || T.setIsRevokeMessage(!0);
-        var M = await E(y);
-        if (Y(M, R.list))
+      var T = o("WAWebStatusSessionGatingUtils").getStatusSessionScope();
+      if (C) {
+        var M;
+        (M = n.sendPerfReporter) == null || M.setIsRevokeMessage(!0);
+        var O = await E(C);
+        if (Y(O, L.list))
           return P({
-            authorId: h,
+            authorId: y,
             metricsReporter: n,
             msgProtobuf: a,
-            revokeSenderList: M,
+            revokeSenderList: O,
             sendMsgRecord: i,
-            sessionScope: I,
+            sessionScope: T,
           });
-        ((b = M), (v = !1));
-      } else ((b = R.list), (v = !0), (S = R.setting));
-      var O = o("WAWebABProps").getABPropConfigValue(
+        ((v = O), (S = !1));
+      } else ((v = L.list), (S = !0), (R = L.setting));
+      var B = o("WAWebABProps").getABPropConfigValue(
           "web_status_sender_key_rotation_enabled",
         ),
-        B = r("WAWebNoop"),
-        W = async function () {
+        W = r("WAWebNoop"),
+        q = async function () {
           var e, t;
-          if (O && y != null && (await $(b))) return null;
-          var u = O && y == null ? await D(b, S) : b;
-          k(u, "senderList");
-          var c = await o("WAWebDBDeviceListFanout").getFanOutList({
-            wids: [].concat(u, [h]),
+          if (B && C != null && (await $(v))) return null;
+          var l = B && C == null ? await D(v, R) : v;
+          k(l, "senderList");
+          var u = await o("WAWebDBDeviceListFanout").getFanOutList({
+            wids: [].concat(l, [y]),
             shouldMergeAltDevices: !0,
           });
           (o("WALogger").LOG(
@@ -192,28 +195,28 @@ __d(
                 "encryptAndSendStatusMsg: all device list size ",
                 "",
               ])),
-            c.length,
+            u.length,
           ),
-            k(c, "deviceList after fanout"));
-          var g = o("WAWebUserPrefsStatus").getStatusSenderKeyForgetSeq(),
-            C = await o("WAWebUserPrefsStatus").getStatusSkDistribList(c, {
-              isFullAudience: v,
+            k(u, "deviceList after fanout"));
+          var c = o("WAWebUserPrefsStatus").getStatusSenderKeyForgetSeq(),
+            g = await o("WAWebUserPrefsStatus").getStatusSkDistribList(u, {
+              isFullAudience: S,
             }),
-            R = C.participantList,
-            L = C.rotateKey,
-            E = C.skDistribList;
+            b = g.participantList,
+            L = g.rotateKey,
+            E = g.skDistribList;
           if (
-            (O &&
+            (B &&
               L &&
-              (await o("WAWebSignalSessionApi").deleteOwnSenderKey(s, h),
+              (await o("WAWebSignalSessionApi").deleteOwnSenderKey(h, y),
               await o("WAWebUserPrefsStatus").consumeStatusSenderKeyRotation()),
-            O &&
-              (B = o("WAWebUserPrefsStatus").trackStatusSenderKeyDistribution(
+            B &&
+              (W = o("WAWebUserPrefsStatus").trackStatusSenderKeyDistribution(
                 E,
               )),
             E.length > 0)
           ) {
-            var T, x, P, M;
+            var I, x, P, M;
             (o("WALogger").LOG(
               m ||
                 (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -222,21 +225,21 @@ __d(
                 ])),
               E.length,
             ),
-              (T = n.sendReporter) == null ||
-                T.setMessageDistributionType(
+              (I = n.sendReporter) == null ||
+                I.setMessageDistributionType(
                   o("WAWebWamEnumMessageDistributionEnumType")
                     .MESSAGE_DISTRIBUTION_ENUM_TYPE
                     .SENDER_KEY_DISTRIBUTION_MESSAGE,
                 ),
-              (x = n.sendReporter) == null || x.setSessionScope(I),
+              (x = n.sendReporter) == null || x.setSessionScope(T),
               (P = n.sendReporter) == null || P.setDeviceCount(E.length),
               (M = n.sendPerfReporter) == null ||
                 M.setSenderKeyDistributionCount(E.length));
           }
           if (
             (await o("WAWebApiMessageInfoStore").createOrMergeReceiptRecords(
-              c.map(function (e) {
-                return { msgKey: l, receiverId: e };
+              u.map(function (e) {
+                return { msgKey: s, receiverId: e };
               }),
             ),
             o("WALogger").LOG(
@@ -248,15 +251,15 @@ __d(
             E.length > 0)
           )
             try {
-              var w, W;
+              var w, O;
               (w = n.sendPerfReporter) == null || w.startPrekeysFetchStage();
               var q = await o("WAWebManageE2ESessionsJob").ensureE2ESessions({
                 identityChanged: !1,
-                sessionScope: I,
+                sessionScope: T,
                 wids: E,
               });
-              ((W = n.sendPerfReporter) == null ||
-                W.setFetchedPrekeyCount(
+              ((O = n.sendPerfReporter) == null ||
+                O.setFetchedPrekeyCount(
                   q == null ? void 0 : q.missedPrekeyCount,
                 ),
                 o(
@@ -266,7 +269,7 @@ __d(
                   prekeysFetchReason: o("WAWebWamEnumPrekeysFetchContext")
                     .PREKEYS_FETCH_CONTEXT.SEND_MESSAGE,
                   messageType: o("WAWebWamEnumMessageType").MESSAGE_TYPE.STATUS,
-                  deviceSizeBucket: r("WAWebWamNumberToSizeBucket")(c.length),
+                  deviceSizeBucket: r("WAWebWamNumberToSizeBucket")(u.length),
                 }));
             } catch (e) {
               o("WALogger")
@@ -286,24 +289,24 @@ __d(
             (t = n.sendPerfReporter) == null || t.startClientEncryptStage());
           var U = o("WAWebStatusGatingUtils").isStatusPublishViaSmaxEnabled()
               ? await F({
-                  authorId: h,
+                  authorId: y,
                   msgProtobuf: a,
-                  participantList: R,
+                  participantList: b,
                   sendMsgRecord: i,
-                  sessionScope: I,
+                  sessionScope: T,
                   skDistribList: E,
-                  statusSetting: S,
-                  to: s,
+                  statusSetting: R,
+                  to: h,
                 })
               : await A({
-                  authorId: h,
+                  authorId: y,
                   msgProtobuf: a,
-                  participantList: R,
+                  participantList: b,
                   sendMsgRecord: i,
-                  sessionScope: I,
+                  sessionScope: T,
                   skDistribList: E,
-                  statusSetting: S,
-                  to: s,
+                  statusSetting: R,
+                  to: h,
                 }),
             V = U.keyedDevices,
             H = U.send;
@@ -314,62 +317,62 @@ __d(
                   "encryptAndSendStatusMsg: encrypt message body done",
                 ])),
             ),
-            N({ keyedDevices: V, participantList: R, skDistribList: E }),
-            await o("WAWebSendMsgCommonApi").updateIdentityRange(i, c),
+            N({ keyedDevices: V, participantList: b, skDistribList: E }),
+            await o("WAWebSendMsgCommonApi").updateIdentityRange(i, u),
             await o("WAWebSignalProtocolStore")
               .getSignalProtocolStore()
               .flushBufferToDiskIfNotMemOnlyMode(),
             {
               epoch: o("WAWebUserPrefsStatus").getStatusSenderKeyEpoch(),
-              forgetSeq: g,
+              forgetSeq: c,
               keyedDevices: V,
               send: H,
             }
           );
         };
       try {
-        var q,
-          U,
+        var U,
           V,
-          H = O
+          H,
+          G = B
             ? await o("WAWebSendMsgQueueMap").sendMsgQueueMap.enqueue(
-                s.toString(),
-                W,
+                h.toString(),
+                q,
               )
-            : await W();
-        if (H == null)
+            : await q();
+        if (G == null)
           return P({
-            authorId: h,
+            authorId: y,
             metricsReporter: n,
             msgProtobuf: a,
-            revokeSenderList: b,
+            revokeSenderList: v,
             sendMsgRecord: i,
-            sessionScope: I,
+            sessionScope: T,
           });
-        var G = H.epoch,
-          z = H.forgetSeq,
-          j = H.keyedDevices,
-          K = H.send;
-        ((q = n.sendPerfReporter) == null || q.postClientEncryptStage(),
-          (U = n.sendPerfReporter) == null || U.startWrittenWireStage(),
+        var z = G.epoch,
+          j = G.forgetSeq,
+          K = G.keyedDevices,
+          Q = G.send;
+        ((U = n.sendPerfReporter) == null || U.postClientEncryptStage(),
+          (V = n.sendPerfReporter) == null || V.startWrittenWireStage(),
           o("WALogger").LOG(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
                 "encryptAndSendStatusMsg: start sending ",
                 "",
               ])),
-            l.id,
+            s.id,
           ));
-        var Q = await K();
-        (y != null && w(Q),
-          (V = n.sendPerfReporter) == null || V.postWrittenWireStage(),
-          await o("WAWebUserPrefsStatus").markStatusHasSenderKey(j, {
-            epoch: G,
-            forgetSeq: z,
-            keepPendingRotation: O,
+        var J = await Q();
+        (C != null && w(J),
+          (H = n.sendPerfReporter) == null || H.postWrittenWireStage(),
+          await o("WAWebUserPrefsStatus").markStatusHasSenderKey(K, {
+            epoch: z,
+            forgetSeq: j,
+            keepPendingRotation: B,
           }));
       } finally {
-        B();
+        W();
       }
     }
     async function T() {
@@ -862,8 +865,10 @@ __d(
         i = e.msgProtobuf,
         l = e.sendMsgRecord,
         s = e.sessionScope,
-        u = l.data.id,
-        c = o("WAWebWidFactory").createWid(o("WAJids").STATUS_JID);
+        u = o("WAWebOfflineResumeSendBarrier").getOfflineResumeSendBarrier();
+      u != null && (await u);
+      var c = l.data.id,
+        d = o("WAWebWidFactory").createWid(o("WAJids").STATUS_JID);
       o("WALogger").LOG(
         v ||
           (v = babelHelpers.taggedTemplateLiteralLoose([
@@ -871,14 +876,14 @@ __d(
             " to ",
             " device",
           ])),
-        u.id,
+        c.id,
         r.length,
       );
-      var d = l.data.to,
-        m = o("WAWebStatusGatingUtils").isStatusPublishViaSmaxEnabled(),
-        p = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza({
-          chatId: d,
-          collectDeviceEncs: m,
+      var m = l.data.to,
+        p = o("WAWebStatusGatingUtils").isStatusPublishViaSmaxEnabled(),
+        _ = await o("WAWebSendMsgCreateFanoutStanza").createFanoutMsgStanza({
+          chatId: m,
+          collectDeviceEncs: p,
           deviceList: r,
           metricReporter: a,
           msgProtobuf: i,
@@ -888,16 +893,16 @@ __d(
             sessionScope: s,
           },
         }),
-        _ = p.deviceEncs,
-        f = p.stanza,
-        g = m
+        f = _.deviceEncs,
+        g = _.stanza,
+        h = p
           ? await Z({
-              deviceEncs: _,
+              deviceEncs: f,
               msgProtobuf: i,
               sendMsgRecord: l,
               sessionScope: s,
             })
-          : ee({ sendMsgRecord: l, sessionScope: s, stanza: f, to: c });
+          : ee({ sendMsgRecord: l, sessionScope: s, stanza: g, to: d });
       (await o("WAWebSignalProtocolStore")
         .getSignalProtocolStore()
         .flushBufferToDiskIfNotMemOnlyMode(),
@@ -908,11 +913,11 @@ __d(
               "encryptAndSendStatusDirectMsg: start sending ",
               "",
             ])),
-          u.id,
+          c.id,
         ));
-      var h = await g();
-      if (h != null && X(i) != null) throw new M(String(h));
-      return ((n = a.sendPerfReporter) == null || n.postWrittenWireStage(), h);
+      var y = await h();
+      if (y != null && X(i) != null) throw new M(String(y));
+      return ((n = a.sendPerfReporter) == null || n.postWrittenWireStage(), y);
     }
     async function Z(e) {
       var t = e.deviceEncs,

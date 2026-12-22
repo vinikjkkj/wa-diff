@@ -55,7 +55,7 @@ __d(
           (n.$AttachMediaCollection$p_4 = function (e, t) {
             (t === "focus" || t === !1) && n.trigger("active-change");
           }),
-          (n.$AttachMediaCollection$p_10 = function (e) {
+          (n.$AttachMediaCollection$p_11 = function (e) {
             var t = n.$AttachMediaCollection$p_2;
             t == null ||
               e.quality !== t.quality ||
@@ -185,44 +185,80 @@ __d(
             ? this.selection.getVal()
             : (this.selection.setPrev(), this.selection.getVal());
         }),
-        (n.processAttachmentsForChat = async function (t, n, r, a, i) {
+        (n.processAttachmentsForChat = async function (t, n, r, a, i, l) {
           var e = o(
               "WAWebResolveSupportedMediaTypes",
             ).resolveSupportedMediaTypesForChat(r),
-            l = this.getPreviewableMedias().length,
-            s =
+            s = this.getPreviewableMedias().length,
+            u =
               a != null
                 ? a
                 : o(
                     "WAWebResolveSupportedMediaTypes",
-                  ).resolveMaxNumberSelectableMedia(t.length + l, r.id),
-            u = null;
+                  ).resolveMaxNumberSelectableMedia(t.length + s, r.id),
+            c = null;
           o("WAWebBotUtils").isHatchBot(r.id)
-            ? (u = o("WAWebHatchGating").getHatchDocumentUploadSizeLimitBytes())
+            ? (c = o("WAWebHatchGating").getHatchDocumentUploadSizeLimitBytes())
             : o("WAWebBotUtils").isMetaAiBot(r.id) &&
-              (u = o("WAWebBotGating").getMetaAiDocumentUploadSizeLimitBytes());
-          var c = o("WAWebBotUtils").isMetaAiBot(r.id)
+              (c = o("WAWebBotGating").getMetaAiDocumentUploadSizeLimitBytes());
+          var d = o("WAWebBotUtils").isMetaAiBot(r.id)
               ? o("WAWebBotGating").getMetaAiVideoUploadSizeLimitBytes()
               : null,
-            d = await this.$AttachMediaCollection$p_6(t, n, e, s, i, u, c);
+            m = this.$AttachMediaCollection$p_6(
+              t.length,
+              l == null ? void 0 : l.shouldPreferHdOnFirstPreparation,
+            ),
+            p = await this.$AttachMediaCollection$p_7(
+              t,
+              n,
+              e,
+              {
+                maxNumberSelectableMedia: u,
+                docUploadLimit: c,
+                videoUploadLimit: d,
+                shouldPreferHdOnFirstPreparation: m,
+              },
+              i,
+            );
           o("WAWebMediaInputEvents").emitMediaInputEvent({
             type: "attachments_processed",
             chat: r,
-            mediaTypes: d.map(f),
+            mediaTypes: p.map(f),
             origin: n,
-            tooLargeTypes: g(d),
+            tooLargeTypes: g(p),
           });
         }),
-        (n.processAttachments = async function (t, n, r, o, a, i, l) {
-          await this.$AttachMediaCollection$p_6(t, n, r, o, a, i, l);
+        (n.$AttachMediaCollection$p_6 = function (t, n) {
+          return t === 1 &&
+            this.getModelsArray().length === 0 &&
+            this.$AttachMediaCollection$p_1 == null
+            ? n
+            : void 0;
         }),
-        (n.$AttachMediaCollection$p_6 = async function (t, n, a, i, l, s, u) {
+        (n.processAttachments = async function (t, n, r, o, a, i, l) {
+          await this.$AttachMediaCollection$p_7(
+            t,
+            n,
+            r,
+            {
+              maxNumberSelectableMedia: o,
+              docUploadLimit: i,
+              videoUploadLimit: l,
+            },
+            a,
+          );
+        }),
+        (n.$AttachMediaCollection$p_7 = async function (t, n, a, i, l) {
           var e = this,
-            d = this.getPreviewableMedias().length,
-            m = t.length + d > i ? Math.max(i - d, 0) : t.length,
-            p = t.length - m;
-          m === 0 ? p && this.trigger("max_upload_limit", p) : this.ignore(p);
-          var _ = t.slice(0, m).map(function (t) {
+            s = i.docUploadLimit,
+            u = i.maxNumberSelectableMedia,
+            d = i.shouldPreferHdOnFirstPreparation,
+            m = i.videoUploadLimit,
+            p = this.getPreviewableMedias().length,
+            _ = t.length + p > u ? Math.max(u - p, 0) : t.length,
+            f = t.length - _;
+          _ === 0 ? f && this.trigger("max_upload_limit", f) : this.ignore(f);
+          var g = t.slice(0, _).map(function (t) {
             var i = e.$AttachMediaCollection$p_5(t, a, n);
             (s != null &&
               (i = i.then(function (e) {
@@ -237,15 +273,15 @@ __d(
                   );
                 return e;
               })),
-              u != null &&
+              m != null &&
                 (i = i.then(function (e) {
                   if (
                     e.type === o("WAWebFileUtils").FILETYPE.VIDEO &&
-                    e.file.size > u
+                    e.file.size > m
                   )
                     throw new (r("WAWebMediaFileTooLargeError"))(
                       "video",
-                      u,
+                      m,
                       e.file.size,
                     );
                   return e;
@@ -255,63 +291,64 @@ __d(
               file: i,
               fileOrigin: n,
               supportedTypes: a,
+              shouldPreferHdOnFirstPreparation: d,
             });
             if ((c(l, t, i), !(t instanceof Promise))) {
-              var d,
-                m,
+              var u,
                 p,
                 _,
-                f =
-                  (d = t.filename) != null
-                    ? d
-                    : (m = t.file) == null
-                      ? void 0
-                      : m.name,
+                f,
                 g =
-                  (p = t.mimetype) != null
-                    ? p
-                    : (_ = t.file) == null
+                  (u = t.filename) != null
+                    ? u
+                    : (p = t.file) == null
                       ? void 0
-                      : _.type;
-              (f != null || g != null) && l.set({ filename: f, mimetype: g });
+                      : p.name,
+                h =
+                  (_ = t.mimetype) != null
+                    ? _
+                    : (f = t.file) == null
+                      ? void 0
+                      : f.type;
+              (g != null || h != null) && l.set({ filename: g, mimetype: h });
             }
             return l;
           });
-          this.add(_);
-          var f = this.$AttachMediaCollection$p_1;
-          f != null &&
-            _.forEach(function (t) {
-              return e.$AttachMediaCollection$p_7(t, f);
+          this.add(g);
+          var h = this.$AttachMediaCollection$p_1;
+          h != null &&
+            g.forEach(function (t) {
+              return e.$AttachMediaCollection$p_8(t, h);
             });
-          var g = this.getActive();
+          var y = this.getActive();
           return (
             this.unsetActive(),
-            _.forEach(function (t) {
+            g.forEach(function (t) {
               e.listenTo(
                 t,
                 o("WAWebAttachMediaGetters").PREVIEWABLE_ROOT_EVENTS,
                 function () {
-                  e.$AttachMediaCollection$p_8(_, g);
+                  e.$AttachMediaCollection$p_9(g, y);
                 },
               );
             }),
             Promise.all(t).then(function () {
-              e.$AttachMediaCollection$p_8(_, g);
+              e.$AttachMediaCollection$p_9(g, y);
             }),
             await Promise.all(
-              _.map(function (e) {
+              g.map(function (e) {
                 return e.processPromise;
               }),
             ),
             l && l(),
-            _.forEach(function (t) {
-              return e.$AttachMediaCollection$p_9(t, n);
+            g.forEach(function (t) {
+              return e.$AttachMediaCollection$p_10(t, n);
             }),
-            this.$AttachMediaCollection$p_8(_, g),
-            _
+            this.$AttachMediaCollection$p_9(g, y),
+            g
           );
         }),
-        (n.$AttachMediaCollection$p_8 = function (t, n) {
+        (n.$AttachMediaCollection$p_9 = function (t, n) {
           if (
             !this.getActive() &&
             !this.getModelsArray().some(function (e) {
@@ -331,7 +368,7 @@ __d(
               e && this.setActive(e));
           }
         }),
-        (n.$AttachMediaCollection$p_9 = function (t, n) {
+        (n.$AttachMediaCollection$p_10 = function (t, n) {
           if (n != null) {
             var e = t.isGif ? "gif" : t.type;
             this.mediaPickerStatsLogger.logAdd(t.id, e, n);
@@ -562,7 +599,7 @@ __d(
           var e = this;
           (this.$AttachMediaCollection$p_3 ||
             ((this.$AttachMediaCollection$p_3 = !0),
-            this.on("quality-switch-failed", this.$AttachMediaCollection$p_10)),
+            this.on("quality-switch-failed", this.$AttachMediaCollection$p_11)),
             (this.$AttachMediaCollection$p_2 = {
               quality: t,
               qualityForAll: this.$AttachMediaCollection$p_1,
@@ -573,17 +610,17 @@ __d(
               (this.$AttachMediaCollection$p_2.qualities.set(n, n.quality),
               n.updateQuality(t)),
             this.getModelsArray().forEach(function (n) {
-              return e.$AttachMediaCollection$p_7(n, t);
+              return e.$AttachMediaCollection$p_8(n, t);
             }));
         }),
         (n.isStillToApplyQualityToAll = function (t, n) {
           return t.hdEligible && t.quality !== n && d(t);
         }),
-        (n.$AttachMediaCollection$p_7 = function (t, n) {
+        (n.$AttachMediaCollection$p_8 = function (t, n) {
           var e,
             r = this;
           if (((t.hasSetFromPrefs = !0), t.hdEligible)) {
-            this.$AttachMediaCollection$p_11(t, n);
+            this.$AttachMediaCollection$p_12(t, n);
             return;
           }
           (e = t.processPromise) == null ||
@@ -592,10 +629,10 @@ __d(
               e != null &&
                 r.get(t.id) === t &&
                 t.hdEligible &&
-                r.$AttachMediaCollection$p_11(t, e);
+                r.$AttachMediaCollection$p_12(t, e);
             });
         }),
-        (n.$AttachMediaCollection$p_11 = function (t, n) {
+        (n.$AttachMediaCollection$p_12 = function (t, n) {
           if (!(t.quality === n || !d(t))) {
             var e = this.$AttachMediaCollection$p_2;
             (e != null && !e.qualities.has(t) && e.qualities.set(t, t.quality),

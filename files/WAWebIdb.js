@@ -23,10 +23,11 @@ __d(
     var e,
       u,
       c,
-      d = "Key already exists in the object store";
+      d = 0,
+      m = "Key already exists in the object store";
     ((r("WAWeb-dexie").Promise.PSD.onunhandled = function () {}),
       (r("WAWeb-dexie").Promise.PSD.txRelaxedDurabilityEnabled = !0));
-    var m = (function () {
+    var p = (function () {
         function t(e, t, n, r, o, a, i) {
           ((this.errorHandlers = new Map()),
             (this.updateListener = null),
@@ -259,7 +260,7 @@ __d(
                   (t = e.failures) != null &&
                   (t = t[0]) != null &&
                   (t = t.toString()) != null &&
-                  t.includes(d)
+                  t.includes(m)
                 )
                   return Promise.resolve();
                 throw (
@@ -1245,7 +1246,7 @@ __d(
           t
         );
       })(),
-      p = (function () {
+      _ = (function () {
         function e(e, t) {
           ((this.tableNames = new Map()),
             (this.tableColumns = new Map()),
@@ -1297,15 +1298,49 @@ __d(
               },
             );
           }),
-          (t.transact = function (t, n, r) {
+          (t.transact = function (t, n, r, a) {
             return (
               r === void 0 && (r = "rw"),
-              o("WAWebDexieCastTypes").dexieCastToPromise(
-                this.db.transaction(r, t, async function () {
-                  var e = await n();
-                  return e;
-                }),
-              )
+              a != null
+                ? this.$1(t, n, r, a)
+                : o("WAWebDexieCastTypes").dexieCastToPromise(
+                    this.db.transaction(r, t, async function () {
+                      var e = await n();
+                      return e;
+                    }),
+                  )
+            );
+          }),
+          (t.$1 = async function (t, n, a, i) {
+            var e = this;
+            return (
+              i.throwIfAborted(),
+              r("WAWeb-dexie").currentTransaction == null || s(0, 201083),
+              new Promise(function (l, s) {
+                var u,
+                  c = e.db.transaction(a, t, async function (o) {
+                    var a;
+                    u = f(r("nullthrows")(o.idbtrans), i, function (e, t) {
+                      s(!t && a != null ? a.error : e);
+                    });
+                    try {
+                      return (
+                        i.throwIfAborted(),
+                        await e.db.table(t[0]).get(d),
+                        i.throwIfAborted(),
+                        await n()
+                      );
+                    } catch (e) {
+                      throw ((a = { error: e }), e);
+                    }
+                  });
+                o("WAWebDexieCastTypes")
+                  .dexieCastToPromise(c)
+                  .finally(function () {
+                    return u;
+                  })
+                  .then(l, s);
+              })
             );
           }),
           (t.close = function () {
@@ -1319,7 +1354,7 @@ __d(
               : function (e) {
                   return e;
                 };
-            return new m(
+            return new p(
               this.db.table(this.tableNames.get(t)),
               this.db,
               n,
@@ -1348,7 +1383,38 @@ __d(
           e
         );
       })();
-    l.default = p;
+    function f(e, t, n) {
+      return new Promise(function (o) {
+        var a = !1;
+        function i() {
+          try {
+            (e.abort(), (a = !0));
+          } catch (e) {
+            if (r("getErrorSafe")(e).name !== "InvalidStateError") throw e;
+          }
+        }
+        function l() {
+          (t.removeEventListener("abort", i),
+            e.removeEventListener("complete", l),
+            e.removeEventListener("abort", s),
+            o());
+        }
+        function s() {
+          var o,
+            i = a
+              ? t.reason
+              : (o = e.error) != null
+                ? o
+                : new (r("WAWeb-dexie").AbortError)();
+          (n(i, a), l());
+        }
+        (e.addEventListener("complete", l),
+          e.addEventListener("abort", s),
+          t.addEventListener("abort", i),
+          t.aborted && i());
+      });
+    }
+    l.default = _;
   },
   98,
 );

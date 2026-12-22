@@ -1,1 +1,12 @@
-__d("WAWebMoveResizeContext",["react"],function(t,n,r,o,a,i,l){var e,s=e||(e=o("react")),u=e.createContext,c={isResizing:!1,isMoving:!1},d=u(c);l.MoveResizeContext=d},98);
+__d(
+  "WAWebMoveResizeContext",
+  ["react"],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s = (e || (e = o("react"))).createContext,
+      u = { isResizing: !1, isMoving: !1 },
+      c = s(u);
+    l.MoveResizeContext = c;
+  },
+  98,
+);

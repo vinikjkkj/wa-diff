@@ -4,6 +4,7 @@ __d(
     "WADeprecatedSendIq",
     "WADeprecatedWapParser",
     "WAWap",
+    "WAWebAeaModuleLoadObserver",
     "WAWebApiContact",
     "WAWebBackendErrors",
     "WAWebCommonParsersParseBusinessProfile",
@@ -15,9 +16,15 @@ __d(
     "cr:35113",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = new (r("WADeprecatedWapParser"))(
-      "businessProfileResponse",
-      function (e) {
+    var e = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "BusinessAccountType",
+        function () {
+          return n("cr:17537");
+        },
+      ),
+      s = new (r("WADeprecatedWapParser"))("businessProfileResponse", function (
+        e,
+      ) {
         (e.assertTag("iq"), e.assertFromServer());
         var t = e.child("business_profile"),
           n = [];
@@ -37,25 +44,24 @@ __d(
           }),
           n
         );
-      },
-    );
-    async function s(t, r) {
-      var a,
-        i = u(t),
-        l = i.requestedEntries,
-        s = i.wireUsers,
-        c = (a = o("WAWap")).wap(
+      });
+    async function u(t, n) {
+      var r,
+        a = c(t),
+        i = a.requestedEntries,
+        l = a.wireUsers,
+        u = (r = o("WAWap")).wap(
           "iq",
           {
-            to: a.S_WHATSAPP_NET,
+            to: r.S_WHATSAPP_NET,
             xmlns: "w:biz",
-            id: a.generateId(),
+            id: r.generateId(),
             type: "get",
           },
-          a.wap(
+          r.wap(
             "business_profile",
-            { v: a.INT(r) },
-            s.map(function (e) {
+            { v: r.INT(n) },
+            l.map(function (e) {
               return o("WAWap").wap("profile", {
                 jid: o("WAWebCommsWapMd").USER_JID(e.wid),
                 tag:
@@ -64,20 +70,17 @@ __d(
             }),
           ),
         ),
-        d = await o("WADeprecatedSendIq").deprecatedSendIq(c, e);
+        d = await o("WADeprecatedSendIq").deprecatedSendIq(u, s);
       if (d.success) {
-        var m = l == null ? d.result : p(d.result, l);
-        return (
-          n("cr:17537") == null ||
-            n("cr:17537").observeAeaBusinessAccountTypes(m),
-          m
-        );
+        var m,
+          p = i == null ? d.result : _(d.result, i);
+        return ((m = e()) == null || m.observeAeaBusinessAccountTypes(p), p);
       } else
         throw new (o("WAWebBackendErrors").ServerStatusCodeError)(d.errorCode);
     }
-    function u(e) {
+    function c(e) {
       var t = e.map(function (e) {
-        return { user: e, wireWid: c(e.wid) };
+        return { user: e, wireWid: d(e.wid) };
       });
       if (
         t.every(function (e) {
@@ -89,11 +92,11 @@ __d(
         return { wireUsers: e, requestedEntries: null };
       var n = t.some(function (e) {
           var t = e.wireWid;
-          return d(t);
+          return m(t);
         }),
         r = t.some(function (e) {
           var t = e.wireWid;
-          return m(t);
+          return p(t);
         });
       if (n && r) return { wireUsers: e, requestedEntries: null };
       var o = new Map(),
@@ -103,14 +106,14 @@ __d(
           s = i.wireWid,
           u = s.toString();
         a.push({ wid: l.wid, wireKey: u });
-        var p = o.get(u);
-        p != null
-          ? p.tag !== l.tag && (p.tag = void 0)
+        var c = o.get(u);
+        c != null
+          ? c.tag !== l.tag && (c.tag = void 0)
           : o.set(u, { wid: s, tag: l.tag });
       }
       return { wireUsers: Array.from(o.values()), requestedEntries: a };
     }
-    function c(e) {
+    function d(e) {
       if (e.isHosted()) return e;
       if (!e.isRegularUserPn())
         return (
@@ -132,13 +135,13 @@ __d(
             n("cr:35113").incr("web.biz_profile.peer_pn_fallback.unmapped"),
           e);
     }
-    function d(e) {
+    function m(e) {
       return (e.isRegularUserPn() || e.isPnBot()) && !e.isHostedLid();
     }
-    function m(e) {
+    function p(e) {
       return e.isLid() || e.isHostedLid();
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = new Map();
       for (var r of e) n.set(r.wid.toString(), r);
       var o = new Set(),
@@ -158,7 +161,7 @@ __d(
       for (var c of e) o.has(c.wid.toString()) || a.push(c);
       return a;
     }
-    l.default = s;
+    l.default = u;
   },
   98,
 );

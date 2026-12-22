@@ -44,6 +44,7 @@ __d(
     "WAWebNewsletterSendMsgAction",
     "WAWebPaymentRequestForwardFields",
     "WAWebPaymentRequestForwardPolicy",
+    "WAWebRichResponseForwardMediaFields",
     "WAWebRichResponseForwardText",
     "WAWebSendMsgChatAction",
     "WAWebSendTextMsgChatAction",
@@ -75,7 +76,8 @@ __d(
         m = t.msg,
         p = t.multicast,
         _ = p === void 0 ? !1 : p,
-        h = t.pairedMediaType;
+        h = t.pairedMediaType,
+        b = t.richResponseMediaCache;
       if (
         (o("WAWebPaymentRequestForwardPolicy").assertCanForwardPaymentRequest(
           m,
@@ -84,7 +86,7 @@ __d(
         o("WAWebIsAccountBoundAiRichResponse").isAccountBoundAiRichResponse(m))
       )
         throw r("err")("An account-bound AI card is never forwarded");
-      var b = f({
+      var v = f({
         appendedText: n,
         chat: i,
         forwardReachScore: l,
@@ -94,21 +96,27 @@ __d(
         pairedMediaType: h,
         associationOptions: a,
       });
-      if (b != null) return b;
-      var v = await y({
+      if (v != null) return v;
+      var S = await y({
         appendedText: n,
         chat: i,
         forwardReachScore: l,
         msg: m,
         multicast: _,
       });
-      if (v != null) return v;
-      var S = await g({ chat: i, hatchJarvisSession: u, msg: m, multicast: _ }),
-        R = S.fields,
-        E = S.jarvisSendRecord;
-      if (E != null) return E;
-      if (k(m, R)) {
-        if (L(m))
+      if (S != null) return S;
+      var R = await g({
+          chat: i,
+          hatchJarvisSession: u,
+          msg: m,
+          multicast: _,
+          richResponseMediaCache: b,
+        }),
+        L = R.fields,
+        k = R.jarvisSendRecord;
+      if (k != null) return k;
+      if (I(m, L)) {
+        if (E(m))
           throw r("err")(
             "Muse group media forward failed with no text fallback",
           );
@@ -128,29 +136,29 @@ __d(
         o("WAWebBotUtils").isMetaAiBot(i.id) &&
         (n != null &&
           n !== "" &&
-          (R.body = o("WAWebMetaAiForwardedText").composeMetaAiForwardedText(
-            R.body,
+          (L.body = o("WAWebMetaAiForwardedText").composeMetaAiForwardedText(
+            L.body,
             n,
           )),
         o("WAWebBotGating").isAiChatThreadsEnabled())
       ) {
-        var I;
+        var T;
         return o("WAWebBotFrontendUtils").runMetaAiThreadsFlow(i, {
           type: "MetaAiForward",
-          query: (I = R.body) != null ? I : "",
+          query: (T = L.body) != null ? T : "",
         });
       }
-      var T = await o("WAWebMsgDataUtils").genOutgoingMsgData(i, m.type),
-        D = T.type,
-        x = babelHelpers.objectWithoutPropertiesLoose(T, e),
-        $ = babelHelpers.extends(
+      var D = await o("WAWebMsgDataUtils").genOutgoingMsgData(i, m.type),
+        x = D.type,
+        $ = babelHelpers.objectWithoutPropertiesLoose(D, e),
+        P = babelHelpers.extends(
           {},
-          R,
-          x,
+          L,
+          $,
           {
             id: o(
               "WAWebPaymentRequestForwardFields",
-            ).getPaymentRequestForwardKey(m, i.id, x.id),
+            ).getPaymentRequestForwardKey(m, i.id, $.id),
             participant: void 0,
             star: !1,
             isForwarded: o("WAWebMsgGetters").getShouldDisplayAsForwarded(m),
@@ -178,24 +186,24 @@ __d(
           ).maybeStripNewsletterForwardMetadata({
             isQuestionOrQuestionReply:
               m.isQuestion || m.questionReplyQuotedMessage != null,
-            forwardable: $,
+            forwardable: P,
             destination: i.id,
             source: m.id.remote,
             isOriginalMsgForwarded: m.isForwarded,
           }),
         );
-      var P = await C($);
+      var N = await C(P);
       o("WAWebPaymentRequestForwardPolicy").assertCanForwardPaymentRequest(
         m,
         i,
       );
-      var N = o("WAWebSendMsgChatAction").addAndSendMsgToChat(i, P),
-        M = N[0],
-        w = N[1],
-        A = await Promise.all([M, w]),
-        F = A[0],
-        O = A[1];
-      return babelHelpers.extends({}, O, { msg: F });
+      var M = o("WAWebSendMsgChatAction").addAndSendMsgToChat(i, N),
+        w = M[0],
+        A = M[1],
+        F = await Promise.all([w, A]),
+        O = F[0],
+        B = F[1];
+      return babelHelpers.extends({}, B, { msg: O });
     }
     function f(e) {
       var t = o(
@@ -212,33 +220,40 @@ __d(
         n = e.hatchJarvisSession,
         r = e.msg,
         a = e.multicast,
-        i = o(
+        i = e.richResponseMediaCache,
+        l = o(
           "WAWebPaymentRequestForwardFields",
         ).getPaymentRequestForwardFields(r);
-      if (i != null)
+      if (l != null)
         return {
-          fields: babelHelpers.extends({}, i, D(t)),
+          fields: babelHelpers.extends({}, l, x(t)),
           jarvisSendRecord: null,
         };
-      var l = T(r, t),
-        s = o("WAWebHatchJarvisPayload").hasHatchJarvisPayload(
-          r.unifiedResponse,
-        )
-          ? await o(
-              "WAWebHatchJarvisForwardSend",
-            ).applyHatchJarvisForwardFields(
-              r,
-              t,
-              l,
-              n != null
-                ? n
-                : o(
-                    "WAWebHatchJarvisForwardSend",
-                  ).createHatchJarvisForwardSendSession(),
-              a,
-            )
-          : null;
-      return (s == null && (await h(r, l)), { fields: l, jarvisSendRecord: s });
+      var s = D(r, t);
+      await o(
+        "WAWebRichResponseForwardMediaFields",
+      ).maybeApplyRichResponseForwardMedia({
+        chat: t,
+        fields: s,
+        msg: r,
+        cache: i,
+      });
+      var u = o("WAWebHatchJarvisPayload").hasHatchJarvisPayload(
+        r.unifiedResponse,
+      )
+        ? await o("WAWebHatchJarvisForwardSend").applyHatchJarvisForwardFields(
+            r,
+            t,
+            s,
+            n != null
+              ? n
+              : o(
+                  "WAWebHatchJarvisForwardSend",
+                ).createHatchJarvisForwardSendSession(),
+            a,
+          )
+        : null;
+      return (u == null && (await h(r, s)), { fields: s, jarvisSendRecord: u });
     }
     async function h(e, t) {
       if (o("WAWebMuseResponseCopyText").isMuseResponse(e.unifiedResponse))
@@ -364,52 +379,54 @@ __d(
         u = e.msgs,
         c = e.multicast,
         p = c === void 0 ? !1 : c,
-        f = n.contact;
-      if (o("WAWebContactGetters").getIsUser(f) && f.isContactBlocked)
+        f = e.richResponseMediaCache,
+        g = n.contact;
+      if (o("WAWebContactGetters").getIsUser(g) && g.isContactBlocked)
         throw new (r("WAWebContactBlockedErrorAction"))(
           "Forwarded to contact is blocked",
-          f,
+          g,
         );
-      var g = [];
-      for (var h of u) {
-        var y = s || o("WAWebMsgGetters").getHasOriginatedFromNewsletter(h);
+      var h = [];
+      for (var y of u) {
+        var C = s || o("WAWebMsgGetters").getHasOriginatedFromNewsletter(y);
         try {
-          var C = o(
+          var b = o(
               "WAWebForwardAssociatedChildren",
             ).getForwardableAssociatedChildren(
               o("WAWebForwardAssociatedChildren").getForwardDestination(n),
-              h,
+              y,
             ),
-            b = C.droppedPairedTypes,
-            v = C.forwardable,
-            R =
+            v = b.droppedPairedTypes,
+            R = b.forwardable,
+            L =
               o(
                 "WAWebForwardAssociatedChildren",
               ).areForwardPairLabelsEnabled() &&
-              o("WAWebForwardAssociatedChildren").carriesForwardableShadow(v)
-                ? h.pairedMediaType
+              o("WAWebForwardAssociatedChildren").carriesForwardableShadow(R)
+                ? y.pairedMediaType
                 : void 0,
-            L = await _({
+            E = await _({
               chat: n,
-              forwardReachScore: a == null ? void 0 : a.get(h.id.toString()),
+              forwardReachScore: a == null ? void 0 : a.get(y.id.toString()),
               hatchJarvisSession: i,
-              msg: h,
+              msg: y,
               multicast: p,
-              includeCaption: y,
+              includeCaption: C,
               appendedText: t,
-              pairedMediaType: R,
+              pairedMediaType: L,
+              richResponseMediaCache: f,
             });
           (o(
             "WAWebIncrementNewsletterForwardCounterAction",
-          ).incrementNewsletterForwardCounter(h, n),
+          ).incrementNewsletterForwardCounter(y, n),
             o("WAWebForwardAssociatedChildren")
               .forwardAssociatedChildren({
                 chat: n,
-                children: v,
-                droppedPairedTypes: b,
+                children: R,
+                droppedPairedTypes: v,
                 multicast: p,
-                includeCaption: y,
-                forwardedParent: L == null ? void 0 : L.msg,
+                includeCaption: C,
+                forwardedParent: E == null ? void 0 : E.msg,
                 sendChild: function (t) {
                   return _(
                     babelHelpers.extends({}, t, {
@@ -436,26 +453,32 @@ __d(
                 "[chat forward message] error during forwarding message",
               ])),
           ),
-            S(h, e) && g.push(h));
+            S(y, e) && h.push(y));
         }
       }
-      return g;
+      return h;
     }
     function S(e, t) {
-      return (
-        R(e) || o("WAWebHatchJarvisForwardSend").isHatchJarvisForwardFailure(t)
-      );
+      return L(e) || R(t);
     }
     function R(e) {
       return (
+        o("WAWebHatchJarvisForwardSend").isHatchJarvisForwardFailure(e) ||
+        o(
+          "WAWebRichResponseForwardMediaFields",
+        ).isRichResponseForwardMediaFailure(e)
+      );
+    }
+    function L(e) {
+      return (
         p(e) ||
         o("WAWebMessageAssociationConfig").isForwardContainerMsgType(e.type) ||
-        L(e) ||
+        E(e) ||
         o("WAWebPaymentRequestForwardPolicy").isPaymentRequestMsgModel(e) ||
         o("WAWebIsAccountBoundAiRichResponse").isAccountBoundAiRichResponse(e)
       );
     }
-    function L(e) {
+    function E(e) {
       return (
         o("WAWebMuseGroupRichResponseForward").isMuseGroupAgentRichResponse(
           e,
@@ -464,7 +487,7 @@ __d(
           null
       );
     }
-    function E(e) {
+    function k(e) {
       return (
         o("WAWebRichResponseForwardText").isHatchRichResponse(e) ||
         o("WAWebMuseGroupRichResponseForward").isMuseGroupAgentRichResponse(
@@ -473,16 +496,16 @@ __d(
         o("WAWebHatchJarvisPayload").hasHatchJarvisPayload(e.unifiedResponse)
       );
     }
-    function k(e, t) {
+    function I(e, t) {
       return (
-        E(e) &&
+        k(e) &&
         t.type === o("WAWebMsgType").MSG_TYPE.CHAT &&
         r("isStringNullOrEmpty")(t.body)
       );
     }
-    function I(e, t) {
+    function T(e, t) {
       var n, r;
-      return E(e)
+      return k(e)
         ? ((t.body =
             (n =
               (r = o("WAWebRichResponseForwardText").getRichResponseForwardText(
@@ -503,7 +526,7 @@ __d(
           !0)
         : !1;
     }
-    function T(e, t) {
+    function D(e, t) {
       var n,
         a,
         i,
@@ -608,7 +631,7 @@ __d(
         r("filterObject")(e.toJSON(), function (e, t) {
           return !l.has(t);
         }),
-        D(t),
+        x(t),
       );
       (e.ctwaContext &&
         ((d.body = e.ctwaContext.sourceUrl),
@@ -621,7 +644,7 @@ __d(
           ).generatePollVotesSnapshotFromPoll(
             r("nullthrows")(o("WAWebFrontendMsgGetters").getAsPollCreation(e)),
           ))));
-      var m = I(e, d);
+      var m = T(e, d);
       if (
         (e.type === o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE &&
           !m &&
@@ -658,7 +681,7 @@ __d(
       }
       return d;
     }
-    function D(e) {
+    function x(e) {
       var t = o("WAWebChatEphemerality").isEphemeralSettingOn(e)
           ? o("WAWebChatEphemerality").getAfterReadEnvelopeForChat(e)
           : {},
@@ -673,7 +696,7 @@ __d(
         disappearingModeInitiatedByMe: i != null ? i : void 0,
       });
     }
-    ((l.forwardMessages = v), (l.getForwardedMessageFields = T));
+    ((l.forwardMessages = v), (l.getForwardedMessageFields = D));
   },
   98,
 );

@@ -12,8 +12,6 @@ __d(
     "AdsBulkEditMenuContent",
     "AdsBulkEditTotalBudgetSectionContainer.react",
     "AdsCampaignBulkEditColumnKeys",
-    "AdsCampaignGroupBudgetLoggingUtils",
-    "AdsCampaignGroupBudgetMidFlightToggleLoggingEvents",
     "AdsCampaignGroupBudgetStrings",
     "AdsCampaignStatusLabels",
     "AdsEmptyUniformMixedBulkValueTypes",
@@ -69,7 +67,7 @@ __d(
                 adObjectIDs: e,
               },
               {
-                line: "98",
+                line: "96",
                 module: "AdsBulkEditCBOBudgetPlugin.js",
                 moduleID: i.id,
               },
@@ -88,30 +86,20 @@ __d(
           r("AdsAPICampaignPaths").LIFETIME_BUDGET,
         ),
         _ = m || p;
-      return (
-        _ != null &&
-          o("AdsCampaignGroupBudgetLoggingUtils").logMidFlightToggleEvent(
-            o("AdsCampaignGroupBudgetMidFlightToggleLoggingEvents")
-              .ToggleOffError,
-            e,
-            null,
-            _,
-          ),
-        c.jsx("div", {
-          className: r("joinClasses")("_48je budgetInputBox", s),
-          children: c.jsx(r("AdsBulkEditCampaignBudgetFieldContainer.react"), {
-            budget: a,
-            budgetMode: l,
-            campaign: t,
-            errorMessage: _,
-            isNewCampaign: !0,
-            isReadOnly: !u,
-            minDailyBudget: 100,
-            onBudgetChange: d,
-            onBudgetModeChange: d,
-          }),
-        })
-      );
+      return c.jsx("div", {
+        className: r("joinClasses")("_48je budgetInputBox", s),
+        children: c.jsx(r("AdsBulkEditCampaignBudgetFieldContainer.react"), {
+          budget: a,
+          budgetMode: l,
+          campaign: t,
+          errorMessage: _,
+          isNewCampaign: !0,
+          isReadOnly: !u,
+          minDailyBudget: 100,
+          onBudgetChange: d,
+          onBudgetModeChange: d,
+        }),
+      });
     }
     p.displayName = p.name + " [from " + i.id + "]";
     var _ = babelHelpers.extends(

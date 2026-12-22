@@ -31,6 +31,7 @@ __d(
     "WAWebWidFactory",
     "WAWebWindowsHybridBridgeInitiator",
     "cr:17219",
+    "cr:22575",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -59,13 +60,13 @@ __d(
         );
       });
     async function p(t) {
-      var n, a, i;
+      var a, i, l;
       (o("WAWebPageLoadLogging").addPageLoadQplPoint("success_received"),
         o("WAWebOfflineSyncQplSession").OfflineSyncQpl.mark(
           o("WAWebOfflineSyncQplSession").OfflineSyncPoint.SuccessReceived,
         ));
-      var l = m.parse(t);
-      if (l.error)
+      var s = m.parse(t);
+      if (s.error)
         return (
           o("WALogger").ERROR(
             e ||
@@ -73,20 +74,22 @@ __d(
                 "handleSuccess: failed to parse ",
                 "",
               ])),
-            l.error,
+            s.error,
           ),
-          Promise.reject(l.error)
+          Promise.reject(s.error)
         );
-      var s = l.success;
+      var u = s.success;
       (o("WAWebChatdLoginOutcomeCounters").countChatdLoginAccepted(),
         o("WAWebChatdLoginIdentity").onChatdLoginSucceeded(),
         _(),
-        o("WAWebUpdateClockSkewUtils").updateClockSkew(s.ts),
+        o("WAWebUpdateClockSkewUtils").updateClockSkew(u.ts),
         o("WAWebUpdateMeLidUtils").updateMeLid(
-          s.lid != null ? o("WAWebWidFactory").createWid(s.lid) : null,
+          u.lid != null ? o("WAWebWidFactory").createWid(u.lid) : null,
         ),
-        s.displayName != null &&
-          o("WAWebUserPrefsMeUser").setMeDisplayName(s.displayName),
+        n("cr:22575") == null ||
+          n("cr:22575").recoverRcodResumeOnFirstLogin(u.ts),
+        u.displayName != null &&
+          o("WAWebUserPrefsMeUser").setMeDisplayName(u.displayName),
         o("WAWebSyncdGetActionHandler").setActionHandlers(
           o("WAWebCollectionHandlerActions").ActionHandlers,
         ),
@@ -95,37 +98,37 @@ __d(
         }),
         o("WAWebPassiveModeManager").PassiveTaskManager.executePassiveTasks(),
         o("WAWebUserPrefsGeneral").setOfflinePushDisabled(!1));
-      var u = s.companionEncStatic;
+      var c = u.companionEncStatic;
       (o(
         "WAWebDbEncryptionKey",
-      ).DbEncKeyStore.generateFinalDbEncryptionAndFtsKey(u),
+      ).DbEncKeyStore.generateFinalDbEncryptionAndFtsKey(c),
         o(
           "WAWebCryptoEncKeyHelper",
-        ).generateFinalDbEncryptionAndFtsKeyForInvoker(u),
+        ).generateFinalDbEncryptionAndFtsKeyForInvoker(c),
         o("WAWebOfflineResumeUtils").startGroupsAndContactsRestoreAtLogin(),
-        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && f(u),
-        d == null || (n = d.contacts) == null || n.initialize());
-      var c = (a = s.abpropsRefreshId) != null ? a : 0,
-        p = o("WAWebABPropsLocalStorage").getRefreshId(),
-        h = r("justknobx")._("2086"),
-        y = o("WAWebABPropsLocalStorage").getWebRefreshId();
+        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && f(c),
+        d == null || (a = d.contacts) == null || a.initialize());
+      var p = (i = u.abpropsRefreshId) != null ? i : 0,
+        h = o("WAWebABPropsLocalStorage").getRefreshId(),
+        y = r("justknobx")._("2086"),
+        C = o("WAWebABPropsLocalStorage").getWebRefreshId();
       if (
-        (y !== h && o("WAWebABPropsLocalStorage").setWebRefreshId(h),
-        (c !== 0 && p !== c) || (h !== 0 && y !== h))
+        (C !== y && o("WAWebABPropsLocalStorage").setWebRefreshId(y),
+        (p !== 0 && h !== p) || (y !== 0 && C !== y))
       ) {
-        var C = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
-        C &&
+        var b = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
+        b &&
           (await o("WAWebAbPropsSyncJob").syncABPropsTask({
-            localRefreshId: p !== c ? p : y,
+            localRefreshId: h !== p ? h : C,
             shouldSendHash: !1,
           }));
       }
-      var b = (i = s.groupAbpropsRefreshId) != null ? i : 0,
-        v = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
-      (b !== 0 &&
-        b !== v &&
+      var v = (l = u.groupAbpropsRefreshId) != null ? l : 0,
+        S = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
+      (v !== 0 &&
+        v !== S &&
         o("WAWebABPropsLocalStorage").setGroupAbPropsEmergencyPushTimestamp(
-          s.ts,
+          u.ts,
         ),
         await g(1e3));
     }

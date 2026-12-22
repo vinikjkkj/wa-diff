@@ -5,6 +5,7 @@ __d(
     "WAJids",
     "WALogger",
     "WAWap",
+    "WAWebAeaModuleLoadObserver",
     "WAWebAeaRollout",
     "WAWebBackendApi",
     "WAWebCommsWapMd",
@@ -34,7 +35,13 @@ __d(
       u,
       c,
       d,
-      m = new (r("WADeprecatedWapParser"))("identityChange", function (e) {
+      m = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "IdentityChangeBaseline",
+        function () {
+          return n("cr:17732");
+        },
+      ),
+      p = new (r("WADeprecatedWapParser"))("identityChange", function (e) {
         return (
           e.assertTag("notification"),
           e.assertAttr("type", "encrypt"),
@@ -52,9 +59,9 @@ __d(
           }
         );
       });
-    function p(t) {
-      var a = m.parse(t);
-      if (a.error)
+    function _(t) {
+      var n = p.parse(t);
+      if (n.error)
         return (
           o("WALogger").ERROR(
             e ||
@@ -62,16 +69,16 @@ __d(
                 "Parsing Error: ",
                 "",
               ])),
-            a.error.toString(),
+            n.error.toString(),
           ),
-          Promise.reject(a.error)
+          Promise.reject(n.error)
         );
-      var i = a.success,
-        l = i.displayName,
-        p = i.lid,
-        _ = i.offline,
-        f = i.stanzaId,
-        g = i.wid,
+      var a = n.success,
+        i = a.displayName,
+        l = a.lid,
+        _ = a.offline,
+        f = a.stanzaId,
+        g = a.wid,
         h = o("WAWap").wap("ack", {
           to: o("WAWebCommsWapMd").DEVICE_JID(g),
           id: o("WAWap").CUSTOM_STRING(f),
@@ -108,7 +115,7 @@ __d(
           dropOnDisconnect: !0,
           waitForAllChatsDrain: !0,
           action: async function () {
-            var e = p ? o("WAWebWidFactory").asUserLidOrThrow(p) : null;
+            var e = l ? o("WAWebWidFactory").asUserLidOrThrow(l) : null;
             await o(
               "WAWebIdentityChangeApiWorkerCompatible",
             ).clearDeviceRecordForIdentityChange({
@@ -122,6 +129,7 @@ __d(
                 o("WAWebSignalCommonUtils").createSignalAddress(g).toString(),
               );
             if (!r("isStringNullOrEmpty")(t)) {
+              var n;
               o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -131,9 +139,9 @@ __d(
                 g.toString(),
               );
               var a = o("WAWebWidFactory").asUserWidOrThrow(g);
-              (await (n("cr:17732") == null
+              (await ((n = m()) == null
                 ? void 0
-                : n("cr:17732").saveAeaIdentityChangeBaseline(a, y)),
+                : n.saveAeaIdentityChangeBaseline(a, y)),
                 await o("WAWebSignal").Session.deleteRemoteInfo(g),
                 o("WAWebSecurityCodeApi")
                   .addSecurityCodeChangedNotifications({
@@ -178,7 +186,7 @@ __d(
                 await o(
                   "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
                 ).createOrReplaceDisplayNamesAndLidPnMappings(
-                  [{ id: a, lid: e, displayName: l }],
+                  [{ id: a, lid: e, displayName: i }],
                   !_,
                 ));
             }
@@ -192,7 +200,7 @@ __d(
           );
         });
     }
-    l.handleE2eIdentityChange = p;
+    l.handleE2eIdentityChange = _;
   },
   98,
 );

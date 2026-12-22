@@ -40,10 +40,7 @@ __d(
           "android_tablet_overlay_continue_to_web",
         ANDROID_TABLET_OVERLAY_DOWNLOAD_APP:
           "android_tablet_overlay_download_app",
-        ANDROID_TABLET_OVERLAY_CONTROL: "android_tablet_overlay_control",
         ANDROID_TABLET_OVERLAY_COUNTRY: "android_tablet_overlay_country",
-        ANDROID_TABLET_DETECTION_FAILED: "android_tablet_detection_failed",
-        ANDROID_TABLET_ARM_ASSIGNED: "android_tablet_arm_assigned",
         ANDROID_TABLET_OVERLAY_RETURNED_AFTER_DOWNLOAD:
           "android_tablet_overlay_returned_after_download",
         APPLE_TOUCHSCREEN_OVERLAY_CONTINUE_TO_WEB:
@@ -113,21 +110,7 @@ __d(
             ),
             r,
           )
-        : r != null
-          ? babelHelpers.extends(
-              {},
-              p(
-                e,
-                o("isWAWebFeatureDetectionAndroidTablet")
-                  .ANDROID_TABLET_DETECTOR_VERSION,
-                o(
-                  "WAWebAndroidTabletVisitId",
-                ).getExistingAndroidTabletVisitId(),
-                void 0,
-              ),
-              r,
-            )
-          : null;
+        : null;
     }
     function p(e, t, n, r) {
       var a = {
@@ -153,17 +136,11 @@ __d(
             ? 3
             : e === s.ANDROID_TABLET_OVERLAY_CLOSE
               ? 4
-              : e === s.ANDROID_TABLET_OVERLAY_CONTROL
-                ? 5
-                : e === s.ANDROID_TABLET_OVERLAY_COUNTRY
-                  ? 6
-                  : e === s.ANDROID_TABLET_DETECTION_FAILED
-                    ? 7
-                    : e === s.ANDROID_TABLET_ARM_ASSIGNED
-                      ? 8
-                      : e === s.ANDROID_TABLET_OVERLAY_RETURNED_AFTER_DOWNLOAD
-                        ? 9
-                        : null;
+              : e === s.ANDROID_TABLET_OVERLAY_COUNTRY
+                ? 6
+                : e === s.ANDROID_TABLET_OVERLAY_RETURNED_AFTER_DOWNLOAD
+                  ? 9
+                  : null;
     }
     function f() {
       var e = r("WAWebUserPrefsStore").get(

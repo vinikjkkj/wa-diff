@@ -29,27 +29,37 @@ __d(
         resetOfflineResumeTotals: function () {},
         takeOfflineResumeTotals: o("WAWebNullFunc").returnNull,
       },
-      u = s;
+      u;
     function c(e) {
       u = e;
     }
     function d(e, t, n) {
+      if (!e && u != null)
+        try {
+          u(t, n);
+        } catch (e) {}
+    }
+    var m = s;
+    function p(e) {
+      m = e;
+    }
+    function _(e, t, n) {
       var r = e.isOffline,
         o = e.queueImpl,
         a = e.stanzaId,
-        i = u.start(e),
+        i = m.start(e),
         l = !1;
-      return I(
+      return x(
         a,
         r,
         i,
         t(
-          L(a, r, function () {
+          I(a, r, function () {
             return ((l = !0), n());
           }),
           {
             onInboundDrainWaited: function (t) {
-              return m(a, t);
+              return f(a, t);
             },
           },
         ),
@@ -58,27 +68,27 @@ __d(
         },
       );
     }
-    function m(e, t) {
-      u.addInboundDrainWait(e, t);
-    }
-    function p(e) {
-      u.handOffMessageWrite(e);
-    }
-    function _(e) {
-      return e.filter(function (e) {
-        return !u.isMessageWriteHandedOff(e);
-      });
-    }
-    function f() {
-      u.resetOfflineResumeTotals();
+    function f(e, t) {
+      m.addInboundDrainWait(e, t);
     }
     function g(e) {
-      return u.takeOfflineResumeTotals(e);
+      m.handOffMessageWrite(e);
     }
-    function h(e, t) {
-      u.addCheckpointPoint(e, t);
+    function h(e) {
+      return e.filter(function (e) {
+        return !m.isMessageWriteHandedOff(e);
+      });
     }
-    function y(e, t) {
+    function y() {
+      m.resetOfflineResumeTotals();
+    }
+    function C(e) {
+      return m.takeOfflineResumeTotals(e);
+    }
+    function b(e, t) {
+      m.addCheckpointPoint(e, t);
+    }
+    function v(e, t) {
       var n = {
         int: {
           storage_batch_size: t.batchSize,
@@ -86,18 +96,18 @@ __d(
         },
       };
       (e.forEach(function (e) {
-        return u.annotate(e, n);
+        return m.annotate(e, n);
       }),
-        u.addToOfflineResumeTotals({
+        m.addToOfflineResumeTotals({
           rx_storage_txn_count: t.transactionCount,
         }));
     }
-    function C(e, t) {
-      e.length > 0 && u.recordOfflineAck();
+    function S(e, t) {
+      e.length > 0 && m.recordOfflineAck();
       var n = t.batchSize,
         r = t.signalDirtyCount;
       e.forEach(function (e) {
-        return u.endWithReceipt(e, {
+        return m.endWithReceipt(e, {
           int:
             r == null
               ? { checkpoint_batch_size: n }
@@ -106,22 +116,22 @@ __d(
         });
       });
     }
-    function b(e) {
+    function R(e) {
       e.forEach(function (e) {
-        return u.endWithFailure(e, "nack");
+        return m.endWithFailure(e, "nack");
       });
     }
-    function v(e) {
+    function L(e) {
       e.forEach(function (e) {
-        return u.endWithFailure(e, "takeover");
+        return m.endWithFailure(e, "takeover");
       });
     }
-    function S(e) {
+    function E(e) {
       e.forEach(function (e) {
-        return u.endWithFailure(e, "checkpoint_failed");
+        return m.endWithFailure(e, "checkpoint_failed");
       });
     }
-    function R(e, t) {
+    function k(e, t) {
       var n = 0,
         r = 0,
         o = 0,
@@ -145,13 +155,13 @@ __d(
           return ((r += o), n);
         },
         timeSignalFlush: async function (n) {
-          u.addPoint(e, "signal_flush_start");
+          m.addPoint(e, "signal_flush_start");
           var t = await i(n),
             r = t[1];
-          ((o += r), u.addPoint(e, "signal_flush_end"));
+          ((o += r), m.addPoint(e, "signal_flush_end"));
         },
         finish: function () {
-          (u.annotate(e, {
+          (m.annotate(e, {
             int: {
               decrypt_ms: Math.round(n),
               decrypted_enc_count: a,
@@ -159,7 +169,7 @@ __d(
             },
           }),
             t &&
-              u.addToOfflineResumeTotals({
+              m.addToOfflineResumeTotals({
                 rx_decrypt_ms: n,
                 rx_decrypted_enc_count: a,
                 rx_process_ms: r,
@@ -168,35 +178,35 @@ __d(
         },
       };
     }
-    function L(e, t, n) {
+    function I(e, t, n) {
       var r,
         a = self.performance.now(),
         i = (r = o("WAComms").getComms()) == null ? void 0 : r.socketId;
       return async function (r) {
         var l;
-        (u.addPoint(e, "queue_wait_end"),
-          u.annotate(
+        (m.addPoint(e, "queue_wait_end"),
+          m.annotate(
             e,
-            E(
+            T(
               ((l = o("WAComms").getComms()) == null ? void 0 : l.socketId) !==
                 i,
               r,
             ),
           ),
-          t && u.addToOfflineResumeTotals(k(self.performance.now() - a, r)));
+          t && m.addToOfflineResumeTotals(D(self.performance.now() - a, r)));
         try {
           var s = await n();
-          return (u.addPoint(e, "handler_end"), s);
+          return (m.addPoint(e, "handler_end"), s);
         } catch (t) {
           throw (
-            u.addPoint(e, "handler_end"),
-            u.endWithFailure(e, "handler_error"),
+            m.addPoint(e, "handler_end"),
+            m.endWithFailure(e, "handler_error"),
             t
           );
         }
       };
     }
-    function E(e, t) {
+    function T(e, t) {
       return t == null
         ? { bool: { socket_changed_while_queued: e } }
         : {
@@ -207,7 +217,7 @@ __d(
             },
           };
     }
-    function k(e, t) {
+    function D(e, t) {
       return t == null
         ? { rx_queue_wait_ms: e }
         : {
@@ -216,37 +226,39 @@ __d(
             rx_tick_wait_ms: t.tickWaitMs,
           };
     }
-    async function I(e, t, n, r, o) {
+    async function x(e, t, n, r, o) {
       var a = await r;
       return o()
-        ? (u.cancelBeforeEnqueue == null || u.cancelBeforeEnqueue(e, t, n), a)
-        : (u.settleQueue(e, a != null), a);
+        ? (m.cancelBeforeEnqueue == null || m.cancelBeforeEnqueue(e, t, n), a)
+        : (m.settleQueue(e, a != null), a);
     }
-    async function T(e, t, n, r) {
+    async function $(e, t, n, r) {
       r === void 0 && (r = "immediate");
       try {
         await t;
       } catch (t) {
-        throw (u.endWithFailure(e, "receipt_failed"), t);
+        throw (m.endWithFailure(e, "receipt_failed"), t);
       }
-      u.endWithReceipt(e, { string: { decrypt_result: n, receipt_path: r } });
+      m.endWithReceipt(e, { string: { decrypt_result: n, receipt_path: r } });
     }
     ((l.OFFLINE_RESUME_TOTAL_KEYS = e),
-      (l.setMessageReceiveFlowTracker = c),
-      (l.trackMessageReceive = d),
-      (l.addMessageReceiveInboundDrainWait = m),
-      (l.handOffMessageReceiveWrites = p),
-      (l.withoutHandedOffMessageReceiveWrites = _),
-      (l.resetOfflineResumeReceiveTotals = f),
-      (l.takeOfflineResumeReceiveTotals = g),
-      (l.markMessageReceiveCheckpoint = h),
-      (l.annotateMessageReceiveStorageCommit = y),
-      (l.endMessageReceiveWithAggregatedReceipt = C),
-      (l.endMessageReceiveWithNack = b),
-      (l.endMessageReceiveWithTakeover = v),
-      (l.failMessageReceiveCheckpoint = S),
-      (l.startMessageReceiveDecryptTimer = R),
-      (l.trackMessageReceiveReceipt = T));
+      (l.setOnlineMessageQueueObserver = c),
+      (l.observeMessageQueueWait = d),
+      (l.setMessageReceiveFlowTracker = p),
+      (l.trackMessageReceive = _),
+      (l.addMessageReceiveInboundDrainWait = f),
+      (l.handOffMessageReceiveWrites = g),
+      (l.withoutHandedOffMessageReceiveWrites = h),
+      (l.resetOfflineResumeReceiveTotals = y),
+      (l.takeOfflineResumeReceiveTotals = C),
+      (l.markMessageReceiveCheckpoint = b),
+      (l.annotateMessageReceiveStorageCommit = v),
+      (l.endMessageReceiveWithAggregatedReceipt = S),
+      (l.endMessageReceiveWithNack = R),
+      (l.endMessageReceiveWithTakeover = L),
+      (l.failMessageReceiveCheckpoint = E),
+      (l.startMessageReceiveDecryptTimer = k),
+      (l.trackMessageReceiveReceipt = $));
   },
   98,
 );

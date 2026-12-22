@@ -11,6 +11,8 @@ __d(
     "WAWebEventResponsesSchema",
     "WAWebModelStorageUtils",
     "WAWebPinInChatSchema",
+    "WAWebPollOptionReplayBaseSchema",
+    "WAWebPollOptionReplayEntriesSchema",
     "WAWebPollsPendingUpdatesSchema",
     "WAWebPollsVotesSchema",
     "WAWebPremiumMessageSchema",
@@ -107,6 +109,8 @@ __d(
     "WAWebSchemaQuarantineData",
     "WAWebSchemaQuickPromotions",
     "WAWebSchemaQuickReply",
+    "WAWebSchemaRcodResume",
+    "WAWebSchemaRcodResumeBoundary",
     "WAWebSchemaReactions",
     "WAWebSchemaRecentStickers",
     "WAWebSchemaReportingInfo",
@@ -197,6 +201,8 @@ __d(
         o("WAWebSchemaPendingMutations").addTable(),
         o("WAWebPollsVotesSchema").addTable(),
         o("WAWebPollsPendingUpdatesSchema").addTable(),
+        o("WAWebPollOptionReplayEntriesSchema").addTable(),
+        o("WAWebPollOptionReplayBaseSchema").addTable(),
         o("WAWebSchemaPrivacyDisallowedList").addTable(),
         o("WAWebSchemaProfilePicThumb").addTable(),
         o("WAWebSchemaQuickReply").addTable(),
@@ -277,6 +283,8 @@ __d(
         o("WAWebSchemaGroupRootKey").addTable(),
         o("WAWebSchemaGroupRootKeyState").addTable(),
         o("WAWebSchemaGroupMetaConfig").addTable(),
+        o("WAWebSchemaRcodResume").addTable(),
+        o("WAWebSchemaRcodResumeBoundary").addTable(),
         o("WAWebModelStorageUtils")
           .getStorage()
           .initialize()

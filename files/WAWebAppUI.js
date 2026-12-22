@@ -31,6 +31,8 @@ __d(
     "WAWebVoipUiDocPipPortalContainer.react",
     "WAWebVoipUiPopoutWindowPortalContainer.react",
     "cr:11133",
+    "cr:23177",
+    "cr:37801",
     "cr:8094",
     "nullthrows",
     "react",
@@ -38,12 +40,11 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     var e,
       u = e || (e = o("react"));
-    function c() {
-      return u.jsx(o("WAWebModal.react").Modal, {
-        title: s._(/*BTDS*/ ""),
-        cover: !0,
-        children: s._(/*BTDS*/ ""),
-      });
+    function c(e) {
+      var t = e.apiCmd;
+      return n("cr:37801") != null
+        ? u.jsx(n("cr:37801"), { apiCmd: t })
+        : u.jsx(r("WAWebLinkDeviceScreen.react"), { apiCmd: t });
     }
     c.displayName = c.name + " [from " + i.id + "]";
     function d() {
@@ -54,16 +55,24 @@ __d(
       });
     }
     d.displayName = d.name + " [from " + i.id + "]";
-    function m(e) {
+    function m() {
+      return u.jsx(o("WAWebModal.react").Modal, {
+        title: s._(/*BTDS*/ ""),
+        cover: !0,
+        children: s._(/*BTDS*/ ""),
+      });
+    }
+    m.displayName = m.name + " [from " + i.id + "]";
+    function p(e) {
       var t = e.Main,
         a = e.animate,
         i = e.contextMenuRef,
         l = e.handleReadyForMainScreen,
-        m = e.mdReloadPageOnTakeOver,
-        p = e.screen,
-        _ = e.state,
-        f = p;
-      switch (p) {
+        p = e.mdReloadPageOnTakeOver,
+        f = e.screen,
+        g = e.state,
+        h = f;
+      switch (f) {
         case o("WAWebAppScreenTypes").AppScreen.ANOTHER_SESSION:
           return {
             appScreenUI: [
@@ -72,18 +81,18 @@ __d(
                   children: [
                     u.jsx(r("WAWebInactiveTabRedirectOnMount.react"), {}),
                     u.jsx(r("WAWebInactiveTabConflict.react"), {
-                      takingOver: _.takingOver,
-                      onUseHere: m,
+                      takingOver: g.takingOver,
+                      onUseHere: p,
                     }),
                   ],
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !1,
           };
         case o("WAWebAppScreenTypes").AppScreen.CALL_TAKEOVER_PREVENTION: {
-          var g = function () {
+          var y = function () {
             window.open("https://www.whatsapp.com/", "_self");
           };
           return {
@@ -92,7 +101,7 @@ __d(
                 ui: u.jsx(o("WAWebFavicon.react").ErrorFavicon, {
                   children: u.jsx(r("WAWebConflict.react"), {
                     cancelText: r("WAWebFbtCommon")("Close"),
-                    onCancel: g,
+                    onCancel: y,
                     okText: s._(/*BTDS*/ ""),
                     onOK: function () {
                       r("WAWebAppMutex").requestFocusOnOtherTab();
@@ -100,7 +109,7 @@ __d(
                     children: s._(/*BTDS*/ ""),
                   }),
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !1,
@@ -111,9 +120,9 @@ __d(
             appScreenUI: [
               {
                 ui: u.jsx(o("WAWebFavicon.react").ErrorFavicon, {
-                  children: u.jsx(c, {}),
+                  children: u.jsx(d, {}),
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !1,
@@ -123,9 +132,9 @@ __d(
             appScreenUI: [
               {
                 ui: u.jsx(r("WAWebTempBanScreen.react"), {
-                  banData: _.temporaryBan,
+                  banData: g.temporaryBan,
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
@@ -159,16 +168,10 @@ __d(
               {
                 ui: u.jsx(o("WAWebFavicon.react").DefaultFavicon, {
                   children: n("cr:8094")
-                    ? u.jsx(n("cr:8094"), { apiCmd: _.apiCmd })
-                    : u.jsx(
-                        r("WAWebLinkDeviceScreen.react"),
-                        { apiCmd: _.apiCmd },
-                        "qr-code",
-                      ),
+                    ? u.jsx(n("cr:8094"), { apiCmd: g.apiCmd })
+                    : u.jsx(c, { apiCmd: g.apiCmd }, "qr-code"),
                 }),
-                errorBoundaryName: n("cr:8094")
-                  ? "windows-link-screen-wrapper"
-                  : "link-device-screen",
+                errorBoundaryName: _(),
               },
             ],
             requiresBackendCheck: !0,
@@ -182,11 +185,11 @@ __d(
                   {
                     ui: u.jsx(o("WAWebFavicon.react").DefaultFavicon, {
                       children: u.jsx(r("WAWebStartup.react"), {
-                        initialLoadState: _.initialLoadState,
+                        initialLoadState: g.initialLoadState,
                         onReady: l,
                       }),
                     }),
-                    errorBoundaryName: f,
+                    errorBoundaryName: h,
                   },
                 ],
                 requiresBackendCheck: !0,
@@ -196,9 +199,9 @@ __d(
             appScreenUI: [
               {
                 ui: u.jsx(o("WAWebFavicon.react").ErrorFavicon, {
-                  children: u.jsx(d, {}),
+                  children: u.jsx(m, {}),
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
@@ -210,7 +213,7 @@ __d(
                 ui: u.jsx(o("WAWebFavicon.react").ErrorFavicon, {
                   children: u.jsx(r("WAWebProxied.react"), {}),
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
@@ -232,7 +235,7 @@ __d(
                     children: s._(/*BTDS*/ ""),
                   }),
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
@@ -255,10 +258,16 @@ __d(
                       },
                       "modal-manager",
                     ),
-                    u.jsx(r("WAWebLogoutLoadingScreen.react"), {}, "logout"),
+                    n("cr:23177") != null
+                      ? u.jsx(n("cr:23177"), {}, "logout")
+                      : u.jsx(
+                          r("WAWebLogoutLoadingScreen.react"),
+                          {},
+                          "logout",
+                        ),
                   ],
                 }),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
@@ -268,16 +277,16 @@ __d(
             appScreenUI: [
               {
                 ui: u.jsx(o("WAWebLockScreenLoadable").LockScreenLoadable, {}),
-                errorBoundaryName: f,
+                errorBoundaryName: h,
               },
             ],
             requiresBackendCheck: !0,
           };
         case o("WAWebAppScreenTypes").AppScreen.MAIN: {
-          var h,
-            y,
-            C = r("nullthrows")(t),
-            b = C.MainComponent;
+          var C,
+            b,
+            v = r("nullthrows")(t),
+            S = v.MainComponent;
           return {
             appScreenUI: [
               {
@@ -305,33 +314,33 @@ __d(
               },
               {
                 ui: u.jsx(
-                  (h = o("WAWebModalManagerImplWrapper.react"))
+                  (C = o("WAWebModalManagerImplWrapper.react"))
                     .ModalManagerImplWrapper,
-                  { contextMenuRef: i, type: h.ModalType },
+                  { contextMenuRef: i, type: C.ModalType },
                   "main-modal-manager",
                 ),
                 errorBoundaryName: "main-modal-manager",
               },
               {
                 ui: u.jsx(
-                  h.ModalManagerImplWrapper,
-                  { contextMenuRef: i, type: h.MediaType },
+                  C.ModalManagerImplWrapper,
+                  { contextMenuRef: i, type: C.MediaType },
                   "media-modal-manager",
                 ),
                 errorBoundaryName: "media-modal-manager",
               },
               {
                 ui: u.jsx(
-                  h.ModalManagerImplWrapper,
-                  { contextMenuRef: i, type: h.SupportType },
+                  C.ModalManagerImplWrapper,
+                  { contextMenuRef: i, type: C.SupportType },
                   "support-modal-manager",
                 ),
                 errorBoundaryName: "support-modal-manager",
               },
               {
                 ui: u.jsx(
-                  h.ModalManagerImplWrapper,
-                  { type: h.AlertType },
+                  C.ModalManagerImplWrapper,
+                  { type: C.AlertType },
                   "alert-modal-manager",
                 ),
                 errorBoundaryName: "alert-modal-manager",
@@ -349,16 +358,16 @@ __d(
               },
               {
                 ui: u.jsx(
-                  (y = o("WAWebContextMenuManager.react")).ContextMenuManager,
-                  { ref: i, type: y.Type.MENU },
+                  (b = o("WAWebContextMenuManager.react")).ContextMenuManager,
+                  { ref: i, type: b.Type.MENU },
                   "context-menu-manager",
                 ),
                 errorBoundaryName: "context-menu-manager",
               },
               {
                 ui: u.jsx(
-                  y.ContextMenuManager,
-                  { type: y.Type.TOOLTIP },
+                  b.ContextMenuManager,
+                  { type: b.Type.TOOLTIP },
                   "tooltip-manager",
                 ),
                 errorBoundaryName: "tooltip-manager",
@@ -397,7 +406,7 @@ __d(
                         fallback: o("WAWebErrorBoundaryPopup.react")
                           .errorBoundaryPopupFallback,
                         sendLogs: !0,
-                        children: u.jsx(b, {
+                        children: u.jsx(S, {
                           conn: o("WAWebConnModel").Conn,
                           animate: a,
                         }),
@@ -414,7 +423,14 @@ __d(
         }
       }
     }
-    l.getAppUI = m;
+    function _() {
+      return n("cr:8094") != null
+        ? "windows-link-screen-wrapper"
+        : n("cr:37801") != null
+          ? "work-link-device-screen"
+          : "link-device-screen";
+    }
+    l.getAppUI = p;
   },
   226,
 );

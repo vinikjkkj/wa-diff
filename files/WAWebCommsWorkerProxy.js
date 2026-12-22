@@ -17,7 +17,8 @@ __d(
     "use strict";
     var e,
       s,
-      u = (function () {
+      u,
+      c = (function () {
         function e(e) {
           var t = this;
           ((this.socketId = o("WAComms").DEFAULT_SOCKET_ID),
@@ -121,7 +122,7 @@ __d(
             ((this.$2 = !1),
               (this.socketId = o("WAComms").DEFAULT_SOCKET_ID),
               (this.$3 = o("WAComms").DEFAULT_SOCKET_ID),
-              g(this.$1, t, !1),
+              S(this.$1, t, !1),
               this.setUnifiedSessionId(
                 o("WAWebCommsUnifiedSessionId").getCommsUnifiedSessionId(),
               ),
@@ -230,13 +231,13 @@ __d(
           e
         );
       })(),
-      c = null,
-      d = null;
-    function m(e, t) {
-      if (d == null)
+      d = null,
+      m = null;
+    function p(e, t) {
+      if (m == null)
         throw r("err")("[WAWebCommsWorkerProxy] comms startup args are null");
-      g(e, d, t);
-      var n = new u(e);
+      S(e, m, t);
+      var n = new c(e);
       return (
         n.setUnifiedSessionId(
           o("WAWebCommsUnifiedSessionId").getCommsUnifiedSessionId(),
@@ -246,51 +247,78 @@ __d(
             return n.setUnifiedSessionId(e);
           },
         ),
-        (c = n),
+        (d = n),
         o("WAWebCommsWorkerReady").setCommsWorkerReady(!0),
         n
       );
     }
-    function p() {
-      var t = c;
+    function _() {
+      var t = d;
       t == null ||
-        d == null ||
+        m == null ||
         (o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
               "[comms] rebuilding comms in restarted backend worker",
             ])),
         ),
-        t.rebuildInRestartedWorker(d),
+        t.rebuildInRestartedWorker(m),
         o("WAWebCommsConnection").countCommsRebuild());
     }
-    function _(e, t) {
+    var f = 0,
+      g = new Map();
+    function h(e) {
+      var t = ++f;
+      return (g.set(t, e), t);
+    }
+    function y(e) {
+      g.delete(e);
+    }
+    function C(e) {
+      var t = e.frameQueueNotificationId,
+        n = g.get(t);
+      g.delete(t);
+      try {
+        n == null || n();
+      } catch (e) {
+        o("WALogger").LOG(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "Failed to report a queued worker frame",
+            ])),
+        );
+      }
+    }
+    function b(e, t) {
       var n;
-      (n = c) == null || n.updateSocketState(e, t);
+      (n = d) == null || n.updateSocketState(e, t);
     }
-    function f(e) {
-      d = e;
+    function v(e) {
+      m = e;
     }
-    function g(e, t, n) {
+    function S(e, t, n) {
       e.fireAndForget(
         "comms",
         "createComms",
         babelHelpers.extends({}, t, {
           openSocket: n,
           postedAt: o("WAWebLoginTimings").crossRealmNow(),
-          routingInfo: h(),
+          routingInfo: R(),
+          workerGeneration: o(
+            "WAWebCommsWorkerReady",
+          ).getCommsWorkerGeneration(),
         }),
       );
     }
-    function h() {
+    function R() {
       try {
         return o("WAWebUserPrefsMultiDevice").getRoutingInfo();
       } catch (e) {
         return (
           o("WALogger")
             .ERROR(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[comms] reading the routing token for createComms failed",
                 ])),
             )
@@ -300,10 +328,13 @@ __d(
         );
       }
     }
-    ((l.createCommsWorkerProxy = m),
-      (l.rebuildCommsInRestartedWorker = p),
-      (l.updateCommsProxySocketState = _),
-      (l.setStartCommsArgs = f));
+    ((l.createCommsWorkerProxy = p),
+      (l.rebuildCommsInRestartedWorker = _),
+      (l.registerStanzaFrameQueued = h),
+      (l.forgetStanzaFrameQueued = y),
+      (l.notifyStanzaFrameQueued = C),
+      (l.updateCommsProxySocketState = b),
+      (l.setStartCommsArgs = v));
   },
   98,
 );

@@ -4,11 +4,18 @@ __d(
     "WADeprecatedWapParser",
     "WASignalPQTypes",
     "WASmaxParseUtils",
+    "WAWebAeaModuleLoadObserver",
     "WAWebJidToWid",
     "cr:475",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e, t) {
+    var e = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+      "KeyResponseRules",
+      function () {
+        return n("cr:475");
+      },
+    );
+    function s(e, t) {
       var n;
       if (t === "enc_rekey_retry") {
         var r,
@@ -24,33 +31,33 @@ __d(
         retryCount: (n = a.maybeAttrInt("count")) != null ? n : 0,
       };
     }
-    var s = new (r("WADeprecatedWapParser"))("retryRequestParser", function (
+    var u = new (r("WADeprecatedWapParser"))("retryRequestParser", function (
         t,
       ) {
         t.assertTag("receipt");
-        var r = t.attrString("type");
-        if (r !== "retry" && r !== "enc_rekey_retry")
+        var n = t.attrString("type");
+        if (n !== "retry" && n !== "enc_rekey_retry")
           throw t.createParseError(
-            'to have type "retry" or "enc_rekey_retry", got "' + r + '"',
+            'to have type "retry" or "enc_rekey_retry", got "' + n + '"',
           );
-        var a = o("WAWebJidToWid").jidWithTypeToWid(t.attrJidWithType("from")),
-          i = t.hasAttr("participant")
+        var r = o("WAWebJidToWid").jidWithTypeToWid(t.attrJidWithType("from")),
+          a = t.hasAttr("participant")
             ? o("WAWebJidToWid").deviceJidToDeviceWid(
                 t.attrDeviceJid("participant"),
               )
             : null,
-          l = !1;
-        i != null &&
-          i.isBot() &&
+          i = !1;
+        a != null &&
+          a.isBot() &&
           t.hasAttr("is_lid") &&
-          (l = t.attrString("is_lid") === "true");
-        var s = t.hasAttr("recipient")
+          (i = t.attrString("is_lid") === "true");
+        var l = t.hasAttr("recipient")
             ? o("WAWebJidToWid").deviceJidToUserWid(
                 t.attrDeviceJid("recipient"),
               )
             : null,
-          u = e(t, r),
-          d = u.originalMsgId,
+          u = s(t, n),
+          c = u.originalMsgId,
           m = u.retryCount,
           p = t.maybeChild("keys"),
           _ = null;
@@ -58,90 +65,91 @@ __d(
           var f,
             g,
             h,
-            y = p.child("skey"),
-            C = (f = p.maybeChild("pqkey")) != null ? f : p.maybeChild("pq"),
-            b;
-          if (C != null)
+            y,
+            C = p.child("skey"),
+            b = (f = p.maybeChild("pqkey")) != null ? f : p.maybeChild("pq"),
+            v;
+          if (b != null)
             try {
-              b = {
-                id: C.child("id").contentUint(3),
-                publicKey: C.child("value").contentBytes(
-                  o("WASignalPQTypes").KYBER_PUBLIC_KEY_BYTES,
-                ),
-                signature: C.child("signature").contentBytes(64),
+              v = {
+                id: b.child("id").contentUint(3),
+                publicKey: b
+                  .child("value")
+                  .contentBytes(o("WASignalPQTypes").KYBER_PUBLIC_KEY_BYTES),
+                signature: b.child("signature").contentBytes(64),
               };
             } catch (e) {
-              b = void 0;
+              v = void 0;
             }
-          var v = {
+          var S = {
             identity: p.child("identity").contentBytes(32),
             deviceIdentity:
               (g = p.maybeChild("device-identity")) == null
                 ? void 0
                 : g.contentBytes(),
             skey: {
-              id: y.child("id").contentUint(3),
-              pubkey: y.child("value").contentBytes(32),
-              signature: y.child("signature").contentBytes(64),
+              id: C.child("id").contentUint(3),
+              pubkey: C.child("value").contentBytes(32),
+              signature: C.child("signature").contentBytes(64),
             },
-            kyberKey: b,
+            kyberKey: v,
             aeaEvidence:
               (h =
-                n("cr:475") == null
+                (y = e()) == null
                   ? void 0
-                  : n("cr:475").parseAeaEvidenceFromIdentity(p)) != null
+                  : y.parseAeaEvidenceFromIdentity(p)) != null
                 ? h
                 : void 0,
           };
-          if (a.isFbidBot() || (a.isGroup() && i != null && i.isFbidBot())) {
-            var S = null,
-              R = p.maybeChild("key");
-            (R != null &&
-              (S = {
-                id: R.child("id").contentUint(3),
-                pubkey: R.child("value").contentBytes(32),
-              }),
-              (_ = babelHelpers.extends({ type: "bot_retry" }, v, { key: S })));
-          } else {
-            var L = p.child("key");
-            _ = babelHelpers.extends({ type: "regular_retry" }, v, {
-              key: {
+          if (r.isFbidBot() || (r.isGroup() && a != null && a.isFbidBot())) {
+            var R = null,
+              L = p.maybeChild("key");
+            (L != null &&
+              (R = {
                 id: L.child("id").contentUint(3),
                 pubkey: L.child("value").contentBytes(32),
+              }),
+              (_ = babelHelpers.extends({ type: "bot_retry" }, S, { key: R })));
+          } else {
+            var E = p.child("key");
+            _ = babelHelpers.extends({ type: "regular_retry" }, S, {
+              key: {
+                id: E.child("id").contentUint(3),
+                pubkey: E.child("value").contentBytes(32),
               },
             });
           }
         }
-        var E =
-            r === "retry"
+        var k =
+            n === "retry"
               ? o("WASmaxParseUtils").attrString(
                   t.child("retry").getNode(),
                   "session",
                 )
               : null,
-          k = (E == null ? void 0 : E.success) === !0 && E.value === "new";
-        return babelHelpers.extends({}, k ? { requestNewSession: !0 } : {}, {
+          I = (k == null ? void 0 : k.success) === !0 && k.value === "new";
+        return babelHelpers.extends({}, I ? { requestNewSession: !0 } : {}, {
           stanzaId: t.attrString("id"),
-          originalMsgId: d,
-          ts: c(t, r),
+          originalMsgId: c,
+          ts: d(t, n),
           retryCount: m,
           regId: t.child("registration").contentUint(4),
           offline: t.hasAttr("offline"),
-          from: a,
-          participant: i,
-          isLid: l,
-          recipient: s,
+          from: r,
+          participant: a,
+          isLid: i,
+          recipient: l,
           keyBundle: _,
-          type: r,
+          type: n,
         });
       }),
-      u = s;
-    function c(e, t) {
+      c = u;
+    function d(e, t) {
       return t === "retry" && e.maybeAttrString("category") === "peer"
         ? e.maybeAttrTime("t")
         : e.attrTime("t");
     }
-    l.default = u;
+    l.default = c;
   },
   98,
 );

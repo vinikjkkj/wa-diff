@@ -65,6 +65,7 @@ __d(
     "cr:17677",
     "cr:34988",
     "cr:35326",
+    "cr:37781",
     "cr:5203",
     "getErrorSafe",
     "gkx",
@@ -118,7 +119,7 @@ __d(
       );
     }
     async function g() {
-      var e, t, a, i, l;
+      var e, t, a, i, l, s;
       (o("WAWebIdbQplImpl").setIdbQplImpl(),
         r("WAWebODS").incr("web.app.bootstrap"),
         o("WAWebLocalWipeRecord").countRecordedLocalWipe(),
@@ -147,30 +148,31 @@ __d(
         o("WAWebPageLoadLoggingImpl").setPageLoadLoggingImpl(),
         o("WAWebABPropsCache").initializeABPropsCache(),
         o("WAWebClientFeatureFlags").overwriteDebugFeatures());
-      var s =
+      var m =
           (e = n("cr:17219")) == null
             ? void 0
             : e.getWindowsBridge(
                 r("WAWebWindowsHybridBridgeInitiator").WAWebAppBootstrap,
               ),
-        m = (t = n("cr:34988")) != null ? t : {},
-        _ = m.initializeWindowsSettingChangeHandlers;
-      (_ == null || _(),
+        _ = (t = n("cr:34988")) != null ? t : {},
+        f = _.initializeWindowsSettingChangeHandlers;
+      (f == null || f(),
         r("WAWebEnvironment").isWindows &&
           o("WAWebUserPrefsBase").userPreferencesStoreBase.set(
             o("WAWebUserPrefsKeys").UserPrefs.WindowsIsAdaptiveLayoutEnabled,
             !0,
           ),
-        s == null || (a = s.abProps) == null || a.initialize(),
+        m == null || (a = m.abProps) == null || a.initialize(),
         o("WAWebEventSamplingCache").initializeEventSamplingCache(),
         o("WAWebWam").initWamRuntime(),
-        s == null || (i = s.wam) == null || i.initialize());
-      var f = (l = n("cr:35326")) != null ? l : {},
-        g = f.startWamProcessingInWindowsBackgroundRun;
-      (g == null || g(),
+        m == null || (i = m.wam) == null || i.initialize());
+      var g = (l = n("cr:35326")) != null ? l : {},
+        h = g.startWamProcessingInWindowsBackgroundRun;
+      (h == null || h(),
         o(
           "WAWebMetricsAttributionObservers",
         ).initializeMetricsAttributionObservers(),
+        (s = n("cr:37781")) == null || s.startAeaPageLoadProbe(),
         o("WAWebLoomStuckTraceEviction").initWebLoomStuckTraceEviction(),
         o("WAWebVCCssBgScanChildrenFirst").initVCCssBgScanChildrenFirst(),
         o("WAWebConsoleLogLevelSharing").initConsoleLogLevelSharing(),
@@ -182,7 +184,7 @@ __d(
       try {
         o("WAWebEmojiKeywordToUnicode").updateEmojiTrie();
       } catch (e) {
-        var h = r("getErrorSafe")(e);
+        var y = r("getErrorSafe")(e);
         o("WALogger")
           .WARN(
             u ||
@@ -192,10 +194,10 @@ __d(
                 "",
               ])),
             e,
-            h.stack,
+            y.stack,
           )
           .sendLogs(
-            "[emoji-trie] EmojiKeywordToUnicode setup failed: " + h.message,
+            "[emoji-trie] EmojiKeywordToUnicode setup failed: " + y.message,
           );
       }
       (o("WAWebFrontendL10nHelpers").extendWAWebLocalePrefCookieTtl(),
@@ -207,16 +209,16 @@ __d(
         o(
           "WAWebDesktopUpsellUtils",
         ).isWebUserOnSupportedWindowsOSForUWPAsync());
-      var y = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
-        C = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid(!1),
-        b = o("WAWebWidToJid").widToMyJids(y);
+      var C = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
+        b = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid(!1),
+        v = o("WAWebWidToJid").widToMyJids(C);
       (o("WAWebGlobals").setGlobals({
         jidUtils: o("WAJids").createJidUtils({ platform: "whatsapp" }),
-        myJids: b,
-        lidDeviceJid: C == null ? void 0 : C.toString(),
+        myJids: v,
+        lidDeviceJid: b == null ? void 0 : b.toString(),
         runInTransaction: o("WAWebRunInTransaction").runInTransaction,
       }),
-        (b != null || C != null) &&
+        (v != null || b != null) &&
           o("WAWebBackendWorkerInitState").resolveJidsReady(),
         o("WAWebCacheStoreGatingUtil").initStorageOptimizationFlags(),
         o("WAWebAppSwInitializer").initializeSw({

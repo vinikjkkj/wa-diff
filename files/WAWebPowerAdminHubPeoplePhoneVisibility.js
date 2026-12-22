@@ -36,11 +36,11 @@ __d(
     }
     function u(e) {
       return (
-        (o("WAWebUsernameTypes").isPresentUsername(e) &&
+        o("WAWebUsernameTypes").isPresentUsername(e) &&
+        (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled() ||
           o("WAWebABProps").getABPropConfigValue(
             "username_pn_sharing_receiver_enabled",
-          )) ||
-        o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()
+          ))
       );
     }
     ((l.getPeopleVisiblePhoneSnapshot = e), (l.getPeopleVisiblePhone = s));

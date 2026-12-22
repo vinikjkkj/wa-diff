@@ -11,12 +11,18 @@ __d(
       m = 1,
       p = "https://hatch-api.meta.ai/hatch/lease_vm",
       _ = "https://hatch-api.meta.ai/hatch/vm/wake",
-      f = 4294967295,
-      g = "hatch_vm",
-      h = "invalid",
-      y = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i,
-      C = { lease: "lease_vm", wake: "wake_vm" };
-    function b(t) {
+      f =
+        "https://hatch-api.meta.ai/hatch/channel-tos-status?tos_name=whatsapp_channel_dma&regions=eu,uk,br&region_passthrough=1",
+      g = 1e4,
+      h = 408,
+      y = 429,
+      C = 500,
+      b = 4294967295,
+      v = "hatch_vm",
+      S = "invalid",
+      R = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i,
+      L = { lease: "lease_vm", wake: "wake_vm" };
+    function E(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -28,7 +34,7 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-rejected-field");
     }
-    function v(e) {
+    function k(e) {
       var t,
         n = e.phase,
         a = e.reason,
@@ -83,10 +89,10 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-request-failed");
     }
-    function S(e) {
+    function I(e) {
       return e instanceof SyntaxError ? "not_json" : "transport";
     }
-    function R(e, t) {
+    function T(e, t) {
       o("WALogger")
         .WARN(
           u ||
@@ -100,11 +106,11 @@ __d(
         )
         .sendLogs("hatch-vm-credentials-control-failed");
     }
-    function L(e) {
+    function D(e) {
       var t = e.trim();
-      return y.test(t) ? t : null;
+      return R.test(t) ? t : null;
     }
-    function E(e) {
+    function x(e) {
       var t;
       try {
         t = new URL(e);
@@ -115,20 +121,20 @@ __d(
         r = t.hostname.toLowerCase();
       if (!r.endsWith(n)) return null;
       var o = r.slice(0, -n.length);
-      return L(o);
+      return D(o);
     }
-    function k(e) {
+    function $(e) {
       if (typeof e != "string") return null;
       var t = e.trim();
       return t === "" ? null : t;
     }
-    function I(e) {
-      return e == null || e === g;
+    function P(e) {
+      return e == null || e === v;
     }
-    function T(e, t) {
+    function N(e, t) {
       if (!Array.isArray(e))
         return (
-          b("vm_list"),
+          E("vm_list"),
           {
             cause: "malformed",
             detail: "VM credential response omitted vm_list",
@@ -140,15 +146,15 @@ __d(
         o = new Set(),
         a = !1;
       for (var i of e) {
-        var l = P(i, t);
+        var l = F(i, t);
         l.kind === "ok"
           ? n.push(l.entry)
-          : (r.push(l.detail), o.add(l.field), a || (a = x(i)));
+          : (r.push(l.detail), o.add(l.field), a || (a = w(i)));
       }
-      for (var s of o) b(s);
-      return D({ droppedDecisiveEntry: a, entries: n, invalidDetails: r });
+      for (var s of o) E(s);
+      return M({ droppedDecisiveEntry: a, entries: n, invalidDetails: r });
     }
-    function D(e) {
+    function M(e) {
       var t = e.droppedDecisiveEntry,
         n = e.entries,
         r = e.invalidDetails;
@@ -162,15 +168,15 @@ __d(
           ? { cause: "malformed", detail: r[0], kind: "failure" }
           : { entries: n, kind: "ok" };
     }
-    function x(e) {
+    function w(e) {
       return e == null || typeof e != "object" || Array.isArray(e)
         ? !1
-        : e.default === !0 || (e.vm_type != null && !I(e.vm_type));
+        : e.default === !0 || (e.vm_type != null && !P(e.vm_type));
     }
-    function $(e) {
-      return e == null ? null : typeof e == "string" ? e : h;
+    function A(e) {
+      return e == null ? null : typeof e == "string" ? e : S;
     }
-    function P(e, t) {
+    function F(e, t) {
       if (e == null || typeof e != "object" || Array.isArray(e))
         return {
           detail: "VM entry was not an object",
@@ -182,7 +188,7 @@ __d(
         o = n.default === !0,
         a = n.vm_id,
         i = typeof n.vm_state == "string" ? n.vm_state : null,
-        l = $(n.vm_type),
+        l = A(n.vm_type),
         s = n.vm_auth_token,
         u = n.vm_notary_tokens,
         c = n.notary_token_expiration_ts;
@@ -206,7 +212,7 @@ __d(
           field: "vm_notary_tokens",
           kind: "failure",
         };
-      if (typeof c != "number" || !Number.isFinite(c) || c < 0 || c > f)
+      if (typeof c != "number" || !Number.isFinite(c) || c < 0 || c > b)
         return {
           detail: "VM entry had an invalid notary expiration",
           field: "notary_token_expiration_ts",
@@ -214,11 +220,11 @@ __d(
         };
       var p = typeof a == "string" ? a.trim() : "",
         _ = p !== "",
-        g = _ ? L(p) : E(d),
-        h = k(u["/v1/noise"]),
-        y = h != null ? h : k(u["/"]),
-        C = c * 1e3;
-      return g == null
+        f = _ ? D(p) : x(d),
+        g = $(u["/v1/noise"]),
+        h = g != null ? g : $(u["/"]),
+        y = c * 1e3;
+      return f == null
         ? {
             detail: _
               ? "VM entry had an invalid VM id"
@@ -226,13 +232,13 @@ __d(
             field: _ ? "vm_id" : "vm_ws_url",
             kind: "failure",
           }
-        : y == null
+        : h == null
           ? {
               detail: "VM entry omitted its Noise notary token",
               field: "vm_notary_tokens",
               kind: "failure",
             }
-          : C <= t
+          : y <= t
             ? {
                 detail: "VM entry had an expired notary token",
                 field: "notary_token_expiration_ts",
@@ -242,18 +248,18 @@ __d(
                 entry: {
                   gatewayUrl: d,
                   isDefault: o,
-                  noiseNotaryToken: h,
-                  notaryExpiresAtMs: C,
-                  notaryToken: y,
+                  noiseNotaryToken: g,
+                  notaryExpiresAtMs: y,
+                  notaryToken: h,
                   state: i,
                   vmAuthToken: m,
-                  vmId: g,
+                  vmId: f,
                   vmType: l,
                 },
                 kind: "ok",
               };
     }
-    var N = (function () {
+    var O = (function () {
       function e(e, t) {
         (t === void 0 &&
           (t = function () {
@@ -304,7 +310,7 @@ __d(
             } catch (t) {
               var l = e.signal.aborted;
               return (
-                v({
+                k({
                   phase: n,
                   reason: l ? "timeout" : "transport",
                   stage: "headers",
@@ -348,9 +354,9 @@ __d(
             } catch (t) {
               var u = e.signal.aborted;
               return (
-                v({
+                k({
                   phase: n,
-                  reason: u ? "timeout" : S(t),
+                  reason: u ? "timeout" : I(t),
                   stage: "body",
                   status: i.status,
                 }),
@@ -374,7 +380,7 @@ __d(
                   kind: "failure",
                 }
               );
-            var m = T(s.vm_list, this.$2());
+            var m = N(s.vm_list, this.$2());
             return (
               m.kind === "failure" &&
                 r("WAWebODS").incr(
@@ -384,6 +390,39 @@ __d(
             );
           } finally {
             self.clearTimeout(a);
+          }
+        }),
+        (t.readChannelTosStatus = async function (t) {
+          var e = t.trim();
+          if (e === "") return { kind: "failed" };
+          var n = new AbortController(),
+            r = self.setTimeout(function () {
+              return n.abort();
+            }, g);
+          try {
+            var o = await this.$1(f, {
+              headers: {
+                Accept: "application/json",
+                Authorization: "Bearer " + e,
+              },
+              method: "GET",
+              signal: n.signal,
+            });
+            if (!o.ok) return { kind: B(o.status) };
+            var a = await o.json(),
+              i =
+                a != null && typeof a == "object" && !Array.isArray(a)
+                  ? a.acceptance
+                  : null;
+            if (typeof i != "string") return { kind: "retryable" };
+            var l = W(i);
+            return l != null
+              ? { acceptance: l, kind: "ok" }
+              : { kind: "failed" };
+          } catch (e) {
+            return { kind: "retryable" };
+          } finally {
+            self.clearTimeout(r);
           }
         }),
         (t.lease = function (t) {
@@ -421,7 +460,7 @@ __d(
             u;
           try {
             u = await o("WAWebHatchVmReliabilityRun").trackHatchVmRunCall(
-              C[r],
+              L[r],
               this.$1(a, {
                 body: JSON.stringify(n),
                 headers: {
@@ -436,7 +475,7 @@ __d(
           } catch (e) {
             var d = l.signal.aborted;
             return (
-              R(r, d ? "timeout" : "transport"),
+              T(r, d ? "timeout" : "transport"),
               {
                 cause: d ? "timeout" : "network",
                 detail: d
@@ -468,9 +507,25 @@ __d(
         e
       );
     })();
-    ((l.extractVmId = E),
-      (l.isStandardVmType = I),
-      (l.WAWebHatchVmFetcher = N));
+    function B(e) {
+      return e === 401
+        ? "unauthorized"
+        : e === h || e === y || e >= C
+          ? "retryable"
+          : "failed";
+    }
+    function W(e) {
+      return e === "accepted"
+        ? "accepted"
+        : e === "not_accepted"
+          ? "not_accepted"
+          : e === "not_needed"
+            ? "not_needed"
+            : null;
+    }
+    ((l.extractVmId = x),
+      (l.isStandardVmType = P),
+      (l.WAWebHatchVmFetcher = O));
   },
   98,
 );

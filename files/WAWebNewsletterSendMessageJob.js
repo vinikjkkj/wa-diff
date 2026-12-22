@@ -12,6 +12,7 @@ __d(
     "WAWebMsgType",
     "WAWebNewsletterGatingUtils",
     "WAWebNewsletterValidationUtils",
+    "WAWebOfflineResumeSendBarrier",
     "WAWebOrchestratorNonPersistedJob",
     "WAWebOutgoingMessage",
     "WAWebPollCreationUtils",
@@ -108,20 +109,26 @@ __d(
         var s = _(n, e.mediaHandle);
         return babelHelpers.extends({}, l, {
           mediaHandle: s,
-          type: v(t),
-          messageAssociationTypeMixinArgs: b(n),
+          type: S(t),
+          messageAssociationTypeMixinArgs: v(n),
           contentId: e.contentId,
         });
       }
       return babelHelpers.extends({}, l, { type: r });
     }
     function y(e) {
-      switch (
-        (o("WAWebNewsletterValidationUtils").validateNewsletterJidOrThrow(
-          e.newsletterJid,
-        ),
-        e.type)
-      ) {
+      o("WAWebNewsletterValidationUtils").validateNewsletterJidOrThrow(
+        e.newsletterJid,
+      );
+      var t = o("WAWebOfflineResumeSendBarrier").getOfflineResumeSendBarrier();
+      return t == null
+        ? C(e)
+        : t.then(function () {
+            return C(e);
+          });
+    }
+    function C(e) {
+      switch (e.type) {
         case "edit": {
           var t = o("WAWebOutgoingMessage").createOutgoingMsgModelProtobuf(
               o("WAWebOutgoingMessage").OutgoingMessageOriginType.Newsletter,
@@ -144,11 +151,11 @@ __d(
               e.editType === "media"
                 ? babelHelpers.extends({}, l, {
                     type: "editMedia",
-                    mediaType: v(t),
+                    mediaType: S(t),
                     contentId: e.contentId,
                   })
                 : babelHelpers.extends({}, l, { type: "editText" });
-          return C(s);
+          return b(s);
         }
         case "pollCreation":
         case "pollResultSnapshot":
@@ -159,10 +166,10 @@ __d(
               e.msg,
             ),
             c = h(e, u);
-          return C(c);
+          return b(c);
         }
         case "revoke":
-          return C({
+          return b({
             messageId: e.messageId,
             newsletterJid: e.newsletterJid,
             type: "revoke",
@@ -170,7 +177,7 @@ __d(
             isWamoSub: e.isWamoSub === !0 || void 0,
           });
         case "reaction":
-          return C({
+          return b({
             type: "reaction",
             newsletterJid: e.newsletterJid,
             reactionCode: e.reactionCode,
@@ -178,7 +185,7 @@ __d(
             parentMsgServerId: e.parentMsgServerId,
           });
         case "pollVote":
-          return C({
+          return b({
             type: "pollVote",
             newsletterJid: e.newsletterJid,
             votes: e.votes,
@@ -193,7 +200,7 @@ __d(
               data: e.msg,
             },
           );
-          return C({
+          return b({
             messageId: e.msg.id.id,
             newsletterJid: e.newsletterJid,
             payload: o("encodeProtobuf")
@@ -210,12 +217,12 @@ __d(
           );
       }
     }
-    async function C(e) {
+    async function b(e) {
       var t = await c.load(),
         n = t.querySendNewsletterMessage;
       return n(e);
     }
-    function b(t) {
+    function v(t) {
       var n = t.associationType;
       if (n == null) return null;
       switch (n) {
@@ -266,7 +273,7 @@ __d(
           );
       }
     }
-    function v(e) {
+    function S(e) {
       var t = o("WAWebBackendJobsCommon").mediaTypeFromProtobuf(e);
       if (t == null)
         throw (

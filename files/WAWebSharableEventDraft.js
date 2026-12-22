@@ -18,37 +18,38 @@ __d(
         EndBeforeStart: "end_before_start",
         CallLinkTooFarAhead: "call_link_too_far_ahead",
       }),
-      u = 100,
-      c = 1e3,
-      d = 7200,
-      m = 1800,
-      p = 60,
-      _ = 1e3,
-      f = 1e6,
-      g = 30,
-      h = 5 * p,
-      y = 5 * 365,
-      C = 365,
-      b = 1440 * p,
-      v = [e.OneDay, e.OneHour, e.ThirtyMinutes, e.FifteenMinutes];
-    function S(e) {
+      u = 9,
+      c = 100,
+      d = 1e3,
+      m = 7200,
+      p = 1800,
+      _ = 60,
+      f = 1e3,
+      g = 1e6,
+      h = 30,
+      y = 5 * _,
+      C = 5 * 365,
+      b = 365,
+      v = 1440 * _,
+      S = [e.OneDay, e.OneHour, e.ThirtyMinutes, e.FifteenMinutes];
+    function R(e) {
       return {
         name: "",
         description: "",
-        startTsSec: E(e),
+        startTsSec: k(e),
         endTsSec: null,
         location: null,
         callLink: null,
         reminder: null,
-        allowPlusOne: !1,
+        maxAdditionalGuests: 0,
         cover: null,
       };
     }
-    function R(e, t) {
-      var n = S(e);
+    function L(e, t) {
+      var n = R(e);
       return babelHelpers.extends({}, n, {
         name: t,
-        endTsSec: n.startTsSec + m,
+        endTsSec: n.startTsSec + p,
         callLink: {
           mediaType: o("WAWebSharableEventStorageEnums")
             .SharableEventCallLinkMediaType.Video,
@@ -57,36 +58,36 @@ __d(
         cover: { kind: "none" },
       });
     }
-    function L(t, n) {
+    function E(t, n) {
       var r,
         o,
         a,
-        i = (r = x(t.startTsSec, t.reminderTsSec)) != null ? r : e.Never,
+        i = (r = $(t.startTsSec, t.reminderTsSec)) != null ? r : e.Never,
         l = t.callLinkMediaType,
         s = t.coverImageHandle,
-        u = t.locationLatitude,
-        c = t.locationLongitude,
-        d = t.locationName;
+        c = t.locationLatitude,
+        d = t.locationLongitude,
+        m = t.locationName;
       return {
         name: t.name,
         description: (o = t.description) != null ? o : "",
         startTsSec: t.startTsSec,
         endTsSec: t.endTsSec,
         location:
-          d == null || d === ""
+          m == null || m === ""
             ? null
             : {
-                name: d,
+                name: m,
                 address: t.locationAddress,
-                latitude: u,
-                longitude: c,
+                latitude: c,
+                longitude: d,
               },
         callLink:
           t.callLinkToken == null || t.callLinkToken === "" || l == null
             ? null
             : { mediaType: l, requireApproval: t.callLinkWaitingRoomEnabled },
-        reminder: D(i, t.startTsSec, n) ? e.Never : i,
-        allowPlusOne: t.maxAdditionalGuests > 0,
+        reminder: x(i, t.startTsSec, n) ? e.Never : i,
+        maxAdditionalGuests: Math.min(Math.max(0, t.maxAdditionalGuests), u),
         cover:
           s == null
             ? { kind: "none" }
@@ -97,81 +98,81 @@ __d(
               },
       };
     }
-    function E(e) {
-      var t = new Date(e * _);
+    function k(e) {
+      var t = new Date(e * f);
       return (
         t.setSeconds(0, 0),
-        t.setMinutes(t.getMinutes() < g ? g : 2 * g),
-        t.getTime() / _ - e <= h && t.setMinutes(t.getMinutes() + g),
-        t.getTime() / _
+        t.setMinutes(t.getMinutes() < h ? h : 2 * h),
+        t.getTime() / f - e <= y && t.setMinutes(t.getMinutes() + h),
+        t.getTime() / f
       );
     }
-    function k(e, t) {
+    function I(e, t) {
       var n = e.endTsSec;
       return babelHelpers.extends({}, e, {
         startTsSec: t,
         endTsSec: n == null ? null : n + t - e.startTsSec,
       });
     }
-    function I(t) {
+    function T(t) {
       return t.reminder != null
         ? t.reminder
         : t.callLink == null
           ? e.OneDay
           : e.OneHour;
     }
-    function T(t, n) {
+    function D(t, n) {
       var r,
         o,
-        a = I(t);
-      if (!D(a, t.startTsSec, n)) return a;
-      var i = (r = B(a)) != null ? r : 0;
-      return (o = v.find(function (e) {
+        a = T(t);
+      if (!x(a, t.startTsSec, n)) return a;
+      var i = (r = W(a)) != null ? r : 0;
+      return (o = S.find(function (e) {
         var r;
-        return ((r = B(e)) != null ? r : 0) < i && !D(e, t.startTsSec, n);
+        return ((r = W(e)) != null ? r : 0) < i && !x(e, t.startTsSec, n);
       })) != null
         ? o
         : e.Never;
     }
-    function D(e, t, n) {
-      var r = B(e);
+    function x(e, t, n) {
+      var r = W(e);
       return r != null && t - r <= n;
     }
-    function x(t, n) {
+    function $(t, n) {
       var r;
       if (n == null) return e.Never;
       var o = t - n;
       return (r = Array.from(e.members()).find(function (e) {
-        return B(e) === o;
+        return W(e) === o;
       })) != null
         ? r
         : null;
     }
-    function $(e, t, n) {
+    function P(e, t, n) {
       var r = new Set(),
         o = e.name.trim();
       o === ""
         ? r.add(s.NameMissing)
-        : F(o) > u &&
+        : O(o) > c &&
           o !== (n == null ? void 0 : n.name.trim()) &&
           r.add(s.NameTooLong);
       var a = e.description.trim();
-      F(a) > c &&
+      O(a) > d &&
         a !== (n == null ? void 0 : n.description.trim()) &&
         r.add(s.DescriptionTooLong);
-      var i = A(e, t, n);
+      var i = F(e, t, n);
       return (
         i != null && r.add(i),
         e.endTsSec != null &&
           e.endTsSec <= e.startTsSec &&
           r.add(s.EndBeforeStart),
         e.callLink != null &&
-          e.startTsSec - t > C * b &&
+          e.startTsSec - t > b * v &&
           r.add(s.CallLinkTooFarAhead),
         r
       );
     }
-    function P(e, t) {
+    function N(e, t) {
       var n,
         r,
         o = e.callLink,
@@ -183,11 +184,11 @@ __d(
         description: l === "" ? void 0 : l,
         start_ts_sec: e.startTsSec,
         end_ts_sec: (n = e.endTsSec) != null ? n : void 0,
-        reminder_ts_sec: (r = O(e, t)) != null ? r : void 0,
-        location: i == null ? void 0 : W(i),
-        max_additional_guests: e.allowPlusOne ? 1 : 0,
+        reminder_ts_sec: (r = B(e, t)) != null ? r : void 0,
+        location: i == null ? void 0 : q(i),
+        max_additional_guests: e.maxAdditionalGuests,
         hide_invitee_list: !1,
-        call_link_media_type: o == null ? void 0 : z(o.mediaType),
+        call_link_media_type: o == null ? void 0 : j(o.mediaType),
         call_link_waiting_room_enabled: o == null ? void 0 : o.requireApproval,
         cover_image_handle:
           (a == null ? void 0 : a.kind) === "preset" ? a.handle : void 0,
@@ -197,8 +198,8 @@ __d(
           (a == null ? void 0 : a.kind) === "photo" ? a.base64Jpeg : void 0,
       };
     }
-    function N(e, t, n, r, o) {
-      var a = { event_id: e, last_updated_ts_sec: Math.floor(t / f) },
+    function M(e, t, n, r, o) {
+      var a = { event_id: e, last_updated_ts_sec: Math.floor(t / g) },
         i = r.name.trim();
       i !== n.name.trim() && (a.name = i);
       var l = r.description.trim();
@@ -207,8 +208,8 @@ __d(
       if (
         (s && (a.start_ts_sec = r.startTsSec),
         r.endTsSec !== n.endTsSec && (a.end_ts_sec = r.endTsSec),
-        (s || I(r) !== I(n)) && (a.reminder_ts_sec = O(r, o)),
-        !U(r.location, n.location))
+        (s || T(r) !== T(n)) && (a.reminder_ts_sec = B(r, o)),
+        !V(r.location, n.location))
       )
         if (r.location == null) a.clear_location = !0;
         else {
@@ -225,49 +226,49 @@ __d(
               d == null || m == null ? null : { latitude: d, longitude: m },
           };
         }
-      r.allowPlusOne !== n.allowPlusOne &&
-        (a.max_additional_guests = r.allowPlusOne ? 1 : 0);
+      r.maxAdditionalGuests !== n.maxAdditionalGuests &&
+        (a.max_additional_guests = r.maxAdditionalGuests);
       var _ = r.callLink;
-      if (!V(_, n.callLink) || (_ != null && s)) {
-        var g;
+      if (!H(_, n.callLink) || (_ != null && s)) {
+        var f;
         ((a.start_ts_sec = r.startTsSec),
-          (a.call_link_media_type = _ == null ? null : z(_.mediaType)),
+          (a.call_link_media_type = _ == null ? null : j(_.mediaType)),
           (a.call_link_waiting_room_enabled =
-            (g = _ == null ? void 0 : _.requireApproval) != null ? g : !1));
+            (f = _ == null ? void 0 : _.requireApproval) != null ? f : !1));
       }
-      return G(r.cover) === G(n.cover)
+      return z(r.cover) === z(n.cover)
         ? a
-        : babelHelpers.extends({}, a, q(r.cover));
+        : babelHelpers.extends({}, a, U(r.cover));
     }
-    function M(e, t, n) {
-      return Object.keys(N("", 0, e, t, n)).length > w;
+    function w(e, t, n) {
+      return Object.keys(M("", 0, e, t, n)).length > A;
     }
-    var w = 2;
-    function A(e, t, n) {
+    var A = 2;
+    function F(e, t, n) {
       return e.startTsSec === (n == null ? void 0 : n.startTsSec)
         ? null
         : e.startTsSec < t
           ? s.StartInPast
-          : e.startTsSec - t > y * b
+          : e.startTsSec - t > C * v
             ? s.StartTooFarAhead
             : null;
     }
-    function F(e) {
+    function O(e) {
       return new TextEncoder().encode(e).length;
     }
-    function O(e, t) {
-      var n = B(T(e, t));
+    function B(e, t) {
+      var n = W(D(e, t));
       return n == null ? null : e.startTsSec - n;
     }
-    function B(t) {
+    function W(t) {
       return t === e.FifteenMinutes
-        ? 15 * p
+        ? 15 * _
         : t === e.ThirtyMinutes
-          ? 30 * p
+          ? 30 * _
           : t === e.OneHour
-            ? 60 * p
+            ? 60 * _
             : t === e.OneDay
-              ? b
+              ? v
               : t === e.Never
                 ? null
                 : (function () {
@@ -277,7 +278,7 @@ __d(
                     );
                   })();
     }
-    function W(e) {
+    function q(e) {
       var t = e.address,
         n = e.latitude,
         r = e.longitude,
@@ -289,7 +290,7 @@ __d(
           n == null || r == null ? void 0 : { latitude: n, longitude: r },
       };
     }
-    function q(e) {
+    function U(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -310,7 +311,7 @@ __d(
         return { cover_image_handle: null };
       })(e);
     }
-    function U(e, t) {
+    function V(e, t) {
       return (
         (e == null ? void 0 : e.name) === (t == null ? void 0 : t.name) &&
         (e == null ? void 0 : e.address) === (t == null ? void 0 : t.address) &&
@@ -320,7 +321,7 @@ __d(
           (t == null ? void 0 : t.longitude)
       );
     }
-    function V(e, t) {
+    function H(e, t) {
       return (
         (e == null ? void 0 : e.mediaType) ===
           (t == null ? void 0 : t.mediaType) &&
@@ -328,10 +329,10 @@ __d(
           (t == null ? void 0 : t.requireApproval)
       );
     }
-    function H(e, t) {
-      return G(e) === G(t);
+    function G(e, t) {
+      return z(e) === z(t);
     }
-    function G(e) {
+    function z(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -361,18 +362,18 @@ __d(
         );
       })(e);
     }
-    function z(e) {
+    function j(e) {
       return e ===
         o("WAWebSharableEventStorageEnums").SharableEventCallLinkMediaType.Voice
         ? "AUDIO"
         : "VIDEO";
     }
-    function j(e, t) {
+    function K(e, t) {
       return e.cover == null && t != null
         ? babelHelpers.extends({}, e, { cover: t })
         : e;
     }
-    function K(e) {
+    function Q(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -404,30 +405,31 @@ __d(
     }
     ((l.SharableEventReminder = e),
       (l.SharableEventDraftError = s),
-      (l.SHARABLE_EVENT_NAME_MAX_BYTES = u),
-      (l.SHARABLE_EVENT_DESCRIPTION_MAX_BYTES = c),
-      (l.SHARABLE_EVENT_DEFAULT_DURATION_SEC = d),
-      (l.SHARABLE_EVENT_SCHEDULED_CALL_DURATION_SEC = m),
-      (l.SHARABLE_EVENT_START_MAX_DAYS_AHEAD = y),
-      (l.SHARABLE_EVENT_CALL_LINK_MAX_DAYS_AHEAD = C),
-      (l.createSharableEventDraft = S),
-      (l.createSharableEventScheduledCallDraft = R),
-      (l.draftFromSharableEvent = L),
-      (l.getDefaultSharableEventStartTsSec = E),
-      (l.moveSharableEventDraftStart = k),
-      (l.getSharableEventDraftReminder = I),
-      (l.getSharableEventDraftUpcomingReminder = T),
-      (l.isSharableEventReminderPast = D),
-      (l.getSharableEventStoredReminder = x),
-      (l.getSharableEventDraftErrors = $),
-      (l.toCreateEventInput = P),
-      (l.toUpdateEventInput = N),
-      (l.hasSharableEventDraftChanges = M),
-      (l.isSameSharableEventDraftLocation = U),
-      (l.isSameSharableEventDraftCallLink = V),
-      (l.isSameSharableEventDraftCover = H),
-      (l.withSharableEventDefaultCover = j),
-      (l.getSharableEventDraftCoverUrl = K));
+      (l.SHARABLE_EVENT_MAX_ADDITIONAL_GUESTS = u),
+      (l.SHARABLE_EVENT_NAME_MAX_BYTES = c),
+      (l.SHARABLE_EVENT_DESCRIPTION_MAX_BYTES = d),
+      (l.SHARABLE_EVENT_DEFAULT_DURATION_SEC = m),
+      (l.SHARABLE_EVENT_SCHEDULED_CALL_DURATION_SEC = p),
+      (l.SHARABLE_EVENT_START_MAX_DAYS_AHEAD = C),
+      (l.SHARABLE_EVENT_CALL_LINK_MAX_DAYS_AHEAD = b),
+      (l.createSharableEventDraft = R),
+      (l.createSharableEventScheduledCallDraft = L),
+      (l.draftFromSharableEvent = E),
+      (l.getDefaultSharableEventStartTsSec = k),
+      (l.moveSharableEventDraftStart = I),
+      (l.getSharableEventDraftReminder = T),
+      (l.getSharableEventDraftUpcomingReminder = D),
+      (l.isSharableEventReminderPast = x),
+      (l.getSharableEventStoredReminder = $),
+      (l.getSharableEventDraftErrors = P),
+      (l.toCreateEventInput = N),
+      (l.toUpdateEventInput = M),
+      (l.hasSharableEventDraftChanges = w),
+      (l.isSameSharableEventDraftLocation = V),
+      (l.isSameSharableEventDraftCallLink = H),
+      (l.isSameSharableEventDraftCover = G),
+      (l.withSharableEventDefaultCover = K),
+      (l.getSharableEventDraftCoverUrl = Q));
   },
   98,
 );

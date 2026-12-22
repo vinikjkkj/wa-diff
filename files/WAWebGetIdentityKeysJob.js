@@ -5,6 +5,7 @@ __d(
     "WADeprecatedWapParser",
     "WALogger",
     "WAWap",
+    "WAWebAeaModuleLoadObserver",
     "WAWebCommsWapMd",
     "WAWebCryptoCurve25519",
     "WAWebJidToWid",
@@ -23,22 +24,34 @@ __d(
       c,
       d,
       m,
-      p = new (r("WADeprecatedWapParser"))("identityKeysParser", function (e) {
+      p = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "KeyResponseMonitor",
+        function () {
+          return n("cr:510");
+        },
+      ),
+      _ = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "KeyResponseRules",
+        function () {
+          return n("cr:475");
+        },
+      ),
+      f = new (r("WADeprecatedWapParser"))("identityKeysParser", function (e) {
         return e.child("list").mapChildren(function (e) {
           if (e.hasChild("error")) {
             var t = e.child("error"),
-              a = t.attrInt("code"),
-              i = t.attrString("text");
-            throw r("err")("identityKeysParser bad response: " + a + " " + i);
+              n = t.attrInt("code"),
+              a = t.attrString("text");
+            throw r("err")("identityKeysParser bad response: " + n + " " + a);
           } else {
-            var l;
+            var i, l;
             return {
               aeaEvidence:
-                (l =
-                  n("cr:475") == null
+                (i =
+                  (l = _()) == null
                     ? void 0
-                    : n("cr:475").parseAeaEvidenceFromIdentity(e)) != null
-                  ? l
+                    : l.parseAeaEvidenceFromIdentity(e)) != null
+                  ? i
                   : null,
               type: e.child("type").contentBytes(1),
               identity: e.child("identity").contentBytes(32),
@@ -49,7 +62,7 @@ __d(
           }
         });
       });
-    async function _(t) {
+    async function g(t) {
       var n = await o("WAWebSignalProtocolStore")
           .getPersistSignalProtocolStore()
           .bulkLoadIdentityKey(
@@ -79,7 +92,7 @@ __d(
         r.length,
         t.length,
       );
-      var a = f(r, await g(r));
+      var a = y(r, await C(r));
       if (a.length !== 0) {
         var i = a.map(function (e) {
             var t = e.identity,
@@ -90,21 +103,24 @@ __d(
               a = o("WAWebSignalCommonUtils").createSignalAddress(e.user);
             return { identityKey: r, identifier: a.toString() };
           }),
-          l = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses(
-            a.map(function (e) {
-              var t = e.aeaEvidence,
-                n = e.identity,
-                r = e.user;
-              return { aeaEvidence: t, identity: n, wid: r };
-            }),
-          );
+          l = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses(h(a));
         (await o("WAWebSignalProtocolStore")
           .getPersistSignalProtocolStore()
           .bulkCreateIdentity(i),
-          await h(l));
+          await b(l));
       }
     }
-    function f(e, t) {
+    function h(e) {
+      var t,
+        n = (t = p()) == null ? void 0 : t.createIdentityBusinessRead(e);
+      return e.map(function (e) {
+        var t = e.aeaEvidence,
+          r = e.identity,
+          o = e.user;
+        return { aeaEvidence: t, identity: r, identityBusinessRead: n, wid: o };
+      });
+    }
+    function y(e, t) {
       var n = new Map(
           e.map(function (e) {
             return [o("WAWebSignalCommonUtils").createSignalAddress(e), e];
@@ -131,7 +147,7 @@ __d(
         r
       );
     }
-    async function g(e) {
+    async function C(e) {
       var t = new Map();
       if (
         (e.forEach(function (e) {
@@ -156,13 +172,13 @@ __d(
           },
           o("WAWap").wap("identity", null, n),
         ),
-        i = await o("WADeprecatedSendIq").deprecatedSendIq(a, p);
+        i = await o("WADeprecatedSendIq").deprecatedSendIq(a, f);
       if (!i.success)
         throw r("err")("getIdentityKeys bad response " + String(i));
       return i.result;
     }
-    async function h(e) {
-      var t = n("cr:510");
+    async function b(e) {
+      var t = p();
       if (
         !(
           t == null ||
@@ -171,12 +187,12 @@ __d(
           })
         )
       ) {
-        var a = e[0];
+        var n = e[0];
         if (
           !(
             e.length === 1 &&
-            a != null &&
-            (await t.tryCommitInitialE2eeKeyResponse(a)) !== "not_stored"
+            n != null &&
+            (await t.tryCommitInitialE2eeKeyResponse(n)) !== "not_stored"
           )
         ) {
           try {
@@ -229,7 +245,7 @@ __d(
         }
       }
     }
-    l.getAndStoreIdentityKeys = _;
+    l.getAndStoreIdentityKeys = g;
   },
   98,
 );

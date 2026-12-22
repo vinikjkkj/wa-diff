@@ -19,169 +19,169 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["openSocket", "postedAt", "routingInfo"],
+    var e = ["openSocket", "postedAt", "routingInfo", "workerGeneration"],
       s;
     function u(e, t) {
-      var n = function (n) {
-        n instanceof o("WAErrors").Disconnected ||
-          o("WALogger")
-            .ERROR(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "[comms][worker] route ",
-                  " failed",
-                ])),
-              e,
-            )
-            .catching(r("getErrorSafe")(n))
-            .sendLogs("comms-worker-handler-error");
-      };
+      t instanceof o("WAErrors").Disconnected ||
+        o("WALogger")
+          .ERROR(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[comms][worker] route ",
+                " failed",
+              ])),
+            e,
+          )
+          .catching(r("getErrorSafe")(t))
+          .sendLogs("comms-worker-handler-error");
+    }
+    function c(e, t) {
       return function () {
-        var e;
+        var n;
         try {
-          e = t.apply(void 0, arguments);
-        } catch (e) {
-          throw (n(e), e);
+          n = t.apply(void 0, arguments);
+        } catch (t) {
+          throw (u(e, t), t);
         }
-        return e instanceof Promise
-          ? e.catch(function (e) {
-              throw (n(e), e);
+        return n instanceof Promise
+          ? n.catch(function (t) {
+              throw (u(e, t), t);
             })
-          : e;
+          : n;
       };
     }
-    function c(t, n) {
+    function d(t, n) {
       var a = n.abPropsReady,
         i = n.commsReady,
         l = n.storageReady,
         s = Promise.all([i, a.promise.catch(r("WAWebNoop"))]).then(
           r("WAWebNoop"),
         ),
-        c = o("WAWebCommsConfigWorker").createGetCommsConfigWorker(t, l),
-        d = function (t) {
+        d = o("WAWebCommsConfigWorker").createGetCommsConfigWorker(t, l),
+        m = function (t) {
           return Promise.resolve(t);
         },
-        m = new Map(),
-        p = function () {
+        p = new Map(),
+        _ = function () {
           return o("WAComms").singletonOrThrowIfUninitialized(
             "comms-worker-proxy",
           );
         };
       return {
-        sendIq: u("sendIq", async function (e) {
+        sendIq: c("sendIq", async function (e) {
           var t = e.abortToken,
             n = e.attachToSocket,
             r = e.iq,
             a = e.timeoutSeconds,
             i = e.type;
           await s;
-          var l = await o("WAWap").decodeStanza(r, d),
+          var l = await o("WAWap").decodeStanza(r, m),
             u = new AbortController();
-          m.set(t, u);
+          p.set(t, u);
           try {
-            var c = await p().sendIq({
+            var c = await _().sendIq({
                 attachToSocket: n,
                 iq: l,
                 signal: u.signal,
                 timeoutSeconds: a,
                 type: i,
               }),
-              _ = o("WAWap").encodeStanza(c);
-            return o("WATransferableResult").withTransferables(_, [_.buffer]);
+              d = o("WAWap").encodeStanza(c);
+            return o("WATransferableResult").withTransferables(d, [d.buffer]);
           } finally {
-            m.delete(t);
+            p.delete(t);
           }
         }),
-        abortSendIq: u("abortSendIq", async function (e) {
+        abortSendIq: c("abortSendIq", async function (e) {
           var t,
             n = e.abortToken;
-          (await s, (t = m.get(n)) == null || t.abort());
+          (await s, (t = p.get(n)) == null || t.abort());
         }),
-        callStanza: u("callStanza", async function (e) {
+        callStanza: c("callStanza", async function (e) {
           var t = e.flags,
             n = e.stanza;
           await s;
-          var r = await o("WAWap").decodeStanza(n, d);
-          await p().callStanza(r, t);
+          var r = await o("WAWap").decodeStanza(n, m);
+          await _().callStanza(r, t);
         }),
-        castStanza: u("castStanza", async function (e) {
+        castStanza: c("castStanza", async function (e) {
           var t = e.flags,
             n = e.stanza;
           await s;
-          var r = await o("WAWap").decodeStanza(n, d);
-          return p().castStanzaIfConnected(r, t);
+          var r = await o("WAWap").decodeStanza(n, m);
+          return _().castStanzaIfConnected(r, t);
         }),
-        sendPing: u("sendPing", async function () {
-          return (await s, p().sendPing());
+        sendPing: c("sendPing", async function () {
+          return (await s, _().sendPing());
         }),
-        waitForNetworkHealth: u("waitForNetworkHealth", async function () {
-          return (await s, p().waitForNetworkHealth());
+        waitForNetworkHealth: c("waitForNetworkHealth", async function () {
+          return (await s, _().waitForNetworkHealth());
         }),
-        startHandlingRequests: u("startHandlingRequests", async function () {
-          return (await s, p().startHandlingRequests());
+        startHandlingRequests: c("startHandlingRequests", async function () {
+          return (await s, _().startHandlingRequests());
         }),
-        socketLoopIteration: u("socketLoopIteration", async function () {
-          return (await s, p().socketLoopIteration());
+        socketLoopIteration: c("socketLoopIteration", async function () {
+          return (await s, _().socketLoopIteration());
         }),
-        trySoftCloseSocket: u("trySoftCloseSocket", async function (e) {
+        trySoftCloseSocket: c("trySoftCloseSocket", async function (e) {
           var t = e.reason;
-          return (await s, p().trySoftCloseSocket(t));
+          return (await s, _().trySoftCloseSocket(t));
         }),
-        stopComms: u("stopComms", async function (e) {
+        stopComms: c("stopComms", async function (e) {
           var t = e.reason;
-          return (await s, p().stopComms(t));
+          return (await s, _().stopComms(t));
         }),
-        closeSocket: u("closeSocket", async function (e) {
+        closeSocket: c("closeSocket", async function (e) {
           var t = e.reason;
-          return (await s, p().closeSocket(t));
+          return (await s, _().closeSocket(t));
         }),
-        closeSocketInDebugMode: u("closeSocketInDebugMode", async function () {
-          return (await s, p().closeSocketInDebugMode());
+        closeSocketInDebugMode: c("closeSocketInDebugMode", async function () {
+          return (await s, _().closeSocketInDebugMode());
         }),
-        closeSocketAndPreventRetry: u(
+        closeSocketAndPreventRetry: c(
           "closeSocketAndPreventRetry",
           async function (e) {
             var t = e.reason;
-            return (await s, p().closeSocketAndPreventRetry(t));
+            return (await s, _().closeSocketAndPreventRetry(t));
           },
         ),
-        closeSocketAndPause: u("closeSocketAndPause", async function (e) {
+        closeSocketAndPause: c("closeSocketAndPause", async function (e) {
           var t = e.reason;
-          return (await s, p().closeSocketAndPause(t));
+          return (await s, _().closeSocketAndPause(t));
         }),
-        closeSocketAndResume: u("closeSocketAndResume", async function (e) {
+        closeSocketAndResume: c("closeSocketAndResume", async function (e) {
           var t = e.reason;
-          return (await s, p().closeSocketAndResume(t));
+          return (await s, _().closeSocketAndResume(t));
         }),
-        openSocketLoop: u("openSocketLoop", async function () {
-          return (await s, p().openSocketLoop());
+        openSocketLoop: c("openSocketLoop", async function () {
+          return (await s, _().openSocketLoop());
         }),
-        maybeResetSocketLoop: u("maybeResetSocketLoop", async function () {
-          return (await s, p().maybeResetSocketLoop());
+        maybeResetSocketLoop: c("maybeResetSocketLoop", async function () {
+          return (await s, _().maybeResetSocketLoop());
         }),
-        forceResetSocketLoop: u("forceResetSocketLoop", async function () {
-          return (await s, p().forceResetSocketLoop());
+        forceResetSocketLoop: c("forceResetSocketLoop", async function () {
+          return (await s, _().forceResetSocketLoop());
         }),
-        forceAbortSocketConnection: u(
+        forceAbortSocketConnection: c(
           "forceAbortSocketConnection",
           async function () {
-            return (await s, p().forceAbortSocketConnection());
+            return (await s, _().forceAbortSocketConnection());
           },
         ),
-        onStreamErrorReceived: u("onStreamErrorReceived", async function () {
-          return (await s, p().onStreamErrorReceived());
+        onStreamErrorReceived: c("onStreamErrorReceived", async function () {
+          return (await s, _().onStreamErrorReceived());
         }),
-        cancelDeadSocketTimer: u("cancelDeadSocketTimer", async function () {
-          return (await s, p().cancelDeadSocketTimer());
+        cancelDeadSocketTimer: c("cancelDeadSocketTimer", async function () {
+          return (await s, _().cancelDeadSocketTimer());
         }),
-        deprecatedSendStanzaAndReturnAck: u(
+        deprecatedSendStanzaAndReturnAck: c(
           "deprecatedSendStanzaAndReturnAck",
           async function (e) {
             var t = e.currentSocketDeadlineMs,
               n = e.expectedAck,
               r = e.stanza;
             await s;
-            var a = await o("WAWap").decodeStanza(r, d),
+            var a = await o("WAWap").decodeStanza(r, m),
               i = await o(
                 "WADeprecatedSendIq",
               ).deprecatedSendStanzaAndReturnAck(a, n, t),
@@ -189,12 +189,42 @@ __d(
             return o("WATransferableResult").withTransferables(l, [l.buffer]);
           },
         ),
-        createComms: u("createComms", async function (n) {
+        sendStanzaOnSocketAndReturnAck: c(
+          "sendStanzaOnSocketAndReturnAck",
+          async function (e) {
+            var n = e.expectedAck,
+              r = e.frameQueueNotificationId,
+              a = e.socketId,
+              i = e.stanza,
+              l;
+            try {
+              (await s, (l = await o("WAWap").decodeStanza(i, m)));
+            } catch (e) {
+              return (u("sendStanzaOnSocketAndReturnAck", e), null);
+            }
+            var c = await o(
+              "WADeprecatedSendIq",
+            ).sendStanzaOnSocketAndReturnAck(l, n, a, {
+              onFrameQueued: function () {
+                return t.fireAndForget(
+                  "mainthread_comms",
+                  "onStanzaFrameQueued",
+                  { frameQueueNotificationId: r },
+                );
+              },
+            });
+            if (c == null) return null;
+            var d = o("WAWap").encodeStanza(c);
+            return o("WATransferableResult").withTransferables(d, [d.buffer]);
+          },
+        ),
+        createComms: c("createComms", async function (n) {
           var r = n.openSocket,
             i = n.postedAt,
             l = n.routingInfo,
-            u = babelHelpers.objectWithoutPropertiesLoose(n, e),
-            m = o("WAWebLoginTimings").annotateCreateCommsReceived(
+            u = n.workerGeneration,
+            c = babelHelpers.objectWithoutPropertiesLoose(n, e),
+            p = o("WAWebLoginTimings").annotateCreateCommsReceived(
               i,
               a.resolveWasCalled(),
             );
@@ -206,32 +236,32 @@ __d(
             o("WAWebPageLoadLogging").endPageLoadQplMeasure(
               "createCommsWaitForWorkerState",
             ),
-            o("WAWebLoginTimings").annotateCommsGatePassed(m));
-          var p = c(u, l);
+            o("WAWebLoginTimings").annotateCommsGatePassed(p));
+          var _ = d(c, l);
           o("WAComms").startComms(
             async function (e, n, r, a) {
               var i = a != null ? a : o("WAWap").encodeStanzaWithoutHeader(e),
                 l = await t.sendAndReceive(
                   "mainthread_comms",
                   "handleStanza",
-                  { stanza: i, socketId: n, size: r },
+                  { stanza: i, socketId: n, size: r, workerGeneration: u },
                   !0,
                   void 0,
                   void 0,
                   [i.buffer],
                 );
               return l instanceof Uint8Array
-                ? o("WAWap").decodeStanza(l, d)
+                ? o("WAWap").decodeStanza(l, m)
                 : l;
             },
-            p,
+            _,
             function (e) {
               return Promise.resolve(o("WAGzip").inflate(e));
             },
             r,
           );
         }),
-        setUnifiedSessionId: u("setUnifiedSessionId", function (e) {
+        setUnifiedSessionId: c("setUnifiedSessionId", function (e) {
           var t = e.unifiedSessionId;
           (o("WAWebCommsUnifiedSessionId").setCommsUnifiedSessionId(t),
             o("WAWebBackendWorkerRegistrationState").isRegistered() &&
@@ -240,7 +270,7 @@ __d(
         }),
       };
     }
-    l.createCommsWorkerHandlers = c;
+    l.createCommsWorkerHandlers = d;
   },
   98,
 );

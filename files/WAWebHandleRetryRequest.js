@@ -3,6 +3,7 @@ __d(
   [
     "WAJids",
     "WALogger",
+    "WAWebAeaModuleLoadObserver",
     "WAWebAeaRollout",
     "WAWebApiContact",
     "WAWebApiDeviceList",
@@ -43,8 +44,38 @@ __d(
     "gkx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f, g, h, y, C;
-    async function b(t, a) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m,
+      p,
+      _,
+      f,
+      g,
+      h,
+      y,
+      C,
+      b = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "AccountCategory",
+        function () {
+          return n("cr:17733");
+        },
+      ),
+      v = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "IdentityChangeBaseline",
+        function () {
+          return n("cr:17732");
+        },
+      ),
+      S = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "SendReconciler",
+        function () {
+          return n("cr:627");
+        },
+      );
+    async function R(t, a) {
       var i = await o("WAWebRetryRequestChatResolution").getActualChatInfo(t);
       if (i.error) {
         o("WALogger")
@@ -83,7 +114,7 @@ __d(
               var e = !1;
               try {
                 var i = p.isStatus() || c.isStatus(),
-                  C = E(t, i),
+                  C = T(t, i),
                   b = C
                     ? o("WAWebProcessRetryKeyBundle").loadGroupSentMessage(
                         c,
@@ -91,29 +122,29 @@ __d(
                       )
                     : Promise.resolve(null);
                 if (C) {
-                  var R;
+                  var v;
                   y =
-                    (R = o(
+                    (v = o(
                       "WAWebGroupRootKeyEntryPoints",
                     ).maybeAdmitGroupProtocolRetry(c, b, t)) == null
                       ? void 0
-                      : R.catch(function (e) {
-                          throw (v(e), e);
+                      : v.catch(function (e) {
+                          throw (L(e), e);
                         });
                 }
-                var L = await b,
-                  k =
-                    (L == null ? void 0 : L.msgRecord.data.isGroupStatus) ===
+                var S = await b,
+                  R =
+                    (S == null ? void 0 : S.msgRecord.data.isGroupStatus) ===
                     !0,
-                  T = i || k,
-                  D = T
+                  k = i || R,
+                  I = k
                     ? o("WAWebStatusSessionGatingUtils").getStatusSessionScope()
                     : a != null
                       ? a
                       : await o(
                           "WAWebVoipCallKeySessionScope",
                         ).resolveCallRetrySessionScope(t),
-                  x = T ? D : void 0;
+                  D = k ? I : void 0;
                 (o("WALogger").LOG(
                   s ||
                     (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -124,12 +155,12 @@ __d(
                     ])),
                   p.toLogString(),
                   c.toLogString(),
-                  D,
+                  I,
                 ),
                   (e = !0));
                 var $ = await y;
                 if (((e = !1), $ != null)) return $;
-                var P = await I(c, t, D);
+                var P = await x(c, t, I);
                 if (P == null) return;
                 var N = P.originalMsgId,
                   M = P.requester;
@@ -152,18 +183,18 @@ __d(
                   }
                   if (h === "voip_1x1_retry") return;
                   if (h === "retry") {
-                    await S({
+                    await E({
                       accountLid: l,
                       chat: c,
-                      groupSentMessage: L,
+                      groupSentMessage: S,
                       lidOrigin: m,
                       participant: _,
                       receivedFrom: p,
                       recipient: f,
                       retryCount: g,
                       retryResult: P,
-                      sessionScope: D,
-                      wamSessionScope: x,
+                      sessionScope: I,
+                      wamSessionScope: D,
                     });
                     break e;
                   }
@@ -205,11 +236,11 @@ __d(
           }),
         b = C != null ? C : await y;
       if (
-        (b == null || b.run == null || b.run().catch(v), C == null && b == null)
+        (b == null || b.run == null || b.run().catch(L), C == null && b == null)
       )
         return C;
     }
-    function v(e) {
+    function L(e) {
       o("WALogger")
         .WARN(
           c ||
@@ -220,8 +251,9 @@ __d(
         .catching(r("getErrorSafe")(e))
         .sendLogs("group-root-key-protocol-retry-failed", { sampling: 0.01 });
     }
-    async function S(e) {
-      var t = e.accountLid,
+    async function E(e) {
+      var t,
+        n = e.accountLid,
         r = e.chat,
         a = e.groupSentMessage,
         i = e.lidOrigin,
@@ -237,36 +269,36 @@ __d(
         h = m.isPq,
         y = m.originalMsgId,
         C = m.previousIdentityKey,
-        b = m.requester,
-        v = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
+        v = m.requester,
+        S = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
           chat: r,
           identity: f,
           isPq: h,
           loadedSentMessage: a != null ? a : void 0,
           originalMsgId: y,
-          requester: b,
+          requester: v,
           retryCount: c,
           sessionScope: _,
         }),
-        S =
-          v == null
+        R =
+          S == null
             ? o("WAWebApiContact").getAlternateDeviceWid(
-                o("WAWebWidFactory").createDeviceWidFromWidOrThrow(b),
+                o("WAWebWidFactory").createDeviceWidFromWidOrThrow(v),
               )
             : null;
       if (
-        (S &&
-          (v = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
+        (R &&
+          (S = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
             chat: r,
             identity: f,
             isAlternateRequester: !0,
             isPq: h,
             originalMsgId: y,
-            requester: S,
+            requester: R,
             retryCount: c,
             sessionScope: _,
           })),
-        v == null)
+        S == null)
       ) {
         o("WALogger").WARN(
           d ||
@@ -276,32 +308,30 @@ __d(
         );
         return;
       }
-      var L = v,
+      var L = S,
         E = L.msgRecord,
         I = L.retryContext,
-        T = R(b, C, f, v.isIdentityChangedSinceSend);
+        T = k(v, C, f, S.isIdentityChangedSinceSend);
       if (
-        !(await k(
-          (n("cr:17733") == null
-            ? void 0
-            : n("cr:17733").isAeaBotAccount(r)) === !0
-            ? o("WAWebWidFactory").asUserWidOrThrow(b)
-            : t != null
-              ? t
+        !(await D(
+          ((t = b()) == null ? void 0 : t.isAeaBotAccount(r)) === !0
+            ? o("WAWebWidFactory").asUserWidOrThrow(v)
+            : n != null
+              ? n
               : r,
-          b,
+          v,
           E,
           T,
           f == null ? void 0 : f.identityKey,
-          v.primaryWithoutDelivery === !0
+          S.primaryWithoutDelivery === !0
             ? {
                 keyBeforePreparation: C,
-                rangeIndicatesKeyChange: v.isIdentityChangedSinceSend,
+                rangeIndicatesKeyChange: S.isIdentityChangedSinceSend,
               }
             : void 0,
         ))
       ) {
-        var D = {
+        var x = {
           to: s,
           participant: l,
           msgRecord: E,
@@ -310,25 +340,25 @@ __d(
           isLidBot: g,
           sessionScope: p,
         };
-        (u && (D.recipient = u),
-          i && (D.lidOrigin = i),
-          t && (D.accountLid = t),
-          v.identityPin != null && (D.identityKey = v.identityPin),
-          await o("WAWebSendRetryMsgJob").sendRetry(D));
+        (u && (x.recipient = u),
+          i && (x.lidOrigin = i),
+          n && (x.accountLid = n),
+          S.identityPin != null && (x.identityKey = S.identityPin),
+          await o("WAWebSendRetryMsgJob").sendRetry(x));
       }
     }
-    function R(e, t, n, r) {
-      return L(e)
+    function k(e, t, n, r) {
+      return I(e)
         ? !1
         : t == null || t !== (n == null ? void 0 : n.identityKey) || r;
     }
-    function L(e) {
+    function I(e) {
       return (
         e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID) ||
         o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(e)
       );
     }
-    function E(e, t) {
+    function T(e, t) {
       var n = e.retryCount,
         r = e.type;
       return (
@@ -338,36 +368,36 @@ __d(
         r !== "voip_1x1_retry"
       );
     }
-    async function k(e, t, a, i, l, s) {
+    async function D(e, t, n, a, i, l) {
+      var s,
+        u = S();
       if (
-        n("cr:627") == null ||
-        (n("cr:17733") == null
-          ? void 0
-          : n("cr:17733").isRegularUserOrAeaBot(e)) !== !0 ||
+        u == null ||
+        ((s = b()) == null ? void 0 : s.isRegularUserOrAeaBot(e)) !== !0 ||
         o("WAWebUserUtils").isMeAccount(t)
       )
         return !1;
       try {
-        var u = await n("cr:627").isAeaRetryBlocked(
+        var c = await u.isAeaRetryBlocked(
           babelHelpers.extends(
             {
               recipient: e,
               message: o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
                 o("WAWebOutgoingMessage").OutgoingMessageOriginType.Retry,
-                a,
+                n,
               ),
               isBotFeedbackMessage: o(
                 "WAWebMsgGetters",
-              ).getIsBotFeedbackMessage(a.data),
-              isIdentityChangedSinceSend: i,
+              ).getIsBotFeedbackMessage(n.data),
+              isIdentityChangedSinceSend: a,
               requester: t,
-              authorizedIdentityKey: l,
+              authorizedIdentityKey: i,
             },
-            s != null ? { primaryRetryObservation: s } : null,
+            l != null ? { primaryRetryObservation: l } : null,
           ),
         );
         return (
-          u &&
+          c &&
             o("WALogger").LOG(
               m ||
                 (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -376,7 +406,7 @@ __d(
                 ])),
               t.toLogString(),
             ),
-          u
+          c
         );
       } catch (e) {
         return (
@@ -393,16 +423,16 @@ __d(
         );
       }
     }
-    async function I(e, t, r) {
-      var a = t.isLid,
-        i = a === void 0 ? !1 : a,
-        l = t.offline,
-        s = t.originalMsgId,
-        u = t.retryCount,
-        c = T(e, t);
-      if (c.type !== "candidate") {
+    async function x(e, t, n) {
+      var r = t.isLid,
+        a = r === void 0 ? !1 : r,
+        i = t.offline,
+        l = t.originalMsgId,
+        s = t.retryCount,
+        u = $(e, t);
+      if (u.type !== "candidate") {
         e: {
-          if (c.type === "cap_exhausted") {
+          if (u.type === "cap_exhausted") {
             o("WALogger")
               .LOG(
                 _ ||
@@ -411,13 +441,13 @@ __d(
                     " for ",
                     "",
                   ])),
-                u,
+                s,
                 e.toLogString(),
               )
               .sendLogs("retry-request-cap-exhausted", { sampling: 0.01 });
             break e;
           }
-          if (c.type === "missing_requester") {
+          if (u.type === "missing_requester") {
             o("WALogger").WARN(
               f ||
                 (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -428,16 +458,16 @@ __d(
           }
           throw Error(
             "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-              c.type,
+              u.type,
           );
         }
         return;
       }
-      var d = c.requester,
-        m = d.device || 0;
+      var c = u.requester,
+        d = c.device || 0;
       try {
-        var p = await o("WAWebApiDeviceList").hasDevice(d, m);
-        if (!p) {
+        var m = await o("WAWebApiDeviceList").hasDevice(c, d);
+        if (!m) {
           (o("WALogger").WARN(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -445,8 +475,8 @@ __d(
                 " not found for ",
                 "",
               ])),
-            m,
-            d.user,
+            d,
+            c.user,
           ),
             o("WALogger")
               .WARN(
@@ -458,8 +488,8 @@ __d(
                     "",
                   ])),
                 e.isUser(),
-                d.isLid(),
-                i,
+                c.isLid(),
+                a,
               )
               .sendLogs("no-device-found-for-retry-request", {
                 sampling: 0.001,
@@ -467,9 +497,9 @@ __d(
             new (o(
               "WAWebMdRetryFromUnknownDeviceWamEvent",
             ).MdRetryFromUnknownDeviceWamEvent)({
-              offline: l,
+              offline: i,
               senderType:
-                m === o("WAJids").DEFAULT_DEVICE_ID
+                d === o("WAJids").DEFAULT_DEVICE_ID
                   ? o("WAWebWamEnumDeviceType").DEVICE_TYPE.PRIMARY
                   : o("WAWebWamEnumDeviceType").DEVICE_TYPE.COMPANION,
             }).commit());
@@ -478,36 +508,38 @@ __d(
         return await o("WAWebSendMsgQueueMap").sendMsgQueueMap.enqueue(
           e.toString(),
           async function () {
-            var a,
-              l = await o("WAWebSignalProtocolStore")
+            var r,
+              i,
+              s,
+              u = await o("WAWebSignalProtocolStore")
                 .getPersistSignalProtocolStore()
                 .getIdentityWithRowId(
-                  o("WAWebSignalCommonUtils").createSignalAddress(d),
+                  o("WAWebSignalCommonUtils").createSignalAddress(c),
                 ),
-              u =
-                (a = l == null ? void 0 : l.identityKey) != null
-                  ? a
-                  : n("cr:17732") == null
+              d =
+                (r = u == null ? void 0 : u.identityKey) != null
+                  ? r
+                  : (i = v()) == null
                     ? void 0
-                    : n("cr:17732").readAeaIdentityChangeBaselineKey(d),
-              c = await x(e, d, r);
-            (await D(e, t, d, r),
-              await (n("cr:17732") == null
+                    : i.readAeaIdentityChangeBaselineKey(c),
+              m = await N(e, c, n);
+            (await P(e, t, c, n),
+              await ((s = v()) == null
                 ? void 0
-                : n("cr:17732").restoreAeaIdentityChangeBaseline(d)));
-            var m = await o("WAWebSignalProtocolStore")
+                : s.restoreAeaIdentityChangeBaseline(c)));
+            var p = await o("WAWebSignalProtocolStore")
               .getPersistSignalProtocolStore()
               .getIdentityWithRowId(
-                o("WAWebSignalCommonUtils").createSignalAddress(d),
+                o("WAWebSignalCommonUtils").createSignalAddress(c),
               );
             return {
-              originalMsgId: s,
+              originalMsgId: l,
               chat: e,
-              requester: d,
-              isLidBot: i,
-              identity: m,
-              previousIdentityKey: u,
-              isPq: c,
+              requester: c,
+              isLidBot: a,
+              identity: p,
+              previousIdentityKey: d,
+              isPq: m,
             };
           },
         );
@@ -522,7 +554,7 @@ __d(
         );
       }
     }
-    function T(e, t) {
+    function $(e, t) {
       var n = t.from,
         r = t.participant,
         a = t.retryCount;
@@ -533,7 +565,7 @@ __d(
         ? { type: "missing_requester" }
         : { type: "candidate", requester: i };
     }
-    async function D(e, t, n, r) {
+    async function P(e, t, n, r) {
       var a;
       if (o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(n)) {
         await o(
@@ -541,7 +573,7 @@ __d(
         ).applyRetryReceiptToSharedPrekeyBundle(t);
         return;
       }
-      if (!L(n)) {
+      if (!I(n)) {
         await o("WAWebUpdateLocalSignalSession").updateLocalSignalSession(
           e,
           t,
@@ -577,9 +609,9 @@ __d(
             )));
       }
     }
-    async function x(e, t, n) {
+    async function N(e, t, n) {
       try {
-        if (!$(e, t, n)) return null;
+        if (!M(e, t, n)) return null;
         var r = await o("WAWebManageE2ESessionsJob").getSignalSessionWids([t]),
           a = r.pq;
         return a.length > 0;
@@ -597,7 +629,7 @@ __d(
         );
       }
     }
-    function $(e, t, n) {
+    function M(e, t, n) {
       return (
         e.isUser() &&
         n === o("WAWebSessionScope").SessionScope.DEFAULT &&
@@ -608,7 +640,7 @@ __d(
         o("WAWebPQGatingUtils").isPq1on1MessageEnabled()
       );
     }
-    l.handleRetryRequest = b;
+    l.handleRetryRequest = R;
   },
   98,
 );

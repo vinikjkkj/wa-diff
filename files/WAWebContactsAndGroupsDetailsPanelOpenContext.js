@@ -3,10 +3,9 @@ __d(
   ["react"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = u(!1);
-    l.ContactsAndGroupsDetailsPanelOpenContext = c;
+      s = (e || (e = o("react"))).createContext,
+      u = s(!1);
+    l.ContactsAndGroupsDetailsPanelOpenContext = u;
   },
   98,
 );

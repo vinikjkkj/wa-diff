@@ -1,65 +1,71 @@
 __d(
   "WAWebHatchConnectionsFlowLoadable",
   [
+    "fbt",
     "JSResourceForInteraction",
     "WAWebHatchConnectionsAiSession",
     "WAWebHatchConnectionsLogging",
     "WAWebHatchLoadingDrawer.react",
+    "WAWebHatchM2MConsentGate.react",
     "WAWebLazyLoadedRetriable",
     "react",
     "react-loadable",
     "useWAWebHatchOnDialogUnmount",
   ],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
-      s = e || (e = o("react")),
-      u = e.useState,
-      c = !1,
-      d = r("WAWebLazyLoadedRetriable")(async function () {
+      u = e || (e = o("react")),
+      c = e.useState,
+      d = !1,
+      m = r("WAWebLazyLoadedRetriable")(async function () {
         var e = await r("JSResourceForInteraction")(
           "WAWebHatchConnectionsFlow.react",
         )
           .__setRef("WAWebHatchConnectionsFlowLoadable")
           .load();
-        return ((c = !0), e);
+        return ((d = !0), e);
       }, "WAWebHatchConnectionsFlow"),
-      m = r("react-loadable")({
-        loader: d,
+      p = r("react-loadable")({
+        loader: m,
         loading: function (t) {
-          return s.jsx(_, { error: !!t.error });
+          return u.jsx(f, { error: !!t.error });
         },
       });
-    function p(e) {
+    function _(e) {
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
           var t;
           return (t = e.loadQpl) == null ? void 0 : t.cancel();
         }),
-        s.jsx(m, babelHelpers.extends({}, e))
+        u.jsx(r("WAWebHatchM2MConsentGate.react"), {
+          onClose: e.onClose,
+          title: s._(/*BTDS*/ ""),
+          children: u.jsx(p, babelHelpers.extends({}, e)),
+        })
       );
     }
-    p.displayName = p.name + " [from " + i.id + "]";
-    function _(e) {
+    _.displayName = _.name + " [from " + i.id + "]";
+    function f(e) {
       var t = e.error,
-        n = u(
+        n = c(
           o("WAWebHatchConnectionsAiSession")
             .readHatchConnectionsVisitAiSessionId,
         ),
         a = n[0];
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
-          c ||
+          d ||
             o("WAWebHatchConnectionsLogging").logHatchConnections(
               { action: "connections_page_impression", list_state: "loading" },
               a,
             );
         }),
-        s.jsx(r("WAWebHatchLoadingDrawer.react"), { error: t })
+        u.jsx(r("WAWebHatchLoadingDrawer.react"), { error: t })
       );
     }
-    ((_.displayName = _.name + " [from " + i.id + "]"),
-      (l.WAWebHatchConnectionsFlowLoadable = p));
+    ((f.displayName = f.name + " [from " + i.id + "]"),
+      (l.WAWebHatchConnectionsFlowLoadable = _));
   },
-  98,
+  226,
 );

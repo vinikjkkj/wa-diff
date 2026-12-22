@@ -4374,6 +4374,17 @@ __d(
     }
     var Nn;
     function Mn(e) {
+      return {
+        get: function () {
+          return e.id;
+        },
+        set: function (n) {
+          e.id = n;
+        },
+        enumerable: !0,
+      };
+    }
+    function wn(e) {
       var t = Nn != null ? Nn : (Nn = Pn()),
         n = {
           id: BigInt(0),
@@ -4387,15 +4398,7 @@ __d(
           return (babelHelpers.inheritsLoose(r, t), r);
         })(t);
       return N(r, {
-        _ID: {
-          get: function () {
-            return n.id;
-          },
-          set: function (t) {
-            n.id = t;
-          },
-          enumerable: !0,
-        },
+        _ID: Mn(n),
         State: { value: babelHelpers.extends({}, t.State), enumerable: !0 },
         BlockResult: {
           value: babelHelpers.extends({}, t.BlockResult),
@@ -4403,8 +4406,8 @@ __d(
         },
       });
     }
-    var wn = [];
-    function An() {
+    var An = [];
+    function Fn() {
       var e = (function () {
         function e(e, t, n) {
           if (
@@ -4650,7 +4653,7 @@ __d(
               ((this._private_$85 = 2), (this._private_$3f = null));
             }
             this.setResult(t);
-            for (var i of (l = this._private_$59) != null ? l : wn) {
+            for (var i of (l = this._private_$59) != null ? l : An) {
               var l;
               try {
                 i(t);
@@ -4786,9 +4789,20 @@ __d(
         e
       );
     }
-    var Fn;
-    function On(e) {
-      var t = Fn != null ? Fn : (Fn = An()),
+    var On;
+    function Bn(e) {
+      return {
+        get: function () {
+          return e.id;
+        },
+        set: function (n) {
+          e.id = n;
+        },
+        enumerable: !0,
+      };
+    }
+    function Wn(e) {
+      var t = On != null ? On : (On = Fn()),
         n = { id: BigInt(0) },
         r = (function (t) {
           function r(r) {
@@ -4797,19 +4811,11 @@ __d(
           return (babelHelpers.inheritsLoose(r, t), r);
         })(t);
       return N(r, {
-        _ID: {
-          get: function () {
-            return n.id;
-          },
-          set: function (t) {
-            n.id = t;
-          },
-          enumerable: !0,
-        },
+        _ID: Bn(n),
         State: { value: babelHelpers.extends({}, t.State), enumerable: !0 },
       });
     }
-    function Bn(e, t, n) {
+    function qn(e, t, n) {
       var r = ie(e.lookup, t);
       if (!r.mayLeave)
         throw new e.RuntimeError(
@@ -4820,7 +4826,7 @@ __d(
         throw new e.RuntimeError("invalid subtask handle for drop");
       (r.handles.remove(n), o.drop());
     }
-    function Wn(e, t, n, r, o) {
+    function Un(e, t, n, r, o) {
       o === void 0 && (o = !1);
       var a = ie(e.lookup, t);
       if (!a.mayLeave)
@@ -4927,7 +4933,7 @@ __d(
       }
       return l();
     }
-    function qn(e, t) {
+    function Vn(e, t) {
       for (
         var n = arguments.length, r = new Array(n > 2 ? n - 2 : 0), o = 2;
         o < n;
@@ -5112,7 +5118,7 @@ __d(
             })
       );
     }
-    function Un(e, t, n, r) {
+    function Hn(e, t, n, r) {
       var o = ye(e.creation, {
           componentIdx: t,
           isAsync: n,
@@ -5134,7 +5140,7 @@ __d(
         o
       );
     }
-    function Vn(e, t, n) {
+    function Gn(e, t, n) {
       e.enterSync();
       try {
         var r = t.apply(void 0, n);
@@ -5145,7 +5151,7 @@ __d(
         e.exit();
       }
     }
-    function Hn(e, t, n) {
+    function zn(e, t, n) {
       for (
         var r = arguments.length, o = new Array(r > 3 ? r - 3 : 0), a = 3;
         a < r;
@@ -5166,11 +5172,11 @@ __d(
         taskID: s,
         threadID: u,
         fn: function () {
-          return Vn(l, n, o);
+          return Gn(l, n, o);
         },
       });
     }
-    function Gn(e, t) {
+    function jn(e, t) {
       for (
         var n = arguments.length, r = new Array(n > 2 ? n - 2 : 0), o = 2;
         o < n;
@@ -5196,7 +5202,7 @@ __d(
           R = b ? b.taskID : e.creation.taskIds.at(-1);
         return v && S === a && v.id === R
           ? h.apply(void 0, r)
-          : Hn.apply(void 0, [e, a, h].concat(r));
+          : zn.apply(void 0, [e, a, h].concat(r));
       }
       var L = _(e.registers, a),
         E = L && he(e, a, L.taskID),
@@ -5206,7 +5212,7 @@ __d(
           throw Error(
             "p3 async wasm exports cannot use backwards compat auto-task init",
           );
-        var I = Un(e, a, i, l);
+        var I = Hn(e, a, i, l);
         ((k = I.task), (E = he(e, a, I.taskID)));
       }
       if (!E) throw Error("invalid/missing async task meta");
@@ -5320,10 +5326,10 @@ __d(
         (Number($.ensureHandle()) << 4) | F
       );
     }
-    var zn = "not-started",
-      jn = "running",
-      Kn = "completed";
-    function Qn() {
+    var Kn = "not-started",
+      Qn = "running",
+      Xn = "completed";
+    function Yn() {
       var e = (function () {
         function e(e, t) {
           if (
@@ -5339,8 +5345,8 @@ __d(
             throw TypeError("missing task during thread creation");
           ((this._private_$8f = t.task),
             t.startFn
-              ? ((this._private_$84 = t.startFn), (this._private_$85 = zn))
-              : (this._private_$85 = jn),
+              ? ((this._private_$84 = t.startFn), (this._private_$85 = Kn))
+              : (this._private_$85 = Qn),
             (this._private_$43 = !t.startFn));
         }
         var t = e.prototype;
@@ -5426,7 +5432,7 @@ __d(
           }),
           (t.start = function () {
             var e = this;
-            if (this._private_$85 !== zn)
+            if (this._private_$85 !== Kn)
               throw Error(
                 "cannot start thread [" +
                   this._private_id +
@@ -5434,7 +5440,7 @@ __d(
                   this._private_$85 +
                   "]",
               );
-            this._private_$85 = jn;
+            this._private_$85 = Qn;
             var t = this._private_$84;
             ((this._private_$84 = null),
               y(this._private_$16.registers, {
@@ -5452,11 +5458,11 @@ __d(
                 },
               })
                 .then(function () {
-                  ((e._private_$85 = Kn), e._private_$8f.removeThread(e));
+                  ((e._private_$85 = Xn), e._private_$8f.removeThread(e));
                 })
                 .catch(function (t) {
                   ((t = oe(e._private_$16.traps, e._private_$15, t)),
-                    (e._private_$85 = Kn),
+                    (e._private_$85 = Xn),
                     e._private_$8f.setErrored(t),
                     e._private_$8f.reject(t),
                     e._private_$8f.removeThread(e));
@@ -5465,11 +5471,11 @@ __d(
           e
         );
       })();
-      return ((e.State = { NOT_STARTED: zn, RUNNING: jn, COMPLETED: Kn }), e);
+      return ((e.State = { NOT_STARTED: Kn, RUNNING: Qn, COMPLETED: Xn }), e);
     }
-    var Xn;
-    function Yn(e) {
-      var t = Xn != null ? Xn : (Xn = Qn()),
+    var Jn;
+    function Zn(e) {
+      var t = Jn != null ? Jn : (Jn = Yn()),
         n = (function (t) {
           function n(n) {
             return t.call(this, e, n) || this;
@@ -5480,7 +5486,7 @@ __d(
         State: { value: babelHelpers.extends({}, t.State), enumerable: !0 },
       });
     }
-    function Jn(e) {
+    function er(e) {
       var t = e.memory.buffer,
         n = e.memoryView;
       return (
@@ -5489,13 +5495,13 @@ __d(
         n
       );
     }
-    var Zn = function (t) {
+    var tr = function (t) {
         return new t({ target: "global stream map" });
       },
-      er = function () {
+      nr = function () {
         return {};
       };
-    function tr(e, t, n) {
+    function rr(e, t, n) {
       var r = n.tableIdx,
         o = n.elemMeta;
       if (r === void 0) throw Error("missing table idx while adding stream");
@@ -5554,7 +5560,7 @@ __d(
         }
       );
     }
-    function nr(e, t) {
+    function or(e, t) {
       var n = t.tableIdx,
         r = t.streamEndHandle,
         o = t.streamEndWaitableIdx;
@@ -5596,7 +5602,7 @@ __d(
         );
       return u;
     }
-    function rr(e, t) {
+    function ar(e, t) {
       var n = t.tableIdx,
         r = t.streamWaitableIdx;
       if (n === void 0)
@@ -5638,16 +5644,16 @@ __d(
         );
       return s;
     }
-    var or = function (t) {
+    var ir = function (t) {
         return new t({ target: "global future map" });
       },
-      ar = function () {
+      lr = function () {
         return {};
       },
-      ir = function () {
+      sr = function () {
         return Symbol.for("nested-future");
       };
-    function lr(e, t, n) {
+    function ur(e, t, n) {
       var r = n.tableIdx,
         o = n.elemMeta,
         a = n.hostInjectFn;
@@ -5709,7 +5715,7 @@ __d(
         }
       );
     }
-    function sr(e, t) {
+    function cr(e, t) {
       var n = t.tableIdx,
         r = t.futureEndHandle,
         o = t.futureEndWaitableIdx;
@@ -5751,7 +5757,7 @@ __d(
         );
       return u;
     }
-    function ur(e, t) {
+    function dr(e, t) {
       var n = t.tableIdx,
         r = t.futureWaitableIdx;
       if (n === void 0)
@@ -5793,7 +5799,7 @@ __d(
         );
       return s;
     }
-    var cr = function (t, n, r, o) {
+    var mr = function (t, n, r, o) {
         o === void 0 && (o = !1);
         e: if (o && r instanceof Uint8Array && r.length > 0 && r.length <= 32) {
           var e = r.length;
@@ -5863,26 +5869,26 @@ __d(
           throw e;
         }
       },
-      dr = function () {
+      pr = function () {
         return { scratch: new DataView(new ArrayBuffer(8)) };
       },
-      mr;
-    function pr(e) {
-      if ((mr || (mr = P(pr, fr, gr)), e.useDirectParams)) {
+      _r;
+    function fr(e) {
+      if ((_r || (_r = P(fr, hr, yr)), e.useDirectParams)) {
         if (e.params.length === 0)
           throw Error("expected at least a single i32 argument");
         var t = e.params[0] & 255;
         return ((e.params = e.params.slice(1)), [t, e]);
       }
-      return [gr(e), e];
-    }
-    function _r(e) {
-      return e.useDirectParams ? fr(e) : gr(e);
-    }
-    function fr(e) {
-      return T(e, "expected at least a single i32 argument") & 255;
+      return [yr(e), e];
     }
     function gr(e) {
+      return e.useDirectParams ? hr(e) : yr(e);
+    }
+    function hr(e) {
+      return T(e, "expected at least a single i32 argument") & 255;
+    }
+    function yr(e) {
       var t;
       if (e.storageLen !== void 0 && e.storageLen < 1)
         throw Error(
@@ -5891,19 +5897,19 @@ __d(
             "] bytes) for lift (u8 requires 1 byte)",
         );
       return (
-        (t = Jn(e).getUint8(e.storagePtr)),
+        (t = er(e).getUint8(e.storagePtr)),
         (e.storagePtr += 1),
         e.storageLen !== void 0 && --e.storageLen,
         t
       );
     }
-    function hr(e) {
-      return e.useDirectParams ? yr(e) : Cr(e);
+    function Cr(e) {
+      return e.useDirectParams ? br(e) : vr(e);
     }
-    function yr(e) {
+    function br(e) {
       return T(e, "expected at least a single i32 argument") & 65535;
     }
-    function Cr(e) {
+    function vr(e) {
       var t;
       if (e.storageLen !== void 0 && e.storageLen < 2)
         throw Error(
@@ -5911,28 +5917,28 @@ __d(
             e.storageLen +
             "] bytes) for lift (u16 requires 2 bytes)",
         );
-      ((t = Jn(e).getUint16(e.storagePtr, !0)),
+      ((t = er(e).getUint16(e.storagePtr, !0)),
         (e.storagePtr += 2),
         e.storageLen !== void 0 && (e.storageLen -= 2));
       var n = e.storagePtr % 2;
       return (n !== 0 && (e.storagePtr += 2 - n), t);
     }
-    var br;
-    function vr(e) {
+    var Sr;
+    function Rr(e) {
       return (
-        br || (br = P(vr, Rr, Lr)),
-        [e.useDirectParams ? Rr(e) : Lr(e), e]
+        Sr || (Sr = P(Rr, Er, kr)),
+        [e.useDirectParams ? Er(e) : kr(e), e]
       );
     }
-    function Sr(e) {
-      return e.useDirectParams ? Rr(e) : Lr(e);
+    function Lr(e) {
+      return e.useDirectParams ? Er(e) : kr(e);
     }
-    function Rr(e) {
+    function Er(e) {
       var t;
       if (E(e) === 0) throw Error("expected at least a single i34 argument");
       return ((t = k(e, 0) >>> 0), I(e, 1), t);
     }
-    function Lr(e) {
+    function kr(e) {
       var t;
       if (e.storageLen !== void 0 && e.storageLen < 4)
         throw Error(
@@ -5941,26 +5947,26 @@ __d(
             "] bytes) for lift (u32 requires 4 bytes)",
         );
       return (
-        (t = Jn(e).getUint32(e.storagePtr, !0)),
+        (t = er(e).getUint32(e.storagePtr, !0)),
         (e.storagePtr += 4),
         e.storageLen !== void 0 && (e.storageLen -= 4),
         t
       );
     }
-    var Er;
-    function kr(e) {
+    var Ir;
+    function Tr(e) {
       return (
-        Er || (Er = P(kr, Ir, Tr)),
-        [e.useDirectParams ? Ir(e) : Tr(e), e]
+        Ir || (Ir = P(Tr, Dr, xr)),
+        [e.useDirectParams ? Dr(e) : xr(e), e]
       );
     }
-    function Ir(e) {
+    function Dr(e) {
       var t;
       if (E(e) === 0) throw Error("expected at least one single i64 argument");
       if (typeof k(e, 0) != "bigint") throw Error("expected bigint");
       return ((t = BigInt.asUintN(64, k(e, 0))), I(e, 1), t);
     }
-    function Tr(e) {
+    function xr(e) {
       var t;
       if (e.storageLen !== void 0 && e.storageLen < 8)
         throw Error(
@@ -5969,23 +5975,23 @@ __d(
             "] bytes) for lift (u64 requires 8 bytes)",
         );
       return (
-        (t = Jn(e).getBigUint64(e.storagePtr, !0)),
+        (t = er(e).getBigUint64(e.storagePtr, !0)),
         (e.storagePtr += 8),
         e.storageLen !== void 0 && (e.storageLen -= 8),
         t
       );
     }
-    function Dr(e, t) {
+    function $r(e, t) {
       switch (t.stringEncoding) {
         case "utf8":
-          return $r(e, t);
+          return Nr(e, t);
         case "utf16":
-          return Pr(e, t);
+          return Mr(e, t);
         case "compact-utf16": {
-          var n = vr(t),
+          var n = Rr(t),
             r = n[0],
             o = n[1],
-            a = vr(o),
+            a = Rr(o),
             i = a[0],
             l = a[1];
           return [mt(e.utf16, t.memory, r, i), l];
@@ -5998,13 +6004,13 @@ __d(
           );
       }
     }
-    function xr(e, t, n, r, o) {
+    function Pr(e, t, n, r, o) {
       if (n % o !== 0) throw new e("wasm trap: unaligned pointer");
       var a = t.buffer.byteLength;
       if (n > a || r < 0 || r > Math.floor((a - n) / o))
         throw new e("string pointer/length out of bounds of memory");
     }
-    function $r(e, t) {
+    function Nr(e, t) {
       var n;
       if (t.useDirectParams) {
         if (E(t) < 2) throw Error("expected at least two u32 arguments");
@@ -6017,26 +6023,26 @@ __d(
         var o = k(t, 1);
         if (!Number.isSafeInteger(o)) throw Error("invalid len");
         return (
-          xr(e.RuntimeError, t.memory, r, o, 1),
-          (n = cr(e.RuntimeError, e.utf8, new DataView(t.memory.buffer, r, o))),
+          Pr(e.RuntimeError, t.memory, r, o, 1),
+          (n = mr(e.RuntimeError, e.utf8, new DataView(t.memory.buffer, r, o))),
           I(t, 2),
           [n, t]
         );
       }
       var a = t.storagePtr % 4;
       a !== 0 && (t.storagePtr += 4 - a);
-      var i = Jn(t),
+      var i = er(t),
         l = i.getUint32(t.storagePtr, !0),
         s = i.getUint32(t.storagePtr + 4, !0);
       return (
-        xr(e.RuntimeError, t.memory, l, s, 1),
-        (n = cr(e.RuntimeError, e.utf8, new Uint8Array(t.memory.buffer, l, s))),
+        Pr(e.RuntimeError, t.memory, l, s, 1),
+        (n = mr(e.RuntimeError, e.utf8, new Uint8Array(t.memory.buffer, l, s))),
         (t.storagePtr += 8),
         t.storageLen !== void 0 && (t.storageLen -= 8),
         [n, t]
       );
     }
-    function Pr(e, t) {
+    function Mr(e, t) {
       var n;
       if (t.useDirectParams) {
         if (E(t) < 2) throw Error("expected at least two u32 arguments");
@@ -6049,7 +6055,7 @@ __d(
         var o = k(t, 1);
         if (!Number.isSafeInteger(o)) throw Error("invalid len");
         return (
-          xr(e.RuntimeError, t.memory, r, o, 2),
+          Pr(e.RuntimeError, t.memory, r, o, 2),
           (n = e.utf16.decode(new DataView(t.memory.buffer, r, o * 2))),
           I(t, 2),
           [n, t]
@@ -6057,18 +6063,18 @@ __d(
       }
       var a = t.storagePtr % 4;
       a !== 0 && (t.storagePtr += 4 - a);
-      var i = Jn(t),
+      var i = er(t),
         l = i.getUint32(t.storagePtr, !0),
         s = i.getUint32(t.storagePtr + 4, !0);
       return (
-        xr(e.RuntimeError, t.memory, l, s, 2),
+        Pr(e.RuntimeError, t.memory, l, s, 2),
         (n = e.utf16.decode(new DataView(t.memory.buffer, l, s * 2))),
         (t.storagePtr += 8),
         t.storageLen !== void 0 && (t.storageLen -= 8),
         [n, t]
       );
     }
-    function Nr(e, t) {
+    function wr(e, t) {
       var n = t.caseMetas,
         r = t.variantSize32,
         o = t.variantAlign32,
@@ -6081,9 +6087,9 @@ __d(
           c,
           d = u.storagePtr,
           m = n.length;
-        if (n.length < 256) c = _r(u);
-        else if (m >= 256 && m < 65536) c = hr(u);
-        else if (m >= 65536 && m < 4294967296) c = Sr(u);
+        if (n.length < 256) c = gr(u);
+        else if (m >= 256 && m < 65536) c = Cr(u);
+        else if (m >= 65536 && m < 4294967296) c = Lr(u);
         else throw Error("unsupported number of variant cases [" + m + "]");
         var p = n[c],
           _ = p[0],
@@ -6156,17 +6162,17 @@ __d(
         return [y, u];
       };
     }
-    function Mr(e, t) {
+    function Ar(e, t) {
       t.isEnum = !0;
-      var n = Nr(e, t);
+      var n = wr(e, t);
       return function (t) {
         var e = n(t);
         return ((e[0] = e[0].tag), e);
       };
     }
-    function wr(e, t) {
+    function Fr(e, t) {
       var n = t.payloadMaybeNull,
-        r = Nr(e, t);
+        r = wr(e, t);
       return function (t) {
         var e = r(t);
         if (!n) {
@@ -6176,18 +6182,18 @@ __d(
         return e;
       };
     }
-    function Ar(e, t) {
-      var n = Nr(e, t);
+    function Or(e, t) {
+      var n = wr(e, t);
       return function (t) {
         var e = n(t),
           r = e[0];
         return ("val" in r || (r.val = void 0), e);
       };
     }
-    function Fr(e, t, n, r, o, a) {
+    function Br(e, t, n, r, o, a) {
       throw Error("flat lift for borrowed resources is not supported!");
     }
-    function Or(e, t) {
+    function Wr(e, t) {
       var n = t.streamTableIdx,
         r = t.componentIdx;
       return function (o) {
@@ -6202,7 +6208,7 @@ __d(
         var i;
         if (o.useDirectParams) ((i = k(o, 0)), I(o, 1));
         else {
-          var l = vr(o),
+          var l = Rr(o),
             s = l[0],
             u = l[1];
           ((o = u), (i = s));
@@ -6210,7 +6216,7 @@ __d(
         if (!i) throw new e.RuntimeError("missing stream idx");
         if (!ie(e.lookup, r))
           throw Error("missing async state for component [" + r + "]");
-        var c = nr(e, { tableIdx: n, streamEndWaitableIdx: i });
+        var c = or(e, { tableIdx: n, streamEndWaitableIdx: i });
         if (!c)
           throw Error(
             "missing stream end [" +
@@ -6254,7 +6260,7 @@ __d(
         ];
       };
     }
-    function Br(e, t) {
+    function qr(e, t) {
       return typeof t != "object" || !t
         ? !1
         : t instanceof e.Stream ||
@@ -6262,8 +6268,8 @@ __d(
             e.iteratorSymbol in t ||
             t instanceof e.ReadableStream;
     }
-    function Wr(e, t) {
-      if (!Br(e.lowerable, t))
+    function Ur(e, t) {
+      if (!qr(e.lowerable, t))
         throw Error(
           "cannot generate read fn: object is not a stream lowerable object",
         );
@@ -6316,7 +6322,7 @@ __d(
         s
       );
     }
-    function qr(e, t) {
+    function Vr(e, t) {
       var n = t.readFn,
         r = t.hostWriteEnd,
         o = t.readEnd;
@@ -6495,7 +6501,7 @@ __d(
         }
       );
     }
-    function Ur(e, t, n, r) {
+    function Hr(e, t, n, r) {
       var o = t.componentIdx,
         a = t.futureTableIdx,
         i = t.memoryIdx,
@@ -6516,7 +6522,7 @@ __d(
         throw new e.RuntimeError(
           "cannot block a synchronous task before returning",
         );
-      var f = sr(e.ends, { tableIdx: a, futureEndWaitableIdx: n });
+      var f = cr(e.ends, { tableIdx: a, futureEndWaitableIdx: n });
       if (!f)
         throw Error(
           "missing future with waitable idx [" +
@@ -6611,29 +6617,29 @@ __d(
       if (R !== f.waitableIdx()) throw Error("mismatched future end index");
       return L;
     }
-    var Vr = {
+    var Gr = {
       end: "FutureReadableEnd",
       busyDrop: "cannot remove busy future",
     };
-    function Hr(e, t, n, r) {
+    function zr(e, t, n, r) {
       var o = n.componentIdx,
         a = n.futureTableIdx;
       if (!ie(e.tables.lookup, o).mayLeave)
         throw Error("component instance is not marked as may leave");
-      var i = sr(e.tables, { tableIdx: a, futureEndWaitableIdx: r });
+      var i = cr(e.tables, { tableIdx: a, futureEndWaitableIdx: r });
       if (!(i instanceof e.FutureEnd))
         throw new e.RuntimeError(
           "invalid future end, expected [" + t.end + "]",
         );
       if (i.isCopying()) throw new e.RuntimeError(t.busyDrop);
-      if (ur(e.tables, { tableIdx: a, futureWaitableIdx: r }) !== i)
+      if (dr(e.tables, { tableIdx: a, futureWaitableIdx: r }) !== i)
         throw Error("removed future end does not match validated future end");
       i.drop();
     }
-    function Gr(e, t, n) {
-      Hr(e, Vr, t, n);
+    function jr(e, t, n) {
+      zr(e, Gr, t, n);
     }
-    function zr(e, t) {
+    function Kr(e, t) {
       var n = t.promise,
         r = t.hostWriteEnd,
         o = t.stringEncoding,
@@ -6699,12 +6705,12 @@ __d(
         l
       );
     }
-    function jr(e) {
+    function Qr(e) {
       return typeof e != "object" || !e
         ? !1
         : e instanceof Promise || ("then" in e && typeof e.then == "function");
     }
-    function Kr(e, t, n) {
+    function Xr(e, t, n) {
       if (e.asBigInt) {
         if (typeof t != "bigint") throw TypeError("flags must be a bigint");
         if (t < BigInt(0) || t >> BigInt(n.length) !== BigInt(0))
@@ -6724,16 +6730,16 @@ __d(
         );
       return r;
     }
-    function Qr(e, t) {
+    function Yr(e, t) {
       if (t.vals.length !== 1)
         throw Error(
           "unexpected number [" + t.vals.length + "] of vals (expected 1)",
         );
       if ((e.strict && !we(t.vals[0]) && Ue("u8", t.vals[0]), !t.memory))
         throw Error("missing memory for lower");
-      (Jn(t).setUint8(t.storagePtr, t.vals[0]), (t.storagePtr += 1));
+      (er(t).setUint8(t.storagePtr, t.vals[0]), (t.storagePtr += 1));
     }
-    function Xr(e, t) {
+    function Jr(e, t) {
       if (!t.memory) throw Error("missing memory for lower");
       if (t.vals.length !== 1)
         throw Error(
@@ -6742,10 +6748,10 @@ __d(
       var n = t.storagePtr % 2;
       (n !== 0 && (t.storagePtr += 2 - n),
         e.strict && !Fe(t.vals[0]) && Ue("u16", t.vals[0]),
-        Jn(t).setUint16(t.storagePtr, t.vals[0], !0),
+        er(t).setUint16(t.storagePtr, t.vals[0], !0),
         (t.storagePtr += 2));
     }
-    function Yr(e, t) {
+    function Zr(e, t) {
       if (t.vals.length !== 1)
         throw Error(
           "expected single value to lower, got [" + t.vals.length + "]",
@@ -6753,38 +6759,38 @@ __d(
       var n = t.storagePtr % 4;
       (n !== 0 && (t.storagePtr += 4 - n),
         e.strict && !Be(t.vals[0]) && Ue("u32", t.vals[0]),
-        Jn(t).setUint32(t.storagePtr, t.vals[0], !0),
+        er(t).setUint32(t.storagePtr, t.vals[0], !0),
         (t.storagePtr += 4));
     }
-    function Jr(e, t) {
+    function eo(e, t) {
       if (t.vals.length !== 1) throw Error("unexpected number of vals");
       var n = t.storagePtr % 8;
       (n !== 0 && (t.storagePtr += 8 - n),
         e.strict && !We(t.vals[0]) && Ue("s64", t.vals[0]),
-        Jn(t).setBigInt64(t.storagePtr, t.vals[0], !0),
+        er(t).setBigInt64(t.storagePtr, t.vals[0], !0),
         (t.storagePtr += 8));
     }
-    function Zr(e, t) {
+    function to(e, t) {
       if (t.vals.length !== 1) throw Error("unexpected number of vals");
       var n = t.storagePtr % 8;
       (n !== 0 && (t.storagePtr += 8 - n),
         e.strict && !qe(t.vals[0]) && Ue("u64", t.vals[0]),
-        Jn(t).setBigUint64(t.storagePtr, t.vals[0], !0),
+        er(t).setBigUint64(t.storagePtr, t.vals[0], !0),
         (t.storagePtr += 8));
     }
-    function eo(e, t) {
+    function no(e, t) {
       switch (t.stringEncoding) {
         case "utf8":
-          return no(e.utf8, t);
+          return oo(e.utf8, t);
         case "utf16":
-          return to(e.utf16, t);
+          return ro(e.utf16, t);
         case "compact-utf16": {
           if (!t.realloc)
             throw Error("missing realloc during flat string lower");
           var n = pt(e.utf16, t.vals[0], t.realloc, t.memory),
             r = n.ptr,
             o = n.len,
-            a = Jn(t);
+            a = er(t);
           (a.setUint32(t.storagePtr, r, !0),
             a.setUint32(t.storagePtr + 4, o, !0),
             (t.storagePtr += 8));
@@ -6798,27 +6804,27 @@ __d(
           );
       }
     }
-    function to(e, t) {
+    function ro(e, t) {
       if (!t.realloc) throw Error("missing realloc during flat string lower");
       var n = ut(e, t.vals[0], t.realloc, t.memory),
         r = n.ptr,
         o = n.len,
-        a = Jn(t);
+        a = er(t);
       (a.setUint32(t.storagePtr, r, !0),
         a.setUint32(t.storagePtr + 4, o, !0),
         (t.storagePtr += 8));
     }
-    function no(e, t) {
+    function oo(e, t) {
       if (!t.realloc) throw Error("missing realloc during flat string lower");
       var n = ct(e, t.vals[0], t.realloc, t.memory),
         r = n.ptr,
         o = n.len,
-        a = Jn(t);
+        a = er(t);
       (a.setUint32(t.storagePtr, r, !0),
         a.setUint32(t.storagePtr + 4, o, !0),
         (t.storagePtr += 8));
     }
-    function ro(e) {
+    function ao(e) {
       var t = e.fieldMetas,
         n = e.size32,
         r = e.align32;
@@ -6844,7 +6850,7 @@ __d(
         p !== 0 && (o.storagePtr += r - p);
       };
     }
-    function oo(e, t) {
+    function io(e, t) {
       var n = t.variantSize32,
         r = t.variantAlign32,
         o = t.variantPayloadOffset32,
@@ -6868,9 +6874,9 @@ __d(
         var d = c.meta,
           m = d[1],
           p = l.storagePtr;
-        if (((l.vals = [c.discriminant]), a.length < 256)) Qr(e, l);
-        else if (a.length >= 256 && a.length < 65536) Xr(e, l);
-        else if (a.length >= 65536 && a.length < 4294967296) Yr(e, l);
+        if (((l.vals = [c.discriminant]), a.length < 256)) Yr(e, l);
+        else if (a.length >= 256 && a.length < 65536) Jr(e, l);
+        else if (a.length >= 65536 && a.length < 4294967296) Zr(e, l);
         else throw Error("unsupported number of cases [" + a.length + "]");
         ((l.storagePtr = p + o),
           (l.vals = [u]),
@@ -6880,7 +6886,7 @@ __d(
         _ !== 0 && (l.storagePtr += r - _);
       };
     }
-    function ao(e, t) {
+    function lo(e, t) {
       var n = t.elemLowerFn,
         r = t.knownLen,
         o = t.size32,
@@ -6930,9 +6936,9 @@ __d(
             throw Error("missing realloc during flat string lower");
           var g = s.realloc(0, 0, i, a * _.length);
           ((s.vals[0] = g),
-            Yr(e.numeric, s),
+            Zr(e.numeric, s),
             (s.vals[0] = _.length),
-            Yr(e.numeric, s));
+            Zr(e.numeric, s));
           var h = s.storagePtr;
           if (
             ((s.storagePtr = g),
@@ -6978,7 +6984,7 @@ __d(
         }
       };
     }
-    function io(e) {
+    function so(e) {
       var t = e.elemLowerMetas,
         n = e.size32,
         r = e.align32;
@@ -7005,16 +7011,16 @@ __d(
         _ !== 0 && (o.storagePtr += r - _);
       };
     }
-    function lo(e, t) {
+    function uo(e, t) {
       var n = t.names,
         r = t.align32,
         o = t.intSizeBytes;
       return function (a) {
         if (a.vals.length !== 1) throw Error("unexpected number of vals");
-        var t = Kr(e, a.vals[0], n),
+        var t = Xr(e, a.vals[0], n),
           i = a.storagePtr % r;
         i !== 0 && (a.storagePtr += r - i);
-        var l = Jn(a);
+        var l = er(a);
         if (o === 1) l.setUint8(a.storagePtr, t);
         else if (o === 2) l.setUint16(a.storagePtr, t, !0);
         else if (o === 4) l.setUint32(a.storagePtr, t, !0);
@@ -7022,8 +7028,8 @@ __d(
         a.storagePtr += o;
       };
     }
-    function so(e, t) {
-      var n = oo(e, t);
+    function co(e, t) {
+      var n = io(e, t);
       return function (t) {
         var e = t.vals[0];
         ((typeof e == "object" &&
@@ -7034,9 +7040,9 @@ __d(
           n(t));
       };
     }
-    function uo(e, t) {
+    function mo(e, t) {
       var n = t.payloadMaybeNull,
-        r = oo(e, t);
+        r = io(e, t);
       return function (t) {
         var e = t.vals[0];
         (e == null
@@ -7052,8 +7058,8 @@ __d(
           r(t));
       };
     }
-    function co(e, t) {
-      var n = oo(e, t);
+    function po(e, t) {
+      var n = io(e, t);
       return function (t) {
         var e = t.vals[0];
         ((typeof e == "object" &&
@@ -7066,7 +7072,7 @@ __d(
           n(t));
       };
     }
-    function mo(e, t) {
+    function _o(e, t) {
       var n = t.lowerFn,
         r = t.componentIdx,
         o = t.tableIdx;
@@ -7082,17 +7088,17 @@ __d(
         var t = a.vals[0];
         if (t == null) throw Error("missing resource");
         var i = a.lowerResource ? a.lowerResource(t, o) : n(t);
-        ((a.vals[0] = i), Yr(e, a));
+        ((a.vals[0] = i), Zr(e, a));
       };
     }
-    function po(e, t) {
+    function fo(e, t) {
       var n = t.componentIdx,
         r = t.futureTableIdx,
         o = t.elemMeta;
       return function (a) {
         var t = a.vals[0];
         if (!t) throw Error("missing external future value");
-        jr(t) || (t = Promise.resolve(t));
+        Qr(t) || (t = Promise.resolve(t));
         var i = t[e.resourceRep],
           l;
         if (i) {
@@ -7104,10 +7110,10 @@ __d(
           var u = ie(e.lookup, n);
           if (!u) throw Error("missing async state for component [" + n + "]");
           o.stringEncoding = "utf8";
-          var c = lr(e.creation, u, { tableIdx: r, elemMeta: o }),
+          var c = ur(e.creation, u, { tableIdx: r, elemMeta: o }),
             d = c.writeEnd,
             m = c.readEnd,
-            p = zr(e.injection, {
+            p = Kr(e.injection, {
               promise: t,
               stringEncoding: o.stringEncoding,
               hostWriteEnd: d,
@@ -7117,12 +7123,12 @@ __d(
         return (
           a.storagePtr !== void 0 &&
             a.storagePtr !== null &&
-            ((a.vals[0] = l), Yr(e.numeric, a)),
+            ((a.vals[0] = l), Zr(e.numeric, a)),
           l
         );
       };
     }
-    function _o(e, t) {
+    function go(e, t) {
       var n = t.componentIdx,
         r = t.streamTableIdx,
         o = t.elemMeta;
@@ -7136,7 +7142,7 @@ __d(
           if (!s || !(s instanceof e.InternalStream))
             throw Error("failed to find internal stream with rep [" + i + "]");
           l = s.readEnd().waitableIdx();
-        } else if (Br(e.lowerable, t))
+        } else if (qr(e.lowerable, t))
           if (((i = t[e.resourceRep]), i)) {
             var u = e.streams.get(i);
             if (!u)
@@ -7146,11 +7152,11 @@ __d(
             var c = ie(e.lookup, n);
             if (!c)
               throw Error("missing async state for component [" + n + "]");
-            var d = tr(e.creation, c, { tableIdx: r, elemMeta: o }),
+            var d = rr(e.creation, c, { tableIdx: r, elemMeta: o }),
               m = d.writeEnd,
               p = d.readEnd,
-              _ = Wr(e.source, t),
-              f = qr(e.injection, { readFn: _, hostWriteEnd: m, readEnd: p });
+              _ = Ur(e.source, t),
+              f = Vr(e.injection, { readFn: _, hostWriteEnd: m, readEnd: p });
             (p.setHostInjectFn(f),
               p.setHostDropFn(_.drop),
               (l = p.waitableIdx()));
@@ -7160,13 +7166,13 @@ __d(
         return (
           a.storagePtr !== void 0 &&
             a.storagePtr !== null &&
-            ((a.vals[0] = l), Yr(e.numeric, a)),
+            ((a.vals[0] = l), Zr(e.numeric, a)),
           l
         );
       };
     }
-    var fo;
-    function go() {
+    var ho;
+    function yo() {
       var e = (function () {
         function e(e, t, n, r) {
           if (
@@ -7253,16 +7259,16 @@ __d(
       })();
       return (
         function () {
-          fo = function (t) {
+          ho = function (t) {
             return t._private_drop();
           };
         }.call(e),
         e
       );
     }
-    var ho;
-    function yo(e) {
-      var t = ho != null ? ho : (ho = go()),
+    var Co;
+    function bo(e) {
+      var t = Co != null ? Co : (Co = yo()),
         n = {},
         r = (function (t) {
           function r(r, o) {
@@ -7272,14 +7278,14 @@ __d(
           var o = r.prototype;
           return (
             (o[e] = function () {
-              fo(this);
+              ho(this);
             }),
             r
           );
         })(t);
       return r;
     }
-    function Co(e, t) {
+    function vo(e, t) {
       if (
         !(t.buffer && t.componentIdx !== -1 && t.componentIdx != null) ||
         !t.hostHeld
@@ -7304,7 +7310,7 @@ __d(
           ).catch(Qe));
       }
     }
-    function bo(e, t) {
+    function So(e, t) {
       var n,
         r = (function () {
           function r(e) {
@@ -7392,7 +7398,7 @@ __d(
                 this._private_trackHostWait());
             }),
             (o._private_trackHostWait = function () {
-              t && Co(t, this._private_$5f);
+              t && vo(t, this._private_$5f);
             }),
             (o.resetPendingBufferMeta = function () {
               this.setPendingBufferMeta({
@@ -7490,7 +7496,7 @@ __d(
         r
       );
     }
-    function vo(e) {
+    function Ro(e) {
       var t = e.FutureEnd,
         n = e.FutureValue,
         r = (function (r) {
@@ -7760,7 +7766,7 @@ __d(
         })(t);
       return r;
     }
-    function So(e) {
+    function Lo(e) {
       var t = e.FutureEnd,
         n = e.FutureValue,
         r = (function (r) {
@@ -7998,7 +8004,7 @@ __d(
         })(t);
       return r;
     }
-    function Ro() {
+    function Eo() {
       var e = (function () {
         function e(e, t) {
           var n = this;
@@ -8077,9 +8083,9 @@ __d(
       })();
       return e;
     }
-    var Lo;
-    function Eo(e) {
-      var t = Lo != null ? Lo : (Lo = Ro()),
+    var ko;
+    function Io(e) {
+      var t = ko != null ? ko : (ko = Eo()),
         n = (function (t) {
           function n(n) {
             return t.call(this, e, n) || this;
@@ -8088,7 +8094,7 @@ __d(
         })(t);
       return n;
     }
-    function ko(e) {
+    function To(e) {
       var t,
         n = e.events,
         r = (function () {
@@ -8552,7 +8558,7 @@ __d(
                 this._private_trackHostWait());
             }),
             (o._private_trackHostWait = function () {
-              Co(e.tracking, this._private_$5f);
+              vo(e.tracking, this._private_$5f);
             }),
             (o.resetPendingBufferMeta = function () {
               this.setPendingBufferMeta({
@@ -8632,8 +8638,8 @@ __d(
         r
       );
     }
-    var Io;
-    function To() {
+    var Do;
+    function xo() {
       var e = (function () {
         function e(e, t) {
           if (((this._private_$16 = e), t.globalRep === void 0))
@@ -8684,16 +8690,16 @@ __d(
       })();
       return (
         function () {
-          Io = function (t) {
+          Do = function (t) {
             t._private_$1c == null || t._private_$1c();
           };
         }.call(e),
         e
       );
     }
-    var Do;
-    function xo(e) {
-      var t = Do != null ? Do : (Do = To()),
+    var $o;
+    function Po(e) {
+      var t = $o != null ? $o : ($o = xo()),
         n = (function (t, n, r) {
           function o(n) {
             return t.call(this, e, n) || this;
@@ -8705,14 +8711,14 @@ __d(
               return this;
             }),
             (a[r] = function () {
-              Io(this);
+              Do(this);
             }),
             o
           );
         })(t, e.asyncIteratorSymbol, e.disposeSymbol);
       return n;
     }
-    function $o() {
+    function No() {
       var e = (function () {
         function e(e, t) {
           if (
@@ -8745,7 +8751,7 @@ __d(
           }),
           (t.returnToGuest = function () {
             return (
-              nr(this._private_$16.ends, {
+              or(this._private_$16.ends, {
                 tableIdx: this._private_$89,
                 streamEndWaitableIdx: this._private_$88,
               }).clearHostHeld(),
@@ -8755,7 +8761,7 @@ __d(
           (t.createUserStream = function () {
             if (this._private_rep === null)
               throw Error("unexpectedly missing rep for host stream");
-            var e = nr(this._private_$16.ends, {
+            var e = or(this._private_$16.ends, {
               tableIdx: this._private_$89,
               streamEndWaitableIdx: this._private_$88,
             });
@@ -8790,9 +8796,9 @@ __d(
       })();
       return e;
     }
-    var Po;
-    function No(e) {
-      var t = Po != null ? Po : (Po = $o()),
+    var Mo;
+    function wo(e) {
+      var t = Mo != null ? Mo : (Mo = No()),
         n = (function (t) {
           function n(n) {
             return t.call(this, e, n) || this;
@@ -8801,7 +8807,7 @@ __d(
         })(t);
       return n;
     }
-    function Mo() {
+    function Ao() {
       var e = (function () {
         function e(e, t) {
           var n = this;
@@ -8878,9 +8884,9 @@ __d(
       })();
       return e;
     }
-    var wo;
-    function Ao(e) {
-      var t = wo != null ? wo : (wo = Mo()),
+    var Fo;
+    function Oo(e) {
+      var t = Fo != null ? Fo : (Fo = Ao()),
         n = (function (t) {
           function n(n) {
             return t.call(this, e, n) || this;
@@ -8889,7 +8895,7 @@ __d(
         })(t);
       return n;
     }
-    function Fo() {
+    function Bo() {
       var e = (function () {
         function e(e, t, n) {
           ((this._private_$1b = !1),
@@ -9105,9 +9111,9 @@ __d(
       })();
       return e;
     }
-    var Oo;
-    function Bo(e) {
-      var t = Oo != null ? Oo : (Oo = Fo()),
+    var Wo;
+    function qo(e) {
+      var t = Wo != null ? Wo : (Wo = Bo()),
         n = (function (t) {
           function n(n, r) {
             return t.call(this, e, n, r) || this;
@@ -9116,7 +9122,7 @@ __d(
         })(t);
       return n;
     }
-    function Wo(e) {
+    function Uo(e) {
       var t = e.StreamEnd,
         n = (function (n) {
           function r(e) {
@@ -9496,7 +9502,7 @@ __d(
         })(t);
       return n;
     }
-    function qo(e) {
+    function Vo(e) {
       var t = e.StreamEnd,
         n = (function (n) {
           function r(e) {
@@ -9655,7 +9661,7 @@ __d(
         })(t);
       return n;
     }
-    function Uo(e, t) {
+    function Ho(e, t) {
       var n = t.streamTableIdx,
         r = t.callerComponentIdx,
         o = t.elemMeta;
@@ -9678,14 +9684,14 @@ __d(
         throw Error(
           "component instance is not marked as may leave during stream.new",
         );
-      var s = tr(e.creation, l, { tableIdx: n, elemMeta: o }),
+      var s = rr(e.creation, l, { tableIdx: n, elemMeta: o }),
         u = s.writeEndWaitableIdx,
         c = s.readEndWaitableIdx,
         d = s.writeEndHandle,
         m = s.readEndHandle;
       return (BigInt(u) << BigInt(32)) | BigInt(c);
     }
-    function Vo(e, t) {
+    function Go(e, t) {
       var n = t.componentIdx,
         r = t.streamEndWaitableIdx,
         o = t.streamTableIdx,
@@ -9702,7 +9708,7 @@ __d(
         u = e.streams.insert(s);
       return (s.setRep(u), s.createUserStream());
     }
-    var Ho = {
+    var zo = {
         end: "StreamReadableEnd",
         event: "STREAM_READ",
         copy: "streamRead",
@@ -9710,7 +9716,7 @@ __d(
         drop: "streamDropReadable",
         busyDrop: "cannot remove busy stream",
       },
-      Go = {
+      jo = {
         end: "StreamWritableEnd",
         event: "STREAM_WRITE",
         copy: "streamWrite",
@@ -9718,7 +9724,7 @@ __d(
         drop: "streamDropWritable",
         busyDrop: "cannot drop busy stream",
       };
-    function zo(e, t, n, r, o, a) {
+    function Ko(e, t, n, r, o, a) {
       var i = n.componentIdx,
         l = n.getMemoryFn,
         s = n.getReallocFn,
@@ -9737,7 +9743,7 @@ __d(
         !ie(e.lookup, i).mayLeave)
       )
         throw Error("component instance is not marked as may leave");
-      var f = nr(e.ends, { tableIdx: d, streamEndWaitableIdx: r });
+      var f = or(e.ends, { tableIdx: d, streamEndWaitableIdx: r });
       if (!(f instanceof e.StreamEnd))
         throw new e.RuntimeError("invalid stream type, expected " + t.end);
       if (f.isDoneState()) {
@@ -9771,19 +9777,19 @@ __d(
             })
       );
     }
-    function jo(e, t, n, r, o) {
-      return zo(e, Ho, t, n, r, o);
+    function Qo(e, t, n, r, o) {
+      return Ko(e, zo, t, n, r, o);
     }
-    function Ko(e, t, n, r, o) {
-      return zo(e, Go, t, n, r, o);
+    function Xo(e, t, n, r, o) {
+      return Ko(e, jo, t, n, r, o);
     }
-    function Qo(e, t, n, r) {
+    function Yo(e, t, n, r) {
       var o = n.streamTableIdx,
         a = n.isAsync,
         i = n.componentIdx;
       if (!ie(e.lookup, i).mayLeave)
         throw Error("component instance is not marked as may leave");
-      var l = nr(e.ends, { streamEndWaitableIdx: r, tableIdx: o });
+      var l = or(e.ends, { streamEndWaitableIdx: r, tableIdx: o });
       if (!(l instanceof e.StreamEnd))
         throw Error(
           "invalid stream end, expected value of type [" + t.end + "]",
@@ -9835,31 +9841,31 @@ __d(
       }
       return s();
     }
-    function Xo(e, t, n) {
-      return Qo(e, Ho, t, n);
+    function Jo(e, t, n) {
+      return Yo(e, zo, t, n);
     }
-    function Yo(e, t, n) {
-      return Qo(e, Go, t, n);
+    function Zo(e, t, n) {
+      return Yo(e, jo, t, n);
     }
-    function Jo(e, t, n, r) {
+    function ea(e, t, n, r) {
       var o = n.streamTableIdx,
         a = n.componentIdx;
       if (!he(e.taskLookup, a)) throw Error("invalid/missing async task");
-      var i = nr(e.ends, { tableIdx: o, streamEndWaitableIdx: r });
+      var i = or(e.ends, { tableIdx: o, streamEndWaitableIdx: r });
       if (!(i instanceof e.StreamEnd))
         throw new e.RuntimeError(
           "invalid stream end class, expected [" + t.end + "]",
         );
       if (i.isCopying()) throw new e.RuntimeError(t.busyDrop);
-      if (rr(e.ends, { tableIdx: o, streamWaitableIdx: r }) !== i)
+      if (ar(e.ends, { tableIdx: o, streamWaitableIdx: r }) !== i)
         throw Error("removed stream end does not match validated stream end");
       i.drop();
     }
-    function Zo(e, t, n) {
-      Jo(e, Ho, t, n);
+    function ta(e, t, n) {
+      ea(e, zo, t, n);
     }
-    function ea(e, t, n) {
-      Jo(e, Go, t, n);
+    function na(e, t, n) {
+      ea(e, jo, t, n);
     }
     a.exports = {
       callDestructor: Ne,
@@ -9867,19 +9873,19 @@ __d(
       clearCurrentTaskMeta: C,
       conditionalSuspending1I32ToI32: Jt,
       conditionalSuspending2I32ToI32: Zt,
-      createFuture: lr,
+      createFuture: ur,
       createNewCurrentImplicitThread: ye,
-      createStream: tr,
+      createStream: rr,
       dataView: Ye,
-      decodeUtf8: cr,
+      decodeUtf8: mr,
       emptyFunc: Qe,
       fetchCompile: Vt,
       finalizationRegistryCreate: Gt,
-      futureDropReadable: Gr,
-      futureRead: Ur,
-      genFutureHostInjectFn: zr,
-      genReadFnFromLowerableStream: Wr,
-      genStreamHostInjectFn: qr,
+      futureDropReadable: jr,
+      futureRead: Hr,
+      genFutureHostInjectFn: Kr,
+      genReadFnFromLowerableStream: Ur,
+      genStreamHostInjectFn: Vr,
       getCurrentTask: he,
       getCurrentTaskMeta: f,
       getErrorPayload: Ht,
@@ -9889,9 +9895,9 @@ __d(
       guardTrap: ae,
       initializeAsyncDeterminism: kt,
       initializeAsyncEventCodes: Ot,
-      initializeAsyncSubtaskClass: On,
-      initializeAsyncTaskClass: Mn,
-      initializeAsyncThreadClass: Yn,
+      initializeAsyncSubtaskClass: Wn,
+      initializeAsyncTaskClass: wn,
+      initializeAsyncThreadClass: Zn,
       initializeBufferManager: Dt,
       initializeBufferManagerClass: Lt,
       initializeComponentAsyncStateClass: fe,
@@ -9905,25 +9911,25 @@ __d(
       initializeCurrentTaskMayBlock: vn,
       initializeDataViewCache: Xe,
       initializeEndianness: At,
-      initializeExternalStreamClass: xo,
+      initializeExternalStreamClass: Po,
       initializeFileCompileCache: qt,
-      initializeFutureEndClass: bo,
-      initializeFutureReadableEndClass: vo,
-      initializeFutureTables: ar,
-      initializeFutureValueClass: yo,
-      initializeFutureWritableEndClass: So,
-      initializeFutures: or,
+      initializeFutureEndClass: So,
+      initializeFutureReadableEndClass: Ro,
+      initializeFutureTables: lr,
+      initializeFutureValueClass: bo,
+      initializeFutureWritableEndClass: Lo,
+      initializeFutures: ir,
       initializeHandleIndexSpaces: Ee,
       initializeHandleTables: ke,
       initializeHasOwnProperty: Ft,
-      initializeHostStreamClass: No,
+      initializeHostStreamClass: wo,
       initializeInstanceFlags: q,
-      initializeInternalFutureClass: Eo,
-      initializeInternalStreamClass: Ao,
-      initializeLiftVariant: dr,
+      initializeInternalFutureClass: Io,
+      initializeInternalStreamClass: Oo,
+      initializeLiftVariant: pr,
       initializeManagedBufferClass: vt,
-      initializeNestedFutureSymbol: ir,
-      initializePendingValueQueueClass: Bo,
+      initializeNestedFutureSymbol: sr,
+      initializePendingValueQueueClass: qo,
       initializeReadableStream: Tt,
       initializeRepTableClass: ht,
       initializeResourceScopeCounter: Te,
@@ -9931,11 +9937,11 @@ __d(
       initializeRuntimeErrorConstructor: It,
       initializeStoreAsyncState: V,
       initializeStoreTrap: U,
-      initializeStreamEndClass: ko,
-      initializeStreamReadableEndClass: Wo,
-      initializeStreamTables: er,
-      initializeStreamWritableEndClass: qo,
-      initializeStreams: Zn,
+      initializeStreamEndClass: To,
+      initializeStreamReadableEndClass: Uo,
+      initializeStreamTables: nr,
+      initializeStreamWritableEndClass: Vo,
+      initializeStreams: tr,
       initializeSymbolAsyncIterator: Mt,
       initializeSymbolCabiDispose: xt,
       initializeSymbolDispose: Nt,
@@ -9950,34 +9956,34 @@ __d(
       initializeUtf8Encoder: ot,
       initializeWaitableClass: ln,
       initializeWaitableSetClass: cn,
-      isFutureLowerableObject: jr,
-      liftFlatBorrow: Fr,
-      liftFlatEnum: Mr,
-      liftFlatOption: wr,
-      liftFlatResult: Ar,
-      liftFlatStream: Or,
-      liftFlatStringAny: Dr,
-      liftFlatU64: kr,
-      liftFlatU8: pr,
-      liftFlatVariant: Nr,
-      lowerFlatEnum: so,
-      lowerFlatFlags: lo,
-      lowerFlatFuture: po,
-      lowerFlatList: ao,
-      lowerFlatOption: uo,
-      lowerFlatOwn: mo,
-      lowerFlatRecord: ro,
-      lowerFlatResult: co,
-      lowerFlatS64: Jr,
-      lowerFlatStream: _o,
-      lowerFlatStringAny: eo,
-      lowerFlatTuple: io,
-      lowerFlatU32: Yr,
-      lowerFlatU64: Zr,
-      lowerFlatU8: Qr,
-      lowerFlatVariant: oo,
-      lowerImport: qn,
-      lowerImportBackwardsCompat: Gn,
+      isFutureLowerableObject: Qr,
+      liftFlatBorrow: Br,
+      liftFlatEnum: Ar,
+      liftFlatOption: Fr,
+      liftFlatResult: Or,
+      liftFlatStream: Wr,
+      liftFlatStringAny: $r,
+      liftFlatU64: Tr,
+      liftFlatU8: fr,
+      liftFlatVariant: wr,
+      lowerFlatEnum: co,
+      lowerFlatFlags: uo,
+      lowerFlatFuture: fo,
+      lowerFlatList: lo,
+      lowerFlatOption: mo,
+      lowerFlatOwn: _o,
+      lowerFlatRecord: ao,
+      lowerFlatResult: po,
+      lowerFlatS64: eo,
+      lowerFlatStream: go,
+      lowerFlatStringAny: no,
+      lowerFlatTuple: so,
+      lowerFlatU32: Zr,
+      lowerFlatU64: to,
+      lowerFlatU8: Yr,
+      lowerFlatVariant: io,
+      lowerImport: Vn,
+      lowerImportBackwardsCompat: jn,
       maybeSyncGenerator: Je,
       postReturnTrap: ge,
       registerMemory: jt,
@@ -9985,16 +9991,16 @@ __d(
       requireValidNumericPrimitive: je,
       setCurrentTaskMeta: g,
       stopInstance: W,
-      streamCancelRead: Xo,
-      streamCancelWrite: Yo,
-      streamDropReadable: Zo,
-      streamDropWritable: ea,
-      streamNew: Uo,
-      streamNewFromLift: Vo,
-      streamRead: jo,
-      streamWrite: Ko,
-      subtaskCancel: Wn,
-      subtaskDrop: Bn,
+      streamCancelRead: Jo,
+      streamCancelWrite: Zo,
+      streamDropReadable: ta,
+      streamDropWritable: na,
+      streamNew: Ho,
+      streamNewFromLift: Go,
+      streamRead: Qo,
+      streamWrite: Xo,
+      subtaskCancel: Un,
+      subtaskDrop: qn,
       suspendingImport: Qt,
       tableCreateOwn: $e,
       tableFlag: Re,

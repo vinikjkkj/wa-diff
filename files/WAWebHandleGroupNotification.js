@@ -33,6 +33,7 @@ __d(
     "WAWebUserUtils",
     "WAWebUsernameGatingUtils",
     "getErrorSafe",
+    "isStringNotNullAndNotWhitespaceOnly",
     "isStringNullOrEmpty",
     "justknobx",
     "nullthrows",
@@ -244,29 +245,32 @@ __d(
                       : null;
     }
     function E(e) {
+      return r("isStringNotNullAndNotWhitespaceOnly")(e) ? e : null;
+    }
+    function k(e) {
       return e === "default_sub_group_demote"
         ? o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE
         : null;
     }
-    function k(e) {
+    function I(e) {
       return e === "integrity_delete_parent"
         ? o("WAWebGroupType").DELETE_REASON.INTEGRITY_DELETE_PARENT
         : e === "delete_parent"
           ? o("WAWebGroupType").DELETE_REASON.DELETE_PARENT
           : null;
     }
-    var I = {
+    var T = {
         invite_link: o("WAWebRequestMethodType").RequestMethod.InviteLink,
         linked_group_join: o("WAWebRequestMethodType").RequestMethod
           .LinkedGroupJoin,
         non_admin_add: o("WAWebRequestMethodType").RequestMethod.NonAdminAdd,
       },
-      T = {
+      D = {
         approved: h.RevokedSubGroupSuggestionReason.APPROVED,
         rejected: h.RevokedSubGroupSuggestionReason.REJECTED,
         cancelled: h.RevokedSubGroupSuggestionReason.CANCELLED,
       };
-    function D(e) {
+    function x(e) {
       var t = e.attrString("unlink_type"),
         n = e.hasAttr("unlink_reason") ? e.attrString("unlink_reason") : null,
         r = e.mapChildrenWithTag("group", function (e) {
@@ -323,18 +327,20 @@ __d(
           null)
         : { actionType: i, groupDatas: r };
     }
-    function x(e, t, n) {
-      var r = t.maybeAttrString("email_invite_id");
+    function $(e, t, n) {
+      var r = t.hasAttr("email_invite_id")
+        ? E(t.attrString("email_invite_id"))
+        : null;
       return babelHelpers.extends(
         {
           actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
           participants: b(e, t, n),
           reason: t.hasAttr("reason") ? L(t.attrString("reason")) : null,
         },
-        r != null && r !== "" ? { emailInviteId: r } : null,
+        r != null ? { emailInviteId: r } : null,
       );
     }
-    function $(e, t, n) {
+    function P(e, t, n) {
       var a,
         i,
         l,
@@ -432,7 +438,7 @@ __d(
               ? !1
               : p.hasChild("limit_sharing_enabled"),
           },
-          w(p),
+          A(p),
           {
             memberLinkMode: (function (e) {
               if (
@@ -483,17 +489,17 @@ __d(
         isNewGroup: _,
       };
     }
-    var P = Object.keys(
+    var N = Object.keys(
       o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG,
     ).map(function (e) {
       return o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG[e];
     });
-    function N(e) {
-      return P.find(function (t) {
+    function M(e) {
+      return N.find(function (t) {
         return t === e;
       });
     }
-    var M = new (r("WADeprecatedWapParser"))(
+    var w = new (r("WADeprecatedWapParser"))(
       "groupNotificationParser",
       function (e) {
         if ((e.assertTag("notification"), e.hasAttr("to"))) {
@@ -561,7 +567,7 @@ __d(
         var R,
           L = e
             .mapChildren(function (t) {
-              var n = N(t.tag());
+              var n = M(t.tag());
               if (n == null)
                 throw e.createParseError(
                   "Unrecognized group action " + t.tag(),
@@ -572,13 +578,13 @@ __d(
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .CREATE
                 )
-                  return $(u, t, c);
+                  return P(u, t, c);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .ADD
                 )
-                  return x(u, t, n);
+                  return $(u, t, n);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
@@ -587,7 +593,7 @@ __d(
                   return {
                     actionType: o("WAWebGroupType").GROUP_ACTIONS.DELETE,
                     reason: t.hasAttr("reason")
-                      ? k(t.attrString("reason"))
+                      ? I(t.attrString("reason"))
                       : null,
                     groupDatas: [{ id: u, subject: "" }],
                   };
@@ -601,7 +607,7 @@ __d(
                       .GROUP_NOTIFICATION_TAG.REMOVE,
                     participants: b(u, t, n),
                     reason: t.hasAttr("reason")
-                      ? E(t.attrString("reason"))
+                      ? k(t.attrString("reason"))
                       : null,
                   };
                 if (
@@ -893,7 +899,7 @@ __d(
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .UNLINK
                 )
-                  return D(t);
+                  return x(t);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
@@ -924,7 +930,7 @@ __d(
                       o("WAWebGroupType").GROUP_ACTIONS
                         .MEMBERSHIP_APPROVAL_REQUEST,
                     requestMethod:
-                      (m = I[t.attrString("request_method")]) != null
+                      (m = T[t.attrString("request_method")]) != null
                         ? m
                         : o("WAWebRequestMethodType").RequestMethod.InviteLink,
                     parentGroupId: t.hasAttr("parent_group_jid")
@@ -986,7 +992,7 @@ __d(
                       o("WAWebGroupType").GROUP_ACTIONS
                         .CREATED_MEMBERSHIP_REQUESTS,
                     requestMethod:
-                      (p = I[t.attrString("request_method")]) != null
+                      (p = T[t.attrString("request_method")]) != null
                         ? p
                         : o("WAWebRequestMethodType").RequestMethod.InviteLink,
                     parentGroupId: t.hasAttr("parent_group_jid")
@@ -1088,7 +1094,7 @@ __d(
                             e.attrUserJid("creator"),
                           ),
                           reason: e.hasAttr("reason")
-                            ? T[e.attrString("reason")]
+                            ? D[e.attrString("reason")]
                             : void 0,
                         };
                       },
@@ -1204,14 +1210,14 @@ __d(
         };
       },
     );
-    function w(e) {
+    function A(e) {
       return o(
         "WAWebLimitSharingGatingUtils",
       ).isLimitSharingGroupProtoUpdateEnabled()
         ? { acp2Enabled: e.hasChild("limit_companion_sharing_enabled") }
         : {};
     }
-    function A(e, t) {
+    function F(e, t) {
       var n = e.actions.some(function (e) {
         return (
           e.actionType ===
@@ -1225,17 +1231,17 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { receivedAtMs: t });
     }
-    var F = r("JSResourceForInteraction")(
+    var O = r("JSResourceForInteraction")(
       "WAWebHandleMembershipFormRetryNotification",
     ).__setRef("WAWebHandleGroupNotification");
-    function O(e) {
+    function B(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         r = e.content;
       if (r != null && Array.isArray(r) && r.length > 0) {
-        var a = B(e, r[0].tag, r.length);
+        var a = W(e, r[0].tag, r.length);
         if (a != null) return a;
       }
-      var i = M.parse(e);
+      var i = w.parse(e);
       return i.error
         ? (o("WALogger").ERROR(
             f ||
@@ -1247,25 +1253,25 @@ __d(
           ),
           (g || (g = n("Promise"))).reject(i.error))
         : o("WAWebHandleParsedGroupNotification").handleParsedGroupNotification(
-            A(i.success, t),
+            F(i.success, t),
             { dropOnDisconnect: !0 },
           );
     }
-    function B(e, t, r) {
+    function W(e, t, r) {
       return t === "groups_dirty"
         ? (g || (g = n("Promise"))).resolve(
             o(
               "WAWebHandleGroupsDirtyNotification",
             ).handleGroupsDirtyNotificationJob(e),
           )
-        : W(t, r)
-          ? F.load().then(function (t) {
+        : q(t, r)
+          ? O.load().then(function (t) {
               var n = t.handleMembershipFormRetryNotification;
               return n(e);
             })
           : null;
     }
-    function W(e, t) {
+    function q(e, t) {
       return (
         e === "membership_request_retry" &&
         t === 1 &&
@@ -1277,7 +1283,7 @@ __d(
         ).canUseGroupMembershipFormRequestTable()
       );
     }
-    l.handleGroupNotification = O;
+    l.handleGroupNotification = B;
   },
   98,
 );

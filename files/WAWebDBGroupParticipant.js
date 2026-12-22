@@ -852,21 +852,20 @@ __d(
         n,
         r,
         a,
-        i,
-        l = e.groupWid,
-        s = await o("WAWebSchemaParticipant")
+        i = e.groupWid,
+        l = await o("WAWebSchemaParticipant")
           .getParticipantTable()
-          .get(String(l));
-      if (!s) return null;
-      if (s.senderKey == null) {
-        var u,
+          .get(String(i));
+      if (!l) return null;
+      if (l.senderKey == null) {
+        var s,
+          u,
           c,
           d,
-          m,
-          _ = (u = s.admins) == null ? void 0 : u.length,
-          f = (c = s.superAdmins) == null ? void 0 : c.length,
-          g = (d = s.participants) == null ? void 0 : d.length,
-          h = (m = s.pastParticipants) == null ? void 0 : m.length;
+          m = (s = l.admins) == null ? void 0 : s.length,
+          _ = (u = l.superAdmins) == null ? void 0 : u.length,
+          f = (c = l.participants) == null ? void 0 : c.length,
+          g = (d = l.pastParticipants) == null ? void 0 : d.length;
         return (
           o("WALogger")
             .ERROR(
@@ -882,37 +881,37 @@ __d(
                   ", staleType ",
                   "",
                 ])),
-              l.toString(),
+              i.toString(),
+              m,
               _,
               f,
               g,
-              h,
-              s.rotateKey,
-              s.version,
-              s.staleType,
+              l.rotateKey,
+              l.version,
+              l.staleType,
             )
             .sendLogs("get-group-participant-missing-sender-key"),
           null
         );
       }
-      var y = new Set(s.admins),
-        C = new Set(s.superAdmins),
-        b =
+      var h = new Set(l.admins),
+        y = new Set(l.superAdmins),
+        C =
           (t =
-            (n = s.participants) == null
+            (n = l.participants) == null
               ? void 0
               : n.map(function (e) {
                   return {
                     id: o("WAWebWidFactory").createWid(e),
-                    isAdmin: y.has(e),
-                    isSuperAdmin: C.has(e),
+                    isAdmin: h.has(e),
+                    isSuperAdmin: y.has(e),
                   };
                 })) != null
             ? t
             : [],
-        v =
+        b =
           (r =
-            (a = s.pastParticipants) == null
+            (a = l.pastParticipants) == null
               ? void 0
               : a.map(function (e) {
                   var t = e.jid,
@@ -926,17 +925,17 @@ __d(
                 })) != null
             ? r
             : [];
-      o("WAWebWamGroupMetricCache").cacheGroupMetrics(s);
-      var S =
-        s.deviceSyncComplete != null && !s.deviceSyncComplete
-          ? o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
-          : void 0;
-      return {
-        participants: b,
-        pastParticipants: v,
-        staleType: (i = s.staleType) != null ? i : S,
-        deviceCount: s.senderKey.size,
-      };
+      return (
+        o("WAWebWamGroupMetricCache").cacheGroupMetrics(l),
+        {
+          participants: C,
+          pastParticipants: b,
+          staleType: o(
+            "WAWebDBParticipantTypes",
+          ).getEffectiveGroupParticipantStaleType(l),
+          deviceCount: l.senderKey.size,
+        }
+      );
     }
     async function N(e) {
       try {

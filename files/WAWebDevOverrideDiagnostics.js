@@ -6,6 +6,7 @@ __d(
     "WAWebABPropsConfigs",
     "WAWebABPropsUrlOverrideParam",
     "WAWebDbRolloutUtil",
+    "WAWebJSUsageDebug",
     "WAWebSchemaVersions",
     "justknobx",
   ],
@@ -17,7 +18,7 @@ __d(
     function d(e, t) {
       var n = new URLSearchParams(e);
       return []
-        .concat(p(n, t), g(n), y(n), [v(n)], R(n), [m(n)])
+        .concat(p(n, t), h(n), C(n), [S(n)], L(n), [m(n)])
         .filter(function (e) {
           return e.names.length > 0;
         })
@@ -36,8 +37,8 @@ __d(
       };
     }
     function p(e, t) {
-      var n = _(e, "gk_enable"),
-        r = _(e, "gk_disable");
+      var n = f(e, "gk_enable"),
+        r = f(e, "gk_disable");
       if (n.size === 0 && r.size === 0) return [];
       var o = Array.from(n).filter(function (e) {
           return r.has(e);
@@ -45,21 +46,28 @@ __d(
         a = { kind: "gk_conflicting", names: o },
         i = t();
       if (i == null) return [a];
-      var l = f(i),
-        s = [],
-        u = [];
-      for (var c of new Set(Array.from(n).concat(Array.from(r))))
-        if (!o.includes(c)) {
-          var d = l.get(c);
-          d == null ? u.push(c) : d.has(n.has(c)) || s.push(c);
+      var l = g(i),
+        s,
+        u = [],
+        c = [];
+      for (var d of new Set(Array.from(n).concat(Array.from(r))))
+        if (!o.includes(d)) {
+          var m = l.get(d);
+          m == null
+            ? (s != null || (s = _()), s.has(d) || c.push(d))
+            : m.has(n.has(d)) || u.push(d);
         }
       return [
-        { kind: "gk_not_applied", names: s },
-        { kind: "gk_not_found", names: u },
+        { kind: "gk_not_applied", names: u },
+        { kind: "gk_not_found", names: c },
         a,
       ];
     }
-    function _(e, t) {
+    function _() {
+      var e = new Set();
+      return e;
+    }
+    function f(e, t) {
       return new Set(
         e
           .getAll(t)
@@ -75,7 +83,7 @@ __d(
           }),
       );
     }
-    function f(e) {
+    function g(e) {
       var t = new Map();
       for (var n of Object.keys(e)) {
         var r,
@@ -86,7 +94,7 @@ __d(
       }
       return t;
     }
-    function g(e) {
+    function h(e) {
       var t = [],
         n = [];
       for (var r of Object.keys(o("WAWebABPropsConfigs").ABPropConfigs)) {
@@ -95,7 +103,7 @@ __d(
           r,
         );
         a != null &&
-          (h(a, o("WAWebABPropsConfigs").ABPropConfigs[r][1])
+          (y(a, o("WAWebABPropsConfigs").ABPropConfigs[r][1])
             ? o("WAWebABPropsCache").peekABPropConfigValue(r).source !==
                 "url_override" && t.push(r)
             : n.push(r));
@@ -105,7 +113,7 @@ __d(
         { kind: "abprop_invalid_value", names: n },
       ];
     }
-    function h(e, t) {
+    function y(e, t) {
       return t === "bool"
         ? c.has(e)
         : t === "int"
@@ -121,7 +129,7 @@ __d(
                   );
                 })();
     }
-    function y(e) {
+    function C(e) {
       var t = Array.from(e).flatMap(function (e) {
         var t,
           n = e[0],
@@ -130,21 +138,21 @@ __d(
         return o == null ? [] : [{ name: o, value: r }];
       });
       if (t.length === 0) return [];
-      var n = C();
+      var n = b();
       if (n == null) return [];
       var r = [],
         o = [];
       for (var a of t) {
         var i = a.name,
           l = a.value;
-        n.has(i) ? b(n.get(i), l) || r.push(i) : o.push(i);
+        n.has(i) ? v(n.get(i), l) || r.push(i) : o.push(i);
       }
       return [
         { kind: "mc_not_applied", names: r },
         { kind: "mc_not_found", names: o },
       ];
     }
-    function C() {
+    function b() {
       var e = r("MetaConfigMap").getAll_DO_NOT_USE(),
         t = new Map();
       for (var n of Object.keys(e)) {
@@ -153,14 +161,14 @@ __d(
       }
       return t.size > 0 ? t : null;
     }
-    function b(e, t) {
+    function v(e, t) {
       return typeof e == "boolean"
         ? (t === "true" || t === "false") && e === (t === "true")
         : typeof e == "number"
           ? u.test(t) && e === Number(t)
           : String(e) === t;
     }
-    function v(t) {
+    function S(t) {
       return {
         kind: "db_version_unknown_db",
         names: Array.from(t.keys()).filter(function (t) {
@@ -173,7 +181,7 @@ __d(
         }),
       };
     }
-    var S = {
+    var R = {
       "wa_web/db_rollout_version:model-storage": function () {
         return r("justknobx")._("1617");
       },
@@ -211,11 +219,11 @@ __d(
         return r("justknobx")._("3717");
       },
     };
-    function R(t) {
+    function L(t) {
       var n = [],
         r = [],
         a = [];
-      for (var i of Object.keys(S)) {
+      for (var i of Object.keys(R)) {
         var l = t.getAll("justknobs[" + i + "]").pop();
         if (l != null) {
           var s = i.slice(i.indexOf(":") + 1),
@@ -224,7 +232,7 @@ __d(
             n.push(s);
             continue;
           }
-          var d = S[i]();
+          var d = R[i]();
           d == null ? a.push(s) : d !== c && r.push(s);
         }
       }
@@ -234,7 +242,7 @@ __d(
           { kind: "db_knob_ignored_in_dev", names: a },
         ],
         p = o("WAWebSchemaVersions").DatabaseNames.ModelStorage,
-        _ = S["wa_web/db_rollout_version:model-storage"](),
+        _ = R["wa_web/db_rollout_version:model-storage"](),
         f =
           o("WAWebSchemaVersions").hasSchemaVersions() && !t.has("" + p + e)
             ? o("WAWebSchemaVersions").getSchemaVersions().get(p)

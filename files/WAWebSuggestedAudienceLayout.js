@@ -8,13 +8,22 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
+      return e
+        ? o("WAWebSuggestedAudienceCards").SUGGESTED_AUDIENCE_CARDS.filter(
+            function (e) {
+              return e.id !== "largest_list";
+            },
+          )
+        : o("WAWebSuggestedAudienceCards").SUGGESTED_AUDIENCE_CARDS;
+    }
+    function s(e) {
       var t =
           e.has("all_contacts") &&
           e.has("largest_list") &&
           o(
             "WAWebBusinessBroadcastsGatingUtils",
           ).isBizBroadcastSuggestedAudienceDisplayOrderEnabled(),
-        n = s(e, { isDisplayOrderEnabled: t, isRecommendedEnabled: !1 });
+        n = u(e, { isDisplayOrderEnabled: t, isRecommendedEnabled: !1 });
       return {
         isDisplayOrderEnabled: t,
         isRecommendedEnabled:
@@ -30,7 +39,7 @@ __d(
           ).isBizBroadcastRecommendedSuggestedAudienceEnabled(),
       };
     }
-    function s(e, t) {
+    function u(e, t) {
       return o("WAWebSuggestedAudienceCards")
         .getSuggestedAudienceCards({
           isDisplayOrderEnabled: t.isDisplayOrderEnabled,
@@ -39,7 +48,7 @@ __d(
           return e.has(t.id);
         });
     }
-    function u(e, t) {
+    function c(e, t) {
       return t.isRecommendedEnabled
         ? o(
             "WAWebBizBroadcastRecommendedSuggestedAudience",
@@ -50,7 +59,7 @@ __d(
           )
         : null;
     }
-    function c(e, t, n) {
+    function d(e, t, n) {
       if (e.subtitle != null) return e.subtitle(t, n);
       var r = e.id === "active_chats" || e.id === "inactive_chats";
       return o(
@@ -62,7 +71,7 @@ __d(
           : void 0,
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       return e == null
         ? e
         : babelHelpers.extends({}, e, {
@@ -74,18 +83,19 @@ __d(
             ),
           });
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       return {
         heldRecipients: null,
         isRecommended: n.isRecommendedEnabled ? e === t : null,
       };
     }
-    ((l.readSuggestedAudienceGates = e),
-      (l.getShownSuggestedAudienceCards = s),
-      (l.getRecommendedCardId = u),
-      (l.getSuggestedAudienceRowSubtitle = c),
-      (l.hideSuggestedAudienceCards = d),
-      (l.getSuggestedAudiencePress = m));
+    ((l.getSuggestedAudienceCandidates = e),
+      (l.readSuggestedAudienceGates = s),
+      (l.getShownSuggestedAudienceCards = u),
+      (l.getRecommendedCardId = c),
+      (l.getSuggestedAudienceRowSubtitle = d),
+      (l.hideSuggestedAudienceCards = m),
+      (l.getSuggestedAudiencePress = p));
   },
   98,
 );

@@ -47,18 +47,25 @@ __d(
     }
     function f() {
       return (
+        o("WAWebABProps").getABPropConfigValue(
+          "events_v2_plus_n_guests_enabled",
+        ) === !0
+      );
+    }
+    function g() {
+      return (
         _() &&
         o("WAWebVoipGatingUtils").isCallingEnabled() &&
         !o("WAWebVoipGatingUtils").isUnsupportedBrowserForWebCalling()
       );
     }
-    var g = new Set();
-    function h(t) {
+    var h = new Set();
+    function y(t) {
       var n = _();
       return (
         !n &&
-          !g.has(t) &&
-          (g.add(t),
+          !h.has(t) &&
+          (h.add(t),
           o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -70,7 +77,7 @@ __d(
         n
       );
     }
-    function y() {
+    function C() {
       return !o("WAWebWorkFeature").isWork();
     }
     ((l.SharableEventInviteReceivingVersion = s),
@@ -79,9 +86,10 @@ __d(
       (l.SharableEventAddToCalendarEntryPoint = m),
       (l.isSharableEventNotificationsEnabled = p),
       (l.isEventsV2OnCompanionEnabled = _),
-      (l.canScheduleSharableEventCallsInBrowser = f),
-      (l.isEventsV2OnCompanionEnabledForAction = h),
-      (l.showsSharableEventEncryptionNote = y));
+      (l.isEventsV2PlusNGuestsEnabled = f),
+      (l.canScheduleSharableEventCallsInBrowser = g),
+      (l.isEventsV2OnCompanionEnabledForAction = y),
+      (l.showsSharableEventEncryptionNote = C));
   },
   98,
 );

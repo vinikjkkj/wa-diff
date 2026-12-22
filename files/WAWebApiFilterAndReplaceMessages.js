@@ -32,58 +32,89 @@ __d(
         n
       );
     }
-    async function c(t, n, a) {
-      a === void 0 &&
-        (a = function (t) {
+    async function c(e, t, n) {
+      n === void 0 &&
+        (n = function (t) {
           return t();
         });
-      var i = await o("WAWebApiOrphanRevoke").getOrphansRevokesCache(),
-        l = [],
-        s = [],
-        u = 0,
+      var r = await o("WAWebApiOrphanRevoke").getOrphansRevokesCache(),
+        a = m(
+          e,
+          t,
+          function (e) {
+            var t,
+              n = d(e),
+              o = n.alternate,
+              a = n.primary;
+            return (t = r.get(a)) != null ? t : o == null ? void 0 : r.get(o);
+          },
+          n,
+          function (e) {
+            return void o(
+              "WAWebApiOrphanRevoke",
+            ).bulkRemoveOrphansUsingOrphansCache(e);
+          },
+        ),
+        i = a.newMsgs;
+      return { newMsgs: i };
+    }
+    function d(e) {
+      var t;
+      return {
+        primary: e.toString(),
+        alternate:
+          (t = o("WAWebLidMigrationUtils").getAlternateMsgKey(e)) == null
+            ? void 0
+            : t.toString(),
+      };
+    }
+    function m(t, n, a, i, l) {
+      var s = [],
+        u = new Set(),
         c = [],
-        d = [];
+        d = 0,
+        m = [],
+        p = [];
       return (
         t.forEach(function (e) {
-          var t,
-            m = e.id.toString(),
-            p = o("WAWebLidMigrationUtils").getAlternateMsgKey(e.id),
-            _ = (t = i.get(m)) != null ? t : p && i.get(p.toString()),
-            f = _
+          var t = e.id.toString(),
+            l = a(e.id),
+            _ = l
               ? o(
                   "WAWebCoexV2StoredRevokeAuthorization",
-                ).getCoexV2OrphanRevokeOutcome(e, _)
+                ).getCoexV2OrphanRevokeOutcome(e, l)
               : null;
           if (
-            (_ && f === "reject" && l.push(_),
-            _ && (f == null || f === "accept"))
+            (l && _ === "reject" && s.push(l),
+            l && (_ == null || _ === "accept"))
           )
-            (u++,
-              c.length < 3 && c.push(e.id.id),
+            (d++,
+              m.length < 3 && m.push(e.id.id),
               !r("WAWebWid").isStatus(e.id.remote) &&
                 !o("WAWebInstantMsgTypes").isInstantMsgType(e.type) &&
-                s.push(
+                (c.push(
                   o("WAWebApiOrphanRevoke").createRevokeMsgFromOrphanRevoke(
                     e,
-                    _,
+                    l,
                   ),
                 ),
-              f === "accept" &&
-                (a(function () {
+                u.add(t)),
+              _ === "accept" &&
+                (i(function () {
                   return o(
                     "WAWebRequestDeleteAddOns",
                   ).requestDeleteAddOnsFireAndForget(e.id.remote.toString(), [
-                    m,
+                    t,
                   ]);
                 }),
-                d.push(m)),
-              l.push(_));
+                p.push(t)),
+              s.push(l));
           else if (n) {
-            var g = n(e);
-            g && s.push(g);
-          } else s.push(e);
+            var f = n(e);
+            f && c.push(f);
+          } else c.push(e);
         }),
-        u > 0 &&
+        d > 0 &&
           o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -91,27 +122,29 @@ __d(
                 " orphan revokes ids=",
                 "",
               ])),
-            u,
-            c,
+            d,
+            m,
           ),
-        a(function () {
-          (d.length > 0 &&
+        i(function () {
+          (p.length > 0 &&
             (o("WAWebUiRuntime").isWebDiUiEnabled()
               ? o("WAWebUiRuntime")
                   .uiRuntime(o("WAWebReactionUiService").ReactionUiService)
-                  .deleteModelsForLastAddOnPreview(d)
+                  .deleteModelsForLastAddOnPreview(p)
               : o("WAWebBackendApi").frontendFireAndForget(
                   "deleteModelsForLastAddOnPreview",
-                  { messagesIds: d },
+                  { messagesIds: p },
                 )),
-            o("WAWebApiOrphanRevoke").bulkRemoveOrphansUsingOrphansCache(l));
+            l(s));
         }),
-        { newMsgs: s }
+        { newMsgs: c, removes: s, tombstones: u }
       );
     }
     ((l.validateMsgFn = s),
       (l.filterAndReplaceMessagesInitialHistorySync = u),
-      (l.filterAndReplaceMessages = c));
+      (l.filterAndReplaceMessages = c),
+      (l.orphanRevokeKeys = d),
+      (l.selectMessagesWithOrphanRevokes = m));
   },
   98,
 );

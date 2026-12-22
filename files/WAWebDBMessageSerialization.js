@@ -76,6 +76,7 @@ __d(
           (y.threadIds = y.internalThreadIDs.map(function (e) {
             return o("WAWebDBMessageUtils").getThreadIdFromInternalThreadId(e);
           })),
+        delete y.rcodSnapshotRequestId,
         delete y.internalId,
         delete y.isStarred,
         delete y.count,

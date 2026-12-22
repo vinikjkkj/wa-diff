@@ -3,6 +3,7 @@ __d(
   [
     "WAJids",
     "WALogger",
+    "WAWebAeaModuleLoadObserver",
     "WAWebSignal",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
@@ -20,8 +21,14 @@ __d(
       m,
       p,
       _,
-      f;
-    function g(e) {
+      f,
+      g = o("WAWebAeaModuleLoadObserver").lazyAeaModule(
+        "KeyResponseMonitor",
+        function () {
+          return n("cr:510");
+        },
+      );
+    function h(e) {
       var t = 0,
         n = [],
         a = [];
@@ -34,7 +41,7 @@ __d(
         throw r("err")("establishE2ESession: no keys in the response");
       return { primaryBundle: n, companionBundle: a, depletedPrekeyCount: t };
     }
-    async function h(e) {
+    async function y(e) {
       try {
         var t = e.map(function (e) {
           return o("WAWebSignalCommonUtils")
@@ -63,24 +70,24 @@ __d(
         );
       }
     }
-    async function y(t, r, a, i) {
-      var l = 0,
-        s = !1,
-        u = [],
-        p = g(t),
-        _ = p.companionBundle,
-        f = p.depletedPrekeyCount,
-        y = p.primaryBundle;
-      await h([].concat(y, _));
-      var v = new Set(),
-        R = await b(y, v),
-        L = function (n, u) {
-          var t = n.aeaEvidence,
-            d = babelHelpers.objectWithoutPropertiesLoose(n, e);
+    async function C(t, n, r, a) {
+      var i = 0,
+        l = !1,
+        s = [],
+        u = h(t),
+        p = u.companionBundle,
+        _ = u.depletedPrekeyCount,
+        f = u.primaryBundle;
+      await y([].concat(f, p));
+      var C = new Set(),
+        S = await v(f, C),
+        L = function (s, u) {
+          var t = s.aeaEvidence,
+            d = babelHelpers.objectWithoutPropertiesLoose(s, e);
           return o("WAWebSignal")
-            .Session.createSignalSession(d, r, i)
+            .Session.createSignalSession(d, n, a)
             .then(async function () {
-              (l++, (await S(u, a)) && (s = !0));
+              (i++, (await R(u, r)) && (l = !0));
             })
             .catch(function (e) {
               o("WALogger")
@@ -91,7 +98,7 @@ __d(
                       " with error ",
                       "",
                     ])),
-                  n.wid,
+                  s.wid,
                   String(e),
                 )
                 .sendLogs("createSignalSession-fail");
@@ -99,20 +106,18 @@ __d(
         };
       return (
         await Promise.all(
-          y.map(async function (e, t) {
-            var i =
-              (a == null ? void 0 : a.isMonitoredSend) === !0 &&
-              o("WAWebUserUtils").isMeAccount(e.wid);
+          f.map(async function (e, t) {
+            var a = g(),
+              i =
+                (r == null ? void 0 : r.isMonitoredSend) === !0 &&
+                o("WAWebUserUtils").isMeAccount(e.wid);
             if (
-              v.has(t) &&
-              a != null &&
-              a.isMonitoredSend !== !1 &&
+              C.has(t) &&
+              r != null &&
+              r.isMonitoredSend !== !1 &&
               !i &&
-              n("cr:510") != null &&
-              (await n("cr:510").isAeaEnforcedForUnevaluatedKeyResponse(
-                e.wid,
-                a,
-              ))
+              a != null &&
+              (await a.isAeaEnforcedForUnevaluatedKeyResponse(e.wid, r))
             )
               return (
                 o("WALogger").LOG(
@@ -123,13 +128,12 @@ __d(
                     ])),
                   e.wid.toLogString(),
                 ),
-                u.push(e.wid),
+                s.push(e.wid),
                 null
               );
-            var l = R[t];
-            return (n("cr:510") == null
-              ? void 0
-              : n("cr:510").shouldRejectAeaKeyResponse(l, a)) === !0
+            var u = S[t];
+            return (a == null ? void 0 : a.shouldRejectAeaKeyResponse(u, r)) ===
+              !0
               ? (o("WALogger").LOG(
                   m ||
                     (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -138,30 +142,30 @@ __d(
                     ])),
                   e.wid.toLogString(),
                 ),
-                (s = !0),
-                a != null &&
-                  a.isMonitoredSend !== !1 &&
+                (l = !0),
+                r != null &&
+                  r.isMonitoredSend !== !1 &&
                   !i &&
-                  !(await C(e.wid, r)) &&
-                  u.push(e.wid),
+                  !(await b(e.wid, n)) &&
+                  s.push(e.wid),
                 null)
-              : L(e, l);
+              : L(e, u);
           }),
         ),
         await Promise.all(
-          _.map(function (e) {
+          p.map(function (e) {
             return L(e, null);
           }),
         ),
         {
-          depletedPrekeyCount: f,
-          processedPrekeyCount: l,
-          hasResolvedAeaPrimary: s,
-          aeaSkippedPrimaries: u,
+          depletedPrekeyCount: _,
+          processedPrekeyCount: i,
+          hasResolvedAeaPrimary: l,
+          aeaSkippedPrimaries: s,
         }
       );
     }
-    async function C(e, t) {
+    async function b(e, t) {
       try {
         var n = await o("WAWebSignal").Session.hasSignalSessions([e], t),
           a = n[0];
@@ -183,12 +187,13 @@ __d(
         );
       }
     }
-    async function b(e, t) {
+    async function v(e, t) {
       return Promise.all(
-        e.map(async function (e, a) {
-          if (n("cr:510") == null) return null;
+        e.map(async function (e, n) {
+          var a = g();
+          if (a == null) return null;
           try {
-            return await n("cr:510").prepareAeaKeyResponse(e);
+            return await a.prepareAeaKeyResponse(e);
           } catch (e) {
             return (
               o("WALogger")
@@ -200,26 +205,26 @@ __d(
                 )
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("aea-key-response-prepare-fail"),
-              t == null || t.add(a),
+              t == null || t.add(n),
               null
             );
           }
         }),
       );
     }
-    function v(e) {
-      var t;
+    function S(e) {
+      var t, n;
       return (t =
-        n("cr:510") == null
-          ? void 0
-          : n("cr:510").tryCommitInitialE2eeKeyResponse(e)) != null
+        (n = g()) == null ? void 0 : n.tryCommitInitialE2eeKeyResponse(e)) !=
+        null
         ? t
         : Promise.resolve("not_stored");
     }
-    async function S(e, t) {
-      if (e == null || n("cr:510") == null) return !1;
+    async function R(e, t) {
+      var n = e && g();
+      if (e == null || n == null) return !1;
       try {
-        return await n("cr:510").commitAeaKeyResponse(e, t);
+        return await n.commitAeaKeyResponse(e, t);
       } catch (e) {
         return (
           o("WALogger")
@@ -235,10 +240,10 @@ __d(
         );
       }
     }
-    ((l.processKeyBundles = y),
-      (l.prepareAeaKeyResponses = b),
-      (l.tryCommitInitialE2eeKeyResponse = v),
-      (l.commitAeaKeyResponse = S));
+    ((l.processKeyBundles = C),
+      (l.prepareAeaKeyResponses = v),
+      (l.tryCommitInitialE2eeKeyResponse = S),
+      (l.commitAeaKeyResponse = R));
   },
   98,
 );

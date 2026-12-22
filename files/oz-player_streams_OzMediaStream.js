@@ -47,15 +47,19 @@ __d(
             (a.$OzMediaStream$p_19 = []),
             (a.$OzMediaStream$p_22 = 0),
             (a.$OzMediaStream$p_29 = !0),
-            (a.$OzMediaStream$p_31 = !1),
-            (a.$OzMediaStream$p_32 = null),
-            (a.$OzMediaStream$p_33 = new (r(
+            (a.$OzMediaStream$p_31 = 0),
+            (a.$OzMediaStream$p_32 = -1),
+            (a.$OzMediaStream$p_33 = !1),
+            (a.$OzMediaStream$p_34 = null),
+            (a.$OzMediaStream$p_35 = null),
+            (a.$OzMediaStream$p_36 = new (r(
               "oz-player/utils/OzErrorEmitter",
             ))()),
-            (a.$OzMediaStream$p_35 = !0),
-            (a.$OzMediaStream$p_38 = 0),
-            (a.$OzMediaStream$p_39 = null),
-            (a.$OzMediaStream$p_40 = null));
+            (a.$OzMediaStream$p_38 = !0),
+            (a.$OzMediaStream$p_41 = 0),
+            (a.$OzMediaStream$p_42 = null),
+            (a.$OzMediaStream$p_43 = null),
+            (a.$OzMediaStream$p_45 = 0));
           var i = e.abrManager,
             l = e.blockedRepresentationsManager,
             s = e.bufferTargetCalculator,
@@ -87,7 +91,7 @@ __d(
                     a.$OzMediaStream$p_27.setSourceBufferState(
                       e.getSourceBufferState(),
                     ),
-                    a.$OzMediaStream$p_47());
+                    a.$OzMediaStream$p_51());
                 },
                 function () {},
               )
@@ -106,65 +110,95 @@ __d(
             (a.$OzMediaStream$p_28 = R),
             (a.$OzMediaStream$p_16 = i),
             (a.$OzMediaStream$p_18 = m.cloneContext()),
-            (a.$OzMediaStream$p_36 = C),
+            (a.$OzMediaStream$p_39 = C),
             (a.$OzMediaStream$p_25 = new (r(
               "oz-player/utils/OzTaggedTimeRanges",
             ))(function (e, t) {
               return e.id === t.id;
             })),
-            (a.$OzMediaStream$p_39 = b),
-            (a.$OzMediaStream$p_40 = l),
-            (a.$OzMediaStream$p_42 = c),
-            (a.$OzMediaStream$p_43 = v),
-            (a.$OzMediaStream$p_44 = p),
-            (a.$OzMediaStream$p_45 = L),
-            (a.$OzMediaStream$p_46 = _),
+            (a.$OzMediaStream$p_42 = b),
+            (a.$OzMediaStream$p_43 = l),
+            (a.$OzMediaStream$p_46 = c),
+            (a.$OzMediaStream$p_47 = v),
+            (a.$OzMediaStream$p_48 = p),
+            (a.$OzMediaStream$p_49 = L),
+            (a.$OzMediaStream$p_50 = _),
             a.$OzMediaStream$p_17.addSubscriptions(
               a.$OzMediaStream$p_7.addEventListener("seeking", function () {
                 var e,
-                  t = g.getCurrentTime(),
-                  n = null;
+                  t,
+                  n = g.getCurrentTime(),
+                  r = a.$OzMediaStream$p_1.getBool("enable_seek_race_fix"),
+                  i =
+                    r && a.$OzMediaStream$p_6 != null
+                      ? (e = o(
+                          "oz-player/streams/OzSegmentLocator",
+                        ).getCoveringRange(
+                          g,
+                          a.$OzMediaStream$p_6.getSourceBufferState(),
+                        )) == null
+                        ? void 0
+                        : e.endTime
+                      : null,
+                  l = i != null ? i : n,
+                  s =
+                    r &&
+                    a.$OzMediaStream$p_33 &&
+                    a.$OzMediaStream$p_34 != null &&
+                    l >= a.$OzMediaStream$p_34.startTime - 0.1 &&
+                    l < a.$OzMediaStream$p_34.endTime,
+                  u = null;
+                (s ||
                 (a.$OzMediaStream$p_1.getBool(
                   "ignore_reset_after_seek_if_bufferahead",
                 ) &&
-                a.$OzMediaStream$p_8.canPredict() &&
-                a.$OzMediaStream$p_6 &&
-                o(
-                  "oz-player/utils/OzBufferingUtils",
-                ).getBufferAheadFromCurrentTime(
-                  t,
-                  a.$OzMediaStream$p_6
-                    .getSourceBufferState()
-                    .getBufferedRanges(),
-                ) > 0
-                  ? (n = "no_reset_anchor")
-                  : ((n = "reset_anchor"),
-                    (a.$OzMediaStream$p_41 = Date.now()),
-                    a.$OzMediaStream$p_9 != null &&
-                      (a.$OzMediaStream$p_48(),
-                      (a.$OzMediaStream$p_31 = !1),
+                  a.$OzMediaStream$p_8.canPredict() &&
+                  a.$OzMediaStream$p_6 &&
+                  o(
+                    "oz-player/utils/OzBufferingUtils",
+                  ).getBufferAheadFromCurrentTime(
+                    n,
+                    a.$OzMediaStream$p_6
+                      .getSourceBufferState()
+                      .getBufferedRanges(),
+                  ) > 0)
+                  ? (u = "no_reset_anchor")
+                  : ((u = "reset_anchor"),
+                    r && a.$OzMediaStream$p_45++,
+                    (a.$OzMediaStream$p_44 = Date.now()),
+                    (a.$OzMediaStream$p_9 != null ||
+                      (r && a.$OzMediaStream$p_33)) &&
+                      (a.$OzMediaStream$p_52(),
+                      (a.$OzMediaStream$p_33 = !1),
+                      (a.$OzMediaStream$p_34 = null),
+                      r &&
+                        (a.$OzMediaStream$p_53(),
+                        a.$OzMediaStream$p_13 != null &&
+                          (a.$OzMediaStream$p_13.cancel(),
+                          (a.$OzMediaStream$p_13 = null)),
+                        a.$OzMediaStream$p_30.resetForSeek()),
                       a.$OzMediaStream$p_24 &&
                         a.$OzMediaStream$p_24.resolve())),
                   a.$OzMediaStream$p_18
                     .cloneContext()
                     .getOperationLogger("media_element_event")
                     .setInitiator("seeking")
-                    .setLength(t * 1e3)
-                    .setReason(n)
+                    .setLength(n * 1e3)
+                    .setReason(u)
                     .setUserInfo({
                       streamAnchorSegmentNumber: String(
-                        (e = a.$OzMediaStream$p_9) == null
+                        (t = a.$OzMediaStream$p_9) == null
                           ? void 0
-                          : e.getSequenceNumber(),
+                          : t.getSequenceNumber(),
                       ),
                     })
                     .log());
               }),
             ),
-            a.$OzMediaStream$p_40 != null &&
+            a.$OzMediaStream$p_43 != null &&
               a.$OzMediaStream$p_17.addSubscriptions(
-                a.$OzMediaStream$p_40.onRepresentationBlocked(function (e) {
-                  return a.$OzMediaStream$p_49(e);
+                a.$OzMediaStream$p_43.onRepresentationBlocked(function (e) {
+                  return a.$OzMediaStream$p_54(e);
                 }),
               ),
             (a.$OzMediaStream$p_21 = o(
@@ -176,14 +210,14 @@ __d(
               mimeType: a.$OzMediaStream$p_21,
               priorityCalculator: a.$OzMediaStream$p_27,
               loggerProvider: a.$OzMediaStream$p_18,
-              setCustomFetchStreamLoggingAttributes: a.$OzMediaStream$p_39,
+              setCustomFetchStreamLoggingAttributes: a.$OzMediaStream$p_42,
               config: a.$OzMediaStream$p_1,
               bandwidthEstimator: a.$OzMediaStream$p_12.getBandwidthEstimator(),
             })),
             (a.$OzMediaStream$p_23 = new (r(
               "oz-player/streams/OzMediaStreamLoopDriver",
             ))(a, a.$OzMediaStream$p_18)),
-            a.$OzMediaStream$p_50(y),
+            a.$OzMediaStream$p_55(y),
             a
           );
         }
@@ -198,21 +232,21 @@ __d(
           }),
           (a.switchRepresentation = function (t, n) {
             (n === void 0 && (n = null),
-              this.$OzMediaStream$p_50(t, "user", n));
+              this.$OzMediaStream$p_55(t, "user", n));
           }),
           (a.onError = function (t) {
-            return this.$OzMediaStream$p_33.onError(t);
+            return this.$OzMediaStream$p_36.onError(t);
           }),
           (a.updateRunTimeConfigs = function (t) {
             var e = t.resetStreamAnchor,
               n = t.streamDataHandler;
-            (n !== void 0 && (this.$OzMediaStream$p_34 = n),
+            (n !== void 0 && (this.$OzMediaStream$p_37 = n),
               e === !0 &&
                 this.$OzMediaStream$p_8.canApproximateId() &&
-                (this.$OzMediaStream$p_48(),
+                (this.$OzMediaStream$p_52(),
                 (this.$OzMediaStream$p_10 = null)));
           }),
-          (a.$OzMediaStream$p_50 = function (t, n, a) {
+          (a.$OzMediaStream$p_55 = function (t, n, a) {
             var e,
               i = this;
             if (
@@ -230,11 +264,11 @@ __d(
                   description:
                     "No available representation to switch to because all are blocked",
                 });
-                this.$OzMediaStream$p_33.emitError(l);
+                this.$OzMediaStream$p_36.emitError(l);
               }
               return;
             }
-            (n === "user" && this.$OzMediaStream$p_48(),
+            (n === "user" && this.$OzMediaStream$p_52(),
               (e = this.$OzMediaStream$p_20) == null || e.remove(),
               (this.$OzMediaStream$p_20 = null));
             var s = this.$OzMediaStream$p_18
@@ -260,20 +294,28 @@ __d(
                 )
                 .start();
             this.$OzMediaStream$p_8 = t;
-            var p = function () {
+            var p = ++this.$OzMediaStream$p_31,
+              _ = function () {
                 var e;
-                (m.log(),
+                (i.$OzMediaStream$p_31 === p && (i.$OzMediaStream$p_32 = p),
+                  m.log(),
                   i.$OzMediaStream$p_26.handleEvent("append_succeeded"),
                   i.emit("initAppended"),
                   (e = i.$OzMediaStream$p_14) == null ||
                     e.notifyRepresentationSwitched(i));
               },
-              _ = function (n) {
+              f = function (n) {
                 var e;
                 if (
+                  !(
+                    i.$OzMediaStream$p_1.getBool("enable_seek_race_fix") &&
+                    o("oz-player/utils/OzErrorUtils").isOzError(n) &&
+                    n.getType() === "OZ_CANCELLED" &&
+                    i.$OzMediaStream$p_31 !== p
+                  ) &&
                   (m.setError(n).log(),
-                  i.$OzMediaStream$p_51(n),
-                  (e = i.$OzMediaStream$p_40) == null ||
+                  i.$OzMediaStream$p_56(n),
+                  (e = i.$OzMediaStream$p_43) == null ||
                     e.handleError(t.getID(), n),
                   t.getID() !== i.$OzMediaStream$p_8.getID())
                 ) {
@@ -282,8 +324,8 @@ __d(
                 }
               };
             if (d == null) {
-              var f = this.$OzMediaStream$p_12.request({
-                debugName: "OzMediaStream/init/" + this.$OzMediaStream$p_44,
+              var g = this.$OzMediaStream$p_12.request({
+                debugName: "OzMediaStream/init/" + this.$OzMediaStream$p_48,
                 segments: [c],
                 pipeThroughRangeStreamProviders: [
                   r(
@@ -295,32 +337,33 @@ __d(
                 ],
                 loggerProvider: u,
                 requestOptions: null,
-                mediaStreamType: this.$OzMediaStream$p_44,
-                dataAppendedCallback: p,
-                dataAppendedErrorCallback: _,
+                mediaStreamType: this.$OzMediaStream$p_48,
+                dataAppendedCallback: _,
+                dataAppendedErrorCallback: f,
               });
-              d = f.getStream();
+              d = g.getStream();
             }
             if (
               (this.emit("switchRepresentation", n, t),
-              this.$OzMediaStream$p_52({
+              this.$OzMediaStream$p_57({
                 data: d,
                 mimeCodecs: t.getMimeCodecs(),
                 clearSourceBufferRange: a,
-                dataAppendedCallback: p,
-                dataAppendedErrorCallback: _,
+                dataAppendedCallback: _,
+                dataAppendedErrorCallback: f,
                 loggerProvider: u.cloneContext(),
                 appendTarget: 0,
+                preserveToken: p,
               }),
               a)
             ) {
-              var g = t.getSegmentByTime(a[0]);
-              if (g) {
-                var h = this.$OzMediaStream$p_12.request({
+              var h = t.getSegmentByTime(a[0]);
+              if (h) {
+                var y = this.$OzMediaStream$p_12.request({
                     debugName:
                       "OzMediaStream/startingSegment/" +
-                      this.$OzMediaStream$p_44,
-                    segments: [g],
+                      this.$OzMediaStream$p_48,
+                    segments: [h],
                     pipeThroughRangeStreamProviders: [
                       r(
                         "oz-player/networks/getOzBandwidthEstimatorPipeThroughReporter",
@@ -331,17 +374,17 @@ __d(
                     ],
                     loggerProvider: u,
                     requestOptions: null,
-                    mediaStreamType: this.$OzMediaStream$p_44,
-                    dataAppendedCallback: p,
-                    dataAppendedErrorCallback: _,
+                    mediaStreamType: this.$OzMediaStream$p_48,
+                    dataAppendedCallback: _,
+                    dataAppendedErrorCallback: f,
                   }),
-                  y = h.getStream();
-                this.$OzMediaStream$p_52({
-                  data: y,
+                  C = y.getStream();
+                this.$OzMediaStream$p_57({
+                  data: C,
                   mimeCodecs: t.getMimeCodecs(),
                   clearSourceBufferRange: null,
-                  dataAppendedCallback: p,
-                  dataAppendedErrorCallback: _,
+                  dataAppendedCallback: _,
+                  dataAppendedErrorCallback: f,
                   loggerProvider: u.cloneContext(),
                   appendTarget: 1,
                 });
@@ -352,7 +395,7 @@ __d(
             return this.$OzMediaStream$p_22;
           }),
           (a.execute = function () {
-            var e = this.$OzMediaStream$p_53();
+            var e = this.$OzMediaStream$p_58();
             if (e) {
               var t = (this.$OzMediaStream$p_24 = new (r(
                 "oz-player/shims/OzDeferred",
@@ -379,7 +422,7 @@ __d(
             }
             return null;
           }),
-          (a.$OzMediaStream$p_54 = function (t) {
+          (a.$OzMediaStream$p_59 = function (t) {
             if (
               this.$OzMediaStream$p_16 &&
               this.$OzMediaStream$p_29 &&
@@ -390,7 +433,7 @@ __d(
             }
             return null;
           }),
-          (a.$OzMediaStream$p_55 = function (t) {
+          (a.$OzMediaStream$p_60 = function (t) {
             var e = this.$OzMediaStream$p_6
                 ? this.$OzMediaStream$p_6.getSourceBufferState()
                 : null,
@@ -398,10 +441,10 @@ __d(
             if (n <= 0) return null;
             var r = null;
             t && (r = this.$OzMediaStream$p_8.getCustomFieldFirstSegment());
-            var a = this.$OzMediaStream$p_36;
+            var a = this.$OzMediaStream$p_39;
             if (!r && this.$OzMediaStream$p_8.canPredict() && a != null) {
               var i =
-                this.$OzMediaStream$p_35 && this.$OzMediaStream$p_7.isPlaying();
+                this.$OzMediaStream$p_38 && this.$OzMediaStream$p_7.isPlaying();
               return a.getSegment(
                 this.$OzMediaStream$p_8,
                 this.$OzMediaStream$p_7,
@@ -423,7 +466,7 @@ __d(
                   this.$OzMediaStream$p_8,
                   this.$OzMediaStream$p_9,
                   this.$OzMediaStream$p_1,
-                  this.$OzMediaStream$p_32,
+                  this.$OzMediaStream$p_35,
                 )),
               this.$OzMediaStream$p_8.canPredict())
             ) {
@@ -439,7 +482,7 @@ __d(
                 return (u || 0) >= l ? this.$OzMediaStream$p_10 : null;
               }
             }
-            if (!r && !this.$OzMediaStream$p_56()) {
+            if (!r && !this.$OzMediaStream$p_61()) {
               var c = this.$OzMediaStream$p_8.getEndingSegment();
               if (c && this.$OzMediaStream$p_8.isEndingSegment(c)) {
                 var d = c.getTimeRange().endTime,
@@ -447,16 +490,17 @@ __d(
                     this.$OzMediaStream$p_7,
                     e,
                     this.$OzMediaStream$p_9,
+                    this.$OzMediaStream$p_1.getBool("enable_seek_race_fix"),
                   );
-                m >= d && !this.$OzMediaStream$p_56() && (r = c);
+                m >= d && !this.$OzMediaStream$p_61() && (r = c);
               }
             }
             return r;
           }),
-          (a.$OzMediaStream$p_57 = function () {
+          (a.$OzMediaStream$p_62 = function () {
             return !this.$OzMediaStream$p_15;
           }),
-          (a.$OzMediaStream$p_58 = function (t, n) {
+          (a.$OzMediaStream$p_63 = function (t, n) {
             var e,
               a,
               i = (e = n.fetchSingleSegment) != null ? e : !1,
@@ -484,12 +528,12 @@ __d(
                 ).getStreamableSegmentsRange(s)),
                 !l)
               ) {
-                var c = this.$OzMediaStream$p_54(s);
+                var c = this.$OzMediaStream$p_59(s);
                 if (c) {
-                  this.$OzMediaStream$p_50(c);
-                  var d = this.$OzMediaStream$p_55(!1);
+                  this.$OzMediaStream$p_55(c);
+                  var d = this.$OzMediaStream$p_60(!1);
                   return d
-                    ? this.$OzMediaStream$p_58(d, {
+                    ? this.$OzMediaStream$p_63(d, {
                         fetchSingleSegment: !1,
                         preventRepresentationSwitch: !0,
                       })
@@ -499,7 +543,7 @@ __d(
             }
             return s;
           }),
-          (a.$OzMediaStream$p_59 = function () {
+          (a.$OzMediaStream$p_64 = function () {
             var e = this,
               t = function (n) {
                 (n == null || n.remove(),
@@ -520,7 +564,7 @@ __d(
               throw (t(n), e);
             });
           }),
-          (a.$OzMediaStream$p_53 = function () {
+          (a.$OzMediaStream$p_58 = function () {
             var t = this,
               n = this.$OzMediaStream$p_6
                 ? this.$OzMediaStream$p_6.getSourceBufferState()
@@ -553,8 +597,8 @@ __d(
                   .log());
               return;
             }
-            var a = this.$OzMediaStream$p_57(),
-              i = this.$OzMediaStream$p_55(a);
+            var a = this.$OzMediaStream$p_62(),
+              i = this.$OzMediaStream$p_60(a);
             if (
               this.$OzMediaStream$p_8.canPredict() &&
               this.$OzMediaStream$p_11 != null &&
@@ -573,13 +617,13 @@ __d(
             if (
               (o("oz-player/manifests/IOzSegment").isSequenceNumberEqual(
                 i,
-                this.$OzMediaStream$p_37,
+                this.$OzMediaStream$p_40,
               )
-                ? this.$OzMediaStream$p_38++
-                : (this.$OzMediaStream$p_38 = 0),
-              (this.$OzMediaStream$p_37 = i),
+                ? this.$OzMediaStream$p_41++
+                : (this.$OzMediaStream$p_41 = 0),
+              (this.$OzMediaStream$p_40 = i),
               this.$OzMediaStream$p_7.isPlaying() &&
-                this.$OzMediaStream$p_38 > 0 &&
+                this.$OzMediaStream$p_41 > 0 &&
                 this.$OzMediaStream$p_18
                   .cloneContext()
                   .getOperationLogger("get_segment_to_stream_same_segment")
@@ -588,7 +632,7 @@ __d(
                       ? String(i == null ? void 0 : i.getSequenceNumber())
                       : null,
                   )
-                  .setLength(this.$OzMediaStream$p_38)
+                  .setLength(this.$OzMediaStream$p_41)
                   .setRepresentationID(this.$OzMediaStream$p_8.getID())
                   .setSegmentStartTime(
                     i == null ? void 0 : i.getTimeRange().startTime,
@@ -597,7 +641,7 @@ __d(
                     i == null ? void 0 : i.getTimeRange().endTime,
                   )
                   .log(),
-              this.$OzMediaStream$p_31)
+              this.$OzMediaStream$p_33)
             ) {
               var l, s;
               return (
@@ -622,7 +666,7 @@ __d(
                 null
               );
             }
-            if (!i || this.$OzMediaStream$p_31) {
+            if (!i || this.$OzMediaStream$p_33) {
               if (
                 this.$OzMediaStream$p_8.canPredict() &&
                 this.$OzMediaStream$p_1.getBool("ms_promise_for_null")
@@ -643,13 +687,13 @@ __d(
               }
               return (
                 (this.$OzMediaStream$p_22 = e),
-                this.$OzMediaStream$p_31 ||
+                this.$OzMediaStream$p_33 ||
                   this.$OzMediaStream$p_30.finishTaskIfNoOngoingStream(),
-                this.$OzMediaStream$p_59()
+                this.$OzMediaStream$p_64()
               );
             }
             this.$OzMediaStream$p_22 = 0;
-            var c = this.$OzMediaStream$p_58(i, { fetchSingleSegment: a });
+            var c = this.$OzMediaStream$p_63(i, { fetchSingleSegment: a });
             if (c.length === 0) {
               var p, _;
               return (
@@ -670,7 +714,7 @@ __d(
                   )
                   .setRepresentationID(this.$OzMediaStream$p_8.getID())
                   .log(),
-                this.$OzMediaStream$p_59()
+                this.$OzMediaStream$p_64()
               );
             }
             this.$OzMediaStream$p_15 = !0;
@@ -688,30 +732,35 @@ __d(
                 endTime: b,
                 tag: { id: this.$OzMediaStream$p_8.getID() },
               },
-              S = function (n) {
-                (T.setAppendedBufferMs(Math.round(n.appendedSec * 1e3)),
-                  T.log(),
+              S = this.$OzMediaStream$p_45,
+              R = function (n) {
+                (D.setAppendedBufferMs(Math.round(n.appendedSec * 1e3)),
+                  D.log(),
                   t.$OzMediaStream$p_26.handleEvent("append_succeeded"),
                   c.forEach(function (e) {
-                    t.emit("SegmentAppended", t.$OzMediaStream$p_60(e, v));
+                    t.emit("SegmentAppended", t.$OzMediaStream$p_65(e, v));
                   }),
-                  h() && t.endStream("appended_ending_segment"),
-                  t.$OzMediaStream$p_61(v, n));
+                  t.$OzMediaStream$p_45 === S &&
+                    h() &&
+                    t.endStream("appended_ending_segment"),
+                  t.$OzMediaStream$p_66(v, n));
               },
-              R = function (n) {
-                T.setError(n).log();
-                var e = k || E;
-                (e && e.cancel(), t.$OzMediaStream$p_51(n));
+              L = function (n) {
+                if (t.$OzMediaStream$p_45 === S) {
+                  D.setError(n).log();
+                  var e = I || k;
+                  (e && e.cancel(), t.$OzMediaStream$p_56(n));
+                }
               },
-              L = this.$OzMediaStream$p_18.cloneContext();
-            (L.setRepresentationID(this.$OzMediaStream$p_8.getID()),
-              L.setSegmentStartTime(C).setSegmentEndTime(b));
-            var E, k;
+              E = this.$OzMediaStream$p_18.cloneContext();
+            (E.setRepresentationID(this.$OzMediaStream$p_8.getID()),
+              E.setSegmentStartTime(C).setSegmentEndTime(b));
+            var k, I;
             (a
-              ? ((E = this.$OzMediaStream$p_12.request({
+              ? ((k = this.$OzMediaStream$p_12.request({
                   debugName:
                     "OzMediaStream/streamableSegments/" +
-                    this.$OzMediaStream$p_44 +
+                    this.$OzMediaStream$p_48 +
                     "/prefetch",
                   segments: c,
                   pipeThroughRangeStreamProviders: [
@@ -722,56 +771,66 @@ __d(
                       this.$OzMediaStream$p_12.getBandwidthEstimator(),
                     ),
                   ],
-                  loggerProvider: L.cloneContext(),
+                  loggerProvider: E.cloneContext(),
                   requestOptions: null,
-                  mediaStreamType: this.$OzMediaStream$p_44,
-                  dataAppendedCallback: S,
-                  dataAppendedErrorCallback: R,
+                  mediaStreamType: this.$OzMediaStream$p_48,
+                  dataAppendedCallback: R,
+                  dataAppendedErrorCallback: L,
                 })),
-                (this.$OzMediaStream$p_13 = E))
-              : ((k = this.$OzMediaStream$p_30.startStreamDeferred({
+                (this.$OzMediaStream$p_13 = k))
+              : ((I = this.$OzMediaStream$p_30.startStreamDeferred({
                   debugName:
                     "OzMediaStream/streamableSegments/" +
-                    this.$OzMediaStream$p_44,
+                    this.$OzMediaStream$p_48,
                   segments: c,
                   networkManager: this.$OzMediaStream$p_12,
                   sourceBufferState: n,
                   playbackState: this.$OzMediaStream$p_7,
-                  segmentsLoggerProvider: L.cloneContext(),
-                  mediaStreamType: this.$OzMediaStream$p_44,
-                  dataAppendedCallback: S,
-                  dataAppendedErrorCallback: R,
+                  segmentsLoggerProvider: E.cloneContext(),
+                  mediaStreamType: this.$OzMediaStream$p_48,
+                  dataAppendedCallback: R,
+                  dataAppendedErrorCallback: L,
                 })),
-                (this.$OzMediaStream$p_13 = E)),
-              (this.$OzMediaStream$p_31 = !0));
-            var I = this.$OzMediaStream$p_62(y, f, c.length),
-              T = L.getOperationLogger("queued_append");
-            T.start().setReason(
+                (this.$OzMediaStream$p_13 = this.$OzMediaStream$p_1.getBool(
+                  "enable_seek_race_fix",
+                )
+                  ? I
+                  : k)),
+              (this.$OzMediaStream$p_33 = !0),
+              (this.$OzMediaStream$p_34 = { endTime: b, startTime: C }));
+            var T = this.$OzMediaStream$p_67(y, f, c.length),
+              D = E.getOperationLogger("queued_append");
+            D.start().setReason(
               this.$OzMediaStream$p_16 &&
                 this.$OzMediaStream$p_16.getLastEvaluationReason(),
             );
-            var D = function (n, r) {
-                t.$OzMediaStream$p_52({
+            var x = function (n, r) {
+                t.$OzMediaStream$p_57({
                   data: n,
                   mimeCodecs: r,
                   clearSourceBufferRange: null,
-                  dataAppendedCallback: S,
-                  dataAppendedErrorCallback: R,
-                  loggerProvider: L.cloneContext(),
-                  appendTarget: I,
+                  dataAppendedCallback: R,
+                  dataAppendedErrorCallback: L,
+                  loggerProvider: E.cloneContext(),
+                  appendTarget: T,
                 });
               },
-              x;
-            k || E || r("oz-player/shims/ozvariant")(0, 23147);
-            var $ = this.$OzMediaStream$p_8.getMimeCodecs();
-            (k
-              ? (k
-                  .genStream()
-                  .then(function (e) {
-                    return D(e, $);
-                  })
-                  .catch(function (e) {
-                    t.$OzMediaStream$p_33.emitError(
+              $;
+            I || k || r("oz-player/shims/ozvariant")(0, 23147);
+            var P = this.$OzMediaStream$p_8.getMimeCodecs();
+            if (I) {
+              var N = I;
+              (N.genStream()
+                .then(function (e) {
+                  if (t.$OzMediaStream$p_45 !== S) {
+                    N.cancel();
+                    return;
+                  }
+                  x(e, P);
+                })
+                .catch(function (e) {
+                  t.$OzMediaStream$p_45 === S &&
+                    t.$OzMediaStream$p_36.emitError(
                       e instanceof Error
                         ? e
                         : o(
@@ -781,40 +840,41 @@ __d(
                             description: "OzMediaStream genStream rejection",
                           }),
                     );
-                  }),
-                (x = k.getStatusChangePromise()))
-              : E && (D(E.getStream(), $), (x = E.getStatusChangePromise())),
-              x || r("oz-player/shims/ozvariant")(0, 51928));
-            var P = x
-              .then(function (e) {
-                return (t.$OzMediaStream$p_63(e, f), t.$OzMediaStream$p_64());
-              })
-              .then(function () {
-                t.$OzMediaStream$p_2 = 0;
-              });
-            return P.catch(function (e) {
-              var n,
-                r,
-                a =
-                  e instanceof Error
-                    ? e
-                    : o(
-                        "oz-player/utils/OzErrorUtils",
-                      ).convertPromiseRejectionReasonToOzError(e, {
-                        type: "OZ_NETWORK",
-                        description: "OzMediaStream resumeStreaming rejection",
-                        extra: {
-                          code: d(e),
-                          url: (n = m(e)) != null ? n : y.getURI().toString(),
-                        },
-                      }),
-                i = t.$OzMediaStream$p_9;
-              return (
-                t.$OzMediaStream$p_65(f),
-                (r = t.$OzMediaStream$p_40) == null ||
-                  r.handleError(g.getID(), a),
-                t.$OzMediaStream$p_66(a, f, i)
-              );
+                }),
+                ($ = N.getStatusChangePromise()));
+            } else k && (x(k.getStream(), P), ($ = k.getStatusChangePromise()));
+            $ || r("oz-player/shims/ozvariant")(0, 51928);
+            var M = $.then(function (e) {
+              if (t.$OzMediaStream$p_45 === S)
+                return (t.$OzMediaStream$p_68(e, f), t.$OzMediaStream$p_69());
+            }).then(function () {
+              t.$OzMediaStream$p_45 === S && (t.$OzMediaStream$p_2 = 0);
+            });
+            return M.catch(function (e) {
+              var n, r;
+              if (t.$OzMediaStream$p_45 === S) {
+                var a =
+                    e instanceof Error
+                      ? e
+                      : o(
+                          "oz-player/utils/OzErrorUtils",
+                        ).convertPromiseRejectionReasonToOzError(e, {
+                          type: "OZ_NETWORK",
+                          description:
+                            "OzMediaStream resumeStreaming rejection",
+                          extra: {
+                            code: d(e),
+                            url: (n = m(e)) != null ? n : y.getURI().toString(),
+                          },
+                        }),
+                  i = t.$OzMediaStream$p_9;
+                return (
+                  t.$OzMediaStream$p_70(f),
+                  (r = t.$OzMediaStream$p_43) == null ||
+                    r.handleError(g.getID(), a),
+                  t.$OzMediaStream$p_71(a, f, i)
+                );
+              }
             });
           }),
           (a.handleError = function (t) {
@@ -828,9 +888,9 @@ __d(
               )
             );
           }),
-          (a.$OzMediaStream$p_66 = function (t, n, a) {
+          (a.$OzMediaStream$p_71 = function (t, n, a) {
             var e = this;
-            this.$OzMediaStream$p_31 = !1;
+            this.$OzMediaStream$p_33 = !1;
             var i = new (r("oz-player/shims/OzDeferred"))(
                 r("oz-player/shims/OzMaybeNativePromise"),
               ),
@@ -911,30 +971,32 @@ __d(
             return (
               this.emit("streamError", _),
               m &&
-                (this.$OzMediaStream$p_33.emitError(c),
+                (this.$OzMediaStream$p_36.emitError(c),
                 (this.$OzMediaStream$p_2 = 0),
                 i.resolve()),
               i.getPromise()
             );
           }),
-          (a.$OzMediaStream$p_65 = function (t) {
-            (this.$OzMediaStream$p_48(),
+          (a.$OzMediaStream$p_70 = function (t) {
+            (this.$OzMediaStream$p_52(),
+              (this.$OzMediaStream$p_34 = null),
               (this.$OzMediaStream$p_10 = t),
               this.$OzMediaStream$p_30.finishTaskIfNoOngoingStream());
             var e = this.$OzMediaStream$p_6;
             e && e.cancelOperationAndCleanQueue(this.$OzMediaStream$p_18);
           }),
-          (a.$OzMediaStream$p_63 = function (t, n) {
+          (a.$OzMediaStream$p_68 = function (t, n) {
             t === "done" && (this.$OzMediaStream$p_9 = n);
           }),
-          (a.$OzMediaStream$p_64 = function () {
-            this.$OzMediaStream$p_31 = !1;
+          (a.$OzMediaStream$p_69 = function () {
+            ((this.$OzMediaStream$p_33 = !1),
+              (this.$OzMediaStream$p_34 = null));
           }),
-          (a.$OzMediaStream$p_52 = function (t) {
+          (a.$OzMediaStream$p_57 = function (t) {
             (this.$OzMediaStream$p_19.push(t),
-              this.$OzMediaStream$p_6 && this.$OzMediaStream$p_47());
+              this.$OzMediaStream$p_6 && this.$OzMediaStream$p_51());
           }),
-          (a.$OzMediaStream$p_61 = function (t, n) {
+          (a.$OzMediaStream$p_66 = function (t, n) {
             t != null &&
               (this.$OzMediaStream$p_8.canPredict() &&
               n.startTime_UNSAFE &&
@@ -946,7 +1008,7 @@ __d(
                   )
                 : this.$OzMediaStream$p_25.add(t.startTime, t.endTime, t.tag));
           }),
-          (a.$OzMediaStream$p_47 = function () {
+          (a.$OzMediaStream$p_51 = function () {
             var e = this;
             (this.$OzMediaStream$p_19.forEach(function (t) {
               var n = t.appendTarget,
@@ -956,20 +1018,21 @@ __d(
                 s = t.dataAppendedErrorCallback,
                 u = t.loggerProvider,
                 c = t.mimeCodecs,
-                d =
-                  i instanceof Uint8Array || e.$OzMediaStream$p_34 == null
+                d = t.preserveToken,
+                m =
+                  i instanceof Uint8Array || e.$OzMediaStream$p_37 == null
                     ? i
                     : i.pipeThrough(
                         new (r(
                           "oz-player/networks/OzReadableStreamDataReader",
                         ))(
-                          e.$OzMediaStream$p_34.bind(e, e.$OzMediaStream$p_8),
+                          e.$OzMediaStream$p_37.bind(e, e.$OzMediaStream$p_8),
                           e.$OzMediaStream$p_1,
                         ),
                       );
               e.$OzMediaStream$p_6 &&
                 e.$OzMediaStream$p_6
-                  .queueData(d, c, a, u, n)
+                  .queueData(m, c, a, u, n, d)
                   .then(function (e) {
                     e && l(e);
                   })
@@ -988,7 +1051,7 @@ __d(
             }),
               (this.$OzMediaStream$p_19 = []));
           }),
-          (a.$OzMediaStream$p_67 = function () {
+          (a.$OzMediaStream$p_72 = function () {
             var e = this.$OzMediaStream$p_6;
             if (!e) return r("oz-player/shims/OzMaybeNativePromise").resolve();
             var t = this.$OzMediaStream$p_7.getCurrentTime(),
@@ -1006,10 +1069,10 @@ __d(
             }
             return e.clearRangeWithWait(n);
           }),
-          (a.$OzMediaStream$p_68 = function (t) {
+          (a.$OzMediaStream$p_73 = function (t) {
             return !1;
           }),
-          (a.$OzMediaStream$p_51 = function (t) {
+          (a.$OzMediaStream$p_56 = function (t) {
             var e = this;
             if (
               o("oz-player/utils/OzErrorUtils").isOzError(t) &&
@@ -1023,7 +1086,7 @@ __d(
                 ),
               ),
                 this.$OzMediaStream$p_26.handleEvent("append_quota_exceeded"));
-              var n = this.$OzMediaStream$p_67();
+              var n = this.$OzMediaStream$p_72();
               n.then(function () {
                 e.restartLoopBody();
               }).catch(function (t) {
@@ -1036,7 +1099,7 @@ __d(
                       .STREAM_APPEND_QUOTA_EXCEEDED_HANDLER_ERROR,
                   },
                 });
-                e.$OzMediaStream$p_33.emitError(n);
+                e.$OzMediaStream$p_36.emitError(n);
               });
             } else {
               if (
@@ -1048,12 +1111,12 @@ __d(
                 o("oz-player/utils/OzErrorUtils").isOzError(t) &&
                 t.getType() === "OZ_SOURCE_BUFFER_CHANGE_TYPE"
               )
-                this.$OzMediaStream$p_33.emitError(t);
+                this.$OzMediaStream$p_36.emitError(t);
               else if (
                 o("oz-player/utils/OzErrorUtils").isOzError(t) &&
                 t.getType() === "OZ_SOURCE_BUFFER_CHANGE_TYPE_UNAVAILABLE"
               )
-                this.$OzMediaStream$p_33.emitError(t);
+                this.$OzMediaStream$p_36.emitError(t);
               else if (
                 o("oz-player/utils/OzErrorUtils").isOzError(t) &&
                 t.getType() === "OZ_WEBVTT_CAPTION_PARSE_ERROR"
@@ -1064,20 +1127,20 @@ __d(
                   "OzMediaStream append error callback: OZ_WEBVTT_CAPTION_PARSE_ERROR branch",
                   "warn",
                 ),
-                  (a = this.$OzMediaStream$p_45) == null || a.emitError(t));
+                  (a = this.$OzMediaStream$p_49) == null || a.emitError(t));
               } else
                 (r("oz-player/shims/ozReportUnexpectedError")(
                   t,
                   "OzMediaStream append error callback",
                   "warn",
                 ),
-                  this.$OzMediaStream$p_68(t) &&
-                    this.$OzMediaStream$p_33.emitError(t));
+                  this.$OzMediaStream$p_73(t) &&
+                    this.$OzMediaStream$p_36.emitError(t));
             }
           }),
-          (a.$OzMediaStream$p_62 = function (t, n, r) {
+          (a.$OzMediaStream$p_67 = function (t, n, r) {
             var e = 0;
-            if (this.$OzMediaStream$p_43) return 1 / 0;
+            if (this.$OzMediaStream$p_47) return 1 / 0;
             var o = this.$OzMediaStream$p_1.getNumber("appends_per_segment");
             if (o > 0) {
               var a = t.getByteRange(),
@@ -1144,7 +1207,7 @@ __d(
             var e;
             ((e = this.$OzMediaStream$p_14) == null ||
               e.notifyMediaStreamEnded(this, t),
-              this.$OzMediaStream$p_69());
+              this.$OzMediaStream$p_74());
           }),
           (a.endStreamIfBufferedToEndTime = function () {
             var e = this.$OzMediaStream$p_8.getTimeRanges();
@@ -1160,7 +1223,7 @@ __d(
               }
             }
           }),
-          (a.$OzMediaStream$p_60 = function (t, n) {
+          (a.$OzMediaStream$p_65 = function (t, n) {
             var e, r;
             return {
               type:
@@ -1181,38 +1244,62 @@ __d(
               timeRange: n,
             };
           }),
-          (a.$OzMediaStream$p_48 = function () {
+          (a.$OzMediaStream$p_52 = function () {
             this.$OzMediaStream$p_9 = null;
           }),
+          (a.$OzMediaStream$p_53 = function () {
+            var e =
+              this.$OzMediaStream$p_32 !== this.$OzMediaStream$p_31
+                ? this.$OzMediaStream$p_31
+                : null;
+            ((this.$OzMediaStream$p_19 =
+              e != null
+                ? this.$OzMediaStream$p_19.filter(function (t) {
+                    return t.preserveToken === e;
+                  })
+                : []),
+              this.$OzMediaStream$p_6 != null &&
+                this.$OzMediaStream$p_6.cancelOperationAndCleanQueue(
+                  this.$OzMediaStream$p_18,
+                  e,
+                ));
+          }),
           (a.restartLoopBody = function () {
-            (this.$OzMediaStream$p_48(),
-              (this.$OzMediaStream$p_31 = !1),
-              this.$OzMediaStream$p_13 && this.$OzMediaStream$p_13.cancel(),
-              this.$OzMediaStream$p_22 !== 0 &&
+            var e = this.$OzMediaStream$p_1.getBool("enable_seek_race_fix");
+            (e && this.$OzMediaStream$p_45++,
+              this.$OzMediaStream$p_52(),
+              (this.$OzMediaStream$p_33 = !1),
+              (this.$OzMediaStream$p_34 = null),
+              e && this.$OzMediaStream$p_53(),
+              this.$OzMediaStream$p_13 &&
+                (this.$OzMediaStream$p_13.cancel(),
+                e && (this.$OzMediaStream$p_13 = null)),
+              e && this.$OzMediaStream$p_30.resetForSeek(),
+              (e || this.$OzMediaStream$p_22 !== 0) &&
                 this.$OzMediaStream$p_24 &&
                 this.$OzMediaStream$p_24.resolve());
           }),
-          (a.$OzMediaStream$p_69 = function () {
+          (a.$OzMediaStream$p_74 = function () {
             if (this.$OzMediaStream$p_6) {
               var e = this.$OzMediaStream$p_6
                 .getSourceBufferState()
                 .getBufferedRanges();
               e.length > 0 &&
-                (this.$OzMediaStream$p_32 = e[e.length - 1].endTime);
+                (this.$OzMediaStream$p_35 = e[e.length - 1].endTime);
             }
           }),
-          (a.$OzMediaStream$p_56 = function () {
-            return this.$OzMediaStream$p_32 !== null;
+          (a.$OzMediaStream$p_61 = function () {
+            return this.$OzMediaStream$p_35 !== null;
           }),
-          (a.$OzMediaStream$p_49 = function (t) {
+          (a.$OzMediaStream$p_54 = function (t) {
             this.$OzMediaStream$p_8.getID() === t &&
               this.$OzMediaStream$p_16 != null &&
-              this.$OzMediaStream$p_50(
+              this.$OzMediaStream$p_55(
                 this.$OzMediaStream$p_16.getBestRepresentation(),
               );
           }),
           (a.setEnableLiveheadCatchup = function (t) {
-            this.$OzMediaStream$p_35 = t;
+            this.$OzMediaStream$p_38 = t;
           }),
           (a.clearSourceBufferRange = function (t, n) {
             var e = this.$OzMediaStream$p_6;

@@ -9,6 +9,7 @@ __d(
     "WAWebListItemParentType",
     "WAWebUsernameGatingUtils",
     "WAWebUsernameTypes",
+    "WAWebWamEnumOppositeVisibleIdentificationType",
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
@@ -27,18 +28,18 @@ __d(
         s,
         u = String(e.chatJid),
         m = o("WAWebWidFactory").createWid(u),
-        g = o("WAWebCustomerContactResolver").resolveCustomerContact(m),
-        h = c(u, m),
-        y = Array.from(
+        h = o("WAWebCustomerContactResolver").resolveCustomerContact(m),
+        y = c(u, m),
+        C = Array.from(
           new Set(
             [].concat(
-              d(r, o("WAWebListItemParentType").LabelItemParentType.Chat, h),
-              (a = g == null ? void 0 : g.labels) != null ? a : [],
-              d(r, o("WAWebListItemParentType").LabelItemParentType.Contact, h),
+              d(r, o("WAWebListItemParentType").LabelItemParentType.Chat, y),
+              (a = h == null ? void 0 : h.labels) != null ? a : [],
+              d(r, o("WAWebListItemParentType").LabelItemParentType.Contact, y),
             ),
           ),
         ),
-        C = y.flatMap(function (e) {
+        b = C.flatMap(function (e) {
           var t,
             n =
               (t = o("WAWebLabelCollection").LabelCollection.get(e)) == null
@@ -47,18 +48,15 @@ __d(
           return n != null ? [_(n)] : [];
         });
       return {
-        displayName:
-          g != null
-            ? o("WAWebFrontendContactGetters").getContactDisplayName(g)
-            : "",
+        displayName: h != null ? f(h) : "",
         phone:
-          g != null
+          h != null
             ? p(
-                o("WAWebFrontendContactGetters").getFormattedPhoneAndType(g)
+                o("WAWebFrontendContactGetters").getFormattedPhoneAndType(h)
                   .displayName,
               )
             : "",
-        username: g != null ? f(g) : "",
+        username: h != null ? g(h) : "",
         email: e.email,
         leadStage: e.leadStage,
         acquisitionSource: e.acquisitionSource,
@@ -78,7 +76,7 @@ __d(
         address: e.address,
         altPhoneNumbers:
           e.altPhoneNumbers != null ? p(e.altPhoneNumbers) : null,
-        lists: C,
+        lists: b,
         createdAt: e.createdAt,
         modifiedAt: e.modifiedAt,
         customFieldValues: n,
@@ -121,6 +119,18 @@ __d(
       );
     }
     function f(e) {
+      var t = o("WAWebFrontendContactGetters").getContactDisplayName(e),
+        n = o("WAWebFrontendContactGetters").getFormattedUsernameOrPhoneAndType(
+          e,
+        );
+      return t === n.displayName &&
+        n.type !==
+          o("WAWebWamEnumOppositeVisibleIdentificationType")
+            .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.PUSHNAME
+        ? ""
+        : t;
+    }
+    function g(e) {
       var t = o("WAWebFrontendContactGetters").getUsername(e);
       return o("WAWebUsernameGatingUtils").usernameDisplayedEnabled() &&
         o("WAWebUsernameTypes").isPresentUsername(t)
