@@ -14,40 +14,62 @@ __d(
       return !t.trim().startsWith("@") && e.test(t);
     }
     function u(e, t, n) {
-      var a = o("WAWebL10NAccentFold").accentFold(t.trim()),
-        i = new Map();
+      var o = c(
+          e,
+          t,
+          n,
+          function (e) {
+            return e instanceof r("WAWebContactModel") ? e.name : null;
+          },
+          function (e) {
+            return e instanceof r("WAWebContactModel") ? d(e) : null;
+          },
+        ),
+        a = o.eligible,
+        i = o.hasScores,
+        l = o.ordered;
+      return {
+        original: e,
+        displayed: l != null ? l : e,
+        eligible: a,
+        hasScores: i,
+      };
+    }
+    function c(e, t, n, r, a) {
+      var i = o("WAWebL10NAccentFold").accentFold(t.trim()),
+        l = new Map();
       e.length > 1 &&
         s(t) &&
         e.forEach(function (e, t) {
-          var l, s, u;
-          if (e instanceof r("WAWebContactModel")) {
-            var d = o("WAWebL10NAccentFold")
-              .accentFold((l = e.name) != null ? l : "")
+          var s,
+            u,
+            c,
+            d = o("WAWebL10NAccentFold")
+              .accentFold((s = r(e)) != null ? s : "")
               .trim();
-            if (!(d === a || !d.startsWith(a))) {
-              var m = c(e);
-              if (m != null) {
-                var p = /\s/.test(d.charAt(a.length)),
-                  _ = (s = i.get(p)) != null ? s : [];
-                (_.push({
-                  index: t,
-                  rank:
-                    (u = n == null ? void 0 : n.get(m)) != null
-                      ? u
-                      : Number.MAX_SAFE_INTEGER,
-                }),
-                  i.set(p, _));
-              }
+          if (!(d === i || !d.startsWith(i))) {
+            var m = a(e);
+            if (m != null) {
+              var p = /\s/.test(d.charAt(i.length)),
+                _ = (u = l.get(p)) != null ? u : [];
+              (_.push({
+                index: t,
+                rank:
+                  (c = n == null ? void 0 : n.get(m)) != null
+                    ? c
+                    : Number.MAX_SAFE_INTEGER,
+              }),
+                l.set(p, _));
             }
           }
         });
-      var l = null,
-        u = !1,
+      var u = null,
+        c = !1,
         d = !1;
-      for (var m of i.values())
+      for (var m of l.values())
         if (
           !(m.length < 2) &&
-          ((u = !0),
+          ((c = !0),
           !!m.some(function (e) {
             return e.rank !== Number.MAX_SAFE_INTEGER;
           }))
@@ -60,17 +82,12 @@ __d(
             var f = _[0],
               g = _[1].index;
             g !== p[f].index &&
-              (l != null || (l = [].concat(e)), (l[g] = e[p[f].index]));
+              (u != null || (u = [].concat(e)), (u[g] = e[p[f].index]));
           }
         }
-      return {
-        original: e,
-        displayed: l != null ? l : e,
-        eligible: u,
-        hasScores: d,
-      };
+      return { ordered: u, eligible: c, hasScores: d };
     }
-    function c(e) {
+    function d(e) {
       var t;
       return !e.id.isRegularUser() ||
         !o("WAWebContactGetters").getIsWAContact(e) ||
@@ -84,7 +101,10 @@ __d(
         ? null
         : o("WAWebLidMigrationUtils").toUserLid(e.id);
     }
-    ((l.isPeopleNameQuery = s), (l.orderPeople = u), (l.getEligibleLid = c));
+    ((l.isPeopleNameQuery = s),
+      (l.orderPeople = u),
+      (l.orderPrefixMatches = c),
+      (l.getEligibleLid = d));
   },
   98,
 );

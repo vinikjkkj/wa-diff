@@ -521,51 +521,56 @@ __d(
     function b(e) {
       var t,
         n = e.to;
-      if (n != null) {
-        if (!o("WAWebBotUtils").isMetaAiBot(n)) {
-          var r;
-          return (r = o(
-            "WAWebBotJourneyLogger",
-          ).BotJourneyLogger.getThreadBotMetricsMetadata(n)) != null
-            ? r
-            : v(e, { chatId: n });
-        }
-        var a = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
-          i =
-            (t = o(
-              "WAWebBotJourneyLogger",
-            ).BotJourneyLogger.getBotMetricsEntryPoint(n)) != null
-              ? t
-              : void 0;
-        return a != null && i != null
-          ? { destinationId: a, destinationEntryPoint: i }
-          : v(e, { chatId: n, chatOpenEntryPoint: i, destinationId: a });
+      if (n == null)
+        return { metadata: void 0, source: "missing_no_recipient" };
+      if (!o("WAWebBotUtils").isMetaAiBot(n)) {
+        var r = o(
+          "WAWebBotJourneyLogger",
+        ).BotJourneyLogger.getThreadBotMetricsMetadata(n);
+        return r != null
+          ? { metadata: r, source: "thread" }
+          : v(e, { chatId: n });
       }
+      var a = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
+        i =
+          (t = o(
+            "WAWebBotJourneyLogger",
+          ).BotJourneyLogger.getBotMetricsEntryPoint(n)) != null
+            ? t
+            : void 0;
+      return a != null && i != null
+        ? {
+            metadata: { destinationId: a, destinationEntryPoint: i },
+            source: "meta_ai_visit",
+          }
+        : v(e, { chatId: n, chatOpenEntryPoint: i, destinationId: a });
     }
     function v(e, t) {
       var n = t.chatId,
         a = t.chatOpenEntryPoint,
         i = t.destinationId;
-      if (
-        !(!r("isStringNullOrEmpty")(e.quotedStanzaID) || e.isForwarded === !0)
-      ) {
-        var l =
-          a != null
-            ? a
-            : o(
-                "WAWebBotJourneyLogger",
-              ).BotJourneyLogger.getLastBotMetricsEntryPoint(n);
-        if (l != null)
-          return {
-            destinationId:
-              i != null
-                ? i
-                : o(
-                    "WAWebBotJourneyLogger",
-                  ).BotJourneyLogger.getOrCreateChatDestinationId(n),
-            destinationEntryPoint: l,
+      if (!r("isStringNullOrEmpty")(e.quotedStanzaID) || e.isForwarded === !0)
+        return { metadata: void 0, source: "missing_quote_or_forward" };
+      var l =
+        a != null
+          ? a
+          : o(
+              "WAWebBotJourneyLogger",
+            ).BotJourneyLogger.getLastBotMetricsEntryPoint(n);
+      return l == null
+        ? { metadata: void 0, source: "missing_no_recorded_entry_point" }
+        : {
+            metadata: {
+              destinationId:
+                i != null
+                  ? i
+                  : o(
+                      "WAWebBotJourneyLogger",
+                    ).BotJourneyLogger.getOrCreateChatDestinationId(n),
+              destinationEntryPoint: l,
+            },
+            source: "chat_record",
           };
-      }
     }
     function S(e) {
       return e == null
@@ -848,7 +853,7 @@ __d(
       (l.getRawBotEntryPointForChat = g),
       (l.getBotEntryPoint = y),
       (l.resolveBotEntryPoint = C),
-      (l.maybeGetBotMetricsMetadata = b),
+      (l.resolveBotMetricsMetadata = b),
       (l.getMetaAiActionEntryPointName = S),
       (l.getBotEntryPointTypeName = L),
       (l.getThreadActionTypeName = E),

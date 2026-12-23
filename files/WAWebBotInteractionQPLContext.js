@@ -2,6 +2,7 @@ __d(
   "WAWebBotInteractionQPLContext",
   [
     "WAWebBotInteractionQPLEvents",
+    "WAWebBotRequestMetadataSources",
     "WAWebBotUtils",
     "WAWebEncryptedRid",
     "WAWebMeEpdCountry",
@@ -11,6 +12,7 @@ __d(
     "WAWebWamEnumBotType",
     "WAWebWamEnumMediaType",
     "WAWebWamMsgUtils",
+    "isStringNullOrEmpty",
     "qpl",
   ],
   function (t, n, r, o, a, i, l) {
@@ -78,10 +80,19 @@ __d(
         i = { agent_engagement_type: a, bot_type: _(r) };
       f(e, i);
       var l = {};
-      return (
-        g(e, l),
-        { annotations: { int: i, string: l }, engagementType: a }
+      g(e, l);
+      var s = o("WAWebBotRequestMetadataSources").getBotRequestMetadataSources(
+        e.id,
       );
+      b({ annotations: l, request: e, sources: s });
+      var u = s == null ? void 0 : s.isManualRetry;
+      return {
+        annotations: babelHelpers.extends(
+          { int: i, string: l },
+          u != null ? { bool: { is_manual_retry: u } } : {},
+        ),
+        engagementType: a,
+      };
     }
     function m(e) {
       var t = e.botGroupParticipant,
@@ -167,6 +178,33 @@ __d(
         e.type === o("WAWebMsgType").MSG_TYPE.CHAT
         ? o("WAWebWamEnumMediaType").MEDIA_TYPE.TEXT
         : n;
+    }
+    var C = "not_recorded";
+    function b(e) {
+      var t,
+        n,
+        r = e.annotations,
+        o = e.request,
+        a = e.sources;
+      ((r.send_path = v(o)),
+        (r.entry_point_source =
+          (t = a == null ? void 0 : a.entryPointSource) != null ? t : C),
+        (r.dynamic_mode_source =
+          (n = a == null ? void 0 : a.dynamicModeSource) != null ? n : C));
+    }
+    function v(e) {
+      return e.aiMediaCollectionInfo != null
+        ? "collection"
+        : e.isForwarded === !0
+          ? "forward"
+          : r("isStringNullOrEmpty")(e.quotedStanzaID)
+            ? e.type === o("WAWebMsgType").MSG_TYPE.CHAT
+              ? "text"
+              : o("WAWebWamMsgUtils").getWamMediaType(e) ===
+                  o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE
+                ? "other"
+                : "media"
+            : "quote";
     }
     ((l.getBotInteractionQplRequestContext = e),
       (l.getBotInteractionQplRequestKey = s),

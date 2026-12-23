@@ -51,9 +51,7 @@ __d(
           ),
           !0);
     }
-    ((l.isPersonBulkAddEligible = e),
-      (l.getEligiblePeopleContacts = s),
-      (l.savePeopleContactsFromAdminHub = u));
+    ((l.isPersonBulkAddEligible = e), (l.savePeopleContactsFromAdminHub = u));
   },
   98,
 );

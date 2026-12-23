@@ -23,14 +23,23 @@ __d(
     function m(e, t) {
       return e instanceof HTMLElement && e !== t && e.contains(t);
     }
-    function p(e, t, n) {
+    function p(e, t) {
+      var n, r;
+      return (n =
+        (r = t.get(e)) == null || (r = r.querySelector(u)) == null
+          ? void 0
+          : r.querySelector(s)) != null
+        ? n
+        : null;
+    }
+    function _(e, t, n) {
       for (var r of e) {
-        var o = _(t.get(r), n);
+        var o = f(t.get(r), n);
         if (o != null) return o;
       }
       return null;
     }
-    function _(e, t) {
+    function f(e, t) {
       var n, r;
       if (e == null) return null;
       var o = Array.from(e.querySelectorAll(s)).filter(function (e) {
@@ -50,7 +59,8 @@ __d(
     ((l.isInContactsAndGroupsOverlay = c),
       (l.isFocusLostFromContactsAndGroupsList = d),
       (l.isContactsAndGroupsListFallback = m),
-      (l.findContactsAndGroupsRowControl = p));
+      (l.findContactsAndGroupsLetterControl = p),
+      (l.findContactsAndGroupsRowControl = _));
   },
   98,
 );

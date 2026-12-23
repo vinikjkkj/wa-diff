@@ -198,6 +198,18 @@ __d(
                 ],
               ],
             ],
+            [
+              [
+                function (e) {
+                  return (
+                    e.getValue("threadLevelAction") ===
+                    o("WAWebWamEnumThreadLevelAction").THREAD_LEVEL_ACTION.BLOCK
+                  );
+                },
+              ],
+              ["blockEntryPoint"],
+              [],
+            ],
           ],
         },
       );

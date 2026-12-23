@@ -159,20 +159,18 @@ __d(
     }
     function g(e, t, n, r) {
       var a = e.chat,
-        i =
-          s._(/*BTDS*/ "", [s._param("meeting title", t)]).toString() +
-          "\n" +
-          n,
-        l = o("WAWebSlashCommandHandBack").putDraftInChat(e, i),
-        u = o("WAWebSlashCommandHandBack").withCommandToken("fileavc", n);
+        i = s._(/*BTDS*/ "", [s._param("meeting title", t)]).toString(),
+        l = [i, n].join("\n"),
+        u = o("WAWebSlashCommandHandBack").putDraftInChat(e, l),
+        c = o("WAWebSlashCommandHandBack").withCommandToken("fileavc", n);
       o("WAWebSlashCommandHandBack")
-        .sendResultInChat(e, l, n, u)
+        .sendResultInChat(e, u, n, c)
         .then(function (e) {
           var t = s._(/*BTDS*/ "");
           (o("WAWebSlashCommandHandBack").showHandBackOutcomeToast({
             chat: a,
             link: n,
-            outcome: l,
+            outcome: u,
             progress: r,
             sent: e,
             testid: "slash-command-zoom",
@@ -187,7 +185,7 @@ __d(
           }),
             o("WAWebSlashCommandsUsageLogger").logFileAVCResult({
               chat: a,
-              outcome: l,
+              outcome: u,
               sent: e,
               shortLink: o(
                 "WAWebEmployeeCommandExtensionTransport",

@@ -7,8 +7,8 @@ __d(
     "WAWebMexClient",
     "WAWebModelStorageUtils",
     "WAWebNotifyPhoneNumberSharingSettingsChanged",
+    "WAWebPhoneNumberSharingSettingsAvailability",
     "WAWebPhoneNumberSharingSettingsRequests",
-    "WAWebPhoneNumberSharingSettingsUI",
     "WAWebSchemaPrivacyDisallowedList",
     "WAWebUserPrefsGeneral",
     "compactMap",
@@ -33,7 +33,7 @@ __d(
       var e, t, n;
       if (
         await o(
-          "WAWebPhoneNumberSharingSettingsUI",
+          "WAWebPhoneNumberSharingSettingsAvailability",
         ).isPhoneNumberSharingSettingsFetchEnabled()
       ) {
         var r = o(

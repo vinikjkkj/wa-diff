@@ -6,6 +6,7 @@ __d(
     "WAWebFrontendChatGetters",
     "WAWebFrontendMsgGetters",
     "WAWebGetNotificationStrings",
+    "WAWebMuteCollection",
     "WAWebNotificationController",
     "WAWebNotificationHelpers",
     "WAWebNotificationIconUtils",
@@ -176,7 +177,9 @@ __d(
           );
           return e.isLocked
             ? o("WAWebGetNotificationStrings").getLockedChatNotificationParts(e)
-            : { body: this.bodyText };
+            : o("WAWebMuteCollection").MuteCollection.getGlobalPreviews()
+              ? { body: this.bodyText }
+              : { body: c(this.$PollVoteNotification$p_2.getUnreadCount()) };
         }),
         (n.getNotificationDeliveryWamEventData = async function () {
           return {
@@ -196,6 +199,9 @@ __d(
           s._param("pollName", t),
         ])
         .toString();
+    }
+    function c(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number_of_votes")]).toString();
     }
     l.PollVoteNotification = e;
   },

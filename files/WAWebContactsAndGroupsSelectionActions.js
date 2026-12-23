@@ -26,6 +26,7 @@ __d(
     "WAWebSendContactsModalLoadable",
     "WAWebUsernameTypes",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
+    "WAWebWamEnumOppositeVisibleIdentificationType",
     "WAWebWidFactory",
     "WDSIconIcFavorite.react",
     "WDSIconIcInfo.react",
@@ -44,7 +45,9 @@ __d(
       return r("compactMap")(
         e,
         o("WAWebContactsAndGroupsContacts").getContactChat,
-      );
+      ).filter(function (e) {
+        return !e.isLocked;
+      });
     }
     function p(e) {
       var t = e.groupMetadata;
@@ -80,13 +83,12 @@ __d(
       });
     }
     function g(e, t) {
-      return (
-        e.id.isFbidBot() ||
-        o("WAWebGroupMutationParticipantUtils").lookUpGroupMutationParticipant(
-          e,
-          t,
-        ).type === "found"
-      );
+      return o("WAWebFrontendContactGetters").getIsContactBlocked(e)
+        ? !1
+        : e.id.isFbidBot() ||
+            o(
+              "WAWebGroupMutationParticipantUtils",
+            ).lookUpGroupMutationParticipant(e, t).type === "found";
     }
     var h = 3,
       y = 0;
@@ -125,56 +127,90 @@ __d(
           !1)
         : !0;
     }
-    function S(e) {
-      var t = m(e);
-      if (t.length !== 0) {
+    function S(e, t) {
+      t === void 0 && (t = []);
+      var n = m(e),
+        a = [].concat(n, t);
+      if (a.length !== 0) {
         o(
           "WAWebContactsAndGroupsListActions",
-        ).openListsEditorForChatsFromContactsAndGroups(t);
-        var n = e.length - t.length;
-        n > 0 &&
+        ).openListsEditorForChatsFromContactsAndGroups(a);
+        var i = R(e);
+        i > 0 &&
           o("WDSToastImperativeHost").showWDSToast({
             testid: "toast-body",
             align: "start",
             type: "default",
             Icon: r("WDSIconIcInfo.react"),
-            message: s._(/*BTDS*/ "", [s._plural(n, "count")]),
+            message: s._(/*BTDS*/ "", [s._plural(i, "count")]),
           });
       }
     }
     function R(e) {
+      return e.filter(function (e) {
+        return o("WAWebContactsAndGroupsContacts").getContactChat(e) == null;
+      }).length;
+    }
+    function L(e, t) {
+      return e.filter(function (e) {
+        return F(e) && T(e) !== t;
+      });
+    }
+    function E(e, t) {
+      return e.filter(function (e) {
+        return (
+          !e.isLocked && o("WAWebFrontendChatGetters").getIsFavorite(e) !== t
+        );
+      });
+    }
+    function k(e, t) {
+      t === void 0 && (t = []);
+      var n = e.filter(F),
+        r = t.filter(function (e) {
+          return !e.isLocked;
+        });
       return (
-        e.length === 0 ||
-        e.some(function (e) {
-          return !E(e);
+        n.length + r.length === 0 ||
+        n.some(function (e) {
+          return !T(e);
+        }) ||
+        r.some(function (e) {
+          return !o("WAWebFrontendChatGetters").getIsFavorite(e);
         })
       );
     }
-    function L(t, a) {
-      var i = t.filter(function (e) {
-        return E(e) !== a;
-      });
-      if (i.length === 0)
+    function I(t, a, i) {
+      i === void 0 && (i = []);
+      var l = L(t, a),
+        s = E(i, a);
+      if (l.length + s.length === 0)
         return (u || (u = n("Promise"))).resolve(
           o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(0, null),
         );
-      var l = o("WAWebWamEnumFavoritesUpdateEntryPoint")
-        .FAVORITES_UPDATE_ENTRY_POINT.CONTACT_INFO;
+      var c = o("WAWebWamEnumFavoritesUpdateEntryPoint")
+          .FAVORITES_UPDATE_ENTRY_POINT.CONTACT_INFO,
+        d = s.map(function (e) {
+          return e.id;
+        });
       return (
         a
-          ? o("WAWebAddToFavoritesAction").addToFavoritesAction(i.map(k), {
-              entryPoint: l,
-              suppressToast: !0,
-            })
+          ? o("WAWebAddToFavoritesAction").addToFavoritesAction(
+              [].concat(l.map(D), d),
+              { entryPoint: c, suppressToast: !0 },
+            )
           : o("WAWebRemoveFromFavoritesAction").removeFromFavoritesAction(
-              i.flatMap(I),
-              { entryPoint: l, suppressToast: !0 },
+              [].concat(l.flatMap(x), d),
+              { entryPoint: c, suppressToast: !0 },
             )
       )
         .then(function () {
-          var e = i.filter(function (e) {
-            return E(e) !== a;
-          }).length;
+          var e =
+            l.filter(function (e) {
+              return T(e) !== a;
+            }).length +
+            s.filter(function (e) {
+              return o("WAWebFrontendChatGetters").getIsFavorite(e) !== a;
+            }).length;
           return (
             e === 0 &&
               o("WDSToastImperativeHost").showWDSToast({
@@ -214,19 +250,19 @@ __d(
               ).getFavoritesUpdateFailedText(),
             }),
             o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(
-              i.length,
+              l.length + s.length,
               o("WAWebContactsAndGroupsOneByOne").getBulkErrorCode(t),
             )
           );
         });
     }
-    function E(e) {
+    function T(e) {
       var t = o("WAWebContactsAndGroupsContacts").getContactChat(e);
       return t != null
         ? o("WAWebFrontendChatGetters").getIsFavorite(t)
         : o("WAWebContactsAndGroupsContacts").isChatlessFavorite(e);
     }
-    function k(e) {
+    function D(e) {
       var t, n;
       return (t =
         (n = o("WAWebContactsAndGroupsContacts").getContactChat(e)) == null
@@ -235,17 +271,17 @@ __d(
         ? t
         : e.id;
     }
-    function I(e) {
+    function x(e) {
       var t = o("WAWebContactsAndGroupsContacts").getContactChat(e);
       return t != null
         ? [t.id]
         : o("WAWebContactsAndGroupsContacts").getStoredChatlessFavoriteIds(e);
     }
-    function T(e) {
-      return e.filter(x);
+    function $(e) {
+      return e.filter(N);
     }
-    function D(e, t) {
-      var n = T(e),
+    function P(e, t) {
+      var n = $(e),
         a = e.length - n.length;
       (a > 0 &&
         o("WDSToastImperativeHost").showWDSToast({
@@ -260,23 +296,54 @@ __d(
             contactIds: n.map(function (e) {
               return e.id;
             }),
+            contactOptions: n.map(M),
             onContactsSent: function (n) {
               n != null && t();
             },
           }),
         ));
     }
-    function x(e) {
+    function N(e) {
+      var t = M(e),
+        n = t.includePhoneNumber,
+        r = t.includeUsername;
+      return n || r;
+    }
+    function M(e) {
+      return {
+        includePhoneNumber: A(e) && w(e),
+        includeUsername: o("WAWebUsernameTypes").isPresentUsername(
+          o("WAWebFrontendContactGetters").getUsername(e),
+        ),
+      };
+    }
+    function w(e) {
+      return (
+        o("WAWebFrontendContactGetters").getIsPnSharedWithMe(e) ||
+        (o("WAWebFrontendContactGetters").getFormattedUsernameOrPhoneAndType(e)
+          .type !==
+          o("WAWebWamEnumOppositeVisibleIdentificationType")
+            .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.USERNAME &&
+          !o("WAWebFrontendContactGetters").getIsUsernameContact(e))
+      );
+    }
+    function A(e) {
       var t = e.id;
-      return t.isRegularUserPn() ||
+      return (
+        t.isRegularUserPn() ||
         (t.isLid() &&
           o("WAWebApiContact").getPhoneNumber(
             o("WAWebWidFactory").asUserLidOrThrow(t),
           ) != null)
-        ? !0
-        : o("WAWebUsernameTypes").isPresentUsername(
-            o("WAWebFrontendContactGetters").getUsername(e),
-          );
+      );
+    }
+    function F(e) {
+      var t;
+      return (
+        ((t = o("WAWebContactsAndGroupsContacts").getContactChat(e)) == null
+          ? void 0
+          : t.isLocked) !== !0
+      );
     }
     ((l.getSelectedChats = m),
       (l.canAddMembers = p),
@@ -287,10 +354,13 @@ __d(
       (l.partitionAddableToGroup = b),
       (l.canCreateGroupFromContactsAndGroups = v),
       (l.addContactsToListFromContactsAndGroups = S),
-      (l.shouldFavoriteContacts = R),
-      (l.favoriteContactsFromContactsAndGroups = L),
-      (l.getShareableContacts = T),
-      (l.shareContactsFromContactsAndGroups = D));
+      (l.countContactsWithoutChat = R),
+      (l.getContactsToFavorite = L),
+      (l.getGroupsToFavorite = E),
+      (l.shouldFavoriteContacts = k),
+      (l.favoriteContactsFromContactsAndGroups = I),
+      (l.getShareableContacts = $),
+      (l.shareContactsFromContactsAndGroups = P));
   },
   226,
 );

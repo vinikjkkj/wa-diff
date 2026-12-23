@@ -162,11 +162,11 @@ __d(
         l = (e || (e = n("Promise")))
           .allSettled(
             i.map(function (e) {
-              return o("WAWebUpdateUnreadChatAction").markUnread(e, {
-                allowAction: !1,
-                showToast: !1,
-                unread: !a,
-              });
+              return o("WAWebUpdateUnreadChatAction")
+                .markUnread(e, { allowAction: !1, showToast: !1, unread: !a })
+                .then(function () {
+                  a && e.unreadMentionMetadata.reset();
+                });
             }),
           )
           .then(function (e) {

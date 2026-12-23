@@ -456,7 +456,7 @@ __d(
             if (!G()) return null;
             var e = o(
               "WAWebPathfinderTraceEnvelope",
-            ).buildPathfinderTraceEnvelope(yt());
+            ).buildPathfinderTraceEnvelope(Ct());
             return e != null &&
               o("WAWebPathfinderTraceEnvelope").exceedsTraceByteBudget(e)
               ? (o("WALogger")
@@ -558,10 +558,17 @@ __d(
             .sendLogs("pathfinder-custom-event-unresolvable-name"),
           (be = !0)));
     }
-    function ot(e) {
-      return Math.round(e - o("WATimeUtils").getClockSkew() * 1e3);
+    function ot(e, t) {
+      return Math.round(e - at(t) * 1e3);
     }
     function at(e) {
+      return o("WATimeUtils").hasClockSkew()
+        ? o("WATimeUtils").getClockSkew()
+        : (e === "paired" &&
+            oe(o("WAWebPathfinderHealthReporter").COUNTER_DEVICE_CLOCK_ROWS, 1),
+          0);
+    }
+    function it(e) {
       var t =
         e.eventType === "SCREEN_CHANGED"
           ? [e.destinationName, e.screenName]
@@ -576,7 +583,7 @@ __d(
         ),
       );
     }
-    function it(e) {
+    function lt(e) {
       return (
         b.has(e.eventType) &&
         (e.targetTrackingId == null || e.targetTrackingId === "") &&
@@ -584,7 +591,7 @@ __d(
         r("justknobx")._("3611")
       );
     }
-    function lt(e) {
+    function st(e) {
       return (
         (e.targetTrackingId != null &&
           o("WAWebPathfinderPIIFilter").hasUnsafePathfinderTrackingId(
@@ -597,8 +604,8 @@ __d(
           ))
       );
     }
-    function st(e, t) {
-      return t === "disabled" || (De(), Le) || lt(e)
+    function ut(e, t) {
+      return t === "disabled" || (De(), Le) || st(e)
         ? !1
         : ge >= Se || he >= Re
           ? (ye++,
@@ -618,8 +625,8 @@ __d(
             !1)
           : nt(e)
             ? (rt(), !1)
-            : it(e)
-              ? (mt(),
+            : lt(e)
+              ? (pt(),
                 oe(
                   o("WAWebPathfinderHealthReporter")
                     .COUNTER_TARGETLESS_TOUCH_DROPS,
@@ -628,9 +635,9 @@ __d(
                 !1)
               : j.has(e.eventType) && !le(e)
                 ? !1
-                : (mt(), !0);
+                : (pt(), !0);
     }
-    function ut(e) {
+    function ct(e) {
       var t = e.targetTrackingId,
         n = e.triggeringTestId,
         r =
@@ -648,18 +655,18 @@ __d(
             triggeringTestId: a,
           });
     }
-    function ct(e, t) {
+    function dt(e, t) {
       return;
       var n;
     }
-    function dt(e) {}
-    function mt() {
+    function mt(e) {}
+    function pt() {
       (ge++, he++);
     }
-    function pt(e) {
+    function _t(e) {
       return (De(), ge + e <= Se && he + e <= Re);
     }
-    function _t(e) {
+    function ft(e) {
       var t,
         n,
         a,
@@ -672,12 +679,12 @@ __d(
           e.screenName !== o("WAWebPathfinderHeldBackScreen").UNNAMED_SCREEN;
       if (
         !o("WAWebPathfinderHeldBackPermit").takePermittedHeldBackRow(e) &&
-        ft(e)
+        gt(e)
       )
         return !1;
       var c = z();
-      if (!st(e, c)) return !1;
-      var d = ut(e),
+      if (!ut(e, c)) return !1;
+      var d = ct(e),
         m = C[d.eventType],
         p = m != null ? M(d, m.eventName) : null;
       if (d.eventType === "CUSTOM_EVENT" && p == null) return (rt(), !1);
@@ -704,7 +711,7 @@ __d(
       var g = $(d);
       if (
         (g != null && _.push("kind=" + g),
-        ct(d.eventType, _),
+        dt(d.eventType, _),
         m != null && p != null)
       ) {
         var h,
@@ -718,7 +725,7 @@ __d(
           P = {
             event_category: m.category,
             event_name: p,
-            client_timestamp_ms: String(ot(d.timestampMs)),
+            client_timestamp_ms: String(ot(d.timestampMs, c)),
             unified_session_id:
               d.unifiedSessionId !== void 0
                 ? (h = d.unifiedSessionId) != null
@@ -781,7 +788,7 @@ __d(
               md_session_id: B(),
               sampling_reason: "TRIGGER_SCREEN",
               session_flag_rule_id: F,
-              session_flag_rule_ids: at(d),
+              session_flag_rule_ids: it(d),
             });
           });
         }
@@ -829,7 +836,7 @@ __d(
         }
       return !0;
     }
-    function ft(e) {
+    function gt(e) {
       return (
         o("WAWebPathfinderHeldBackSurface").isHeldBackEvent(e) ||
         o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(
@@ -837,7 +844,7 @@ __d(
         ) != null
       );
     }
-    function gt() {
+    function ht() {
       for (var e = [], t = 0; t < $e; t++) {
         var n = (Ne + t) % $e,
           r = Pe[n];
@@ -845,7 +852,7 @@ __d(
       }
       return e;
     }
-    function ht() {
+    function yt() {
       var e = Me,
         t = [];
       if (e == null) return t;
@@ -856,18 +863,18 @@ __d(
       }
       return t;
     }
-    function yt() {
-      return { entries: ht(), headClipped: He > $e, totalRecorded: He };
+    function Ct() {
+      return { entries: yt(), headClipped: He > $e, totalRecorded: He };
     }
     ((l.FALCO_MAP = C),
       (l.isPathfinderLoggingEnabled = G),
       (l.resetPathfinderSessionState = xe),
       (l.registerPathfinderEmitObserver = Xe),
       (l.PATHFINDER_RING_BUFFER_OVERFLOW_ODS_KEY = Je),
-      (l.hasPathfinderEventCapRoom = pt),
-      (l.emitPathfinderEvent = _t),
-      (l.getPathfinderLogSnapshot = gt),
-      (l.getPathfinderLogSnapshotWithMeta = yt));
+      (l.hasPathfinderEventCapRoom = _t),
+      (l.emitPathfinderEvent = ft),
+      (l.getPathfinderLogSnapshot = ht),
+      (l.getPathfinderLogSnapshotWithMeta = Ct));
   },
   98,
 );

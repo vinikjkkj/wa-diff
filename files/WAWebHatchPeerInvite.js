@@ -29,8 +29,8 @@ __d(
       )
         return null;
       var t = o("WAWebHatchJsonReaders").readString(e, "invitation_url"),
-        n = N(o("WAWebHatchJsonReaders").readString(e, "body"), f, !0),
-        r = N(o("WAWebHatchJsonReaders").readString(e, "button_label"), g);
+        n = w(o("WAWebHatchJsonReaders").readString(e, "body"), f, !0),
+        r = w(o("WAWebHatchJsonReaders").readString(e, "button_label"), g);
       return t == null ||
         !o("WAWebHatchPeerInviteUrl").isHatchPeerInviteUrl(t) ||
         n == null ||
@@ -40,31 +40,31 @@ __d(
             accepted: o("WAWebHatchJsonReaders").readBool(e, "accepted") === !0,
             body: n,
             buttonLabel: r,
-            deliveryId: N(
+            deliveryId: w(
               o("WAWebHatchJsonReaders").readString(e, "delivery_id"),
               h,
             ),
             invitationUrl: t,
-            museId: x(o("WAWebHatchJsonReaders").readString(e, "muse_id")),
-            museName: N(
+            museId: P(o("WAWebHatchJsonReaders").readString(e, "muse_id")),
+            museName: w(
               o("WAWebHatchJsonReaders").readString(e, "muse_name"),
               h,
             ),
-            peerMuseAvatarSha256: D(
+            peerMuseAvatarSha256: $(
               o("WAWebHatchJsonReaders").readString(e, "peer_muse_avatar"),
             ),
-            personName: N(
+            personName: w(
               o("WAWebHatchJsonReaders").readString(e, "person_name"),
               h,
             ),
           };
     }
     function v(e) {
-      return N(e, h);
+      return w(e, h);
     }
     function S(e) {
       if (e.kind === "Rejected")
-        return { outcome: $(P(e)), presentedIn: null, reason: null };
+        return { outcome: N(M(e)), presentedIn: null, reason: null };
       if (e.kind !== "Ok")
         return { outcome: "failed", presentedIn: null, reason: null };
       var t = (function (e) {
@@ -113,7 +113,7 @@ __d(
           "value" in e
         ) {
           var t = e.value;
-          if (x(o("WAWebHatchJsonReaders").readString(t, "muse_id")) == null)
+          if (P(o("WAWebHatchJsonReaders").readString(t, "muse_id")) == null)
             return "failed";
         }
         if (
@@ -134,7 +134,7 @@ __d(
           e.kind === "Rejected"
         ) {
           var r = e;
-          return P(r);
+          return M(r);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -148,11 +148,17 @@ __d(
       })(e);
     }
     function E(e) {
-      return e.kind === "Ok"
-        ? x(o("WAWebHatchJsonReaders").readString(e.value, "muse_id"))
-        : null;
+      return I(e);
     }
     function k(e) {
+      return I(e);
+    }
+    function I(e) {
+      return e.kind === "Ok"
+        ? P(o("WAWebHatchJsonReaders").readString(e.value, "muse_id"))
+        : null;
+    }
+    function T(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -175,11 +181,11 @@ __d(
         return null;
       })(e);
     }
-    function I(e, t) {
+    function D(e, t) {
       var n = o("WAWebHatchJsonReaders")
         .readObjects(e, "items")
         .find(function (e) {
-          return x(o("WAWebHatchJsonReaders").readString(e, "muse_id")) === t;
+          return P(o("WAWebHatchJsonReaders").readString(e, "muse_id")) === t;
         });
       return n == null
         ? "absent"
@@ -187,17 +193,17 @@ __d(
           ? "verified"
           : "not_verified";
     }
-    function T(e) {
-      return x(o("WAWebHatchJsonReaders").readString(e, "next_cursor"));
+    function x(e) {
+      return P(o("WAWebHatchJsonReaders").readString(e, "next_cursor"));
     }
-    function D(e) {
+    function $(e) {
       return e != null && s.test(e) ? e : null;
     }
-    function x(e) {
+    function P(e) {
       var t = e == null ? void 0 : e.trim();
       return t != null && t !== "" ? t : null;
     }
-    function $(e) {
+    function N(e) {
       return e === "already_paired"
         ? "already_paired"
         : e === "expired"
@@ -217,7 +223,7 @@ __d(
                   );
                 })();
     }
-    function P(t) {
+    function M(t) {
       var n,
         r = (n = t.errorCode) != null ? n : "";
       return r === "already_paired"
@@ -230,7 +236,7 @@ __d(
               ? "conflict"
               : "failed";
     }
-    function N(e, t, n) {
+    function w(e, t, n) {
       n === void 0 && (n = !1);
       var r = e == null ? void 0 : e.replace(n ? C : y, "").trim();
       return r == null || r === "" ? null : Array.from(r).slice(0, t).join("");
@@ -244,9 +250,10 @@ __d(
       (l.readHatchPeerInvitePresentedIn = R),
       (l.decodeHatchPeerInviteAcceptResult = L),
       (l.readHatchPeerInviteAcceptedMuseId = E),
-      (l.readHatchPeerFailureReason = k),
-      (l.readHatchPeerContactStatus = I),
-      (l.readHatchPeerContactsCursor = T));
+      (l.readHatchPeerInviteOpenedMuseId = k),
+      (l.readHatchPeerFailureReason = T),
+      (l.readHatchPeerContactStatus = D),
+      (l.readHatchPeerContactsCursor = x));
   },
   98,
 );

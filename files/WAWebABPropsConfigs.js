@@ -2277,6 +2277,7 @@ __d(
       ks_mp4_strict_validation_enabled: [38174, "bool", !1, !0],
       ks_ogg_opus_strict_validation_enabled: [37509, "bool", !1, !0],
       ks_pdf_strict_validation_enabled: [37251, "bool", !1, !1],
+      ks_quicklook_media_strict_validation_enabled: [48195, "bool", !1, !0],
       ks_web_component_enabled: [45814, "bool", !1, !0],
       ks_zip_archive_check_enabled: [40795, "bool", !1, !0],
       lanczos_min_upscale_scale_for_vod: [
@@ -3549,6 +3550,7 @@ __d(
         0.800000011920929,
       ],
       status_viewer_header_gradient_darker_enabled: [44420, "bool", !1, !1],
+      status_vod_enhancements_startup_passthrough_frames: [48213, "int", 0, 0],
       status_vpv_entrypoint_surface_logging_enabled: [44046, "bool", !1, !1],
       status_vsr_model: [39804, "int", 0, 0],
       status_web_vpv_impression_snapshot_fix_enabled: [42817, "bool", !1, !0],
@@ -4855,6 +4857,7 @@ __d(
       web_gif_search_compact_preview_enabled: [42003, "bool", !1, !1],
       web_gif_search_preview_commit_enabled: [42002, "bool", !1, !1],
       web_giphy_sticker_search_enabled: [41098, "bool", !1, !1],
+      web_global_search_chats_proximity_enabled: [48306, "bool", !1, !1],
       web_global_search_people_proximity_enabled: [47963, "bool", !1, !1],
       web_group_bulk_add_contact: [30417, "bool", !1, !1],
       web_group_experimentation_enable: [25414, "bool", !1, !1],

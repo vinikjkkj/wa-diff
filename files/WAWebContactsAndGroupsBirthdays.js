@@ -16,6 +16,8 @@ __d(
     function _(t, n) {
       return t
         .flatMap(function (t) {
+          if (o("WAWebFrontendContactGetters").getIsContactBlocked(t))
+            return [];
           var r = h(o("WAWebFrontendContactGetters").getBirthday(t), n);
           return r != null && r <= e
             ? [{ contact: t, date: y(n, r), daysUntil: r }]

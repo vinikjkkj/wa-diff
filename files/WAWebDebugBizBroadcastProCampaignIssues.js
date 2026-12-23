@@ -272,7 +272,8 @@ __d(
       (l.getMockBizBroadcastProCampaignIssuesEdges = h),
       (l.getMockBizBroadcastProCampaignIssuesStatus = y),
       (l.getMockBizBroadcastProCampaignIssuesBilling = C),
-      (l.takeMockBizBroadcastProCampaignIssuesErrors = v));
+      (l.takeMockBizBroadcastProCampaignIssuesErrors = v),
+      (l.readGraphQLRequest = R));
   },
   98,
 );

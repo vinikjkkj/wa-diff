@@ -57,6 +57,7 @@ __d(
     "ODS",
     "WAMOLabelStrings",
     "WAMOStatusAdsManagerUtils",
+    "WAMOStatusExpansionGatingUtils",
     "WAMOStatusMediaValidationUtils",
     "ads-lib-urllib",
     "adsGetCarouselCardFormatsForPreviewFormat",
@@ -148,7 +149,7 @@ __d(
         p.push(Ze(i)),
         Ne(e) &&
           (o(
-            "WAMOStatusAdsManagerUtils",
+            "WAMOStatusExpansionGatingUtils",
           ).isAdAccountEligibleForCarouselExpansion()
             ? Me(e) && p.push(ot())
             : p.push(nt())),
@@ -156,7 +157,7 @@ __d(
           "AdsAPIAdgroupRecordUtils",
         ).isExistingPostMultiPhotoAdsOrPublishedStatus(e) &&
           !o(
-            "WAMOStatusAdsManagerUtils",
+            "WAMOStatusExpansionGatingUtils",
           ).isAdAccountEligibleForCarouselExpansion() &&
           p.push(rt()),
         o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAdOrCreativeAssetGroup(
@@ -199,7 +200,9 @@ __d(
           "WAMOStatusMediaValidationUtils",
         ).isSingleVideoValidForStatusFromPlacementAssetSpec(r)
         ? [
-            o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForLPVExpansion()
+            o(
+              "WAMOStatusExpansionGatingUtils",
+            ).isAdAccountEligibleForLPVExpansion()
               ? tt()
               : et(),
           ]
@@ -1364,7 +1367,9 @@ __d(
       var i = a.customer_action_type;
       return (
         i === r("AdsMessengerVisualEditorCustomerActionType").WHATSAPP_FLOW &&
-        !o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForWAFlowExpansion()
+        !o(
+          "WAMOStatusExpansionGatingUtils",
+        ).isAdAccountEligibleForWAFlowExpansion()
       );
     }
     function Fe(e) {

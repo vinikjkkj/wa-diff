@@ -1,6 +1,7 @@
 __d(
   "WAWebBorderlessBubbleRouting",
   [
+    "WAWebABProps",
     "WAWebAck",
     "WAWebApi",
     "WAWebApiParse",
@@ -21,6 +22,7 @@ __d(
     "WAWebQuotedMsgModelUtils",
     "WAWebSearchTheWebGetSupportedSearchOptions",
     "WAWebStickerMimeUtils",
+    "WAWebStickerPremiumStatus",
     "WAWebTextBubbleRouting",
     "WAWebUtilsShouldShowVideoPreview",
     "WAWebWamEnumTsSurface",
@@ -54,11 +56,11 @@ __d(
             o("WAWebMsgGetters").getType(e) ===
               o("WAWebMsgType").MSG_TYPE.CHAT &&
             !A(e) &&
-            Q(e)
+            Y(e)
           );
         },
       ],
-      ["media", E],
+      ["media", L],
       [
         "album",
         function (e) {
@@ -131,29 +133,35 @@ __d(
                           metaPlacement: "ownLine",
                           width: "medium",
                         }
-                      : t === o("WAWebMsgType").MSG_TYPE.CHAT && A(e)
+                      : t === o("WAWebMsgType").MSG_TYPE.STICKER
                         ? {
-                            layout: "padded",
+                            layout: "unbubbled",
                             metaPlacement: "ownLine",
-                            width: "medium",
+                            width: "hug",
                           }
-                        : t === o("WAWebMsgType").MSG_TYPE.CHAT ||
-                            t === o("WAWebMsgType").MSG_TYPE.HSM ||
-                            t ===
-                              o("WAWebMsgType").MSG_TYPE
-                                .TEMPLATE_BUTTON_REPLY ||
-                            t === o("WAWebMsgType").MSG_TYPE.LIST_RESPONSE ||
-                            t === o("WAWebMsgType").MSG_TYPE.BUTTONS_RESPONSE
+                        : t === o("WAWebMsgType").MSG_TYPE.CHAT && A(e)
                           ? {
                               layout: "padded",
-                              metaPlacement: "lastLine",
-                              width: "hug",
-                            }
-                          : {
-                              layout: "padded",
                               metaPlacement: "ownLine",
-                              width: "hug",
-                            };
+                              width: "medium",
+                            }
+                          : t === o("WAWebMsgType").MSG_TYPE.CHAT ||
+                              t === o("WAWebMsgType").MSG_TYPE.HSM ||
+                              t ===
+                                o("WAWebMsgType").MSG_TYPE
+                                  .TEMPLATE_BUTTON_REPLY ||
+                              t === o("WAWebMsgType").MSG_TYPE.LIST_RESPONSE ||
+                              t === o("WAWebMsgType").MSG_TYPE.BUTTONS_RESPONSE
+                            ? {
+                                layout: "padded",
+                                metaPlacement: "lastLine",
+                                width: "hug",
+                              }
+                            : {
+                                layout: "padded",
+                                metaPlacement: "ownLine",
+                                width: "hug",
+                              };
       })(o("WAWebMsgGetters").getType(e));
     }
     function g(e) {
@@ -173,35 +181,22 @@ __d(
       );
     }
     function y(e, t) {
-      return v(e, t) && I(e) == null;
+      return b(e, t) && I(e) == null;
     }
     function C(e, t) {
       var n, r;
-      return S(e, t)
-        ? (n = (r = I(e)) != null ? r : b(e)) != null
+      return v(e, t)
+        ? (n = (r = I(e)) != null ? r : E(e)) != null
           ? n
           : d(e) == null
             ? "unsupported_content"
             : null
         : null;
     }
-    function b(e) {
-      return (function (t) {
-        if (
-          t === "unbubbled_sticker" &&
-          !o("WAWebFrontendMsgGetters").getIsTransparentMsg(e)
-        )
-          return "bubbled_sticker";
-        {
-          var n = t;
-          return n;
-        }
-      })(k(e));
+    function b(e, t) {
+      return v(e, t) && E(e) == null;
     }
     function v(e, t) {
-      return S(e, t) && k(e) == null;
-    }
-    function S(e, t) {
       return (
         (t != null ? t : o("WAWebDisplayType").DISPLAY_TYPE.CONVERSATION) ===
           o("WAWebDisplayType").DISPLAY_TYPE.CONVERSATION &&
@@ -209,20 +204,20 @@ __d(
         !o("WAWebMsgGetters").getIsNotification(e)
       );
     }
-    function R(e) {
-      return e.length > 1 && e.every(E) && I(e[0]) == null;
+    function S(e) {
+      return e.length > 1 && e.every(L) && I(e[0]) == null;
     }
-    function L(e) {
+    function R(e) {
       return (
         e.length > 1 &&
         e.every(function (e) {
           return (
-            E(e) && o("WAWebFrontendMsgGetters").getAsAlbumAsset(e) != null
+            L(e) && o("WAWebFrontendMsgGetters").getAsAlbumAsset(e) != null
           );
         })
       );
     }
-    function E(e) {
+    function L(e) {
       var t = o("WAWebMsgGetters").getType(e);
       return (
         (t === o("WAWebMsgType").MSG_TYPE.IMAGE ||
@@ -233,15 +228,17 @@ __d(
         !o("WAWebFrontendMsgGetters").getHasTemplateButtons(e)
       );
     }
-    function k(e) {
+    function E(e) {
       return (function (t) {
-        if (t === o("WAWebMsgType").MSG_TYPE.STICKER)
-          return "unbubbled_sticker";
+        {
+          var n = t;
+          if (k.includes(n)) return null;
+        }
         if (t === o("WAWebMsgType").MSG_TYPE.PTV)
           return "unbubbled_round_video";
         {
-          var n = t;
-          if (o("WAWebInstantMsgTypes").isInstantMsgType(n))
+          var r = t;
+          if (o("WAWebInstantMsgTypes").isInstantMsgType(r))
             return "unbubbled_instant";
         }
         return o("WAWebFrontendMsgGetters").getIsTransparentMsg(e)
@@ -251,6 +248,7 @@ __d(
           : null;
       })(o("WAWebMsgGetters").getType(e));
     }
+    var k = [(e = o("WAWebMsgType")).MSG_TYPE.STICKER];
     function I(e) {
       var t, n;
       return (t =
@@ -287,17 +285,19 @@ __d(
           return !D(e);
         },
       ],
-      ["forwarded_attribution", U],
-      ["legacy_search_the_web", V],
+      ["forwarded_attribution", H],
+      ["legacy_search_the_web", G],
       ["group_history", o("WAWebMsgGetters").getIsGroupHistoryMessageInOwnChat],
       [
         "quote",
         function (e) {
-          return !H(e);
+          return !z(e);
         },
       ],
       ["content_action_row", N],
       ["legacy_link_preview", B],
+      ["unbubbled_sticker_overlay", U],
+      ["unbubbled_forwarded", V],
       [
         "legacy_content",
         function (e) {
@@ -365,7 +365,7 @@ __d(
     function w(e) {
       return e == null || e === ""
         ? !1
-        : ie.includes(
+        : se.includes(
             o("WAWebApiParse").parseAPICmd(
               e,
               o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD,
@@ -387,22 +387,22 @@ __d(
           ) || r("WAWebParseCallLinkType")(t, !0) != null;
     }
     var F = [
-        (e = o("WAWebApi")).APICmd.CALL_LINK,
-        e.APICmd.CATALOG,
-        e.APICmd.GROUP_INVITE,
-        e.APICmd.NEWSLETTER,
-        e.APICmd.STICKER_PACK,
+        (s = o("WAWebApi")).APICmd.CALL_LINK,
+        s.APICmd.CATALOG,
+        s.APICmd.GROUP_INVITE,
+        s.APICmd.NEWSLETTER,
+        s.APICmd.STICKER_PACK,
       ],
       O = [
-        (s = o("WAWebMsgType")).MSG_TYPE.INTERACTIVE,
-        s.MSG_TYPE.LIST,
-        s.MSG_TYPE.NATIVE_FLOW,
-        s.MSG_TYPE.NEWSLETTER_QUESTION_RESPONSE,
-        s.MSG_TYPE.ORDER,
-        s.MSG_TYPE.PAYMENT,
-        s.MSG_TYPE.PRODUCT,
-        s.MSG_TYPE.REQUEST_PHONE_NUMBER,
-        s.MSG_TYPE.RICH_RESPONSE,
+        e.MSG_TYPE.INTERACTIVE,
+        e.MSG_TYPE.LIST,
+        e.MSG_TYPE.NATIVE_FLOW,
+        e.MSG_TYPE.NEWSLETTER_QUESTION_RESPONSE,
+        e.MSG_TYPE.ORDER,
+        e.MSG_TYPE.PAYMENT,
+        e.MSG_TYPE.PRODUCT,
+        e.MSG_TYPE.REQUEST_PHONE_NUMBER,
+        e.MSG_TYPE.RICH_RESPONSE,
       ];
     function B(e) {
       var t = o("WAWebMsgGetters").getMatchedText(e);
@@ -410,12 +410,12 @@ __d(
         o("WAWebMsgType").MSG_TYPE.CHAT ||
         !o("WAWebMsgGetters").getLinkPreview(e) ||
         r("isStringNullOrEmpty")(t) ||
-        ae(e, t) ||
+        le(e, t) ||
         A(e)
         ? !1
         : o("WAWebMsgGetters").getRichPreviewType(e) !==
             o("WAWebProtobufsE2E.pb").Message$ExtendedTextMessage$PreviewType
-              .NONE || !ne(e, t, o("WAWebMsgGetters").getBody(e));
+              .NONE || !oe(e, t, o("WAWebMsgGetters").getBody(e));
     }
     function W(e) {
       return (
@@ -436,12 +436,36 @@ __d(
       );
     }
     function U(e) {
+      var t, n;
+      return (
+        o("WAWebMsgGetters").getType(e) ===
+          o("WAWebMsgType").MSG_TYPE.STICKER &&
+        o("WAWebMsgGetters").getMimetype(e) ===
+          o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType &&
+        (o("WAWebABProps").getABPropConfigValue(
+          "enable_advanced_sticker_testing",
+        ) ||
+          ((t = e.stickerPremiumStatus) != null
+            ? t
+            : (n = e.mediaData) == null
+              ? void 0
+              : n.stickerPremiumStatus) ===
+            o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM)
+      );
+    }
+    function V(e) {
+      return (
+        k.includes(o("WAWebMsgGetters").getType(e)) &&
+        o("WAWebFrontendMsgGetters").getShouldShowForwarded(e)
+      );
+    }
+    function H(e) {
       return (
         o("WAWebMsgGetters").getForwardedNewsletterMessageInfo(e) != null ||
         o("WAWebMsgGetters").getForwardedAiBotMessageInfo(e) != null
       );
     }
-    function V(e) {
+    function G(e) {
       return (
         o("WAWebMsgGetters").getIsFrequentlyForwarded(e) &&
         o(
@@ -449,7 +473,7 @@ __d(
         ).getSupportedSearchOptions(e).size > 0
       );
     }
-    function H(e) {
+    function z(e) {
       if (
         o("WAWebMsgGetters").getQuestionReplyQuotedMessage(e) != null ||
         o("WAWebQuotedMsgModelUtils").getQuotedMsgAdminGroupJid(e) != null
@@ -458,30 +482,30 @@ __d(
       var t = o("WAWebQuotedMsgModelUtils").getQuotedMsgObj(e);
       return t == null
         ? !0
-        : o("WAWebMsgGetters").getQuotedRemoteJid(e) == null && G(e, t);
+        : o("WAWebMsgGetters").getQuotedRemoteJid(e) == null && j(e, t);
     }
-    function G(e, t) {
+    function j(e, t) {
       var n = t.unsafe();
-      return X(n)
+      return J(n)
         ? o("WAWebMsgGetters").getIsEdited(n) || n.fromQuotedMsg === !0
-          ? z(e, n, o("WAWebMsgGetters").getQuotedMsg(e)) !== void 0
+          ? K(e, n, o("WAWebMsgGetters").getQuotedMsg(e)) !== void 0
           : n.isViewOnce === !0 ||
-            (!o("WAWebMsgGetters").getIsSpoiler(n) && !J(n))
+            (!o("WAWebMsgGetters").getIsSpoiler(n) && !ee(n))
         : !1;
     }
-    function z(e, t, n) {
+    function K(e, t, n) {
       if (
         !(
           e.quotedParticipant == null ||
           r("isStringNullOrEmpty")(e.quotedStanzaID) ||
           n == null ||
           n.isSpoiler === !0 ||
-          Z(n.mentionedJidList, n.groupMentions)
+          te(n.mentionedJidList, n.groupMentions)
         )
       )
-        return j(t, n);
+        return Q(t, n);
     }
-    function j(e, t) {
+    function Q(e, t) {
       if (t.type === o("WAWebMsgGetters").getType(e)) {
         if (
           e.isViewOnce === !0 ||
@@ -501,14 +525,14 @@ __d(
                 : t.body
               : n === o("WAWebMsgType").MSG_TYPE.IMAGE ||
                   n === o("WAWebMsgType").MSG_TYPE.VIDEO
-                ? K(e, t)
+                ? X(e, t)
                 : o("WAWebMsgGetters").getIsEdited(e)
                   ? void 0
                   : null;
           })(o("WAWebMsgGetters").getType(e));
       }
     }
-    function K(e, t) {
+    function X(e, t) {
       if (!(t.footer != null || o("WAWebMsgGetters").getFooter(e) != null))
         return r("isStringNullOrEmpty")(t.caption)
           ? r("isStringNullOrEmpty")(o("WAWebMsgGetters").getCaption(e))
@@ -516,9 +540,9 @@ __d(
             : void 0
           : t.caption;
     }
-    function Q(e) {
+    function Y(e) {
       var t = o("WAWebTextBubbleRouting").readTextBubbleRoutingValues(e),
-        n = ne(e, t.matchedText, t.body)
+        n = oe(e, t.matchedText, t.body)
           ? babelHelpers.extends({}, t, { linkPreview: !1, matchedText: "" })
           : t;
       return o("WAWebTextBubbleRouting").canRenderTextBubble(
@@ -528,28 +552,31 @@ __d(
         }),
       );
     }
-    function X(e) {
-      return (
-        ee(e) !== void 0 &&
-        o("WAWebMsgGetters").getSender(e) != null &&
-        (e.isViewOnce !== !0 || Y.includes(o("WAWebMsgGetters").getType(e)))
-      );
-    }
-    var Y = [s.MSG_TYPE.IMAGE, s.MSG_TYPE.VIDEO, s.MSG_TYPE.PTT];
     function J(e) {
-      return Z(
-        o("WAWebMsgGetters").getMentionedJidList(e),
-        o("WAWebMsgGetters").getGroupMentions(e),
+      return (
+        ne(e) !== void 0 &&
+        o("WAWebMsgGetters").getSender(e) != null &&
+        (e.isViewOnce !== !0 || Z.includes(o("WAWebMsgGetters").getType(e)))
       );
     }
-    function Z(e, t) {
+    var Z = [e.MSG_TYPE.IMAGE, e.MSG_TYPE.VIDEO, e.MSG_TYPE.PTT];
+    function ee(e) {
+      return (
+        te(
+          o("WAWebMsgGetters").getMentionedJidList(e),
+          o("WAWebMsgGetters").getGroupMentions(e),
+        ) &&
+        o("WAWebABProps").getABPropConfigValue("wa_web_highlight_me_mention")
+      );
+    }
+    function te(e, t) {
       var n, r;
       return (
         ((n = e == null ? void 0 : e.length) != null ? n : 0) > 0 ||
         ((r = t == null ? void 0 : t.length) != null ? r : 0) > 0
       );
     }
-    function ee(e) {
+    function ne(e) {
       return (function (t) {
         if (t === o("WAWebMsgType").MSG_TYPE.CHAT) return null;
         if (t === o("WAWebMsgType").MSG_TYPE.IMAGE) return "photo";
@@ -561,7 +588,7 @@ __d(
         if (t === o("WAWebMsgType").MSG_TYPE.DOCUMENT)
           return e.isVcardOverMmsDocument === !0 ? void 0 : "document";
         if (t === o("WAWebMsgType").MSG_TYPE.STICKER)
-          return te(e) ? "sticker" : void 0;
+          return re(e) ? "sticker" : void 0;
         if (t === o("WAWebMsgType").MSG_TYPE.LOCATION) return "location";
         if (
           t === o("WAWebMsgType").MSG_TYPE.VCARD ||
@@ -571,7 +598,7 @@ __d(
         if (t === o("WAWebMsgType").MSG_TYPE.POLL_CREATION) return "poll";
       })(o("WAWebMsgGetters").getType(e));
     }
-    function te(e) {
+    function re(e) {
       return (
         e.isAnimated !== !0 &&
         e.isLottie !== !0 &&
@@ -579,19 +606,19 @@ __d(
           o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType
       );
     }
-    function ne(e, t, n) {
+    function oe(e, t, n) {
       return !o("WAWebMsgGetters").getLinkPreview(e) ||
         t == null ||
         t === "" ||
         o("WAWebMsgGetters").getType(e) !== o("WAWebMsgType").MSG_TYPE.CHAT
         ? !1
-        : !ae(e, t) && !oe(e, t) && !re(e, t, n);
+        : !le(e, t) && !ie(e, t) && !ae(e, t, n);
     }
-    function re(e, t, n) {
+    function ae(e, t, n) {
       return (
         r("WAWebUtilsShouldShowVideoPreview")(e) ||
         o("WAWebApiParse").isStickerPackURL(n != null ? n : "") ||
-        ie.includes(
+        se.includes(
           o("WAWebApiParse").parseAPICmd(
             t,
             o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD,
@@ -601,7 +628,7 @@ __d(
         o("WAWebMsgGetters").getPaymentLinkPreviewMetaTags(e) != null
       );
     }
-    function oe(e, t) {
+    function ie(e, t) {
       return o("WAWebFrontendMsgGetters")
         .getLinksInFullText(e)
         .some(function (e) {
@@ -611,7 +638,7 @@ __d(
           );
         });
     }
-    function ae(e, t) {
+    function le(e, t) {
       if (!o("WAWebMsgGetters").getLinkPreview(e) || t == null || t === "")
         return !1;
       var n = o("WAWebMediaLinkPreviewContainer.react").getHostnameForUrl(t);
@@ -628,16 +655,16 @@ __d(
           })
       );
     }
-    var ie = [
-      e.APICmd.CALL_LINK,
-      e.APICmd.CATALOG,
-      e.APICmd.GROUP_INVITE,
-      e.APICmd.NEWSLETTER,
-      e.APICmd.PAYMENT_LINK,
-      e.APICmd.SHARABLE_EVENT_LINK,
-      e.APICmd.STICKER_PACK,
+    var se = [
+      s.APICmd.CALL_LINK,
+      s.APICmd.CATALOG,
+      s.APICmd.GROUP_INVITE,
+      s.APICmd.NEWSLETTER,
+      s.APICmd.PAYMENT_LINK,
+      s.APICmd.SHARABLE_EVENT_LINK,
+      s.APICmd.STICKER_PACK,
     ];
-    function le(e) {
+    function ue(e) {
       return e === o("WAWebMessagePosition").MsgPosition.FRONT
         ? "first"
         : e === o("WAWebMessagePosition").MsgPosition.MID
@@ -653,7 +680,7 @@ __d(
                   );
                 })();
     }
-    function se(e, t) {
+    function ce(e, t) {
       return t
         ? "failed"
         : e < o("WAWebAck").ACK.SENT
@@ -668,15 +695,15 @@ __d(
       (l.getBorderlessKind = c),
       (l.getBorderlessContentProps = f),
       (l.getCountedDenyReason = C),
-      (l.canDrawBorderlessAlbum = R),
-      (l.canDrawBorderlessAlbumMessage = L),
+      (l.canDrawBorderlessAlbum = S),
+      (l.canDrawBorderlessAlbumMessage = R),
       (l.getBorderlessDenyReason = I),
-      (l.canDrawBorderlessQuote = G),
-      (l.getDrawableQuoteSnapshotText = z),
-      (l.getBorderlessQuoteMediaType = ee),
-      (l.canDrawBorderlessLinkPreview = ne),
-      (l.getBorderlessRunPosition = le),
-      (l.getBorderlessStatus = se));
+      (l.canDrawBorderlessQuote = j),
+      (l.getDrawableQuoteSnapshotText = K),
+      (l.getBorderlessQuoteMediaType = ne),
+      (l.canDrawBorderlessLinkPreview = oe),
+      (l.getBorderlessRunPosition = ue),
+      (l.getBorderlessStatus = ce));
   },
   98,
 );

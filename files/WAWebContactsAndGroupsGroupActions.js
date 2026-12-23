@@ -3,17 +3,23 @@ __d(
   [
     "WAWebChatGroupUtils",
     "WAWebCmd",
+    "WAWebCommunityTransferOwnershipFlowLoadable.react",
     "WAWebContactsAndGroupsInlineChat",
     "WAWebContactsAndGroupsNavigationAction",
+    "WAWebDrawerManager",
     "WAWebFrontendChatGetters",
+    "WAWebKeyboardTabUtils",
     "WAWebLeaveCommunityModalUtilsLoadable",
     "WAWebOpenLeaveAndReportGroupModalLoadable",
     "WAWebSetArchiveChatAction",
     "WAWebSpamConstants",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
+    "react",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e,
+      s = e || (e = o("react"));
+    function u(e) {
       if (o("WAWebFrontendChatGetters").getIsCommunity(e)) {
         (o("WAWebContactsAndGroupsNavigationAction").closeContactsAndGroups(),
           o("WAWebCmd").Cmd.openCommunityHome(e.id, void 0));
@@ -23,29 +29,29 @@ __d(
         e,
       );
     }
-    function s(t, n, r) {
+    function c(e, t, n) {
       o("WAWebContactsAndGroupsInlineChat").opensChatsInContactsAndGroups()
-        ? o("WAWebFrontendChatGetters").getIsCommunity(t)
-          ? r == null
+        ? o("WAWebFrontendChatGetters").getIsCommunity(e)
+          ? n == null
             ? o(
                 "WAWebContactsAndGroupsNavigationAction",
-              ).openGroupInfoInContactsAndGroups(t, "open_community")
-            : e(t)
-          : r != null
-            ? r(t)
+              ).openGroupInfoInContactsAndGroups(e, "open_community")
+            : u(e)
+          : n != null
+            ? n(e)
             : o(
                 "WAWebContactsAndGroupsNavigationAction",
-              ).openGroupChatInContactsAndGroups(t, n)
-        : e(t);
+              ).openGroupChatInContactsAndGroups(e, t)
+        : u(e);
     }
-    function u(t, n) {
+    function d(e, t) {
       o("WAWebContactsAndGroupsInlineChat").opensChatsInContactsAndGroups()
         ? o(
             "WAWebContactsAndGroupsNavigationAction",
-          ).openGroupInfoInContactsAndGroups(t, n)
-        : e(t);
+          ).openGroupInfoInContactsAndGroups(e, t)
+        : u(e);
     }
-    function c(e) {
+    function m(e) {
       o("WAWebCmd").Cmd.favoriteChat(
         e,
         !e.isFavorite,
@@ -53,10 +59,10 @@ __d(
           .GROUP_INFO,
       );
     }
-    function d(e) {
+    function p(e) {
       o("WAWebSetArchiveChatAction").setArchive(e, !e.archive, !0);
     }
-    function m(e, t) {
+    function _(e, t) {
       var n;
       if (
         (t === void 0 && (t = "row"),
@@ -64,6 +70,9 @@ __d(
       ) {
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
           chat: e,
+          onTransferOwnership: function () {
+            return f(e);
+          },
         });
         return;
       }
@@ -72,7 +81,7 @@ __d(
       ) {
         o(
           "WAWebOpenLeaveAndReportGroupModalLoadable",
-        ).openLeaveAndReportGroupModal(e.id, p(t));
+        ).openLeaveAndReportGroupModal(e.id, g(t));
         return;
       }
       var r = (n = e.groupMetadata) == null ? void 0 : n.getParentGroupChat();
@@ -82,12 +91,28 @@ __d(
       ) {
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
           chat: r,
+          onTransferOwnership: function () {
+            return f(r);
+          },
         });
         return;
       }
       o("WAWebCmd").Cmd.deleteOrExitChat(e);
     }
-    function p(e) {
+    function f(e) {
+      (o("WAWebContactsAndGroupsNavigationAction").closeContactsAndGroups(),
+        o("WAWebDrawerManager").DrawerManager.openDrawerRight(
+          s.jsx(r("WAWebCommunityTransferOwnershipFlowLoadable.react"), {
+            onEnd: o("WAWebDrawerManager").closeDrawerRight,
+            parentGroupChatId: e.id,
+          }),
+          {
+            focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+            transition: "flow-transition-drawer-push",
+          },
+        ));
+    }
+    function g(e) {
       return e === "row"
         ? o("WAWebSpamConstants").SpamFlow.GroupChatlistLeaveReportUpsell
         : e === "groupInfo"
@@ -99,12 +124,12 @@ __d(
               );
             })();
     }
-    ((l.openGroupFromContactsAndGroups = e),
-      (l.openGroupInContactsAndGroups = s),
-      (l.openCommunityInContactsAndGroups = u),
-      (l.toggleGroupFavoriteFromContactsAndGroups = c),
-      (l.toggleGroupArchiveFromContactsAndGroups = d),
-      (l.exitGroupFromContactsAndGroups = m));
+    ((l.openGroupFromContactsAndGroups = u),
+      (l.openGroupInContactsAndGroups = c),
+      (l.openCommunityInContactsAndGroups = d),
+      (l.toggleGroupFavoriteFromContactsAndGroups = m),
+      (l.toggleGroupArchiveFromContactsAndGroups = p),
+      (l.exitGroupFromContactsAndGroups = _));
   },
   98,
 );

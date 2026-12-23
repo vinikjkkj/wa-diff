@@ -16,7 +16,7 @@ __d(
     "WAWebListsGatingUtils",
     "WAWebMediaGatingUtils",
     "WAWebNewsletterCommonGatingUtils",
-    "WAWebNotificationConstants",
+    "WAWebNotificationPermission",
     "WAWebPaymentsGatingUtils",
     "WAWebSettingGatingUtils",
     "WAWebSettings",
@@ -504,16 +504,16 @@ __d(
             id: "offline-call-notifications",
             isAvailable: function () {
               return (
-                window.Notification != null &&
+                o(
+                  "WAWebNotificationPermission",
+                ).getBrowserNotificationClass() != null &&
                 o("WAWebClosedTabCallPushGating").isClosedTabCallPushAvailable()
               );
             },
             isVisibleInSearch: function () {
-              var e;
-              return (
-                ((e = window.Notification) == null ? void 0 : e.permission) ===
-                o("WAWebNotificationConstants").PERMISSION_ALLOWED
-              );
+              return o(
+                "WAWebNotificationPermission",
+              ).isBrowserNotificationPermissionGranted();
             },
             title: o("WAWebSettingsFBT").offlineCallNotificationsTitle,
             searchCriteria: String(

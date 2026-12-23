@@ -80,7 +80,12 @@ __d(
           { suppressSuccessToast: !0 },
         ),
         (i == null ? void 0 : i.logLeadSignal) === !0 &&
-          o("WAWebListsActions").logCtwaSignalsForChats([c], Number(u.id), a)),
+          o("WAWebListsActions").logCtwaSignalsForChats(
+            [c],
+            Number(u.id),
+            a,
+            i.isDataSharingEnabled,
+          )),
         await p(r, a, i));
     }
     async function d(e, t, n, r) {

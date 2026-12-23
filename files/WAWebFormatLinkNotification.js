@@ -3,6 +3,7 @@ __d(
   [
     "fbt",
     "WALogger",
+    "WAWebChatLockState",
     "WAWebEmojiText.react",
     "WAWebFormatParticipantNames",
     "WAWebPairList",
@@ -471,7 +472,8 @@ __d(
               a || L(e[1])
                 ? e[1]
                 : S.jsx(o("WAWebEmojiText.react").EmojiText, { text: e[1] })),
-          e[2] === "true" && (l = !0)),
+          o("WAWebChatLockState").canShowChatName(e[0]) || (i = null),
+          (l = e[2] === "true")),
         l
           ? R(n)
             ? L(i)

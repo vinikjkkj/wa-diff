@@ -3,74 +3,80 @@ __d(
   ["WAWebABProps", "WAWebGroupABProps", "WAWebWidToJid"],
   function (t, n, r, o, a, i, l) {
     var e = 1,
-      s = 10;
-    function u() {
+      s = 4,
+      u = 10;
+    function c() {
       return o("WAWebABProps").getABPropConfigValue(
         "pinned_messages_infinite_receiver_enabled",
       );
     }
-    function c() {
+    function d() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "pinned_messages_infinite_sender_enabled",
-        ) && u()
+        ) && c()
       );
     }
-    function d() {
+    function m() {
       return (
-        c() &&
+        d() &&
         o("WAWebABProps").getABPropConfigValue(
           "pinned_messages_remove_30_day_pins",
         )
       );
     }
-    function m(e, t) {
-      var n = h();
-      return t <= n || !e.isGroup() ? n : Math.max(n, y(e));
-    }
     function p(e, t) {
-      return e.isGroup() && t > h() && !g(e) && f() ? s : m(e, t);
+      var n,
+        r = y();
+      return t <= Math.min(r, s) || !e.isGroup()
+        ? r
+        : (n = C(e)) != null
+          ? n
+          : r;
     }
-    function _(e) {
-      return g(e) && f();
+    function _(e, t) {
+      return e.isGroup() && t > Math.min(y(), s) && !h(e) && g() ? u : p(e, t);
     }
-    function f() {
+    function f(e) {
+      return h(e) && g();
+    }
+    function g() {
       return o("WAWebABProps").getABPropConfigValue(
         "pinned_messages_group_sender_limit_enabled",
       );
     }
-    function g(t) {
+    function h(t) {
       var n = o("WAWebGroupABProps").peekGroupABPropConfigValue(
         o("WAWebWidToJid").widToGroupJid(t),
         "pinned_messages_m2_pin_max_group_level",
       );
       return n != null && n >= e;
     }
-    function h() {
+    function y() {
       return o("WAWebABProps").getABPropConfigValue(
         "pinned_messages_m2_pin_max",
       );
     }
-    function y(t) {
+    function C(t) {
       var n = o("WAWebGroupABProps").getGroupABPropConfigValue(
         o("WAWebWidToJid").widToGroupJid(t),
         "pinned_messages_m2_pin_max_group_level",
       );
-      return Math.min(Math.max(n, e), s);
+      return n <= e ? null : Math.min(Math.max(n, s), u);
     }
-    function C() {
+    function b() {
       return o("WAWebABProps").getABPropConfigValue(
         "pinned_message_banner_notch_animation_enabled",
       );
     }
-    ((l.isPinnedMessagesInfiniteReceiverEnabled = u),
-      (l.isPinnedMessagesInfiniteSenderEnabled = c),
-      (l.isPinnedMessagesThirtyDayRemovalEnabled = d),
-      (l.getMaxPinsForChat = m),
-      (l.getPinTrimLimitForChat = p),
-      (l.shouldTrimGroupPinsOnChatOpen = _),
-      (l.isGroupSenderLimitEnabled = f),
-      (l.isNotchIndicatorEnabled = C));
+    ((l.isPinnedMessagesInfiniteReceiverEnabled = c),
+      (l.isPinnedMessagesInfiniteSenderEnabled = d),
+      (l.isPinnedMessagesThirtyDayRemovalEnabled = m),
+      (l.getMaxPinsForChat = p),
+      (l.getPinTrimLimitForChat = _),
+      (l.shouldTrimGroupPinsOnChatOpen = f),
+      (l.isGroupSenderLimitEnabled = g),
+      (l.isNotchIndicatorEnabled = b));
   },
   98,
 );

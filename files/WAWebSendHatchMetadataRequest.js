@@ -6,8 +6,8 @@ __d(
     "WAWebBackendRuntime",
     "WAWebBotUtils",
     "WAWebChatCollection",
-    "WAWebChatModel",
     "WAWebDBProcessMessage",
+    "WAWebFindChatAction",
     "WAWebHatchFrontendGating",
     "WAWebHatchMetadataExchangeManager",
     "WAWebMessageSendService",
@@ -58,9 +58,12 @@ __d(
             o("WAWebBotUtils").HATCH_BOT_FBID_WID,
           )) != null
             ? r
-            : new (o("WAWebChatModel").Chat)({
-                id: o("WAWebBotUtils").HATCH_BOT_FBID_WID,
-              }),
+            : (
+                await o("WAWebFindChatAction").findOrCreateLatestChat(
+                  o("WAWebBotUtils").HATCH_BOT_FBID_WID,
+                  "hatchMetadataRequest",
+                )
+              ).chat,
         i = babelHelpers.extends(
           {},
           await o("WAWebMsgDataUtils").genOutgoingMsgData(

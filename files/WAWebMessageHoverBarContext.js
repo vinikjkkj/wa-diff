@@ -10,7 +10,7 @@ __d(
         onHoverEnd: function () {},
         onFocusStart: function () {},
         onFocusEnd: function () {},
-        cancelDismiss: function () {},
+        onBubbleLeave: function () {},
         isBridgeActiveForMsg: o("WAWebBoolFunc").returnFalse,
         isBarPointerRaised: o("WAWebBoolFunc").returnFalse,
         onMessageMenuOpen: function () {},

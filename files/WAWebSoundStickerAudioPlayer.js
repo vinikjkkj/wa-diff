@@ -5,6 +5,7 @@ __d(
     "WATimeUtils",
     "WAWebDownloadManager",
     "WAWebMediaAutoDownloadQueue",
+    "WAWebMediaGatingUtils",
     "WAWebMediaGetDownloadOriginForMsg",
     "WAWebMediaLoad",
     "WAWebMmsMediaTypes",
@@ -168,6 +169,7 @@ __d(
         W(n) ||
         !o("WAWebSoundStickerGating").isSoundStickerPlaybackEnabled() ||
         !o("WAWebSoundStickerUtils").isSoundStickerPlayable(e) ||
+        o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled() ||
         !o("WAWebUserPrefsGeneral").getAutoDownloadAudio() ||
         t.size <= 0 ||
         t.size >=
@@ -368,6 +370,7 @@ __d(
           signal: new AbortController().signal,
           type: a,
           userDownloadAttemptCount: 0,
+          isAutomatic: n,
           isPreload: n,
           downloadQpl: l,
           downloadOrigin: i,

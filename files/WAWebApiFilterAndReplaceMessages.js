@@ -32,31 +32,33 @@ __d(
         n
       );
     }
-    async function c(e, t, n) {
+    async function c(e, t, n, r) {
       n === void 0 &&
         (n = function (t) {
           return t();
         });
-      var r = await o("WAWebApiOrphanRevoke").getOrphansRevokesCache(),
-        a = m(
+      var a = r === void 0 ? {} : r,
+        i = a.retainOrphanRevokes,
+        l = i === void 0 ? !1 : i,
+        s = await o("WAWebApiOrphanRevoke").getOrphansRevokesCache(),
+        u = m(
           e,
           t,
           function (e) {
             var t,
               n = d(e),
-              o = n.alternate,
-              a = n.primary;
-            return (t = r.get(a)) != null ? t : o == null ? void 0 : r.get(o);
+              r = n.alternate,
+              o = n.primary;
+            return (t = s.get(o)) != null ? t : r == null ? void 0 : s.get(r);
           },
           n,
           function (e) {
-            return void o(
-              "WAWebApiOrphanRevoke",
-            ).bulkRemoveOrphansUsingOrphansCache(e);
+            l ||
+              o("WAWebApiOrphanRevoke").bulkRemoveOrphansUsingOrphansCache(e);
           },
         ),
-        i = a.newMsgs;
-      return { newMsgs: i };
+        c = u.newMsgs;
+      return { newMsgs: c };
     }
     function d(e) {
       var t;

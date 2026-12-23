@@ -8,6 +8,7 @@ __d(
       WA_USER: 2,
       NON_WA_USER: 3,
       MUSE_AGENT: 4,
+      GROUP_MUSE: 8,
     });
     i.GROUP_MEMBER_ADDING_MEMBER_TYPE = e;
   },

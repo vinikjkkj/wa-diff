@@ -292,7 +292,7 @@ __d(
               _.error.category,
               _.error.code,
             )
-            .sendLogs("pq-prekeys-add-upload-failed");
+            .sendLogs("pq-prekeys-add-upload-failed", { sampling: 0.01 });
           var f = await Promise.allSettled(
             p.map(function (e) {
               return o("WAWebKyberPreKeyStore").removeKyberPreKey(e.id);

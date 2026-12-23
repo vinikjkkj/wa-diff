@@ -26,7 +26,14 @@ __d(
         target: e,
       });
     }
-    function c(e, t, n, r) {
+    function c(e, t) {
+      e != null && t != null
+        ? u("mixed", e + t)
+        : e != null
+          ? u("contacts", e)
+          : t != null && u("groups", t);
+    }
+    function d(e, t, n, r) {
       o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
         {
           action: "added_to_group",
@@ -40,10 +47,10 @@ __d(
         r,
       );
     }
-    function d(e, t, n, r) {
-      o("WAWebContactsAndGroupsLogging").logPeopleAction(p(e, t, n, r));
-    }
     function m(e, t, n, r) {
+      o("WAWebContactsAndGroupsLogging").logPeopleAction(_(e, t, n, r));
+    }
+    function p(e, t, n, r) {
       var a = null;
       return {
         onConfirmed: function () {
@@ -51,13 +58,13 @@ __d(
         },
         onDone: function (i) {
           return o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
-            p(e, t, n, i),
+            _(e, t, n, i),
             a,
           );
         },
       };
     }
-    function p(e, t, n, r) {
+    function _(e, t, n, r) {
       return {
         action: e,
         errorCode: r == null ? void 0 : r.errorCode,
@@ -71,9 +78,10 @@ __d(
     ((l.logSelectionFirstTick = e),
       (l.logSelectionCancel = s),
       (l.logSelectionLeft = u),
-      (l.logAddedToGroups = c),
-      (l.logSelectionBarAction = d),
-      (l.logSelectionBarRun = m));
+      (l.logSelectionsLeft = c),
+      (l.logAddedToGroups = d),
+      (l.logSelectionBarAction = m),
+      (l.logSelectionBarRun = p));
   },
   98,
 );

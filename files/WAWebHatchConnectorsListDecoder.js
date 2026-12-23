@@ -51,8 +51,8 @@ __d(
                   "icon_url",
                 ),
               }),
-              state: d(e),
-              managementKind: m(e),
+              state: m(e),
+              managementKind: p(e),
               supportsMultipleAccounts:
                 o("WAWebHatchJsonReaders").readBool(
                   e,
@@ -60,14 +60,23 @@ __d(
                 ) === !0,
               isCustom:
                 o("WAWebHatchJsonReaders").readBool(e, "is_custom") === !0,
-              consent: p(o("WAWebHatchJsonReaders").readObject(e, "consent")),
+              consent: _(o("WAWebHatchJsonReaders").readObject(e, "consent")),
             },
             o("WAWebHatchJsonReaders").readBool(e, "needs_reauth") === !0
               ? { needsReauth: !0 }
               : null,
+            d(e),
           );
     }
     function d(e) {
+      var t = {},
+        n = o("WAWebHatchJsonReaders").readBool(e, "has_file"),
+        r = o("WAWebHatchJsonReaders").trimToNull(
+          o("WAWebHatchJsonReaders").readTrimmedString(e, "file_path"),
+        );
+      return (n != null && (t.hasFile = n), r != null && (t.filePath = r), t);
+    }
+    function m(e) {
       return (function (e) {
         return e === "connected"
           ? "connected"
@@ -78,7 +87,7 @@ __d(
               : "unknown";
       })(o("WAWebHatchJsonReaders").readTrimmedString(e, "state"));
     }
-    function m(e) {
+    function p(e) {
       return (function (e) {
         return e === "auth"
           ? "auth"
@@ -87,15 +96,15 @@ __d(
             : "unknown";
       })(o("WAWebHatchJsonReaders").readTrimmedString(e, "management_kind"));
     }
-    function p(e) {
+    function _(e) {
       var t,
         n =
           (t = o("WAWebHatchJsonReaders").readObject(e, "hatch")) != null
             ? t
             : e,
-        r = _(n),
-        a = g(n, "footer_paragraphs"),
-        i = g(n, "callout_paragraphs");
+        r = f(n),
+        a = h(n, "footer_paragraphs"),
+        i = h(n, "callout_paragraphs");
       return i.length > 0
         ? {
             bullets: r,
@@ -109,7 +118,7 @@ __d(
           ? null
           : { bullets: r, footerParagraphs: a };
     }
-    function _(e) {
+    function f(e) {
       var t = [];
       for (var n of (r = o("WAWebHatchJsonReaders").readArray(e, "bullets")) !=
       null
@@ -121,7 +130,7 @@ __d(
           );
         a != null &&
           t.push({
-            icon: f(n),
+            icon: g(n),
             title: o("WAWebHatchJsonReaders").trimToNull(
               o("WAWebHatchJsonReaders").readTrimmedString(n, "title"),
             ),
@@ -130,7 +139,7 @@ __d(
       }
       return t;
     }
-    function f(e) {
+    function g(e) {
       return (function (e) {
         return e === "storage"
           ? "storage"
@@ -143,7 +152,7 @@ __d(
                 : "unspecified";
       })(o("WAWebHatchJsonReaders").readTrimmedString(e, "icon"));
     }
-    function g(e, t) {
+    function h(e, t) {
       var n = [];
       for (var r of (a = o("WAWebHatchJsonReaders").readArray(e, t)) != null
         ? a
@@ -159,8 +168,8 @@ __d(
     ((l.decodeHatchConnectorsList = e),
       (l.decodeHatchConnectorsPage = s),
       (l.decodeHatchConnectorRows = u),
-      (l.readHatchConnectorManagementKind = m),
-      (l.decodeHatchConnectConsent = p));
+      (l.readHatchConnectorManagementKind = p),
+      (l.decodeHatchConnectConsent = _));
   },
   98,
 );

@@ -5,14 +5,16 @@ __d(
     "WALogger",
     "WAWebBoolFunc",
     "WAWebChatCollection",
+    "WAWebHatchConnectionsHandOffQpl",
     "WAWebHatchConnectionsLogging",
+    "WAWebHatchFrontendGating",
     "WAWebHatchLinkedAccountEpoch",
     "WAWebHatchM2MConsentStatus",
     "WAWebHatchPeerInvite",
     "WAWebHatchPeerInviteUrl",
     "WAWebHatchVmConnection",
     "WAWebNoop",
-    "WAWebOpenHatchChatAction",
+    "WAWebOpenHatchConnectionsForInvite.react",
     "WAWebRequestHatchConnectors",
     "WDSToastImperativeHost",
     "err",
@@ -39,36 +41,65 @@ __d(
       L = 10,
       E = "hatch-peer-invite-open",
       k = { detail: "account_changed", kind: "Failure" },
-      I = { outcome: "failed", presentedIn: null, reason: "m2m_consent" };
-    async function T(e, t, n) {
+      I = { outcome: "failed", presentedIn: null, reason: "m2m_consent" },
+      T = { outcome: "failed", presentedIn: null, reason: "gate_off" };
+    async function D(e, t, n) {
       var a;
-      if (!(await D())) return I;
-      if (t == null) return $(e, n, r("WAWebNoop"));
+      if (!(await $())) return I;
+      if (t == null) return N(e, n, r("WAWebNoop"));
       o("WAWebHatchConnectionsLogging").logHatchConnections(
         {
           action: "connection_invite_link_tap",
           invite_format: "link",
-          link_route: "muse_chat",
+          link_route: "connections",
         },
         t,
       );
-      var i =
+      var i = o(
+          "WAWebHatchConnectionsHandOffQpl",
+        ).startHatchConnectionsHandOffQpl(),
+        l =
           (a = o("WAWebHatchPeerInviteUrl").getHatchPeerInviteFragment(e)) !=
           null
             ? a
             : e,
-        l = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
-        s = l + ":" + i;
-      return $(e, n, function (e) {
-        l === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
-          o("WAWebHatchConnectionsLogging").logHatchConnectionInviteLinkResult(
-            s,
-            e,
-            t,
-          );
-      });
+        s = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        u = s + ":" + l;
+      return N(
+        e,
+        n,
+        function (e) {
+          s === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
+            o(
+              "WAWebHatchConnectionsLogging",
+            ).logHatchConnectionInviteLinkResult(u, e, t);
+        },
+        null,
+        i,
+      );
     }
-    async function D() {
+    async function x(e, t) {
+      var n = B(),
+        a = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        i = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        l = {
+          isStillCurrent: function () {
+            return (
+              o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled() &&
+              a === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
+              i ===
+                o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
+            );
+          },
+          museId: t,
+        };
+      return (await $())
+        ? l.isStillCurrent()
+          ? N(e, n, r("WAWebNoop"), l)
+          : T
+        : I;
+    }
+    async function $() {
       if (!o("WAWebHatchM2MConsentStatus").isHatchM2MFeatureConsentEnabled())
         return !0;
       if (o("WAWebHatchM2MConsentStatus").isHatchM2MConsentReadRunning())
@@ -83,51 +114,125 @@ __d(
           ? (o("WAWebHatchM2MConsentStatus").showHatchM2MConsentToast(n), !1)
           : !0;
     }
-    function x(e, t, n, r) {
-      var a = A();
-      if (!o("WAWebHatchM2MConsentStatus").isHatchM2MFeatureConsentEnabled()) {
-        $(e, a, t);
-        return;
+    function P(e, t, n, r, a) {
+      var i = B();
+      if (!(a != null && !a.isStillCurrent())) {
+        if (
+          !o("WAWebHatchM2MConsentStatus").isHatchM2MFeatureConsentEnabled()
+        ) {
+          N(e, i, t, a);
+          return;
+        }
+        n !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+          r !==
+            o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch() ||
+          $().then(function (n) {
+            n && N(e, i, t, a);
+          });
       }
-      n !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
-        r !== o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch() ||
-        D().then(function (n) {
-          n && $(e, a, t);
-        });
     }
-    async function $(t, n, r) {
-      var a = B("open", function (e, n) {
-          return e.peerInviteOpen(t, n, { timeoutMs: b });
-        }),
-        i = a.then(o("WAWebHatchPeerInvite").decodeHatchPeerInviteOpenResult);
-      (U(t, i, r), r(await a));
-      var l = await i;
-      return (
-        o("WALogger").LOG(
-          e ||
-            (e = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-peer-invite: open outcome=",
-              "",
-            ])),
-          l.outcome,
+    async function N(t, n, r, a, i) {
+      var l;
+      (a === void 0 && (a = null), i === void 0 && (i = null));
+      var s = q(
+          "open",
+          function (e, n) {
+            return e.peerInviteOpen(t, n, { timeoutMs: b });
+          },
+          (l = a) == null ? void 0 : l.isStillCurrent,
         ),
-        F(l) &&
-          (A() === n
-            ? O()
-            : o("WALogger").LOG(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-peer-invite: Muse chat not opened, another chat was opened",
-                  ])),
-              )),
-        l
-      );
+        m = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        p = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        _ = s.then(o("WAWebHatchPeerInvite").decodeHatchPeerInviteOpenResult);
+      H(t, _, r, a);
+      var f = "drop";
+      try {
+        var g = await s;
+        r(g);
+        var h = await _;
+        if (
+          (o("WALogger").LOG(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "hatch-peer-invite: open outcome=",
+                "",
+              ])),
+            h.outcome,
+          ),
+          m !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+            p !==
+              o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch())
+        )
+          ((f = "cancel"),
+            o("WALogger").LOG(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-peer-invite: Muse Network not opened, the Muse account changed",
+                ])),
+            ));
+        else if (W(h))
+          if (a != null && !a.isStillCurrent())
+            o("WALogger").LOG(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-peer-invite: Muse Network not opened, the card's pairing gate turned off",
+                ])),
+            );
+          else if (B() === n) {
+            var y, C, v;
+            (o(
+              "WAWebOpenHatchConnectionsForInvite.react",
+            ).openHatchConnectionsForInvite(
+              (y =
+                (C = o("WAWebHatchPeerInvite").readHatchPeerInviteOpenedMuseId(
+                  g,
+                )) != null
+                  ? C
+                  : (v = a) == null
+                    ? void 0
+                    : v.museId) != null
+                ? y
+                : null,
+            ),
+              (f = "success"));
+          } else
+            o("WALogger").LOG(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-peer-invite: Muse Network not opened, another chat was opened",
+                ])),
+            );
+        else return h;
+        return h;
+      } finally {
+        M(i, f);
+      }
     }
-    async function P(e, t) {
+    function M(e, t) {
+      e: {
+        if (t === "success") {
+          e == null || e.end(!1);
+          break e;
+        }
+        if (t === "cancel") {
+          e == null || e.end(!0);
+          break e;
+        }
+        if (t === "drop") {
+          e == null || e.drop();
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            t,
+        );
+      }
+    }
+    async function w(e, t) {
       var n = o("WAWebHatchPeerInviteUrl").getHatchPeerInviteFragment(e);
       if (n == null)
         return { failureReason: null, museId: null, outcome: "invalid" };
-      var r = await B(
+      var r = await q(
           "accept",
           function (e, t) {
             return e.peerInviteAccept(n, t, { timeoutMs: v });
@@ -138,8 +243,8 @@ __d(
         i = o("WAWebHatchPeerInvite").readHatchPeerInviteAcceptedMuseId(r);
       return (
         o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
               "hatch-peer-invite: accept outcome=",
               "",
             ])),
@@ -148,8 +253,8 @@ __d(
         r.kind === "Ok" && i == null
           ? (o("WALogger")
               .WARN(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                p ||
+                  (p = babelHelpers.taggedTemplateLiteralLoose([
                     "hatch-peer-invite: accept answered without muse_id",
                   ])),
               )
@@ -160,12 +265,12 @@ __d(
               museId: null,
               outcome: a,
             })
-          : (G(o("WAWebHatchPeerInvite").readHatchPeerInvitePresentedIn(r)) &&
-              z(),
+          : (j(o("WAWebHatchPeerInvite").readHatchPeerInvitePresentedIn(r)) &&
+              K(),
             a !== "failed"
               ? { failureReason: null, museId: i, outcome: a }
               : {
-                  failureClass: N(r),
+                  failureClass: A(r),
                   failureReason: o(
                     "WAWebHatchPeerInvite",
                   ).readHatchPeerFailureReason(r),
@@ -174,25 +279,25 @@ __d(
                 })
       );
     }
-    function N(e) {
+    function A(e) {
       return e === k
         ? "cancelled"
         : o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(e);
     }
-    async function M(e, t) {
+    async function F(e, t) {
       t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       try {
         if (!t()) return null;
         var n = await o("WAWebHatchVmConnection").connectHatchVmApiWithResult(
           new AbortController().signal,
         );
-        return n.kind === "ready" ? await w(n.api, e, null, 1, t) : null;
+        return n.kind === "ready" ? await O(n.api, e, null, 1, t) : null;
       } catch (e) {
         return (
           o("WALogger")
             .ERROR(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-peer-invite: contacts read threw",
                 ])),
             )
@@ -202,14 +307,14 @@ __d(
         );
       }
     }
-    async function w(e, t, n, r, a) {
+    async function O(e, t, n, r, a) {
       if (!a()) return null;
       var i = await e.peerContacts(R, n, { timeoutMs: S });
       if (i.kind !== "Ok")
         return (
           o("WALogger").WARN(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-peer-invite: contacts read refused kind=",
                 "",
               ])),
@@ -220,9 +325,9 @@ __d(
       var l = o("WAWebHatchPeerInvite").readHatchPeerContactStatus(i.value, t);
       if (l !== "absent") return l === "verified";
       var s = o("WAWebHatchPeerInvite").readHatchPeerContactsCursor(i.value);
-      return s != null && r < L ? w(e, t, s, r + 1, a) : !1;
+      return s != null && r < L ? O(e, t, s, r + 1, a) : !1;
     }
-    function A() {
+    function B() {
       var e, t;
       return (e =
         (t = o("WAWebChatCollection").ChatCollection.getActive()) == null
@@ -231,44 +336,28 @@ __d(
         ? e
         : null;
     }
-    function F(e) {
-      return (
+    function W(e) {
+      return ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.outcome === "posted" &&
-        (e.presentedIn === "whatsapp" || e.presentedIn == null)
-      );
+        (e.presentedIn === "app" || e.presentedIn === "other")
+        ? !1
+        : ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            (e.outcome === "posted" ||
+              e.outcome === "already_paired" ||
+              e.outcome === "expired" ||
+              e.outcome === "invalid")
+          ? !0
+          : ((typeof e == "object" && e !== null) || typeof e == "function") &&
+              e.outcome === "failed"
+            ? !1
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
     }
-    function O() {
-      var e = !1;
-      o("WAWebOpenHatchChatAction")
-        .openHatchChat(function () {
-          e = !0;
-        })
-        .then(
-          function () {
-            e ||
-              o("WALogger")
-                .ERROR(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
-                      "hatch-peer-invite: the Muse chat did not open",
-                    ])),
-                )
-                .sendLogs("hatch-peer-invite-open-chat-failed");
-          },
-          function (e) {
-            o("WALogger")
-              .ERROR(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-peer-invite: opening the Muse chat failed",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("hatch-peer-invite-open-chat-failed");
-          },
-        );
-    }
-    async function B(e, t, n) {
+    async function q(e, t, n) {
       n === void 0 && (n = o("WAWebBoolFunc").returnTrue);
       try {
         if (!n()) return k;
@@ -276,7 +365,7 @@ __d(
           new AbortController().signal,
         );
         if (!n()) return k;
-        if (a.kind !== "ready") return q(e, "no_vm_" + a.failure, "NO_CHANNEL");
+        if (a.kind !== "ready") return V(e, "no_vm_" + a.failure, "NO_CHANNEL");
         var i = await o(
           "WAWebRequestHatchConnectors",
         ).readHatchWhatsAppSessionId(a.api);
@@ -284,7 +373,7 @@ __d(
         var l = await t(a.api, i);
         return (
           l.kind !== "Ok"
-            ? W(e, l)
+            ? U(e, l)
             : o("WALogger").LOG(
                 g ||
                   (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -314,7 +403,7 @@ __d(
         );
       }
     }
-    function W(e, t) {
+    function U(e, t) {
       var n = t.kind === "Rejected" ? t : { errorCode: null, statusCode: null },
         r = n.errorCode,
         a = n.statusCode;
@@ -335,7 +424,7 @@ __d(
         )
         .sendLogs("hatch-peer-invite-" + e + "-refused");
     }
-    function q(e, t, n) {
+    function V(e, t, n) {
       return (
         o("WALogger")
           .ERROR(
@@ -352,51 +441,52 @@ __d(
         { detail: t, kind: "Failure", reason: n }
       );
     }
-    function U(e, t, n) {
-      var a = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
-        i = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
-        l = null,
-        u = t.then(
+    function H(e, t, n, a) {
+      var i = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        l = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        u = null,
+        c = t.then(
           function (e) {
-            if (((l = e), !V(e)))
+            if (((u = e), !G(e)))
               throw r("err")("hatch-peer-invite: open " + e.outcome);
           },
           function (e) {
             throw (
-              (l = { outcome: "failed", presentedIn: null, reason: null }),
+              (u = { outcome: "failed", presentedIn: null, reason: null }),
               e
             );
           },
         );
-      (u.catch(r("WAWebNoop")),
+      (c.catch(r("WAWebNoop")),
         o("WDSToastImperativeHost").showWDSToast({
           action: function () {
-            var t;
-            return ((t = l) == null ? void 0 : t.outcome) === "failed"
+            var t, r;
+            return ((t = u) == null ? void 0 : t.outcome) === "failed" &&
+              ((r = a == null ? void 0 : a.isStillCurrent()) == null || r)
               ? {
                   label: s._(/*BTDS*/ ""),
                   onPress: function () {
-                    return x(e, n, a, i);
+                    return P(e, n, i, l, a);
                   },
                 }
               : null;
           },
           dedupId: E,
           message: function () {
-            return l == null ? s._(/*BTDS*/ "") : H(l);
+            return u == null ? s._(/*BTDS*/ "") : z(u);
           },
-          process: u,
+          process: c,
           type: "loading",
         }));
     }
-    function V(e) {
+    function G(e) {
       return e.outcome === "posted" || e.outcome === "already_paired";
     }
-    function H(e) {
+    function z(e) {
       return ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.outcome === "posted" &&
         (e.presentedIn === "app" || e.presentedIn === "other")
-        ? j()
+        ? Q()
         : ((typeof e == "object" && e !== null) || typeof e == "function") &&
             e.outcome === "posted"
           ? s._(/*BTDS*/ "")
@@ -427,18 +517,19 @@ __d(
                         );
                       })();
     }
-    function G(e) {
+    function j(e) {
       return e === "app" || e === "other";
     }
-    function z() {
-      o("WDSToastImperativeHost").showWDSToast({ message: j() });
+    function K() {
+      o("WDSToastImperativeHost").showWDSToast({ message: Q() });
     }
-    function j() {
+    function Q() {
       return s._(/*BTDS*/ "");
     }
-    ((l.openHatchPeerInviteInMuse = T),
-      (l.acceptHatchPeerInviteWithMuseId = P),
-      (l.readHatchPeerContactVerified = M));
+    ((l.openHatchPeerInviteInMuse = D),
+      (l.openHatchPeerInviteFromCard = x),
+      (l.acceptHatchPeerInviteWithMuseId = w),
+      (l.readHatchPeerContactVerified = F));
   },
   226,
 );

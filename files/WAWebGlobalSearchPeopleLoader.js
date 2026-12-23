@@ -13,13 +13,33 @@ __d(
         var n = t.prototype;
         return (
           (n.prepare = function (t) {
-            (this.$2 !== t && (this.$3 = void 0),
+            (this.$2 !== t &&
+              ((this.$3 = void 0), (this.$6 = void 0), (this.$5 = null)),
               (this.$2 = t),
               t.trim() === ""
                 ? (this.$1 = null)
                 : this.$1 != null
                   ? this.$1.session.prepare(t)
-                  : this.$4 || this.$5());
+                  : this.$4 || this.$7());
+          }),
+          (n.orderChats = function (t, n) {
+            if (n !== this.$2) return t;
+            if (this.$6 === void 0) {
+              var e, r, o;
+              ((this.$6 =
+                (e = (r = this.$1) == null ? void 0 : r.session.chatRanks(n)) !=
+                null
+                  ? e
+                  : null),
+                (o = this.$6) != null && o.size && (this.$5 = {}));
+            }
+            var a = this.$6;
+            return this.$1 == null || a == null || a.size === 0
+              ? t
+              : this.$1.runtime.orderChats(t, n, a);
+          }),
+          (n.chatOrder = function (t) {
+            return t === this.$2 ? this.$5 : null;
           }),
           (n.snapshot = function (t) {
             if (this.$2 !== t) return null;
@@ -33,7 +53,7 @@ __d(
             }
             return this.$3;
           }),
-          (n.$5 = async function () {
+          (n.$7 = async function () {
             this.$4 = !0;
             try {
               var t,

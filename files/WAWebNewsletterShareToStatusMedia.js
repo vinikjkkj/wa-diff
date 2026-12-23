@@ -270,6 +270,7 @@ __d(
         i.type === o("WAWebMsgType").MSG_TYPE.PTV) &&
         (await o("WAWebDownloadVideoThumbnail").downloadVideoThumbnail({
           msg: i,
+          isAutomatic: !1,
         }));
       var l =
         (t = (n = e.mediaData) == null ? void 0 : n.fullPreviewData) != null

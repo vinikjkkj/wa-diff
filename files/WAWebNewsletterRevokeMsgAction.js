@@ -13,6 +13,7 @@ __d(
     "WAWebMsgType",
     "WAWebNewsletterDBRevokedQuotes",
     "WAWebNewsletterSendMessageJob",
+    "WAWebNewsletterStarCountReporter",
     "WAWebNewsletterValidationUtils",
     "WAWebSendMsgResultAction",
     "WAWebUpdateNewsletterMsgUIAction",
@@ -96,26 +97,36 @@ __d(
               isWamoSub: t.isWamoSub,
             },
           );
-        return m.success
-          ? await g({ chat: e, msgToBeRevoked: t, revokeMsg: i, me: a })
-          : m.ack.error === "404"
-            ? h({ chat: e, msgToBeRevoked: t, clearMedia: n })
-            : (o("WALogger")
-                .ERROR(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
-                      "[newsletter] Failed to send message, ",
-                      " from server",
-                    ])),
-                  m.ack.error,
-                )
-                .tags("newsletter")
-                .sendLogs("newsletter-send-revoke-message-fail-server"),
-              i.updateAck(o("WAAckLevel").ACK.FAILED, !0),
-              {
-                messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
-                  .ERROR_NETWORK,
-              });
+        if (m.success) {
+          var p = t.star === !0,
+            _ = await g({ chat: e, msgToBeRevoked: t, revokeMsg: i, me: a });
+          return (
+            p &&
+              o(
+                "WAWebNewsletterStarCountReporter",
+              ).reportNewsletterStarCountChange([t], !1),
+            _
+          );
+        } else if (m.ack.error === "404")
+          return h({ chat: e, msgToBeRevoked: t, clearMedia: n });
+        return (
+          o("WALogger")
+            .ERROR(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "[newsletter] Failed to send message, ",
+                  " from server",
+                ])),
+              m.ack.error,
+            )
+            .tags("newsletter")
+            .sendLogs("newsletter-send-revoke-message-fail-server"),
+          i.updateAck(o("WAAckLevel").ACK.FAILED, !0),
+          {
+            messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+              .ERROR_NETWORK,
+          }
+        );
       } catch (e) {
         return (
           o("WALogger")

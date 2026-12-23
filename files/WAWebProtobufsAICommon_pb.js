@@ -15,6 +15,7 @@ __d(
         P2P_PILLS: 3,
         WA_WAFFLE: 4,
         WA_FEATURE_PKI: 5,
+        WA_CAPI_CARD: 6,
       }),
       _ = u({ UNKNOWN_TYPE: 0, C50: 1, SURVEY_PLATFORM: 2 }),
       f = u({

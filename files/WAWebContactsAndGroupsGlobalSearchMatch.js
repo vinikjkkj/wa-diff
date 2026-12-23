@@ -8,86 +8,104 @@ __d(
     "WAWebContactSearchGatingUtils",
     "WAWebFrontendChatGetters",
     "WAWebL10NAccentFold",
+    "WAWebNoop",
     "WAWebPhoneNumberSearch",
-    "WAWebSlicedMatcher",
+    "WAWebPonyfillsIdleCallback",
     "WAWebUnnamedGroupSearch",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
-      var t = o("WAWebL10NAccentFold").accentFold(e.trim());
-      if (t === "") return !1;
-      var n = o("WAWebPhoneNumberSearch").numberSearch(t),
-        r = o("WAWebChatCollection")
-          .ChatCollection.getModelsArray()
-          .filter(o("WAWebFrontendChatGetters").getShouldAppearInList),
-        a = o("WAWebContactCollection")
-          .ContactCollection.getModelsArray()
-          .filter(function (e) {
-            return o("WAWebContactCollectionUtils").passesContactFilter(e, {
-              showMe: !0,
-            });
-          }),
-        i =
-          r.some(function (e) {
-            return (
-              e.contact.searchMatchExact(t, n) != null ||
-              o("WAWebUnnamedGroupSearch").searchMatchUnnamedGroupExact(e, t) !=
-                null
-            );
-          }) ||
-          a.some(function (e) {
-            return e.searchMatchPrefix(t, n) != null;
-          });
-      return (
-        i ||
-        s(
-          u(
-            [].concat(
-              r.map(function (e) {
-                return e.contact;
-              }),
-              a,
-            ),
-          ),
-          t,
-        )
-      );
+    function e(e, t) {
+      var n = o("WAWebL10NAccentFold").accentFold(e.trim());
+      return n === ""
+        ? (t(!1), r("WAWebNoop"))
+        : s(function (e) {
+            return u(n, e);
+          }, t);
     }
     function s(e, t) {
+      var n = 0,
+        r = o("WATimeUtils").monotonicTime(),
+        a = e({
+          elapsedMs: function () {
+            return n + o("WATimeUtils").monotonicTimeSince(r);
+          },
+        }),
+        i = null,
+        l = function (s) {
+          r = o("WATimeUtils").monotonicTime();
+          for (var e = a.next(); e.done !== !0 && s.timeRemaining() > 0; )
+            e = a.next();
+          ((n += o("WATimeUtils").monotonicTimeSince(r)),
+            e.done === !0
+              ? ((i = null), t(e.value))
+              : (i = o("WAWebPonyfillsIdleCallback").requestIdleCallback(l)));
+        };
+      return (
+        (i = o("WAWebPonyfillsIdleCallback").requestIdleCallback(l)),
+        function () {
+          i != null &&
+            (o("WAWebPonyfillsIdleCallback").cancelIdleCallback(i), (i = null));
+        }
+      );
+    }
+    function* u(e, t) {
+      var n = o("WAWebPhoneNumberSearch").numberSearch(e),
+        r = new Map();
+      for (var a of o("WAWebChatCollection")
+        .ChatCollection.getModelsArray()
+        .slice()) {
+        if (o("WAWebFrontendChatGetters").getShouldAppearInList(a)) {
+          if (
+            a.contact.searchMatchExact(e, n) != null ||
+            o("WAWebUnnamedGroupSearch").searchMatchUnnamedGroupExact(a, e) !=
+              null
+          )
+            return !0;
+          d(r, a.contact);
+        }
+        yield;
+      }
+      for (var i of o("WAWebContactCollection")
+        .ContactCollection.getModelsArray()
+        .slice()) {
+        if (
+          o("WAWebContactCollectionUtils").passesContactFilter(i, {
+            showMe: !0,
+          })
+        ) {
+          if (i.searchMatchPrefix(e, n) != null) return !0;
+          d(r, i);
+        }
+        yield;
+      }
+      return yield* c(Array.from(r.values()), e, t);
+    }
+    function* c(e, t, n) {
       if (
         !o("WAWebContactSearchGatingUtils").canTermsMeetFuzzySearchThreshold(
           t.split(/\s+/).filter(Boolean),
         )
       )
         return !1;
-      var n = new (o("WATimeUtils").MonotonicTimer)(),
-        r =
+      var r =
           o("WAWebContactSearchGatingUtils").getFuzzySearchTimeoutThreshold() *
           1e3,
-        a = !1,
-        i = o("WAWebSlicedMatcher").drainMatcherSync({
-          candidates: e,
-          isTimedOut: function () {
-            return ((a = n.elapsed() > r), a);
-          },
-          limit: 1,
-          matchOne: function (n) {
-            return n.searchMatchFuzzy(t) != null ? n : null;
-          },
-        });
-      return i.length > 0 ? !0 : a || n.elapsed() > r ? null : !1;
+        a = n.elapsedMs(),
+        i = function () {
+          return n.elapsedMs() - a > r;
+        };
+      for (var l of e) {
+        if (i()) return null;
+        if (l.searchMatchFuzzy(t) != null) return !0;
+        yield;
+      }
+      return i() ? null : !1;
     }
-    function u(e) {
-      var t = new Map();
-      return (
-        e.forEach(function (e) {
-          var n = e.id.toString();
-          t.has(n) || t.set(n, e);
-        }),
-        Array.from(t.values())
-      );
+    function d(e, t) {
+      var n = t.id.toString();
+      e.has(n) || e.set(n, t);
     }
-    l.hasGlobalSearchMatch = e;
+    l.findGlobalSearchMatch = e;
   },
   98,
 );

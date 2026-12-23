@@ -125,7 +125,7 @@ __d(
         "fds-animation-move-out": "cubic-bezier(0.17, 0.17, 0, 1)",
         "fds-duration-extra-short-in": "200ms",
         "fds-duration-extra-short-out": "150ms",
-        "cds-close-handle": "#D1D3D5",
+        "cds-close-handle": ["#818487", "#D1D3D5"],
         "cds-overlay-on-surface": "rgba(0, 0, 0, 0.6)",
         "cds-surface-background": ["#FFFFFF", "#1F1F20"],
         "dialog-bg": ["#FFFFFF", "#242526"],

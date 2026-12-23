@@ -1,6 +1,6 @@
 __d(
   "WAMOStatusMediaValidationUtils",
-  ["AdsPlacementAssetUtils", "AdsVideoSpecs", "WAMOStatusAdsManagerUtils"],
+  ["AdsPlacementAssetUtils", "AdsVideoSpecs", "WAMOStatusExpansionGatingUtils"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -36,7 +36,7 @@ __d(
       )
         return !1;
       var n = o(
-        "WAMOStatusAdsManagerUtils",
+        "WAMOStatusExpansionGatingUtils",
       ).isAdAccountEligibleForLPVExpansion()
         ? 3600
         : r("AdsVideoSpecs").WHATSAPP_STATUS.maxWarningLength;

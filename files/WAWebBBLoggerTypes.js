@@ -62,6 +62,7 @@ __d(
         BUSINESS_INFO_FETCH: "business_info_fetch",
         CAMPAIGN_BUDGET_INFO_BUTTON: "campaign_budget_info_button",
         CAMPAIGN_BUDGET_INPUT: "campaign_budget_input",
+        CAMPAIGN_DELIVERY_ACTION: "campaign_delivery_action",
         CAMPAIGN_ISSUE: "campaign_issue",
         CAMPAIGN_ISSUE_ACTION: "campaign_issue_action",
         CAMPAIGN_ISSUES_CHIP: "campaign_issues_chip",

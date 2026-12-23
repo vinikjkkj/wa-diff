@@ -1,6 +1,7 @@
 __d(
   "WAWebAeaGossipMonitor",
   [
+    "JSResourceForInteraction",
     "WALogger",
     "WAWebAeaAccountCategory",
     "WAWebAeaAccountState",
@@ -20,7 +21,6 @@ __d(
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
-    "WAWebSyncContactJob",
     "WAWebUserUtils",
     "WAWebWamEnumPrekeysFetchContext",
     "WAWebWidFactory",
@@ -383,26 +383,17 @@ __d(
         a = K(e, t);
       z.has(a) ||
         (z.add(a),
-        o("WAWebEventsWaitForOfflineDeliveryEnd")
-          .waitForOfflineDeliveryEnd()
-          .then(function () {
-            return o("WAWebSyncContactJob").syncContactListJob(
-              [e],
-              !0,
-              "query",
-            );
-          })
-          .catch(function (e) {
-            o("WALogger")
-              .WARN(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
-                    "[aea] contact sync after gossip without identity failed",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("aea-gossip-no-identity-sync-fail");
-          }));
+        ae(e).catch(function (e) {
+          o("WALogger")
+            .WARN(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] contact sync after gossip without identity failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("aea-gossip-no-identity-sync-fail");
+        }));
       var i = !1;
       try {
         i = await o("WAWebAeaThreadStateStore").hasAeaThreadStateChat(e);
@@ -435,43 +426,54 @@ __d(
           shouldRestartCooldown: !1,
         }));
     }
-    async function X(e, t, n, r, a, i, l, s) {
-      var u = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(s);
+    async function X(e, t, n, a, i, l, s, u) {
+      var c = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(u);
       try {
-        var c = Y(e)
-          ? await J(e, n, r, a, l)
+        var d = Y(e)
+          ? await J(e, n, a, i, s)
           : await ee(
               e,
               n,
-              r,
               a,
+              i,
               o("WAWebAeaRollout").isAeaFieldOnlyReceiveSaveEnabled()
                 ? "gossip_kept_baseline"
                 : "gossip_field_only_off",
             );
-        if (!c) return;
+        if (!d) return;
         o("WAWebAeaOfflineResumeTiming").countAeaOfflineStateWrite(
-          u,
-          r.accountState,
+          c,
+          a.accountState,
         );
       } finally {
-        o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", u);
+        o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", c);
       }
-      (r.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
-        (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(a),
+      (a.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
+        (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(i),
         await o("WAWebAeaIdentityChangeNotice").showAeaIdentityChangeNotice(
           e,
           t,
-          i,
+          l,
         )),
-        o("WAWebAeaThreadStateStore").updateAeaThreadStateInBackground(e, a, {
+        o("WAWebAeaThreadStateStore").updateAeaThreadStateInBackground(e, i, {
           shouldRestartCooldown: o(
             "WAWebAeaAccountState",
-          ).isAeaNonE2eeAccountState(a),
+          ).isAeaNonE2eeAccountState(i),
           isReceiveEnabled: !0,
         }),
         te(e),
-        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a) && ae(e));
+        o("WAWebAeaAccountState").isAeaNonE2eeAccountState(i) &&
+          ae(e).catch(function (e) {
+            o("WALogger")
+              .WARN(
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
+                    "[aea] contact sync after gossip failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("aea-gossip-contact-sync-fail");
+          }));
     }
     function Y(e) {
       return (
@@ -510,8 +512,8 @@ __d(
         o("WAWebAeaSignalSaveOds").incrAeaFieldOnlySaveOds("gossip", c),
         c === "persisted" || c === "cached"
           ? (o("WALogger").LOG(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] gossip account=",
                   " action=store save=field_only result=",
                   " changed=",
@@ -524,8 +526,8 @@ __d(
             u)
           : i && c !== "stale"
             ? (o("WALogger").LOG(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] gossip account=",
                     " action=store save=full reason=",
                     "",
@@ -535,8 +537,8 @@ __d(
               ),
               ee(e, t, n, r, Z(c, a)))
             : (o("WALogger").LOG(
-                C ||
-                  (C = babelHelpers.taggedTemplateLiteralLoose([
+                b ||
+                  (b = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] gossip account=",
                     " action=refresh reason=",
                     "",
@@ -565,8 +567,8 @@ __d(
       return i.applied
         ? (i.changed && (await ie(a)), i.changed)
         : (o("WALogger").LOG(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
+            v ||
+              (v = babelHelpers.taggedTemplateLiteralLoose([
                 "[aea] gossip account=",
                 " action=refresh reason=stale_snapshot",
               ])),
@@ -581,8 +583,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] failed to compare gossiped state with ADV state",
                 ])),
             )
@@ -600,8 +602,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              S ||
-                (S = babelHelpers.taggedTemplateLiteralLoose([
+              R ||
+                (R = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] refresh after gossip failed unexpectedly",
                 ])),
             )
@@ -621,8 +623,8 @@ __d(
           if (r !== t)
             return (
               o("WALogger").LOG(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                L ||
+                  (L = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] WASS gossip account=",
                     " action=ignore reason=rotation_resolved",
                   ])),
@@ -645,8 +647,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] refresh after key rotation failed unexpectedly",
                 ])),
             )
@@ -654,23 +656,15 @@ __d(
             .sendLogs("aea-gossip-refresh-fail");
         });
     }
-    function ae(e) {
-      o("WAWebEventsWaitForOfflineDeliveryEnd")
-        .waitForOfflineDeliveryEnd()
-        .then(function () {
-          return o("WAWebSyncContactJob").syncContactListJob([e], !0, "query");
-        })
-        .catch(function (e) {
-          o("WALogger")
-            .WARN(
-              E ||
-                (E = babelHelpers.taggedTemplateLiteralLoose([
-                  "[aea] contact sync after gossip failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("aea-gossip-contact-sync-fail");
-        });
+    async function ae(e) {
+      await o(
+        "WAWebEventsWaitForOfflineDeliveryEnd",
+      ).waitForOfflineDeliveryEnd();
+      var t = await r("JSResourceForInteraction")("WAWebSyncContactJob")
+          .__setRef("WAWebAeaGossipMonitor")
+          .load(),
+        n = t.syncContactListJob;
+      await n([e], !0, "query");
     }
     async function ie(e) {
       try {

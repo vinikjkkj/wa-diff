@@ -123,7 +123,6 @@ __d(
       (i.HATCH_PATHFINDER_KEPT_CONNECTOR_IDS = u),
       (i.HATCH_ACCOUNTS_CENTER_HOME_URL = c),
       (i.getHatchFirstPartyConnector = m),
-      (i.getHatchFirstPartyConnectorIds = p),
       (i.isHatchFirstPartyConnector = _),
       (i.getHatchFoaAppConfig = f),
       (i.getHatchAccountsCenterUrl = g));

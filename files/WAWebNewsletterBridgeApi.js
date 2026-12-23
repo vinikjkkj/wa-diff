@@ -394,6 +394,10 @@ __d(
           "WAWebNewsletterBridgeMsgAddOnsUtils",
         ).updateMyQuestionResponsesCounts(e);
       },
+      updateNewsletterStarsCounts: function (t) {
+        var e = t.starsCounts;
+        o("WAWebNewsletterBridgeMsgAddOnsUtils").updateStarsCounts(e);
+      },
       handleNewsletterLiveUpdatePostIds: async function (t) {
         var e = t.id,
           n = t.serverIds,
@@ -410,8 +414,9 @@ __d(
           l = t.questionResponsesCounts,
           s = t.reactionIdsToRemove,
           u = t.reactions,
-          c = t.timestamp,
-          d = t.viewCounts;
+          c = t.starsCounts,
+          d = t.timestamp,
+          m = t.viewCounts;
         (await (e = o("WAWebNewsletterBridgeMsgAddOnsUtils")).updateReactions({
           ids: r,
           reactions: u,
@@ -419,20 +424,21 @@ __d(
         }),
           await e.updatePollVotes({ ids: r, pollVotes: i }),
           e.updateForwardCounts(n),
-          e.updateViewCounts(d),
+          e.updateStarsCounts(c),
+          e.updateViewCounts(m),
           e.updateQuestionResponsesCounts(l),
-          e.updateLastUpdateTs(r, c));
-        var m =
+          e.updateLastUpdateTs(r, d));
+        var p =
           a == null
             ? void 0
             : a.filter(function (e) {
                 return e.kind === o("WAWebMsgType").MsgKind.RevokedMessage;
               });
-        m != null &&
-          m.length > 0 &&
+        p != null &&
+          p.length > 0 &&
           (await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
-            m[0].id.remote,
-            m,
+            p[0].id.remote,
+            p,
             {},
             "updateNewsletterMessages",
           ));

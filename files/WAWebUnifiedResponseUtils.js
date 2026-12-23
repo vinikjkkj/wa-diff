@@ -52,7 +52,7 @@ __d(
           .concat(e.sections, (t = e.footer_sections) != null ? t : [])
           .filter(function (e) {
             var t = e.view_model;
-            return b(t);
+            return v(t);
           });
       return n.some(function (e) {
         return d(e.view_model).some(function (e) {
@@ -77,23 +77,28 @@ __d(
       return o("WAHex").toLowerCaseHex(new Uint8Array(t));
     }
     function g(e) {
+      var t = e.t,
+        n = e.unifiedResponse;
+      return h({ unifiedResponse: n, t }) && I(n);
+    }
+    function h(e) {
       var t = e.unifiedResponse;
       return t == null
         ? !1
-        : h(t) ||
+        : y(t) ||
             o("WAWebBotUnifiedResponseGating").isUnifiedResponseReceiverEnabled(
               e.t,
             );
     }
-    function h(e) {
+    function y(e) {
       return (
-        y(e) &&
+        C(e) &&
         o(
           "WAWebBotUnifiedResponseGating",
         ).isUnifiedResponseImagineReceiverEnabled()
       );
     }
-    function y(e) {
+    function C(e) {
       if (e == null) return !1;
       var t = !1;
       for (var n of e.sections) {
@@ -106,11 +111,11 @@ __d(
       }
       return t;
     }
-    function C(e) {
+    function b(e) {
       var t,
         n = e.sections.map(function (e) {
           var t = e.view_model;
-          return b(t) ? d(t).length : 0;
+          return v(t) ? d(t).length : 0;
         }),
         r = n.reduce(function (e, t) {
           return e + t;
@@ -122,13 +127,13 @@ __d(
           return e > 0;
         }) &&
         o.length === r &&
-        o.every(v) &&
+        o.every(S) &&
         ((t = e.footer_sections) != null ? t : []).length === 0 &&
-        !fe(e) &&
+        !ge(e) &&
         e.streaming_action == null
       );
     }
-    function b(e) {
+    function v(e) {
       if (e == null) return !1;
       var t = e.__typename;
       return (
@@ -138,15 +143,15 @@ __d(
         t === "GenAIVStackLayoutViewModel"
       );
     }
-    function v(e) {
+    function S(e) {
       var t,
         n = (t = e.status) == null ? void 0 : t.status;
       return n == null || String(n) === "READY";
     }
-    function S(e) {
-      return R(e) != null;
-    }
     function R(e) {
+      return L(e) != null;
+    }
+    function L(e) {
       var t;
       if (e == null) return null;
       var n = [].concat(e.sections, (t = e.footer_sections) != null ? t : []);
@@ -155,7 +160,7 @@ __d(
           if (o.__typename === "GenAIMetaSubsQuotaUpsellPrimitive") return o;
       return null;
     }
-    function L(e) {
+    function E(e) {
       var t;
       if (e == null || ((t = e.footer_sections) != null ? t : []).length > 0)
         return null;
@@ -173,14 +178,14 @@ __d(
         return null;
       })(r);
     }
-    function E(e) {
+    function k(e) {
       var t;
       return (
         e.sections.length > 0 ||
         ((t = e.footer_sections) != null ? t : []).length > 0
       );
     }
-    function k(e) {
+    function I(e) {
       var t;
       return []
         .concat(e.sections, (t = e.footer_sections) != null ? t : [])
@@ -188,25 +193,25 @@ __d(
           return e.view_model != null;
         });
     }
-    function I(e) {
+    function T(e) {
       var t = e.footer_sections,
         n = e.sections;
       return (
-        D(n) &&
-        (t == null || D(t)) &&
+        x(n) &&
+        (t == null || x(t)) &&
         [].concat(n, t != null ? t : []).every(function (e) {
-          return T(e.view_model);
+          return D(e.view_model);
         })
       );
     }
-    function T(e) {
+    function D(e) {
       return (function (t) {
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.__typename === "GenAISingleLayoutViewModel"
         ) {
           var n = t;
-          return x(n.primitive);
+          return $(n.primitive);
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
@@ -219,23 +224,23 @@ __d(
             t.__typename === "GenAIVStackLayoutViewModel")
         ) {
           var r = t;
-          return D(r.primitives);
+          return x(r.primitives);
         }
-        return D(d(e));
+        return x(d(e));
       })(e);
     }
-    function D(e) {
-      return Array.isArray(e) && e.every(x);
-    }
     function x(e) {
-      return e != null && typeof e == "object" && !Array.isArray(e);
+      return Array.isArray(e) && e.every($);
     }
     function $(e) {
+      return e != null && typeof e == "object" && !Array.isArray(e);
+    }
+    function P(e) {
       var t,
         n,
         r = e.sections;
       return (
-        L(e) != null &&
+        E(e) != null &&
         r.length === 1 &&
         d(r[0].view_model).length === 1 &&
         ((t = e.embedded_screens) != null ? t : []).length === 0 &&
@@ -243,102 +248,102 @@ __d(
         e.streaming_action == null
       );
     }
-    function P(e) {
+    function N(e) {
       var t;
-      return (t = R(e)) == null ? void 0 : t.benefit_type;
+      return (t = L(e)) == null ? void 0 : t.benefit_type;
     }
-    var N = [
+    var M = [
       "GenAIFilePrimitive",
       "GenAIImaginePrimitive",
       "GenAIImagePrimitive",
       "GenAIReelPrimitive",
     ];
-    function M(e) {
+    function w(e) {
       if (e != null) return { data: e };
     }
-    function w(e) {
+    function A(e) {
       if (e == null) return !1;
       for (var t of e.sections) {
         var n = d(t.view_model);
-        for (var r of n) if (N.includes(r.__typename)) return !0;
+        for (var r of n) if (M.includes(r.__typename)) return !0;
       }
       return !1;
     }
-    function A(e) {
+    function F(e) {
       return (
         e != null &&
-        j(e).some(function (e) {
+        K(e).some(function (e) {
           return d(e).some(function (e) {
             var t = e.__typename;
-            return N.includes(t);
+            return M.includes(t);
           });
         })
       );
     }
-    function F(e) {
+    function O(e) {
       return e == null
         ? !1
-        : z(e).some(function (e) {
-            return d(e.view_model).some(B);
+        : j(e).some(function (e) {
+            return d(e.view_model).some(W);
           });
     }
-    function O(e) {
+    function B(e) {
       var t = 0;
       for (var n of [].concat(
         e.sections,
         (r = e.footer_sections) != null ? r : [],
       )) {
         var r;
-        t += d(n.view_model).filter(B).length;
+        t += d(n.view_model).filter(W).length;
       }
       return t >= 2;
     }
-    function B(e) {
+    function W(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIMuseConnectorActionCardPrimitive"
       );
     }
-    function W(e) {
+    function q(e) {
       return e == null
         ? !1
-        : j(e).some(function (e) {
-            return d(e).some(q);
+        : K(e).some(function (e) {
+            return d(e).some(U);
           });
     }
-    function q(e) {
+    function U(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBrowserTaskPrimitive"
       );
     }
-    function U(e) {
+    function V(e) {
       return e == null
         ? !1
-        : j(e).some(function (e) {
-            return d(e).some(H);
+        : K(e).some(function (e) {
+            return d(e).some(G);
           });
     }
-    function V(e) {
+    function H(e) {
       var t,
         n = e.sections;
       if (
         n.length !== 1 ||
         ((t = e.footer_sections) != null ? t : []).length > 0 ||
-        fe(e) ||
+        ge(e) ||
         e.streaming_action != null
       )
         return !1;
       var r = d(n[0].view_model);
-      return r.length === 1 && G(r[0]);
+      return r.length === 1 && z(r[0]);
     }
-    function H(e) {
+    function G(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAISpaceCardPrimitive"
       );
     }
-    function G(e) {
+    function z(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -353,23 +358,23 @@ __d(
         return !1;
       })(e);
     }
-    function z(e) {
-      var t;
-      return [].concat(
-        Q(e),
-        ((t = e.nested_responses) != null ? t : []).flatMap(Q),
-      );
-    }
     function j(e) {
       var t;
       return [].concat(
-        z(e).map(function (e) {
-          return e.view_model;
-        }),
-        [e].concat((t = e.nested_responses) != null ? t : []).flatMap(K),
+        X(e),
+        ((t = e.nested_responses) != null ? t : []).flatMap(X),
       );
     }
     function K(e) {
+      var t;
+      return [].concat(
+        j(e).map(function (e) {
+          return e.view_model;
+        }),
+        [e].concat((t = e.nested_responses) != null ? t : []).flatMap(Q),
+      );
+    }
+    function Q(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -384,15 +389,15 @@ __d(
         return [];
       })(e.streaming_action);
     }
-    function Q(e) {
+    function X(e) {
       var t, n, r;
       return [].concat(
         (t = e.sections) != null ? t : [],
         (n = e.footer_sections) != null ? n : [],
-        ((r = e.embedded_screens) != null ? r : []).flatMap(X),
+        ((r = e.embedded_screens) != null ? r : []).flatMap(Y),
       );
     }
-    function X(e) {
+    function Y(e) {
       var t;
       return ((t = e.content) != null ? t : []).flatMap(function (e) {
         if ("view_model" in e) return [e];
@@ -410,20 +415,20 @@ __d(
         return [];
       });
     }
-    function Y(e) {
+    function J(e) {
       return e == null
         ? !1
-        : z(e).some(function (e) {
-            return d(e.view_model).some(J);
+        : j(e).some(function (e) {
+            return d(e.view_model).some(Z);
           });
     }
-    function J(e) {
+    function Z(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAISecureCredentialRequestPrimitive"
       );
     }
-    function Z(e) {
+    function ee(e) {
       var t = e == null ? void 0 : e.embedded_screens;
       if (t == null || t.length === 0) return [];
       var n = [];
@@ -441,18 +446,18 @@ __d(
         }
       return n;
     }
-    function ee(e) {
+    function te(e) {
       return e.embedded_screens == null || e.embedded_screens.length === 0
         ? e
         : babelHelpers.extends({}, e, { embedded_screens: void 0 });
     }
-    function te(e) {
-      var t = oe(re(e)),
+    function ne(e) {
+      var t = ae(oe(e)),
         n = t.flatMap(function (e) {
           var t;
           return (t = e.sources) != null ? t : [];
         });
-      return n.length === 0 || ne(e)
+      return n.length === 0 || re(e)
         ? e
         : babelHelpers.extends({}, e, {
             sections: [].concat(e.sections, [
@@ -470,7 +475,7 @@ __d(
             ]),
           });
     }
-    function ne(e) {
+    function re(e) {
       var t;
       return []
         .concat(e.sections, (t = e.footer_sections) != null ? t : [])
@@ -484,7 +489,7 @@ __d(
           });
         });
     }
-    function re(e) {
+    function oe(e) {
       var t;
       return ((t = e.embedded_screens) != null ? t : [])
         .flatMap(function (e) {
@@ -500,7 +505,7 @@ __d(
           return (t = e.sections) != null ? t : [];
         });
     }
-    function oe(e) {
+    function ae(e) {
       return e
         .flatMap(function (e) {
           return d(e.view_model);
@@ -520,21 +525,21 @@ __d(
           })(e);
         });
     }
-    function ae(e) {
+    function ie(e) {
       var t = e.footer_sections,
         n = e.sections,
         r = Array.isArray(t) ? t : [];
       return [].concat(n, r).some(function (e) {
-        return le(e) != null;
+        return se(e) != null;
       })
         ? babelHelpers.extends({}, e, {
-            footer_sections: Array.isArray(t) ? t.map(ie) : t,
-            sections: n.map(ie),
+            footer_sections: Array.isArray(t) ? t.map(le) : t,
+            sections: n.map(le),
           })
         : e;
     }
-    function ie(e) {
-      var t = le(e);
+    function le(e) {
+      var t = se(e);
       return t == null
         ? e
         : babelHelpers.extends({}, e, {
@@ -544,7 +549,7 @@ __d(
             },
           });
     }
-    function le(e) {
+    function se(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -555,12 +560,12 @@ __d(
           e.view_model.primitives.length === 1
         ) {
           var t = e.view_model.primitives[0];
-          if (se(t)) return t;
+          if (ue(t)) return t;
         }
         return null;
       })(e);
     }
-    function se(e) {
+    function ue(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -579,15 +584,15 @@ __d(
         return !1;
       })(e);
     }
-    function ue(e) {
+    function ce(e) {
       var t = e.sections,
-        n = t.map(ce),
+        n = t.map(de),
         r = new Map();
       n.forEach(function (e, t) {
         if (e != null) {
           var o = r.get(e.browser_task_id),
             a = o != null ? n[o] : null;
-          (a == null || de(e, a)) && r.set(e.browser_task_id, t);
+          (a == null || me(e, a)) && r.set(e.browser_task_id, t);
         }
       });
       var o = t.filter(function (e, t) {
@@ -598,7 +603,7 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { sections: o });
     }
-    function ce(e) {
+    function de(e) {
       var t = d(e.view_model);
       return t.length !== 1
         ? null
@@ -614,25 +619,25 @@ __d(
             return null;
           })(t[0]);
     }
-    function de(e, t) {
+    function me(e, t) {
       var n,
         r,
         o = (n = e.version) != null ? n : 0,
         a = (r = t.version) != null ? r : 0;
-      return o !== a ? o > a : me(e) >= me(t);
+      return o !== a ? o > a : pe(e) >= pe(t);
     }
-    function me(e) {
+    function pe(e) {
       var t,
         n = Number((t = e.updated_at_ms) != null ? t : 0);
       return Number.isFinite(n) ? n : 0;
     }
-    function pe(e) {
-      var t;
-      if (e == null || fe(e)) return !1;
-      var n = [].concat(e.sections, (t = e.footer_sections) != null ? t : []);
-      return n.length > 0 && n.every(ge);
-    }
     function _e(e) {
+      var t;
+      if (e == null || ge(e)) return !1;
+      var n = [].concat(e.sections, (t = e.footer_sections) != null ? t : []);
+      return n.length > 0 && n.every(he);
+    }
+    function fe(e) {
       var t = !1;
       for (var n of [].concat(
         e.sections,
@@ -640,40 +645,40 @@ __d(
       )) {
         var r,
           o = n.view_model;
-        if (ye(o)) return !1;
+        if (Ce(o)) return !1;
         for (var a of d(o))
-          if (be(a)) t = !0;
-          else if (!ve(a)) return !1;
+          if (ve(a)) t = !0;
+          else if (!Se(a)) return !1;
       }
       return t;
     }
-    function fe(e) {
+    function ge(e) {
       var t, n;
       return (
         ((t = e.nested_responses) != null ? t : []).length > 0 ||
         ((n = e.embedded_screens) != null ? n : []).length > 0
       );
     }
-    function ge(e) {
-      var t = d(e.view_model);
-      return t.length > 0 && t.every(he);
-    }
     function he(e) {
+      var t = d(e.view_model);
+      return t.length > 0 && t.every(ye);
+    }
+    function ye(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive" &&
         e.is_in_progress === !1
       );
     }
-    function ye(e) {
+    function Ce(e) {
       return e == null
         ? !1
         : ((typeof e == "object" && e !== null) || typeof e == "function") &&
             e.__typename === "GenAIRichListItemLayoutViewModel"
           ? !0
-          : Ce(e);
+          : be(e);
     }
-    function Ce(e) {
+    function be(e) {
       return (((typeof e == "object" && e !== null) ||
         typeof e == "function") &&
         e.__typename === "GenAIMultipleResponseLayoutViewModel") ||
@@ -682,13 +687,13 @@ __d(
         ? !1
         : !("primitive" in e) && !("primitives" in e);
     }
-    function be(e) {
+    function ve(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive"
       );
     }
-    function ve(e) {
+    function Se(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -717,39 +722,40 @@ __d(
       (l.isAnimateImagineType = p),
       (l.hasGeneratingImagineVideo = _),
       (l.computeRichResponseMediaId = f),
-      (l.isUnifiedResponseVisible = g),
-      (l.isImagineResponse = y),
-      (l.isImagineOnlyResponse = C),
-      (l.isReadyImagine = v),
-      (l.isQuotaUpsellResponse = S),
-      (l.trailingBrowserTaskId = L),
-      (l.hasUnifiedResponseContent = E),
-      (l.hasEveryUnifiedViewModel = k),
-      (l.hasWalkableUnifiedSections = I),
-      (l.isSoleBrowserTaskCardResponse = $),
-      (l.getQuotaUpsellBenefitType = P),
-      (l.MEDIA_PRIMITIVE_TYPENAMES = N),
-      (l.buildUnifiedResponseFromRawData = M),
-      (l.unifiedResponseHasMediaContent = w),
-      (l.unifiedResponseHasAnyMedia = A),
-      (l.unifiedResponseHasConnectorActionCard = F),
-      (l.hasMultipleConnectorActionCards = O),
-      (l.unifiedResponseHasBrowserTaskCard = W),
-      (l.unifiedResponseHasSpaceCard = U),
-      (l.isSoleSpaceCardResponse = V),
-      (l.getAllSections = z),
-      (l.getForwardedViewModels = j),
-      (l.unifiedResponseHasSecureCredentialRequest = Y),
-      (l.isSecureCredentialRequest = J),
-      (l.getMetaAiEmbeddedSources = Z),
-      (l.stripEmbeddedScreens = ee),
-      (l.withEmbeddedSourcesSection = te),
-      (l.withLoneLandscapeImagesInSingleLayout = ae),
-      (l.highestVersionBrowserTasks = ue),
-      (l.isSettledProgressStatusOnly = pe),
-      (l.isProgressStatusOnly = _e),
-      (l.hasNestedOrEmbeddedContent = fe),
-      (l.isUnreadableLayout = Ce));
+      (l.canDisplayUnifiedResponse = g),
+      (l.isUnifiedResponseVisible = h),
+      (l.isImagineResponse = C),
+      (l.isImagineOnlyResponse = b),
+      (l.isReadyImagine = S),
+      (l.isQuotaUpsellResponse = R),
+      (l.trailingBrowserTaskId = E),
+      (l.hasUnifiedResponseContent = k),
+      (l.hasEveryUnifiedViewModel = I),
+      (l.hasWalkableUnifiedSections = T),
+      (l.isSoleBrowserTaskCardResponse = P),
+      (l.getQuotaUpsellBenefitType = N),
+      (l.MEDIA_PRIMITIVE_TYPENAMES = M),
+      (l.buildUnifiedResponseFromRawData = w),
+      (l.unifiedResponseHasMediaContent = A),
+      (l.unifiedResponseHasAnyMedia = F),
+      (l.unifiedResponseHasConnectorActionCard = O),
+      (l.hasMultipleConnectorActionCards = B),
+      (l.unifiedResponseHasBrowserTaskCard = q),
+      (l.unifiedResponseHasSpaceCard = V),
+      (l.isSoleSpaceCardResponse = H),
+      (l.getAllSections = j),
+      (l.getForwardedViewModels = K),
+      (l.unifiedResponseHasSecureCredentialRequest = J),
+      (l.isSecureCredentialRequest = Z),
+      (l.getMetaAiEmbeddedSources = ee),
+      (l.stripEmbeddedScreens = te),
+      (l.withEmbeddedSourcesSection = ne),
+      (l.withLoneLandscapeImagesInSingleLayout = ie),
+      (l.highestVersionBrowserTasks = ce),
+      (l.isSettledProgressStatusOnly = _e),
+      (l.isProgressStatusOnly = fe),
+      (l.hasNestedOrEmbeddedContent = ge),
+      (l.isUnreadableLayout = be));
   },
   98,
 );

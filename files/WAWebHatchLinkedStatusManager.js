@@ -138,7 +138,10 @@ __d(
               var r;
               (r = this.$16) == null || r.resolve();
             }
-            return this.$23();
+            return this.$23((t == null ? void 0 : t.followRetries) === !0);
+          }),
+          (n.canAwaitConfirmedLinkedStatusState = function () {
+            return this.$10 != null && !P();
           }),
           (n.markUnlinked = function () {
             (this.$24(),
@@ -196,12 +199,7 @@ __d(
                 !1
               );
             var s = r("justknobx")._("7616");
-            if (
-              s &&
-              (n == null ? void 0 : n.skipCanonicalWait) !== !0 &&
-              !o("WAWebCanonicalUtils").isCanonicalPresent() &&
-              o("WAWebCanonicalGating").isCanonicalEnabled()
-            )
+            if (s && (n == null ? void 0 : n.skipCanonicalWait) !== !0 && P())
               return (this.$26(), !0);
             this.$27();
             var u = this.$12,
@@ -317,16 +315,16 @@ __d(
               await Promise.race([o("WAPromiseDelays").delayMs(t), e.promise]),
               this.$16 === e && (this.$16 = null));
           }),
-          (n.$23 = async function () {
+          (n.$23 = async function (t) {
             var e = this.$13,
-              t = this.$15;
-            if (e == null || t == null || this.$3 != null) return this.$3;
-            var n = await Promise.race([
+              n = this.$15;
+            if (e == null || n == null || this.$3 != null) return this.$3;
+            var r = await Promise.race([
               e.then(o("WAWebBoolFunc").returnFalse),
               this.$17.promise.then(o("WAWebBoolFunc").returnFalse),
-              t.then(o("WAWebBoolFunc").returnTrue),
+              n.then(o("WAWebBoolFunc").returnTrue),
             ]);
-            return n && this.$13 === e ? this.$3 : this.$23();
+            return r && !t && this.$13 === e ? this.$3 : this.$23(t);
           }),
           (n.$29 = function (t) {
             var e = t != null && S(t) ? "linked" : "unlinked";
@@ -564,9 +562,15 @@ __d(
         r = e.state;
       return n === t && (r === "linked" || r === "unlinked") ? r : null;
     }
-    var $ = new b(),
-      P = $;
-    l.default = P;
+    var $ = new b();
+    function P() {
+      return (
+        !o("WAWebCanonicalUtils").isCanonicalPresent() &&
+        o("WAWebCanonicalGating").isCanonicalEnabled()
+      );
+    }
+    var N = $;
+    l.default = N;
   },
   98,
 );

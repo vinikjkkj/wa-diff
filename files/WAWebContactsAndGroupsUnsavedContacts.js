@@ -23,20 +23,23 @@ __d(
       _ = null,
       f = m,
       g = new Set(),
-      h = null;
-    function y(e) {
+      h = null,
+      y = !1,
+      C = !1,
+      b = !1;
+    function v(e) {
       return (
         p.add(e),
-        v(),
+        L(),
         function () {
-          (p.delete(e), S());
+          (p.delete(e), E());
         }
       );
     }
-    function C() {
-      return (v(), f);
+    function S() {
+      return (L(), x(), f);
     }
-    function b(e, t) {
+    function R(e, t) {
       return (
         (h == null || h.saved !== e || h.unsaved !== t) &&
           (h = {
@@ -47,29 +50,31 @@ __d(
         h.all
       );
     }
-    function v() {
+    function L() {
       _ == null &&
-        ((_ = R()), L(), (e || (e = n("Promise"))).resolve().then(S));
+        ((_ = k()), I(), (e || (e = n("Promise"))).resolve().then(E));
     }
-    function S() {
+    function E() {
       p.size > 0 ||
         _ == null ||
         (_.forEach(function (e) {
           return e.disengage();
         }),
-        (_ = null));
+        (_ = null),
+        (y = !1),
+        (C = !1));
     }
-    function R() {
+    function k() {
       var e,
         t = [
           new (e = o("WAWebUIListener")).Listener(
             o("WAWebChatCollection").ChatCollection,
             s,
-            E,
+            T,
           ),
-          new e.Listener(o("WAWebChatCollection").ChatCollection, u, k),
-          new e.Listener(o("WAWebContactCollection").ContactCollection, c, E),
-          new e.Listener(o("WAWebContactCollection").ContactCollection, d, I),
+          new e.Listener(o("WAWebChatCollection").ChatCollection, u, $),
+          new e.Listener(o("WAWebContactCollection").ContactCollection, c, T),
+          new e.Listener(o("WAWebContactCollection").ContactCollection, d, P),
         ];
       return (
         t.forEach(function (e) {
@@ -78,25 +83,35 @@ __d(
         t
       );
     }
-    function L() {
+    function I() {
       var e = o("WAWebContactsAndGroupsContacts").getUnsavedContacts();
       return r("shallowArrayEqual")(f, e)
         ? !1
         : ((f = e), (g = new Set(e)), !0);
     }
-    function E() {
-      L() &&
-        p.forEach(function (e) {
-          return e();
-        });
+    function T() {
+      ((y = !0), b || ((b = !0), queueMicrotask(D)));
     }
-    function k() {
+    function D() {
+      ((b = !1),
+        _ != null &&
+          (x(),
+          C &&
+            ((C = !1),
+            p.forEach(function (e) {
+              return e();
+            }))));
+    }
+    function x() {
+      y && ((y = !1), (C = I() || C));
+    }
+    function $() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var r = t[0];
-      r instanceof o("WAWebChatModel").Chat && T(r);
+      r instanceof o("WAWebChatModel").Chat && N(r);
     }
-    function I() {
+    function P() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var a = t[0],
@@ -104,9 +119,9 @@ __d(
           a instanceof r("WAWebContactModel")
             ? o("WAWebContactsAndGroupsContacts").getContactChat(a)
             : null;
-      i != null && T(i);
+      i != null && N(i);
     }
-    function T(e) {
+    function N(e) {
       var t = e.accountLid,
         n =
           t == null
@@ -116,11 +131,11 @@ __d(
         g.has(n) !==
           (o("WAWebContactsAndGroupsContacts").getUnsavedChatContact(e) !=
             null) &&
-        E();
+        T();
     }
-    ((l.subscribeToUnsavedContacts = y),
-      (l.getUnsavedContactsSnapshot = C),
-      (l.getSharedAllContacts = b));
+    ((l.subscribeToUnsavedContacts = v),
+      (l.getUnsavedContactsSnapshot = S),
+      (l.getSharedAllContacts = R));
   },
   98,
 );

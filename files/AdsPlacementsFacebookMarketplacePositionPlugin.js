@@ -153,7 +153,52 @@ __d(
           ? o("AdsPlacementIneligibilityReason").createInstagramLiveReason()
           : c(e, t, n);
     }
-    var _ = {
+    function _(e, t) {
+      var n = r("AdsAccountUtils").hasCapabilityFromList(
+        e.capabilities,
+        "CAN_USE_MARKETPLACE_DESKTOP",
+      );
+      if (
+        e.spec &&
+        !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
+          e.spec,
+          r("AdsAPIDevicePlatform").MOBILE,
+        ) &&
+        o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
+          e.spec,
+          r("AdsAPIDevicePlatform").DESKTOP,
+        ) &&
+        !n
+      )
+        return o("AdsPlacementIneligibilityReason").createDevicePlatformReason(
+          r("AdsAPIDevicePlatform").DESKTOP,
+        );
+      var a = o(
+        "AdsReachFrequencyPlacementUtils",
+      ).getReachFrequencyDisabledReason(
+        "facebook/marketplace",
+        babelHelpers.extends({}, e, { objective: t }),
+      );
+      return a !== null
+        ? a
+        : o(
+              "AdsVideoBuyingStoreUtils",
+            ).checkIfPlacementPositionValidForBuyingOption(
+              babelHelpers.extends({}, e, { objective: t }),
+              "marketplace",
+            )
+          ? o(
+              "AdsVideoBuyingStoreUtils",
+            ).checkIfDevicePlatformValidForBuyingOption(
+              babelHelpers.extends({}, e, { objective: t }),
+            )
+            ? null
+            : o("AdsPlacementIneligibilityReason").createDevicePlatformReason(
+                r("AdsAPIDevicePlatform").DESKTOP,
+              )
+          : o("AdsPlacementIneligibilityReason").createOptimizationGoalReason();
+    }
+    var f = {
         type: "placements/position",
         key: "facebook/marketplace",
         name: r("AdsPlacementPositionLabelConstant").marketplace,
@@ -177,7 +222,7 @@ __d(
         getIneligibilityReason: function (t) {
           var e = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-          ).getSOOBundleParentIneligibilityReason(_, t);
+          ).getSOOBundleParentIneligibilityReason(f, t);
           if (e != null) return e;
           if (
             o("ASAPlacementControlsStoreUtils").hasAccountPlacementExclusions(
@@ -271,57 +316,13 @@ __d(
             ).createInstantGameReason();
           var u = m(t);
           if (u != null) return u;
-          var c = r("AdsAccountUtils").hasCapabilityFromList(
-            t.capabilities,
-            "CAN_USE_MARKETPLACE_DESKTOP",
-          );
-          if (
-            t.spec &&
-            !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
-              t.spec,
-              r("AdsAPIDevicePlatform").MOBILE,
-            ) &&
-            o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
-              t.spec,
-              r("AdsAPIDevicePlatform").DESKTOP,
-            ) &&
-            !c
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createDevicePlatformReason(r("AdsAPIDevicePlatform").DESKTOP);
-          var f = o(
-            "AdsReachFrequencyPlacementUtils",
-          ).getReachFrequencyDisabledReason(
-            "facebook/marketplace",
-            babelHelpers.extends({}, t, { objective: i }),
-          );
-          return f !== null
-            ? f
-            : o(
-                  "AdsVideoBuyingStoreUtils",
-                ).checkIfPlacementPositionValidForBuyingOption(
-                  babelHelpers.extends({}, t, { objective: i }),
-                  "marketplace",
-                )
-              ? o(
-                  "AdsVideoBuyingStoreUtils",
-                ).checkIfDevicePlatformValidForBuyingOption(
-                  babelHelpers.extends({}, t, { objective: i }),
-                )
-                ? t.objective === r("AdsAPIObjectives").APP_INSTALLS &&
-                  t.promotedObjectType ===
-                    r("AdsPromotedObjectTypes").CANVAS_APP
-                  ? o("AdsPlacementIneligibilityReason").createCanvasAppReason()
-                  : null
-                : o(
-                    "AdsPlacementIneligibilityReason",
-                  ).createDevicePlatformReason(
-                    r("AdsAPIDevicePlatform").DESKTOP,
-                  )
-              : o(
-                  "AdsPlacementIneligibilityReason",
-                ).createOptimizationGoalReason();
+          var c = _(t, i);
+          return c != null
+            ? c
+            : t.objective === r("AdsAPIObjectives").APP_INSTALLS &&
+                t.promotedObjectType === r("AdsPromotedObjectTypes").CANVAS_APP
+              ? o("AdsPlacementIneligibilityReason").createCanvasAppReason()
+              : null;
         },
         isActive: function (t) {
           return r("adsPlacementAPISpecReaderIsActiveFacebookPosition")(
@@ -432,8 +433,8 @@ __d(
         parentPlacements: r("immutable").OrderedSet(["facebook/feed"]),
         childPlacements: r("immutable").OrderedSet([]),
       },
-      f = _;
-    l.default = f;
+      g = f;
+    l.default = g;
   },
   226,
 );

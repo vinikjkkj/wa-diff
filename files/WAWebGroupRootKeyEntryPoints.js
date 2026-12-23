@@ -3,6 +3,7 @@ __d(
   [
     "JSResourceForInteraction",
     "WALogger",
+    "WAWebApiDeferredMessagesStorage",
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebGroupDataEpoch",
     "WAWebGroupRootKeyDeferMsg",
@@ -16,8 +17,8 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f, g, h, y, C, b, v, S, R, L, E, k, I, T;
-    function D(e, t, n) {
+    var e, s, u, c, d, m, p, _, f, g, h, y, C, b, v, S, R, L, E, k, I, T, D;
+    function x(e, t, n) {
       return !e.isGroup() || n.type !== "retry"
         ? null
         : t.then(async function (t) {
@@ -26,23 +27,23 @@ __d(
               !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
             )
               return null;
-            var r = await x();
+            var r = await $();
             return r.admitGroupRootKeyRetry(e, n);
           }, o("WAWebNullFunc").returnNull);
     }
-    var x = (T = r("WAWebLazyLoadedRetriable"))(function () {
+    var $ = (D = r("WAWebLazyLoadedRetriable"))(function () {
       return r("JSResourceForInteraction")("WAWebGroupRootKeyRetry")
         .__setRef("WAWebGroupRootKeyEntryPoints")
         .load();
     }, "GroupRootKeyRetry");
-    async function $() {
+    async function P() {
       try {
         var t = await r("JSResourceForInteraction")("WAWebABPropsCache")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
         (await t.waitForABPropConfigsReady(),
           o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() &&
-            (await (await x()).replayAfterOfflineDelivery()));
+            (await (await $()).replayAfterOfflineDelivery()));
       } catch (t) {
         o("WALogger")
           .WARN(
@@ -54,42 +55,42 @@ __d(
           .catching(r("getErrorSafe")(t));
       }
     }
-    var P = T(function () {
+    var N = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyDeferredReplay")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyDeferredReplay"),
-      N = T(function () {
+      M = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyStore")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyStore"),
-      M = T(function () {
+      w = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyDeletion")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyDeletion"),
-      w = T(function () {
+      A = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyServerState")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyServerState"),
-      A = T(function () {
+      F = D(function () {
         return r("JSResourceForInteraction")(
           "WAWebMexGroupEncryptionKeysUpdateHandler",
         )
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "MexGroupEncryptionKeysUpdateHandler"),
-      F = T(function () {
+      O = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyJoinRefresh")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyJoinRefresh");
-    function O() {
-      return B() && o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled();
-    }
     function B() {
+      return W() && o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled();
+    }
+    function W() {
       try {
         return o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable();
       } catch (e) {
@@ -106,28 +107,28 @@ __d(
         );
       }
     }
-    var W = T(function () {
+    var q = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyDistribution")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyDistribution"),
-      q = T(function () {
+      U = D(function () {
         return r("JSResourceForInteraction")("WAWebGroupRootKeyRecovery")
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "GroupRootKeyRecovery"),
-      U = !1,
-      V = 0,
-      H = 5 * 1e3,
-      G = Promise.resolve(),
-      z = T(function () {
+      V = !1,
+      H = 0,
+      G = 5 * 1e3,
+      z = Promise.resolve(),
+      j = D(function () {
         return r("JSResourceForInteraction")(
           "WAWebImportHistorySyncGroupRootKeys",
         )
           .__setRef("WAWebGroupRootKeyEntryPoints")
           .load();
       }, "ImportHistorySyncGroupRootKeys");
-    async function j() {
+    async function K() {
       try {
         var e = await r("JSResourceForInteraction")("WAWebABPropsCache")
           .__setRef("WAWebGroupRootKeyEntryPoints")
@@ -138,7 +139,7 @@ __d(
             !o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable())
         )
           return;
-        (N()
+        (M()
           .then(function (e) {
             return e.pruneExpiredGroupRootKeys(Date.now());
           })
@@ -175,20 +176,36 @@ __d(
           });
       }
     }
-    async function K(e) {
-      (Q(e),
-        o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable() &&
-          (await X(e)));
-    }
     async function Q(e) {
+      (X(e),
+        o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable() &&
+          (await Y(e)));
+    }
+    async function X(e) {
       try {
-        var t = await P();
-        await t.pruneExpiredDeferredGroupRootKeyMsgs(e);
+        var t = await o("WAWebApiDeferredMessagesStorage")
+          .hasDeferredMessages()
+          .catch(function (e) {
+            return (
+              o("WALogger")
+                .WARN(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "[group-root-key] failed to check for deferred messages",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e)),
+              !0
+            );
+          });
+        if (!t) return;
+        var n = await N();
+        await n.pruneExpiredDeferredGroupRootKeyMsgs(e);
       } catch (e) {
         o("WALogger")
           .ERROR(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
                 "[group-root-key] failed to prune stored root key messages",
               ])),
           )
@@ -196,14 +213,14 @@ __d(
           .sendLogs("group-root-key-deferred-prune-failed", { sampling: 0.01 });
       }
     }
-    async function X(e) {
-      var t = await Promise.all([N(), M()]),
+    async function Y(e) {
+      var t = await Promise.all([M(), w()]),
         n = t[0],
         r = t[1];
       (await n.pruneExpiredGroupRootKeys(e),
         await r.purgeGroupRootKeyDataOfLeftGroups());
     }
-    async function Y(e, t, n) {
+    async function J(e, t, n) {
       if (
         (t === void 0 && (t = o("WAWebGroupDataEpoch").getGroupJoinEpoch(e)),
         n === void 0 && (n = !1),
@@ -212,14 +229,14 @@ __d(
       )
         return !0;
       try {
-        var a = await M();
+        var a = await w();
         return await a.deleteGroupRootKeyDataAfterWriters(e, t, n);
       } catch (e) {
         return (
           o("WALogger")
             .ERROR(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
                   "[group-root-key] failed to delete a group's root key data",
                 ])),
             )
@@ -229,10 +246,10 @@ __d(
         );
       }
     }
-    function J(e, t) {
+    function Z(e, t) {
       !o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable() ||
         !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() ||
-        w()
+        A()
           .then(function (n) {
             return n.handleGroupInfoServerKey(e, t);
           })
@@ -240,8 +257,8 @@ __d(
             return (
               o("WALogger")
                 .ERROR(
-                  p ||
-                    (p = babelHelpers.taggedTemplateLiteralLoose([
+                  _ ||
+                    (_ = babelHelpers.taggedTemplateLiteralLoose([
                       "[group-root-key] failed to load the server key state",
                     ])),
                 )
@@ -253,40 +270,40 @@ __d(
             );
           })
           .then(function (t) {
-            t || ie([e]);
+            t || le([e]);
           });
     }
-    function Z(e) {
+    function ee(e) {
       o("WAWebRuntimeEnvironmentUtils").isServiceWorker() ||
-        w()
+        A()
           .then(function (t) {
             return t.recheckCurrentGroupRootKey(e);
           })
           .catch(function (e) {
             o("WALogger")
               .WARN(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose([
                     "[group-root-key] could not check a newly stored current key",
                   ])),
               )
               .catching(r("getErrorSafe")(e));
           });
     }
-    async function ee(e, t, n) {
-      if (!(!o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() || !B()))
+    async function te(e, t, n) {
+      if (!(!o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() || !W()))
         try {
-          var a = await N(),
+          var a = await M(),
             i = await a.recordRootKeyMembershipEvent(e, t, n);
           i &&
             t === "promotedAtMs" &&
             !o("WAWebRuntimeEnvironmentUtils").isWorker() &&
-            te(e);
+            ne(e);
         } catch (e) {
           o("WALogger")
             .ERROR(
-              f ||
-                (f = babelHelpers.taggedTemplateLiteralLoose([
+              g ||
+                (g = babelHelpers.taggedTemplateLiteralLoose([
                   "[group-root-key] failed to record membership for key recovery",
                 ])),
             )
@@ -294,48 +311,24 @@ __d(
             .sendLogs("group-root-key-recovery-membership-failed");
         }
     }
-    async function te(e) {
+    async function ne(e) {
       try {
         await o(
           "WAWebEventsWaitForOfflineDeliveryEnd",
         ).waitForOfflineDeliveryEnd({ ignoreInit: !0 });
-        var t = await q();
+        var t = await U();
         await t.maybeRequestMissingRootKey(e, "server_state");
       } catch (e) {
         o("WALogger")
           .ERROR(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "[group-root-key] failed to start recovery after offline delivery",
               ])),
           )
           .catching(r("getErrorSafe")(e))
           .sendLogs("group-root-key-promotion-recovery-failed");
       }
-    }
-    async function ne(e, t) {
-      if (
-        !(
-          !o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable() ||
-          !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
-        )
-      )
-        try {
-          var n = await F();
-          n.refreshServerGroupKeyAfterJoin(e, t);
-        } catch (e) {
-          o("WALogger")
-            .ERROR(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
-                  "[group-root-key] failed to load the join key refresh",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("group-root-key-join-refresh-load-failed", {
-              sampling: 0.01,
-            });
-        }
     }
     async function re(e, t) {
       if (
@@ -345,14 +338,38 @@ __d(
         )
       )
         try {
-          var n = await A();
+          var n = await O();
+          n.refreshServerGroupKeyAfterJoin(e, t);
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
+                  "[group-root-key] failed to load the join key refresh",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("group-root-key-join-refresh-load-failed", {
+              sampling: 0.01,
+            });
+        }
+    }
+    async function oe(e, t) {
+      if (
+        !(
+          !o("WAWebSchemaGroupRootKeyState").canUseGroupRootKeyStateTable() ||
+          !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled()
+        )
+      )
+        try {
+          var n = await F();
           await n.mexHandleGroupEncryptionKeysUpdate(e, t);
         } catch (e) {
           throw (
             o("WALogger")
               .ERROR(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "[group-root-key] failed to record a group key update",
                   ])),
               )
@@ -364,16 +381,16 @@ __d(
           );
         }
     }
-    function oe(e) {
+    function ae(e) {
       return o("WAWebGroupRootKeyDeferMsg").deferGroupRootKeyMsg(e);
     }
-    async function ae(e) {
+    async function ie(e) {
       if (e.length !== 0) {
-        var t = await P();
+        var t = await N();
         await t.replayStoredGroupRootKeyMsgs(e);
       }
     }
-    function ie(e) {
+    function le(e) {
       if (
         !(
           o("WAWebRuntimeEnvironmentUtils").isWorker() ||
@@ -382,19 +399,19 @@ __d(
         )
       ) {
         for (var t of e) {
-          var n = ce.get(t.toString());
-          n != null && (ce.delete(t.toString()), de(t, n));
+          var n = de.get(t.toString());
+          n != null && (de.delete(t.toString()), me(t, n));
         }
-        (pe(e),
-          P()
+        (_e(e),
+          N()
             .then(function (t) {
               return t.replayDeferredGroupRootKeyMsgs(e);
             })
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
-                  C ||
-                    (C = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "[group-root-key] failed to replay root key messages after a member list sync",
                     ])),
                 )
@@ -405,33 +422,14 @@ __d(
             }));
       }
     }
-    async function le(e, t, n) {
+    async function se(e, t, n) {
       if (
         (n === void 0 && (n = null),
         !!o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled())
       )
         try {
-          var a = await W();
+          var a = await q();
           await a.distributeCurrentRootKey(e, t, n);
-        } catch (e) {
-          o("WALogger")
-            .ERROR(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
-                  "[group-root-key] failed to load key distribution",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("group-root-key-distribution-load-failed", {
-              sampling: 0.01,
-            });
-        }
-    }
-    async function se(e, t, n, a) {
-      if (o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled())
-        try {
-          var i = await W();
-          await i.distributeCurrentRootKeyToChangedParticipants(e, t, n, a);
         } catch (e) {
           o("WALogger")
             .ERROR(
@@ -446,7 +444,26 @@ __d(
             });
         }
     }
-    function ue(e) {
+    async function ue(e, t, n, a) {
+      if (o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled())
+        try {
+          var i = await q();
+          await i.distributeCurrentRootKeyToChangedParticipants(e, t, n, a);
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
+                  "[group-root-key] failed to load key distribution",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("group-root-key-distribution-load-failed", {
+              sampling: 0.01,
+            });
+        }
+    }
+    function ce(e) {
       var t = e.addReason,
         n = e.groupWid,
         r = e.isOffline,
@@ -460,7 +477,7 @@ __d(
         )
       ) {
         var l = Date.now();
-        de(
+        me(
           n,
           i.map(function (e) {
             return {
@@ -476,10 +493,10 @@ __d(
         );
       }
     }
-    var ce = new Map();
-    function de(e, t, n) {
+    var de = new Map();
+    function me(e, t, n) {
       (n === void 0 && (n = !0),
-        q()
+        U()
           .then(async function (a) {
             var i,
               l = (
@@ -493,8 +510,8 @@ __d(
                         return (
                           o("WALogger")
                             .ERROR(
-                              S ||
-                                (S = babelHelpers.taggedTemplateLiteralLoose([
+                              R ||
+                                (R = babelHelpers.taggedTemplateLiteralLoose([
                                   "[group-root-key] failed to answer an invite link join",
                                 ])),
                             )
@@ -512,20 +529,20 @@ __d(
             if (l.length !== 0) {
               var s = e.toString();
               if (
-                (ce.set(s, [].concat((i = ce.get(s)) != null ? i : [], l)),
+                (de.set(s, [].concat((i = de.get(s)) != null ? i : [], l)),
                 n && (await a.isGroupMemberListKnown(e)))
               ) {
                 var u,
-                  c = (u = ce.get(s)) != null ? u : [];
-                (ce.delete(s), de(e, c, !1));
+                  c = (u = de.get(s)) != null ? u : [];
+                (de.delete(s), me(e, c, !1));
               }
             }
           })
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                L ||
+                  (L = babelHelpers.taggedTemplateLiteralLoose([
                     "[group-root-key] failed to answer an invite link join",
                   ])),
               )
@@ -533,17 +550,17 @@ __d(
               .sendLogs("group-root-key-link-join-failed", { sampling: 0.01 });
           }));
     }
-    async function me() {
+    async function pe() {
       try {
-        await _e();
-        var e = await q();
+        await fe();
+        var e = await U();
         return await e.sweepMissingRootKeys();
       } catch (e) {
         return (
           o("WALogger")
             .ERROR(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
                   "[group-root-key] root key recovery sweep failed",
                 ])),
             )
@@ -553,19 +570,19 @@ __d(
         );
       }
     }
-    function pe(e) {
-      !U ||
-        V > 0 ||
+    function _e(e) {
+      !V ||
+        H > 0 ||
         e.length === 0 ||
-        z()
+        j()
           .then(function (t) {
             return t.reconcileBootstrapKeys(e);
           })
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                E ||
-                  (E = babelHelpers.taggedTemplateLiteralLoose([
+                k ||
+                  (k = babelHelpers.taggedTemplateLiteralLoose([
                     "[group-root-key] failed to restore held bootstrap keys",
                   ])),
               )
@@ -575,16 +592,16 @@ __d(
               });
           });
     }
-    async function _e() {
-      if (!(!U && V === 0))
+    async function fe() {
+      if (!(!V && H === 0))
         try {
-          var e = await z();
+          var e = await j();
           await e.importUnstoredBootstrapKeys();
         } catch (e) {
           o("WALogger")
             .ERROR(
-              k ||
-                (k = babelHelpers.taggedTemplateLiteralLoose([
+              I ||
+                (I = babelHelpers.taggedTemplateLiteralLoose([
                   "[group-root-key] failed to import kept bootstrap keys",
                 ])),
             )
@@ -594,7 +611,7 @@ __d(
             });
         }
     }
-    async function fe(e) {
+    async function ge(e) {
       if (
         !(
           !o("WAWebGroupRootKeyGatingUtils").isGroupRootKeyEnabled() ||
@@ -603,26 +620,27 @@ __d(
           })
         )
       ) {
-        V++;
-        var t = G.then(function () {
-          return z();
-        })
+        H++;
+        var t = z
+          .then(function () {
+            return j();
+          })
           .then(async function (t) {
             var n = await t.stageHistorySyncGroupRootKeys(e);
             t.importHistorySyncGroupRootKeys(n)
               .then(function (e) {
-                U || (U = e);
+                V || (V = e);
               })
               .finally(function () {
-                V--;
+                H--;
               });
           })
           .catch(function (e) {
-            (V--,
+            (H--,
               o("WALogger")
                 .ERROR(
-                  I ||
-                    (I = babelHelpers.taggedTemplateLiteralLoose([
+                  T ||
+                    (T = babelHelpers.taggedTemplateLiteralLoose([
                       "[group-root-key] failed to stage bootstrap root keys",
                     ])),
                 )
@@ -631,44 +649,44 @@ __d(
                   sampling: 0.01,
                 }));
           });
-        ((G = t), await he(t));
+        ((z = t), await ye(t));
       }
     }
-    function ge() {
-      return he(G);
+    function he() {
+      return ye(z);
     }
-    async function he(e) {
+    async function ye(e) {
       var t;
       (await Promise.race([
         e,
         new Promise(function (e) {
-          t = self.setTimeout(e, H);
+          t = self.setTimeout(e, G);
         }),
       ]),
         self.clearTimeout(t));
     }
-    ((l.maybeAdmitGroupProtocolRetry = D),
-      (l.replayPendingGroupProtocolRetries = $),
-      (l.shouldFetchServerGroupKeys = O),
-      (l.catchUpGroupRootKeyTelemetry = j),
-      (l.pruneExpiredGroupRootKeys = K),
-      (l.deleteGroupRootKeyData = Y),
-      (l.handleGroupInfoServerKey = J),
-      (l.onStoredCurrentGroupRootKeyChanged = Z),
-      (l.noteGroupRootKeyMembershipEvent = ee),
-      (l.requestRootKeyAfterOfflineDelivery = te),
-      (l.refreshServerGroupKeyAfterJoin = ne),
-      (l.mexHandleGroupEncryptionKeysUpdate = re),
-      (l.deferGroupRootKeyMsg = oe),
-      (l.replayStoredGroupRootKeyMsgs = ae),
-      (l.replayGroupRootKeyMsgsAfterMembershipSync = ie),
-      (l.distributeCurrentRootKey = le),
-      (l.distributeCurrentRootKeyToChangedParticipants = se),
-      (l.answerInviteLinkJoins = ue),
-      (l.runRootKeyRecoverySweep = me),
-      (l.retryPendingBootstrapImports = pe),
-      (l.stageHistorySyncGroupRootKeys = fe),
-      (l.waitForBootstrapKeysStaged = ge));
+    ((l.maybeAdmitGroupProtocolRetry = x),
+      (l.replayPendingGroupProtocolRetries = P),
+      (l.shouldFetchServerGroupKeys = B),
+      (l.catchUpGroupRootKeyTelemetry = K),
+      (l.pruneExpiredGroupRootKeys = Q),
+      (l.deleteGroupRootKeyData = J),
+      (l.handleGroupInfoServerKey = Z),
+      (l.onStoredCurrentGroupRootKeyChanged = ee),
+      (l.noteGroupRootKeyMembershipEvent = te),
+      (l.requestRootKeyAfterOfflineDelivery = ne),
+      (l.refreshServerGroupKeyAfterJoin = re),
+      (l.mexHandleGroupEncryptionKeysUpdate = oe),
+      (l.deferGroupRootKeyMsg = ae),
+      (l.replayStoredGroupRootKeyMsgs = ie),
+      (l.replayGroupRootKeyMsgsAfterMembershipSync = le),
+      (l.distributeCurrentRootKey = se),
+      (l.distributeCurrentRootKeyToChangedParticipants = ue),
+      (l.answerInviteLinkJoins = ce),
+      (l.runRootKeyRecoverySweep = pe),
+      (l.retryPendingBootstrapImports = _e),
+      (l.stageHistorySyncGroupRootKeys = ge),
+      (l.waitForBootstrapKeysStaged = he));
   },
   98,
 );

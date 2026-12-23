@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebExperienceIdWamFields",
     "WAWebMediaCryptoEligibilityUtils",
+    "WAWebMediaGatingUtils",
     "WAWebMediaGetDownloadOriginForMsg",
     "WAWebMediaMmsV4Download",
     "WAWebMediaObject",
@@ -193,7 +194,9 @@ __d(
       }
       if (
         (u.consolidate(l) || u.notifyMsgsAsync(),
-        _ && u.downloadStage === o("WAWebMediaTypes").DownloadStage.NEED_POKE)
+        _ &&
+          u.downloadStage === o("WAWebMediaTypes").DownloadStage.NEED_POKE &&
+          !o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled())
       ) {
         var T;
         try {

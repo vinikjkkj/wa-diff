@@ -144,10 +144,10 @@ __d(
         withoutFooter: { paddingBottom: "xv6tirj", $$css: !0 },
       },
       m = {
-        sm: { width: "x1foszjk", $$css: !0 },
-        md: { width: "x3qjwna", $$css: !0 },
-        lg: { width: "xql66rd", $$css: !0 },
-        xl: { width: "x1vwlgnz", $$css: !0 },
+        sm: { width: "x1pueoxc", $$css: !0 },
+        md: { width: "x16nc9q9", $$css: !0 },
+        lg: { width: "x5rquhf", $$css: !0 },
+        xl: { width: "xat28ti", $$css: !0 },
       };
     function p(t, n, r, o, a, i) {
       (n === void 0 && (n = "functional"),

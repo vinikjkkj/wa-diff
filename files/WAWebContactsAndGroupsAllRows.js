@@ -318,7 +318,6 @@ __d(
     }
     ((l.getAllRows = s),
       (l.getAllRowKey = u),
-      (l.getAllRowComparator = c),
       (l.getAllContactSort = d),
       (l.getAllSortFromTable = m),
       (l.getAllChatSort = p),

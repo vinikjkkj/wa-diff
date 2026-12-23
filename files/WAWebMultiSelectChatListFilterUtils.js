@@ -6,6 +6,7 @@ __d(
     "WAWebChatGroupUtils",
     "WAWebContactCollection",
     "WAWebLimitSharingGatingUtils",
+    "WAWebMultiSelectChatListTypes",
     "WAWebPersonRowPolicy",
     "WAWebUserUtils",
     "compactMap",
@@ -124,12 +125,28 @@ __d(
         });
     }
     function b(e, t) {
+      var n = t.additionalDestinations,
+        r = t.chatFilter;
       return (
         o("WAWebChatGetters").getIsBroadcast(e) ||
         o("WAWebChatGroupUtils").isSuspendedGroup(e) ||
-        (t.includeMetaAi !== !0 && o("WAWebBotUtils").isMetaAiBot(e.id)) ||
-        (t.includeHatch !== !0 && o("WAWebBotUtils").isHatchBot(e.id)) ||
-        (t.chatFilter != null && !t.chatFilter(e))
+        (o("WAWebBotUtils").isMetaAiBot(e.id) &&
+          !(
+            n != null &&
+            n.has(
+              o("WAWebMultiSelectChatListTypes").AdditionalChatDestination
+                .MetaAi,
+            )
+          )) ||
+        (o("WAWebBotUtils").isHatchBot(e.id) &&
+          !(
+            n != null &&
+            n.has(
+              o("WAWebMultiSelectChatListTypes").AdditionalChatDestination
+                .Hatch,
+            )
+          )) ||
+        (r != null && !r(e))
       );
     }
     function v(e, t) {

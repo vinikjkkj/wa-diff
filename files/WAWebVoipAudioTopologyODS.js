@@ -294,7 +294,7 @@ __d(
           ? "same_group"
           : "different_groups";
     }
-    ((l.getTopologySinkAfterSwitch = p),
+    ((l.getSettledTopologySinkId = p),
       (l.getActiveTopologySinkId = f),
       (l.sampleAudioDeviceTopology = g),
       (l.countAudioDeviceTopology = b));

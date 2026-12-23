@@ -1,15 +1,36 @@
 __d(
   "WAWebBorderlessAlbumTransfer",
   [
+    "WAWebAck",
     "WAWebAlbumsDownloadActions",
     "WAWebAlbumsHdCopies",
     "WAWebAlbumsUploadActions",
+    "WAWebMediaTypes",
     "WAWebMsgCollection",
+    "WAWebMsgGetters",
     "WAWebNoop",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 4;
-    function s(t, n) {
+    function s(e, t) {
+      return t && e.some(u)
+        ? "pending"
+        : c(e, t)
+          ? t
+            ? "control"
+            : "pending"
+          : "done";
+    }
+    function u(e) {
+      var t;
+      return (
+        e.id.fromMe &&
+        o("WAWebMsgGetters").getAck(e) === o("WAWebAck").ACK.FAILED &&
+        ((t = e.mediaData) == null ? void 0 : t.mediaStage) ===
+          o("WAWebMediaTypes").MediaDataStage.PREPARING
+      );
+    }
+    function c(t, n) {
       var r = t.map(function (e) {
         return e.id;
       });
@@ -24,7 +45,7 @@ __d(
             ) ===
             o("WAWebAlbumsDownloadActions").AlbumDownloadState.Downloading;
     }
-    function u(e, t) {
+    function d(e, t) {
       var n = o("WAWebMsgCollection").MsgCollection.byParentMessage(e.id),
         a = r("WAWebNoop"),
         i = function () {
@@ -38,7 +59,7 @@ __d(
               o("WAWebAlbumsHdCopies").getAlbumDownloadHdCopies([e]),
             ),
           );
-          a = c(Array.from(n), t, i);
+          a = m(Array.from(n), t, i);
         };
       return (
         l(),
@@ -48,7 +69,7 @@ __d(
         }
       );
     }
-    function c(e, t, n) {
+    function m(e, t, n) {
       var r = e.map(function (e) {
         return {
           mediaData: e.mediaData,
@@ -79,7 +100,9 @@ __d(
         }
       );
     }
-    ((l.isAlbumTransferPending = s), (l.watchTransfer = u));
+    ((l.getAlbumTransfer = s),
+      (l.isAlbumTransferPending = c),
+      (l.watchTransfer = d));
   },
   98,
 );

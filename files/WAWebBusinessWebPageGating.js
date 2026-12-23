@@ -19,12 +19,14 @@ __d(
       );
     }
     function u(e) {
-      return e != null
-        ? !0
-        : o("WAWebUserPrefsUsername").getUsernameState() == null &&
-            o(
-              "WAWebUsernameWorkerCompatibleGatingUtils",
-            ).isUsernameCreationMode();
+      if (e != null) return !0;
+      var t = o("WAWebUserPrefsUsername").getUsernameState();
+      return (
+        t == null &&
+        o("WAWebUsernameWorkerCompatibleGatingUtils").getCompanionUsernameMode(
+          t,
+        ) === "editable"
+      );
     }
     ((l.isBusinessWebPageEnabled = e),
       (l.isBusinessWebPageRolloutEnabled = s),

@@ -70,10 +70,6 @@ __d(
           r("WAWebODS").incr("web.borderless_bubbles.deny.legacy_link_preview");
           break e;
         }
-        if (e === "unbubbled_sticker") {
-          r("WAWebODS").incr("web.borderless_bubbles.deny.unbubbled_sticker");
-          break e;
-        }
         if (e === "unbubbled_round_video") {
           r("WAWebODS").incr(
             "web.borderless_bubbles.deny.unbubbled_round_video",
@@ -96,8 +92,14 @@ __d(
           );
           break e;
         }
-        if (e === "bubbled_sticker") {
-          r("WAWebODS").incr("web.borderless_bubbles.deny.bubbled_sticker");
+        if (e === "unbubbled_sticker_overlay") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.unbubbled_sticker_overlay",
+          );
+          break e;
+        }
+        if (e === "unbubbled_forwarded") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.unbubbled_forwarded");
           break e;
         }
         if (e === "unsupported_content") {
@@ -130,6 +132,10 @@ __d(
         }
         if (e === "quote_sender") {
           r("WAWebODS").incr("web.borderless_bubbles.fallback.quote_sender");
+          break e;
+        }
+        if (e === "quote_mention") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.quote_mention");
           break e;
         }
         if (e === "media_no_preview") {

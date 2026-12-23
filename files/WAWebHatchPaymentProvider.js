@@ -32,7 +32,7 @@ __d(
             ? "link"
             : "other";
     }
-    ((l.hatchPaymentProvider = e), (l.hatchPaymentRail = s));
+    l.hatchPaymentRail = s;
   },
   98,
 );

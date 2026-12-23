@@ -32,44 +32,42 @@ __d(
       s,
       u,
       c,
-      d,
-      m,
-      p = r("requireDeferred")("WAWebContactDiscoveryJob").__setRef(
+      d = r("requireDeferred")("WAWebContactDiscoveryJob").__setRef(
         "WAWebQueryExistsJob",
       );
-    function _(e, t) {
+    function m(e, t) {
       return e.isLid()
-        ? y({ type: "lid", wid: e }, t)
-        : y({ type: "phone", phone: "+" + e.toString() }, t);
+        ? g({ type: "lid", wid: e }, t)
+        : g({ type: "phone", phone: "+" + e.toString() }, t);
     }
-    function f(e, t) {
-      return y({ type: "phone", phone: e }, t);
+    function p(e, t) {
+      return g({ type: "phone", phone: e }, t);
+    }
+    async function _(e, t) {
+      return e.isLid()
+        ? h(await S({ type: "lid", wid: e }, t))
+        : f("+" + e.toString(), t);
+    }
+    async function f(e, t) {
+      return o("WAWebMexContactSyncGating").isMexContactDiscoveryEnabled()
+        ? y(await C(e, t))
+        : h(await S({ type: "phone", phone: e }, t));
     }
     async function g(e, t) {
-      return e.isLid()
-        ? C(await L({ type: "lid", wid: e }, t))
-        : h("+" + e.toString(), t);
-    }
-    async function h(e, t) {
-      return o("WAWebMexContactSyncGating").isMexContactDiscoveryEnabled()
-        ? b(await v(e, t))
-        : C(await L({ type: "phone", phone: e }, t));
-    }
-    async function y(e, t) {
       if (
         e.type === "phone" &&
         o("WAWebMexContactSyncGating").isMexContactDiscoveryEnabled()
       ) {
         var n,
-          r = await v(e.phone, t);
+          r = await C(e.phone, t);
         return r == null ? null : (n = r.profile) != null ? n : r.result;
       }
-      return L(e, t);
+      return S(e, t);
     }
-    function C(e) {
+    function h(e) {
       return e == null ? null : { result: e, profile: null };
     }
-    function b(e) {
+    function y(e) {
       if (e == null) return null;
       var t = e.profile,
         n = e.result;
@@ -78,15 +76,15 @@ __d(
         profile: t == null ? void 0 : t.catch(o("WAWebNullFunc").returnNull),
       };
     }
-    async function v(e, t) {
-      var n = await p.load(),
+    async function C(e, t) {
+      var n = await d.load(),
         r = n.discoverContactForSearch,
         a = n.storeDiscoveredLidPnMapping,
-        i = T({ type: "phone", phone: e }),
+        i = k({ type: "phone", phone: e }),
         l = await r(
           {
             kind: "phone",
-            rawPn: S(e),
+            rawPn: b(e),
             cachedLid: i != null ? o("WAWebApiContact").getCurrentLid(i) : null,
           },
           t,
@@ -96,15 +94,15 @@ __d(
       var s = l.lid;
       await a(s, l.normalizedPhone);
       var u = { wid: s, biz: !1, isUsernameSearch: !1 };
-      return { result: u, profile: R(s, u, t) };
+      return { result: u, profile: v(s, u, t) };
     }
-    function S(e) {
+    function b(e) {
       var t = e.indexOf("@");
       return t === -1 ? e : e.slice(0, t);
     }
-    async function R(t, n, a) {
+    async function v(t, n, a) {
       try {
-        var i = await L({ type: "lid", wid: t }, a);
+        var i = await S({ type: "lid", wid: t }, a);
         return i == null
           ? n
           : babelHelpers.extends({}, i, {
@@ -127,7 +125,7 @@ __d(
         );
       }
     }
-    async function L(e, t) {
+    async function S(e, t) {
       var n = new (o("WAWebUsyncUser").USyncUser)(),
         r = new (o("WAWebUsync").USyncQuery)();
       (e.type === "phone"
@@ -136,9 +134,9 @@ __d(
         : n.withId(e.wid),
         o("WAWebABProps").getABPropConfigValue(
           "username_antiscraping_send_cached_un",
-        ) === !0 && (await D(n, e)),
+        ) === !0 && (await I(n, e)),
         o("WAWebContactSyncPrivacyHints").usyncPrivacyHintsEnabled() &&
-          (await x(n, e)),
+          (await T(n, e)),
         r.withUser(n),
         r.withBusinessProtocol(),
         r.withDisappearingModeProtocol(),
@@ -192,7 +190,7 @@ __d(
         _ = u.lid,
         f = u.pn,
         g = u.username,
-        h = I(m);
+        h = E(m);
       if (e.type === "phone" && (d == null ? void 0 : d.type) !== "in")
         return (
           o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(a, i),
@@ -229,14 +227,14 @@ __d(
           (await o(
             "WAWebWorkAccountContactAction",
           ).rememberWorkAccountsFromContactSync([b])),
-        await E(p, f, c),
-        y.disappearingMode != null && (await k(y.wid, y.disappearingMode)),
+        await R(p, f, c),
+        y.disappearingMode != null && (await L(y.wid, y.disappearingMode)),
         await o("WAWebHandleUsernameSync").handleUsernameSync(i),
         o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(a, i),
         y
       );
     }
-    async function E(e, t, n) {
+    async function R(e, t, n) {
       var r = n == null ? void 0 : n.pn;
       if (
         !(
@@ -261,7 +259,7 @@ __d(
         }
       }
     }
-    async function k(e, t) {
+    async function L(e, t) {
       try {
         await o(
           "WAWebUpdateDisappearingModeForContact",
@@ -283,7 +281,7 @@ __d(
           .sendLogs("query-exist-disappearing-mode-update-failed");
       }
     }
-    function I(e) {
+    function E(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -311,15 +309,15 @@ __d(
         return null;
       })(e);
     }
-    function T(e) {
+    function k(e) {
       if (e.type === "lid") return e.wid;
       var t = o("WAPhoneFindCC").extractDigits(e.phone) + "@c.us";
       return r("WAWebWid").isWid(t)
         ? o("WAWebWidFactory").createUserWidOrThrow(t)
         : null;
     }
-    async function D(e, t) {
-      var n = T(t);
+    async function I(e, t) {
+      var n = k(t);
       if (n != null) {
         var r = o("WAWebUsernameTypes").serializeMaybeUsername(
           await o("WAWebApiContactUsernameFields").getContactUsername(n),
@@ -327,180 +325,99 @@ __d(
         r != null && e.withUsername(r);
       }
     }
-    async function x(e, t) {
-      var n = T(t);
+    async function T(e, t) {
+      var n = k(t);
       if (n != null) {
         var r = await o("WAWebContactSyncPrivacyHints").getUsyncPrivacyHint(n);
         r != null && e.withTcToken(r.tcToken).withCommonGid(r.commonGid);
       }
     }
-    async function $(e, t) {
-      o("WALogger").LOG(
-        u ||
-          (u = babelHelpers.taggedTemplateLiteralLoose([
-            "[usync] querying contact: ",
-            " for username info",
-          ])),
-        e,
-      );
-      var n = new (o("WAWebUsyncUser").USyncUser)(),
-        r = new (o("WAWebUsync").USyncQuery)();
-      (n.withId(e), r.withUser(n), r.withUsernameProtocol());
-      var a = o("WAWebContactSyncLogger").contactSyncLogger.createEventContext({
-          syncType: o("WAWebContactSyncLogger").getSyncTypeString(
-            "interactive",
-            "query",
-          ),
-          requestOrigin:
-            t != null
-              ? t
-              : o("WAWebContactSyncLogger").SYNC_REQUEST_ORIGIN.UNKNOWN,
-          requestedCount: 1,
-          protocols: r.protocols,
-        }),
-        i = await o(
-          "WAWebContactSyncLogger",
-        ).contactSyncLogger.executeWithLogging(
-          a,
-          function () {
-            return r.execute();
-          },
-          o("WAWebContactSyncErrorCodes").QUERY_USERNAME_DEPRECATED,
-        ),
-        l = i.error.all || i.error.contact || i.error.username;
-      if (
-        (o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
-              "[usync] username info response",
-            ])),
-        ),
-        l)
-      )
-        throw (
-          o("WAWebContactSyncLogger").contactSyncLogger.logFailure(
-            a,
-            l.errorCode,
-            i,
-            o("WAWebContactSyncErrorCodes").QUERY_USERNAME_DEPRECATED,
-          ),
-          new (o("WAWebBackendErrors").ServerStatusCodeError)(
-            l.errorCode,
-            l.errorText,
-          )
-        );
-      var s = i.list;
-      if (s.length !== 1)
-        return (
-          o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(a, i),
-          null
-        );
-      var d = s[0];
-      if (d.id != null)
-        return (
-          o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(a, i),
-          {
-            id: d.id,
-            username: d.username,
-            shouldDelete: Object.hasOwn(d, "username") && d.username == null,
-          }
-        );
-      o("WAWebContactSyncLogger").contactSyncLogger.logSuccess(a, i);
-    }
-    async function P(e) {
+    async function D(e) {
       if (e.isLid()) {
-        var t, n, r;
-        if (
-          o("WAWebABProps").getABPropConfigValue("mex_usync_username_query")
-        ) {
-          var a = o("WAWebWidFactory").createUserWidOrThrow(e.toString()),
-            i = await o("WAWebMexUsersGetUsername").getMexUserUsername(a);
-          if (((n = a), i.error === !0))
-            return (
-              o("WALogger")
-                .WARN(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
-                      "[usync] username MEX lookup failed",
-                    ])),
-                )
-                .sendLogs("username-mex-query-failed"),
-              {
-                username: void 0,
-                usernameChanged: !1,
-                wasPreviouslyKnown: !1,
-                errored: !0,
-              }
-            );
-          i.username != null
-            ? (t = o("WAWebUsernameTypes").serializeMaybeUsername(i.username))
-            : i.noChange !== !0 && (r = !0);
-        } else {
-          var l = await $(e);
-          l != null && ((t = l.username), (n = l.id), (r = l.shouldDelete));
+        var t,
+          n,
+          r = o("WAWebWidFactory").createUserWidOrThrow(e.toString()),
+          a = await o("WAWebMexUsersGetUsername").getMexUserUsername(r);
+        if (a.error === !0)
+          return (
+            o("WALogger")
+              .WARN(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[usync] username MEX lookup failed",
+                  ])),
+              )
+              .sendLogs("username-mex-query-failed"),
+            {
+              username: void 0,
+              usernameChanged: !1,
+              wasPreviouslyKnown: !1,
+              errored: !0,
+            }
+          );
+        a.username != null
+          ? (t = o("WAWebUsernameTypes").serializeMaybeUsername(a.username))
+          : a.noChange !== !0 && (n = !0);
+        var i = !1,
+          l = !1,
+          s = !1,
+          c,
+          d = o("WAWebUsernameTypes").asMaybeUsername(t);
+        if (d != null) {
+          var m = await o("WAWebSetUsernameJob").setUsernamesJob([
+              { userId: r, username: d },
+            ]),
+            p = m.get(r.toString());
+          ((i = (p == null ? void 0 : p.usernameChanged) === !0),
+            (l = (p == null ? void 0 : p.wasPreviouslyKnown) === !0),
+            (s = (p == null ? void 0 : p.isPhoneNumberKnown) === !0),
+            (c = o("WAWebUsernameTypes").serializeMaybeUsername(
+              p == null ? void 0 : p.oldUsername,
+            )));
+        } else if (n === !0) {
+          var _ = await o("WAWebSetUsernameJob").setUsernamesJob([
+              { userId: r, deleteUsername: !0 },
+            ]),
+            f = _.get(r.toString());
+          ((i = (f == null ? void 0 : f.usernameChanged) === !0),
+            (l = (f == null ? void 0 : f.wasPreviouslyKnown) === !0),
+            (s = (f == null ? void 0 : f.isPhoneNumberKnown) === !0),
+            (c = o("WAWebUsernameTypes").serializeMaybeUsername(
+              f == null ? void 0 : f.oldUsername,
+            )));
         }
-        if (n != null) {
-          var s = !1,
-            u = !1,
-            c = !1,
-            m,
-            p = o("WAWebUsernameTypes").asMaybeUsername(t);
-          if (p != null) {
-            var _ = await o("WAWebSetUsernameJob").setUsernamesJob([
-                { userId: n, username: p },
-              ]),
-              f = _.get(n.toString());
-            ((s = (f == null ? void 0 : f.usernameChanged) === !0),
-              (u = (f == null ? void 0 : f.wasPreviouslyKnown) === !0),
-              (c = (f == null ? void 0 : f.isPhoneNumberKnown) === !0),
-              (m = o("WAWebUsernameTypes").serializeMaybeUsername(
-                f == null ? void 0 : f.oldUsername,
-              )));
-          } else if (r === !0) {
-            var g = await o("WAWebSetUsernameJob").setUsernamesJob([
-                { userId: n, deleteUsername: !0 },
-              ]),
-              h = g.get(n.toString());
-            ((s = (h == null ? void 0 : h.usernameChanged) === !0),
-              (u = (h == null ? void 0 : h.wasPreviouslyKnown) === !0),
-              (c = (h == null ? void 0 : h.isPhoneNumberKnown) === !0),
-              (m = o("WAWebUsernameTypes").serializeMaybeUsername(
-                h == null ? void 0 : h.oldUsername,
-              )));
-          }
-          return {
-            username: t,
-            usernameChanged: s,
-            wasPreviouslyKnown: u,
-            isPhoneNumberKnown: c,
-            oldUsername: m != null ? m : void 0,
-          };
-        }
+        return {
+          username: t,
+          usernameChanged: i,
+          wasPreviouslyKnown: l,
+          isPhoneNumberKnown: s,
+          oldUsername: c != null ? c : void 0,
+        };
       }
     }
-    async function N(e, t, n) {
+    async function x(e, t, n) {
       var r,
-        o = await A(e, t, n, { withProfile: !0 });
+        o = await N(e, t, n, { withProfile: !0 });
       return o == null ? null : (r = o.profile) != null ? r : o.result;
     }
-    async function M(e, t, n) {
-      return b(await A(e, t, n, { withProfile: !0 }));
+    async function $(e, t, n) {
+      return y(await N(e, t, n, { withProfile: !0 }));
     }
-    async function w(e, t, n) {
-      var r = await A(e, t, n, { withProfile: !1 });
+    async function P(e, t, n) {
+      var r = await N(e, t, n, { withProfile: !1 });
       return r == null ? void 0 : r.result;
     }
-    async function A(e, t, n, r) {
+    async function N(e, t, n, r) {
       return e.length < o("WAWebUsernameGatingUtils").usernameMinLength() ||
         e.length > o("WAWebUsernameGatingUtils").usernameMaxLength()
         ? null
         : o("WAWebMexContactSyncGating").isMexContactDiscoveryEnabled()
-          ? F(e, t, n, r)
-          : C(await W(e, t, n));
+          ? M(e, t, n, r)
+          : h(await F(e, t, n));
     }
-    async function F(e, t, n, r) {
+    async function M(e, t, n, r) {
       var a = r.withProfile,
-        i = await p.load(),
+        i = await d.load(),
         l = i.discoverContactForSearch,
         s = await l(
           { kind: "username", rawUsername: e, pin: t },
@@ -515,17 +432,17 @@ __d(
       if (s.type !== "resolved") return null;
       var u = s.displayUsername,
         c = s.lid,
-        d = {
+        m = {
           wid: c,
           biz: !1,
           bizInfo: null,
           username: u != null ? u : e,
-          wasUpdated: await O(c, u),
+          wasUpdated: await w(c, u),
           isUsernameSearch: !0,
         };
-      return { result: d, profile: a ? B(c, u, d, n) : null };
+      return { result: m, profile: a ? A(c, u, m, n) : null };
     }
-    async function O(e, t) {
+    async function w(e, t) {
       var n = o("WAWebUsernameTypes").asMaybeUsername(t);
       if (n == null) return !1;
       var r = await o("WAWebSetUsernameJob").setUsernamesJob([
@@ -537,9 +454,9 @@ __d(
         (a == null ? void 0 : a.countryCodeChanged) === !0
       );
     }
-    async function B(e, t, n, a) {
+    async function A(e, t, n, a) {
       try {
-        var i = await p.load(),
+        var i = await d.load(),
           l = i.fetchBusinessForLid,
           s = await l(
             e,
@@ -548,7 +465,7 @@ __d(
           );
         return s == null
           ? n
-          : (s.pn != null && (await O(e, t)),
+          : (s.pn != null && (await w(e, t)),
             babelHelpers.extends({}, n, {
               biz: !0,
               bizInfo: { verifiedName: s.verifiedName },
@@ -557,8 +474,8 @@ __d(
         throw (
           o("WALogger")
             .WARN(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "[contact-discovery] business follow-up failed",
                 ])),
             )
@@ -569,7 +486,7 @@ __d(
         );
       }
     }
-    async function W(e, t, n) {
+    async function F(e, t, n) {
       var r = new (o("WAWebUsyncUser").USyncUser)(),
         a = new (o("WAWebUsync").USyncQuery)();
       (a.withUser(r),
@@ -678,17 +595,17 @@ __d(
         { keyRequired: !0, username: f, isUsernameSearch: !0 }
       );
     }
-    ((l.queryWidExists = _),
-      (l.queryPhoneExists = f),
-      (l.queryWidExistsDeferred = g),
-      (l.queryPhoneExistsDeferred = h),
-      (l.queryExist = y),
-      (l.storeDisappearingMode = k),
-      (l.toDisappearingMode = I),
-      (l.queryWidUsernameExists = P),
-      (l.queryUsernameExists = N),
-      (l.queryUsernameExistsDeferred = M),
-      (l.queryUsernameExistsWithoutProfile = w));
+    ((l.queryWidExists = m),
+      (l.queryPhoneExists = p),
+      (l.queryWidExistsDeferred = _),
+      (l.queryPhoneExistsDeferred = f),
+      (l.queryExist = g),
+      (l.storeDisappearingMode = L),
+      (l.toDisappearingMode = E),
+      (l.queryWidUsernameExists = D),
+      (l.queryUsernameExists = x),
+      (l.queryUsernameExistsDeferred = $),
+      (l.queryUsernameExistsWithoutProfile = P));
   },
   98,
 );

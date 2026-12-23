@@ -125,70 +125,71 @@ __d(
       q = f("isScheduledMsg"),
       U = f("viewCount"),
       V = f("forwardsCount"),
-      H = f("viewed"),
-      G = f("originalSelfAuthor"),
-      z = f("kicState"),
-      j = f("kicTimestampMs"),
-      K = f("list"),
-      Q = f("latestEditMsgKey"),
-      X = f("ephemeralDuration"),
-      Y = f("afterReadDuration"),
-      J = f("expiredTimestamp"),
-      Z = f("ephemeralSettingUser"),
-      ee = f("t", { default: 0 }),
-      te = f("clientReceivedTsMillis"),
-      ne = f("backgroundColor"),
-      re = f("headerType"),
-      oe = f("interactiveHeader"),
-      ae = f("interactiveType"),
-      ie = f("bloksWidget"),
-      le = f("footer"),
-      se = f("mentionedJidList"),
-      ue = f("groupMentions", {
+      H = f("starsCount"),
+      G = f("viewed"),
+      z = f("originalSelfAuthor"),
+      j = f("kicState"),
+      K = f("kicTimestampMs"),
+      Q = f("list"),
+      X = f("latestEditMsgKey"),
+      Y = f("ephemeralDuration"),
+      J = f("afterReadDuration"),
+      Z = f("expiredTimestamp"),
+      ee = f("ephemeralSettingUser"),
+      te = f("t", { default: 0 }),
+      ne = f("clientReceivedTsMillis"),
+      re = f("backgroundColor"),
+      oe = f("headerType"),
+      ae = f("interactiveHeader"),
+      ie = f("interactiveType"),
+      le = f("bloksWidget"),
+      se = f("footer"),
+      ue = f("mentionedJidList"),
+      ce = f("groupMentions", {
         getDefault: function () {
           return [];
         },
       }),
-      ce = f("quotedMsg"),
-      de = f("quotedRemoteJid"),
-      me = f("quotedParticipant"),
-      pe = f("rcat"),
-      _e = f("isViewOnce", { default: !1 }),
-      fe = f("isGif", { default: !1 }),
-      ge = f("gifAttribution", {
+      de = f("quotedMsg"),
+      me = f("quotedRemoteJid"),
+      pe = f("quotedParticipant"),
+      _e = f("rcat"),
+      fe = f("isViewOnce", { default: !1 }),
+      ge = f("isGif", { default: !1 }),
+      he = f("gifAttribution", {
         default: o("WAWebProtobufsE2E.pb").Message$VideoMessage$Attribution
           .NONE,
       }),
-      he = f("ctwaContext"),
-      ye = f("threadIds"),
-      Ce = f("mimetype"),
-      be = f("filehash"),
-      ve = f("deprecatedMms3Url"),
-      Se = f("waveform"),
-      Re = f("disappearingModeInitiator"),
-      Le = f("disappearingModeTrigger"),
-      Ee = f("disappearingModeInitiatedByMe"),
-      ke = f("activeBotMsgStreamingInProgress"),
-      Ie = f("bizBotType"),
-      Te = f("botTargetSenderJid"),
-      De = f("isSupportAIMessage"),
-      xe = f("lastBotEditBodyLength"),
-      $e = f("botEditType"),
-      Pe = f("forwardedNewsletterMessageInfo"),
-      Ne = f("forwardedAiBotMessageInfo"),
-      Me = f("newsletterAdminInviteInfo"),
-      we = f("newsletterFollowerInviteInfo"),
-      Ae = f("isGroupStatus"),
-      Fe = _(
+      ye = f("ctwaContext"),
+      Ce = f("threadIds"),
+      be = f("mimetype"),
+      ve = f("filehash"),
+      Se = f("deprecatedMms3Url"),
+      Re = f("waveform"),
+      Le = f("disappearingModeInitiator"),
+      Ee = f("disappearingModeTrigger"),
+      ke = f("disappearingModeInitiatedByMe"),
+      Ie = f("activeBotMsgStreamingInProgress"),
+      Te = f("bizBotType"),
+      De = f("botTargetSenderJid"),
+      xe = f("isSupportAIMessage"),
+      $e = f("lastBotEditBodyLength"),
+      Pe = f("botEditType"),
+      Ne = f("forwardedNewsletterMessageInfo"),
+      Me = f("forwardedAiBotMessageInfo"),
+      we = f("newsletterAdminInviteInfo"),
+      Ae = f("newsletterFollowerInviteInfo"),
+      Fe = f("isGroupStatus"),
+      Oe = _(
         function (e) {
           var t = e[0];
           return t === !0;
         },
-        [Ae],
+        [Fe],
       ),
-      Oe = f("isNewsletterStatus", { default: !1 }),
-      Be = f("statusAttributions");
-    function We(e) {
+      Be = f("isNewsletterStatus", { default: !1 }),
+      We = f("statusAttributions");
+    function qe(e) {
       return (
         (e == null
           ? void 0
@@ -201,14 +202,14 @@ __d(
             })) === !0
       );
     }
-    var qe = _(
+    var Ue = _(
         function (e) {
           var t = e[0];
-          return We(t);
+          return qe(t);
         },
-        [Be],
+        [We],
       ),
-      Ue = _(
+      Ve = _(
         function (e) {
           var t = e[0];
           return (
@@ -227,9 +228,9 @@ __d(
                 })) === !0
           );
         },
-        [Be],
+        [We],
       ),
-      Ve = _(
+      He = _(
         function (e) {
           var t = e[0];
           return (
@@ -248,9 +249,9 @@ __d(
                 })) === !0
           );
         },
-        [Be],
+        [We],
       ),
-      He = _(
+      Ge = _(
         function (e) {
           var t,
             n = e[0],
@@ -278,41 +279,41 @@ __d(
               )
             : null;
         },
-        [Be],
+        [We],
       ),
-      Ge = f("bizSource");
-    function ze(e) {
+      ze = f("bizSource");
+    function je(e) {
       return e === "smb_promo";
     }
-    var je = _(
+    var Ke = _(
         function (e) {
           var t = e[0];
-          return ze(t);
+          return je(t);
         },
-        [Ge],
-      ),
-      Ke = _(
-        function (e) {
-          var t = e[0];
-          return t != null;
-        },
-        [ce],
+        [ze],
       ),
       Qe = _(
         function (e) {
           var t = e[0];
-          return o("WAWebMimeTypes").isOpus(t);
+          return t != null;
         },
-        [Ce],
+        [de],
       ),
       Xe = _(
         function (e) {
           var t = e[0];
-          return t == null ? null : o("WABase64").encodeB64UrlSafe(t, !0);
+          return o("WAWebMimeTypes").isOpus(t);
         },
-        [pe],
+        [be],
       ),
       Ye = _(
+        function (e) {
+          var t = e[0];
+          return t == null ? null : o("WABase64").encodeB64UrlSafe(t, !0);
+        },
+        [_e],
+      ),
+      Je = _(
         function (e) {
           var t = e[0];
           return t == null
@@ -321,36 +322,36 @@ __d(
                 return o("WAWebUserUtils").isMeAccount(S(e));
               });
         },
-        [se],
+        [ue],
       ),
-      Je = f("local", { default: !1 }),
-      Ze = _(
+      Ze = f("local", { default: !1 }),
+      et = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t && n ? o("WAWebUserUtils").isMeAccount(S(n)) : !1;
         },
-        [ce, me],
+        [de, pe],
       ),
-      et = f("nonJidMentions"),
-      tt = _(
+      tt = f("nonJidMentions"),
+      nt = _(
         function (e) {
           var t = e[0];
           return o("WAWebNonJidMentionUtils").hasMentionAll(t);
         },
-        [et],
+        [tt],
       ),
-      nt = _(
+      rt = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t || n || r;
         },
-        [Ye, Ze, tt],
+        [Je, et, nt],
       ),
-      rt = f("botPluginReferenceIndex"),
-      ot = _(
+      ot = f("botPluginReferenceIndex"),
+      at = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -368,7 +369,7 @@ __d(
         },
         [R, L, A, F],
       ),
-      at = _(
+      it = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -433,12 +434,12 @@ __d(
               return !1;
           }
         },
-        [R, rt, w, L, ot],
+        [R, ot, w, L, at],
       );
-    function it(e) {
-      return at(e) && !k(e).fromMe && e.read !== !0;
+    function lt(e) {
+      return it(e) && !k(e).fromMe && e.read !== !0;
     }
-    var lt = _(
+    var st = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -446,7 +447,7 @@ __d(
         },
         [D, T],
       ),
-      st = _(
+      ut = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -454,7 +455,7 @@ __d(
         },
         [D, T],
       ),
-      ut = _(
+      ct = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -462,24 +463,24 @@ __d(
         },
         [D, T],
       ),
-      ct = _(
+      dt = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t || n != null;
         },
-        [ut, Pe],
+        [ct, Ne],
       ),
-      dt = _(
+      mt = _(
         function (e) {
           var t = e[0],
             n = e[1],
             o = e[2];
           return r("WAWebWid").isStatus(t.remote) || n || o;
         },
-        [k, Fe, Oe],
+        [k, Oe, Be],
       ),
-      mt = _(
+      pt = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -487,7 +488,7 @@ __d(
         },
         [R, L],
       ),
-      pt = _(
+      _t = _(
         function (t) {
           var n = t[0],
             r = t[1],
@@ -518,9 +519,9 @@ __d(
               ? o("WAWebUserUtils").isMeAccount(r)
               : n.fromMe;
         },
-        [k, D, mt, R, L],
+        [k, D, pt, R, L],
       ),
-      _t = _(
+      ft = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -541,9 +542,9 @@ __d(
           var m = a || i || (d instanceof r("WAWebWid") && d.isBot()) ? d : c;
           return m instanceof r("WAWebWid") ? m : null;
         },
-        [k, pt, st, dt, Fe, Oe, ut, D, A],
+        [k, _t, ut, mt, Oe, Be, ct, D, A],
       ),
-      ft = _(
+      gt = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -584,9 +585,9 @@ __d(
               : null
           );
         },
-        [G, _t, R],
+        [z, ft, R],
       ),
-      gt = _(
+      ht = _(
         function (e) {
           var t = e[0];
           return (
@@ -596,7 +597,7 @@ __d(
         },
         [R],
       ),
-      ht = _(
+      yt = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -607,82 +608,82 @@ __d(
         },
         [R, L],
       ),
-      yt = _(
+      Ct = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebMsgType").MSG_TYPE.STICKER;
         },
         [R],
       ),
-      Ct = f("isAiSticker"),
-      bt = _(
+      bt = f("isAiSticker"),
+      vt = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t && n === !0;
         },
-        [yt, Ct],
+        [Ct, bt],
       ),
-      vt = f("isCarouselCard", { default: !1 }),
-      St = _(
+      St = f("isCarouselCard", { default: !1 }),
+      Rt = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebMsgType").MSG_TYPE.DOCUMENT;
         },
         [R],
       ),
-      Rt = _(
+      Lt = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return !t && !n && !r;
         },
-        [_e, yt, St],
-      ),
-      Lt = _(
-        function (e) {
-          var t = e[0];
-          return t === o("WAWebEphemeralConstants").KeepInChatState.KEPT;
-        },
-        [z],
+        [fe, Ct, Rt],
       ),
       Et = _(
         function (e) {
           var t = e[0];
-          return t === o("WAWebEphemeralConstants").KeepInChatState.UNKEPT;
+          return t === o("WAWebEphemeralConstants").KeepInChatState.KEPT;
         },
-        [z],
+        [j],
       ),
       kt = _(
+        function (e) {
+          var t = e[0];
+          return t === o("WAWebEphemeralConstants").KeepInChatState.UNKEPT;
+        },
+        [j],
+      ),
+      It = _(
         function (e) {
           var t = e[0];
           return r("WAWebWid").isPSA(t.remote);
         },
         [k],
       ),
-      It = _(
+      Tt = _(
         function (e) {
           var t = e[0];
           return r("WAWebWid").isIAS(t.remote);
         },
         [k],
       ),
-      Tt = _(
+      Dt = _(
         function (e) {
           var t = e[0];
           return r("WAWebWid").isAiHub(t.remote);
         },
         [k],
       ),
-      Dt = _(
+      xt = _(
         function (e) {
           var t = e[0];
           return r("WAWebWid").isCAPISupportAccount(t.remote);
         },
         [k],
       ),
-      xt = _(
+      $t = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -693,15 +694,15 @@ __d(
                 .PRODUCT_LIST
           );
         },
-        [R, K],
+        [R, Q],
       ),
-      $t = f("title"),
-      Pt = f("body", { default: "" }),
-      Nt = f("caption"),
-      Mt = f("comment"),
-      wt = f("pollName", { default: "" }),
-      At = f("pollOptions"),
-      Ft = _(
+      Pt = f("title"),
+      Nt = f("body", { default: "" }),
+      Mt = f("caption"),
+      wt = f("comment"),
+      At = f("pollName", { default: "" }),
+      Ft = f("pollOptions"),
+      Ot = _(
         function (e) {
           var t = e[0];
           return (
@@ -712,45 +713,45 @@ __d(
                 })) === !0
           );
         },
-        [At],
+        [Ft],
       ),
-      Ot = f("pollSelectableOptionsCount", { default: 0 }),
-      Bt = f("pollInvalidated", { default: !1 }),
-      Wt = f("pollType", {
+      Bt = f("pollSelectableOptionsCount", { default: 0 }),
+      Wt = f("pollInvalidated", { default: !1 }),
+      qt = f("pollType", {
         default: o("WAWebPollCreationUtils").PollType.POLL,
       }),
-      qt = f("correctOptionIndex"),
-      Ut = f("pollEndTime"),
-      Vt = f("pollHideVoterNames"),
-      Ht = f("pollVotesSnapshot"),
-      Gt = f("quarantineExtractedText"),
-      zt = f("eventName", { default: "" }),
-      jt = f("eventDescription"),
-      Kt = f("eventStartTime", { default: 0 }),
-      Qt = f("eventEndTime"),
-      Xt = f("eventJoinLink"),
-      Yt = f("eventLocation"),
-      Jt = f("isEventCanceled", { default: !1 }),
-      Zt = f("eventInvalidated", { default: !1 }),
-      en = f("eventIsScheduledCall", { default: !1 }),
-      tn = f("nativeFlowName"),
-      nn = f("nativeFlowButtons"),
-      rn = f("interactivePayload"),
-      on = f("galaxyFlowDisabled", { default: !1 }),
-      an = f("signupCtaTapped", { default: !1 }),
-      ln = f("paymentCurrency", { default: "" }),
-      sn = f("paymentAmount1000", { default: 0 }),
-      un = f("paymentMessageReceiverJid"),
-      cn = f("paymentStatus"),
-      dn = f("paymentTxnStatus"),
-      mn = f("paymentNoteMsg"),
-      pn = f("paymentExpiryTimestamp"),
-      _n = f("paymentInviteServiceType"),
-      fn = f("isFromTemplate", { default: !1 }),
-      gn = f("isLive", { default: !1 }),
-      hn = f("isDynamicReplyButtonsMsg", { default: !1 }),
-      yn = f("dynamicReplyButtons"),
-      Cn = _(
+      Ut = f("correctOptionIndex"),
+      Vt = f("pollEndTime"),
+      Ht = f("pollHideVoterNames"),
+      Gt = f("pollVotesSnapshot"),
+      zt = f("quarantineExtractedText"),
+      jt = f("eventName", { default: "" }),
+      Kt = f("eventDescription"),
+      Qt = f("eventStartTime", { default: 0 }),
+      Xt = f("eventEndTime"),
+      Yt = f("eventJoinLink"),
+      Jt = f("eventLocation"),
+      Zt = f("isEventCanceled", { default: !1 }),
+      en = f("eventInvalidated", { default: !1 }),
+      tn = f("eventIsScheduledCall", { default: !1 }),
+      nn = f("nativeFlowName"),
+      rn = f("nativeFlowButtons"),
+      on = f("interactivePayload"),
+      an = f("galaxyFlowDisabled", { default: !1 }),
+      ln = f("signupCtaTapped", { default: !1 }),
+      sn = f("paymentCurrency", { default: "" }),
+      un = f("paymentAmount1000", { default: 0 }),
+      cn = f("paymentMessageReceiverJid"),
+      dn = f("paymentStatus"),
+      mn = f("paymentTxnStatus"),
+      pn = f("paymentNoteMsg"),
+      _n = f("paymentExpiryTimestamp"),
+      fn = f("paymentInviteServiceType"),
+      gn = f("isFromTemplate", { default: !1 }),
+      hn = f("isLive", { default: !1 }),
+      yn = f("isDynamicReplyButtonsMsg", { default: !1 }),
+      Cn = f("dynamicReplyButtons"),
+      bn = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -760,16 +761,16 @@ __d(
             ? !1
             : r != null && r !== 0;
         },
-        [R, L, X],
+        [R, L, Y],
       ),
-      bn = _(
+      vn = _(
         function (e) {
           var t = e[0];
           return t != null;
         },
-        [Q],
+        [X],
       ),
-      vn = _(
+      Sn = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -779,7 +780,7 @@ __d(
         },
         [R, L],
       ),
-      Sn = _(
+      Rn = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -793,9 +794,9 @@ __d(
             s = o & 255;
           return "rgba(" + i + ", " + l + ", " + s + ", " + a + ")";
         },
-        [dt, ne],
+        [mt, re],
       ),
-      Rn = _(
+      Ln = _(
         function (e) {
           var t = e[0];
           switch (t) {
@@ -836,24 +837,24 @@ __d(
         },
         [R],
       ),
-      Ln = _(
+      En = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t.fromMe && n && r;
         },
-        [k, Je, Rn],
+        [k, Ze, Ln],
       ),
-      En = f("revokeSender"),
-      kn = _(
+      kn = f("revokeSender"),
+      In = _(
         function (e) {
           var t = e[0];
           return t != null && o("WAWebUserUtils").isMeAccount(t);
         },
-        [En],
+        [kn],
       ),
-      In = _(
+      Tn = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -890,7 +891,7 @@ __d(
         },
         [k, T, D],
       ),
-      Tn = _(
+      Dn = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -933,7 +934,7 @@ __d(
         },
         [R, L],
       ),
-      Dn = _(
+      xn = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -956,61 +957,61 @@ __d(
               return !1;
           }
         },
-        [R, oe],
+        [R, ae],
       ),
-      xn = f("isForwarded", { default: !1 }),
-      $n = f("forwardingScore"),
-      Pn = f("forwardReachScore"),
-      Nn = _(
+      $n = f("isForwarded", { default: !1 }),
+      Pn = f("forwardingScore"),
+      Nn = f("forwardReachScore"),
+      Mn = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return n == null ? (t ? 1 : 0) : n || 0;
         },
-        [xn, $n],
+        [$n, Pn],
       ),
-      Mn = 127,
-      wn = _(
+      wn = 127,
+      An = _(
         function (e) {
           var t = e[0];
-          return t >= Mn;
+          return t >= wn;
         },
-        [Nn],
+        [Mn],
       ),
-      An = f("isQuestion", { default: !1 }),
-      Fn = f("isSpoiler", { default: !1 }),
-      On = f("questionResponsesCount"),
-      Bn = f("myQuestionResponsesCount", { default: 0 }),
-      Wn = f("readQuestionResponsesCount"),
-      qn = _(
+      Fn = f("isQuestion", { default: !1 }),
+      On = f("isSpoiler", { default: !1 }),
+      Bn = f("questionResponsesCount"),
+      Wn = f("myQuestionResponsesCount", { default: 0 }),
+      qn = f("readQuestionResponsesCount"),
+      Un = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t - n;
         },
-        [On, Wn],
+        [Bn, qn],
       ),
-      Un = f("questionReplyQuotedMessage"),
-      Vn = _(
+      Vn = f("questionReplyQuotedMessage"),
+      Hn = _(
         function (e) {
           var t = e[0];
           return t != null;
         },
-        [Un],
+        [Vn],
       ),
-      Hn = f("newsletterAdminProfile"),
-      Gn = f("newsletterAdminProfileId"),
-      zn = _(
+      Gn = f("newsletterAdminProfile"),
+      zn = f("newsletterAdminProfileId"),
+      jn = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t != null || n != null;
         },
-        [Hn, Gn],
+        [Gn, zn],
       ),
-      jn = f("resolvedNewsletterAdminProfile"),
-      Kn = f("newsletterAdminProfileReplacement"),
-      Qn = _(
+      Kn = f("resolvedNewsletterAdminProfile"),
+      Qn = f("newsletterAdminProfileReplacement"),
+      Xn = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1025,9 +1026,9 @@ __d(
                 ? r
                 : null;
         },
-        [Hn, Gn, jn, Kn],
+        [Gn, zn, Kn, Qn],
       ),
-      Xn = _(
+      Yn = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1039,9 +1040,9 @@ __d(
             })
           );
         },
-        [k, se],
+        [k, ue],
       ),
-      Yn = _(
+      Jn = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1049,21 +1050,21 @@ __d(
             o = e[3];
           return t || n || o || !r;
         },
-        [xn, ct, pt, Xn],
+        [$n, dt, _t, Yn],
       ),
-      Jn = f("invis", { default: !1 }),
-      Zn = f("isNewMsg", { default: !1 }),
-      er = f("isSendFailure", { default: !1 }),
-      tr = _(
+      Zn = f("invis", { default: !1 }),
+      er = f("isNewMsg", { default: !1 }),
+      tr = f("isSendFailure", { default: !1 }),
+      nr = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return (t && n != null && n < o("WAWebAck").ACK.CLOCK) || r;
         },
-        [pt, W, er],
+        [_t, W, tr],
       ),
-      nr = _(
+      rr = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1074,21 +1075,21 @@ __d(
               return;
             }
         },
-        [R, Pt],
+        [R, Nt],
       ),
-      rr = f("description"),
-      or = f("matchedText", { default: "" }),
-      ar = f("thumbnail"),
-      ir = f("thumbnailHQ"),
-      lr = f("musicArtwork"),
-      sr = f("musicData"),
-      ur = f("richPreviewType", {
+      or = f("description"),
+      ar = f("matchedText", { default: "" }),
+      ir = f("thumbnail"),
+      lr = f("thumbnailHQ"),
+      sr = f("musicArtwork"),
+      ur = f("musicData"),
+      cr = f("richPreviewType", {
         default: o("WAWebProtobufsE2E.pb")
           .Message$ExtendedTextMessage$PreviewType.NONE,
       }),
-      cr = f("paymentLinkMetadata", { default: null }),
-      dr = f("faviconMMSMetadata", { default: null }),
-      mr = _(
+      dr = f("paymentLinkMetadata", { default: null }),
+      mr = f("faviconMMSMetadata", { default: null }),
+      pr = _(
         function (e) {
           var t,
             n = e[0],
@@ -1143,9 +1144,9 @@ __d(
             return null;
           }
         },
-        [cr],
+        [dr],
       ),
-      pr = _(
+      _r = _(
         function (e) {
           var t = e[0];
           return (
@@ -1153,9 +1154,9 @@ __d(
             (t == null ? void 0 : t.providerName) != null
           );
         },
-        [mr],
+        [pr],
       ),
-      _r = _(
+      fr = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1168,17 +1169,17 @@ __d(
             t.includes(i)
           );
         },
-        [Pt, $t, rr, or],
+        [Nt, Pt, or, ar],
       ),
-      fr = _(
+      gr = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t || n;
         },
-        [hn, fn],
+        [yn, gn],
       ),
-      gr = _(
+      hr = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1188,19 +1189,19 @@ __d(
             t === o("WAWebMsgType").MSG_TYPE.INTERACTIVE
           );
         },
-        [R, hn],
+        [R, yn],
       ),
-      hr = 768,
-      yr = _(
+      yr = 768,
+      Cr = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = 308;
-          return n != null && n.isBot() ? 1 / 0 : t ? r : hr;
+          return n != null && n.isBot() ? 1 / 0 : t ? r : yr;
         },
-        [wn, _t],
+        [An, ft],
       ),
-      Cr = _(
+      br = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1215,7 +1216,7 @@ __d(
         },
         [R, L],
       ),
-      br = _(
+      vr = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1226,8 +1227,8 @@ __d(
         },
         [R, L],
       ),
-      vr = f("kicKey"),
-      Sr = _(
+      Sr = f("kicKey"),
+      Rr = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1238,9 +1239,9 @@ __d(
             if (!n) return o("WAWebWidFactory").asUserWidOrThrow(t.remote);
           }
         },
-        [vr, st],
+        [Sr, ut],
       ),
-      Rr = _(
+      Lr = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1254,9 +1255,9 @@ __d(
                 ? null
                 : n + t;
         },
-        [X, ee, L, J],
+        [Y, te, L, Z],
       ),
-      Lr = _(
+      Er = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1269,8 +1270,8 @@ __d(
         },
         [R, L],
       ),
-      Er = f("revokeDuration"),
-      kr = _(
+      kr = f("revokeDuration"),
+      Ir = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1288,25 +1289,15 @@ __d(
             ? o("WAWebWamEnumEditType").EDIT_TYPE.EDITED
             : o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED;
         },
-        [R, L, Lr, bn],
+        [R, L, Er, vn],
       ),
-      Ir = _(
+      Tr = _(
         function (e) {
           var t = e[0];
           if (t != null)
             return o("WAWebEphemeralityWAMUtils").getWamDisappearingModeTrigger(
               t,
             );
-        },
-        [Le],
-      ),
-      Tr = _(
-        function (e) {
-          var t = e[0];
-          if (t != null)
-            return o(
-              "WAWebEphemeralityWAMUtils",
-            ).getWamDisappearingModeInitiatedByMe(t);
         },
         [Ee],
       ),
@@ -1316,17 +1307,27 @@ __d(
           if (t != null)
             return o(
               "WAWebEphemeralityWAMUtils",
+            ).getWamDisappearingModeInitiatedByMe(t);
+        },
+        [ke],
+      ),
+      xr = _(
+        function (e) {
+          var t = e[0];
+          if (t != null)
+            return o(
+              "WAWebEphemeralityWAMUtils",
             ).getWamDisappearingModeInitiator(t);
         },
-        [Re],
+        [Le],
       ),
-      xr = f("inviteCode", { default: "" }),
-      $r = f("inviteCodeExp", { default: "" }),
-      Pr = f("inviteGrp", { default: "" }),
-      Nr = f("inviteGrpName"),
-      Mr = f("inviteGrpJpegThum"),
-      wr = f("inviteGrpType"),
-      Ar = _(
+      $r = f("inviteCode", { default: "" }),
+      Pr = f("inviteCodeExp", { default: "" }),
+      Nr = f("inviteGrp", { default: "" }),
+      Mr = f("inviteGrpName"),
+      wr = f("inviteGrpJpegThum"),
+      Ar = f("inviteGrpType"),
+      Fr = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1336,9 +1337,9 @@ __d(
           var a = Date.now() / 1e3;
           return parseInt(String(a), 10) >= parseInt(r, 10);
         },
-        [R, xr, $r],
+        [R, $r, Pr],
       ),
-      Fr = _(
+      Or = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1349,10 +1350,10 @@ __d(
             a = o("WATimeUtils").unixTime();
           return a >= r;
         },
-        [R, Me],
+        [R, we],
       ),
-      Or = f("productHeaderImageRejected", { default: !1 }),
-      Br = _(
+      Br = f("productHeaderImageRejected", { default: !1 }),
+      Wr = _(
         function (e) {
           var t,
             n,
@@ -1369,17 +1370,17 @@ __d(
               ? t
               : null;
         },
-        [Or, K],
+        [Br, Q],
       ),
-      Wr = _(
+      qr = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return qr(t, n);
+          return Ur(t, n);
         },
-        [R, ct],
+        [R, dt],
       );
-    function qr(e, t) {
+    function Ur(e, t) {
       return (
         e === o("WAWebMsgType").MSG_TYPE.PTT ||
         e === o("WAWebMsgType").MSG_TYPE.PTV ||
@@ -1387,26 +1388,26 @@ __d(
         (t && e === o("WAWebMsgType").MSG_TYPE.AUDIO)
       );
     }
-    var Ur = f("hasReaction", { default: !1 }),
-      Vr = f("templateParams", {
+    var Vr = f("hasReaction", { default: !1 }),
+      Hr = f("templateParams", {
         getDefault: function () {
           return [];
         },
       }),
-      Hr = f("clientUrl", { default: "" }),
-      Gr = f("loc", { default: "" }),
-      zr = f("lat"),
-      jr = f("lng"),
-      Kr = f("shareDuration"),
-      Qr = f("finalLat"),
-      Xr = f("finalLng"),
-      Yr = f("star", { default: !1 }),
-      Jr = f("currencyCode"),
-      Zr = f("priceAmount1000"),
-      eo = f("salePriceAmount1000"),
-      to = f("isVcardOverMmsDocument", { default: !1 }),
-      no = f("interactiveAnnotations"),
-      ro = _(
+      Gr = f("clientUrl", { default: "" }),
+      zr = f("loc", { default: "" }),
+      jr = f("lat"),
+      Kr = f("lng"),
+      Qr = f("shareDuration"),
+      Xr = f("finalLat"),
+      Yr = f("finalLng"),
+      Jr = f("star", { default: !1 }),
+      Zr = f("currencyCode"),
+      eo = f("priceAmount1000"),
+      to = f("salePriceAmount1000"),
+      no = f("isVcardOverMmsDocument", { default: !1 }),
+      ro = f("interactiveAnnotations"),
+      oo = _(
         function (e) {
           var t = e[0];
           return t == null
@@ -1420,9 +1421,9 @@ __d(
                 );
               });
         },
-        [no],
+        [ro],
       ),
-      oo = _(
+      ao = _(
         function (e) {
           var t = e[0];
           return t == null
@@ -1436,40 +1437,40 @@ __d(
                 );
               });
         },
-        [no],
-      ),
-      ao = _(
-        function (e) {
-          var t = e[0];
-          return t == null ? null : t[0];
-        },
         [ro],
       ),
       io = _(
         function (e) {
-          var t = e[0],
-            n = e[1];
-          return t && n != null && n.length > 0;
+          var t = e[0];
+          return t == null ? null : t[0];
         },
-        [dt, ro],
+        [oo],
       ),
       lo = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return t && n != null;
+          return t && n != null && n.length > 0;
         },
-        [ut, ao],
+        [mt, oo],
       ),
       so = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return t && n;
+          return t && n != null;
         },
-        [dt, oo],
+        [ct, io],
       ),
       uo = _(
+        function (e) {
+          var t = e[0],
+            n = e[1];
+          return t && n;
+        },
+        [mt, ao],
+      ),
+      co = _(
         function (e) {
           var t,
             n = e[0];
@@ -1479,70 +1480,70 @@ __d(
             ? null
             : o("WAWebMusicParsingUtils").toMusicMetadata(r);
         },
-        [ao],
+        [io],
       ),
-      co = f("messageSecret"),
-      mo = f("broadcast", { default: !1 }),
-      po = f("vcardList", {
+      mo = f("messageSecret"),
+      po = f("broadcast", { default: !1 }),
+      _o = f("vcardList", {
         getDefault: function () {
           return [];
         },
       }),
-      _o = f("vcardFormattedName"),
-      fo = f("labels", {
+      fo = f("vcardFormattedName"),
+      go = f("labels", {
         getDefault: function () {
           return [];
         },
       }),
-      go = f("agentId"),
-      ho = f("url"),
-      yo = f("retailerId"),
-      Co = f("businessOwnerJid"),
-      bo = f("productId"),
-      vo = f("productImageCount"),
-      So = f("isMdHistoryMsg", { default: !1 }),
-      Ro = f("campaignId"),
-      Lo = f("pmCampaignId"),
-      Eo = f("filename"),
-      ko = f("smbClientCampaignId"),
-      Io = f("businessInteractionPills"),
-      To = f("isCaptionByUser", { default: !1 }),
-      Do = f("doNotPlayInline"),
-      xo = f("thumbnailDirectPath"),
-      $o = f("thumbnailHeight"),
-      Po = f("thumbnailWidth"),
-      No = f("orderTitle"),
-      Mo = f("itemCount"),
-      wo = f("totalAmount1000"),
-      Ao = f("totalCurrencyCode"),
-      Fo = f("futureproofType"),
-      Oo = f("futureproofSubtype"),
-      Bo = f("ephemeralOutOfSync"),
-      Wo = f("isAvatar"),
-      qo = f("bizPrivacyStatus"),
-      Uo = f("verifiedBizName"),
-      Vo = f("mediaKey"),
-      Ho = f("message", { default: "" }),
-      Go = f("size", { default: 0 }),
-      zo = f("mediaPngThumbnail"),
-      jo = f("hostedBizEncStateMismatch"),
-      Ko = f("aeaAutoUpgrade"),
-      Qo = f("instantPlayedSelf"),
-      Xo = _(
+      ho = f("agentId"),
+      yo = f("url"),
+      Co = f("retailerId"),
+      bo = f("businessOwnerJid"),
+      vo = f("productId"),
+      So = f("productImageCount"),
+      Ro = f("isMdHistoryMsg", { default: !1 }),
+      Lo = f("campaignId"),
+      Eo = f("pmCampaignId"),
+      ko = f("filename"),
+      Io = f("smbClientCampaignId"),
+      To = f("businessInteractionPills"),
+      Do = f("isCaptionByUser", { default: !1 }),
+      xo = f("doNotPlayInline"),
+      $o = f("thumbnailDirectPath"),
+      Po = f("thumbnailHeight"),
+      No = f("thumbnailWidth"),
+      Mo = f("orderTitle"),
+      wo = f("itemCount"),
+      Ao = f("totalAmount1000"),
+      Fo = f("totalCurrencyCode"),
+      Oo = f("futureproofType"),
+      Bo = f("futureproofSubtype"),
+      Wo = f("ephemeralOutOfSync"),
+      qo = f("isAvatar"),
+      Uo = f("bizPrivacyStatus"),
+      Vo = f("verifiedBizName"),
+      Ho = f("mediaKey"),
+      Go = f("message", { default: "" }),
+      zo = f("size", { default: 0 }),
+      jo = f("mediaPngThumbnail"),
+      Ko = f("hostedBizEncStateMismatch"),
+      Qo = f("aeaAutoUpgrade"),
+      Xo = f("instantPlayedSelf"),
+      Yo = _(
         function (e) {
           var t = e[0];
           return t === "bot_unavailable_fanout";
         },
         [L],
       ),
-      Yo = _(
+      Jo = _(
         function (e) {
           var t = e[0];
           return t === "view_once_unavailable_fanout";
         },
         [L],
       ),
-      Jo = _(
+      Zo = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1553,9 +1554,9 @@ __d(
                   return e.isBot();
                 });
         },
-        [k, se],
+        [k, ue],
       ),
-      Zo = _(
+      ea = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1568,115 +1569,115 @@ __d(
         },
         [B, O],
       ),
-      ea = _(
+      ta = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return !n && t === o("WAWebBotTypes").BizBotType.BIZ_1P;
         },
-        [Ie, Zo],
+        [Te, ea],
       ),
-      ta = _(
+      na = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return !t.fromMe && n;
         },
-        [k, ea],
+        [k, ta],
       ),
-      na = _(
+      ra = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return !r && !t.fromMe && n === o("WAWebBotTypes").BizBotType.BIZ_3P;
         },
-        [k, Ie, Zo],
+        [k, Te, ea],
       ),
-      ra = f("botPluginSearchProvider"),
-      oa = f("botPluginSearchUrl"),
-      aa = f("botResponseTargetId"),
-      ia = f("botPluginSearchQuery"),
-      la = f("botPluginType"),
-      sa = f("botMessageDisclaimerText"),
-      ua = f("botMessageOrigins"),
-      ca = _(
+      oa = f("botPluginSearchProvider"),
+      aa = f("botPluginSearchUrl"),
+      ia = f("botResponseTargetId"),
+      la = f("botPluginSearchQuery"),
+      sa = f("botPluginType"),
+      ua = f("botMessageDisclaimerText"),
+      ca = f("botMessageOrigins"),
+      da = _(
         function (e) {
           var t = e[0];
           return (t == null ? void 0 : t.includes("ai_initiated")) === !0;
         },
-        [ua],
+        [ca],
       ),
-      da = f("richResponse"),
-      ma = f("unifiedResponse"),
-      pa = f("unifiedResponseMutationMediaList"),
-      _a = _(
+      ma = f("richResponse"),
+      pa = f("unifiedResponse"),
+      _a = f("unifiedResponseMutationMediaList"),
+      fa = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t != null && n != null && r != null;
         },
-        [ra, oa, ia],
-      ),
-      fa = _(
-        function (e) {
-          var t = e[0],
-            n = e[1];
-          return !n && (t == null ? void 0 : t.isBot()) === !0;
-        },
-        [_t, Zo],
+        [oa, aa, la],
       ),
       ga = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return !n && t != null && o("WAWebBotUtils").isHatchBot(t);
+          return !n && (t == null ? void 0 : t.isBot()) === !0;
         },
-        [_t, Zo],
+        [ft, ea],
       ),
       ha = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return !!(t && o("WAWebUserUtils").isMeAccount(n));
+          return !n && t != null && o("WAWebBotUtils").isHatchBot(t);
         },
-        [fa, Te],
+        [ft, ea],
       ),
       ya = _(
         function (e) {
           var t = e[0],
             n = e[1];
-          return n && !t.remote.isBot();
+          return !!(t && o("WAWebUserUtils").isMeAccount(n));
         },
-        [k, fa],
+        [ga, De],
       ),
       Ca = _(
+        function (e) {
+          var t = e[0],
+            n = e[1];
+          return n && !t.remote.isBot();
+        },
+        [k, ga],
+      ),
+      ba = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t || n || r;
         },
-        [fa, ta, na],
+        [ga, na, ra],
       ),
-      ba = _(
+      va = _(
         function (e) {
           var t = e[0];
           return !t.fromMe && t.remote.isAiHub();
         },
         [k],
       ),
-      va = _(
+      Sa = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t || n || r;
         },
-        [fa, na, ba],
+        [ga, ra, va],
       ),
-      Sa = _(
+      Ra = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1693,9 +1694,9 @@ __d(
             )
           );
         },
-        [bn, Ft, va, ea, $e],
+        [vn, Ot, Sa, ta, Pe],
       ),
-      Ra = _(
+      La = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1705,31 +1706,31 @@ __d(
         },
         [R, L],
       ),
-      La = f("hsmTag"),
-      Ea = _(
+      Ea = f("hsmTag"),
+      ka = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebBusinessHSMTypes").HSM_TAG_TYPE.AUTHENTICATION;
         },
-        [La],
+        [Ea],
       ),
-      ka = _(
+      Ia = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebBusinessHSMTypes").HSM_TAG_TYPE.MARKETING;
         },
-        [La],
+        [Ea],
       ),
-      Ia = f("botRespOrInvocationRevokeBotWid"),
-      Ta = _(
+      Ta = f("botRespOrInvocationRevokeBotWid"),
+      Da = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return !!(t != null && t.isBot() && n);
         },
-        [Ia, Lr],
+        [Ta, Er],
       ),
-      Da = _(
+      xa = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1743,30 +1744,30 @@ __d(
                   .REELS)
           );
         },
-        [la, fa],
+        [sa, ga],
       ),
-      xa = f("botPluginMaybeParent"),
-      $a = f("botReelPluginThumbnailCdnUrl"),
-      Pa = _(
+      $a = f("botPluginMaybeParent"),
+      Pa = f("botReelPluginThumbnailCdnUrl"),
+      Na = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebMsgType").MSG_TYPE.BIZ_CONTENT_PLACEHOLDER;
         },
         [R],
       ),
-      Na = f("statusMentioned"),
-      Ma = f("isWamoSub"),
-      wa = f("hasPaidPartnershipLabel"),
-      Aa = f("aiProvenance"),
-      Fa = _(
+      Ma = f("statusMentioned"),
+      wa = f("isWamoSub"),
+      Aa = f("hasPaidPartnershipLabel"),
+      Fa = f("aiProvenance"),
+      Oa = _(
         function (e) {
           var t = e[0];
           return o("WAWebMsgAIProvenance").hasAIProvenanceSignal(t);
         },
-        [Aa],
+        [Fa],
       ),
-      Oa = f("isVideoCall"),
-      Ba = _(
+      Ba = f("isVideoCall"),
+      Wa = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1776,9 +1777,9 @@ __d(
             (n === "miss_video" || n === "miss_group_video" || r === !0)
           );
         },
-        [R, L, Oa],
+        [R, L, Ba],
       ),
-      Wa = _(
+      qa = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1786,9 +1787,9 @@ __d(
         },
         [R, k],
       ),
-      qa = f("callOutcome"),
-      Ua = f("callSilenceReason"),
-      Va = _(
+      Ua = f("callOutcome"),
+      Va = f("callSilenceReason"),
+      Ha = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1798,9 +1799,9 @@ __d(
             (n === "silence" || r != null)
           );
         },
-        [R, L, Ua],
+        [R, L, Va],
       ),
-      Ha = _(
+      Ga = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1817,10 +1818,10 @@ __d(
               !C.includes(r))
           );
         },
-        [R, L, qa, _t],
+        [R, L, Ua, ft],
       ),
-      Ga = f("callDuration"),
-      za = _(
+      za = f("callDuration"),
+      ja = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1838,12 +1839,12 @@ __d(
             r > 0
           );
         },
-        [R, w, Ga],
+        [R, w, za],
       ),
-      ja = f("bytesSent"),
-      Ka = f("bytesReceived"),
-      Qa = f("callParticipants"),
-      Xa = _(
+      Ka = f("bytesSent"),
+      Qa = f("bytesReceived"),
+      Xa = f("callParticipants"),
+      Ya = _(
         function (e) {
           var t = e[0];
           if (t == null) return t;
@@ -1861,14 +1862,14 @@ __d(
             return r.has(t) ? !1 : (r.add(t), !0);
           });
         },
-        [Qa],
+        [Xa],
       ),
-      Ya = f("isCallLink"),
-      Ja = f("callLinkToken"),
-      Za = f("selfOtherDeviceConnected"),
-      ei = f("isVoiceChat"),
-      ti = f("screenedElsewhere"),
-      ni = _(
+      Ja = f("isCallLink"),
+      Za = f("callLinkToken"),
+      ei = f("selfOtherDeviceConnected"),
+      ti = f("isVoiceChat"),
+      ni = f("screenedElsewhere"),
+      ri = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1882,75 +1883,75 @@ __d(
                 }) > 1))
           );
         },
-        [st, Xa, Ja],
+        [ut, Ya, Za],
       ),
-      ri = _(
+      oi = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t || n;
         },
-        [st, ni],
+        [ut, ri],
       ),
-      oi = f("finalCallOutcome"),
-      ai = f("groupHistoryBundleMessageKey"),
-      ii = f("groupHistoryLastCountedMessageTimestamp", { default: null }),
-      li = f("groupHistoryBundleMetadata"),
-      si = f("groupHistoryIndividualMessageInfo"),
-      ui = _(
+      ai = f("finalCallOutcome"),
+      ii = f("groupHistoryBundleMessageKey"),
+      li = f("groupHistoryLastCountedMessageTimestamp", { default: null }),
+      si = f("groupHistoryBundleMetadata"),
+      ui = f("groupHistoryIndividualMessageInfo"),
+      ci = _(
         function (e) {
           var t,
             n = e[0],
             r = e[1];
           return (t = n == null ? void 0 : n.bundleMessageKey) != null ? t : r;
         },
-        [si, ai],
-      ),
-      ci = _(
-        function (e) {
-          var t = e[0];
-          return t == null ? void 0 : t.isEditedAfterReceivedAsHistory;
-        },
-        [si],
+        [ui, ii],
       ),
       di = _(
         function (e) {
           var t = e[0];
-          return t == null ? void 0 : t.bundleSender;
+          return t == null ? void 0 : t.isEditedAfterReceivedAsHistory;
         },
-        [si],
+        [ui],
       ),
       mi = _(
+        function (e) {
+          var t = e[0];
+          return t == null ? void 0 : t.bundleSender;
+        },
+        [ui],
+      ),
+      pi = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t != null && r("WAWebWid").equals(t.remote, n);
         },
-        [ui, M],
+        [ci, M],
       );
-    function pi(e) {
+    function _i(e) {
       return (
-        za(e) ||
-        (_i(e) &&
+        ja(e) ||
+        (fi(e) &&
           L(e) !== o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ContactInfoCard)
       );
     }
-    function _i(e) {
+    function fi(e) {
       var t =
         R(e) === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE &&
         o("WAWebUserUtils").isMeAccount(D(e));
       return (
         !t &&
-        !Cr(e) &&
+        !br(e) &&
         R(e) !== o("WAWebMsgType").MSG_TYPE.CALL_LOG &&
-        !Tn(e) &&
+        !Dn(e) &&
         ![
           "change_number",
           "change_username",
           "chat_privacy_non_e2ee",
           "masked_thread_created",
         ].includes(L(e)) &&
-        !br(e)
+        !vr(e)
       );
     }
     ((l.clearMsgGetterCacheFor = h),
@@ -1973,327 +1974,329 @@ __d(
       (l.getIsScheduledMsg = q),
       (l.getViewCount = U),
       (l.getForwardsCount = V),
-      (l.getViewed = H),
-      (l.getOriginalSelfAuthor = G),
-      (l.getKicTimestampMs = j),
-      (l.getList = K),
-      (l.getLatestEditMsgKey = Q),
-      (l.getEphemeralDuration = X),
-      (l.getAfterReadDuration = Y),
-      (l.getEphemeralSettingUser = Z),
-      (l.getT = ee),
-      (l.getClientReceivedTsMillis = te),
-      (l.getBackgroundColor = ne),
-      (l.getHeaderType = re),
-      (l.getInteractiveHeader = oe),
-      (l.getInteractiveType = ae),
-      (l.getBloksWidget = ie),
-      (l.getFooter = le),
-      (l.getMentionedJidList = se),
-      (l.getGroupMentions = ue),
-      (l.getQuotedMsg = ce),
-      (l.getQuotedRemoteJid = de),
-      (l.getRcat = pe),
-      (l.getIsViewOnce = _e),
-      (l.getIsGif = fe),
-      (l.getGifAttribution = ge),
-      (l.getCtwaContext = he),
-      (l.getThreadIds = ye),
-      (l.getMimetype = Ce),
-      (l.getFilehash = be),
-      (l.getDeprecatedMms3Url = ve),
-      (l.getWaveform = Se),
-      (l.getDisappearingModeInitiator = Re),
-      (l.getDisappearingModeInitiatedByMe = Ee),
-      (l.getActiveBotMsgStreamingInProgress = ke),
-      (l.getBizBotType = Ie),
-      (l.getBotTargetSenderJid = Te),
-      (l.getIsSupportAIMessage = De),
-      (l.getLastBotEditBodyLength = xe),
-      (l.getBotEditType = $e),
-      (l.getForwardedNewsletterMessageInfo = Pe),
-      (l.getForwardedAiBotMessageInfo = Ne),
-      (l.getNewsletterAdminInviteInfo = Me),
-      (l.getNewsletterFollowerInviteInfo = we),
-      (l.getIsGroupStatus = Fe),
-      (l.getIsNewsletterStatus = Oe),
-      (l.hasReshareAttribution = We),
-      (l.getHasReshareAttribution = qe),
-      (l.getIsNewsletterStatusReshare = Ue),
-      (l.getHasNonChannelReshareAttribution = Ve),
-      (l.getChannelReshareNewsletterId = He),
-      (l.getBizSource = Ge),
-      (l.isBizSourceFromMarketingMessage = ze),
-      (l.getIsMarketingMessage = je),
-      (l.getIsReply = Ke),
-      (l.getIsOpus = Qe),
-      (l.getRcatString = Xe),
-      (l.getHasMentionOfMe = Ye),
-      (l.getLocal = Je),
-      (l.getHasMentionAll = tt),
-      (l.getIsImportantMessage = nt),
-      (l.getBotPluginReferenceIndex = rt),
-      (l.getIsMeAddedToCommunityByOther = ot),
-      (l.getIsUnreadType = at),
-      (l.countsTowardChatUnread = it),
-      (l.getIs1to1Msg = lt),
-      (l.getIsGroupMsg = st),
-      (l.getIsNewsletterMsg = ut),
-      (l.getHasOriginatedFromNewsletter = ct),
-      (l.getIsStatus = dt),
-      (l.getIsNotification = mt),
-      (l.getIsSentByMe = pt),
-      (l.getSender = _t),
-      (l.getOriginalSender = ft),
-      (l.getIsReaction = gt),
-      (l.getIsFutureproof = ht),
-      (l.getIsStickerMsg = yt),
-      (l.getIsAiSticker = bt),
-      (l.getIsCarouselCard = vt),
-      (l.getHasThumbList = Rt),
-      (l.getIsKept = Lt),
-      (l.getIsUnkept = Et),
-      (l.getIsPSA = kt),
-      (l.getIsIAS = It),
-      (l.getIsAiHub = Tt),
-      (l.getIsCAPISupport = Dt),
-      (l.getIsProductListMessage = xt),
-      (l.getTitle = $t),
-      (l.getBody = Pt),
-      (l.getCaption = Nt),
-      (l.getComment = Mt),
-      (l.getPollName = wt),
-      (l.getPollOptions = At),
-      (l.getHasContributedPollOptions = Ft),
-      (l.getPollSelectableOptionsCount = Ot),
-      (l.getPollInvalidated = Bt),
-      (l.getPollType = Wt),
-      (l.getPollCorrectOptionIndex = qt),
-      (l.getPollEndTime = Ut),
-      (l.getPollHideVoterNames = Vt),
-      (l.getPollVotesSnapshot = Ht),
-      (l.getQuarantineExtractedText = Gt),
-      (l.getEventName = zt),
-      (l.getEventDescription = jt),
-      (l.getEventStartTime = Kt),
-      (l.getEventEndTime = Qt),
-      (l.getEventJoinLink = Xt),
-      (l.getEventLocation = Yt),
-      (l.getIsEventCanceled = Jt),
-      (l.getEventInvalidated = Zt),
-      (l.getEventIsScheduledCall = en),
-      (l.getNativeFlowName = tn),
-      (l.getNativeFlowButtons = nn),
-      (l.getInteractivePayload = rn),
-      (l.getGalaxyFlowDisabled = on),
-      (l.getSignupCtaTapped = an),
-      (l.getPaymentCurrency = ln),
-      (l.getPaymentAmount1000 = sn),
-      (l.getPaymentMessageReceiverJid = un),
-      (l.getPaymentStatus = cn),
-      (l.getPaymentTxnStatus = dn),
-      (l.getPaymentNoteMsg = mn),
-      (l.getPaymentExpiryTimestamp = pn),
-      (l.getPaymentInviteServiceType = _n),
-      (l.getIsFromTemplate = fn),
-      (l.getIsLive = gn),
-      (l.getIsDynamicReplyButtonsMsg = hn),
-      (l.getDynamicReplyButtons = yn),
-      (l.getIsEphemeral = Cn),
-      (l.getIsEdited = bn),
-      (l.getIsEditProtocolMsg = vn),
-      (l.getStatusCanvasColor = Sn),
-      (l.getIsUserCreatedType = Rn),
-      (l.getIsSentByMeFromWeb = Ln),
-      (l.getRevokeSender = En),
-      (l.getIsRevokedByMe = kn),
-      (l.getIsInternational = In),
-      (l.getIsBizNotification = Tn),
-      (l.getIsMedia = Dn),
-      (l.getIsForwarded = xn),
-      (l.getForwardingScore = $n),
-      (l.getForwardReachScore = Pn),
-      (l.getNumTimesForwarded = Nn),
-      (l.FREQUENTLY_FORWARDED_SENTINEL = Mn),
-      (l.getIsFrequentlyForwarded = wn),
-      (l.getIsQuestion = An),
-      (l.getIsSpoiler = Fn),
-      (l.getMyQuestionResponsesCount = Bn),
-      (l.getUnreadQuestionResponsesCount = qn),
-      (l.getQuestionReplyQuotedMessage = Un),
-      (l.getIsQuestionReply = Vn),
-      (l.getNewsletterAdminProfile = Hn),
-      (l.getNewsletterAdminProfileId = Gn),
-      (l.getHasNewsletterAdminProfile = zn),
-      (l.getDisplayedNewsletterAdminProfile = Qn),
-      (l.getShouldDisplayAsForwarded = Yn),
-      (l.getInvis = Jn),
-      (l.getIsNewMsg = Zn),
-      (l.getIsSendFailure = er),
-      (l.getIsFailed = tr),
-      (l.getVcard = nr),
-      (l.getDescription = rr),
-      (l.getMatchedText = or),
-      (l.getThumbnail = ar),
-      (l.getThumbnailHQ = ir),
-      (l.getMusicArtwork = lr),
-      (l.getMusicData = sr),
-      (l.getRichPreviewType = ur),
-      (l.getPaymentLinkMetadata = cr),
-      (l.getFaviconMMSMetadata = dr),
-      (l.getPaymentLinkPreviewMetaTags = mr),
-      (l.getHasPaymentLinkTrustSignals = pr),
-      (l.getLinkPreview = _r),
-      (l.getSupportsMessageFooter = fr),
-      (l.getSupportsMessageFooterLinks = gr),
-      (l.INITIAL_PAGE_SIZE = hr),
-      (l.getInitialPageSize = yr),
-      (l.getIsInitialE2ENotification = Cr),
-      (l.getIsDisappearingModeSystemMessage = br),
-      (l.getKicSender = Sr),
-      (l.getEphemeralExpirationTimestamp = Rr),
-      (l.getIsRevoke = Lr),
-      (l.getRevokeDuration = Er),
-      (l.getWamEditType = kr),
-      (l.getWamDisappearingModeTrigger = Ir),
-      (l.getWamDisappearingModeInitiatedByMe = Tr),
-      (l.getWamDisappearingModeInitiator = Dr),
-      (l.getInviteCode = xr),
-      (l.getInviteCodeExp = $r),
-      (l.getInviteGrp = Pr),
-      (l.getInviteGrpName = Nr),
-      (l.getInviteGrpJpegThum = Mr),
-      (l.getInviteGrpType = wr),
-      (l.getIsGroupsV4InviteExpired = Ar),
-      (l.getIsNewsletterAdminInviteExpired = Fr),
-      (l.getProductListHeaderImage = Br),
-      (l.getIsAckPlayable = Wr),
-      (l.isAckPlayableType = qr),
-      (l.getHasReaction = Ur),
-      (l.getTemplateParams = Vr),
-      (l.getClientUrl = Hr),
-      (l.getLoc = Gr),
-      (l.getLat = zr),
-      (l.getLng = jr),
-      (l.getShareDuration = Kr),
-      (l.getFinalLat = Qr),
-      (l.getFinalLng = Xr),
-      (l.getStar = Yr),
-      (l.getCurrencyCode = Jr),
-      (l.getPriceAmount1000 = Zr),
-      (l.getSalePriceAmount1000 = eo),
-      (l.getIsVcardOverMmsDocument = to),
-      (l.getInteractiveAnnotations = no),
-      (l.getFirstMusicAnnotation = ao),
-      (l.isStatusWithMusic = io),
-      (l.isNewsletterMsgWithMusic = lo),
-      (l.isStatusWithEmbeddedMessages = so),
-      (l.getFirstMusicAnnotationEmbeddedContent = uo),
-      (l.getMessageSecret = co),
-      (l.getBroadcast = mo),
-      (l.getVcardList = po),
-      (l.getVcardFormattedName = _o),
-      (l.getLabels = fo),
-      (l.getAgentId = go),
-      (l.getUrl = ho),
-      (l.getRetailerId = yo),
-      (l.getBusinessOwnerJid = Co),
-      (l.getProductId = bo),
-      (l.getProductImageCount = vo),
-      (l.getIsMdHistoryMsg = So),
-      (l.getCampaignId = Ro),
-      (l.getPmCampaignId = Lo),
-      (l.getFilename = Eo),
-      (l.getSmbClientCampaignId = ko),
-      (l.getBusinessInteractionPills = Io),
-      (l.getIsCaptionByUser = To),
-      (l.getDoNotPlayInline = Do),
-      (l.getThumbnailDirectPath = xo),
-      (l.getThumbnailHeight = $o),
-      (l.getThumbnailWidth = Po),
-      (l.getOrderTitle = No),
-      (l.getItemCount = Mo),
-      (l.getTotalAmount1000 = wo),
-      (l.getTotalCurrencyCode = Ao),
-      (l.getFutureproofType = Fo),
-      (l.getFutureproofSubtype = Oo),
-      (l.getEphemeralOutOfSync = Bo),
-      (l.getIsAvatar = Wo),
-      (l.getBizPrivacyStatus = qo),
-      (l.getVerifiedBizName = Uo),
-      (l.getMediaKey = Vo),
-      (l.getMessage = Ho),
-      (l.getSize = Go),
-      (l.getMediaPngThumbnail = zo),
-      (l.getHostedBizEncStateMismatch = jo),
-      (l.getAeaAutoUpgrade = Ko),
-      (l.getInstantPlayedSelf = Qo),
-      (l.getIsBotFutureproofPlaceholder = Xo),
-      (l.getIsViewOncePlaceholder = Yo),
-      (l.getIsBotQuery = Jo),
-      (l.getIsCoexV2Relay = Zo),
-      (l.getIsBizBot1pMessage = ea),
-      (l.getIsBizBot1pResponse = ta),
-      (l.getBotPluginSearchProvider = ra),
-      (l.getBotPluginSearchUrl = oa),
-      (l.getBotResponseTargetId = aa),
-      (l.getBotPluginSearchQuery = ia),
-      (l.getBotPluginType = la),
-      (l.getBotMessageDisclaimerText = sa),
-      (l.getBotMessageOrigins = ua),
-      (l.getIsBotProactiveMessage = ca),
-      (l.getRichResponse = da),
-      (l.getUnifiedResponse = ma),
-      (l.getUnifiedResponseMutationMediaList = pa),
-      (l.getIsBotSearchResponse = _a),
-      (l.getIsMetaBotResponse = fa),
-      (l.getIsHatchBotResponse = ga),
-      (l.isMetaBotResponseToMyInvoke = ha),
-      (l.getIsMetaBotInvokeResponse = ya),
-      (l.getIsBotResponse = Ca),
-      (l.getShouldShowEditedIndicator = Sa),
-      (l.getIsBotFeedbackMessage = Ra),
-      (l.getHsmTag = La),
-      (l.getIsAuthenticationMessage = Ea),
-      (l.getIsMarketingTemplateTag = ka),
-      (l.getIsRevokeForMsgFromOrDeliveredToBot = Ta),
-      (l.getIsBotPluginCarouselMsg = Da),
-      (l.getBotPluginMaybeParent = xa),
-      (l.getBotReelPluginThumbnailCdnUrl = $a),
-      (l.getIsBizContentPlaceholder = Pa),
-      (l.getStatusMentioned = Na),
-      (l.getIsWamoSub = Ma),
-      (l.getHasPaidPartnershipLabel = wa),
-      (l.getAiProvenance = Aa),
-      (l.getIsAiContent = Fa),
-      (l.getIsVideoCall = Ba),
-      (l.getCallId = Wa),
-      (l.getCallOutcome = qa),
-      (l.getCallSilenceReason = Ua),
-      (l.getIsCallSilenced = Va),
-      (l.getIsMissedCall = Ha),
-      (l.getCallDuration = Ga),
-      (l.getIsVisibleCallLog = za),
-      (l.getBytesSent = ja),
-      (l.getBytesReceived = Ka),
-      (l.getCallParticipants = Xa),
-      (l.getIsCallLink = Ya),
-      (l.getCallLinkToken = Ja),
-      (l.getSelfOtherDeviceConnected = Za),
-      (l.getIsVoiceChat = ei),
-      (l.getScreenedElsewhere = ti),
-      (l.getIsAdHocGroupCall = ni),
-      (l.getIsGroupCall = ri),
-      (l.getFinalCallOutcome = oi),
-      (l.getGroupHistoryLastCountedMessageTimestamp = ii),
-      (l.getGroupHistoryBundleMetadata = li),
-      (l.getGroupHistoryIndividualMessageInfo = si),
-      (l.getGroupHistoryBundleMessageKey = ui),
-      (l.getIsEditedAfterReceivedAsHistory = ci),
-      (l.getGroupHistoryBundleSender = di),
-      (l.getIsGroupHistoryMessageInOwnChat = mi),
-      (l.isLocalChatListActivity = pi),
-      (l.isRealMessage = _i));
+      (l.getStarsCount = H),
+      (l.getViewed = G),
+      (l.getOriginalSelfAuthor = z),
+      (l.getKicTimestampMs = K),
+      (l.getList = Q),
+      (l.getLatestEditMsgKey = X),
+      (l.getEphemeralDuration = Y),
+      (l.getAfterReadDuration = J),
+      (l.getEphemeralSettingUser = ee),
+      (l.getT = te),
+      (l.getClientReceivedTsMillis = ne),
+      (l.getBackgroundColor = re),
+      (l.getHeaderType = oe),
+      (l.getInteractiveHeader = ae),
+      (l.getInteractiveType = ie),
+      (l.getBloksWidget = le),
+      (l.getFooter = se),
+      (l.getMentionedJidList = ue),
+      (l.getGroupMentions = ce),
+      (l.getQuotedMsg = de),
+      (l.getQuotedRemoteJid = me),
+      (l.getRcat = _e),
+      (l.getIsViewOnce = fe),
+      (l.getIsGif = ge),
+      (l.getGifAttribution = he),
+      (l.getCtwaContext = ye),
+      (l.getThreadIds = Ce),
+      (l.getMimetype = be),
+      (l.getFilehash = ve),
+      (l.getDeprecatedMms3Url = Se),
+      (l.getWaveform = Re),
+      (l.getDisappearingModeInitiator = Le),
+      (l.getDisappearingModeInitiatedByMe = ke),
+      (l.getActiveBotMsgStreamingInProgress = Ie),
+      (l.getBizBotType = Te),
+      (l.getBotTargetSenderJid = De),
+      (l.getIsSupportAIMessage = xe),
+      (l.getLastBotEditBodyLength = $e),
+      (l.getBotEditType = Pe),
+      (l.getForwardedNewsletterMessageInfo = Ne),
+      (l.getForwardedAiBotMessageInfo = Me),
+      (l.getNewsletterAdminInviteInfo = we),
+      (l.getNewsletterFollowerInviteInfo = Ae),
+      (l.getIsGroupStatus = Oe),
+      (l.getIsNewsletterStatus = Be),
+      (l.hasReshareAttribution = qe),
+      (l.getHasReshareAttribution = Ue),
+      (l.getIsNewsletterStatusReshare = Ve),
+      (l.getHasNonChannelReshareAttribution = He),
+      (l.getChannelReshareNewsletterId = Ge),
+      (l.getBizSource = ze),
+      (l.isBizSourceFromMarketingMessage = je),
+      (l.getIsMarketingMessage = Ke),
+      (l.getIsReply = Qe),
+      (l.getIsOpus = Xe),
+      (l.getRcatString = Ye),
+      (l.getHasMentionOfMe = Je),
+      (l.getLocal = Ze),
+      (l.getRepliedToMyMessage = et),
+      (l.getHasMentionAll = nt),
+      (l.getIsImportantMessage = rt),
+      (l.getBotPluginReferenceIndex = ot),
+      (l.getIsMeAddedToCommunityByOther = at),
+      (l.getIsUnreadType = it),
+      (l.countsTowardChatUnread = lt),
+      (l.getIs1to1Msg = st),
+      (l.getIsGroupMsg = ut),
+      (l.getIsNewsletterMsg = ct),
+      (l.getHasOriginatedFromNewsletter = dt),
+      (l.getIsStatus = mt),
+      (l.getIsNotification = pt),
+      (l.getIsSentByMe = _t),
+      (l.getSender = ft),
+      (l.getOriginalSender = gt),
+      (l.getIsReaction = ht),
+      (l.getIsFutureproof = yt),
+      (l.getIsStickerMsg = Ct),
+      (l.getIsAiSticker = vt),
+      (l.getIsCarouselCard = St),
+      (l.getHasThumbList = Lt),
+      (l.getIsKept = Et),
+      (l.getIsUnkept = kt),
+      (l.getIsPSA = It),
+      (l.getIsIAS = Tt),
+      (l.getIsAiHub = Dt),
+      (l.getIsCAPISupport = xt),
+      (l.getIsProductListMessage = $t),
+      (l.getTitle = Pt),
+      (l.getBody = Nt),
+      (l.getCaption = Mt),
+      (l.getComment = wt),
+      (l.getPollName = At),
+      (l.getPollOptions = Ft),
+      (l.getHasContributedPollOptions = Ot),
+      (l.getPollSelectableOptionsCount = Bt),
+      (l.getPollInvalidated = Wt),
+      (l.getPollType = qt),
+      (l.getPollCorrectOptionIndex = Ut),
+      (l.getPollEndTime = Vt),
+      (l.getPollHideVoterNames = Ht),
+      (l.getPollVotesSnapshot = Gt),
+      (l.getQuarantineExtractedText = zt),
+      (l.getEventName = jt),
+      (l.getEventDescription = Kt),
+      (l.getEventStartTime = Qt),
+      (l.getEventEndTime = Xt),
+      (l.getEventJoinLink = Yt),
+      (l.getEventLocation = Jt),
+      (l.getIsEventCanceled = Zt),
+      (l.getEventInvalidated = en),
+      (l.getEventIsScheduledCall = tn),
+      (l.getNativeFlowName = nn),
+      (l.getNativeFlowButtons = rn),
+      (l.getInteractivePayload = on),
+      (l.getGalaxyFlowDisabled = an),
+      (l.getSignupCtaTapped = ln),
+      (l.getPaymentCurrency = sn),
+      (l.getPaymentAmount1000 = un),
+      (l.getPaymentMessageReceiverJid = cn),
+      (l.getPaymentStatus = dn),
+      (l.getPaymentTxnStatus = mn),
+      (l.getPaymentNoteMsg = pn),
+      (l.getPaymentExpiryTimestamp = _n),
+      (l.getPaymentInviteServiceType = fn),
+      (l.getIsFromTemplate = gn),
+      (l.getIsLive = hn),
+      (l.getIsDynamicReplyButtonsMsg = yn),
+      (l.getDynamicReplyButtons = Cn),
+      (l.getIsEphemeral = bn),
+      (l.getIsEdited = vn),
+      (l.getIsEditProtocolMsg = Sn),
+      (l.getStatusCanvasColor = Rn),
+      (l.getIsUserCreatedType = Ln),
+      (l.getIsSentByMeFromWeb = En),
+      (l.getRevokeSender = kn),
+      (l.getIsRevokedByMe = In),
+      (l.getIsInternational = Tn),
+      (l.getIsBizNotification = Dn),
+      (l.getIsMedia = xn),
+      (l.getIsForwarded = $n),
+      (l.getForwardingScore = Pn),
+      (l.getForwardReachScore = Nn),
+      (l.getNumTimesForwarded = Mn),
+      (l.FREQUENTLY_FORWARDED_SENTINEL = wn),
+      (l.getIsFrequentlyForwarded = An),
+      (l.getIsQuestion = Fn),
+      (l.getIsSpoiler = On),
+      (l.getMyQuestionResponsesCount = Wn),
+      (l.getUnreadQuestionResponsesCount = Un),
+      (l.getQuestionReplyQuotedMessage = Vn),
+      (l.getIsQuestionReply = Hn),
+      (l.getNewsletterAdminProfile = Gn),
+      (l.getNewsletterAdminProfileId = zn),
+      (l.getHasNewsletterAdminProfile = jn),
+      (l.getDisplayedNewsletterAdminProfile = Xn),
+      (l.getShouldDisplayAsForwarded = Jn),
+      (l.getInvis = Zn),
+      (l.getIsNewMsg = er),
+      (l.getIsSendFailure = tr),
+      (l.getIsFailed = nr),
+      (l.getVcard = rr),
+      (l.getDescription = or),
+      (l.getMatchedText = ar),
+      (l.getThumbnail = ir),
+      (l.getThumbnailHQ = lr),
+      (l.getMusicArtwork = sr),
+      (l.getMusicData = ur),
+      (l.getRichPreviewType = cr),
+      (l.getPaymentLinkMetadata = dr),
+      (l.getFaviconMMSMetadata = mr),
+      (l.getPaymentLinkPreviewMetaTags = pr),
+      (l.getHasPaymentLinkTrustSignals = _r),
+      (l.getLinkPreview = fr),
+      (l.getSupportsMessageFooter = gr),
+      (l.getSupportsMessageFooterLinks = hr),
+      (l.INITIAL_PAGE_SIZE = yr),
+      (l.getInitialPageSize = Cr),
+      (l.getIsInitialE2ENotification = br),
+      (l.getIsDisappearingModeSystemMessage = vr),
+      (l.getKicSender = Rr),
+      (l.getEphemeralExpirationTimestamp = Lr),
+      (l.getIsRevoke = Er),
+      (l.getRevokeDuration = kr),
+      (l.getWamEditType = Ir),
+      (l.getWamDisappearingModeTrigger = Tr),
+      (l.getWamDisappearingModeInitiatedByMe = Dr),
+      (l.getWamDisappearingModeInitiator = xr),
+      (l.getInviteCode = $r),
+      (l.getInviteCodeExp = Pr),
+      (l.getInviteGrp = Nr),
+      (l.getInviteGrpName = Mr),
+      (l.getInviteGrpJpegThum = wr),
+      (l.getInviteGrpType = Ar),
+      (l.getIsGroupsV4InviteExpired = Fr),
+      (l.getIsNewsletterAdminInviteExpired = Or),
+      (l.getProductListHeaderImage = Wr),
+      (l.getIsAckPlayable = qr),
+      (l.isAckPlayableType = Ur),
+      (l.getHasReaction = Vr),
+      (l.getTemplateParams = Hr),
+      (l.getClientUrl = Gr),
+      (l.getLoc = zr),
+      (l.getLat = jr),
+      (l.getLng = Kr),
+      (l.getShareDuration = Qr),
+      (l.getFinalLat = Xr),
+      (l.getFinalLng = Yr),
+      (l.getStar = Jr),
+      (l.getCurrencyCode = Zr),
+      (l.getPriceAmount1000 = eo),
+      (l.getSalePriceAmount1000 = to),
+      (l.getIsVcardOverMmsDocument = no),
+      (l.getInteractiveAnnotations = ro),
+      (l.getFirstMusicAnnotation = io),
+      (l.isStatusWithMusic = lo),
+      (l.isNewsletterMsgWithMusic = so),
+      (l.isStatusWithEmbeddedMessages = uo),
+      (l.getFirstMusicAnnotationEmbeddedContent = co),
+      (l.getMessageSecret = mo),
+      (l.getBroadcast = po),
+      (l.getVcardList = _o),
+      (l.getVcardFormattedName = fo),
+      (l.getLabels = go),
+      (l.getAgentId = ho),
+      (l.getUrl = yo),
+      (l.getRetailerId = Co),
+      (l.getBusinessOwnerJid = bo),
+      (l.getProductId = vo),
+      (l.getProductImageCount = So),
+      (l.getIsMdHistoryMsg = Ro),
+      (l.getCampaignId = Lo),
+      (l.getPmCampaignId = Eo),
+      (l.getFilename = ko),
+      (l.getSmbClientCampaignId = Io),
+      (l.getBusinessInteractionPills = To),
+      (l.getIsCaptionByUser = Do),
+      (l.getDoNotPlayInline = xo),
+      (l.getThumbnailDirectPath = $o),
+      (l.getThumbnailHeight = Po),
+      (l.getThumbnailWidth = No),
+      (l.getOrderTitle = Mo),
+      (l.getItemCount = wo),
+      (l.getTotalAmount1000 = Ao),
+      (l.getTotalCurrencyCode = Fo),
+      (l.getFutureproofType = Oo),
+      (l.getFutureproofSubtype = Bo),
+      (l.getEphemeralOutOfSync = Wo),
+      (l.getIsAvatar = qo),
+      (l.getBizPrivacyStatus = Uo),
+      (l.getVerifiedBizName = Vo),
+      (l.getMediaKey = Ho),
+      (l.getMessage = Go),
+      (l.getSize = zo),
+      (l.getMediaPngThumbnail = jo),
+      (l.getHostedBizEncStateMismatch = Ko),
+      (l.getAeaAutoUpgrade = Qo),
+      (l.getInstantPlayedSelf = Xo),
+      (l.getIsBotFutureproofPlaceholder = Yo),
+      (l.getIsViewOncePlaceholder = Jo),
+      (l.getIsBotQuery = Zo),
+      (l.getIsCoexV2Relay = ea),
+      (l.getIsBizBot1pMessage = ta),
+      (l.getIsBizBot1pResponse = na),
+      (l.getBotPluginSearchProvider = oa),
+      (l.getBotPluginSearchUrl = aa),
+      (l.getBotResponseTargetId = ia),
+      (l.getBotPluginSearchQuery = la),
+      (l.getBotPluginType = sa),
+      (l.getBotMessageDisclaimerText = ua),
+      (l.getBotMessageOrigins = ca),
+      (l.getIsBotProactiveMessage = da),
+      (l.getRichResponse = ma),
+      (l.getUnifiedResponse = pa),
+      (l.getUnifiedResponseMutationMediaList = _a),
+      (l.getIsBotSearchResponse = fa),
+      (l.getIsMetaBotResponse = ga),
+      (l.getIsHatchBotResponse = ha),
+      (l.isMetaBotResponseToMyInvoke = ya),
+      (l.getIsMetaBotInvokeResponse = Ca),
+      (l.getIsBotResponse = ba),
+      (l.getShouldShowEditedIndicator = Ra),
+      (l.getIsBotFeedbackMessage = La),
+      (l.getHsmTag = Ea),
+      (l.getIsAuthenticationMessage = ka),
+      (l.getIsMarketingTemplateTag = Ia),
+      (l.getIsRevokeForMsgFromOrDeliveredToBot = Da),
+      (l.getIsBotPluginCarouselMsg = xa),
+      (l.getBotPluginMaybeParent = $a),
+      (l.getBotReelPluginThumbnailCdnUrl = Pa),
+      (l.getIsBizContentPlaceholder = Na),
+      (l.getStatusMentioned = Ma),
+      (l.getIsWamoSub = wa),
+      (l.getHasPaidPartnershipLabel = Aa),
+      (l.getAiProvenance = Fa),
+      (l.getIsAiContent = Oa),
+      (l.getIsVideoCall = Wa),
+      (l.getCallId = qa),
+      (l.getCallOutcome = Ua),
+      (l.getCallSilenceReason = Va),
+      (l.getIsCallSilenced = Ha),
+      (l.getIsMissedCall = Ga),
+      (l.getCallDuration = za),
+      (l.getIsVisibleCallLog = ja),
+      (l.getBytesSent = Ka),
+      (l.getBytesReceived = Qa),
+      (l.getCallParticipants = Ya),
+      (l.getIsCallLink = Ja),
+      (l.getCallLinkToken = Za),
+      (l.getSelfOtherDeviceConnected = ei),
+      (l.getIsVoiceChat = ti),
+      (l.getScreenedElsewhere = ni),
+      (l.getIsAdHocGroupCall = ri),
+      (l.getIsGroupCall = oi),
+      (l.getFinalCallOutcome = ai),
+      (l.getGroupHistoryLastCountedMessageTimestamp = li),
+      (l.getGroupHistoryBundleMetadata = si),
+      (l.getGroupHistoryIndividualMessageInfo = ui),
+      (l.getGroupHistoryBundleMessageKey = ci),
+      (l.getIsEditedAfterReceivedAsHistory = di),
+      (l.getGroupHistoryBundleSender = mi),
+      (l.getIsGroupHistoryMessageInOwnChat = pi),
+      (l.isLocalChatListActivity = _i),
+      (l.isRealMessage = fi));
   },
   98,
 );

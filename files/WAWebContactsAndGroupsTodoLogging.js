@@ -1,6 +1,6 @@
 __d(
   "WAWebContactsAndGroupsTodoLogging",
-  ["WAWebContactsAndGroupsLogging"],
+  ["WAWebContactsAndGroupsJoinRequestKind", "WAWebContactsAndGroupsLogging"],
   function (t, n, r, o, a, i, l) {
     var e = "things_to_do",
       s = { hide: "hide_also", hide_undo: "hide_undo_also" },
@@ -13,34 +13,38 @@ __d(
         growthSuggestion: "growth",
         joinRequests: "join_requests",
         mediaAlbum: "media_album",
+        mention: "mention",
         newMedia: "new_media",
         openPoll: "open_poll",
         pastEvent: "past_event",
         personMediaAlbum: "media_album_person",
         pollResults: "poll_results",
+        reply: "reply",
         restrictedChats: "restricted_chats",
         saveContact: "save_suggestion",
       },
-      c = new Set([
+      c = { forYou: "for_you", updates: "updates" },
+      d = new Set([
         "join_request_approve",
         "join_request_approve_all",
         "join_request_reject",
       ]);
-    function d(e) {
+    function m(e) {
       return u[e];
     }
-    function m(t, n) {
+    function p(t, n) {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: n,
         itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleItemNumber(
           t.key,
         ),
+        joinRequestKind: E(t, n),
         position: t.position,
         surface: e,
         target: u[t.kind],
       });
     }
-    function p(t, n) {
+    function _(t, n) {
       (n === void 0 && (n = "hide"),
         o("WAWebContactsAndGroupsLogging").logPeopleActions(
           t.map(function (t, r) {
@@ -55,11 +59,11 @@ __d(
           }),
         ));
     }
-    function _(t, n) {
+    function f(t, n) {
       var r = [
         { action: "inventory", itemCount: t.length, surface: e, target: "all" },
       ].concat(
-        f(t).map(function (t) {
+        g(t).map(function (t) {
           var n = t[0],
             r = t[1];
           return {
@@ -69,7 +73,7 @@ __d(
             target: u[n],
           };
         }),
-        f(n).map(function (t) {
+        g(n).map(function (t) {
           var n = t[0],
             r = t[1];
           return {
@@ -82,7 +86,7 @@ __d(
       );
       o("WAWebContactsAndGroupsLogging").logPeopleInventory(r);
     }
-    function f(e) {
+    function g(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
@@ -93,7 +97,7 @@ __d(
         Array.from(t)
       );
     }
-    function g(t, n, r) {
+    function h(t, n, r) {
       o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
         {
           action: "poll_vote",
@@ -110,7 +114,7 @@ __d(
         r,
       );
     }
-    function h(t, n) {
+    function y(t, n) {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: n,
         itemCount: 1,
@@ -122,7 +126,7 @@ __d(
         target: u[t.kind],
       });
     }
-    function y(t) {
+    function C(t) {
       var n = t.key;
       n != null &&
         o("WAWebContactsAndGroupsLogging").logPeopleItemSeen(n, {
@@ -133,26 +137,30 @@ __d(
           target: u[t.kind],
         });
     }
-    function C(e, t) {
+    function b(e, t) {
       o("WAWebContactsAndGroupsLogging").logPeopleSectionSeen(u[e], t);
     }
-    function b(t, n, r, a) {
+    function v(e, t) {
+      o("WAWebContactsAndGroupsLogging").logPeopleSectionSeen(c[e], t);
+    }
+    function S(t, n, r, a) {
       var i = r.errorCode,
         l = r.failedCount,
         s = r.isSuccessful,
-        d = r.itemCount;
+        c = r.itemCount;
       o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
         {
           action: n,
-          durationMs: c.has(n) ? a.thingsToDoShownMs : null,
+          durationMs: d.has(n) ? a.thingsToDoShownMs : null,
           errorCode: s ? null : i,
           failedCount: l,
           isSuccessful: s,
-          itemCount: d,
+          itemCount: c,
           itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleTapItemNumber(
             a,
             t.key,
           ),
+          joinRequestKind: E(t, n),
           position: t.position,
           surface: e,
           target: u[t.kind],
@@ -160,45 +168,54 @@ __d(
         a,
       );
     }
-    function v(t, n, r, a) {
+    function R(t, n, r, a) {
       var i = r.errorCode,
         l = r.failedCount,
         s = r.isSuccessful,
-        d = r.itemCount;
+        c = r.itemCount;
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: n,
-        durationMs: c.has(n)
+        durationMs: d.has(n)
           ? o("WAWebContactsAndGroupsLogging").getTimeSinceThingsToDoShown()
           : null,
         errorCode: s ? null : i,
         failedCount: l,
         isSuccessful: s,
-        itemCount: d,
+        itemCount: c,
         itemNumber: o(
           "WAWebContactsAndGroupsLogging",
         ).getPeopleItemNumberInVisit(t.key, a.visitId),
+        joinRequestKind: E(t, n),
         position: t.position,
         surface: e,
         target: u[t.kind],
       });
     }
-    function S() {
+    function L() {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: "panel_close",
         surface: e,
       });
     }
-    ((l.getTodoLogTarget = d),
-      (l.logTodoAction = m),
-      (l.logTodoKindsHidden = p),
-      (l.logTodoInventory = _),
-      (l.logTodoVoteOutcome = g),
-      (l.logTodoItemHidden = h),
-      (l.logTodoItemSeen = y),
-      (l.logTodoKindSeen = C),
-      (l.logTodoDecisionOutcome = b),
-      (l.logTodoDecision = v),
-      (l.logTodoPanelClose = S));
+    function E(e, t) {
+      return e.kind === "joinRequests" && t.startsWith("join_request_")
+        ? o("WAWebContactsAndGroupsJoinRequestKind").getTodoJoinRequestKind(
+            e.key,
+          )
+        : null;
+    }
+    ((l.getTodoLogTarget = m),
+      (l.logTodoAction = p),
+      (l.logTodoKindsHidden = _),
+      (l.logTodoInventory = f),
+      (l.logTodoVoteOutcome = h),
+      (l.logTodoItemHidden = y),
+      (l.logTodoItemSeen = C),
+      (l.logTodoKindSeen = b),
+      (l.logTodoHeadingSeen = v),
+      (l.logTodoDecisionOutcome = S),
+      (l.logTodoDecision = R),
+      (l.logTodoPanelClose = L));
   },
   98,
 );

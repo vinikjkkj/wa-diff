@@ -195,7 +195,7 @@ __d(
               return e.parentMsg;
             }),
         ),
-        await B(e),
+        await W(e),
         await o("WAWebMsgStoreExtensions").handleStoredMessageEdits(e)),
         t.length &&
           o("WAWebBackendApi").frontendFireAndForget(
@@ -421,7 +421,7 @@ __d(
                 d.push(
                   a.bulkCreateOrMerge(
                     s.map(function (e, t) {
-                      return q(W(e), m[t]);
+                      return U(q(e), m[t]);
                     }),
                   ),
                 );
@@ -534,7 +534,7 @@ __d(
           o("WAWebMessageEditUtils").getMsgEditType(e.type),
           "Unsupported message type for edits",
         ),
-        d = O(e, t, c, u);
+        d = B(e, t, c, u);
       o("WAWebMsgGetters").getIsSentByMe(e) &&
         t.count != null &&
         (d.count = t.count);
@@ -578,7 +578,7 @@ __d(
           e.botEditType != null) &&
           ((d.botEditType = t.botEditType),
           (d.botEditTargetId = t.botEditTargetId)),
-        M(e, t, d),
+        w(e, t, d),
         o("WAWebMsgGetters").getGroupHistoryBundleMessageKey(e))
       ) {
         var v = o("WAWebMsgGetters").getGroupHistoryIndividualMessageInfo(e);
@@ -592,17 +592,21 @@ __d(
         protocolMsg: t,
         editedMsgData: d,
         clientReceivedTsMillis: s,
+        editReadyTsMillis: M(s),
         isLatest: _,
         mentionOfMe: h,
       };
     }
-    function M(e, t, n) {
+    function M(e) {
+      return e != null ? o("WATimeUtils").unixTimeMs() : null;
+    }
+    function w(e, t, n) {
       var r = o(
         "WAWebMaibaAiHubSettledProgressEdit",
       ).getMaibaAiHubSettledProgressEditViewMode(e, t);
       r != null && (n.viewMode = r);
     }
-    function w(e) {
+    function A(e) {
       return babelHelpers.extends(
         { aiThreadInfo: e.aiThreadInfo },
         e.botResponseId != null ? { botResponseId: e.botResponseId } : null,
@@ -618,7 +622,7 @@ __d(
         },
       );
     }
-    function A(e) {
+    function F(e) {
       var t;
       return {
         deprecatedMms3Url: e.deprecatedMms3Url,
@@ -646,7 +650,7 @@ __d(
         kind: "image",
       };
     }
-    function F(e) {
+    function O(e) {
       return {
         deprecatedMms3Url: e.deprecatedMms3Url,
         directPath: e.directPath,
@@ -675,7 +679,7 @@ __d(
         kind: "video",
       };
     }
-    function O(e, t, n, r) {
+    function B(e, t, n, r) {
       var a = babelHelpers.extends(
         {
           latestEditMsgKey: t.latestEditMsgKey,
@@ -699,7 +703,7 @@ __d(
             u,
             c,
             d = !!t.matchedText || !!t.description || !!t.title;
-          return babelHelpers.extends({}, a, w(t), {
+          return babelHelpers.extends({}, a, A(t), {
             subtype: d ? "url" : void 0,
             body: t.body,
             mentionedJidList: t.mentionedJidList,
@@ -744,7 +748,7 @@ __d(
         case o("WAWebMessageEditUtils").MsgEditType.PollEdit:
           return babelHelpers.extends({}, a, { pollName: t.pollName });
         case o("WAWebMessageEditUtils").MsgEditType.RichResponseEdit:
-          return babelHelpers.extends({}, a, w(t), {
+          return babelHelpers.extends({}, a, A(t), {
             richResponse: t.richResponse,
             unifiedResponse: t.unifiedResponse,
             unifiedResponseRawData: t.unifiedResponseRawData,
@@ -760,15 +764,15 @@ __d(
           var m = t.mimetype;
           if (m != null) {
             if (m.startsWith("image"))
-              return babelHelpers.extends({}, a, w(t), A(t), { subtype: null });
+              return babelHelpers.extends({}, a, A(t), F(t), { subtype: null });
             if (m.startsWith("video"))
-              return babelHelpers.extends({}, a, w(t), F(t), { subtype: null });
+              return babelHelpers.extends({}, a, A(t), O(t), { subtype: null });
           }
-          return babelHelpers.extends({}, a, w(t), { type: "loading_media" });
+          return babelHelpers.extends({}, a, A(t), { type: "loading_media" });
         }
       }
     }
-    async function B(e) {
+    async function W(e) {
       var t = new Map(),
         n = new Map();
       for (var r of e) {
@@ -796,7 +800,7 @@ __d(
         n.size &&
           (await o("WAWebApiChatUnreadMention").addUnreadMentionChat(n)));
     }
-    function W(e) {
+    function q(e) {
       var t = o("WAWebMsgStoreExtensions").omitColumnsPreservedAcrossEdits(
           o("WAWebDBMessageSerialization").dbRowFromMessage(e),
         ),
@@ -808,7 +812,7 @@ __d(
         ? t
         : babelHelpers.extends({}, t, { hasLink: n });
     }
-    function q(e, t) {
+    function U(e, t) {
       return t == null ||
         o(
           "WAWebDBReadReceiptOriginBindings",

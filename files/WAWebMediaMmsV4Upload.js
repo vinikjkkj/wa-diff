@@ -927,7 +927,7 @@ __d(
           )
           .catching(t)
           .tags("non-sad")
-          .sendLogs("media-upload-released-blob", { sampling: 0.01 }),
+          .sendLogs("media-upload-released-blob", { sampling: 0.1 }),
         e.clearBlob(),
         r
       );

@@ -100,6 +100,8 @@ __d(
           .CHANNEL_PRODUCER_INSIGHTS_GROWTH,
         "channel-insights-followers": o("WAWebWamEnumTsSurface").TS_SURFACE
           .CHANNEL_PRODUCER_INSIGHTS_FOLLOWERS,
+        "channel-message-insights": o("WAWebWamEnumTsSurface").TS_SURFACE
+          .CHANNEL_MESSAGE_INSIGHTS,
         "channel-notifications-settings": o("WAWebWamEnumTsSurface").TS_SURFACE
           .CHANNEL_NOTIFICATIONS_SETTINGS,
         "channel-settings": o("WAWebWamEnumTsSurface").TS_SURFACE

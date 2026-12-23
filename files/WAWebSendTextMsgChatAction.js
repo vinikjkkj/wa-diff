@@ -128,47 +128,47 @@ __d(
       }
     }
     async function h(t, n, a) {
-      var i, l, c, d, m, _;
+      var i, l, c, d, m;
       a === void 0 && (a = {});
-      var f = (n || "").trim();
-      if (f === "") return null;
-      var h = a,
-        y = h.aiMediaCollectionInfo,
-        b = h.aiThreadInfo,
-        v = h.ctwaContext,
-        S = h.encryptedCommentFields,
-        R = h.groupMentions,
-        L = h.isQuestion,
-        E = h.isWamoSub,
-        k = h.linkPreview,
-        I = h.mentionedJidList,
-        T = h.paymentLinkMetadata,
-        D = h.questionReplyQuotedMessage,
-        x = h.quotedMsg,
-        $ = h.quotedMsgAdminGroupJid,
-        P = h.quotedMsgAdminGroupSubject,
-        N = h.quotedMsgAdminParentGroupJid,
-        M = h.selectedCarouselCardIndex,
-        w = h.selectedId,
-        A = h.selectedIndex,
-        F = h.threadIds;
+      var _ = (n || "").trim();
+      if (_ === "") return null;
+      var f = a,
+        h = f.aiMediaCollectionInfo,
+        y = f.aiThreadInfo,
+        b = f.ctwaContext,
+        v = f.encryptedCommentFields,
+        S = f.groupMentions,
+        R = f.isQuestion,
+        L = f.isWamoSub,
+        E = f.linkPreview,
+        k = f.mentionedJidList,
+        I = f.paymentLinkMetadata,
+        T = f.questionReplyQuotedMessage,
+        D = f.quotedMsg,
+        x = f.quotedMsgAdminGroupJid,
+        $ = f.quotedMsgAdminGroupSubject,
+        P = f.quotedMsgAdminParentGroupJid,
+        N = f.selectedCarouselCardIndex,
+        M = f.selectedId,
+        w = f.selectedIndex,
+        A = f.threadIds;
       o("WAWebPresenceChatAction").clearPresence(t);
-      var O;
-      if (x) O = x.msgContextInfo(t.id);
-      else if ($ != null && P != null && N != null)
-        O = {
-          quotedRemoteJid: $,
-          quotedGroupSubject: P,
-          quotedParentGroupJid: N,
+      var F;
+      if (D) F = D.msgContextInfo(t.id);
+      else if (x != null && $ != null && P != null)
+        F = {
+          quotedRemoteJid: x,
+          quotedGroupSubject: $,
+          quotedParentGroupJid: P,
         };
-      else if ($ != null) O = { quotedRemoteJid: $ };
-      else if (L === !0)
+      else if (x != null) F = { quotedRemoteJid: x };
+      else if (R === !0)
         if (
           o("WAWebQuestionsGatingUtils").isQuestionSenderEnabledForMsgType(
             o("WAWebMsgType").MSG_TYPE.CHAT,
           )
         )
-          O = { isQuestion: !0 };
+          F = { isQuestion: !0 };
         else
           return (
             o("WALogger")
@@ -187,13 +187,13 @@ __d(
               ),
             null
           );
-      else if (D)
+      else if (T)
         if (
           o("WAWebQuestionsGatingUtils").isQuestionReplySenderEnabledForMsgType(
             o("WAWebMsgType").MSG_TYPE.CHAT,
           )
         )
-          O = { questionReplyQuotedMessage: D };
+          F = { questionReplyQuotedMessage: T };
         else
           return (
             o("WALogger")
@@ -212,149 +212,146 @@ __d(
               ),
             null
           );
-      var B = g(t),
-        W = babelHelpers.extends({}, k),
-        q = babelHelpers.extends(
+      var O = g(t),
+        B = babelHelpers.extends({}, E),
+        W = babelHelpers.extends(
           {},
-          W,
-          O,
+          B,
+          F,
           {
-            mentionedJidList: I,
-            groupMentions: R,
-            ctwaContext: v,
-            body: f,
+            mentionedJidList: k,
+            groupMentions: S,
+            ctwaContext: b,
+            body: _,
             isSpoiler:
-              o("WAWebSpoilerFormatRegex").hasSpoilerMarkup(f) &&
+              o("WAWebSpoilerFormatRegex").hasSpoilerMarkup(_) &&
               o("WAWebABProps").getABPropConfigValue(
                 "is_spoiler_rich_format_sender_enabled",
               ),
-            subtype: r("isEmptyObject")(W) ? null : "url",
+            subtype: r("isEmptyObject")(B) ? null : "url",
             urlText: t.urlText,
             urlNumber: t.urlNumber,
             botMsgBodyType: a.botMsgBodyType,
           },
           await o("WAWebMsgDataUtils").genOutgoingMsgData(t, "chat"),
           {
-            paymentLinkMetadata: T,
-            limitSharing: B,
-            threadIds: F,
-            aiThreadInfo: b,
-            aiMediaCollectionInfo: y,
+            paymentLinkMetadata: I,
+            limitSharing: O,
+            threadIds: A,
+            aiThreadInfo: y,
+            aiMediaCollectionInfo: h,
           },
           o("WAWebGetEphemeralFieldsMsgActionsUtils").getEphemeralFields(t),
         ),
-        U = await o(
+        q = await o(
           "WAWebMaybeGetAppendedAiThreadAttributes",
-        ).maybeGetAppendedAiThreadAttributes(q),
-        V = U[0],
-        H = U[1];
+        ).maybeGetAppendedAiThreadAttributes(W),
+        U = q[0],
+        V = q[1];
       (o("WAWebBotFrontendLoggingUtils").maybeLogFirstPromptSentInAiThread(
         t,
-        babelHelpers.extends({}, q, { threadIds: V }),
+        babelHelpers.extends({}, W, { threadIds: U }),
       ),
-        (q.threadIds = V),
-        (q.aiThreadInfo = H),
-        (q.threadIds =
+        (W.threadIds = U),
+        (W.aiThreadInfo = V),
+        (W.threadIds =
           (i = o(
             "WAWebMaybeGetAppendedViewRepliesThreadId",
-          ).maybeGetAppendedViewRepliesThreadId(q)) != null
+          ).maybeGetAppendedViewRepliesThreadId(W)) != null
             ? i
-            : q.threadIds),
-        (q.botModeSelection =
-          (l = q.botModeSelection) != null
+            : W.threadIds),
+        (W.botModeSelection =
+          (l = W.botModeSelection) != null
             ? l
             : o("WAWebMaybeGetBotModeSelection").maybeGetBotModeSelection(
                 t,
-                q,
+                W,
               )),
-        (q.botModeOverride =
-          (c = q.botModeOverride) != null
-            ? c
-            : o(
-                "WAWebMaybeGetBotModeSelection",
-              ).maybeGetBotDynamicModeSelection(t, q)),
         t.urlText && (t.urlText = void 0),
         t.urlNumber && (t.urlNumber = void 0),
-        A != null &&
-          ((q.type = "template_button_reply"),
-          (q.selectedId = w),
-          (q.selectedIndex = A),
-          (q.selectedCarouselCardIndex = M)));
-      var G = o("WAWebPrivacyMode_WORKER_INCOMPATIBLE").getPrivacyModeFromModel(
+        w != null &&
+          ((W.type = "template_button_reply"),
+          (W.selectedId = M),
+          (W.selectedIndex = w),
+          (W.selectedCarouselCardIndex = N)));
+      var H = o("WAWebPrivacyMode_WORKER_INCOMPATIBLE").getPrivacyModeFromModel(
         t.id,
       );
       if (
-        (G != null && (q.privacyModeWhenSent = G),
-        (q.agentId = o("WAWebBizAgentAction").getAgentId(q)),
+        (H != null && (W.privacyModeWhenSent = H),
+        (W.agentId = o("WAWebBizAgentAction").getAgentId(W)),
         o("WAWebBotBaseGating").isBotEnabled() &&
           (!o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() ||
-            ((d = t.groupMetadata) == null ? void 0 : d.isOpenBotGroup) !== !0))
+            ((c = t.groupMetadata) == null ? void 0 : c.isOpenBotGroup) !== !0))
       ) {
-        var z = C(t, I);
-        if (z != null) {
-          q.invokedBotWid = z;
-          var j = x == null ? void 0 : x.botTargetSenderJid;
-          j != null &&
-            !o("WAWebUserUtils").isMeAccount(j) &&
-            (q.botTargetSenderJid = x == null ? void 0 : x.botTargetSenderJid);
+        var G = C(t, k);
+        if (G != null) {
+          W.invokedBotWid = G;
+          var z = D == null ? void 0 : D.botTargetSenderJid;
+          z != null &&
+            !o("WAWebUserUtils").isMeAccount(z) &&
+            (W.botTargetSenderJid = D == null ? void 0 : D.botTargetSenderJid);
         }
       }
-      var K = t.isCAGAdmin(),
-        Q = q.subtype === "url",
-        X = !!(
+      var j = t.isCAGAdmin(),
+        K = W.subtype === "url",
+        Q = !!(
           o("WAWebBotBaseGating").isBotEnabled() &&
-          (m = q.invokedBotWid) != null &&
-          m.isBot()
+          (d = W.invokedBotWid) != null &&
+          d.isBot()
         ),
-        Y = !!(
-          q.to.isBot() &&
-          (o("WAWebBotBaseGating").isBotEnabled() || q.to.isSupportAgentBot())
+        X = !!(
+          W.to.isBot() &&
+          (o("WAWebBotBaseGating").isBotEnabled() || W.to.isSupportAgentBot())
         ),
-        J =
+        Y =
           o("WAWebMessagingGatingUtils").isReportingTokenSendingEnabled() &&
           o(
             "WAWebMessagePluginGenerateReportingTokenContent",
-          ).isMsgTypeReportingTokenCompatible(q.type, q.subtype),
-        Z =
-          q.messageSecret == null &&
+          ).isMsgTypeReportingTokenCompatible(W.type, W.subtype),
+        J =
+          W.messageSecret == null &&
           (await o("WAWebCoexV2RelayEligibility").genIsCoexV2RelayEligibleSend(
-            q.to,
+            W.to,
           ));
-      ((K || Q || X || Y || J || Z) &&
-        (q.messageSecret = self.crypto.getRandomValues(new Uint8Array(32))),
-        (X ||
+      ((j || K || Q || X || Y || J) &&
+        (W.messageSecret = self.crypto.getRandomValues(new Uint8Array(32))),
+        (Q ||
           (o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() &&
-            ((_ = t.groupMetadata) == null ? void 0 : _.isOpenBotGroup) ===
+            ((m = t.groupMetadata) == null ? void 0 : m.isOpenBotGroup) ===
               !0)) &&
-          (q.botMessageSecret = await o(
+          (W.botMessageSecret = await o(
             "WAWebBotMessageSecret",
-          ).genBotMsgSecretFromMsgSecret(q.messageSecret)));
-      var ee = o("WAWebBotGroupGatingUtils").getSendGroupBotParticipant(
+          ).genBotMsgSecretFromMsgSecret(W.messageSecret)));
+      var Z = o("WAWebBotGroupGatingUtils").getSendGroupBotParticipant(
         t.groupMetadata,
       );
-      if ((ee != null && (q.botGroupParticipant = ee), X || Y)) {
-        var te;
-        if ((X ? (te = q.invokedBotWid) : Y && (te = q.to), te != null)) {
-          var ne,
-            re =
-              (ne = o("WAWebBotProfileCollection").BotProfileCollection.get(
-                te,
+      if ((Z != null && (W.botGroupParticipant = Z), Q || X)) {
+        var ee;
+        if ((Q ? (ee = W.invokedBotWid) : X && (ee = W.to), ee != null)) {
+          var te,
+            ne =
+              (te = o("WAWebBotProfileCollection").BotProfileCollection.get(
+                ee,
               )) == null
                 ? void 0
-                : ne.personaId;
-          re != null && (q.botPersonaId = re);
+                : te.personaId;
+          ne != null && (W.botPersonaId = ne);
         }
       }
-      var oe = await o(
+      W.botModeOverride = o(
+        "WAWebMaybeGetBotModeSelection",
+      ).prepareBotDynamicModeOverride(t, W);
+      var re = await o(
         "WAWebPrepareBotMetricsMetadata",
-      ).prepareBotMetricsMetadata(q);
-      ((q.botMetricsMetadata = oe),
-        x &&
-          x.type === o("WAWebMsgType").MSG_TYPE.PRODUCT &&
+      ).prepareBotMetricsMetadata(W);
+      ((W.botMetricsMetadata = re),
+        D &&
+          D.type === o("WAWebMsgType").MSG_TYPE.PRODUCT &&
           p
             .load()
             .then(function (e) {
-              return e.logProductMessageBusinessSend(x, x.sessionId);
+              return e.logProductMessageBusinessSend(D, D.sessionId);
             })
             .catch(function (e) {
               o("WALogger")
@@ -368,30 +365,30 @@ __d(
                 )
                 .sendLogs("send-text-msg-catalog-log-load-failed");
             }),
-        S &&
-          ((q.type = o("WAWebMsgType").MSG_TYPE.COMMENT),
-          (q.encIv = S == null ? void 0 : S.encIv),
-          (q.encPayload = S == null ? void 0 : S.encPayload),
-          (q.targetMessageKey = S == null ? void 0 : S.targetMessageKey)),
-        E === !0 &&
+        v &&
+          ((W.type = o("WAWebMsgType").MSG_TYPE.COMMENT),
+          (W.encIv = v == null ? void 0 : v.encIv),
+          (W.encPayload = v == null ? void 0 : v.encPayload),
+          (W.targetMessageKey = v == null ? void 0 : v.targetMessageKey)),
+        L === !0 &&
           o("WAWebChatGetters").getIsNewsletter(t) &&
           o(
             "WAWebNewsletterGatingUtils",
           ).isWamoSubCreatorExperienceSupported() &&
-          (q.isWamoSub = !0));
-      var ae = 0;
+          (W.isWamoSub = !0));
+      var oe = 0;
       return (
         a.maybeNonJidMentioned === !0 &&
-          /@all\b/g.test(f) &&
-          (ae |= r("WAWebNonJidMentionType").MENTION_ALL),
-        ae > 0 && (q.nonJidMentions = ae),
+          /@all\b/g.test(_) &&
+          (oe |= r("WAWebNonJidMentionType").MENTION_ALL),
+        oe > 0 && (W.nonJidMentions = oe),
         a.hatchRequest != null &&
-          (q.hatchMetadataSync = {
+          (W.hatchMetadataSync = {
             type: "req",
-            requestId: q.id.id,
+            requestId: W.id.id,
             request: a.hatchRequest,
           }),
-        q
+        W
       );
     }
     async function y(e, t, n, a) {

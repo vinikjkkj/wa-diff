@@ -345,6 +345,9 @@ __d(
         "wa_web_hq_image_thumbnail_in_chat_scans",
       );
     }
+    function q() {
+      return o("WAWebABProps").getABPropConfigValue("disable_auto_download");
+    }
     ((l.getMaxNumberSelectableMedia = e),
       (l.hasBotMediaSelectionLimit = s),
       (l.supportsMultipleUploads = u),
@@ -376,7 +379,8 @@ __d(
       (l.isMediaAutoDownloadQualityAutoEnabled = F),
       (l.isHdDownloadNuxEnabled = O),
       (l.resolveEffectiveAutoDownloadMediaQuality = B),
-      (l.getHQImageThumbnailInChatScans = W));
+      (l.getHQImageThumbnailInChatScans = W),
+      (l.isMediaAutoDownloadDisabled = q));
   },
   98,
 );

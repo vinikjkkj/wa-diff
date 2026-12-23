@@ -758,16 +758,15 @@ __d(
       if (t != null) {
         var n = U,
           r = t.playbackAudioContext,
-          a = t.getAudioElement(),
-          i =
-            e === "output-switch"
-              ? o("WAWebVoipAudioTopologyODS").getTopologySinkAfterSwitch(r, a)
-              : o("WAWebVoipAudioTopologyODS").getActiveTopologySinkId(r, a);
+          a = o("WAWebVoipAudioTopologyODS").getSettledTopologySinkId(
+            r,
+            t.getAudioElement(),
+          );
         await o("WAWebVoipAudioTopologyODS").sampleAudioDeviceTopology(
           e,
           n == null ? void 0 : n.audioStream,
           o("WAWebAudioDeviceSelectedState").getCurrentSelectedAudioDevice(),
-          i,
+          a,
         );
       }
     }

@@ -347,6 +347,7 @@ __d(
             (e.myQuestionResponsesCount = o("WAWebBaseModel").prop(0)),
             (e.readQuestionResponsesCount = o("WAWebBaseModel").prop(0)),
             (e.forwardsCount = o("WAWebBaseModel").prop(0)),
+            (e.starsCount = o("WAWebBaseModel").prop(0)),
             (e.forwardingScore = o("WAWebBaseModel").prop()),
             (e.forwardReachScore = o("WAWebBaseModel").prop(null)),
             (e.labels = o("WAWebBaseModel").prop()),

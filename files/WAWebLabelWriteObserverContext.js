@@ -4,9 +4,11 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = (s || (s = o("react"))).createContext,
-      c = u(null);
-    function d(t, n) {
+      u,
+      c,
+      d = (c || (c = o("react"))).createContext,
+      m = d(null);
+    function p(t, n) {
       try {
         t == null ||
           t.onLabelCreate == null ||
@@ -27,7 +29,46 @@ __d(
           .sendLogs("lists-label-create-observer-failed");
       }
     }
-    ((l.LabelWriteObserverContext = c), (l.notifyLabelCreate = d));
+    function _(e, t) {
+      try {
+        e == null || e.onMembershipWrite == null || e.onMembershipWrite(t);
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[lists] label write observer failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .sendLogs("lists-label-write-observer-failed");
+      }
+    }
+    function f(e, t) {
+      try {
+        return (
+          e == null || e.onMembershipCommit == null || e.onMembershipCommit(t),
+          !0
+        );
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[lists] membership commit observer failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("lists-membership-commit-observer-failed"),
+          !1
+        );
+      }
+    }
+    ((l.LabelWriteObserverContext = m),
+      (l.notifyLabelCreate = p),
+      (l.notifyLabelMembershipWrite = _),
+      (l.notifyLabelMembershipCommit = f));
   },
   98,
 );

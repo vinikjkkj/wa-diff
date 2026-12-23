@@ -1,6 +1,6 @@
 __d(
   "WAWebSwObjectStores",
-  ["WALogger", "WAWebIndexedDB", "nullthrows"],
+  ["WALogger", "WAWebIndexedDB", "getErrorSafe", "justknobx", "nullthrows"],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
@@ -8,15 +8,16 @@ __d(
       c,
       d,
       m,
-      p = "sw",
-      _ = 2,
-      f = { prefs: {}, pp: {}, stickers: {} },
-      g;
-    function h() {
+      p,
+      _ = "sw",
+      f = 2,
+      g = { prefs: {}, pp: {}, stickers: {} },
+      h;
+    function y() {
       return (
-        g ||
-        (g = new Promise(function (t, n) {
-          var a = r("nullthrows")(r("WAWebIndexedDB")).open(p, _);
+        h ||
+        (h = new Promise(function (t, n) {
+          var a = r("nullthrows")(r("WAWebIndexedDB")).open(_, f);
           ((a.onupgradeneeded = function (t) {
             var n = a.result;
             t.target.transaction.onerror = function (t) {
@@ -29,12 +30,16 @@ __d(
                 t.target.error,
               );
             };
-            for (var r in f)
+            for (var r in g)
               (n.objectStoreNames.contains(r) && n.deleteObjectStore(r),
-                n.createObjectStore(r, f[r]));
+                n.createObjectStore(r, g[r]));
           }),
             (a.onsuccess = function () {
-              t(a.result);
+              var e = a.result;
+              ((e.onversionchange = function () {
+                C() || (e.close(), (h = void 0));
+              }),
+                t(e));
             }),
             (a.onerror = function () {
               n(a.error);
@@ -49,20 +54,38 @@ __d(
                 ])),
               e,
             ),
-            (g = void 0),
+            (h = void 0),
             e
           );
         }))
       );
     }
-    var y = (function () {
+    function C() {
+      try {
+        return r("justknobx")._("9293") === !0;
+      } catch (e) {
+        return (
+          o("WALogger")
+            .ERROR(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[sw-db] close on versionchange killswitch read failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("sw-db-close-on-versionchange-killswitch-read-failed"),
+          !1
+        );
+      }
+    }
+    var b = (function () {
         function e(e) {
           ((this.storeName = e), (this.storeCache = {}));
         }
         var t = e.prototype;
         return (
           (t.$1 = async function (t, n) {
-            var e = await h(),
+            var e = await y(),
               r = e
                 .transaction([this.storeName], "readwrite")
                 .objectStore(this.storeName),
@@ -82,8 +105,8 @@ __d(
               ? this.storeCache[t]
               : (this.storeCache[t] = this.$1("get", [t]).catch(function (n) {
                   (o("WALogger").WARN(
-                    u ||
-                      (u = babelHelpers.taggedTemplateLiteralLoose([
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
                         "Unable to fetch from db, object store: ",
                         ", key: ",
                         ", error: ",
@@ -102,8 +125,8 @@ __d(
               (this.storeCache[t] = Promise.resolve(n)),
               this.$1("put", [n, t]).catch(function (r) {
                 o("WALogger").WARN(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
                       "Unable to put to db, object store: ",
                       ", key: ",
                       ", value: ",
@@ -124,8 +147,8 @@ __d(
               (this.storeCache[t] = Promise.resolve(void 0)),
               this.$1("delete", [t]).catch(function (n) {
                 o("WALogger").WARN(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                  m ||
+                    (m = babelHelpers.taggedTemplateLiteralLoose([
                       "Unable to delete in db, object store: ",
                       ", key: ",
                       ", error: ",
@@ -144,8 +167,8 @@ __d(
               (this.storeCache = {}),
               this.$1("clear").catch(function (t) {
                 o("WALogger").WARN(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
                       "Unable to clear object store: ",
                       ", error: ",
                       "",
@@ -159,10 +182,10 @@ __d(
           e
         );
       })(),
-      C = { ObjectStore: y };
-    for (var b in f) C[b] = new y(b);
-    var v = C;
-    l.default = v;
+      v = { ObjectStore: b };
+    for (var S in g) v[S] = new b(S);
+    var R = v;
+    l.default = R;
   },
   98,
 );

@@ -24,8 +24,8 @@ __d(
       h = { kind: "failed", reason: "offline" },
       y = Promise.resolve();
     function C() {
-      return R(_, async function (e) {
-        var t = await Promise.all([E(e), k(e, "soul"), k(e, "memory")]),
+      return L(_, async function (e) {
+        var t = await Promise.all([k(e), I(e, "soul"), I(e, "memory")]),
           n = t[0],
           r = n.isProfileRead,
           o = n.profile,
@@ -43,11 +43,16 @@ __d(
       });
     }
     function b(e) {
-      return R(_, function (t) {
-        return L(t, e);
+      return v(
+        o("WAWebHatchAgentDocument.flow").HATCH_AGENT_DOCUMENT_FILE_NAMES[e],
+      );
+    }
+    function v(e) {
+      return L(_, function (t) {
+        return E(t, e);
       });
     }
-    function v(t, n) {
+    function S(t, n) {
       var r = new TextEncoder().encode(n);
       return r.length > m
         ? (o("WALogger")
@@ -59,13 +64,13 @@ __d(
             )
             .sendLogs("hatch-agent-documents-save-failed"),
           Promise.resolve(g))
-        : R(h, function (e, n) {
-            return D(async function () {
+        : L(h, function (e, n) {
+            return x(async function () {
               if (
                 o("WAWebHatchVmConnection").getHatchVmAccountGeneration() !== n
               )
                 return p;
-              var a = await T(
+              var a = await D(
                   e,
                   o("WAWebHatchVmTransport").JarvisPaths.WORKSPACE_WRITE,
                   {
@@ -77,7 +82,7 @@ __d(
                       .HATCH_AGENT_DOCUMENT_FILE_NAMES[t],
                   },
                 ),
-                i = S(a)
+                i = R(a)
                   ? h
                   : ((typeof a == "object" && a !== null) ||
                         typeof a == "function") &&
@@ -130,10 +135,10 @@ __d(
             });
           });
     }
-    function S(e) {
+    function R(e) {
       return e.kind === "Failure" && e.reason === "NO_CHANNEL";
     }
-    async function R(e, t) {
+    async function L(e, t) {
       var n = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
         r = await o("WAWebHatchVmConnection").connectHatchVmApi();
       if (o("WAWebHatchVmConnection").getHatchVmAccountGeneration() !== n)
@@ -144,24 +149,23 @@ __d(
         ? a
         : p;
     }
-    function L(e, t) {
-      return D(function () {
-        return T(e, o("WAWebHatchVmTransport").JarvisPaths.WORKSPACE_READ, {
+    function E(e, t) {
+      return x(function () {
+        return D(e, o("WAWebHatchVmTransport").JarvisPaths.WORKSPACE_READ, {
           len: o("WAWebHatchAgentDocument.flow")
             .HATCH_AGENT_DOCUMENT_READ_BYTES,
           offset: 0,
-          path: o("WAWebHatchAgentDocument.flow")
-            .HATCH_AGENT_DOCUMENT_FILE_NAMES[t],
+          path: t,
         }).then(function (e) {
-          return I(
+          return T(
             e,
             o("WAWebHatchAgentDocumentDecoder").decodeHatchAgentDocumentRead(e),
           );
         });
       });
     }
-    function E(e) {
-      return D(function () {
+    function k(e) {
+      return x(function () {
         return e
           .request("GET", o("WAWebHatchVmTransport").JarvisPaths.IDENTITY, {
             responseShape: "flat-or-envelope",
@@ -192,19 +196,19 @@ __d(
           });
       });
     }
-    function k(e, t) {
-      return T(e, o("WAWebHatchVmTransport").JarvisPaths.WORKSPACE_STAT, {
+    function I(e, t) {
+      return D(e, o("WAWebHatchVmTransport").JarvisPaths.WORKSPACE_STAT, {
         path: o("WAWebHatchAgentDocument.flow").HATCH_AGENT_DOCUMENT_FILE_NAMES[
           t
         ],
       }).then(function (e) {
-        return I(
+        return T(
           e,
           o("WAWebHatchAgentDocumentDecoder").decodeHatchAgentDocumentStat(e),
         );
       });
     }
-    function I(e, t) {
+    function T(e, t) {
       return (
         t.kind === "failed" &&
           o("WALogger")
@@ -220,14 +224,14 @@ __d(
         t
       );
     }
-    function T(e, t, n) {
+    function D(e, t, n) {
       return e.request("POST", t, {
         body: new TextEncoder().encode(JSON.stringify(n)),
         responseShape: "flat-or-envelope",
         timeoutMs: d,
       });
     }
-    function D(e) {
+    function x(e) {
       var t = y.then(e);
       return (
         (y = t.then(
@@ -239,7 +243,8 @@ __d(
     }
     ((l.readHatchAgentDocumentsOverview = C),
       (l.readHatchAgentDocument = b),
-      (l.saveHatchAgentDocument = v));
+      (l.readHatchWorkspaceDocument = v),
+      (l.saveHatchAgentDocument = S));
   },
   98,
 );

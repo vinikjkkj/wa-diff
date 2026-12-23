@@ -71,7 +71,6 @@ __d(
     }
     ((l.GROUP_SETUP_STEP_COUNT = e),
       (l.isGroupCreatedThisWeek = c),
-      (l.isGroupCreatedThisWeekFor = d),
       (l.isGroupSetupCandidate = m),
       (l.isOwnNewGroupFor = p),
       (l.hasGroupSetupLeft = _),

@@ -1,15 +1,19 @@
 __d(
   "WAWebContactsAndGroupsSelectFirst",
-  [
-    "WAWebABProps",
-    "WAWebContactsAndGroupsGatingUtils",
-    "WAWebContactsAndGroupsViewPrefs",
-  ],
+  ["WAWebABProps", "WAWebContactsAndGroupsGatingUtils"],
   function (t, n, r, o, a, i, l) {
     function e(e) {
-      return e.isSelecting && (e.selected.size > 0 || !s());
+      return e.isSelecting && (e.selected.size > 0 || !u());
     }
-    function s() {
+    function s(e) {
+      return u() ? e.selected.size > 0 : e.isSelecting;
+    }
+    function u() {
+      return o(
+        "WAWebContactsAndGroupsGatingUtils",
+      ).isContactsAndGroupsEnabled();
+    }
+    function c() {
       return (
         o("WAWebContactsAndGroupsGatingUtils").isContactsAndGroupsEnabled() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -17,19 +21,10 @@ __d(
         )
       );
     }
-    function u(e, t, n) {
-      if (e == null || !e.isResting || !n) return e;
-      var r = o("WAWebContactsAndGroupsViewPrefs").getContactsAndGroupsView(
-        o("WAWebContactsAndGroupsViewPrefs").getSavedContactsAndGroupsViews(),
-        { id: t, kind: "contacts" },
-      );
-      return r === "grid"
-        ? babelHelpers.extends({}, e, { isResting: !1, isSelecting: !1 })
-        : e;
-    }
     ((l.hasContactSelectionStarted = e),
-      (l.isSelectFirstOn = s),
-      (l.getShownContactSelection = u));
+      (l.hasGroupSelectionStarted = s),
+      (l.areListCheckboxesAlwaysShown = u),
+      (l.isSelectFirstOn = c));
   },
   98,
 );

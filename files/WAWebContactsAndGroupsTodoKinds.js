@@ -1,6 +1,11 @@
 __d(
   "WAWebContactsAndGroupsTodoKinds",
-  ["compactMap"],
+  [
+    "WATimeUtils",
+    "WAWebClock",
+    "WAWebContactsAndGroupsTodoRecency",
+    "compactMap",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = [
         "joinRequests",
@@ -24,6 +29,8 @@ __d(
       u = ["current", "fixed", "sectionsByRecency", "feed", "previewByType"],
       c = [
         "joinRequests",
+        "mention",
+        "reply",
         "birthday",
         "event",
         "pastEvent",
@@ -53,21 +60,23 @@ __d(
       return (
         n === void 0 && (n = "current"),
         n === "current"
-          ? h(t, e, T)
+          ? h(t, e, $)
           : n === "fixed"
-            ? h(t, s, D)
+            ? h(t, s, P)
             : n === "sectionsByRecency"
               ? y(t)
               : n === "feed"
                 ? b(t)
                 : n === "previewByType"
                   ? v(t)
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          n,
-                      );
-                    })()
+                  : n === "v11"
+                    ? S(t)
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            n,
+                        );
+                      })()
       );
     }
     function g(e) {
@@ -89,15 +98,15 @@ __d(
         });
     }
     function y(e) {
-      return h(k(e), s, D).sort(function (e, t) {
-        return C(e.section) - C(t.section) || I(e.items[0], t.items[0]);
+      return h(D(e), s, P).sort(function (e, t) {
+        return C(e.section) - C(t.section) || x(e.items[0], t.items[0]);
       });
     }
     function C(e) {
       return e === "joinRequests" ? -1 : e === "media" ? 1 : 0;
     }
     function b(e) {
-      var t = k(e),
+      var t = D(e),
         n = [
           {
             items: t.filter(function (e) {
@@ -120,19 +129,19 @@ __d(
       });
     }
     function v(e) {
-      var t = k(e),
+      var t = D(e),
         n = t
           .filter(function (e) {
             var t = e.kind;
             return t !== "joinRequests";
           })
           .sort(function (e, t) {
-            return R(e.kind) - R(t.kind) || L(e, t);
+            return k(e.kind) - k(t.kind) || I(e, t);
           }),
         o = r("compactMap")(d, function (e) {
           return n.find(function (t) {
             var n = t.kind;
-            return S(n) === e;
+            return E(n) === e;
           });
         }),
         a = [].concat(
@@ -158,6 +167,63 @@ __d(
       });
     }
     function S(e) {
+      var t = D(e),
+        n = [
+          {
+            itemDividers: "none",
+            items: t.filter(function (e) {
+              var t = e.kind;
+              return t === "joinRequests";
+            }),
+            section: "joinRequests",
+          },
+          {
+            itemDividers: "none",
+            items: t.filter(function (e) {
+              var t = e.kind;
+              return L(t);
+            }),
+            section: "forYou",
+          },
+          {
+            itemDividers: "none",
+            items: R(
+              t.filter(function (e) {
+                var t = e.kind;
+                return t !== "joinRequests" && !L(t);
+              }),
+            ),
+            section: "updates",
+          },
+        ];
+      return n.filter(function (e) {
+        var t = e.items;
+        return t.length > 0;
+      });
+    }
+    function R(e) {
+      var t = o("WATimeUtils").unixTime(),
+        n = e.filter(function (e) {
+          return o("WAWebContactsAndGroupsTodoRecency").isTodoTimeReal(e, t);
+        }),
+        r = e.filter(function (e) {
+          return !o("WAWebContactsAndGroupsTodoRecency").isTodoTimeReal(e, t);
+        }),
+        a = n.findIndex(function (e) {
+          var t = e.time;
+          return (
+            t == null ||
+            o("WAWebClock").Clock.membershipApprovalRequestSectionDate(t)
+              .key !== "today"
+          );
+        }),
+        i = a === -1 ? n.length : a;
+      return [].concat(n.slice(0, i), r, n.slice(i));
+    }
+    function L(e) {
+      return e === "mention" || e === "reply";
+    }
+    function E(e) {
       return e === "mediaAlbum" || e === "personMediaAlbum" || e === "newMedia"
         ? "media"
         : e === "birthday"
@@ -168,7 +234,7 @@ __d(
               ? "events"
               : null;
     }
-    function R(e) {
+    function k(e) {
       return (function (e) {
         if (e === "media") return 0;
         if (e === "birthdays") return 1;
@@ -179,65 +245,67 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(S(e));
+      })(E(e));
     }
-    function L(e, t) {
-      if (S(e.kind) !== "events" || S(t.kind) !== "events") return 0;
-      var n = E(e) - E(t);
+    function I(e, t) {
+      if (E(e.kind) !== "events" || E(t.kind) !== "events") return 0;
+      var n = T(e) - T(t);
       return n !== 0 || e.startTime == null || t.startTime == null
         ? n
         : e.kind === "event"
           ? e.startTime - t.startTime
           : t.startTime - e.startTime;
     }
-    function E(e) {
+    function T(e) {
       var t = e.kind,
         n = e.startTime;
       return n == null ? 2 : t === "event" ? 0 : 1;
     }
-    function k(e) {
-      return [].concat(e).sort(I);
+    function D(e) {
+      return [].concat(e).sort(x);
     }
-    function I(e, t) {
+    function x(e, t) {
       var n, r;
       return (
         ((n = t.time) != null ? n : -1 / 0) -
           ((r = e.time) != null ? r : -1 / 0) || 0
       );
     }
-    function T(e) {
+    function $(e) {
       return e === "joinRequests"
         ? "joinRequests"
-        : e === "birthday"
-          ? "birthdays"
-          : e === "event" || e === "pastEvent"
-            ? "events"
-            : e === "groupSetup" ||
-                e === "adminPromotion" ||
-                e === "groupSuggestions" ||
-                e === "growthSuggestion" ||
-                e === "restrictedChats" ||
-                e === "newMedia"
-              ? "yourGroups"
-              : e === "pollResults" || e === "openPoll"
-                ? "polls"
-                : e === "saveContact"
-                  ? "suggestedContacts"
-                  : e === "mediaAlbum" || e === "personMediaAlbum"
-                    ? "media"
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            e,
-                        );
-                      })();
+        : e === "mention" || e === "reply"
+          ? "forYou"
+          : e === "birthday"
+            ? "birthdays"
+            : e === "event" || e === "pastEvent"
+              ? "events"
+              : e === "groupSetup" ||
+                  e === "adminPromotion" ||
+                  e === "groupSuggestions" ||
+                  e === "growthSuggestion" ||
+                  e === "restrictedChats" ||
+                  e === "newMedia"
+                ? "yourGroups"
+                : e === "pollResults" || e === "openPoll"
+                  ? "polls"
+                  : e === "saveContact"
+                    ? "suggestedContacts"
+                    : e === "mediaAlbum" || e === "personMediaAlbum"
+                      ? "media"
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              e,
+                          );
+                        })();
     }
-    function D(e) {
+    function P(e) {
       return e === "newMedia"
         ? "media"
         : e === "restrictedChats"
           ? "restrictedChats"
-          : T(e);
+          : $(e);
     }
     ((l.TODO_SECTION_ORDER = e),
       (l.TODO_ORDERS = u),

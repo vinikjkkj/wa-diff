@@ -155,6 +155,7 @@ __d(
       p = { contact_request: u, pending: u, request_card: c, share_card: c },
       _ = {
         group_activity: e.FEATURE_ENTRY_POINT.GROUP_ACTIVITY,
+        invite_link: e.FEATURE_ENTRY_POINT.INVITE_LINK,
         settings: e.FEATURE_ENTRY_POINT.SETTINGS,
       },
       f = {

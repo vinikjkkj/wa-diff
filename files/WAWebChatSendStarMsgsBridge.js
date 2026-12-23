@@ -1,29 +1,23 @@
 __d(
   "WAWebChatSendStarMsgsBridge",
   [
-    "JSResourceForInteraction",
     "WALogger",
     "WAWebDBProcessMessage",
+    "WAWebNewsletterStarCountReporter",
     "WAWebStarMessageSync",
     "WAWebSyncdCoreApi",
     "WAWebSyncdWamAppState",
     "err",
-    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e,
-      s,
-      u,
-      c = r("JSResourceForInteraction")(
-        "WAWebNewsletterStarCountSender",
-      ).__setRef("WAWebChatSendStarMsgsBridge");
-    function d(e, t, n) {
-      return p(t, n);
+    var e, s;
+    function u(e, t, n) {
+      return d(t, n);
     }
-    function m(e, t) {
-      return p(e, !1);
+    function c(e, t) {
+      return d(e, !1);
     }
-    async function p(t, n) {
+    async function d(t, n) {
       n || o("WAWebSyncdWamAppState").addUnsetActionCount(t.length);
       var a = await r("WAWebStarMessageSync").getStarMessageMutations(
           t.map(function (e) {
@@ -84,26 +78,13 @@ __d(
           "setMessagesStarred",
         )
         .then(function () {
-          i.length > 0 && _(i, n);
+          i.length > 0 &&
+            o(
+              "WAWebNewsletterStarCountReporter",
+            ).reportNewsletterStarCountChange(i, n);
         });
     }
-    function _(e, t) {
-      c.load()
-        .then(function (n) {
-          return n.reportNewsletterStarCount(e, t);
-        })
-        .catch(function (e) {
-          o("WALogger")
-            .WARN(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
-                  "[newsletter-star-count] reporting the stars count change failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e));
-        });
-    }
-    ((l.sendStarMsgs = d), (l.sendUnstarAll = m));
+    ((l.sendStarMsgs = u), (l.sendUnstarAll = c));
   },
   98,
 );

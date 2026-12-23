@@ -741,6 +741,7 @@ __d(
         if (
           (n && n.then(o("WAWebMsgUtilsBridge").logMessageMetric),
           o("WAWebSendMsgEvents").SendMsgEvents.trigger("send_ack", e, {
+            errorCode: i.error,
             isAccepted: i.error == null,
           }),
           i.error != null)

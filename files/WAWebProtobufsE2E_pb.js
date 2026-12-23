@@ -798,6 +798,7 @@ __d(
         paymentDetailsMessage: [141, e.TYPES.MESSAGE, On],
         audioStickerPackMessage: [142, e.TYPES.MESSAGE, jt],
         upiQrImageMessage: [143, e.TYPES.MESSAGE, Fn],
+        forwardedInteractiveA2UiMessage: [144, e.TYPES.MESSAGE, jt],
       }),
       (et.name = "Message$StatusLinkPreviewMetadata"),
       (et.internalSpec = { style: [1, e.TYPES.ENUM, m] }),
@@ -2667,7 +2668,10 @@ __d(
         caption: [17, e.TYPES.STRING],
       }),
       (Xo.name = "ContextInfo$BusinessMessageForwardInfo"),
-      (Xo.internalSpec = { businessOwnerJid: [1, e.TYPES.STRING] }),
+      (Xo.internalSpec = {
+        businessOwnerJid: [1, e.TYPES.STRING],
+        originalMessageId: [2, e.TYPES.STRING],
+      }),
       (Yo.name = "MessageAssociation"),
       (Yo.internalSpec = {
         associationType: [1, e.TYPES.ENUM, Oe],

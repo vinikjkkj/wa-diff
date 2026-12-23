@@ -7,7 +7,7 @@ __d(
       return r("gkx")("22829") && !o("WAWebMobilePlatforms").isSMB();
     }
     function s(t) {
-      return e() && (!t || r("gkx")("30693"));
+      return e() && !t;
     }
     ((l.isChatlistWDSRowsEnabled = e), (l.isChatlistWDSRowsEnabledFor = s));
   },

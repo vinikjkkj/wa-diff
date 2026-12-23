@@ -14,114 +14,180 @@ __d(
       u = 20,
       c = "web.pathfinder.deferred_row_drop",
       d = 3e4,
-      m = 6e4,
-      p = 6e5;
-    function _(t, a, i, l) {
-      l === void 0 && (l = u);
-      var c = null,
-        _ = [],
-        y = !1,
-        C = 0,
+      m = 0.01,
+      p = 6e4,
+      _ = 6e5;
+    function f(e, t, a, i) {
+      i === void 0 && (i = u);
+      var l = null,
+        c = [],
+        m = !1,
+        f = 0,
         b = 0,
-        v = !1,
-        S = 0,
-        R = m,
-        L = new Set();
-      function E(t, n, a) {
-        if (!(!y || t !== C)) {
-          y = !1;
-          var l = _.length;
-          ((_ = []),
-            (b += l),
-            I(),
-            (S = self.performance.now() + R),
-            (R = Math.min(R * 2, p)),
-            !L.has(n) &&
-              (L.add(n),
-              o("WALogger")
-                .WARN(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "[pathfinder] emitter not loaded (",
-                      "): ",
-                      " rows dropped",
-                    ])),
-                  n,
-                  l,
-                )
-                .catching(r("getErrorSafe")(a))
-                .sendLogs(i)));
+        R = !1,
+        L = 0,
+        E = p,
+        k = 0,
+        I = new Set();
+      function T(e, t, n) {
+        if (!(!m || e !== f)) {
+          m = !1;
+          var o = c.length;
+          ((c = []),
+            (b += o),
+            $(),
+            (L = self.performance.now() + E),
+            (E = Math.min(E * 2, _)));
+          var i = r("getErrorSafe")(n),
+            l = C(t, i),
+            s = y(t, l);
+          I.has(s) || (I.add(s), h(t, o, i, l, a));
         }
       }
-      function k() {
-        y = !0;
-        var e = ++C;
+      function D(e) {
+        var t = "unexpected-load";
+        !I.has(t) && !C("load", e) && (I.add(t), h("load", 0, e, !1, a));
+      }
+      function x() {
+        m = !0;
+        var o = ++f;
         try {
-          var r = self.setTimeout(function () {
-            E(e, "timeout", f());
+          var a = self.setTimeout(function () {
+            ((k = o), T(o, "timeout", g()));
           }, d);
           (s || (s = n("Promise")))
             .resolve()
             .then(function () {
-              return t.load();
+              return e.load();
             })
             .then(
-              function (t) {
-                (self.clearTimeout(r), (c = t), e === C && (y = !1));
-                var n = _;
-                _ = [];
-                for (var o of n) a(t, o);
-                I();
+              function (e) {
+                (self.clearTimeout(a), (l = e), o === f && (m = !1));
+                var n = c;
+                c = [];
+                for (var r of n) t(e, r);
+                $();
               },
-              function (t) {
-                (self.clearTimeout(r), E(e, "load", t));
+              function (e) {
+                if ((self.clearTimeout(a), o === k)) {
+                  D(r("getErrorSafe")(e));
+                  return;
+                }
+                T(o, "load", e);
               },
             );
-        } catch (t) {
-          E(e, "load", t);
+        } catch (e) {
+          T(o, "load", e);
         }
       }
-      function I() {
+      function $() {
         if (b !== 0) {
           var e = b;
-          ((b = 0), g(e));
+          ((b = 0), v(e));
         }
       }
-      function T() {
+      function P() {
         (b++,
-          !v && ((v = !0), o("WAWebPageHideCallbacks").addPageHideCallback(I)));
+          !R && ((R = !0), o("WAWebPageHideCallbacks").addPageHideCallback($)));
       }
-      return function (e) {
-        if (c != null) {
-          a(c, e);
+      return function (n) {
+        if (l != null) {
+          t(l, n);
           return;
         }
-        var n = h(t);
-        if (n != null) {
-          ((c = n), a(n, e));
+        var r = S(e);
+        if (r != null) {
+          ((l = r), t(r, n));
           return;
         }
-        if (_.length >= l) {
-          T();
+        if (c.length >= i) {
+          P();
           return;
         }
-        if (!y && S > 0 && self.performance.now() < S) {
-          T();
+        if (!m && L > 0 && self.performance.now() < L) {
+          P();
           return;
         }
-        (_.push(e), y || k());
+        (c.push(n), m || x());
       };
     }
-    function f() {
+    function g() {
       var e = r("err")("[pathfinder] emitter load timed out after %s ms", d);
       return ((e.type = "warn"), e);
     }
-    function g(e) {
+    function h(t, n, r, a, i) {
+      var l = o("WALogger")
+        .WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "[pathfinder] emitter not loaded (",
+              "): ",
+              " rows dropped",
+            ])),
+          t,
+          n,
+        )
+        .catching(r);
+      if (a) {
+        l.sendLogs(i, {
+          sendLogsType: o("WALogger").SendLogsType.INVESTIGATION,
+          sampling: m,
+        });
+        return;
+      }
+      l.sendLogs(i);
+    }
+    function y(e, t) {
+      return e === "timeout"
+        ? "timeout"
+        : t
+          ? "expected-load"
+          : "unexpected-load";
+    }
+    function C(e, t) {
+      try {
+        var n, r;
+        if (e === "timeout") return !0;
+        var o = t.metadata;
+        if (
+          t.type !== "warn" ||
+          ((n = (r = t.opes_mids) == null ? void 0 : r.length) != null
+            ? n
+            : 0) > 0 ||
+          typeof (o == null ? void 0 : o.getAll) != "function"
+        )
+          return !1;
+        var a = b(o.getAll());
+        return (
+          a != null &&
+          a.length > 0 &&
+          a.every(function (e) {
+            return e === "0";
+          })
+        );
+      } catch (e) {
+        return !1;
+      }
+    }
+    function b(e) {
+      if (!Array.isArray(e)) return null;
+      var t = [];
+      for (var n of e) {
+        if (!Array.isArray(n)) return null;
+        var r = n[0],
+          o = n[1],
+          a = n[2];
+        if (r === "OPES" && o === "MID") return null;
+        r === "OPES" && o === "ERROR_CODE" && t.push(a);
+      }
+      return t;
+    }
+    function v(e) {
       try {
         r("WAWebODS").incr("web.pathfinder.deferred_row_drop", e);
       } catch (e) {}
     }
-    function h(e) {
+    function S(e) {
       try {
         return e.getModuleIfRequired();
       } catch (e) {
@@ -129,7 +195,7 @@ __d(
       }
     }
     ((l.PATHFINDER_DEFERRED_ROW_DROP_ODS_KEY = c),
-      (l.createPathfinderDeferredEmitter = _));
+      (l.createPathfinderDeferredEmitter = f));
   },
   98,
 );

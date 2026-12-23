@@ -49,6 +49,7 @@ __d(
     "WAWebSyncGroupBotSupportFields",
     "WAWebWamEnumPlaceholderPopulationType",
     "WAWebWid",
+    "WAWebWorkerOnlineMessageAdmission",
     "cr:37261",
     "getErrorSafe",
   ],
@@ -168,7 +169,16 @@ __d(
         (a = await o(
           "WAWebMaybeUpdateMessageThreadDetails",
         ).maybeUpdateMessageThreadDetails(a)),
-        o("WAWebApiFilterAndReplaceMessages").filterAndReplaceMessages(a)
+        o("WAWebApiFilterAndReplaceMessages").filterAndReplaceMessages(
+          a,
+          void 0,
+          void 0,
+          {
+            retainOrphanRevokes:
+              o("WAWebWorkerOnlineMessageAdmission")
+                .workerOnlineMessageAdmission.queue != null,
+          },
+        )
       );
     }
     function v(e) {

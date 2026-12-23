@@ -5,9 +5,9 @@ __d(
     "WAWebMexClient",
     "WAWebNotifyPhoneNumberSharingSettingsChanged",
     "WAWebPhoneNumberSharingPrivacyLists",
+    "WAWebPhoneNumberSharingSettingsAvailability",
     "WAWebPhoneNumberSharingSettingsRefresh",
     "WAWebPhoneNumberSharingSettingsRequests",
-    "WAWebPhoneNumberSharingSettingsUI",
     "WAWebPhoneNumberSharingSettingsUIGating",
     "WAWebSchemaPrivacyDisallowedList",
     "WAWebUpdatePhoneNumberSharingListMutation.graphql",
@@ -27,7 +27,7 @@ __d(
         var a;
         if (
           !(await o(
-            "WAWebPhoneNumberSharingSettingsUI",
+            "WAWebPhoneNumberSharingSettingsAvailability",
           ).isPhoneNumberSharingSettingsAvailable())
         )
           throw r("err")("phone-number-sharing: settings unavailable");

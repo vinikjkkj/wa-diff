@@ -20,7 +20,8 @@ __d(
     function s(e) {
       var t = String(e.displayStatus),
         n = e.issues;
-      return t === "STOPPED" ||
+      return t === "PAUSED" ||
+        t === "STOPPED" ||
         t === "COMPLETED" ||
         n === void 0 ||
         !o(

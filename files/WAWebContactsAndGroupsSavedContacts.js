@@ -15,54 +15,48 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = ["add", "remove", "reset"],
       s = null,
-      u = !0,
-      c = !1,
-      d = [],
-      m = new WeakMap(),
-      p = null,
-      _ = new Set();
-    function f() {
-      return (h(), u && ((u = !1), (c = !1), (d = C())), d);
-    }
-    function g(e) {
+      u = null,
+      c = !0,
+      d = !1,
+      m = !1,
+      p = [],
+      _ = new WeakMap(),
+      f = 0,
+      g = null,
+      h = null,
+      y = new Set();
+    function C() {
       return (
-        h(),
-        _.add(e),
+        v(),
+        m && ((m = !1), (c = c || !E())),
+        c && ((c = !1), (d = !1), (p = L())),
+        p
+      );
+    }
+    function b(e) {
+      return (
+        v(),
+        y.add(e),
         function () {
-          (_.delete(e), _.size === 0 && y());
+          (y.delete(e), y.size === 0 && R());
         }
       );
     }
-    function h() {
-      if (s == null) {
+    function v() {
+      if ((S(), s == null)) {
         var t = [].concat(
           e.map(function (e) {
             return new (o("WAWebUIListener").Listener)(
               o("WAWebContactCollection").ContactCollection,
               e,
-              v,
+              I,
             );
           }),
           [
             new (o("WAWebUIListener").Listener)(
               o("WAWebContactCollection").ContactCollection,
               "change",
-              b,
-            ),
-            new (o("WAWebUIListener").Listener)(
-              o("WAWebCmd").Cmd,
-              "set_collator",
-              v,
-            ),
-            new (o("WAWebUIListener").Listener)(
-              o("WAWebCmd").Cmd,
-              "on_ab_props_update_from_bridge",
-              v,
-            ),
-            new (o("WAWebUIListener").Listener)(
-              r("WAWebL10N"),
-              "locale_change",
-              v,
+              k,
             ),
           ],
         );
@@ -72,27 +66,50 @@ __d(
           (s = t));
       }
     }
-    function y() {
+    function S() {
+      if (u == null) {
+        var e = [
+          new (o("WAWebUIListener").Listener)(
+            o("WAWebCmd").Cmd,
+            "set_collator",
+            I,
+          ),
+          new (o("WAWebUIListener").Listener)(
+            o("WAWebCmd").Cmd,
+            "on_ab_props_update_from_bridge",
+            I,
+          ),
+          new (o("WAWebUIListener").Listener)(
+            r("WAWebL10N"),
+            "locale_change",
+            I,
+          ),
+        ];
+        (e.forEach(function (e) {
+          return e.engage();
+        }),
+          (u = e));
+      }
+    }
+    function R() {
       var e;
-      (p != null && (window.cancelAnimationFrame(p), (p = null)),
+      (h != null && (window.cancelAnimationFrame(h), (h = null)),
         (e = s) == null ||
           e.forEach(function (e) {
             return e.disengage();
           }),
         (s = null),
-        (u = !0),
-        (d = []),
-        (m = new WeakMap()));
+        (m = !0));
     }
-    function C() {
+    function L() {
       o("WAWebContactCollection").ContactCollection.ensureSorted();
-      var e = new WeakMap();
-      for (var t of o(
-        "WAWebContactCollection",
-      ).ContactCollection.getModelsArray())
-        e.set(t, L(t));
+      var e = o("WAWebContactCollection").ContactCollection.getModelsArray(),
+        t = new WeakMap();
+      for (var n of e) t.set(n, x(n));
       return (
-        (m = e),
+        (_ = t),
+        (f = e.length),
+        (g = r("WAWebL10N").getFullLocale()),
         o("WAWebContactsAndGroupsNameLetter").sortContactsByLetter(
           o("WAWebContactCollectionUtils").getFilteredContacts(
             o("WAWebContactCollection").ContactCollection,
@@ -101,36 +118,46 @@ __d(
         )
       );
     }
-    function b() {
+    function E() {
+      var e = o("WAWebContactCollection").ContactCollection.getModelsArray();
+      return (
+        e.length === f &&
+        r("WAWebL10N").getFullLocale() === g &&
+        e.every(function (e) {
+          return _.get(e) === x(e);
+        })
+      );
+    }
+    function k() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var o = t[0];
       if (
-        _.size === 0 ||
+        y.size === 0 ||
         !(o instanceof r("WAWebContactModel")) ||
-        m.get(o) !== L(o)
+        _.get(o) !== x(o)
       ) {
-        v();
+        I();
         return;
       }
-      ((c = !0), S());
+      ((d = !0), T());
     }
-    function v() {
-      ((u = !0), S());
+    function I() {
+      ((c = !0), T());
     }
-    function S() {
-      _.size === 0 || p != null || (p = window.requestAnimationFrame(R));
+    function T() {
+      y.size === 0 || h != null || (h = window.requestAnimationFrame(D));
     }
-    function R() {
-      ((p = null),
-        c && !u && (d = [].concat(d)),
-        (c = !1),
-        f(),
-        _.forEach(function (e) {
+    function D() {
+      ((h = null),
+        d && !c && (p = [].concat(p)),
+        (d = !1),
+        C(),
+        y.forEach(function (e) {
           return e();
         }));
     }
-    function L(e) {
+    function x(e) {
       var t, n, r, a, i;
       return [
         o("WAWebContactCollectionUtils").passesContactFilter(e, {}) ? "1" : "0",
@@ -144,7 +171,7 @@ __d(
           : "",
       ].join("");
     }
-    ((l.getSavedContacts = f), (l.subscribeToSavedContacts = g));
+    ((l.getSavedContacts = C), (l.subscribeToSavedContacts = b));
   },
   98,
 );

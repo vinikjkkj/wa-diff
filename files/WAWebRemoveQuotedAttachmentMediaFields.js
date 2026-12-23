@@ -16,6 +16,7 @@ __d(
         "editedMessage",
         "ephemeralMessage",
         "eventCoverImage",
+        "forwardedInteractiveA2UiMessage",
         "groupMentionedMessage",
         "groupStatusMentionMessage",
         "groupStatusMessage",

@@ -46,13 +46,14 @@ __d(
         ) * 1e3
       );
     }
-    async function f(e, t) {
-      (o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
-        t,
-        "storage_commit_start",
-      ),
+    async function f(e, t, n) {
+      (n === void 0 && (n = !1),
+        o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
+          t,
+          "storage_commit_start",
+        ),
         await Promise.all([
-          C(e, t),
+          C(e, t, n),
           o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
         ]),
         o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
@@ -134,14 +135,14 @@ __d(
         { all: Array.from(t), aggregatedReceipts: Array.from(n) }
       );
     }
-    async function C(e, t) {
-      var n = [];
+    async function C(e, t, n) {
+      var a = [];
       e.forEach(function (e) {
         var t = e.msg;
-        t != null && n.push(t);
+        t != null && a.push(t);
       });
-      var a = o("WAWebIdbTransactionCounter").getIdbTransactionCount(),
-        i = r("gkx")("20665")
+      var i = o("WAWebIdbTransactionCounter").getIdbTransactionCount(),
+        l = r("gkx")("20665")
           ? o(
               "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
             ).msgProcessReporter.startMarker(
@@ -149,20 +150,25 @@ __d(
                 .msgProcessReporter.stage.DBStoring,
             )
           : null,
-        l = o(
+        s = o(
           "WAWebKeepAndApplyBrazilPaymentStateUpdates",
-        ).withoutRoutedBrazilPaymentStateUpdates(n);
-      (await o("WAWebStoreMsgs").storeMsgs(l),
-        i == null || i(),
-        b(l),
+        ).withoutRoutedBrazilPaymentStateUpdates(a);
+      try {
+        await (n
+          ? o("WAWebStoreMsgs").storeMsgs(s, n)
+          : o("WAWebStoreMsgs").storeMsgs(s));
+      } finally {
+        l == null || l();
+      }
+      (b(s),
         o("WAWebMessageReceiveFlow").annotateMessageReceiveStorageCommit(t, {
-          batchSize: n.length,
+          batchSize: a.length,
           transactionCount:
-            o("WAWebIdbTransactionCounter").getIdbTransactionCount() - a,
+            o("WAWebIdbTransactionCounter").getIdbTransactionCount() - i,
         }),
         await o(
           "WAWebKeepAndApplyBrazilPaymentStateUpdates",
-        ).keepAndApplyBrazilPaymentStateUpdatesInBatch(n));
+        ).keepAndApplyBrazilPaymentStateUpdatesInBatch(a));
     }
     function b(e) {
       d.forEach(function (t) {

@@ -4,6 +4,7 @@ __d(
     "InsecureRandom",
     "WAPromiseDelays",
     "WAWebBackendErrors",
+    "WAWebBoolFunc",
     "WAWebGroupAdminRequestPacer",
     "WAWebMembershipApprovalRequestAction",
     "WAWebNoop",
@@ -20,9 +21,7 @@ __d(
       ]),
       d = ["change:state", "change:stream"],
       m = {
-        isClosed: function () {
-          return !1;
-        },
+        isClosed: o("WAWebBoolFunc").returnFalse,
         waitUntilOpen: function () {
           return Promise.resolve();
         },

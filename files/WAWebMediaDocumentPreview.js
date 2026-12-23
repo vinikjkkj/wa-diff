@@ -28,6 +28,7 @@ __d(
     "WAWebMsgType",
     "WDSIconIcVideocamFilled.react",
     "WDSPaddings.stylex",
+    "cr:37290",
     "react",
     "useWAWebCanFetchChatThumbnail",
     "useWAWebDocumentMediaType",
@@ -38,11 +39,13 @@ __d(
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
-      u = e || (e = o("react")),
-      c = e,
-      d = c.useEffect,
-      m = c.useRef,
-      p = {
+      u,
+      c = u || (u = o("react")),
+      d = u,
+      m = d.useEffect,
+      p = d.useRef,
+      _ = (e = n("cr:37290")) != null ? e : S,
+      f = {
         paddingBlock13: {
           paddingTop: "x1d0ri9u",
           paddingBottom: "x1ug4tga",
@@ -56,7 +59,7 @@ __d(
           $$css: !0,
         },
       },
-      _ = {
+      g = {
         textContainerPadding: { paddingInlineEnd: "xl3akx1", $$css: !0 },
         container: {
           boxSizing: "x9f619",
@@ -119,79 +122,125 @@ __d(
           color: "x17t9dm2",
           $$css: !0,
         },
+        slotCard: {
+          borderStartStartRadius: "x6nvzda",
+          borderStartEndRadius: "x4i4b9w",
+          borderEndEndRadius: "xhl9efl",
+          borderEndStartRadius: "xj65ea0",
+          $$css: !0,
+        },
+        slotDeepContainer: {
+          cursor: "xmper1u",
+          borderStartStartRadius: "x1bczwif",
+          borderStartEndRadius: "x17un8ov",
+          borderEndEndRadius: "x1e7945m",
+          borderEndStartRadius: "x11o6v7j",
+          $$css: !0,
+        },
+        slotContent: {
+          paddingTop: "x16ovd2e",
+          paddingInlineEnd: "x1nzty39",
+          paddingBottom: "x12xbjc7",
+          paddingInlineStart: "x12w63v0",
+          $$css: !0,
+        },
+        slotContentBelowCover: {
+          paddingTop: "x889kno",
+          paddingBottom: "x1a8lsjc",
+          paddingInlineStart: "x12w63v0",
+          paddingInlineEnd: "x1nzty39",
+          paddingLeft: null,
+          paddingRight: null,
+          $$css: !0,
+        },
+        slotTextAfterIcon: { marginInlineStart: "x150mmf0", $$css: !0 },
+        slotTextBesideThumbnail: {
+          paddingTop: "x14j8dk5",
+          paddingBottom: "xzq4f4z",
+          paddingInlineStart: "x12w63v0",
+          paddingInlineEnd: "x1nzty39",
+          paddingLeft: null,
+          paddingRight: null,
+          $$css: !0,
+        },
+        slotTextColumnBesideThumbnail: {
+          marginInlineStart: "x1lziwak",
+          $$css: !0,
+        },
       };
-    function f() {
-      return u.jsx("span", {
+    function h() {
+      return c.jsx("span", {
         className:
           "x1rg5ohu x6ikm8r x10wlt62 xlyipyv xuxw1ft xwcf1sq xdj266r x7g7pl8 xat24cr x1wbi8v6",
         children: "\u2022",
       });
     }
-    f.displayName = f.name + " [from " + i.id + "]";
-    function g(e) {
+    h.displayName = h.name + " [from " + i.id + "]";
+    function y(e) {
       var t = e.size;
       if (t == null || t <= 0) return null;
       var n = o("WAWebL10nFilesize").getL10nFilesize(t);
-      return u.jsxs(u.Fragment, {
+      return c.jsxs(c.Fragment, {
         children: [
-          u.jsx("span", {
+          c.jsx("span", {
             className: "x1rg5ohu x6ikm8r x10wlt62 xlyipyv xuxw1ft xwcf1sq",
             title: n,
             children: n,
           }),
-          u.jsx(f, {}),
+          c.jsx(h, {}),
         ],
       });
     }
-    g.displayName = g.name + " [from " + i.id + "]";
-    function h(e) {
+    y.displayName = y.name + " [from " + i.id + "]";
+    function C(e) {
       var t = e.count;
       if (t == null || t <= 0) return null;
       var n = s._(/*BTDS*/ "", [s._plural(t, "count")]);
-      return u.jsxs(u.Fragment, {
+      return c.jsxs(c.Fragment, {
         children: [
-          u.jsx("span", {
+          c.jsx("span", {
             className: "x1rg5ohu x6ikm8r x10wlt62 xlyipyv xuxw1ft xwcf1sq",
             title: String(n),
             children: n,
           }),
-          u.jsx(f, {}),
+          c.jsx(h, {}),
         ],
       });
     }
-    h.displayName = h.name + " [from " + i.id + "]";
-    function y(e) {
+    C.displayName = C.name + " [from " + i.id + "]";
+    function b(e) {
       var t = e.ext;
       if (t == null) return null;
       var n = t.toUpperCase();
-      return u.jsxs(u.Fragment, {
+      return c.jsxs(c.Fragment, {
         children: [
-          u.jsx("span", {
+          c.jsx("span", {
             "data-meta-key": "type",
             "data-testid": "type",
             className: "x1rg5ohu x6ikm8r x10wlt62 xlyipyv xuxw1ft xwcf1sq",
             title: n,
             children: n,
           }),
-          u.jsx(f, {}),
+          c.jsx(h, {}),
         ],
       });
     }
-    y.displayName = y.name + " [from " + i.id + "]";
-    function C(e) {
+    b.displayName = b.name + " [from " + i.id + "]";
+    function v(e) {
       var t,
         n,
         a = e.displayType,
         i = e.embedded,
         l = i === void 0 ? !1 : i,
-        c = e.msgKey,
-        C = e.ref,
-        b = e.showMessageMeta,
-        v = b === void 0 ? !1 : b,
-        S = r("useWAWebIsMsgTrusted")(c),
-        R = m(null),
-        L = o("useWAWebMsgValues").useMsgValues(
-          c,
+        u = e.msgKey,
+        d = e.ref,
+        v = e.showMessageMeta,
+        S = v === void 0 ? !1 : v,
+        R = r("useWAWebIsMsgTrusted")(u),
+        L = _(!1, !l),
+        E = p(null),
+        k = o("useWAWebMsgValues").useMsgValues(
+          u,
           o("WAWebMsgCasts").castToDocumentOrInteractiveMsg,
           [
             o("WAWebMsgGetters").getAck,
@@ -209,20 +258,20 @@ __d(
             o("WAWebMsgGetters").getT,
           ],
         ),
-        E = L[0],
-        k = L[1],
-        I = L[2],
-        T = L[3],
-        D = L[4],
-        x = L[5],
-        $ = L[6],
-        P = L[7],
-        N = L[8],
-        M = L[9],
-        w = L[10],
-        A = L[11],
-        F = L[12],
-        O = o("useWAWebMediaDataValues").useMediaDataValues(A, [
+        I = k[0],
+        T = k[1],
+        D = k[2],
+        x = k[3],
+        $ = k[4],
+        P = k[5],
+        N = k[6],
+        M = k[7],
+        w = k[8],
+        A = k[9],
+        F = k[10],
+        O = k[11],
+        B = k[12],
+        W = o("useWAWebMediaDataValues").useMediaDataValues(O, [
           o("WAWebMediaDataGetters").getMediaStage,
           o("WAWebMediaDataGetters").getFilename,
           o("WAWebMediaDataGetters").getPageCount,
@@ -233,63 +282,63 @@ __d(
           o("WAWebMediaDataGetters").getLoadedSize,
           o("WAWebMediaDataGetters").getFilehash,
         ]),
-        B = O[0],
-        W = O[1],
-        q = O[2],
-        U = O[3],
-        V = O[4],
-        H = O[5],
-        G = O[6],
-        z = O[7],
-        j = O[8],
-        K =
-          P === o("WAWebMsgType").MSG_TYPE.DOCUMENT
+        q = W[0],
+        U = W[1],
+        V = W[2],
+        H = W[3],
+        G = W[4],
+        z = W[5],
+        j = W[6],
+        K = W[7],
+        Q = W[8],
+        X =
+          M === o("WAWebMsgType").MSG_TYPE.DOCUMENT
             ? o("WAWebFilenameManager").getDefaultName({
-                t: F,
-                type: P,
-                mimetype: M,
-                filename: W,
-                caption: k,
+                t: B,
+                type: M,
+                mimetype: A,
+                filename: U,
+                caption: T,
                 vcardList: null,
                 isVcardOverMmsDocument: !1,
               })
-            : W,
-        Q = r("useWAWebDocumentMediaType")({ mimetype: V, filename: K }),
-        X =
-          Q.mime != null &&
-          o("WAWebMediaMessageGetValidatedProperties").isMediaMimeType(Q.mime),
-        Y =
-          Q.mime != null &&
-          (X || o("WAWebMimeTypes").previewType(Q.mime) != null),
-        J = !!((T || N) && k),
-        Z = J
+            : U,
+        Y = r("useWAWebDocumentMediaType")({ mimetype: G, filename: X }),
+        J =
+          Y.mime != null &&
+          o("WAWebMediaMessageGetValidatedProperties").isMediaMimeType(Y.mime),
+        Z =
+          Y.mime != null &&
+          (J || o("WAWebMimeTypes").previewType(Y.mime) != null),
+        ee = !!((x || w) && T),
+        te = ee
           ? null
-          : u.jsxs("div", {
+          : c.jsxs("div", {
               className:
                 "xx3o462 x1ncwhqj xyqdw3p xyri2b xg8j3zb x1c1uobl x152skdk x1bvqhpb xt1z7ec x1yp9nv9 x186kree x1y04bub x1duis28",
               children: [
-                o("WAWebMessageUiUtils").ETA_SUPPORTED_STATES.has(B)
-                  ? u.jsx(r("WAWebMediaTimeLeftEta.react"), {
-                      size: U,
-                      loadedSize: z,
+                o("WAWebMessageUiUtils").ETA_SUPPORTED_STATES.has(q)
+                  ? c.jsx(r("WAWebMediaTimeLeftEta.react"), {
+                      size: H,
+                      loadedSize: K,
                       sampling: 3,
-                      xstyle: _.metaValue,
-                      children: u.jsx(f, {}),
+                      xstyle: g.metaValue,
+                      children: c.jsx(h, {}),
                     })
-                  : u.jsxs(u.Fragment, {
+                  : c.jsxs(c.Fragment, {
                       children: [
-                        u.jsx(h, { count: Y ? q : null }),
-                        u.jsx(y, { ext: Q.ext }),
+                        c.jsx(C, { count: Z ? V : null }),
+                        c.jsx(b, { ext: Y.ext }),
                       ],
                     }),
-                u.jsx(g, { size: U }),
+                c.jsx(y, { size: H }),
               ],
             }),
-        ee = r("useWAWebStableCallback")(function () {
+        ne = r("useWAWebStableCallback")(function () {
           var e;
-          if (!(!Y || G)) {
+          if (!(!Z || j)) {
             var t =
-              (e = o("WAWebMsgCollection").MsgCollection.get(c)) == null
+              (e = o("WAWebMsgCollection").MsgCollection.get(u)) == null
                 ? void 0
                 : e.safe();
             if (
@@ -308,67 +357,68 @@ __d(
             }
           }
         }),
-        te = r("useWAWebCanFetchChatThumbnail")(c);
-      d(
+        re = r("useWAWebCanFetchChatThumbnail")(u);
+      m(
         function () {
-          te && ee();
+          re && ne();
         },
-        [ee, te],
+        [ne, re],
       );
-      var ne = "xiy17q3 x1tbiz1a x1gnnpzl x23j0i4",
-        re = K || s._(/*BTDS*/ ""),
-        oe = o("WAWebMediaDocumentUtils").useMediaAction(c, {
+      var oe = "xiy17q3 x1tbiz1a x1gnnpzl x23j0i4",
+        ae = X || s._(/*BTDS*/ ""),
+        ie = o("WAWebMediaDocumentUtils").useMediaAction(u, {
           getZoomNode: function () {
-            return R.current;
+            return E.current;
           },
         }),
-        ae = oe[0],
-        ie = oe[1],
-        le = babelHelpers.extends({}, ae);
-      a === o("WAWebDisplayType").DISPLAY_TYPE.EDITING && (le.onClick = null);
-      var se = Y && (H != null ? H : G) != null,
-        ue = u.jsx("div", {
+        le = ie[0],
+        se = ie[1],
+        ue = babelHelpers.extends({}, le);
+      a === o("WAWebDisplayType").DISPLAY_TYPE.EDITING && (ue.onClick = null);
+      var ce = Z && (z != null ? z : j) != null,
+        de = c.jsx("div", {
           className:
             "x6ikm8r x10wlt62 xlyipyv x1yn0g08 x104kibb x1h7i4cw x1ua5tub",
-          children: u.jsx(o("WAWebEmojiText.react").EmojiText, {
-            text: re,
-            dirMismatch: x !== r("WAWebL10N").isRTL(),
+          children: c.jsx(o("WAWebEmojiText.react").EmojiText, {
+            text: ae,
+            dirMismatch: P !== r("WAWebL10N").isRTL(),
             direction: "auto",
             breakWord: !0,
           }),
         }),
-        ce = X && S && se,
-        de =
-          v &&
-          u.jsx("div", {
+        me = J && R && ce,
+        pe = R && Z && !me,
+        _e =
+          S &&
+          c.jsx("div", {
             className: "x10l6tqk xxx7yvo xbfrwjf",
-            children: u.jsx(o("WAWebMessageMeta.react").Meta, { msgKey: c }),
+            children: c.jsx(o("WAWebMessageMeta.react").Meta, { msgKey: u }),
           }),
-        me = u.jsxs(o("WAWebFlex.react").FlexRow, {
+        fe = c.jsxs(o("WAWebFlex.react").FlexRow, {
           xstyle: [
-            l ? _.embeddedContent : _.deepContainerContent,
+            l ? g.embeddedContent : g.deepContainerContent,
             o("WDSPaddings.stylex").wdsPaddings.padding0,
           ],
           children: [
-            u.jsx(r("WAWebFlexItem.react"), {
+            c.jsx(r("WAWebFlexItem.react"), {
               shrink: 0,
               grow: 0,
-              children: u.jsxs("div", {
+              children: c.jsxs("div", {
                 className: "x1n2onr6",
                 children: [
-                  u.jsx(r("WAWebMediaThumbnail.react"), {
-                    msgKey: c,
+                  c.jsx(r("WAWebMediaThumbnail.react"), {
+                    msgKey: u,
                     containerClassName: "xcbkimw x1n2onr6 xjzcg3w",
                     childClassName:
                       "x1agz8ms xiy17q3 x18d0r48 x5yr21d x10l6tqk xh8yej3",
                   }),
-                  M != null &&
-                    M !== "" &&
+                  A != null &&
+                    A !== "" &&
                     o(
                       "WAWebMediaMessageGetValidatedProperties",
-                    ).isVideoMimeType(M) &&
-                    u.jsx(r("WDSIconIcVideocamFilled.react"), {
-                      xstyle: _.mediaThumbVideoIcon,
+                    ).isVideoMimeType(A) &&
+                    c.jsx(r("WDSIconIcVideocamFilled.react"), {
+                      xstyle: g.mediaThumbVideoIcon,
                       height: 14,
                       width: 14,
                       testid: "msg-video",
@@ -376,94 +426,112 @@ __d(
                 ],
               }),
             }),
-            u.jsxs(o("WAWebFlex.react").FlexRow, {
+            c.jsxs(o("WAWebFlex.react").FlexRow, {
               align: "start",
-              xstyle: [_.textContainerPadding, p.paddingBlock13],
+              xstyle: L
+                ? g.slotTextBesideThumbnail
+                : [g.textContainerPadding, f.paddingBlock13],
               grow: 1,
               children: [
-                u.jsxs(o("WAWebFlex.react").FlexColumn, {
+                c.jsxs(o("WAWebFlex.react").FlexColumn, {
                   grow: 1,
                   justify: "center",
                   xstyle: [
-                    _.text,
-                    r("WAWebL10N").isRTL() && _.textRTL,
-                    p.marginInline10,
-                    _.fixedTextHeight,
+                    g.text,
+                    r("WAWebL10N").isRTL() && g.textRTL,
+                    f.marginInline10,
+                    g.fixedTextHeight,
+                    L && g.slotTextColumnBesideThumbnail,
                   ],
                   children: [
-                    u.jsx(r("WAWebFlexItem.react"), { children: ue }),
-                    u.jsx(r("WAWebFlexItem.react"), { children: Z }),
+                    c.jsx(r("WAWebFlexItem.react"), { children: de }),
+                    c.jsx(r("WAWebFlexItem.react"), { children: te }),
                   ],
                 }),
-                u.jsx(r("WAWebFlexItem.react"), {
+                c.jsx(r("WAWebFlexItem.react"), {
                   grow: 0,
                   shrink: 0,
-                  children: ie,
+                  children: se,
                 }),
               ],
             }),
           ],
         }),
-        pe = u.jsxs(o("WAWebFlex.react").FlexRow, {
-          xstyle: l ? _.embeddedContent : _.deepContainerContent,
+        ge = c.jsxs(o("WAWebFlex.react").FlexRow, {
+          xstyle: [
+            l ? g.embeddedContent : g.deepContainerContent,
+            L && (pe ? g.slotContentBelowCover : g.slotContent),
+          ],
           align: "start",
           children: [
-            u.jsx(r("WAWebFlexItem.react"), {
+            c.jsx(r("WAWebFlexItem.react"), {
               shrink: 0,
-              children: u.jsx("div", {
-                className: ne,
-                children: u.jsx(r("WAWebDocumentFileIcon"), {
+              children: c.jsx("div", {
+                className: oe,
+                children: c.jsx(r("WAWebDocumentFileIcon"), {
                   width: 26,
-                  mimeType: (t = Q.mime) != null ? t : "",
-                  ext: (n = Q.ext) != null ? n : "",
+                  mimeType: (t = Y.mime) != null ? t : "",
+                  ext: (n = Y.ext) != null ? n : "",
                 }),
               }),
             }),
-            u.jsxs(r("WAWebFlexItem.react"), {
-              xstyle: [_.text, r("WAWebL10N").isRTL() && _.textRTL],
+            c.jsxs(r("WAWebFlexItem.react"), {
+              xstyle: [
+                g.text,
+                r("WAWebL10N").isRTL() && g.textRTL,
+                L && g.slotTextAfterIcon,
+              ],
               grow: 1,
-              children: [ue, Z],
+              children: [de, te],
             }),
-            u.jsx(r("WAWebFlexItem.react"), {
+            c.jsx(r("WAWebFlexItem.react"), {
               grow: 0,
               shrink: 0,
-              children: ie,
+              children: se,
             }),
-            de,
+            _e,
           ],
         }),
-        _e = ce ? me : pe;
-      return u.jsxs(
+        he = me ? fe : ge;
+      return c.jsxs(
         o("WAWebClickable.react").Clickable,
         babelHelpers.extends(
-          { ref: C, xstyle: _.container, dataTestId: "document-thumb" },
-          le,
+          {
+            ref: d,
+            xstyle: [g.container, L && g.slotCard],
+            dataTestId: "document-thumb",
+          },
+          ue,
           {
             children: [
-              S && Y && !ce
-                ? u.jsx(r("WAWebMediaThumbnail.react"), {
-                    msgKey: c,
+              pe
+                ? c.jsx(r("WAWebMediaThumbnail.react"), {
+                    msgKey: u,
                     containerClassName: "xpyat2d x1n2onr6 xh8yej3",
                     childClassName:
                       "x1agz8ms xiy17q3 x18d0r48 x5yr21d x10l6tqk xh8yej3",
-                    thumbnailRef: R,
+                    thumbnailRef: E,
                   })
                 : null,
               l
-                ? _e
-                : u.jsx(r("WAWebMessageDeeperContainer.react"), {
-                    xstyle: _.deepContainer,
-                    outgoingMsg: D,
-                    position: se ? "bottom" : void 0,
+                ? he
+                : c.jsx(r("WAWebMessageDeeperContainer.react"), {
+                    xstyle: L ? g.slotDeepContainer : g.deepContainer,
+                    outgoingMsg: $,
+                    position: ce ? "bottom" : void 0,
                     testid: "document-thumb-details",
-                    children: _e,
+                    children: he,
                   }),
             ],
           },
         ),
       );
     }
-    ((C.displayName = C.name + " [from " + i.id + "]"), (l.default = C));
+    v.displayName = v.name + " [from " + i.id + "]";
+    function S(e, t) {
+      return e;
+    }
+    l.default = v;
   },
   226,
 );

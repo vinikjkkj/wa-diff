@@ -7,6 +7,7 @@ __d(
     "WAWebAck",
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebMediaDataGetters",
+    "WAWebMediaGatingUtils",
     "WAWebModalManager",
     "WAWebNetworkType",
     "WAWebNoop",
@@ -142,7 +143,12 @@ __d(
             function (e, t) {
               return e.then(function () {
                 var e = t.id.toString();
-                if (!m) {
+                if (
+                  !(
+                    m ||
+                    o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled()
+                  )
+                ) {
                   d = t;
                   var n = s.get(e);
                   if (((p = n == null), n != null))
@@ -210,6 +216,7 @@ __d(
     }
     function y() {
       return (
+        !o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled() &&
         document.visibilityState === "visible" &&
         navigator.onLine &&
         !C() &&

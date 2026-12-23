@@ -25,9 +25,7 @@ __d(
         ? s
         : { enabled: e.enabled === !0, supported: e.supported === !0 };
     }
-    ((i.AV1_DECODE_WASM_KEY = e),
-      (i.AV1_ENCODE_WASM_KEY = l),
-      (i.NO_AV1_SUPPORT = s),
+    ((i.NO_AV1_SUPPORT = s),
       (i.applyAv1DecodeSupportToWasm = u),
       (i.applyAv1EncodeSupportToWasm = c),
       (i.applyAv1EncodeCheckToWasm = d),

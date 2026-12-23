@@ -7,15 +7,8 @@ __d(
       var n = t.trim();
       if (n === "") return null;
       var r = s._(/*BTDS*/ "").toString(),
-        o =
-          r +
-          `
-
----
-` +
-          n +
-          `
----`;
+        o = [r, "", "---", n, "---"].join(`
+`);
       return new TextEncoder().encode(o).length > e ? null : o;
     }
     async function c(e, t) {

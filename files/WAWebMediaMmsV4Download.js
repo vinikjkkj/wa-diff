@@ -346,14 +346,15 @@ __d(
           isAutoDownload: P,
         }),
         se = W.getDownloadPromise(q);
-      if (se)
+      if (se) {
+        oe.addPoint("existing_download_promise");
+        var ue = o("WAWebMediaDownloadPromiseState").getDownloadPromiseConfig(
+          se,
+        );
         return (
-          oe.addPoint("existing_download_promise"),
-          o("WAWebMediaDownloadPromiseState").consumeExistingDownload({
+          await o("WAWebMediaDownloadPromiseState").consumeExistingDownload({
             existingDownloadPromise: se,
-            existingDownloadConfig: o(
-              "WAWebMediaDownloadPromiseState",
-            ).getDownloadPromiseConfig(se),
+            existingDownloadConfig: ue,
             downloadQpl: oe,
             mediaObject: W,
             mediaType: q,
@@ -377,12 +378,17 @@ __d(
                 },
               );
             },
-          })
+          }),
+          (ue == null ? void 0 : ue.wasBlockedAutoDownload) === !0 &&
+          V === "manual"
+            ? M(e)
+            : void 0
         );
-      var ue = W.mediaBlob;
-      if (ue) {
+      }
+      var ce = W.mediaBlob;
+      if (ce) {
         oe.addPoint("legacy_media_blob_validation_start");
-        var ce = await ue.validate().catch(function (e) {
+        var de = await ce.validate().catch(function (e) {
           throw (
             o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(oe, e),
             e
@@ -390,11 +396,11 @@ __d(
         });
         if (
           (oe.addPoint("legacy_media_blob_validation_end", {
-            bool: { isValid: ce },
+            bool: { isValid: de },
           }),
-          ce)
+          de)
         ) {
-          var de = await Q(W, q, ue).catch(function (e) {
+          var me = await Q(W, q, ce).catch(function (e) {
             throw (
               o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
                 oe,
@@ -403,7 +409,7 @@ __d(
               e
             );
           });
-          if (!de) {
+          if (!me) {
             (W.clearBlob(),
               W.consolidate({
                 downloadStage:
@@ -443,40 +449,40 @@ __d(
           }));
         return;
       }
-      var me = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(ie);
+      var pe = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(ie);
       oe.addPoint(
-        me == null
+        pe == null
           ? "in_memory_media_blob_cache_miss"
           : "in_memory_media_blob_cache_hit",
       );
-      var pe,
-        _e,
-        fe = new AbortController(),
-        ge = o("WAWebMediaDownloadPromiseState").createDownloadPromiseConfig({
-          abortController: fe,
+      var _e,
+        fe,
+        ge = new AbortController(),
+        he = o("WAWebMediaDownloadPromiseState").createDownloadPromiseConfig({
+          abortController: ge,
           callerSignals: a,
           providedSignal: ee,
           recoveryCancellationEnabled: ne,
           shouldStoreInMemory: le,
         });
-      return r("WARaceSignal")([fe.signal, ee].filter(Boolean), function (e) {
+      return r("WARaceSignal")([ge.signal, ee].filter(Boolean), function (e) {
         var t,
           n = !1,
           i = null,
           l = async function () {
-            if (((W.lastDownloadFailureResult = null), me)) _e = me;
+            if (((W.lastDownloadFailureResult = null), pe)) fe = pe;
             else {
               var t, n, a;
               if (
-                ((pe = W.entries.getDownloadEntry(
+                ((_e = W.entries.getDownloadEntry(
                   o(
                     "WAWebMediaCryptoEligibilityUtils",
                   ).isMediaCryptoExpectedForMediaType(q),
                 )),
                 oe.addPoint("download_entry_lookup", {
-                  bool: { found: pe != null },
+                  bool: { found: _e != null },
                 }),
-                !pe)
+                !_e)
               )
                 if (
                   (o("WALogger").LOG(
@@ -507,12 +513,12 @@ __d(
                       rmrData: j,
                     }),
                     oe.addPoint("missing_entry_rmr_end"),
-                    (pe = W.entries.getDownloadEntry(
+                    (_e = W.entries.getDownloadEntry(
                       o(
                         "WAWebMediaCryptoEligibilityUtils",
                       ).isMediaCryptoExpectedForMediaType(q),
                     )),
-                    !pe)
+                    !_e)
                   ) {
                     if (q !== o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER)
                       throw new I();
@@ -543,20 +549,20 @@ __d(
               (W.consolidate({
                 downloadStage: o("WAWebMediaTypes").DownloadStage.FETCHING,
               }),
-                (pe = r("nullthrows")(pe)));
-              var i = pe,
+                (_e = r("nullthrows")(_e)));
+              var i = _e,
                 l = i.directPath,
                 s = i.scanLengths,
                 m = i.scansSidecar,
                 p = i.staticUrl;
               if (
-                pe instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
-                pe.getEncfilehash() == null &&
+                _e instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
+                _e.getEncfilehash() == null &&
                 r("isStringNullOrEmpty")(l) &&
                 r("isStringNullOrEmpty")(p)
               ) {
                 var _;
-                throw ((_ = pe) == null || _.markWhetherOnServer(!1), new T());
+                throw ((_ = _e) == null || _.markWhetherOnServer(!1), new T());
               }
               if (r("justknobx")._("533")) {
                 var f;
@@ -570,12 +576,12 @@ __d(
               }
               var g = await N({
                 directPath: l,
-                encFilehash: (t = pe) == null ? void 0 : t.getEncfilehash(),
+                encFilehash: (t = _e) == null ? void 0 : t.getEncfilehash(),
                 objFilehash: ie,
                 isFinalRmrRetry: A,
-                mediaKey: (n = pe) == null ? void 0 : n.getMediaKey(),
+                mediaKey: (n = _e) == null ? void 0 : n.getMediaKey(),
                 mediaKeyTimestamp:
-                  (a = pe) == null ? void 0 : a.getMediaKeyTimestamp(),
+                  (a = _e) == null ? void 0 : a.getMediaKeyTimestamp(),
                 signal: e,
                 staticUrl: p,
                 mediaType: q,
@@ -593,35 +599,35 @@ __d(
                 experienceIds: $,
                 downloadQpl: oe,
               });
-              G(q) ? (_e = await o("WAWebMediaLoad").transcode(g)) : (_e = g);
+              G(q) ? (fe = await o("WAWebMediaLoad").transcode(g)) : (fe = g);
             }
             if (
               K(q) &&
-              _e.type !==
+              fe.type !==
                 o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType
             ) {
               var h = await (
                   await o(
                     "WAWebReceivedStickerWebpLimitsLoadable",
                   ).requireReceivedStickerWebpLimits()
-                ).checkReceivedStickerBlob(_e),
+                ).checkReceivedStickerBlob(fe),
                 y = h.soundSha256;
               W.consolidate({ stickerSoundSha256: y });
             }
             if (
-              (_e.type ===
+              (fe.type ===
                 o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType &&
                 (await o(
                   "WAWebInMemoryLottieStickerCache",
-                ).extractAndSetBothLottieJSONInMemoryCache(ie, _e),
+                ).extractAndSetBothLottieJSONInMemoryCache(ie, fe),
                 W.consolidate({
                   isLottie: !0,
                   stickerSoundSha256: K(q) ? null : void 0,
                 })),
-              _e.type === "text/vcard" && O === !0)
+              fe.type === "text/vcard" && O === !0)
             )
               try {
-                var C = await o("WAWebFileUtils").blobToText(_e);
+                var C = await o("WAWebFileUtils").blobToText(fe);
                 if (C) {
                   var b = o("WAWebVcardParsingUtils").parseMultiVcard(C);
                   b.length > 0
@@ -654,20 +660,20 @@ __d(
               o("WAWebMediaDataUtils").shouldUseMediaCache(q) &&
               o(
                 "WAWebMediaInMemoryBlobCache",
-              ).InMemoryMediaBlobCache.canFitFile(_e.size)
+              ).InMemoryMediaBlobCache.canFitFile(fe.size)
             )
-              ge.shouldStoreInMemory &&
+              he.shouldStoreInMemory &&
                 (o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.put(
                   ie,
-                  _e,
+                  fe,
                 ),
                 await o(
                   "WAWebMediaGatherAndSetMetadataNoOpaque",
-                ).gatherAndSetMetadataNoOpaque(W, _e));
+                ).gatherAndSetMetadataNoOpaque(W, fe));
             else {
               var v = await r("WAWebMediaOpaqueData").createFromData(
-                _e,
-                _e.type,
+                fe,
+                fe.type,
               );
               await o("WAWebMediaDataUtils").attachBlobAndGatherAndSetMetadata(
                 W,
@@ -679,7 +685,7 @@ __d(
                 downloadStage: o("WAWebMediaTypes").DownloadStage.RESOLVED,
               }),
               o("WAWebMediaDownloadPromiseState").clearFinishedDownloadPromise({
-                downloadPromiseConfig: ge,
+                downloadPromiseConfig: he,
                 mediaObject: W,
                 mediaType: q,
                 recoveryCancellationEnabled: ne,
@@ -776,6 +782,9 @@ __d(
           if (
             (ne && e === i) ||
             (o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(oe, e),
+            e instanceof
+              o("WAWebDownloadManagerErrors").AutoDownloadDisabledError &&
+              (he.wasBlockedAutoDownload = !0),
             W.consolidate({
               downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
             }),
@@ -829,7 +838,7 @@ __d(
                 }),
                 {
                   callerSignals: a,
-                  shouldStoreInMemory: ge.shouldStoreInMemory,
+                  shouldStoreInMemory: he.shouldStoreInMemory,
                   shouldThrowOnAbort: L,
                 },
               )
@@ -841,7 +850,7 @@ __d(
               ((W.lastDownloadFailureResult = o(
                 "WAWebWamMediaMetricUtils",
               ).getMetricDownloadErrorResultType(r("getErrorSafe")(e))),
-              pe == null ||
+              _e == null ||
                 !z({
                   downloadEvenIfExpensive: k,
                   error: e,
@@ -860,7 +869,7 @@ __d(
                   ])),
                 q,
               ),
-              pe.markWhetherOnServer(!1),
+              _e.markWhetherOnServer(!1),
               Q(),
               oe.addPoint("hash_mismatch_rmr_start"),
               await o("WAWebDownloadManager").downloadManager.rmr({
@@ -877,7 +886,7 @@ __d(
             (t = o("WAFilteredCatch")).filteredCatch(
               o("WAWebMmsClientErrors").MediaNotFoundError,
               async function (e) {
-                if (!pe || (pe.markWhetherOnServer(!1), !k)) throw e;
+                if (!_e || (_e.markWhetherOnServer(!1), !k)) throw e;
                 return (
                   Q(),
                   oe.addPoint("media_not_found_rmr_start"),
@@ -1009,7 +1018,7 @@ __d(
                   ));
                 var a = Math.max(
                   (t =
-                    (n = pe) == null || (n = n.scanLengths) == null
+                    (n = _e) == null || (n = n.scanLengths) == null
                       ? void 0
                       : n.length) != null
                     ? t
@@ -1017,7 +1026,7 @@ __d(
                   (r = W.progressiveStage) != null ? r : 0,
                 );
                 if (
-                  (fe.abort(),
+                  (ge.abort(),
                   W.consolidate({
                     downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
                     progressiveStage: null,
@@ -1045,14 +1054,14 @@ __d(
                   ));
                 var a = Math.max(
                   (t =
-                    (n = pe) == null || (n = n.scanLengths) == null
+                    (n = _e) == null || (n = n.scanLengths) == null
                       ? void 0
                       : n.length) != null
                     ? t
                     : 0,
                   (r = W.progressiveStage) != null ? r : 0,
                 );
-                (fe.abort(), W.hashMismatchRetryCount++);
+                (ge.abort(), W.hashMismatchRetryCount++);
                 var l = 10,
                   s = W.hashMismatchRetryCount >= l;
                 if (
@@ -1090,7 +1099,7 @@ __d(
         return (
           o("WAWebMediaDownloadPromiseState").rememberDownloadPromise({
             downloadPromise: re,
-            downloadPromiseConfig: ge,
+            downloadPromiseConfig: he,
           }),
           W.setDownloadPromise(re, q),
           re

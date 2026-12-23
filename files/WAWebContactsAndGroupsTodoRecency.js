@@ -105,7 +105,16 @@ __d(
         );
       })(t);
     }
-    l.getTodoRecency = s;
+    function u(t, n) {
+      var r = t.startTime,
+        o = t.time;
+      return o == null || o <= 0 || t.kind === "birthday"
+        ? !1
+        : t.kind === "event"
+          ? r != null && r - n > e
+          : !0;
+    }
+    ((l.getTodoRecency = s), (l.isTodoTimeReal = u));
   },
   98,
 );

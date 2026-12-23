@@ -1,12 +1,9 @@
 __d(
   "WAWebContactsAndGroupsAboutActions",
   [
-    "WAWebContactsAndGroupsAboutDialog.react",
     "WAWebModalManager",
-    "WAWebNoop",
     "WAWebTextStatusEditModalLoadable",
     "WAWebWamEnumAboutEntrypointType",
-    "WDSDialogBridge",
     "react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -24,22 +21,7 @@ __d(
         ),
       );
     }
-    function c(e, t) {
-      var n = null;
-      n = o("WDSDialogBridge").openWDSDialogWithLifetime(
-        s.jsx(r("WAWebContactsAndGroupsAboutDialog.react"), {
-          contactId: e,
-          onDismiss: function () {
-            var e;
-            return (e = n) == null ? void 0 : e.close();
-          },
-        }),
-        r("WAWebNoop"),
-        t,
-      );
-    }
-    ((l.openAboutEditorFromContactsAndGroups = u),
-      (l.openContactAboutFromContactsAndGroups = c));
+    l.openAboutEditorFromContactsAndGroups = u;
   },
   98,
 );

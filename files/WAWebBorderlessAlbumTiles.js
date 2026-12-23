@@ -6,9 +6,10 @@ __d(
     "WAWebBorderlessMediaParts",
     "WAWebBorderlessPipTracker",
     "WAWebCmd",
-    "WAWebDualUploadsPreferredMsg",
     "WAWebFrontendMsgGetters",
     "WAWebMediaDataGetters",
+    "WAWebMediaOpaqueData",
+    "WAWebMediaTransferStages",
     "WAWebMediaTypes",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
@@ -96,32 +97,27 @@ __d(
       })
         ? "missing_media"
         : o("WAWebBorderlessBubbleRouting").canDrawBorderlessAlbumMessage(e)
-          ? o("WAWebBorderlessAlbumTransfer").isAlbumTransferPending(e, t) ||
-            (t && y(e))
-            ? "pending"
-            : "done"
+          ? o("WAWebBorderlessAlbumTransfer").getAlbumTransfer(e, t)
           : "not_drawable";
     }
-    function y(e) {
-      return e.slice(D).some(function (e) {
-        return o("WAWebDualUploadsPreferredMsg").getHdChildMsg(e) != null;
-      });
-    }
-    function C(e, t) {
-      var n,
-        r =
-          (n = o("useWAWebMsgValues").useOptionalMsgValues(
+    function y(e, t, n) {
+      var r,
+        a = t.allowBlurredVideo,
+        i = t.isGrouped;
+      n === void 0 && (n = !1);
+      var l =
+          (r = o("useWAWebMsgValues").useOptionalMsgValues(
             e == null ? void 0 : e.id,
             [
               o("WAWebMsgGetters").getType,
               o("WAWebFrontendMsgGetters").getMediaData,
             ],
           )) != null
-            ? n
+            ? r
             : [null, null],
-        a = r[0],
-        i = r[1],
-        l = o("useWAWebMediaDataValues").useOptionalMediaDataValues(i, [
+        s = l[0],
+        u = l[1],
+        c = o("useWAWebMediaDataValues").useOptionalMediaDataValues(u, [
           o("WAWebMediaDataGetters").getAccessibilityLabel,
           o("WAWebMediaDataGetters").getDuration,
           o("WAWebMediaDataGetters").getFullHeight,
@@ -130,36 +126,45 @@ __d(
           o("WAWebMediaDataGetters").getMediaStage,
           o("WAWebMediaDataGetters").getPreview,
         ]),
-        s = v(a === o("WAWebMsgType").MSG_TYPE.IMAGE ? i : null),
-        u = S(e);
-      if (a == null || l == null) return "album_not_ready";
-      var c = l[0],
-        d = l[1],
-        m = l[2],
-        p = l[3],
-        _ = l[4],
-        f = l[5],
-        g = l[6];
-      if (b(a, m, _)) return "media_hd_pair";
-      var h = {
-        alt: c != null ? c : "",
-        height: m != null ? m : o("WAWebBorderlessMediaParts").MEDIA_RATIO_BASE,
-        width: _ != null ? _ : o("WAWebBorderlessMediaParts").MEDIA_RATIO_BASE,
+        d = b(s === o("WAWebMsgType").MSG_TYPE.IMAGE ? u : null),
+        m = i && !n,
+        p = v(m && s === o("WAWebMsgType").MSG_TYPE.VIDEO ? e : null),
+        _ =
+          o("useWAWebABPropConfigValue").useABPropConfigValue(
+            "web_album_group_cancel_retry_enabled",
+          ) === !0;
+      if (s == null || c == null) return "album_not_ready";
+      var f = c[0],
+        g = c[1],
+        h = c[2],
+        y = c[3],
+        R = c[4],
+        L = c[5],
+        E = c[6];
+      if (C(s, h, R)) return "media_hd_pair";
+      var I = {
+        alt: f != null ? f : "",
+        height: h != null ? h : o("WAWebBorderlessMediaParts").MEDIA_RATIO_BASE,
+        width: R != null ? R : o("WAWebBorderlessMediaParts").MEDIA_RATIO_BASE,
       };
-      return a === o("WAWebMsgType").MSG_TYPE.VIDEO
-        ? R(h, {
-            duration: d,
-            fullPreviewData: p,
-            isInPip: u,
-            isUnderCount: t,
-            mediaStage: f,
+      return s === o("WAWebMsgType").MSG_TYPE.VIDEO
+        ? S(I, {
+            allowBlurredVideo: a,
+            duration: g,
+            fullPreviewData: y,
+            hasAlbumControl: !i && _,
+            isInPip: p,
+            mediaStage: L,
+            offersPip: m,
+            preview: E,
           })
         : k(
-            h,
-            I({ cachedUrl: s, fullPreviewData: p, mediaStage: f, preview: g }),
+            I,
+            { cachedUrl: d, fullPreviewData: y, mediaStage: L, preview: E },
+            _,
           );
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       return (
         t != null &&
         n != null &&
@@ -170,7 +175,7 @@ __d(
         )
       );
     }
-    function v(e) {
+    function b(e) {
       var t,
         n =
           (t = o("useWAWebMediaDataValues").useOptionalMediaDataValues(e, [
@@ -181,7 +186,7 @@ __d(
         a = n[0];
       return r("useWAWebInMemoryMediaBlobCache")(a != null ? a : "");
     }
-    function S(e) {
+    function v(e) {
       var t,
         n = (t = e == null ? void 0 : e.id.toString()) != null ? t : "",
         a = d(null),
@@ -205,25 +210,41 @@ __d(
             : o("WAWebBorderlessPipTracker").isMsgIdInPip(n)
       );
     }
-    function R(e, t) {
-      var n = t.duration,
-        r = t.fullPreviewData,
-        a = t.isInPip,
-        i = t.isUnderCount,
-        l = t.mediaStage,
-        s = o("WAWebBorderlessMediaParts").getVideoDurationStr("video", n);
-      if (s == null) return "media_no_duration";
-      if (!i && (a || L.includes(l))) return "media_pip";
-      var u = o("WAWebBorderlessMediaParts").getPreviewUrl(
+    function S(e, t) {
+      var n = t.allowBlurredVideo,
+        a = t.duration,
+        i = t.fullPreviewData,
+        l = t.hasAlbumControl,
+        s = t.isInPip,
+        u = t.mediaStage,
+        c = t.offersPip,
+        d = t.preview,
+        m = o("WAWebBorderlessMediaParts").getVideoDurationStr("video", a);
+      if (m == null) return "media_no_duration";
+      if (c && (s || L.includes(u))) return "media_pip";
+      if (!E.includes(u) && !(l && R(u))) return "album_not_ready";
+      var p = o("WAWebBorderlessMediaParts").getPreviewUrl(
         "video",
-        r,
+        i,
         null,
-        l,
+        u,
         null,
       );
-      return E.includes(l) && u != null
-        ? babelHelpers.extends({}, e, { src: u, videoDuration: s })
-        : "album_not_ready";
+      return p != null
+        ? babelHelpers.extends({}, e, { src: p, videoDuration: m })
+        : !n || !(d instanceof r("WAWebMediaOpaqueData"))
+          ? "album_not_ready"
+          : babelHelpers.extends({}, e, {
+              isPreview: !0,
+              src: d.url(),
+              videoDuration: m,
+            });
+    }
+    function R(e) {
+      return (
+        e === o("WAWebMediaTypes").MediaDataStage.NEED_POKE ||
+        o("WAWebMediaTransferStages").isDownloadingStage(e)
+      );
     }
     var L = [
         o("WAWebMediaTypes").MediaDataStage.INIT,
@@ -234,10 +255,31 @@ __d(
         o("WAWebMediaTypes").MediaDataStage.EXISTS,
         o("WAWebMediaTypes").MediaDataStage.RESOLVED,
       ];
-    function k(e, t) {
-      return t == null
+    function k(e, t, n) {
+      var r = I(t);
+      if (r != null) return babelHelpers.extends({}, e, { src: r });
+      var a = t.fullPreviewData,
+        i = t.mediaStage,
+        l = t.preview,
+        s = n
+          ? o("WAWebBorderlessMediaParts").getMediaTransfer(i, !1, "photo")
+          : null,
+        u =
+          s != null
+            ? o("WAWebBorderlessMediaParts").getPreviewUrl(
+                "photo",
+                a,
+                l,
+                i,
+                null,
+              )
+            : null;
+      return u == null
         ? "album_not_ready"
-        : babelHelpers.extends({}, e, { src: t });
+        : babelHelpers.extends({}, e, {
+            isPreview: (s == null ? void 0 : s.state) !== "failed",
+            src: u,
+          });
     }
     function I(e) {
       var t = e.cachedUrl,
@@ -283,23 +325,28 @@ __d(
       );
     }
     function $(e, t, n) {
-      var r = e.length > D && t === D - 1 ? e[0] : e[t],
-        a = r != null ? o("WAWebMsgCollection").MsgCollection.get(r.id) : null;
-      a != null &&
-        o("WAWebCmd").Cmd.mediaViewerModal({
-          getZoomNode: n,
-          highlightedMsgIds: new Set(
-            e.map(function (e) {
-              return e.id.toString();
-            }),
-          ),
-          msg: a,
-        });
+      var r,
+        a = e.length > D && t === D - 1 ? e[0] : e[t],
+        i = a != null ? o("WAWebMsgCollection").MsgCollection.get(a.id) : null;
+      i != null &&
+        ((o("WAWebMsgGetters").getType(i) ===
+          o("WAWebMsgType").MSG_TYPE.VIDEO &&
+          R((r = i.mediaData) == null ? void 0 : r.mediaStage)) ||
+          o("WAWebCmd").Cmd.mediaViewerModal({
+            getZoomNode: n,
+            highlightedMsgIds: new Set(
+              e.map(function (e) {
+                return e.id.toString();
+              }),
+            ),
+            msg: i,
+          }));
     }
     ((l.getAlbumFallbackReason = p),
       (l.useAlbumHasHdPair = f),
       (l.useAlbumTransferState = g),
-      (l.useAlbumTile = C),
+      (l.useAlbumTile = y),
+      (l.useIsInPip = v),
       (l.getAlbumItems = T),
       (l.ALBUM_TILES = D),
       (l.useRegroupOnRevoke = x),

@@ -98,7 +98,7 @@ __d(
           )),
           (this.$1 = o("WAAsyncCache").asyncCache(
             function (e) {
-              return z(e);
+              return j(e);
             },
             new (o("WAWebDownloadAndDecryptCache").DownloadAndDecryptCache)(),
             function (t) {
@@ -108,35 +108,41 @@ __d(
                 i = t.partialVideoOpts,
                 l = (n = t.mimetype) != null ? n : "application/octet-stream",
                 s = function () {
-                  return (
-                    a.addPoint("download_and_decrypt_start"),
-                    $(t).then(function (e) {
-                      return (
-                        a.addPoint("download_and_decrypt_end", {
-                          int: { byteLength: e.byteLength },
-                        }),
-                        i != null || !H({ downloadOrigin: r })
-                          ? e
-                          : O({
-                              input: e,
-                              type: t.type,
-                              rawMimeType: l,
-                              declaredMimeType: t.mimetype,
-                              downloadOrigin: r,
-                              chatWid: t.chatWid,
-                              formatCheckSurface: t.formatCheckSurface,
-                              formatCheckThumbnailOf: t.formatCheckThumbnailOf,
-                              isGif: t.isGif,
-                              isViewOnce: t.isViewOnce,
-                              msgType: t.msgType,
-                              signal: t.signal,
-                              downloadQpl: a,
-                              failClosed: !1,
-                              onSuspiciousContent: t.onSuspiciousContent,
-                            })
-                      );
-                    })
-                  );
+                  return z(t) &&
+                    o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled()
+                    ? Promise.reject(
+                        new (o(
+                          "WAWebDownloadManagerErrors",
+                        ).AutoDownloadDisabledError)(),
+                      )
+                    : (a.addPoint("download_and_decrypt_start"),
+                      $(t).then(function (e) {
+                        return (
+                          a.addPoint("download_and_decrypt_end", {
+                            int: { byteLength: e.byteLength },
+                          }),
+                          i != null || !H({ downloadOrigin: r })
+                            ? e
+                            : O({
+                                input: e,
+                                type: t.type,
+                                rawMimeType: l,
+                                declaredMimeType: t.mimetype,
+                                downloadOrigin: r,
+                                chatWid: t.chatWid,
+                                formatCheckSurface: t.formatCheckSurface,
+                                formatCheckThumbnailOf:
+                                  t.formatCheckThumbnailOf,
+                                isGif: t.isGif,
+                                isViewOnce: t.isViewOnce,
+                                msgType: t.msgType,
+                                signal: t.signal,
+                                downloadQpl: a,
+                                failClosed: !1,
+                                onSuspiciousContent: t.onSuspiciousContent,
+                              })
+                        );
+                      }));
                 },
                 u = {
                   priority: -D(t.type),
@@ -178,7 +184,7 @@ __d(
             });
             var c = H({ downloadOrigin: a });
             c && V(s, u, t.isMimetypeAllowed);
-            var d = await e.$1(t);
+            var d = await e.$2(t);
             if (c && l != null) {
               var m = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES,
                 p = await O({
@@ -212,11 +218,11 @@ __d(
             }
             return d;
           }),
-          (this.$2 = r("WAMemoizeConcurrent")(function (e) {
+          (this.$3 = r("WAMemoizeConcurrent")(function (e) {
             return e.mediaObject.filehash || "";
           }, N)),
           (this.rmr = function (t) {
-            return r("justknobx")._("9128") ? e.$3(t) : e.$2(t);
+            return r("justknobx")._("9128") ? e.$4(t) : e.$3(t);
           }),
           (this.checkExistence = r("WAMemoizeConcurrent")(function (e) {
             var t,
@@ -230,9 +236,22 @@ __d(
       }
       var t = e.prototype;
       return (
-        (t.$3 = async function (t) {
+        (t.$2 = async function (t) {
+          try {
+            return await this.$1(t);
+          } catch (e) {
+            if (
+              e instanceof
+                o("WAWebDownloadManagerErrors").AutoDownloadDisabledError &&
+              !z(t)
+            )
+              return this.$2(t);
+            throw e;
+          }
+        }),
+        (t.$4 = async function (t) {
           t.signal.throwIfAborted();
-          var e = this.$2(
+          var e = this.$3(
             babelHelpers.extends({}, t, {
               signal: new AbortController().signal,
             }),
@@ -1064,6 +1083,9 @@ __d(
     }
     var G = new x();
     function z(e) {
+      return e.isAutomatic === !0 || e.mode === "auto";
+    }
+    function j(e) {
       var t = o("WAWebDownloadAndDecryptCache").getLRUStoreKey(e);
       return e.maxBytes != null ? t + "-max-" + e.maxBytes + "-bytes" : t;
     }

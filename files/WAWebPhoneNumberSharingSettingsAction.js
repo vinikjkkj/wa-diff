@@ -1,1 +1,68 @@
-__d("WAWebPhoneNumberSharingSettingsAction",["JSResourceForInteraction","WAWebBackendRuntime","WAWebPrivacyService"],function(t,n,r,o,a,i,l){var e=r("JSResourceForInteraction")("WAWebPhoneNumberSharingSettingsUI").__setRef("WAWebPhoneNumberSharingSettingsAction"),s=r("JSResourceForInteraction")("WAWebUpdatePhoneNumberSharingSetting").__setRef("WAWebPhoneNumberSharingSettingsAction"),u=r("JSResourceForInteraction")("WAWebUpdatePhoneNumberSharingList").__setRef("WAWebPhoneNumberSharingSettingsAction");async function c(){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).isPhoneNumberSharingSettingsAvailable():(await e.load()).isPhoneNumberSharingSettingsAvailable()}async function d(){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).loadPhoneNumberSharingSettings():(await e.load()).loadPhoneNumberSharingSettings()}async function m(){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).readPhoneNumberSharingSettingsSnapshot():(await e.load()).readPhoneNumberSharingSettingsSnapshot()}async function p(e){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).updatePhoneNumberSharingSetting(e):(await s.load()).updatePhoneNumberSharingSetting(e)}async function _(t){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).readPhoneNumberSharingList(t):(await e.load()).readPhoneNumberSharingList(t)}async function f(e,t,n){return o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebPrivacyService").PrivacyService).updatePhoneNumberSharingList(e,t,n):(await u.load()).updatePhoneNumberSharingList(e,t,n)}l.isPhoneNumberSharingSettingsAvailable=c,l.loadPhoneNumberSharingSettings=d,l.readPhoneNumberSharingSettingsSnapshot=m,l.updatePhoneNumberSharingSetting=p,l.readPhoneNumberSharingList=_,l.updatePhoneNumberSharingList=f},98);
+__d(
+  "WAWebPhoneNumberSharingSettingsAction",
+  ["JSResourceForInteraction", "WAWebBackendRuntime", "WAWebPrivacyService"],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s = (e = r("JSResourceForInteraction"))(
+        "WAWebPhoneNumberSharingSettingsAvailability",
+      ).__setRef("WAWebPhoneNumberSharingSettingsAction"),
+      u = e("WAWebPhoneNumberSharingSettingsUI").__setRef(
+        "WAWebPhoneNumberSharingSettingsAction",
+      ),
+      c = e("WAWebUpdatePhoneNumberSharingSetting").__setRef(
+        "WAWebPhoneNumberSharingSettingsAction",
+      ),
+      d = e("WAWebUpdatePhoneNumberSharingList").__setRef(
+        "WAWebPhoneNumberSharingSettingsAction",
+      );
+    async function m() {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .isPhoneNumberSharingSettingsAvailable()
+        : (await s.load()).isPhoneNumberSharingSettingsAvailable();
+    }
+    async function p() {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .loadPhoneNumberSharingSettings()
+        : (await u.load()).loadPhoneNumberSharingSettings();
+    }
+    async function _() {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .readPhoneNumberSharingSettingsSnapshot()
+        : (await u.load()).readPhoneNumberSharingSettingsSnapshot();
+    }
+    async function f(e) {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .updatePhoneNumberSharingSetting(e)
+        : (await c.load()).updatePhoneNumberSharingSetting(e);
+    }
+    async function g(e) {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .readPhoneNumberSharingList(e)
+        : (await u.load()).readPhoneNumberSharingList(e);
+    }
+    async function h(e, t, n) {
+      return o("WAWebBackendRuntime").isWebDiBackendEnabled()
+        ? o("WAWebBackendRuntime")
+            .runtime(o("WAWebPrivacyService").PrivacyService)
+            .updatePhoneNumberSharingList(e, t, n)
+        : (await d.load()).updatePhoneNumberSharingList(e, t, n);
+    }
+    ((l.isPhoneNumberSharingSettingsAvailable = m),
+      (l.loadPhoneNumberSharingSettings = p),
+      (l.readPhoneNumberSharingSettingsSnapshot = _),
+      (l.updatePhoneNumberSharingSetting = f),
+      (l.readPhoneNumberSharingList = g),
+      (l.updatePhoneNumberSharingList = h));
+  },
+  98,
+);

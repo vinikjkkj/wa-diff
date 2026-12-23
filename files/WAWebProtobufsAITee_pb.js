@@ -497,6 +497,7 @@ __d(
         threadKey: [3, e.TYPES.STRING],
         senderDeviceId: [4, e.TYPES.UINT32],
         responses: [5, e.FLAGS.REPEATED | e.TYPES.MESSAGE, pe],
+        senderPrimaryIk: [6, e.TYPES.BYTES],
       }),
       (ce.name = "TEEServerInitiatedSendResponse"),
       (ce.internalSpec = {
@@ -599,6 +600,7 @@ __d(
         e2EMessage: [17, e.TYPES.BYTES],
         retrievalRank: [19, e.TYPES.INT32],
         senderDeviceId: [22, e.TYPES.UINT32],
+        senderPrimaryIk: [23, e.TYPES.BYTES],
       }),
       (ye.name = "TEEMessageAddon"),
       (ye.internalSpec = {

@@ -587,6 +587,7 @@ __d(
           "viewCount",
           "messageSecret",
           "forwardsCount",
+          "starsCount",
           "pollOptions",
           "pollSelectableOptionsCount",
           "pollInvalidated",

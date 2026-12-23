@@ -14,6 +14,7 @@ __d(
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "WAWebSignalSnapshotWriter",
+    "WAWebWorkerOnlineMessageAdmission",
     "err",
     "nullthrows",
   ],
@@ -382,6 +383,13 @@ __d(
                     (await r.flushBufferToDiskIfNotMemOnlyMode(e.$21)));
             });
           }),
+          (n.$22 = async function (t, n, r) {
+            try {
+              await o("WAWebMessageBatchWriter").writeMessageBatch(t, n, r);
+            } catch (e) {
+              throw (r && this.stopCommits(), e);
+            }
+          }),
           (n.createSnapshot = function () {
             var e,
               t,
@@ -438,14 +446,14 @@ __d(
                 (n = this.$6.get(l)) == null ||
                   n.onSnapshot == null ||
                   n.onSnapshot(c);
-                var f = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(a);
+                var f = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(a),
+                  g =
+                    o("WAWebWorkerOnlineMessageAdmission")
+                      .workerOnlineMessageAdmission.queue != null;
                 (this.$3.enqueue(async function () {
                   try {
                     (r.$20(),
-                      await o("WAWebMessageBatchWriter").writeMessageBatch(
-                        a,
-                        f.all,
-                      ),
+                      await r.$22(a, f.all, g),
                       r.$20(),
                       c != null &&
                         (o(
@@ -530,7 +538,7 @@ __d(
             e.sessionRemove.length +
             e.identityRemove.length;
     }
-    l.messageProcessorCache = h;
+    ((l.MessageProcessorCache = g), (l.messageProcessorCache = h));
   },
   98,
 );

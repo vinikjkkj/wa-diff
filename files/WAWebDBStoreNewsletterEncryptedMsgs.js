@@ -21,25 +21,28 @@ __d(
       u,
       c = (e = n("cr:375")) != null ? e : {},
       d = c.ftsLightClient;
-    function m(e, t) {
-      var n = ["message", "chat", "message-association"];
+    function m(e, t, n) {
+      var a = n === void 0 ? {} : n,
+        i = a.requireComplete,
+        l = i === void 0 ? !1 : i,
+        c = ["message", "chat", "message-association"];
       return (
         o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(
           e.map(function (e) {
             var t = e[0];
             return t;
           }),
-        ) && n.push("experience-id"),
+        ) && c.push("experience-id"),
         o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
-            n,
+            c,
             async function (n) {
               var a = n[0],
                 i = n[1],
-                l = n[2],
-                c = await o("WAWebDBStoreMsgsUtils").getLastRowId(a),
-                d = (
+                c = n[2],
+                d = await o("WAWebDBStoreMsgsUtils").getLastRowId(a),
+                m = (
                   await o("WAPromiseMap").promiseMap(e, async function (e, n) {
                     var a,
                       i = e[0],
@@ -63,16 +66,16 @@ __d(
                           .sendLogs("newsletter-missing-serverId"),
                         null
                       );
-                    var d = r("WAWebMsgKey").fromString(i.id),
-                      m = o("WAWebDBStoreMessage").isPendingUnreadReceipt(d, i),
-                      p = d.remote.toString(),
+                    var c = r("WAWebMsgKey").fromString(i.id),
+                      m = o("WAWebDBStoreMessage").isPendingUnreadReceipt(c, i),
+                      p = c.remote.toString(),
                       _ = m && !t.has(p),
                       f = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
                         msg: i,
                         chatId: p,
                         hasLink: l,
                         inChatMsgId: u,
-                        rowId: c + n + 1,
+                        rowId: d + n + 1,
                         pendingReadReceipt: _,
                       });
                     return (delete f.serverId, f);
@@ -81,12 +84,13 @@ __d(
               try {
                 (await o(
                   "WAWebDBStoreMessageAssociations",
-                ).bulkStoreMessageAssociations(d),
-                  await a.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(d),
+                ).bulkStoreMessageAssociations(m),
+                  await a.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(m),
                   await o(
                     "WAWebDBExperienceIdStore",
-                  ).recordReceivedExperienceIds(d));
+                  ).recordReceivedExperienceIds(m));
               } catch (e) {
+                if (l) throw e;
                 return (
                   o("WALogger")
                     .ERROR(
@@ -99,7 +103,7 @@ __d(
                   []
                 );
               }
-              return d
+              return m
                 .filter(function (e) {
                   return e.isNewsletterStatus !== !0;
                 })

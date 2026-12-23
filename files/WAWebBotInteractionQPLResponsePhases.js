@@ -4,13 +4,15 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum")({
-      FirstContentResponse: "FIRST_CONTENT_RESPONSE",
-      InnerResponse: "INNER_RESPONSE",
-      LastResponse: "LAST_RESPONSE",
-      FullResponse: "FULL_RESPONSE",
-    });
-    function s() {
+        FirstContentResponse: "FIRST_CONTENT_RESPONSE",
+        InnerResponse: "INNER_RESPONSE",
+        LastResponse: "LAST_RESPONSE",
+        FullResponse: "FULL_RESPONSE",
+      }),
+      s = "FIRST_PROGRESS_RESPONSE";
+    function u() {
       return {
+        firstProgress: "not_received",
         innerResponseCount: 0,
         renderEndedPhases: new Set(),
         renderStartedPhases: new Set(),
@@ -18,46 +20,61 @@ __d(
         terminalResponsePhase: null,
       };
     }
-    function u(e, t) {
+    function c(e, t) {
       return t === o("WAWebBotTypes").BotMsgEditType.INNER
-        ? g(e)
+        ? C(e)
         : e.seenResponsePhases.has(t)
           ? null
-          : (e.seenResponsePhases.add(t), h(y(t)));
+          : (e.seenResponsePhases.add(t), b(v(t)));
     }
-    function c(e, t, n) {
-      var r = b(t, n);
+    function d(e, t, n) {
+      var r = R(t, n);
       return r === o("WAWebBotTypes").BotMsgEditType.INNER ||
         e.renderStartedPhases.has(r)
         ? null
-        : (e.renderStartedPhases.add(r), C(r) + "_RENDER_START");
+        : (e.renderStartedPhases.add(r), S(r) + "_RENDER_START");
     }
-    function d(e, t) {
-      var n = v(e, t);
+    function m(e, t) {
+      var n = L(e, t);
       return !e.renderStartedPhases.has(n) || e.renderEndedPhases.has(n)
         ? null
         : (e.renderEndedPhases.add(n),
           {
             isTerminal: e.terminalResponsePhase === n,
-            pointName: C(n) + "_RENDER_END",
+            pointName: S(n) + "_RENDER_END",
           });
     }
-    function m(e) {
-      return C(e) + "_RENDER_UNAVAILABLE";
-    }
     function p(e, t) {
-      f(t) && (e.terminalResponsePhase = t);
+      var n = t.isRenderReported;
+      return e.firstProgress !== "not_received"
+        ? null
+        : ((e.firstProgress = n ? "render_started" : "received"),
+          {
+            renderStartPointName: n ? s + "_RENDER_START" : null,
+            responsePointName: s,
+          });
     }
     function _(e) {
+      return e.firstProgress !== "render_started"
+        ? null
+        : ((e.firstProgress = "render_ended"), s + "_RENDER_END");
+    }
+    function f(e) {
+      return S(e) + "_RENDER_UNAVAILABLE";
+    }
+    function g(e, t) {
+      y(t) && (e.terminalResponsePhase = t);
+    }
+    function h(e) {
       return (
         e === o("WAWebBotTypes").BotMsgEditType.FIRST ||
         e === o("WAWebBotTypes").BotMsgEditType.INNER
       );
     }
-    function f(e) {
+    function y(e) {
       return o("WAWebBotUtils").isFinalBotEditType(e);
     }
-    function g(t) {
+    function C(t) {
       return t.seenResponsePhases.has(o("WAWebBotTypes").BotMsgEditType.FIRST)
         ? ((t.innerResponseCount += 1),
           {
@@ -65,12 +82,12 @@ __d(
             pointName: e.InnerResponse + "_" + t.innerResponseCount,
           })
         : (t.seenResponsePhases.add(o("WAWebBotTypes").BotMsgEditType.FIRST),
-          h(e.FirstContentResponse));
+          b(e.FirstContentResponse));
     }
-    function h(e) {
+    function b(e) {
       return { point: e, pointName: e };
     }
-    function y(t) {
+    function v(t) {
       return t === o("WAWebBotTypes").BotMsgEditType.FIRST
         ? e.FirstContentResponse
         : t === o("WAWebBotTypes").BotMsgEditType.INNER
@@ -86,15 +103,15 @@ __d(
                   );
                 })();
     }
-    function C(e) {
-      return y(e);
+    function S(e) {
+      return v(e);
     }
-    function b(t, n) {
+    function R(t, n) {
       return t === e.FirstContentResponse
         ? o("WAWebBotTypes").BotMsgEditType.FIRST
         : n;
     }
-    function v(e, t) {
+    function L(e, t) {
       return t === o("WAWebBotTypes").BotMsgEditType.INNER &&
         e.renderStartedPhases.has(o("WAWebBotTypes").BotMsgEditType.FIRST) &&
         !e.renderEndedPhases.has(o("WAWebBotTypes").BotMsgEditType.FIRST)
@@ -102,14 +119,16 @@ __d(
         : t;
     }
     ((l.BotInteractionQplResponsePoint = e),
-      (l.createBotInteractionQplResponsePhases = s),
-      (l.claimResponsePoint = u),
-      (l.claimRenderStartPointName = c),
-      (l.claimRenderEnd = d),
-      (l.getRenderUnavailablePointName = m),
-      (l.maybeRecordTerminalResponsePhase = p),
-      (l.isStreamingResponsePhase = _),
-      (l.isTerminalResponsePhase = f));
+      (l.createBotInteractionQplResponsePhases = u),
+      (l.claimResponsePoint = c),
+      (l.claimRenderStartPointName = d),
+      (l.claimRenderEnd = m),
+      (l.claimFirstProgressPointNames = p),
+      (l.claimFirstProgressRenderEndPointName = _),
+      (l.getRenderUnavailablePointName = f),
+      (l.maybeRecordTerminalResponsePhase = g),
+      (l.isStreamingResponsePhase = h),
+      (l.isTerminalResponsePhase = y));
   },
   98,
 );

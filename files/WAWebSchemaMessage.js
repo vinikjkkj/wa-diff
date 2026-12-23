@@ -208,6 +208,7 @@ __d(
             a("botDeepLinkToken"),
             a("viewCount"),
             a("forwardsCount"),
+            a("starsCount"),
             a("questionResponsesCount"),
             a("myQuestionResponsesCount"),
             a("readQuestionResponsesCount"),

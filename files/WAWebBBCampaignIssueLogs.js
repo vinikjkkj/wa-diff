@@ -24,7 +24,7 @@ __d(
           index: n,
           issue_key: t.issueKey,
         },
-        surface: _(t.surface),
+        surface: f(t.surface),
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_ISSUE,
       });
@@ -32,8 +32,8 @@ __d(
     function u(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
-        extraAttributes: p(t, n),
-        surface: _(t.surface),
+        extraAttributes: _(t, n),
+        surface: f(t.surface),
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_ISSUE_ACTION,
       });
@@ -41,8 +41,8 @@ __d(
     function c(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
-        extraAttributes: p(t, n),
-        surface: _(t.surface),
+        extraAttributes: _(t, n),
+        surface: f(t.surface),
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_ISSUE_ACTION,
       });
@@ -53,12 +53,12 @@ __d(
         l = r.returnCode;
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
-        extraAttributes: babelHelpers.extends({}, p(t, n), {
+        extraAttributes: babelHelpers.extends({}, _(t, n), {
           phase: a,
           result: i,
           return_code: l != null ? l : void 0,
         }),
-        surface: _(t.surface),
+        surface: f(t.surface),
         userActionTarget:
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_ISSUE_ACTION,
       });
@@ -72,14 +72,23 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_ISSUES_LOAD,
       });
     }
-    function p(e, t) {
+    function p(e, t, n, r) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
+        extraAttributes: { action: n, campaign_id: t, outcome: r },
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_BROADCAST_INFO_DRAWER,
+        userActionTarget:
+          o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_DELIVERY_ACTION,
+      });
+    }
+    function _(e, t) {
       return {
         campaign_id: e.campaignId,
         issue_action: t,
         issue_key: e.issueKey,
       };
     }
-    function _(e) {
+    function f(e) {
       return e === "details"
         ? o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_BROADCAST_INFO_DRAWER
         : o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME;
@@ -89,7 +98,8 @@ __d(
       (l.campaignIssueActionOffered = u),
       (l.campaignIssueActionClicked = c),
       (l.campaignIssueActionCompleted = d),
-      (l.campaignIssuesLoadFailed = m));
+      (l.campaignIssuesLoadFailed = m),
+      (l.campaignDeliveryActionSettled = p));
   },
   98,
 );

@@ -248,7 +248,7 @@ __d(
               a.removeEventListener("close", c));
           },
           s = function () {
-            (r("vulture")("hMqjgfwRdh5x6MN3y0CTkA9tOQE="), l(), n(a));
+            (l(), n(a));
           },
           u = function (t) {
             (l(), o(r("err")("RA-TLS WebSocket open failed")));
@@ -275,32 +275,29 @@ __d(
         encodeURIComponent(t)
       );
     }
-    async function I(e, t, n, o) {
-      r("vulture")("yaHOthay9An-g_dWhRIsoctxheA=");
+    async function I(e, t, n, r) {
       try {
-        var a = await T(e, t, n, o);
-        return a;
+        var o = await T(e, t, n, r);
+        return o;
       } catch (e) {
         throw e;
       }
     }
-    async function T(e, t, n, o) {
-      r("vulture")("R2xlebNzPs5GZXd--S1Mdj8JlzE=");
-      var a = {
+    async function T(e, t, n, r) {
+      var o = {
         finalAdditionalErrorCode: 0,
         handshakeSteps: 0,
         receivedBytes: 0,
         sentBytes: 0,
       };
-      var i = e.performHandshake(p, p, p);
+      var a = e.performHandshake(p, p, p);
       return (
-        $({ handshakeID: o, metrics: a, result: i, session: e, socket: t }),
-        await D(e, t, n, a, o, Date.now() + h),
-        a
+        $({ handshakeID: r, metrics: o, result: a, session: e, socket: t }),
+        await D(e, t, n, o, r, Date.now() + h),
+        o
       );
     }
     async function D(e, t, n, a, i, l) {
-      r("vulture")("bK4bGSuwTiH64GjKgVyKP8yB4G4=");
       var s = e.getState(),
         u = a.handshakeSteps;
       if (s === o("WATheiaRaTls").WATheiaRaTlsState.CONNECTED.valueOf()) {
@@ -360,8 +357,7 @@ __d(
         a = e.result,
         i = e.session,
         l = e.socket;
-      (r("vulture")("guU55mazTdHUFunUyMSBY9jaD9U="),
-        (n.handshakeSteps += 1),
+      ((n.handshakeSteps += 1),
         (n.finalAdditionalErrorCode = a.additionalErrorCode));
       var s = n.handshakeSteps,
         u = i.getState();
@@ -380,40 +376,31 @@ __d(
         );
     }
     function P(e, t) {
-      r("vulture")("Nl4EFvwKOdG0PiRsZXVGSg5LlDw=");
       var n = [],
         o = [],
         a = null,
         i = function () {
-          for (
-            r("vulture")("c1828S3q2ApaCsAqv7UUVv0nbHs=");
-            n.length > 0 && o.length > 0;
-          ) {
+          for (; n.length > 0 && o.length > 0; ) {
             var e = n.shift(),
               t = o.shift();
             e != null && t != null && t.resolve(e);
           }
         },
         l = function (t) {
-          for (
-            r("vulture")("fxvxzc4xcQCUT6tKd2x9NT6pgug="), a = t;
-            o.length > 0;
-          ) {
+          for (a = t; o.length > 0; ) {
             var e = o.shift();
             e != null && e.reject(t);
           }
         },
         s = function (t) {
-          (r("vulture")("UX3okXeZdNIUz8wqZFdnMTt0mwA="),
-            N(t.data)
-              .then(function (e) {
-                (r("vulture")("VjBSTxwglUmyWqUswrcJqgQ1N2I="),
-                  e.length > 0 && (n.push(e), i()));
-              })
-              .catch(function (e) {
-                (r("vulture")("cJb3nL6S3MPMf8ehr8WFeS07W2U="),
-                  l(r("getErrorSafe")(e)));
-              }));
+          N(t.data)
+            .then(function (e) {
+              e.length > 0 && (n.push(e), i());
+            })
+            .catch(function (e) {
+              (r("vulture")("cJb3nL6S3MPMf8ehr8WFeS07W2U="),
+                l(r("getErrorSafe")(e)));
+            });
         },
         u = function (t) {
           (r("vulture")("G62Md_uRbepTIf37E5qAHQ-AQAU="),
@@ -428,20 +415,17 @@ __d(
         e.addEventListener("close", c),
         {
           read: function () {
-            r("vulture")("LIr_lAoXJ7oAYn9PPZZ-ty34rHc=");
             var e = n.shift();
             return e != null
               ? Promise.resolve(e)
               : a != null
                 ? Promise.reject(a)
                 : new Promise(function (e, t) {
-                    (r("vulture")("WCsFNoXsu10zmC9Yn-wxowlAva8="),
-                      o.push({ resolve: e, reject: t }));
+                    o.push({ resolve: e, reject: t });
                   });
           },
           dispose: function () {
-            (r("vulture")("PDF89k3bQWqC8HvlAEa5s5b9qtg="),
-              e.removeEventListener("message", s),
+            (e.removeEventListener("message", s),
               e.removeEventListener("error", u),
               e.removeEventListener("close", c),
               l(r("err")("RA-TLS WebSocket byte reader disposed")));
@@ -450,17 +434,13 @@ __d(
       );
     }
     async function N(e) {
-      if (
-        (r("vulture")("86n4XmaSgQHIVF55fZMUkRT21dI="), e instanceof ArrayBuffer)
-      )
-        return new Uint8Array(e);
+      if (e instanceof ArrayBuffer) return new Uint8Array(e);
       if (Blob !== void 0 && e instanceof Blob)
         return new Uint8Array(await e.arrayBuffer());
       throw r("err")("RA-TLS WebSocket returned non-binary data");
     }
-    function M(e, t, n, o) {
-      if ((r("vulture")("XssDGqQ_C1Fb5nwEaWmyTLzM_UY="), t.length === 0))
-        return 0;
+    function M(e, t, n, r) {
+      if (t.length === 0) return 0;
       try {
         e.send(t);
       } catch (e) {
@@ -469,21 +449,18 @@ __d(
       return t.length;
     }
     function w(e, t, n) {
-      return (
-        r("vulture")("UzwcWQ6b3D3RIBbujgODXffTr2U="),
-        {
-          attestationBundleCount: n.attestationBundleCount,
-          clientPolicy: e,
-          endpoint: v,
-          finalAdditionalErrorCode: t.finalAdditionalErrorCode,
-          handshakeSteps: t.handshakeSteps,
-          localServiceTransparencyStreamCount:
-            n.localServiceTransparencyStreamCount,
-          receivedBytes: t.receivedBytes,
-          sentBytes: t.sentBytes,
-          state: "CONNECTED",
-        }
-      );
+      return {
+        attestationBundleCount: n.attestationBundleCount,
+        clientPolicy: e,
+        endpoint: v,
+        finalAdditionalErrorCode: t.finalAdditionalErrorCode,
+        handshakeSteps: t.handshakeSteps,
+        localServiceTransparencyStreamCount:
+          n.localServiceTransparencyStreamCount,
+        receivedBytes: t.receivedBytes,
+        sentBytes: t.sentBytes,
+        state: "CONNECTED",
+      };
     }
     function A(e) {
       var t = e.getLocalServiceTransparencyReport();
@@ -534,28 +511,22 @@ __d(
           };
     }
     function q(e) {
-      return (
-        r("vulture")("tqfx8Q70_07pBY8IqW9Uv-Xz5Ro="),
-        {
-          finalAdditionalErrorCode: e.finalAdditionalErrorCode,
-          handshakeSteps: e.handshakeSteps,
-          receivedBytes: e.receivedBytes,
-          sentBytes: e.sentBytes,
-        }
-      );
+      return {
+        finalAdditionalErrorCode: e.finalAdditionalErrorCode,
+        handshakeSteps: e.handshakeSteps,
+        receivedBytes: e.receivedBytes,
+        sentBytes: e.sentBytes,
+      };
     }
     function U(e) {
-      return (
-        r("vulture")("AFhW6LGW9qs_RTT7KIm-RiywfGg="),
-        {
-          additionalErrorCode: e.additionalErrorCode,
-          recvBuffer: Q(e.recvBuffer),
-          sendBuffer: Q(e.sendBuffer),
-          state: e.state,
-          stateName: te(e.state),
-          transparencyReportDataBuffer: Q(e.transparencyReportDataBuffer),
-        }
-      );
+      return {
+        additionalErrorCode: e.additionalErrorCode,
+        recvBuffer: Q(e.recvBuffer),
+        sendBuffer: Q(e.sendBuffer),
+        state: e.state,
+        stateName: te(e.state),
+        transparencyReportDataBuffer: Q(e.transparencyReportDataBuffer),
+      };
     }
     function V(e, t) {
       var n = Date.now();
@@ -597,7 +568,6 @@ __d(
       return { state: e, stateName: te(e) };
     }
     function Q(e) {
-      r("vulture")("qHN_gqNAg98GSDNDPh1tmfBtN-Q=");
       var t = Math.min(e.length, y);
       if (e.length <= y)
         return { length: e.length, previewHex: X(e, 0, t), previewLength: t };
@@ -612,20 +582,16 @@ __d(
       };
     }
     function X(e, t, n) {
-      r("vulture")("m1uCPLbe5rUd_U3-bH96sqlUDJg=");
-      for (var o = [], a = t; a < n; a++)
-        o.push(e[a].toString(16).padStart(2, "0"));
-      return o.join("");
+      for (var r = [], o = t; o < n; o++)
+        r.push(e[o].toString(16).padStart(2, "0"));
+      return r.join("");
     }
     function Y(e) {
-      return (
-        r("vulture")("OjDg7AMacALjVx_3qe8iGrFMWsw="),
-        e instanceof ArrayBuffer
-          ? "ArrayBuffer"
-          : Blob !== void 0 && e instanceof Blob
-            ? "Blob"
-            : typeof e
-      );
+      return e instanceof ArrayBuffer
+        ? "ArrayBuffer"
+        : Blob !== void 0 && e instanceof Blob
+          ? "Blob"
+          : typeof e;
     }
     function J(e) {
       return (
@@ -656,10 +622,7 @@ __d(
     }
     function ee(e) {
       var t;
-      return (
-        r("vulture")("Hp89HkHB58cYcA7UN0SjsvUBqoA="),
-        (t = C[e]) != null ? t : "UNKNOWN"
-      );
+      return (t = C[e]) != null ? t : "UNKNOWN";
     }
     function te(e) {
       var t;

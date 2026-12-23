@@ -138,10 +138,8 @@ __d(
         r = t != null ? h(t) : null;
       return r == null
         ? n
-        : n +
-            `
-> ` +
-            r;
+        : [n, "> " + r].join(`
+`);
     }
     function h(e) {
       var t;

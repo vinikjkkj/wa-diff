@@ -1,25 +1,26 @@
 __d(
   "WAWebGlobalSearchPeopleRuntime",
   [
+    "WAWebGlobalSearchChatOrder",
     "WAWebGlobalSearchPeoplePresentation",
     "WAWebGlobalSearchPeopleSend",
     "WAWebGlobalSearchPeopleSession",
   ],
   function (t, n, r, o, a, i) {
-    var e = importNamespace(
-        "WAWebGlobalSearchPeoplePresentation",
-      ).presentPeople,
-      l = importNamespace(
+    var e = importNamespace("WAWebGlobalSearchChatOrder").orderChats,
+      l = importNamespace("WAWebGlobalSearchPeoplePresentation").presentPeople,
+      s = importNamespace(
         "WAWebGlobalSearchPeoplePresentation",
       ).selectedPeopleMetrics,
-      s = importNamespace("WAWebGlobalSearchPeopleSend").trackPeopleSend,
-      u = importNamespace(
+      u = importNamespace("WAWebGlobalSearchPeopleSend").trackPeopleSend,
+      c = importNamespace(
         "WAWebGlobalSearchPeopleSession",
       ).GlobalSearchPeopleSession;
-    ((i.presentPeople = e),
-      (i.selectedPeopleMetrics = l),
-      (i.trackPeopleSend = s),
-      (i.GlobalSearchPeopleSession = u));
+    ((i.orderChats = e),
+      (i.presentPeople = l),
+      (i.selectedPeopleMetrics = s),
+      (i.trackPeopleSend = u),
+      (i.GlobalSearchPeopleSession = c));
   },
   66,
 );

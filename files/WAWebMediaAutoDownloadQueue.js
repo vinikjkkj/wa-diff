@@ -353,7 +353,8 @@ __d(
                     );
                   return;
                 }
-                await e.downloadMedia();
+                o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled() ||
+                  (await e.downloadMedia());
               },
               { group: "photos", priority: 1 },
             );
@@ -406,7 +407,8 @@ __d(
                     );
                   return;
                 }
-                I(n) &&
+                o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled() ||
+                  !I(n) ||
                   (await n.downloadMedia({
                     downloadEvenIfExpensive: !1,
                     rmrReason: o("WAWebWamEnumWebcRmrReasonCode")
@@ -473,7 +475,8 @@ __d(
               n = t.message;
             await this.$1.enqueue(
               async function () {
-                k(n) &&
+                o("WAWebMediaGatingUtils").isMediaAutoDownloadDisabled() ||
+                  !k(n) ||
                   (await o(
                     "WAWebDownloadProgressiveJpegThumbnail",
                   ).downloadProgressiveJpegThumbnail({

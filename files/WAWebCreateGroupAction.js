@@ -47,7 +47,6 @@ __d(
     "WDSToastImperativeHost",
     "cr:25113",
     "err",
-    "fbs",
     "getErrorSafe",
     "gkx",
     "react",
@@ -323,9 +322,7 @@ __d(
                       )
                     : e.status === 406
                       ? new (o("WAWebActionToast.react").ActionType)(
-                          r("fbs")._(/*BTDS*/ "").toString() +
-                            " " +
-                            r("fbs")._(/*BTDS*/ "").toString(),
+                          s._(/*BTDS*/ ""),
                         )
                       : e.status === 412
                         ? new (o("WAWebActionToast.react").ActionType)(
@@ -333,9 +330,7 @@ __d(
                           )
                         : e.status === 429
                           ? new (o("WAWebActionToast.react").ActionType)(
-                              r("fbs")._(/*BTDS*/ "").toString() +
-                                " " +
-                                r("fbs")._(/*BTDS*/ "").toString(),
+                              s._(/*BTDS*/ ""),
                             )
                           : new (o("WAWebActionToast.react").ActionType)(
                               s._(/*BTDS*/ ""),

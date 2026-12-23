@@ -10,6 +10,7 @@ __d(
     "WAWebNewsletterMsgEditUtils",
     "WAWebNewsletterPollsUtils",
     "WAWebNewsletterReactionUtils",
+    "WAWebNewsletterStarCountLocalState",
     "WAWebSchemaMessage",
     "WAWebStoreMsgs",
     "WAWebdbCRUDOperationsNewsletterReaction",
@@ -24,8 +25,9 @@ __d(
         l = e.questionResponsesCounts,
         s = e.reactionIdsToRemove,
         u = e.reactions,
-        c = e.timestamp,
-        d = e.viewCounts;
+        c = e.starsCounts,
+        d = e.timestamp,
+        m = e.viewCounts;
       if (
         (u.length > 0 &&
           (await o(
@@ -48,50 +50,50 @@ __d(
           )),
         a.length > 0)
       ) {
-        var m = new Map(
+        var p = new Map(
             a.map(function (e) {
               return [e.id.toString(), e];
             }),
           ),
-          p = [],
           _ = [],
           f = [],
-          g = await o("WAWebSchemaMessage")
+          g = [],
+          h = await o("WAWebSchemaMessage")
             .getMessageTable()
             .bulkGet(
               a.map(function (e) {
                 return e.id.toString();
               }),
             );
-        (g.forEach(function (e) {
+        (h.forEach(function (e) {
           if (e != null) {
-            var t = m.get(e.id);
+            var t = p.get(e.id);
             t != null &&
             (t == null ? void 0 : t.kind) ===
               o("WAWebMsgType").MsgKind.RevokedMessage &&
             e.type !== o("WAWebMsgType").MSG_TYPE.REVOKED
-              ? (_.push(t), f.push(e))
-              : (t == null ? void 0 : t.t) != null && t.t > e.t && p.push(t);
+              ? (f.push(t), g.push(e))
+              : (t == null ? void 0 : t.t) != null && t.t > e.t && _.push(t);
           }
         }),
           await o("WAWebDBProcessEditProtocolMsgs").processEditProtocolMsgs(
-            p.map(
+            _.map(
               o("WAWebNewsletterMsgEditUtils").mapMsgToEditProtocolMsgLegacy,
             ),
           ),
           await o("WAWebSchemaMessage")
             .getMessageTable()
             .bulkRemove(
-              f.map(function (e) {
+              g.map(function (e) {
                 var t = e.id;
                 return t.toString();
               }),
             ),
-          await o("WAWebStoreMsgs").storeMsgs(_),
+          await o("WAWebStoreMsgs").storeMsgs(f),
           o(
             "WAWebNewsletterDBRevokedQuotes",
           ).scheduleStoredNewsletterQuoteRepair(
-            _.map(function (e) {
+            f.map(function (e) {
               var t = e.id,
                 n = e.serverId;
               return { key: t, serverId: n };
@@ -105,7 +107,7 @@ __d(
             ["message"],
             async function (e) {
               var r = e[0],
-                o = await r
+                a = await r
                   .bulkGet(
                     n.map(function (e) {
                       return e.toString();
@@ -114,26 +116,33 @@ __d(
                   .then(function (e) {
                     return e.filter(Boolean);
                   }),
-                a = o.map(function (e) {
+                i = a.map(function (e) {
                   var n,
                     r,
                     o,
-                    a = e.forwardsCount,
-                    i = e.id,
-                    s = e.questionResponsesCount,
-                    u = e.viewCount;
+                    a,
+                    i = e.forwardsCount,
+                    s = e.id,
+                    u = e.questionResponsesCount,
+                    p = e.starsCount,
+                    _ = e.viewCount;
                   return {
-                    id: i,
-                    lastUpdateFromServerTs: c,
+                    id: s,
+                    lastUpdateFromServerTs: d,
                     viewCount:
-                      (n = d == null ? void 0 : d.get(i)) != null ? n : u,
+                      (n = m == null ? void 0 : m.get(s)) != null ? n : _,
                     questionResponsesCount:
-                      (r = l == null ? void 0 : l.get(i)) != null ? r : s,
+                      (r = l == null ? void 0 : l.get(s)) != null ? r : u,
                     forwardsCount:
-                      (o = t == null ? void 0 : t.get(i)) != null ? o : a,
+                      (o = t == null ? void 0 : t.get(s)) != null ? o : i,
+                    starsCount:
+                      (a = c == null ? void 0 : c.get(s)) != null ? a : p,
                   };
                 });
-              return r.bulkCreateOrMerge(a);
+              (await r.bulkCreateOrMerge(i),
+                o(
+                  "WAWebNewsletterStarCountLocalState",
+                ).replaceLocalStarsCountChanges(c.keys()));
             },
             "updateNewsletterMessageCounts",
           ));
@@ -155,41 +164,46 @@ __d(
           viewCounts: i,
           questionResponsesCounts: new Map(),
           forwardsCounts: new Map(),
+          starsCounts: new Map(),
         }));
     }
-    async function u(e, t, n) {
-      var r = await e.reduce(
-        async function (e, r) {
-          var a = await e,
-            i = await o("WAWebNewsletterMapMsgAndAddOns").mapMsgAndAddOns(
-              r,
+    async function u(e, t, n, r) {
+      r === void 0 && (r = !1);
+      var a = await e.reduce(
+        async function (e, a) {
+          var i = await e,
+            l = await o("WAWebNewsletterMapMsgAndAddOns").mapMsgAndAddOns(
+              a,
               t,
               n,
+              r,
             );
-          if (i == null) return a;
-          var l = i.forwardsCount,
-            s = i.id,
-            u = i.msgData,
-            c = i.pollVoteData,
-            d = i.questionResponsesCount,
-            m = i.reactionData,
-            p = i.viewCount;
+          if (l == null) return i;
+          var s = l.forwardsCount,
+            u = l.id,
+            c = l.msgData,
+            d = l.pollVoteData,
+            m = l.questionResponsesCount,
+            p = l.reactionData,
+            _ = l.starsCount,
+            f = l.viewCount;
           return (
-            s != null &&
-              (u == null ? void 0 : u.kind) !==
+            u != null &&
+              (c == null ? void 0 : c.kind) !==
                 o("WAWebMsgType").MsgKind.RevokedMessage &&
-              a.ids.push(s),
-            u != null && a.msgs.push(u),
-            p != null && s != null && a.viewCounts.set(s.toString(), p),
-            d != null &&
-              s != null &&
-              a.questionResponsesCounts.set(s.toString(), d),
-            l != null && s != null && a.forwardsCounts.set(s.toString(), l),
-            m == null
-              ? s != null && a.reactionIdsToRemove.push(s.toString())
-              : a.reactions.push(m),
-            c != null && a.pollVotes.push(c),
-            a
+              i.ids.push(u),
+            c != null && i.msgs.push(c),
+            f != null && u != null && i.viewCounts.set(u.toString(), f),
+            m != null &&
+              u != null &&
+              i.questionResponsesCounts.set(u.toString(), m),
+            s != null && u != null && i.forwardsCounts.set(u.toString(), s),
+            _ != null && u != null && i.starsCounts.set(u.toString(), _),
+            p == null
+              ? u != null && i.reactionIdsToRemove.push(u.toString())
+              : i.reactions.push(p),
+            d != null && i.pollVotes.push(d),
+            i
           );
         },
         Promise.resolve({
@@ -201,12 +215,13 @@ __d(
           pollVotes: [],
           questionResponsesCounts: new Map(),
           forwardsCounts: new Map(),
+          starsCounts: new Map(),
         }),
       );
-      return babelHelpers.extends({}, r, {
+      return babelHelpers.extends({}, a, {
         msgs: await o(
           "WAWebNewsletterDBRevokedQuotes",
-        ).replaceRevokedNewsletterQuotes(r.msgs),
+        ).replaceRevokedNewsletterQuotes(a.msgs),
       });
     }
     ((l.updateAddOnDbRecords = e),

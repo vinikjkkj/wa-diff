@@ -2,6 +2,7 @@ __d(
   "WAWebBorderlessQuoteParts",
   [
     "WAWebBorderlessBubbleRouting",
+    "WAWebBorderlessQuoteMentions",
     "WAWebClock",
     "WAWebFormat",
     "WAWebFormatConfiguration",
@@ -21,8 +22,15 @@ __d(
         ? r
         : null;
     }
-    function u(e, t) {
-      return p(t) + o("WAWebQuotedMsgUtils").formatQuotedMsg(e).toString();
+    function u(e, t, n) {
+      var r =
+        n != null
+          ? o("WAWebBorderlessQuoteMentions").formatQuoteTextWithMentions(
+              e.unsafe(),
+              n,
+            )
+          : o("WAWebQuotedMsgUtils").formatQuotedMsg(e).toString();
+      return p(t) + r;
     }
     function c(e, t) {
       return p(t) + r("WAWebFormat")(e, m(), r("WAWebUnformatSerializer"));

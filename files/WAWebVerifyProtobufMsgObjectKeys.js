@@ -384,6 +384,8 @@ __d(
                                                                                                                           e ===
                                                                                                                             "eventCoverImage" ||
                                                                                                                           e ===
+                                                                                                                            "forwardedInteractiveA2UiMessage" ||
+                                                                                                                          e ===
                                                                                                                             "groupMentionedMessage" ||
                                                                                                                           e ===
                                                                                                                             "groupStatusMentionMessage" ||

@@ -6,7 +6,6 @@ __d(
     "WATypeUtils",
     "WAWebBizQuickRepliesDrawerLoadable",
     "WAWebBizSendOrderAction",
-    "WAWebChatCollection",
     "WAWebContactCollection",
     "WAWebDrawerManager",
     "WAWebFrontendContactGetters",
@@ -45,47 +44,48 @@ __d(
       y = 25,
       C = 30;
     function b(e) {
-      var t = e.composerAnchorRef,
-        n = e.editor,
-        a = e.menuOpenCount,
-        i = e.onPickerClose,
-        l = e.onQuickReplySelect,
-        u = e.openedFromMenu,
-        c = n,
-        m = r("useWAWebSourceSnapshot")(
+      var t = e.chat,
+        n = e.composerAnchorRef,
+        a = e.editor,
+        i = e.menuOpenCount,
+        l = e.onPickerClose,
+        u = e.onQuickReplySelect,
+        c = e.openedFromMenu,
+        m = a,
+        b = r("useWAWebSourceSnapshot")(
           o("WAWebQuickReplyCollection").QuickReplyCollection,
           ["add", "remove", "change:shortcut"],
           function (e) {
             return e.toArray();
           },
         ),
-        b = r("WDSIconIcEdit.react"),
-        S = o("useWAWebLexicalTypeAhead").useTypeAhead(c, h, {
+        S = r("WDSIconIcEdit.react"),
+        I = o("useWAWebLexicalTypeAhead").useTypeAhead(m, h, {
           boundary: !0,
           maxQueryLength: y,
-          omissionResetKey: a,
+          omissionResetKey: i,
         }),
-        I = S.leadOffset,
-        T = S.omitQuery,
-        D = S.query,
-        x = S.replaceQuery,
-        $ = f(),
-        P = f(!1);
+        T = I.leadOffset,
+        D = I.omitQuery,
+        x = I.query,
+        $ = I.replaceQuery,
+        P = f(),
+        N = f(!1);
       p(function () {
         o(
           "WAWebQuickReplyCollection",
         ).QuickReplyCollection.addSmartDefaultsIfNeeded();
       }, []);
-      var N = D != null && u === !0,
-        M = f(D);
+      var M = x != null && c === !0,
+        w = f(x);
       p(
         function () {
-          var e = M.current != null;
-          ((M.current = D), e && D == null && (i == null || i()));
+          var e = w.current != null;
+          ((w.current = x), e && x == null && (l == null || l()));
         },
-        [D, i],
+        [x, l],
       );
-      var w = function (t, n) {
+      var A = function (t, n) {
           if (t.itemKey === "quick-replies-header")
             return d.jsxs(
               "div",
@@ -98,7 +98,7 @@ __d(
                     variant: "borderless",
                     type: "default",
                     size: "small",
-                    Icon: b,
+                    Icon: S,
                     onPress: function () {
                       o("WAWebDrawerManager").DrawerManager.openDrawerRight(
                         d.jsx(
@@ -125,57 +125,57 @@ __d(
             e.id.toString(),
           );
         },
-        A = function (t) {
-          if (t.itemKey !== "quick-replies-header") {
-            var e = t.quickReply;
+        F = function (n) {
+          if (n.itemKey !== "quick-replies-header") {
+            var e = n.quickReply;
             if (e) {
               switch (
-                (l == null || l(),
-                ($.current = e.message),
+                (u == null || u(),
+                (P.current = e.message),
                 o("WAWebQuickReplyGetters").getType(e))
               ) {
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .PROFILE_SMART_DEFAULT:
-                  (T(), E(e));
+                  (D(), E(t, e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .ADDRESS_SMART_DEFAULT:
-                  (T(), L(e));
+                  (D(), L(t, e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .HOURS_SMART_DEFAULT:
-                  (T(), R(e));
+                  (D(), R(t, e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .PIX_KEY_SMART_DEFAULT:
-                  (T(), k(e, N));
+                  (D(), k(t, e, M));
                   break;
                 default:
-                  (x(e.message, { select: !0 }), e.useOnce());
+                  ($(e.message, { select: !0 }), e.useOnce());
               }
               (o("WAWebQuickReplyGetters").getType(e) ===
               o("WAWebQuickReplyEnum").QuickReplyTypes.PIX_KEY_SMART_DEFAULT
                 ? o("WAWebQuickRepliesPluginLogEvents").logPixSmartSelectEvent(
-                    N,
+                    M,
                   )
                 : e.isSmartDefault()
                   ? o(
                       "WAWebQuickRepliesPluginLogEvents",
-                    ).logSmartDefaultSelectEvent(N)
-                  : o("WAWebQuickRepliesPluginLogEvents").logSelectEvent(N),
-                (P.current = N));
+                    ).logSmartDefaultSelectEvent(M)
+                  : o("WAWebQuickRepliesPluginLogEvents").logSelectEvent(M),
+                (N.current = M));
             }
           }
         },
-        F = function () {
-          T();
+        O = function () {
+          D();
         },
-        O = _(
+        B = _(
           function () {
-            if (D == null) return null;
-            var e = v(D, N, m);
+            if (x == null) return null;
+            var e = v(t, x, M, b);
             if (e.length === 0) return null;
-            var t = {
+            var n = {
                 height: C,
                 itemKey: "quick-replies-header",
                 contentKey: "header",
@@ -184,58 +184,57 @@ __d(
                 query: "",
                 selectable: !1,
               },
-              n = e.map(function (e, t) {
+              r = e.map(function (e, t) {
                 return {
                   height: g,
                   itemKey: e.id,
-                  contentKey: D,
+                  contentKey: x,
                   index: t + 1,
                   quickReply: e,
-                  query: D,
+                  query: x,
                   selectable: !0,
                 };
               });
-            return [t].concat(n);
+            return [n].concat(r);
           },
-          [D, N, m],
+          [t, x, M, b],
         ),
-        B = 600,
-        W = (O != null ? O : []).map(function (e) {
+        W = 600,
+        q = (B != null ? B : []).map(function (e) {
           var t;
           return {
             renderFn: function (n) {
-              return w(e, n);
+              return A(e, n);
             },
             onSelect: function () {
-              return A(e);
+              return F(e);
             },
-            width: B,
+            width: W,
             height: (t = e.height) != null ? t : g,
             skipKeyboardNav: e.itemKey === "quick-replies-header",
           };
         }),
-        q = W.findIndex(function (e) {
+        U = q.findIndex(function (e) {
           return e.skipKeyboardNav === !1;
         });
       return d.jsx(r("WAWebLexicalTypeAheadList.react"), {
-        leadOffset: I,
-        items: W,
-        onCancel: F,
-        startingIndex: q,
-        anchorElRef: N ? t : void 0,
+        leadOffset: T,
+        items: q,
+        onCancel: O,
+        startingIndex: U,
+        anchorElRef: M ? n : void 0,
       });
     }
     b.displayName = b.name + " [from " + i.id + "]";
-    function v(e, t, n) {
-      var r = o(
-          "WAWebQuickReplyCollection",
-        ).QuickReplyCollection.filterShortcuts(e, n),
-        a = o("WAWebChatCollection").ChatCollection.getActive();
+    function v(e, t, n, r) {
+      var a = o(
+        "WAWebQuickReplyCollection",
+      ).QuickReplyCollection.filterShortcuts(t, r);
       return (
-        (r = S(a, r)),
-        r.length &&
-          o("WAWebQuickRepliesPluginLogEvents").logFilterEvent(r.length, t),
-        r
+        (a = S(e, a)),
+        a.length &&
+          o("WAWebQuickRepliesPluginLogEvents").logFilterEvent(a.length, n),
+        a
       );
     }
     function S(e, t) {
@@ -243,30 +242,27 @@ __d(
         return !t.hideForChat(e);
       });
     }
-    function R(t) {
-      var n = o("WAWebChatCollection").ChatCollection.getActive();
-      n &&
-        (o("WALogger").LOG(
-          e ||
-            (e = babelHelpers.taggedTemplateLiteralLoose([
-              "sendBusinessHours inside WAWebQuickReplyPickerPlugin",
-            ])),
-        ),
-        o("WAWebSendTextMsgChatAction").sendTextMsgToChat(n, t.message),
-        t.useOnce());
+    function R(t, n) {
+      (o("WALogger").LOG(
+        e ||
+          (e = babelHelpers.taggedTemplateLiteralLoose([
+            "sendBusinessHours inside WAWebQuickReplyPickerPlugin",
+          ])),
+      ),
+        o("WAWebSendTextMsgChatAction").sendTextMsgToChat(t, n.message),
+        n.useOnce());
     }
-    function L(e) {
-      var t,
-        n = o("WAWebChatCollection").ChatCollection.getActive(),
+    function L(e, t) {
+      var n,
         a =
-          (t = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) != null
-            ? t
+          (n = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) != null
+            ? n
             : o("WAWebUserUtils").getMeUserOrThrow(),
         i = o(
           "WAWebQuickReplyBusinessProfileUtils",
         ).getOwnQuickReplyBusinessProfile(),
         l = o("WAWebContactCollection").ContactCollection.get(a);
-      if (!(!n || !i)) {
+      if (i) {
         var s = i.address,
           c = i.latitude,
           d = i.longitude;
@@ -274,13 +270,13 @@ __d(
           var m = o("WAWebFrontendContactGetters").getDisplayName(l);
           (i.address != null && i.address !== "" && (m += "\n" + i.address),
             r("WAWebSendLocationChatAction")({
-              chat: n,
+              chat: e,
               lat: c,
               lng: d,
               loc: m,
               meUser: a,
             }),
-            e.useOnce());
+            t.useOnce());
         } else
           s != null &&
             s !== "" &&
@@ -290,41 +286,37 @@ __d(
                   "sendBusinessAddress inside WAWebQuickReplyPickerPlugin",
                 ])),
             ),
-            o("WAWebSendTextMsgChatAction").sendTextMsgToChat(n, s),
-            e.useOnce());
+            o("WAWebSendTextMsgChatAction").sendTextMsgToChat(e, s),
+            t.useOnce());
       }
     }
-    function E(e) {
-      var t,
-        n = o("WAWebChatCollection").ChatCollection.getActive(),
+    function E(e, t) {
+      var n,
         a =
-          (t = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) != null
-            ? t
+          (n = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) != null
+            ? n
             : o("WAWebUserUtils").getMeUserOrThrow(),
         i = o("WAWebContactCollection").ContactCollection.get(a);
-      !n ||
-        !i ||
+      i &&
         (r("WAWebSendContactsAction")({
-          chat: n,
+          chat: e,
           contacts: [i],
           options: [{ includePhoneNumber: !0, includeUsername: !0 }],
         }),
-        e.useOnce());
+        t.useOnce());
     }
-    function k(e, t) {
-      var n = o("WAWebChatCollection").ChatCollection.getActive();
-      n &&
-        (o(
-          "WAWebBizSendOrderAction",
-        ).sendPixQuickReplyMessageAndDismissTryItPixKeyPromoBanner(n),
-        e.useOnce(),
+    function k(e, t, n) {
+      (o(
+        "WAWebBizSendOrderAction",
+      ).sendPixQuickReplyMessageAndDismissTryItPixKeyPromoBanner(e),
+        t.useOnce(),
         o("WAWebPixWamLogger").logPixSenderEvent({
           actionTarget: void 0,
-          chat: n,
+          chat: e,
           paymentActionType: o("WAWebWamEnumPaymentActionTypes")
             .PAYMENT_ACTION_TYPES.CLICK,
           pixData: o("WAWebUserPrefsCustomPaymentMethods").getPIX(),
-          previousScreenName: t ? "chat_attachment" : "chat",
+          previousScreenName: n ? "chat_attachment" : "chat",
           referral: "quick_reply",
           screen: "quick_reply",
         }));

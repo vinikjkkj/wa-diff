@@ -26,6 +26,7 @@ __d(
     "WAWebEphemeralityUtils",
     "WAWebFMXGatingUtils",
     "WAWebFetchAndSetIntegritySignals",
+    "WAWebFetchLearnedPnStateOnNewChat",
     "WAWebGetCTWAEligibilityFromConversion",
     "WAWebGetMessageCache",
     "WAWebHandleMsgTypes",
@@ -464,7 +465,11 @@ __d(
         }
         await r("WAWebLidAwareContactsDB").createOrMerge(xe, Pe);
       }
-      v(a.chatId);
+      (v(a.chatId),
+        Ce != null &&
+          o("WAWebFetchLearnedPnStateOnNewChat").fetchLearnedPnStateOnNewChat(
+            Ce,
+          ));
     }
     function R(e, t) {
       return e != null &&

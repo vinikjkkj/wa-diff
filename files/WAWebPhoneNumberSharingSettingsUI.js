@@ -2,11 +2,9 @@ __d(
   "WAWebPhoneNumberSharingSettingsUI",
   [
     "WAWebPhoneNumberSharingPrivacyLists",
-    "WAWebPhoneNumberSharingSettingsGating",
+    "WAWebPhoneNumberSharingSettingsAvailability",
     "WAWebPhoneNumberSharingSettingsRefresh",
     "WAWebPhoneNumberSharingSettingsRequests",
-    "WAWebPhoneNumberSharingSettingsUIGating",
-    "WAWebPrimaryDeviceCapabilities",
     "WAWebSchemaPrivacyDisallowedList",
     "WAWebUserPrefsGeneral",
     "err",
@@ -14,47 +12,20 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     async function e() {
-      var e;
       if (
-        !o(
-          "WAWebPhoneNumberSharingSettingsUIGating",
-        ).phoneNumberSharingSettingsUIEnabled()
+        !(await o(
+          "WAWebPhoneNumberSharingSettingsAvailability",
+        ).isPhoneNumberSharingSettingsAvailable())
       )
-        return !1;
-      var t = await o(
-        "WAWebPrimaryDeviceCapabilities",
-      ).getPrimaryDeviceCapabilities();
-      return (
-        (t == null || (e = t.phoneNumberSharing) == null
-          ? void 0
-          : e.phoneSharingSupported) === !0
-      );
-    }
-    async function s() {
-      if (
-        !o(
-          "WAWebPhoneNumberSharingSettingsGating",
-        ).phoneNumberSharingSettingsEnabled()
-      )
-        return !1;
-      var t =
-        (await e()) &&
-        !o(
-          "WAWebPhoneNumberSharingSettingsUIGating",
-        ).phoneNumberSharingSettingsEditable();
-      return !t;
-    }
-    async function u() {
-      if (!(await e()))
         throw r("err")("phone-number-sharing: settings unavailable");
       return (
         await o(
           "WAWebPhoneNumberSharingSettingsRefresh",
         ).refreshPhoneNumberSharingSettings(),
-        c()
+        s()
       );
     }
-    function c() {
+    function s() {
       return o(
         "WAWebPhoneNumberSharingSettingsRequests",
       ).enqueuePhoneNumberSharingSettingsRequest(async function () {
@@ -86,7 +57,7 @@ __d(
         };
       });
     }
-    function d(e) {
+    function u(e) {
       return o(
         "WAWebPhoneNumberSharingSettingsRequests",
       ).enqueuePhoneNumberSharingSettingsRequest(async function () {
@@ -102,11 +73,9 @@ __d(
         };
       });
     }
-    ((l.isPhoneNumberSharingSettingsAvailable = e),
-      (l.isPhoneNumberSharingSettingsFetchEnabled = s),
-      (l.loadPhoneNumberSharingSettings = u),
-      (l.readPhoneNumberSharingSettingsSnapshot = c),
-      (l.readPhoneNumberSharingList = d));
+    ((l.loadPhoneNumberSharingSettings = e),
+      (l.readPhoneNumberSharingSettingsSnapshot = s),
+      (l.readPhoneNumberSharingList = u));
   },
   98,
 );

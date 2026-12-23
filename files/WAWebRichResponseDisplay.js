@@ -13,11 +13,10 @@ __d(
         if (a !== "normal") return { type: "forwarded_fallback", mode: a };
       }
       return r != null &&
-        o("WAWebUnifiedResponseUtils").isUnifiedResponseVisible({
+        o("WAWebUnifiedResponseUtils").canDisplayUnifiedResponse({
           unifiedResponse: r,
           t: n,
-        }) &&
-        o("WAWebUnifiedResponseUtils").hasEveryUnifiedViewModel(r)
+        })
         ? { type: "unified_response", unifiedResponse: r }
         : { type: "rich_response" };
     }

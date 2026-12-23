@@ -8,6 +8,7 @@ __d(
     "WAWebBackendApi",
     "WAWebBotUtils",
     "WAWebCurrentUser",
+    "WAWebDBParticipantTypes",
     "WAWebGroupConstants",
     "WAWebModelStorageUtils",
     "WAWebPostSenderKeyExpiredMetric",
@@ -362,17 +363,15 @@ __d(
               : (!e.isLid() || (a && n)) && (i = !0);
           }
         }),
-        {
-          groupId: e.groupId,
+        babelHelpers.extends({}, e, {
           senderKey: r,
-          participants: e.participants,
-          pastParticipants: e.pastParticipants,
-          admins: e.admins,
-          superAdmins: e.superAdmins,
           rotateKey: i,
-          deviceSyncComplete: e.deviceSyncComplete,
+          staleType:
+            e.staleType === o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
+              ? o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
+              : void 0,
           unackedSenderKeyHolders: n ? D(e, l) : g(e, l),
-        }
+        })
       );
     }
     function D(e, t) {

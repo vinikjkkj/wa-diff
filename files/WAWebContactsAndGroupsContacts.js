@@ -144,7 +144,7 @@ __d(
       return (
         r === void 0 && (r = o("WAWebUserUtils").isMeAccount),
         Math.max(
-          (a = (i = W(e)) == null ? void 0 : i.t) != null ? a : 0,
+          (a = (i = q(e)) == null ? void 0 : i.t) != null ? a : 0,
           C(e, t, n, r),
         )
       );
@@ -205,15 +205,15 @@ __d(
           return o("WAWebFrontendContactGetters").getIsMyContact(e);
         if (t === "unsaved")
           return !o("WAWebFrontendContactGetters").getIsMyContact(e);
-        if (t === "favorites") return B(e);
-        if (t === "recent") return x(N(e), n);
-        if (t === "online") return P(e, r);
+        if (t === "favorites") return W(e);
+        if (t === "recent") return $(M(e), n);
+        if (t === "online") return N(e, r);
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           "listId" in t
         ) {
           var a = t.listId;
-          return $(e, a);
+          return P(e, a);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -256,14 +256,21 @@ __d(
       return n == null ||
         !n.isActive() ||
         o("WAWebFrontendContactGetters").getIsMyContact(n) ||
-        !T(e, n)
+        !D(e, n)
         ? null
         : n;
     }
-    function T(e, t) {
-      return o("WAWebFrontendChatGetters").getShouldAppearInList(e) && D(t);
+    function T(e) {
+      var t = o("WAWebContactCollection").ContactCollection.get(e);
+      if (t == null) return !1;
+      if (o("WAWebFrontendContactGetters").getIsMyContact(t)) return !0;
+      var n = M(t);
+      return n != null && I(n) === t;
     }
-    function D(e) {
+    function D(e, t) {
+      return o("WAWebFrontendChatGetters").getShouldAppearInList(e) && x(t);
+    }
+    function x(e) {
       return (
         !r("isStringNullOrEmpty")(o("WAWebContactGetters").getNotifyName(e)) ||
         o("WAWebFrontendContactGetters").getFormattedNameAndType(e).type !==
@@ -271,41 +278,42 @@ __d(
             .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.PLACEHOLDER
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       return (
         e != null &&
         o("WAWebContactsAndGroupsThisWeek").happenedThisWeek(e.t, t) &&
         o("WAWebFrontendChatGetters").getShouldAppearInList(e)
       );
     }
-    function $(e, t) {
+    function P(e, t) {
       var n,
-        r = N(e);
+        r = M(e);
       return (
         r != null &&
+        !r.isLocked &&
         ((n = o("WAWebChatGetters").getLabels(r)) == null
           ? void 0
           : n.includes(t)) === !0
       );
     }
-    function P(e, t) {
+    function N(e, t) {
       var n = o("WAWebContactsAndGroupsPresence").getContactPresenceKey(e);
       return n != null && t.has(n);
     }
-    function N(e) {
+    function M(e) {
       return o("WAWebChatCollection").ChatCollection.getLatestChatForWid(e.id);
     }
-    function M(e) {
-      return w(e.id, e.phoneNumber);
+    function w(e) {
+      return A(e.id, e.phoneNumber);
     }
-    function w(e, t) {
-      return F(e, t).length > 0;
+    function A(e, t) {
+      return O(e, t).length > 0;
     }
-    function A(e) {
-      return F(e.id, e.phoneNumber);
+    function F(e) {
+      return O(e.id, e.phoneNumber);
     }
-    function F(e, t) {
-      var n = O(e, t),
+    function O(e, t) {
+      var n = B(e, t),
         r = n != null ? [e, n] : [e];
       return r.filter(function (e) {
         return (
@@ -314,7 +322,7 @@ __d(
         );
       });
     }
-    function O(e, t) {
+    function B(e, t) {
       return t != null
         ? t
         : e.isLid()
@@ -323,12 +331,12 @@ __d(
             )
           : null;
     }
-    function B(e) {
-      var t = N(e);
-      return t == null ? M(e) : !t.isLocked && t.isFavorite;
-    }
     function W(e) {
-      var t = N(e);
+      var t = M(e);
+      return t == null ? w(e) : !t.isLocked && t.isFavorite;
+    }
+    function q(e) {
+      var t = M(e);
       return t != null && o("WAWebFrontendChatGetters").getShouldAppearInList(t)
         ? t
         : null;
@@ -347,13 +355,14 @@ __d(
       (l.getAllContacts = E),
       (l.getUnsavedContacts = k),
       (l.getUnsavedChatContact = I),
-      (l.canListUnsavedPerson = T),
-      (l.hasChattedThisWeek = x),
-      (l.getContactChat = N),
-      (l.isChatlessFavorite = M),
-      (l.isChatlessFavoriteFor = w),
-      (l.getStoredChatlessFavoriteIds = A),
-      (l.isFavoriteContact = B));
+      (l.isContactListed = T),
+      (l.canListUnsavedPerson = D),
+      (l.hasChattedThisWeek = $),
+      (l.getContactChat = M),
+      (l.isChatlessFavorite = w),
+      (l.isChatlessFavoriteFor = A),
+      (l.getStoredChatlessFavoriteIds = F),
+      (l.isFavoriteContact = W));
   },
   98,
 );

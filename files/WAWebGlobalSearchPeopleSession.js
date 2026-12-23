@@ -30,18 +30,47 @@ __d(
               var n = o("WAWebABProps").getABPropConfigValue(
                   "web_global_search_people_proximity_enabled",
                 ),
-                r = { strategy: n ? 1 : 0, ranks: null, unavailable: !1 };
-              if (((this.$1 = r), n)) return c(r);
+                r =
+                  o("WAWebABProps").getABPropConfigValue(
+                    "web_global_search_chats_proximity_enabled",
+                  ) === !0,
+                a = {
+                  rankChats: r,
+                  strategy: n ? 1 : 0,
+                  ranks: null,
+                  unavailable: !1,
+                };
+              if (((this.$1 = a), n || r)) return c(a);
             }
+          }),
+          (t.chatRanks = function (t) {
+            var e = this.$1;
+            return e != null &&
+              e.rankChats &&
+              o("WAWebGlobalSearchPeopleOrder").isPeopleNameQuery(t)
+              ? e.ranks
+              : null;
           }),
           (t.snapshot = function (t) {
             var e;
-            return !o("WAWebGlobalSearchPeopleOrder").isPeopleNameQuery(t) ||
+            if (
+              !o("WAWebGlobalSearchPeopleOrder").isPeopleNameQuery(t) ||
               this.$1 == null
-              ? null
-              : (((e = this.$2) == null ? void 0 : e.query) !== t &&
-                  (this.$2 = babelHelpers.extends({}, this.$1, { query: t })),
-                this.$2);
+            )
+              return null;
+            if (((e = this.$2) == null ? void 0 : e.query) !== t) {
+              var n = this.$1,
+                r = n.ranks,
+                a = n.strategy,
+                i = n.unavailable;
+              this.$2 = {
+                query: t,
+                strategy: a,
+                ranks: a === 1 ? r : null,
+                unavailable: a === 1 && i,
+              };
+            }
+            return this.$2;
           }),
           e
         );

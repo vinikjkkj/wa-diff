@@ -2,7 +2,12 @@ __d(
   "WAWebApiDeferredMessagesStorage",
   ["WAWebSchemaDeferredMessagesStorage", "WAWebWorkerStorageUtils"],
   function (t, n, r, o, a, i, l) {
-    function e() {
+    async function e() {
+      return (
+        (await o("WAWebSchemaDeferredMessagesStorage").getTable().count()) > 0
+      );
+    }
+    function s() {
       return o("WAWebSchemaDeferredMessagesStorage")
         .getTable()
         .all()
@@ -19,7 +24,7 @@ __d(
           });
         });
     }
-    function s(e) {
+    function u(e) {
       var t = e.map(function (e) {
         return {
           id: e.id,
@@ -41,12 +46,13 @@ __d(
           "updateDeferredMessages",
         );
     }
-    function u(e) {
+    function c(e) {
       return o("WAWebSchemaDeferredMessagesStorage").getTable().remove(e);
     }
-    ((l.getDeferredMessages = e),
-      (l.updateDeferredMessages = s),
-      (l.deleteDeferredMessage = u));
+    ((l.hasDeferredMessages = e),
+      (l.getDeferredMessages = s),
+      (l.updateDeferredMessages = u),
+      (l.deleteDeferredMessage = c));
   },
   98,
 );

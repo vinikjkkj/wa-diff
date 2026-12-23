@@ -40,35 +40,39 @@ __d(
       }
     }
     async function p(t) {
-      var n = await Promise.all(
-        t.map(async function (t) {
-          try {
-            return { messageEdit: t, msg: await f(t) };
-          } catch (n) {
-            return (
-              o("WALogger")
-                .ERROR(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "[message-edit] failed to apply edit for ",
-                      "",
-                    ])),
-                  t.parentMsg.id.toString(),
-                )
-                .catching(r("getErrorSafe")(n))
-                .sendLogs("update-edited-message-failed"),
-              null
-            );
-          }
-        }),
-      );
+      var n = o("WATimeUtils").unixTimeMs(),
+        a = await Promise.all(
+          t.map(async function (t) {
+            try {
+              return babelHelpers.extends({}, await f(t), {
+                applyBeganTsMillis: n,
+                messageEdit: t,
+              });
+            } catch (n) {
+              return (
+                o("WALogger")
+                  .ERROR(
+                    e ||
+                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                        "[message-edit] failed to apply edit for ",
+                        "",
+                      ])),
+                    t.parentMsg.id.toString(),
+                  )
+                  .catching(r("getErrorSafe")(n))
+                  .sendLogs("update-edited-message-failed"),
+                null
+              );
+            }
+          }),
+        );
       (o("WAWebMsgCollection").MsgCollection.processEditedMessages(
         t.map(function (e) {
           var t = e.parentMsg;
           return o("WAWebMsgCollection").MsgCollection.get(t.id);
         }),
       ),
-        n.forEach(_));
+        a.forEach(_));
     }
     function _(e) {
       if (e != null)
@@ -97,7 +101,7 @@ __d(
         a = e.parentMsg,
         i = e.protocolMsg,
         l = o("WAWebMsgCollection").MsgCollection.get(a.id);
-      if (!l) return null;
+      if (!l) return { modelUpdatedTsMillis: null, msg: null };
       var s = t.mediaKey !== l.mediaKey;
       (s && (l.thumbnailHQ = ""),
         (o("WAWebBotGating").shouldAnimateAsBotStream(l) ||
@@ -112,32 +116,34 @@ __d(
         t.type !== o("WAWebMsgType").MSG_TYPE.LOADING_MEDIA &&
         (await l.registerAndPrepMedia(t));
       var c = g(l, t.viewMode);
-      (l.set(t), h(c));
-      var d = t.unifiedResponse;
+      l.set(t);
+      var d = o("WATimeUtils").unixTimeMs();
+      h(c);
+      var m = t.unifiedResponse;
       if (
         o("WAWebHatchFrontendGating").isHatchIntegrationEnabled() &&
         o("WAWebBotUtils").isHatchBot(a.id.remote) &&
-        d != null
+        m != null
       ) {
-        var m = a.id.remote.toString();
+        var p = a.id.remote.toString();
         t.botEditType === o("WAWebBotTypes").BotMsgEditType.FIRST ||
         t.botEditType === o("WAWebBotTypes").BotMsgEditType.INNER
-          ? r("WAWebHatchAboutManager").feedUnifiedResponse(m, d)
+          ? r("WAWebHatchAboutManager").feedUnifiedResponse(p, m)
           : t.botEditType === o("WAWebBotTypes").BotMsgEditType.LAST &&
-            r("WAWebHatchAboutManager").clearAboutText(m);
+            r("WAWebHatchAboutManager").clearAboutText(p);
       }
-      var p = o("WAWebFrontendMsgGetters").getMaybeChat(l);
-      (p != null &&
-        (o("WAWebChatMessageSearch").clearFtsCache(p),
-        y(l, p, u, n),
-        C({ chat: p, mentionOfMe: n, msg: l, protocolMsg: i })),
+      var _ = o("WAWebFrontendMsgGetters").getMaybeChat(l);
+      (_ != null &&
+        (o("WAWebChatMessageSearch").clearFtsCache(_),
+        y(l, _, u, n),
+        C({ chat: _, mentionOfMe: n, msg: l, protocolMsg: i })),
         l.clearRawLinks(),
         l.clearRawPhoneNumbers());
-      var _ = o("WAWebMsgCollection").MsgCollection.get(i.id);
+      var f = o("WAWebMsgCollection").MsgCollection.get(i.id);
       return (
-        _ && _.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT && _.delete(),
+        f && f.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT && f.delete(),
         o("WAWebMsgInfoCollection").MsgInfoCollection.remove(l.id),
-        l
+        { modelUpdatedTsMillis: d, msg: l }
       );
     }
     function g(e, t) {

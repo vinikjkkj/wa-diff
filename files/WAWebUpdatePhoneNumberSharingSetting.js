@@ -4,8 +4,8 @@ __d(
     "WAWebBackendErrors",
     "WAWebMexClient",
     "WAWebNotifyPhoneNumberSharingSettingsChanged",
+    "WAWebPhoneNumberSharingSettingsAvailability",
     "WAWebPhoneNumberSharingSettingsRequests",
-    "WAWebPhoneNumberSharingSettingsUI",
     "WAWebPhoneNumberSharingSettingsUIGating",
     "WAWebUpdatePhoneNumberSharingSettingMutation.graphql",
     "WAWebUserPrefsGeneral",
@@ -23,7 +23,7 @@ __d(
       ).enqueuePhoneNumberSharingSettingsRequest(async function () {
         if (
           !(await o(
-            "WAWebPhoneNumberSharingSettingsUI",
+            "WAWebPhoneNumberSharingSettingsAvailability",
           ).isPhoneNumberSharingSettingsAvailable())
         )
           throw r("err")("phone-number-sharing: settings unavailable");

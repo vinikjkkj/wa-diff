@@ -214,7 +214,15 @@ __d(
       var r = H(t);
       return r == null ? null : j + "/connectors/" + r + "/" + n;
     }
-    var X = Object.freeze({
+    function X(t) {
+      return (
+        "" +
+        t +
+        (t.includes("?") ? "&" : "?") +
+        "capabilities=connector_file_pending_v1"
+      );
+    }
+    var Y = Object.freeze({
       ACTIVITY_PAGE: function (n, r) {
         return (
           "/api/activity?limit=" +
@@ -328,8 +336,8 @@ __d(
       CONNECTOR_DISCONNECT: function (n) {
         return "/api/connectors/" + encodeURIComponent(n) + "/disconnect";
       },
-      CONNECTOR_GET: function (n) {
-        return "/connectors/" + encodeURIComponent(n);
+      CONNECTOR_GET: function (t) {
+        return X("/connectors/" + encodeURIComponent(t));
       },
       CONNECTOR_PERMISSIONS: function (n) {
         return "/connectors/" + encodeURIComponent(n) + "/permissions";
@@ -346,32 +354,34 @@ __d(
           "/link"
         );
       },
-      CONNECTORS_HOMEPAGE: function (n) {
-        return "/api/connectors/homepage?preview_limit=" + n;
+      CONNECTORS_HOMEPAGE: function (t) {
+        return X("/api/connectors/homepage?preview_limit=" + t);
       },
-      CONNECTORS_LIST: "/api/connectors",
-      CONNECTORS_LIST_CATEGORY: function (n, r, o) {
-        return (
+      CONNECTORS_LIST: X("/api/connectors"),
+      CONNECTORS_LIST_CATEGORY: function (t, n, r) {
+        return X(
           "/api/connectors?limit=" +
-          r +
-          "&category=" +
-          encodeURIComponent(n) +
-          (o == null ? "" : "&cursor=" + encodeURIComponent(o))
+            n +
+            "&category=" +
+            encodeURIComponent(t) +
+            (r == null ? "" : "&cursor=" + encodeURIComponent(r)),
         );
       },
-      CONNECTORS_LIST_CONNECTED: function (n, r) {
-        return (
+      CONNECTORS_LIST_CONNECTED: function (t, n) {
+        return X(
           "/api/connectors?limit=" +
-          n +
-          "&category=connected" +
-          (r == null ? "" : "&cursor=" + encodeURIComponent(r))
+            t +
+            "&category=connected" +
+            (n == null ? "" : "&cursor=" + encodeURIComponent(n)),
         );
       },
       CONNECTORS_LIST_SETTINGS: "/api/connectors?surface=settings",
-      CONNECTORS_LIST_SUPPORTING: function (n) {
-        return n.length === 0
-          ? "/api/connectors"
-          : "/api/connectors?supports=" + n.map(encodeURIComponent).join(",");
+      CONNECTORS_LIST_SUPPORTING: function (t) {
+        return X(
+          t.length === 0
+            ? "/api/connectors"
+            : "/api/connectors?supports=" + t.map(encodeURIComponent).join(","),
+        );
       },
       CONSENT_AUTH_CALLBACK: "/consent_auth/callback",
       CREDENTIALS_CAPTURE: "/v1/credentials/capture",
@@ -611,22 +621,22 @@ __d(
       },
       WORKSPACE_WRITE: "/fs/write",
     });
-    function Y(e) {
+    function J(e) {
       return e;
     }
-    function J(t) {
-      if (Z(t)) return t;
+    function Z(t) {
+      if (ee(t)) return t;
       var n = t.startsWith(K + "/") ? t.slice(K.length) : t;
       return "" + j + n;
     }
-    function Z(e) {
+    function ee(e) {
       return e.startsWith(j + "/");
     }
     ((i.confineWorkspaceMediaPath = p),
-      (i.JarvisPaths = X),
-      (i.serializeJarvisPath = Y),
-      (i.toGroupMemberPath = J),
-      (i.isGroupMemberPath = Z));
+      (i.JarvisPaths = Y),
+      (i.serializeJarvisPath = J),
+      (i.toGroupMemberPath = Z),
+      (i.isGroupMemberPath = ee));
   },
   66,
 );

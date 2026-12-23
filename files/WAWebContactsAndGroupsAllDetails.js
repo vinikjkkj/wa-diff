@@ -2,14 +2,10 @@ __d(
   "WAWebContactsAndGroupsAllDetails",
   [
     "fbt",
-    "WAWebChatCollection",
     "WAWebContactsAndGroupsCommunityGroupDetail.react",
     "WAWebContactsAndGroupsContactDisplay",
     "WAWebContactsAndGroupsMyCommunities",
     "WAWebContactsAndGroupsMyGroups",
-    "WAWebFrontendGroupMetadataGetters",
-    "WAWebGroupMetadataGetters",
-    "WAWebGroupType",
   ],
   function (t, n, r, o, a, i, l, s) {
     function e(e) {
@@ -30,7 +26,7 @@ __d(
           "chat" in e
         ) {
           var n = e.chat;
-          return d(n);
+          return c(n);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -39,7 +35,9 @@ __d(
         ) {
           var r = e.chat;
           return String(
-            c(
+            o(
+              "WAWebContactsAndGroupsCommunityGroupDetail.react",
+            ).getCommunityGroupCountText(
               o("WAWebContactsAndGroupsMyCommunities").getCommunityGroupCount(
                 r,
               ),
@@ -52,7 +50,11 @@ __d(
           "community" in e
         ) {
           var a = e.community;
-          return String(c(a.groups.length));
+          return String(
+            o(
+              "WAWebContactsAndGroupsCommunityGroupDetail.react",
+            ).getCommunityGroupCountText(a.groups.length),
+          );
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -63,43 +65,16 @@ __d(
     function u(e) {
       return e == null || e <= 0
         ? s._(/*BTDS*/ "")
-        : s._(/*BTDS*/ "", [s._plural(e, "number")]);
+        : o(
+            "WAWebContactsAndGroupsCommunityGroupDetail.react",
+          ).getGroupMemberCountText(e);
     }
     function c(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+      return String(
+        u(o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(e)),
+      );
     }
-    function d(e) {
-      var t = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(e),
-        n = m(e);
-      return n == null
-        ? String(u(t))
-        : t != null && t > 0
-          ? n +
-            " \xB7 " +
-            String(
-              o(
-                "WAWebContactsAndGroupsCommunityGroupDetail.react",
-              ).getGroupMemberCountText(t),
-            )
-          : n;
-    }
-    function m(e) {
-      var t,
-        n = e.groupMetadata;
-      if (n == null) return null;
-      var r = o("WAWebGroupMetadataGetters").getGroupType(n),
-        a = o("WAWebFrontendGroupMetadataGetters").getParentGroup(n);
-      return a == null ||
-        (r !== o("WAWebGroupType").GroupType.LINKED_SUBGROUP &&
-          r !== o("WAWebGroupType").GroupType.LINKED_GENERAL_GROUP)
-        ? null
-        : (t = o("WAWebChatCollection").ChatCollection.get(a)) == null
-          ? void 0
-          : t.formattedTitle;
-    }
-    ((l.getAllDetailsText = e),
-      (l.getGroupDetails = u),
-      (l.getCommunityDetails = c));
+    ((l.getAllDetailsText = e), (l.getGroupDetails = u));
   },
   226,
 );

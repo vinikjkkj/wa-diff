@@ -72,13 +72,15 @@ __d(
                   ? s._(/*BTDS*/ "")
                   : e === "NOT_SENDING"
                     ? s._(/*BTDS*/ "")
-                    : e === "SCHEDULED"
+                    : e === "PAUSED"
                       ? s._(/*BTDS*/ "")
-                      : e === "SENDING_LIMITED"
+                      : e === "SCHEDULED"
                         ? s._(/*BTDS*/ "")
-                        : e === "STOPPED"
+                        : e === "SENDING_LIMITED"
                           ? s._(/*BTDS*/ "")
-                          : null;
+                          : e === "STOPPED"
+                            ? s._(/*BTDS*/ "")
+                            : null;
       })(e == null ? null : String(e));
     }
     function S() {
@@ -342,19 +344,17 @@ __d(
     }
     Pe.displayName = Pe.name + " [from " + i.id + "]";
     function Ne() {
-      return r("WAWebFbtCommon")("Cancel");
+      return s._(/*BTDS*/ "");
     }
-    function Me(e) {
-      return s._(/*BTDS*/ "", [s._param("percentage", e, [0])]);
+    Ne.displayName = Ne.name + " [from " + i.id + "]";
+    function Me() {
+      return s._(/*BTDS*/ "");
     }
     Me.displayName = Me.name + " [from " + i.id + "]";
-    function we(e) {
-      return r("WAWebL10N").n(e / 100, void 0, {
-        maximumFractionDigits: 2,
-        minimumFractionDigits: 2,
-        style: "percent",
-      });
+    function we() {
+      return s._(/*BTDS*/ "");
     }
+    we.displayName = we.name + " [from " + i.id + "]";
     function Ae() {
       return s._(/*BTDS*/ "");
     }
@@ -367,8 +367,11 @@ __d(
       return s._(/*BTDS*/ "");
     }
     Oe.displayName = Oe.name + " [from " + i.id + "]";
-    function Be() {
-      return s._(/*BTDS*/ "");
+    function Be(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("end date, for example Dec 24, 2026", e),
+        s._param("end time, for example 10:00 AM", t),
+      ]);
     }
     Be.displayName = Be.name + " [from " + i.id + "]";
     function We() {
@@ -388,31 +391,25 @@ __d(
     }
     Ve.displayName = Ve.name + " [from " + i.id + "]";
     function He() {
-      return s._(/*BTDS*/ "");
+      return r("WAWebFbtCommon")("Cancel");
     }
-    He.displayName = He.name + " [from " + i.id + "]";
-    function Ge() {
-      return s._(/*BTDS*/ "");
+    function Ge(e) {
+      return s._(/*BTDS*/ "", [s._param("percentage", e, [0])]);
     }
     Ge.displayName = Ge.name + " [from " + i.id + "]";
-    function ze() {
-      return s._(/*BTDS*/ "");
+    function ze(e) {
+      return r("WAWebL10N").n(e / 100, void 0, {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2,
+        style: "percent",
+      });
     }
-    ze.displayName = ze.name + " [from " + i.id + "]";
     function je() {
       return s._(/*BTDS*/ "");
     }
     je.displayName = je.name + " [from " + i.id + "]";
     function Ke() {
-      return s._(/*BTDS*/ "", [
-        s._implicitParam(
-          "=m1",
-          u.jsx(r("WDSTextualLink.react"), {
-            href: "https://www.facebook.com/business/help/metrics-labeling#estimated",
-            children: s._(/*BTDS*/ ""),
-          }),
-        ),
-      ]);
+      return s._(/*BTDS*/ "");
     }
     Ke.displayName = Ke.name + " [from " + i.id + "]";
     function Qe() {
@@ -456,7 +453,15 @@ __d(
     }
     ot.displayName = ot.name + " [from " + i.id + "]";
     function at() {
-      return s._(/*BTDS*/ "");
+      return s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m1",
+          u.jsx(r("WDSTextualLink.react"), {
+            href: "https://www.facebook.com/business/help/metrics-labeling#estimated",
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     at.displayName = at.name + " [from " + i.id + "]";
     function it() {
@@ -464,14 +469,15 @@ __d(
     }
     it.displayName = it.name + " [from " + i.id + "]";
     function lt() {
-      return r("WAWebFbtCommon")("OK");
+      return s._(/*BTDS*/ "");
     }
+    lt.displayName = lt.name + " [from " + i.id + "]";
     function st() {
       return s._(/*BTDS*/ "");
     }
     st.displayName = st.name + " [from " + i.id + "]";
-    function ut(e) {
-      return s._(/*BTDS*/ "", [s._param("timestamp", e)]);
+    function ut() {
+      return s._(/*BTDS*/ "");
     }
     ut.displayName = ut.name + " [from " + i.id + "]";
     function ct() {
@@ -486,11 +492,8 @@ __d(
       return s._(/*BTDS*/ "");
     }
     mt.displayName = mt.name + " [from " + i.id + "]";
-    function pt(e, t) {
-      return s._(/*BTDS*/ "", [
-        s._plural(e, "labelCount"),
-        s._plural(t, "recipientCount"),
-      ]);
+    function pt() {
+      return s._(/*BTDS*/ "");
     }
     pt.displayName = pt.name + " [from " + i.id + "]";
     function _t() {
@@ -510,15 +513,14 @@ __d(
     }
     ht.displayName = ht.name + " [from " + i.id + "]";
     function yt() {
-      return s._(/*BTDS*/ "");
+      return r("WAWebFbtCommon")("OK");
     }
-    yt.displayName = yt.name + " [from " + i.id + "]";
     function Ct() {
       return s._(/*BTDS*/ "");
     }
     Ct.displayName = Ct.name + " [from " + i.id + "]";
     function bt(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "count")]);
+      return s._(/*BTDS*/ "", [s._param("timestamp", e)]);
     }
     bt.displayName = bt.name + " [from " + i.id + "]";
     function vt() {
@@ -533,8 +535,11 @@ __d(
       return s._(/*BTDS*/ "");
     }
     Rt.displayName = Rt.name + " [from " + i.id + "]";
-    function Lt() {
-      return s._(/*BTDS*/ "");
+    function Lt(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._plural(e, "labelCount"),
+        s._plural(t, "recipientCount"),
+      ]);
     }
     Lt.displayName = Lt.name + " [from " + i.id + "]";
     function Et() {
@@ -561,8 +566,8 @@ __d(
       return s._(/*BTDS*/ "");
     }
     xt.displayName = xt.name + " [from " + i.id + "]";
-    function $t() {
-      return s._(/*BTDS*/ "");
+    function $t(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "count")]);
     }
     $t.displayName = $t.name + " [from " + i.id + "]";
     function Pt() {
@@ -597,8 +602,8 @@ __d(
       return s._(/*BTDS*/ "");
     }
     Bt.displayName = Bt.name + " [from " + i.id + "]";
-    function Wt(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "conversations")]);
+    function Wt() {
+      return s._(/*BTDS*/ "");
     }
     Wt.displayName = Wt.name + " [from " + i.id + "]";
     function qt() {
@@ -613,15 +618,12 @@ __d(
       return s._(/*BTDS*/ "");
     }
     Vt.displayName = Vt.name + " [from " + i.id + "]";
-    function Ht(e, t) {
-      return s._(/*BTDS*/ "", [
-        s._param("daily conversation limit", t, [0]),
-        s._param("daily conversations sent", e),
-      ]);
+    function Ht() {
+      return s._(/*BTDS*/ "");
     }
     Ht.displayName = Ht.name + " [from " + i.id + "]";
-    function Gt(e) {
-      return s._(/*BTDS*/ "", [s._param("daily conversations sent", e)]);
+    function Gt() {
+      return s._(/*BTDS*/ "");
     }
     Gt.displayName = Gt.name + " [from " + i.id + "]";
     function zt() {
@@ -641,19 +643,11 @@ __d(
     }
     Qt.displayName = Qt.name + " [from " + i.id + "]";
     function Xt() {
-      return s._(/*BTDS*/ "", [
-        s._implicitParam(
-          "=m2",
-          u.jsx(r("WDSTextualLink.react"), {
-            href: o("WAWebFaqUrl").getBusinessBroadcastsProLearnMoreUrl(),
-            children: s._(/*BTDS*/ ""),
-          }),
-        ),
-      ]);
+      return s._(/*BTDS*/ "");
     }
     Xt.displayName = Xt.name + " [from " + i.id + "]";
-    function Yt() {
-      return s._(/*BTDS*/ "");
+    function Yt(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "conversations")]);
     }
     Yt.displayName = Yt.name + " [from " + i.id + "]";
     function Jt() {
@@ -668,16 +662,15 @@ __d(
       return s._(/*BTDS*/ "");
     }
     en.displayName = en.name + " [from " + i.id + "]";
-    function tn() {
-      return s._(/*BTDS*/ "");
+    function tn(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("daily conversation limit", t, [0]),
+        s._param("daily conversations sent", e),
+      ]);
     }
     tn.displayName = tn.name + " [from " + i.id + "]";
-    function nn(e, t, n) {
-      return s._(/*BTDS*/ "", [
-        s._plural(n, "days"),
-        s._param("sent", e),
-        s._param("target", t),
-      ]);
+    function nn(e) {
+      return s._(/*BTDS*/ "", [s._param("daily conversations sent", e)]);
     }
     nn.displayName = nn.name + " [from " + i.id + "]";
     function rn() {
@@ -685,10 +678,7 @@ __d(
     }
     rn.displayName = rn.name + " [from " + i.id + "]";
     function on() {
-      return u.jsx(r("WDSTextualLink.react"), {
-        href: o("WAWebBroadcastConsts").HIGH_QUALITY_MESSAGES_DOC_URL,
-        children: rn(),
-      });
+      return s._(/*BTDS*/ "");
     }
     on.displayName = on.name + " [from " + i.id + "]";
     function an() {
@@ -700,8 +690,15 @@ __d(
     }
     ln.displayName = ln.name + " [from " + i.id + "]";
     function sn() {
-      var e = "\n\n";
-      return s._(/*BTDS*/ "", [s._param("blank line", e)]);
+      return s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m2",
+          u.jsx(r("WDSTextualLink.react"), {
+            href: o("WAWebFaqUrl").getBusinessBroadcastsProLearnMoreUrl(),
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     sn.displayName = sn.name + " [from " + i.id + "]";
     function un() {
@@ -712,23 +709,24 @@ __d(
       return s._(/*BTDS*/ "");
     }
     cn.displayName = cn.name + " [from " + i.id + "]";
-    function dn(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
+    function dn() {
+      return s._(/*BTDS*/ "");
     }
     dn.displayName = dn.name + " [from " + i.id + "]";
-    function mn(e) {
-      return r("WAWebL10N").n(e / 100, void 0, {
-        maximumFractionDigits: 1,
-        minimumFractionDigits: 1,
-        style: "percent",
-      });
+    function mn() {
+      return s._(/*BTDS*/ "");
     }
-    function pn(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
+    mn.displayName = mn.name + " [from " + i.id + "]";
+    function pn() {
+      return s._(/*BTDS*/ "");
     }
     pn.displayName = pn.name + " [from " + i.id + "]";
-    function _n() {
-      return s._(/*BTDS*/ "");
+    function _n(e, t, n) {
+      return s._(/*BTDS*/ "", [
+        s._plural(n, "days"),
+        s._param("sent", e),
+        s._param("target", t),
+      ]);
     }
     _n.displayName = _n.name + " [from " + i.id + "]";
     function fn() {
@@ -736,7 +734,10 @@ __d(
     }
     fn.displayName = fn.name + " [from " + i.id + "]";
     function gn() {
-      return s._(/*BTDS*/ "");
+      return u.jsx(r("WDSTextualLink.react"), {
+        href: o("WAWebBroadcastConsts").HIGH_QUALITY_MESSAGES_DOC_URL,
+        children: fn(),
+      });
     }
     gn.displayName = gn.name + " [from " + i.id + "]";
     function hn() {
@@ -747,46 +748,32 @@ __d(
       return s._(/*BTDS*/ "");
     }
     yn.displayName = yn.name + " [from " + i.id + "]";
-    function Cn(e) {
-      return s._(/*BTDS*/ "", [
-        s._plural(
-          e,
-          "count",
-          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
-        ),
-      ]);
+    function Cn() {
+      var e = "\n\n";
+      return s._(/*BTDS*/ "", [s._param("blank line", e)]);
     }
     Cn.displayName = Cn.name + " [from " + i.id + "]";
-    function bn(e) {
-      return s._(/*BTDS*/ "", [
-        s._plural(
-          e,
-          "count",
-          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
-        ),
-      ]);
+    function bn() {
+      return s._(/*BTDS*/ "");
     }
     bn.displayName = bn.name + " [from " + i.id + "]";
-    function vn(e) {
-      return s._(/*BTDS*/ "", [
-        s._plural(
-          e,
-          "count",
-          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
-        ),
-      ]);
+    function vn() {
+      return s._(/*BTDS*/ "");
     }
     vn.displayName = vn.name + " [from " + i.id + "]";
-    function Sn() {
-      return s._(/*BTDS*/ "");
+    function Sn(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
     }
     Sn.displayName = Sn.name + " [from " + i.id + "]";
-    function Rn() {
-      return s._(/*BTDS*/ "");
+    function Rn(e) {
+      return r("WAWebL10N").n(e / 100, void 0, {
+        maximumFractionDigits: 1,
+        minimumFractionDigits: 1,
+        style: "percent",
+      });
     }
-    Rn.displayName = Rn.name + " [from " + i.id + "]";
     function Ln(e) {
-      return s._(/*BTDS*/ "", [s._param("broadcast name", e)]);
+      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
     }
     Ln.displayName = Ln.name + " [from " + i.id + "]";
     function En() {
@@ -797,14 +784,76 @@ __d(
       return s._(/*BTDS*/ "");
     }
     kn.displayName = kn.name + " [from " + i.id + "]";
-    function In(e, t) {
-      return s._(/*BTDS*/ "", [s._param("position", e), s._param("total", t)]);
+    function In() {
+      return s._(/*BTDS*/ "");
     }
     In.displayName = In.name + " [from " + i.id + "]";
-    function Tn(e, t) {
+    function Tn() {
+      return s._(/*BTDS*/ "");
+    }
+    Tn.displayName = Tn.name + " [from " + i.id + "]";
+    function Dn() {
+      return s._(/*BTDS*/ "");
+    }
+    Dn.displayName = Dn.name + " [from " + i.id + "]";
+    function xn(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    xn.displayName = xn.name + " [from " + i.id + "]";
+    function $n(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    $n.displayName = $n.name + " [from " + i.id + "]";
+    function Pn(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(
+          e,
+          "count",
+          o("intlNumUtils").formatNumberWithThousandDelimiters(e, 0),
+        ),
+      ]);
+    }
+    Pn.displayName = Pn.name + " [from " + i.id + "]";
+    function Nn() {
+      return s._(/*BTDS*/ "");
+    }
+    Nn.displayName = Nn.name + " [from " + i.id + "]";
+    function Mn() {
+      return s._(/*BTDS*/ "");
+    }
+    Mn.displayName = Mn.name + " [from " + i.id + "]";
+    function wn(e) {
+      return s._(/*BTDS*/ "", [s._param("broadcast name", e)]);
+    }
+    wn.displayName = wn.name + " [from " + i.id + "]";
+    function An() {
+      return s._(/*BTDS*/ "");
+    }
+    An.displayName = An.name + " [from " + i.id + "]";
+    function Fn() {
+      return s._(/*BTDS*/ "");
+    }
+    Fn.displayName = Fn.name + " [from " + i.id + "]";
+    function On(e, t) {
+      return s._(/*BTDS*/ "", [s._param("position", e), s._param("total", t)]);
+    }
+    On.displayName = On.name + " [from " + i.id + "]";
+    function Bn(e, t) {
       return s._(/*BTDS*/ "", [s._param("metric", e), s._param("date", t)]);
     }
-    ((Tn.displayName = Tn.name + " [from " + i.id + "]"),
+    ((Bn.displayName = Bn.name + " [from " + i.id + "]"),
       (l.getHomeForYouTitle = c),
       (l.getHomeCreateBroadcastFromTitle = d),
       (l.getBroadcastColumnHeader = m),
@@ -882,109 +931,120 @@ __d(
       (l.getStopBroadcastConfirmLabel = xe),
       (l.getBroadcastStoppedToastMessage = $e),
       (l.getBroadcastStopUnconfirmedToastMessage = Pe),
-      (l.getCancelButtonLabel = Ne),
-      (l.getPercentageLabel = Me),
-      (l.getBBProRatePercentageLabel = we),
-      (l.getBroadcastRenamedToastMessage = Ae),
-      (l.getBroadcastRenameFailedToastMessage = Fe),
-      (l.getAudienceRenamedToastMessage = Oe),
-      (l.getAudienceRenameFailedToastMessage = Be),
-      (l.getAudienceInfoPanelTitle = We),
-      (l.getDeleteAudienceLabel = qe),
-      (l.getDeleteActionLabel = Ue),
-      (l.getMenuButtonTitle = Ve),
-      (l.getAccountSettingsLabel = He),
-      (l.getManagePaymentsSectionLabel = Ge),
-      (l.getPaymentsLabel = ze),
-      (l.getPerformanceExplainedTitle = je),
-      (l.getPerformanceExplainedDescription = Ke),
-      (l.getDeliveredMetricLabel = Qe),
-      (l.getDeliveredMetricDescription = Xe),
-      (l.getReadRateMetricLabel = Ye),
-      (l.getReadRateMetricDescription = Je),
-      (l.getReadsMetricLabel = Ze),
-      (l.getReadsMetricDescription = et),
-      (l.getReplyRateMetricLabel = tt),
-      (l.getReplyRateMetricDescription = nt),
-      (l.getRepliesMetricLabel = rt),
-      (l.getRepliesMetricDescription = ot),
-      (l.getUniqueClicksMetricLabel = at),
-      (l.getUniqueClicksMetricDescription = it),
-      (l.getOkButtonLabel = lt),
-      (l.getInsightsUpdateExplainer = st),
-      (l.getLastUpdatedLabel = ut),
-      (l.getRefreshInsightsLabel = ct),
-      (l.getPerformanceMetricsUpdatedToast = dt),
-      (l.getPrimaryOfflineInsightsToast = mt),
-      (l.getListsLinkedTitle = pt),
-      (l.getEditRecipientsLabel = _t),
-      (l.getEditAudienceOnPhoneLabel = ft),
-      (l.getRecipientsDisclaimerLabel = gt),
-      (l.getDeliveredToLoadingLabel = ht),
-      (l.getDeliveredToErrorLabel = yt),
-      (l.getDeliveredToEmptyLabel = Ct),
-      (l.getDeliveredToCountLabel = bt),
-      (l.getBroadcastSettingsLabel = vt),
-      (l.getBusinessBroadcastsSettingsTitle = St),
-      (l.getProBroadcastSettingsTitle = Rt),
-      (l.getBusinessBroadcastsOnLabel = Lt),
-      (l.getBusinessBroadcastsOffLabel = Et),
-      (l.getAdvancedToolsLabel = kt),
-      (l.getConnectBusinessBroadcastsLabel = It),
-      (l.getConnectBroadcastsBannerTitle = Tt),
-      (l.getConnectBroadcastsBannerBody = Dt),
-      (l.getConnectBroadcastsButtonLabel = xt),
-      (l.getManageRecipientsSectionLabel = $t),
-      (l.getManageCustomerBaseReminderToast = Pt),
-      (l.getDownloadSubscribedRecipientsReminderToast = Nt),
-      (l.getRemoveFromDataSharingReminderToast = Mt),
-      (l.getReminderToastActionLabel = wt),
-      (l.getCustomerBaseIdentityLabel = At),
-      (l.getUnsubscribeRecipientsLabel = Ft),
-      (l.getDownloadSubscribedRecipientsLabel = Ot),
-      (l.getMessageLimitsLabel = Bt),
-      (l.getMessageLimitsSublabel = Wt),
-      (l.getUnlimitedMessageLimitsSublabel = qt),
-      (l.getMessageLimitPanelTitle = Ut),
-      (l.getDailyConversationsLabel = Vt),
-      (l.getDailyConversationsUsageLabel = Ht),
-      (l.getUnlimitedDailyConversationsUsageLabel = Gt),
-      (l.getMessageLimitsUnavailableLabel = zt),
-      (l.getIncreaseMessageLimitLabel = jt),
-      (l.getIncreaseMessageLimitSublabel = Kt),
-      (l.getVerifyOnPhoneTitle = Qt),
-      (l.getVerifyOnPhoneSubtitle = Xt),
-      (l.getAdvancedToolsSettingsReloginNotice = Yt),
-      (l.getAdvancedToolsSetupReloginNotice = Jt),
-      (l.getAdvancedToolsTurnOffOnPhoneSubtitle = Zt),
-      (l.getAdvancedToolsTurnOnOnPhoneSubtitle = en),
-      (l.getSendHighQualityMessagesLabel = tn),
-      (l.getSendHighQualityMessagesProgressSublabel = nn),
-      (l.getSendHighQualityMessagesHelpLabel = rn),
-      (l.getSendHighQualityMessagesHelpLink = on),
-      (l.getForYouVisitWebsiteLabel = an),
-      (l.getForYouLearnMoreLabel = ln),
-      (l.getForYouGenericMessage = sn),
-      (l.getAccountPerformanceTitle = un),
-      (l.getAccountPerformanceSubtitle = cn),
-      (l.getAccountPerformanceWindowLabel = dn),
-      (l.getAccountPerformanceRateLabel = mn),
-      (l.getAccountPerformanceEmptyLabel = pn),
-      (l.getAccountPerformanceLoadFailedMessage = _n),
-      (l.getTopBroadcastsTitle = fn),
-      (l.getMostRepliesLabel = gn),
-      (l.getMostDeliveredLabel = hn),
-      (l.getMostWebsiteClicksLabel = yn),
-      (l.getTopBroadcastRepliesCount = Cn),
-      (l.getTopBroadcastDeliveredCount = bn),
-      (l.getTopBroadcastWebsiteClicksCount = vn),
-      (l.getTopBroadcastsSubtitle = Sn),
-      (l.getResendLabel = Rn),
-      (l.getResendBroadcastAriaLabel = Ln),
-      (l.getPreviousBroadcastLabel = En),
-      (l.getNextBroadcastLabel = kn),
-      (l.getTopBroadcastPosition = In),
-      (l.getTopBroadcastMetricWithSentDate = Tn));
+      (l.getPauseBroadcastButtonLabel = Ne),
+      (l.getResumeBroadcastButtonLabel = Me),
+      (l.getPauseBroadcastModalTitle = we),
+      (l.getPauseBroadcastModalBody = Ae),
+      (l.getPauseBroadcastConfirmLabel = Fe),
+      (l.getResumeBroadcastModalTitle = Oe),
+      (l.getResumeBroadcastModalBody = Be),
+      (l.getResumeBroadcastConfirmLabel = We),
+      (l.getBroadcastPausedToastMessage = qe),
+      (l.getBroadcastResumedToastMessage = Ue),
+      (l.getBroadcastDeliveryChangeUnconfirmedToastMessage = Ve),
+      (l.getCancelButtonLabel = He),
+      (l.getPercentageLabel = Ge),
+      (l.getBBProRatePercentageLabel = ze),
+      (l.getBroadcastRenamedToastMessage = je),
+      (l.getBroadcastRenameFailedToastMessage = Ke),
+      (l.getAudienceRenamedToastMessage = Qe),
+      (l.getAudienceRenameFailedToastMessage = Xe),
+      (l.getAudienceInfoPanelTitle = Ye),
+      (l.getDeleteAudienceLabel = Je),
+      (l.getDeleteActionLabel = Ze),
+      (l.getMenuButtonTitle = et),
+      (l.getAccountSettingsLabel = tt),
+      (l.getManagePaymentsSectionLabel = nt),
+      (l.getPaymentsLabel = rt),
+      (l.getPerformanceExplainedTitle = ot),
+      (l.getPerformanceExplainedDescription = at),
+      (l.getDeliveredMetricLabel = it),
+      (l.getDeliveredMetricDescription = lt),
+      (l.getReadRateMetricLabel = st),
+      (l.getReadRateMetricDescription = ut),
+      (l.getReadsMetricLabel = ct),
+      (l.getReadsMetricDescription = dt),
+      (l.getReplyRateMetricLabel = mt),
+      (l.getReplyRateMetricDescription = pt),
+      (l.getRepliesMetricLabel = _t),
+      (l.getRepliesMetricDescription = ft),
+      (l.getUniqueClicksMetricLabel = gt),
+      (l.getUniqueClicksMetricDescription = ht),
+      (l.getOkButtonLabel = yt),
+      (l.getInsightsUpdateExplainer = Ct),
+      (l.getLastUpdatedLabel = bt),
+      (l.getRefreshInsightsLabel = vt),
+      (l.getPerformanceMetricsUpdatedToast = St),
+      (l.getPrimaryOfflineInsightsToast = Rt),
+      (l.getListsLinkedTitle = Lt),
+      (l.getEditRecipientsLabel = Et),
+      (l.getEditAudienceOnPhoneLabel = kt),
+      (l.getRecipientsDisclaimerLabel = It),
+      (l.getDeliveredToLoadingLabel = Tt),
+      (l.getDeliveredToErrorLabel = Dt),
+      (l.getDeliveredToEmptyLabel = xt),
+      (l.getDeliveredToCountLabel = $t),
+      (l.getBroadcastSettingsLabel = Pt),
+      (l.getBusinessBroadcastsSettingsTitle = Nt),
+      (l.getProBroadcastSettingsTitle = Mt),
+      (l.getBusinessBroadcastsOnLabel = wt),
+      (l.getBusinessBroadcastsOffLabel = At),
+      (l.getAdvancedToolsLabel = Ft),
+      (l.getConnectBusinessBroadcastsLabel = Ot),
+      (l.getConnectBroadcastsBannerTitle = Bt),
+      (l.getConnectBroadcastsBannerBody = Wt),
+      (l.getConnectBroadcastsButtonLabel = qt),
+      (l.getManageRecipientsSectionLabel = Ut),
+      (l.getManageCustomerBaseReminderToast = Vt),
+      (l.getDownloadSubscribedRecipientsReminderToast = Ht),
+      (l.getRemoveFromDataSharingReminderToast = Gt),
+      (l.getReminderToastActionLabel = zt),
+      (l.getCustomerBaseIdentityLabel = jt),
+      (l.getUnsubscribeRecipientsLabel = Kt),
+      (l.getDownloadSubscribedRecipientsLabel = Qt),
+      (l.getMessageLimitsLabel = Xt),
+      (l.getMessageLimitsSublabel = Yt),
+      (l.getUnlimitedMessageLimitsSublabel = Jt),
+      (l.getMessageLimitPanelTitle = Zt),
+      (l.getDailyConversationsLabel = en),
+      (l.getDailyConversationsUsageLabel = tn),
+      (l.getUnlimitedDailyConversationsUsageLabel = nn),
+      (l.getMessageLimitsUnavailableLabel = rn),
+      (l.getIncreaseMessageLimitLabel = on),
+      (l.getIncreaseMessageLimitSublabel = an),
+      (l.getVerifyOnPhoneTitle = ln),
+      (l.getVerifyOnPhoneSubtitle = sn),
+      (l.getAdvancedToolsSettingsReloginNotice = un),
+      (l.getAdvancedToolsSetupReloginNotice = cn),
+      (l.getAdvancedToolsTurnOffOnPhoneSubtitle = dn),
+      (l.getAdvancedToolsTurnOnOnPhoneSubtitle = mn),
+      (l.getSendHighQualityMessagesLabel = pn),
+      (l.getSendHighQualityMessagesProgressSublabel = _n),
+      (l.getSendHighQualityMessagesHelpLabel = fn),
+      (l.getSendHighQualityMessagesHelpLink = gn),
+      (l.getForYouVisitWebsiteLabel = hn),
+      (l.getForYouLearnMoreLabel = yn),
+      (l.getForYouGenericMessage = Cn),
+      (l.getAccountPerformanceTitle = bn),
+      (l.getAccountPerformanceSubtitle = vn),
+      (l.getAccountPerformanceWindowLabel = Sn),
+      (l.getAccountPerformanceRateLabel = Rn),
+      (l.getAccountPerformanceEmptyLabel = Ln),
+      (l.getAccountPerformanceLoadFailedMessage = En),
+      (l.getTopBroadcastsTitle = kn),
+      (l.getMostRepliesLabel = In),
+      (l.getMostDeliveredLabel = Tn),
+      (l.getMostWebsiteClicksLabel = Dn),
+      (l.getTopBroadcastRepliesCount = xn),
+      (l.getTopBroadcastDeliveredCount = $n),
+      (l.getTopBroadcastWebsiteClicksCount = Pn),
+      (l.getTopBroadcastsSubtitle = Nn),
+      (l.getResendLabel = Mn),
+      (l.getResendBroadcastAriaLabel = wn),
+      (l.getPreviousBroadcastLabel = An),
+      (l.getNextBroadcastLabel = Fn),
+      (l.getTopBroadcastPosition = On),
+      (l.getTopBroadcastMetricWithSentDate = Bn));
   },
   226,
 );

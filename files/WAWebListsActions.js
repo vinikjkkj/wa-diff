@@ -60,7 +60,7 @@ __d(
       S,
       R,
       L = R || (R = o("react"));
-    function E(e, t, n) {
+    function E(e, t, n, r) {
       if (
         e.length !== 0 &&
         !(
@@ -70,18 +70,22 @@ __d(
           )
         )
       ) {
-        var r =
-            o("WAWebCTWADataSharingModel").CTWADataSharingModel.getValue() ===
-            o("WASmaxInBizSettingsEnums").ENUM_FALSE_NOTSET_TRUE.true,
-          a = [String(t)];
-        (o("WAWebSmbMarkAsXLabelAction").logLabelSignalForModels(e, a, r),
+        var a =
+            r != null
+              ? r
+              : o(
+                  "WAWebCTWADataSharingModel",
+                ).CTWADataSharingModel.getValue() ===
+                o("WASmaxInBizSettingsEnums").ENUM_FALSE_NOTSET_TRUE.true,
+          i = [String(t)];
+        (o("WAWebSmbMarkAsXLabelAction").logLabelSignalForModels(e, i, a),
           o("WAWebSmb3pdConversionSignalAction").log3pdConversionSignalForChats(
-            { isDataSharingEnabled: r, labelIds: a, models: e },
+            { isDataSharingEnabled: a, labelIds: i, models: e },
           ),
           o("WAWebCustomLabels3pdSignalUtils").processCustomLabels3pdSignals(
-            a,
+            i,
             e,
-            r,
+            a,
           ));
       }
     }
@@ -153,9 +157,10 @@ __d(
         n = e.color,
         r = e.entryPoint,
         a = e.name,
-        i;
+        i = e.onMembershipWrite,
+        l;
       try {
-        i = await o("WAWebBizLabelEditingAction").labelAddAction(a, n);
+        l = await o("WAWebBizLabelEditingAction").labelAddAction(a, n);
       } catch (e) {
         o("WALogger")
           .ERROR(
@@ -169,11 +174,9 @@ __d(
         return;
       }
       if (t.length > 0) {
-        var l = { id: String(i), type: "add" };
+        var s = { id: String(l), type: "add" };
         try {
-          o("WAWebLabelCollection").LabelCollection.addOrRemoveLabels([l], t, {
-            listUpdateMode: o("WAWebLabelCollection").ListUpdateMode.CREATE,
-          });
+          A(s, t, i);
         } catch (e) {
           o("WALogger")
             .ERROR(
@@ -188,9 +191,9 @@ __d(
         }
       }
       return (
-        i != null &&
+        l != null &&
           (o("WAWebListsLogging").logListUpdate({
-            listId: i,
+            listId: l,
             listAction: o("WAWebWamEnumListAction").LIST_ACTION.CREATE,
             entryPoint: r,
             chatsBeforeUpdate: [],
@@ -201,14 +204,14 @@ __d(
             labelOperation: o("WAWebWamEnumLabelOperations").LABEL_OPERATIONS
               .ADD,
             updateEntryPoint: r,
-            listId: i,
+            listId: l,
             customListTitle: a,
           }),
           o("WAWebWamSmbListEventReporter").logSmbListEvent({
             labelOperation: o("WAWebWamEnumLabelOperations").LABEL_OPERATIONS
               .VIEW,
             updateEntryPoint: r,
-            listId: i,
+            listId: l,
             smbListSurface: o("WAWebWamEnumSmbListSurfaceType")
               .SMB_LIST_SURFACE_TYPE.NEW_LIST,
             smbListFeatureName: o("WAWebWamEnumSmbListFeatureNameType")
@@ -222,11 +225,11 @@ __d(
           ),
           k(t, {
             entryPoint: r,
-            listId: i,
+            listId: l,
             customListTitle: a,
-            listsApplied: String(i),
+            listsApplied: String(l),
           }),
-          E(t, i)),
+          E(t, l)),
         o("WALogger").LOG(
           d ||
             (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -235,11 +238,11 @@ __d(
               " chats=",
               "",
             ])),
-          i,
+          l,
           n,
           t.length,
         ),
-        i
+        l
       );
     }
     async function T(e) {
@@ -632,6 +635,23 @@ __d(
       o("WAWebToastManager").ToastManager.open(
         L.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
       );
+    }
+    function A(e, t, n) {
+      if (n == null) {
+        o("WAWebLabelCollection").LabelCollection.addOrRemoveLabels([e], t, {
+          listUpdateMode: o("WAWebLabelCollection").ListUpdateMode.CREATE,
+        });
+        return;
+      }
+      n({
+        changes: o(
+          "WAWebLabelCollection",
+        ).LabelCollection.addOrRemoveLabelsWithResult([e], t, {
+          listUpdateMode: o("WAWebLabelCollection").ListUpdateMode.CREATE,
+        }),
+        labels: [e],
+        targetCount: t.length,
+      });
     }
     ((l.logCtwaSignalsForChats = E),
       (l.logUpdateMembersPerChat = k),

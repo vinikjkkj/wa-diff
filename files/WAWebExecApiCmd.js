@@ -875,7 +875,7 @@ __d(
           if (
             !o(
               "WAWebUsernameWorkerCompatibleGatingUtils",
-            ).usernameCreationOrReservationEnabled()
+            ).usernameShownOnCompanion()
           )
             return (
               o("WALogger").LOG(

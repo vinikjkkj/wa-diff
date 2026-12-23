@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAPromiseLoop",
     "WAWebDownloadManager",
+    "WAWebDownloadManagerErrors",
     "WAWebExperienceIdWamFields",
     "WAWebImageUtils",
     "WAWebMediaConstants",
@@ -34,47 +35,49 @@ __d(
     async function _(t) {
       var n = t.chat,
         a = t.downloadQpl,
-        i = t.isEncrypted,
-        l = t.msg;
+        i = t.isAutomatic,
+        l = t.isEncrypted,
+        s = t.msg;
       return await o("WAPromiseLoop").promiseLoop(
-        async function (t, s, u) {
+        async function (t, u, c) {
           try {
-            var c = r("WAWebMediaGetDownloadOriginForMsg")(l.unsafe()),
-              d = Math.max(parseInt(l.mediaData.duration, 10), 1),
-              _ = {
-                video: { size: l.mediaData.size, duration: d },
-                secondsToDownload: u === 0 ? m : p,
-                streamingSidecar: l.streamingSidecar,
+            var d = r("WAWebMediaGetDownloadOriginForMsg")(s.unsafe()),
+              _ = Math.max(parseInt(s.mediaData.duration, 10), 1),
+              f = {
+                video: { size: s.mediaData.size, duration: _ },
+                secondsToDownload: c === 0 ? m : p,
+                streamingSidecar: s.streamingSidecar,
               },
-              f = await o(
+              g = await o(
                 "WAWebDownloadManager",
               ).downloadManager.downloadAndMaybeDecrypt({
-                directPath: l.directPath,
-                encFilehash: l.encFilehash,
-                filehash: l.filehash,
-                mediaKey: l.mediaKey,
-                mediaKeyTimestamp: l.mediaKeyTimestamp,
-                mimetype: l.mimetype,
-                type: o("WAWebMsgGetters").getIsNewsletterMsg(l.unsafe())
+                directPath: s.directPath,
+                encFilehash: s.encFilehash,
+                filehash: s.filehash,
+                mediaKey: s.mediaKey,
+                mediaKeyTimestamp: s.mediaKeyTimestamp,
+                mimetype: s.mimetype,
+                type: o("WAWebMsgGetters").getIsNewsletterMsg(s.unsafe())
                   ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_VIDEO
                   : o("WAWebMmsMediaTypes").MEDIA_TYPES.VIDEO,
                 signal: new AbortController().signal,
                 userDownloadAttemptCount: 0,
-                partialVideoOpts: _,
+                partialVideoOpts: f,
                 isPreload: !0,
+                isAutomatic: i,
                 chatWid: n == null ? void 0 : n.id,
-                isGif: !!l.unsafe().isGif,
-                isViewOnce: !!l.isViewOnce,
-                msgType: l.type,
+                isGif: !!s.unsafe().isGif,
+                isViewOnce: !!s.isViewOnce,
+                msgType: s.type,
                 downloadQpl: a,
-                downloadOrigin: c,
+                downloadOrigin: d,
                 experienceIds: o("WAWebExperienceIdWamFields").getExperienceIds(
-                  l.unsafe(),
+                  s.unsafe(),
                 ),
               }),
-              g = new Blob([f], { type: "video/mp4" }),
-              h = await o("WAWebImageUtils").generateVideoThumbsAndDuration({
-                file: g,
+              h = new Blob([g], { type: "video/mp4" }),
+              y = await o("WAWebImageUtils").generateVideoThumbsAndDuration({
+                file: h,
                 maxDimensions: [o("WAWebMediaConstants").VIDEO_THUMB_MAX_EDGE],
                 debugHint: "downloadVideoThumbnail",
                 throwOnBlack: !0,
@@ -82,23 +85,23 @@ __d(
                   callsite: "DOWNLOAD_VIDEO_THUMBNAIL",
                   downloadOrigin: o(
                     "WAWebThumbnailOutcomeLogger",
-                  ).thumbnailDownloadOriginFromWam(c),
-                  isEncrypted: i,
+                  ).thumbnailDownloadOriginFromWam(d),
+                  isEncrypted: l,
                   mediaType: o(
                     "WAWebThumbnailOutcomeLogger",
-                  ).thumbnailMediaTypeFromMsgType(l.type),
+                  ).thumbnailMediaTypeFromMsgType(s.type),
                 },
               }),
-              y = h.thumbs,
-              C = y[0];
-            t(C);
+              C = y.thumbs,
+              b = C[0];
+            t(b);
           } catch (t) {
             if (
               n == null &&
               (t instanceof o("WAWebMediaLoadErrors").UnableToPlayVideoError ||
                 t instanceof
                   o("WAWebMediaFileErrors").InconclusivePartialVideo) &&
-              u === 0
+              c === 0
             ) {
               (o("WALogger").LOG(
                 e ||
@@ -120,57 +123,59 @@ __d(
     }
     async function f(e) {
       var t = e.chat,
-        n = e.msg,
-        a = o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
+        n = e.isAutomatic,
+        a = n === void 0 ? !0 : n,
+        i = e.msg,
+        l = o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
           entryPoint: "DownloadVideoThumbnail",
         });
-      if (!o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(n.unsafe())) {
-        a.endFail("untrusted_message", {
+      if (!o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(i.unsafe())) {
+        l.endFail("untrusted_message", {
           string: { earlyExitReason: "untrusted_message" },
         });
         return;
       }
       if ((t == null ? void 0 : t.isSuspendedOrTerminated()) === !0) {
-        a.endFail("suspended_or_terminated_chat", {
+        l.endFail("suspended_or_terminated_chat", {
           string: { earlyExitReason: "suspended_or_terminated_chat" },
         });
         return;
       }
-      var i = n.directPath,
-        l = n.encFilehash,
-        m = n.filehash;
-      if (!m || !i) {
-        a.endFail("missing_download_path_or_filehash", {
+      var m = i.directPath,
+        p = i.encFilehash,
+        f = i.filehash;
+      if (!f || !m) {
+        l.endFail("missing_download_path_or_filehash", {
           string: { earlyExitReason: "missing_download_path_or_filehash" },
         });
         return;
       }
-      var p = o("WAWebMediaCryptoEligibilityUtils").isMediaCryptoExpectedForMsg(
-        n.unsafe(),
+      var g = o("WAWebMediaCryptoEligibilityUtils").isMediaCryptoExpectedForMsg(
+        i.unsafe(),
       );
-      if (p && !l) {
-        a.endFail("missing_encrypted_filehash", {
+      if (g && !p) {
+        l.endFail("missing_encrypted_filehash", {
           string: { earlyExitReason: "missing_encrypted_filehash" },
         });
         return;
       }
-      var f = n.mediaData,
-        g = f.fullHeight,
-        h = f.fullPreviewData,
-        y = f.fullWidth;
-      if (h && y != null && g != null) {
-        a.endSuccess({ string: { downloadResult: "existing_thumbnail" } });
+      var h = i.mediaData,
+        y = h.fullHeight,
+        C = h.fullPreviewData,
+        b = h.fullWidth;
+      if (C && b != null && y != null) {
+        l.endSuccess({ string: { downloadResult: "existing_thumbnail" } });
         return;
       }
-      var C = n.streamingSidecar;
+      var v = i.streamingSidecar;
       if (
         o(
           "WAWebMediaPartialVideoSidecarGating",
         ).isPartialVideoSidecarCheckEnabled() &&
-        p &&
-        (C == null || C.byteLength === 0)
+        g &&
+        (v == null || v.byteLength === 0)
       ) {
-        a.endFail("missing_streaming_sidecar", {
+        l.endFail("missing_streaming_sidecar", {
           string: { earlyExitReason: "missing_streaming_sidecar" },
         });
         return;
@@ -182,25 +187,31 @@ __d(
           ])),
       );
       try {
-        a.addPoint("video_thumbnail_generation_start");
-        var b = await _({ msg: n, chat: t, downloadQpl: a, isEncrypted: p });
-        (a.addPoint("video_thumbnail_generation_end"),
-          a.addPoint("thumbnail_consolidation_start"));
-        var v = await r("WAWebMediaOpaqueData").createFromBase64Jpeg(
-            r("WAWebURLUtils").parseDataURL(b.url).data,
+        l.addPoint("video_thumbnail_generation_start");
+        var S = await _({
+          msg: i,
+          chat: t,
+          downloadQpl: l,
+          isAutomatic: a,
+          isEncrypted: g,
+        });
+        (l.addPoint("video_thumbnail_generation_end"),
+          l.addPoint("thumbnail_consolidation_start"));
+        var R = await r("WAWebMediaOpaqueData").createFromBase64Jpeg(
+            r("WAWebURLUtils").parseDataURL(S.url).data,
           ),
-          S = r("nullthrows")(
-            n.mediaObject,
+          L = r("nullthrows")(
+            i.mediaObject,
             "mediaObject cannot be null for thumbnail download",
           ),
-          R = {
-            fullPreviewData: v,
-            fullWidth: b.fullWidth,
-            fullHeight: b.fullHeight,
+          E = {
+            fullPreviewData: R,
+            fullWidth: S.fullWidth,
+            fullHeight: S.fullHeight,
           };
-        (S.consolidate(R),
-          a.addPoint("thumbnail_consolidation_end"),
-          a.endSuccess(),
+        (L.consolidate(E),
+          l.addPoint("thumbnail_consolidation_end"),
+          l.endSuccess(),
           o("WALogger").LOG(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -209,7 +220,13 @@ __d(
           ));
       } catch (e) {
         if (
-          (a.endFailWithError("download_failed", r("getErrorSafe")(e).message),
+          e instanceof o("WAWebDownloadManagerErrors").AutoDownloadDisabledError
+        ) {
+          l.endCancel(void 0, { string: { earlyExitReason: "aborted" } });
+          return;
+        }
+        if (
+          (l.endFailWithError("download_failed", r("getErrorSafe")(e).message),
           e instanceof o("WAWebImageUtils").BlackVideoThumbnailError)
         ) {
           o("WALogger").LOG(

@@ -13,6 +13,7 @@ __d(
     "WAWebLoggedOutSeparationGating",
     "WAWebODS",
     "WAWebPageLoadLogging",
+    "WAWebPageLoadMainThreadStats",
     "WAWebPageLoadTierStats",
     "WAWebPonyfillsCryptoRandomUUID",
     "WAWebQplFlowWrapper",
@@ -142,19 +143,24 @@ __d(
           }
         var s = o("WAWebWaUlCookieUtils").getWaUlCookieIfLoggedOut(),
           u = s != null ? r("WACyrb53Hash")(s) : null;
-        (O({
-          qr_screen: e,
-          qr_screen_experience: t != null ? t : -1,
-          is_foreground: !document.hidden,
-          page_load_id: h,
-          sub_platform: N(),
-          referrer: l,
-          random_user_id: u != null ? u : -1,
-          locale: n != null ? n : void 0,
-          touch_presence: o(
-            "WAWebDeviceFeatures",
-          ).getTouchPresenceForTouchOnlyCallers(),
-        }),
+        (O(
+          babelHelpers.extends(
+            {
+              qr_screen: e,
+              qr_screen_experience: t != null ? t : -1,
+              is_foreground: !document.hidden,
+              page_load_id: h,
+              sub_platform: N(),
+              referrer: l,
+              random_user_id: u != null ? u : -1,
+              locale: n != null ? n : void 0,
+              touch_presence: o(
+                "WAWebDeviceFeatures",
+              ).getTouchPresenceForTouchOnlyCallers(),
+            },
+            o("WAWebPageLoadMainThreadStats").getMainThreadStatsAnnotations(),
+          ),
+        ),
           U(),
           (a = _) == null || a.end(2),
           (_ = null),
@@ -192,11 +198,16 @@ __d(
     function P() {
       var e;
       _ != null &&
-        (O({
-          is_foreground: !document.hidden,
-          page_load_id: h,
-          sub_platform: N(),
-        }),
+        (O(
+          babelHelpers.extends(
+            {
+              is_foreground: !document.hidden,
+              page_load_id: h,
+              sub_platform: N(),
+            },
+            o("WAWebPageLoadMainThreadStats").getMainThreadStatsAnnotations(),
+          ),
+        ),
         U(),
         (e = _) == null || e.end(113),
         (_ = null));

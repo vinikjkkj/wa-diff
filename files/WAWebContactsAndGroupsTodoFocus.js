@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = '[role="listitem"]',
       s = '[role="list"]',
-      u = ':scope > * > [role="listitem"]',
+      u = ':scope > [role="listitem"], :scope > * > [role="listitem"]',
       c = "[data-todo-decisions]",
       d = "aside",
       m = "[data-todo-caught-up-heading]";

@@ -396,7 +396,7 @@ __d(
     function Lt() {
       return o(
         "WAWebUsernameWorkerCompatibleGatingUtils",
-      ).usernameCreationOrReservationEnabled()
+      ).usernameShownOnCompanion()
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "");
     }

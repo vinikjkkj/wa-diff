@@ -3,24 +3,36 @@ __d(
   [
     "WALogger",
     "WAWebBotLoggingUtils",
+    "WAWebBotRequestMetadataSources",
     "WAWebChatThreadLogging",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e;
     async function s(t) {
-      var n = t.botMetricsMetadata;
-      if ((n == null ? void 0 : n.hashedDestinationId) != null) return n;
-      var a =
-        n != null ? n : o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(t);
-      if (a == null) return a;
+      var n = t.botMetricsMetadata,
+        a =
+          n != null
+            ? { metadata: n, source: "provided" }
+            : o("WAWebBotLoggingUtils").resolveBotMetricsMetadata(t),
+        i = a.metadata,
+        l = a.source;
+      if (
+        (o("WAWebBotRequestMetadataSources").recordBotRequestMetadataSources(
+          t,
+          { entryPointSource: l },
+        ),
+        (n == null ? void 0 : n.hashedDestinationId) != null)
+      )
+        return n;
+      if (i == null) return i;
       try {
-        var i = await o("WAWebChatThreadLogging").getMessageIDHMAC(
-          a.destinationId,
+        var s = await o("WAWebChatThreadLogging").getMessageIDHMAC(
+          i.destinationId,
         );
-        return i != null
-          ? babelHelpers.extends({}, a, { hashedDestinationId: i })
-          : a;
+        return s != null
+          ? babelHelpers.extends({}, i, { hashedDestinationId: s })
+          : i;
       } catch (t) {
         return (
           o("WALogger")
@@ -32,7 +44,7 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("bot-metrics-destination-id-hash-failed"),
-          a
+          i
         );
       }
     }
