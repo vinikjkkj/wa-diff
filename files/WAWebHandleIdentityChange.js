@@ -4,12 +4,14 @@ __d(
     "WADeprecatedWapParser",
     "WAJids",
     "WALogger",
+    "WASemaphore",
     "WAWap",
     "WAWebAeaModuleLoadObserver",
     "WAWebAeaRollout",
     "WAWebBackendApi",
     "WAWebCommsWapMd",
     "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
+    "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebIdentityChangeApiWorkerCompatible",
     "WAWebJidToWid",
     "WAWebManageE2ESessionsJob",
@@ -17,6 +19,7 @@ __d(
     "WAWebMessageQueue",
     "WAWebMessageQueueTimeout",
     "WAWebOfflineHandler",
+    "WAWebReleaseToEventLoop",
     "WAWebSecurityCodeApi",
     "WAWebSendTcTokenWhenDeviceIdentityChange",
     "WAWebSessionScope",
@@ -79,7 +82,7 @@ __d(
         _ = a.offline,
         f = a.stanzaId,
         g = a.wid,
-        h = o("WAWap").wap("ack", {
+        y = o("WAWap").wap("ack", {
           to: o("WAWebCommsWapMd").DEVICE_JID(g),
           id: o("WAWap").CUSTOM_STRING(f),
           class: "notification",
@@ -92,7 +95,7 @@ __d(
                 "handleNewIdentity: ignore from companion device",
               ])),
           ),
-          Promise.resolve(h)
+          Promise.resolve(y)
         );
       if (o("WAWebUserUtils").isMePrimary(g))
         return (
@@ -100,9 +103,9 @@ __d(
             "handleSelfPrimaryIdentityChange",
             {},
           ),
-          Promise.resolve(h)
+          Promise.resolve(y)
         );
-      var y =
+      var C =
         !r("isStringNullOrEmpty")(_) &&
         !o(
           "WAWebOfflineHandler",
@@ -110,7 +113,7 @@ __d(
       return o("WAWebMessageQueue")
         .onMessageQueue({
           chatWid: g,
-          isOffline: y,
+          isOffline: C,
           msgCategory: null,
           dropOnDisconnect: !0,
           waitForAllChatsDrain: !0,
@@ -121,7 +124,7 @@ __d(
             ).clearDeviceRecordForIdentityChange({
               wid: g,
               stanzaLid: e,
-              offline: y,
+              offline: C,
             });
             var t = await o("WAWebSignalProtocolStore")
               .getSignalProtocolStore()
@@ -141,13 +144,13 @@ __d(
               var a = o("WAWebWidFactory").asUserWidOrThrow(g);
               (await ((n = m()) == null
                 ? void 0
-                : n.saveAeaIdentityChangeBaseline(a, y)),
+                : n.saveAeaIdentityChangeBaseline(a, C)),
                 await o("WAWebSignal").Session.deleteRemoteInfo(g),
                 o("WAWebSecurityCodeApi")
                   .addSecurityCodeChangedNotifications({
                     user: a,
                     stanzaLid: e,
-                    offline: y,
+                    offline: C,
                   })
                   .catch(function (e) {
                     o("WALogger").WARN(
@@ -166,23 +169,17 @@ __d(
                 o(
                   "WAWebMarkBroadcastSenderKeyRotateForUser",
                 ).markBroadcastSenderKeyRotateForUser(g),
-                (!y || o("WAWebAeaRollout").isAeaMonitoringEnabled()) &&
-                  o("WAWebManageE2ESessionsJob")
-                    .ensureE2ESessions({
-                      identityChanged: !0,
-                      sessionScope: o("WAWebSessionScope").SessionScope.DEFAULT,
-                      wids: [g],
-                    })
-                    .catch(function (e) {
-                      o("WALogger").WARN(
-                        d ||
-                          (d = babelHelpers.taggedTemplateLiteralLoose([
-                            "handleE2eIdentityChange: ensureE2ESessions failed with: ",
-                            "",
-                          ])),
-                        String(e),
-                      );
-                    }),
+                (!C || o("WAWebAeaRollout").isAeaMonitoringEnabled()) &&
+                  h(g, C).catch(function (e) {
+                    o("WALogger").WARN(
+                      d ||
+                        (d = babelHelpers.taggedTemplateLiteralLoose([
+                          "handleE2eIdentityChange: ensureE2ESessions failed with: ",
+                          "",
+                        ])),
+                      String(e),
+                    );
+                  }),
                 await o(
                   "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
                 ).createOrReplaceDisplayNamesAndLidPnMappings(
@@ -190,7 +187,7 @@ __d(
                   !_,
                 ));
             }
-            return h;
+            return y;
           },
         })
         .catch(function (e) {
@@ -199,6 +196,34 @@ __d(
             "identity_change",
           );
         });
+    }
+    var f = 16,
+      g = new (o("WASemaphore").Semaphore)(f);
+    async function h(e, t) {
+      var n = function () {
+        return o("WAWebManageE2ESessionsJob").ensureE2ESessions({
+          identityChanged: !0,
+          sessionScope: o("WAWebSessionScope").SessionScope.DEFAULT,
+          wids: [e],
+        });
+      };
+      if (!t) {
+        await n();
+        return;
+      }
+      await o(
+        "WAWebEventsWaitForOfflineDeliveryEnd",
+      ).waitForOfflineDeliveryEnd();
+      var r = await g.acquire();
+      try {
+        await n();
+      } finally {
+        try {
+          await o("WAWebReleaseToEventLoop").releaseToEventLoop();
+        } finally {
+          r.release();
+        }
+      }
     }
     l.handleE2eIdentityChange = _;
   },

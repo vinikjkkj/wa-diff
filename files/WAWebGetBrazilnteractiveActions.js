@@ -190,11 +190,11 @@ __d(
             label: s._(/*BTDS*/ ""),
             onClick: function () {
               C(t, function () {
-                var n = f(e);
-                n != null &&
+                var t = f(e);
+                t != null &&
                   o(
                     "WAWebBrPaymentInteractionLogger",
-                  ).logPaymentRequestInteractiveAction(n, t);
+                  ).logPaymentRequestInteractiveAction(t);
               });
             },
             Icon: r("WDSIconIcContentCopy.react"),

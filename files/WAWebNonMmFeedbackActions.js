@@ -4,6 +4,7 @@ __d(
     "WAWebFrontendMsgGetters",
     "WAWebNonMmFeedbackNotInterestedDialogOpener",
     "WAWebNonMmFeedbackState",
+    "WAWebNonMmFeedbackTelemetry",
     "WAWebNonMmFeedbackToast.react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -14,7 +15,8 @@ __d(
         t,
       );
       n != null &&
-        o("WAWebNonMmFeedbackToast.react").openNonMmFeedbackSubmittedToast(n);
+        (o("WAWebNonMmFeedbackToast.react").openNonMmFeedbackSubmittedToast(n),
+        o("WAWebNonMmFeedbackTelemetry").logNonMmFeedbackRated(n));
     }
     function s(e, t) {
       var n = o("WAWebNonMmFeedbackState").submitNonMmFeedback(

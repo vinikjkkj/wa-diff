@@ -582,6 +582,24 @@ __d(
             },
           );
         },
+        getGroupMembershipFormMemberAnswerIds: function (n) {
+          return e(
+            o("WAWebGroupMembershipRequestsService")
+              .GroupMembershipRequestsService,
+            function (e) {
+              return e.getGroupMembershipFormMemberAnswerIds(n);
+            },
+          );
+        },
+        loadGroupMembershipFormMemberAnswers: function (n, r) {
+          return e(
+            o("WAWebGroupMembershipRequestsService")
+              .GroupMembershipRequestsService,
+            function (e) {
+              return e.loadGroupMembershipFormMemberAnswers(n, r);
+            },
+          );
+        },
       };
     }
     function E(e) {

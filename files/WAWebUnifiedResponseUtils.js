@@ -124,7 +124,7 @@ __d(
         o.length === r &&
         o.every(v) &&
         ((t = e.footer_sections) != null ? t : []).length === 0 &&
-        !de(e) &&
+        !fe(e) &&
         e.streaming_action == null
       );
     }
@@ -325,7 +325,7 @@ __d(
       if (
         n.length !== 1 ||
         ((t = e.footer_sections) != null ? t : []).length > 0 ||
-        de(e) ||
+        fe(e) ||
         e.streaming_action != null
       )
         return !1;
@@ -521,14 +521,73 @@ __d(
         });
     }
     function ae(e) {
+      var t = e.footer_sections,
+        n = e.sections,
+        r = Array.isArray(t) ? t : [];
+      return [].concat(n, r).some(function (e) {
+        return le(e) != null;
+      })
+        ? babelHelpers.extends({}, e, {
+            footer_sections: Array.isArray(t) ? t.map(ie) : t,
+            sections: n.map(ie),
+          })
+        : e;
+    }
+    function ie(e) {
+      var t = le(e);
+      return t == null
+        ? e
+        : babelHelpers.extends({}, e, {
+            view_model: {
+              __typename: "GenAISingleLayoutViewModel",
+              primitive: t,
+            },
+          });
+    }
+    function le(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          ((typeof e.view_model == "object" && e.view_model !== null) ||
+            typeof e.view_model == "function") &&
+          e.view_model.__typename === "GenAIGridLayoutViewModel" &&
+          Array.isArray(e.view_model.primitives) &&
+          e.view_model.primitives.length === 1
+        ) {
+          var t = e.view_model.primitives[0];
+          if (se(t)) return t;
+        }
+        return null;
+      })(e);
+    }
+    function se(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.__typename === "GenAIImagePrimitive" &&
+          ((typeof e.full_image == "object" && e.full_image !== null) ||
+            typeof e.full_image == "function") &&
+          "height" in e.full_image &&
+          "width" in e.full_image
+        ) {
+          var t = e.full_image.height,
+            n = e.full_image.width;
+          return (
+            typeof t == "number" && typeof n == "number" && t > 0 && n >= t
+          );
+        }
+        return !1;
+      })(e);
+    }
+    function ue(e) {
       var t = e.sections,
-        n = t.map(ie),
+        n = t.map(ce),
         r = new Map();
       n.forEach(function (e, t) {
         if (e != null) {
           var o = r.get(e.browser_task_id),
             a = o != null ? n[o] : null;
-          (a == null || le(e, a)) && r.set(e.browser_task_id, t);
+          (a == null || de(e, a)) && r.set(e.browser_task_id, t);
         }
       });
       var o = t.filter(function (e, t) {
@@ -539,7 +598,7 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { sections: o });
     }
-    function ie(e) {
+    function ce(e) {
       var t = d(e.view_model);
       return t.length !== 1
         ? null
@@ -555,25 +614,25 @@ __d(
             return null;
           })(t[0]);
     }
-    function le(e, t) {
+    function de(e, t) {
       var n,
         r,
         o = (n = e.version) != null ? n : 0,
         a = (r = t.version) != null ? r : 0;
-      return o !== a ? o > a : se(e) >= se(t);
+      return o !== a ? o > a : me(e) >= me(t);
     }
-    function se(e) {
+    function me(e) {
       var t,
         n = Number((t = e.updated_at_ms) != null ? t : 0);
       return Number.isFinite(n) ? n : 0;
     }
-    function ue(e) {
+    function pe(e) {
       var t;
-      if (e == null || de(e)) return !1;
+      if (e == null || fe(e)) return !1;
       var n = [].concat(e.sections, (t = e.footer_sections) != null ? t : []);
-      return n.length > 0 && n.every(me);
+      return n.length > 0 && n.every(ge);
     }
-    function ce(e) {
+    function _e(e) {
       var t = !1;
       for (var n of [].concat(
         e.sections,
@@ -581,40 +640,40 @@ __d(
       )) {
         var r,
           o = n.view_model;
-        if (_e(o)) return !1;
+        if (ye(o)) return !1;
         for (var a of d(o))
-          if (ge(a)) t = !0;
-          else if (!he(a)) return !1;
+          if (be(a)) t = !0;
+          else if (!ve(a)) return !1;
       }
       return t;
     }
-    function de(e) {
+    function fe(e) {
       var t, n;
       return (
         ((t = e.nested_responses) != null ? t : []).length > 0 ||
         ((n = e.embedded_screens) != null ? n : []).length > 0
       );
     }
-    function me(e) {
+    function ge(e) {
       var t = d(e.view_model);
-      return t.length > 0 && t.every(pe);
+      return t.length > 0 && t.every(he);
     }
-    function pe(e) {
+    function he(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive" &&
         e.is_in_progress === !1
       );
     }
-    function _e(e) {
+    function ye(e) {
       return e == null
         ? !1
         : ((typeof e == "object" && e !== null) || typeof e == "function") &&
             e.__typename === "GenAIRichListItemLayoutViewModel"
           ? !0
-          : fe(e);
+          : Ce(e);
     }
-    function fe(e) {
+    function Ce(e) {
       return (((typeof e == "object" && e !== null) ||
         typeof e == "function") &&
         e.__typename === "GenAIMultipleResponseLayoutViewModel") ||
@@ -623,13 +682,13 @@ __d(
         ? !1
         : !("primitive" in e) && !("primitives" in e);
     }
-    function ge(e) {
+    function be(e) {
       return (
         ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.__typename === "GenAIBotProgressStatusPrimitive"
       );
     }
-    function he(e) {
+    function ve(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -685,11 +744,12 @@ __d(
       (l.getMetaAiEmbeddedSources = Z),
       (l.stripEmbeddedScreens = ee),
       (l.withEmbeddedSourcesSection = te),
-      (l.highestVersionBrowserTasks = ae),
-      (l.isSettledProgressStatusOnly = ue),
-      (l.isHatchProgressStatusOnly = ce),
-      (l.hasNestedOrEmbeddedContent = de),
-      (l.isUnreadableLayout = fe));
+      (l.withLoneLandscapeImagesInSingleLayout = ae),
+      (l.highestVersionBrowserTasks = ue),
+      (l.isSettledProgressStatusOnly = pe),
+      (l.isProgressStatusOnly = _e),
+      (l.hasNestedOrEmbeddedContent = fe),
+      (l.isUnreadableLayout = Ce));
   },
   98,
 );

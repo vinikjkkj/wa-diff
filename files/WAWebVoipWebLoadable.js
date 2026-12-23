@@ -42,45 +42,47 @@ __d(
       c,
       d,
       m,
-      p = 0,
-      _ = 20,
-      f = 5e3,
-      g = null,
-      h = !1,
+      p = "WAWebVoipWebWasmLoader_ContentAddressed_internal",
+      _ = "WAWebVoipWebWasmLoader",
+      f = 0,
+      g = 20,
+      h = 5e3,
       y = null,
       C = !1,
-      b = !1,
+      b = null,
       v = !1,
-      S = null;
-    function R() {
-      var e = y;
+      S = !1,
+      R = !1,
+      L = null;
+    function E() {
+      var e = b;
       if (e != null) return e;
       var t = o("WAWebVoipWasmArtifactGating").selectVoipWasmArtifacts();
       return (
-        (y = t),
+        (b = t),
         t.then(
           function (e) {
-            C = e.useContentAddressedWasm;
+            v = e.useContentAddressedWasm;
           },
           function () {
-            C = !1;
+            v = !1;
           },
         ),
         t
       );
     }
-    async function L() {
-      var e = await R();
+    async function k() {
+      var e = await E();
       return e.useContentAddressedWasm;
     }
-    function E(t) {
+    function I(t) {
       return !t.pinWorkerGlue ||
         !o(
           "WAWebVoipPthreadGlueFailureTracker",
         ).isPinnedWorkerGlueUnpinnedForPage()
         ? t
-        : (v ||
-            ((v = !0),
+        : (R ||
+            ((R = !0),
             o(
               "WAWebCoreActionsODS",
             ).logCallVoipInitWasmArtifactWorkerGlueUnpinnedFallback()),
@@ -92,8 +94,8 @@ __d(
           ),
           babelHelpers.extends({}, t, { pinWorkerGlue: !1 }));
     }
-    async function k() {
-      var e = await L();
+    async function T() {
+      var e = await k();
       if (e) {
         await r("JSResourceForInteraction")(
           "WAWebVoipWebWasmLoader_ContentAddressed_internal",
@@ -106,24 +108,24 @@ __d(
         .__setRef("WAWebVoipWebLoadable")
         .load();
     }
-    function I(e) {
+    function D(e) {
       var t = e.name + ": " + e.message;
       return t.includes(
         o("WAWebVoipWasmArtifactSkewErrors").WORKER_GLUE_BUILD_MISMATCH_TOKEN,
       )
         ? !0
-        : C
+        : v
           ? t.toLowerCase().includes("unknown file path")
           : !1;
     }
-    function T(e) {
+    function x(e) {
       return (e.name + ": " + e.message).includes(
         o("WAWebVoipWasmArtifactSkewErrors")
           .PINNED_WORKER_GLUE_LOAD_FAILED_TOKEN,
       );
     }
-    function D(e) {
-      if (h || navigator.onLine === !1) return !0;
+    function $(e) {
+      if (C || navigator.onLine === !1) return !0;
       var t = (e.name + ": " + e.message).toLowerCase();
       return (
         t.includes("bootload") ||
@@ -134,14 +136,14 @@ __d(
         t.includes("loadable:voipwebwasmloader")
       );
     }
-    function x(e) {
+    function P(e) {
       return (
-        !h &&
+        !C &&
         navigator.onLine !== !1 &&
         (e.name + ": " + e.message).toLowerCase().includes("bootload")
       );
     }
-    var $ = r("WAWebLazyLoadedRetriable")(
+    var N = r("WAWebLazyLoadedRetriable")(
       async function () {
         (o("WAWebVoipWasmLoadProgress").markVoipWasmLoadAttemptStarted(),
           o("WALogger").LOG(
@@ -150,16 +152,16 @@ __d(
                 "voip: Loading VoIP WASM with AB prop-based variant selection",
               ])),
           ));
-        var e = E(await R());
-        return ((b = e.pinWorkerGlue), w(e));
+        var e = I(await E());
+        return ((S = e.pinWorkerGlue), F(e));
       },
       "voipWebWasmLoader",
       {
-        isTerminalError: I,
+        isTerminalError: D,
         onAttemptFailure: function (t, n) {
-          (o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("retrying"),
-            navigator.onLine === !1 && (h = !0),
-            T(t) &&
+          (o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("retrying", t),
+            navigator.onLine === !1 && (C = !0),
+            x(t) &&
               (o(
                 "WAWebCoreActionsODS",
               ).logCallVoipInitWasmArtifactWorkerGluePinnedLoadFailed(),
@@ -168,17 +170,17 @@ __d(
               ).markPinnedWorkerGlueUnpinnedForPage()));
         },
         onFinalFailure: function (t, n) {
-          o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("failed");
-          var e = D(t),
-            r = x(t),
-            a = I(t),
-            i = { error: t, isContentAddressed: C, pinWorkerGlue: b };
+          o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("failed", t);
+          var e = $(t),
+            r = P(t),
+            a = D(t),
+            i = { error: t, isContentAddressed: v, pinWorkerGlue: S };
           if (
-            ((h = !1),
-            (y = null),
-            (C = !1),
-            (b = !1),
-            (S = null),
+            ((C = !1),
+            (b = null),
+            (v = !1),
+            (S = !1),
+            (L = null),
             a &&
               (o(
                 "WAWebVoipInitReloadRecovery",
@@ -217,26 +219,26 @@ __d(
         },
       },
     );
-    function P(e, t) {
+    function M(e, t) {
       return t
         ? {
-            initialPthreadPoolSize: _,
-            targetPoolSize: _,
+            initialPthreadPoolSize: g,
+            targetPoolSize: g,
             isDynamicPoolEnabled: !1,
           }
         : typeof e == "number" && e > 0
           ? {
-              initialPthreadPoolSize: p,
+              initialPthreadPoolSize: f,
               targetPoolSize: e,
               isDynamicPoolEnabled: !0,
             }
           : {
-              initialPthreadPoolSize: _,
-              targetPoolSize: _,
+              initialPthreadPoolSize: g,
+              targetPoolSize: g,
               isDynamicPoolEnabled: !1,
             };
     }
-    async function N() {
+    async function w() {
       var e;
       (e = o("WAWebVoipQplHelpers")).voipInitQplAddPoint(
         e.VoipInitQplPoint.WAIT_OFFLINE_DELIVER_START,
@@ -250,9 +252,9 @@ __d(
             o("WAWebEventsWaitForOfflineDeliveryEnd")
               .waitForOfflineDeliveryEnd({ ignoreInit: !0 })
               .then(o("WAWebBoolFunc").returnFalse),
-            M(t).then(o("WAWebBoolFunc").returnTrue),
+            A(t).then(o("WAWebBoolFunc").returnTrue),
           ]),
-          f,
+          h,
         );
       } catch (e) {
         n = e instanceof o("WACustomError").TimeoutError;
@@ -269,7 +271,7 @@ __d(
           },
         ));
     }
-    async function M(e) {
+    async function A(e) {
       if (o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd())
         return new Promise(r("WAWebNoop"));
       if (
@@ -287,7 +289,7 @@ __d(
       )
         return new Promise(r("WAWebNoop"));
     }
-    async function w(e) {
+    async function F(e) {
       var t = o("WAWebVoipPthreadHardening").latchVoipPthreadHardeningLevel(
         function () {
           return o("WAWebABProps").getABPropConfigValue(
@@ -308,7 +310,7 @@ __d(
       var n = o("WAWebVoipGatingUtils").isWebKitBrowser();
       (o("WAWebVoipGatingUtils").isGuestViewer() ||
         (o("WAWebVoipWebWasmMemory").prepareVoipWasmMemoryOverride(n),
-        await N()),
+        await w()),
         o("WAWebVoipQplHelpers").voipInitQplAddPoint(
           o("WAWebVoipQplHelpers").VoipInitQplPoint.WASM_LOAD_START,
           {
@@ -342,9 +344,12 @@ __d(
           pinWorkerGlue: e.pinWorkerGlue,
         });
         var l = self.performance.now(),
-          s = O(l),
-          u = A(e, n);
-        o("WAWebVoipWasmLoadProgress").markVoipWasmFetchStarted(u);
+          s = W(l),
+          u = O(e, n);
+        o("WAWebVoipWasmLoadProgress").markVoipWasmFetchStarted(
+          u,
+          e.useContentAddressedWasm ? p : _,
+        );
         var c = await o(
           "WAWebVoipInitReloadRecovery",
         ).observeVoipWasmLoaderPromise(
@@ -359,23 +364,23 @@ __d(
           o("WAWebVoipWasmResourceTiming").getVoipWasmDownloadAnnotations(l),
         ),
           o("WAWebVoipWasmLoadProgress").markVoipWasmLoadStage("thread_pool"),
-          B(s),
+          q(s),
           o("WAWebVoipWasmHeapMonitor").logWasmHeapSnapshot(c, "wasm_load"),
           o("WAWebVoipWebWasmMemory").observeVoipWasmMemoryLoad(c),
           o(
             "WAWebVoipPthreadGlueFailureTracker",
           ).attachPthreadGlueFailureModule(c),
           await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-        var p = o("WAWebABProps").getABPropConfigValue(
+        var f = o("WAWebABProps").getABPropConfigValue(
             "web_voip_dynamic_thread_preallocate_count",
           ),
-          _ = P(p, n),
-          f = _.initialPthreadPoolSize,
-          h = _.isDynamicPoolEnabled,
-          y = _.targetPoolSize;
+          g = M(f, n),
+          h = g.initialPthreadPoolSize,
+          C = g.isDynamicPoolEnabled,
+          b = g.targetPoolSize;
         (n &&
-          typeof p == "number" &&
-          p > 0 &&
+          typeof f == "number" &&
+          f > 0 &&
           o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -388,12 +393,12 @@ __d(
           o("WAWebAppTracker").AppTracker.mark(
             o("WAWebAppTracker").AppTrackerType.VoipThreadPoolSetup,
           ));
-        var C = new (r("WAWebVoipThreadPoolManager"))(c, h, y);
+        var v = new (r("WAWebVoipThreadPoolManager"))(c, C, b);
         return (
           o("WAWebVoipWorkerPolicy").initializeVoipWorkerPolicy(
-            h,
-            a,
             C,
+            a,
+            v,
             function () {
               return o(
                 "WAWebVoipWebTransportPthreadPrewarm",
@@ -406,8 +411,8 @@ __d(
             },
             i(),
           ),
-          (g = C),
-          o("WAWebVoipThreadPoolManagerRegistry").setVoipThreadPoolManager(C),
+          (y = v),
+          o("WAWebVoipThreadPoolManagerRegistry").setVoipThreadPoolManager(v),
           o("WAWebVoipQplHelpers").voipInitQplAddPoint(
             o("WAWebVoipQplHelpers").VoipInitQplPoint.THREAD_POOL_SETUP_END,
           ),
@@ -415,7 +420,7 @@ __d(
             c,
             "thread_pool_setup",
           ),
-          o("WAWebVoipQplHelpers").voipInitQplAnnotateThreadPool(f, h, n),
+          o("WAWebVoipQplHelpers").voipInitQplAnnotateThreadPool(h, C, n),
           r("JSResourceForInteraction")("WAWebVoipSctpPrewarm")
             .__setRef("WAWebVoipWebLoadable")
             .preload(),
@@ -428,13 +433,13 @@ __d(
         );
       }
     }
-    function A(e, t) {
+    function O(e, t) {
       var n = self.performance.now(),
         r = document.visibilityState;
       return function () {
         return {
           isContentAddressed: e.useContentAddressedWasm,
-          isLoaderModuleLoaded: F(e.useContentAddressedWasm),
+          isLoaderModuleLoaded: B(e.useContentAddressedWasm),
           isPinnedGlueUnpinned: o(
             "WAWebVoipPthreadGlueFailureTracker",
           ).isPinnedWorkerGlueUnpinnedForPage(),
@@ -447,7 +452,7 @@ __d(
         };
       };
     }
-    function F(e) {
+    function B(e) {
       return e
         ? r("JSResourceForInteraction")(
             "WAWebVoipWebWasmLoader_ContentAddressed_internal",
@@ -458,23 +463,23 @@ __d(
             .__setRef("WAWebVoipWebLoadable")
             .getModuleIfRequired() != null;
     }
-    function O(e) {
-      var t = S != null ? S : e;
-      return ((S = t), t);
+    function W(e) {
+      var t = L != null ? L : e;
+      return ((L = t), t);
     }
-    function B(e) {
+    function q(e) {
       var t = o("WAWebVoipQplHelpers").getVoipInitQplTriggeredAtMs();
       t != null &&
         o("WAWebVoipQplHelpers").voipInitQplAnnotateWasmPrefetch(
           o("WAWebVoipWasmResourceTiming").getVoipWasmPrefetchState(e, t),
         );
     }
-    function W() {
-      return g;
+    function U() {
+      return y;
     }
-    ((l.prefetchVoipWasmLoaderModule = k),
-      (l.requireVoip = $),
-      (l.getVoipThreadPoolManager = W));
+    ((l.prefetchVoipWasmLoaderModule = T),
+      (l.requireVoip = N),
+      (l.getVoipThreadPoolManager = U));
   },
   98,
 );

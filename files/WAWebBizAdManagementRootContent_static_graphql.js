@@ -9,25 +9,27 @@ __d(
           kind: "LocalArgument",
           name: "draft_page_id",
         },
-        t = [
-          { kind: "Variable", name: "page_id", variableName: "draft_page_id" },
-          { kind: "Literal", name: "product", value: "BOOSTED_MESSAGE" },
-        ],
-        n = {
+        t = {
+          kind: "Variable",
+          name: "page_id",
+          variableName: "draft_page_id",
+        },
+        n = [t, { kind: "Literal", name: "product", value: "BOOSTED_MESSAGE" }],
+        r = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "message",
           storageKey: null,
         },
-        r = {
+        o = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "picture",
           storageKey: null,
         },
-        o = {
+        a = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -40,6 +42,11 @@ __d(
             defaultValue: !1,
             kind: "LocalArgument",
             name: "check_other_account_ads",
+          },
+          {
+            defaultValue: !1,
+            kind: "LocalArgument",
+            name: "check_wa_status_placement",
           },
           e,
           { defaultValue: null, kind: "LocalArgument", name: "options" },
@@ -140,8 +147,22 @@ __d(
                 ],
               },
               {
+                condition: "check_wa_status_placement",
+                kind: "Condition",
+                passingValue: !0,
+                selections: [
+                  {
+                    alias: null,
+                    args: [t],
+                    kind: "ScalarField",
+                    name: "is_wa_status_placement_enabled",
+                    storageKey: null,
+                  },
+                ],
+              },
+              {
                 alias: null,
-                args: t,
+                args: n,
                 concreteType: "AdsLWIDraftWrapper",
                 kind: "LinkedField",
                 name: "latest_wa_web_draft",
@@ -226,9 +247,9 @@ __d(
                                         name: "link_data",
                                         plural: !1,
                                         selections: [
-                                          n,
                                           r,
                                           o,
+                                          a,
                                           {
                                             alias: null,
                                             args: null,
@@ -237,7 +258,7 @@ __d(
                                             kind: "LinkedField",
                                             name: "child_attachments",
                                             plural: !0,
-                                            selections: [r],
+                                            selections: [o],
                                             storageKey: null,
                                           },
                                         ],
@@ -252,7 +273,7 @@ __d(
                                         name: "video_data",
                                         plural: !1,
                                         selections: [
-                                          n,
+                                          r,
                                           {
                                             alias: null,
                                             args: null,
@@ -260,7 +281,7 @@ __d(
                                             name: "image_url",
                                             storageKey: null,
                                           },
-                                          o,
+                                          a,
                                           {
                                             alias: null,
                                             args: null,
@@ -296,7 +317,7 @@ __d(
                 selections: [
                   {
                     alias: null,
-                    args: t,
+                    args: n,
                     concreteType: "CTWADraftThumbnail",
                     kind: "LinkedField",
                     name: "latest_wa_web_draft_thumbnail",

@@ -168,8 +168,7 @@ __d(
                       rcat: L,
                       msgBotInfo: b,
                       reportingTokenInfo: E,
-                      signalSaveFollows:
-                        (a == null ? void 0 : a.deferSignalFlush) !== !0,
+                      signalSaveFollows: !0,
                     },
                     I && d.length === 2 && e === 0
                       ? { isGroupRootKeySenderKeyPart: !0 }

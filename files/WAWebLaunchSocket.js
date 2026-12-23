@@ -22,6 +22,7 @@ __d(
     "WAWebEnvironment",
     "WAWebEventSamplingCache",
     "WAWebFtsClient",
+    "WAWebGroupMetaConfigLoadFromStorage",
     "WAWebHistorySyncProgress",
     "WAWebIdentityCutoffCounters",
     "WAWebInboundMsgQueueLoader",
@@ -220,6 +221,9 @@ __d(
                       o(
                         "WAWebEventSamplingCache",
                       ).updateEventSamplingFromStorage(),
+                      o(
+                        "WAWebGroupMetaConfigLoadFromStorage",
+                      ).hydrateGroupMetaConfigCacheFromStorage(),
                     ]);
                   })
                   .then(function () {

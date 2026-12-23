@@ -36,6 +36,8 @@ __d(
     "WAWebVoipStackInterface",
     "WAWebWamEnumDeviceType",
     "WAWebWidFactory",
+    "WAWebWorkCopyRetry",
+    "WAWebWorkTransportBot",
     "cr:10198",
     "cr:17732",
     "cr:17733",
@@ -270,7 +272,9 @@ __d(
         y = m.originalMsgId,
         C = m.previousIdentityKey,
         v = m.requester,
-        S = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
+        S = n != null ? n : o("WAWebWorkCopyRetry").getWorkCopyRetryLid(v, r),
+        R = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
+          accountLid: S,
           chat: r,
           identity: f,
           isPq: h,
@@ -280,25 +284,25 @@ __d(
           retryCount: c,
           sessionScope: _,
         }),
-        R =
-          S == null
+        L =
+          R == null
             ? o("WAWebApiContact").getAlternateDeviceWid(
                 o("WAWebWidFactory").createDeviceWidFromWidOrThrow(v),
               )
             : null;
       if (
-        (R &&
-          (S = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
+        (L &&
+          (R = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
             chat: r,
             identity: f,
             isAlternateRequester: !0,
             isPq: h,
             originalMsgId: y,
-            requester: R,
+            requester: L,
             retryCount: c,
             sessionScope: _,
           })),
-        S == null)
+        R == null)
       ) {
         o("WALogger").WARN(
           d ||
@@ -308,43 +312,43 @@ __d(
         );
         return;
       }
-      var L = S,
-        E = L.msgRecord,
-        I = L.retryContext,
-        T = k(v, C, f, S.isIdentityChangedSinceSend);
+      var E = R,
+        I = E.msgRecord,
+        T = E.retryContext,
+        x = k(v, C, f, R.isIdentityChangedSinceSend);
       if (
         !(await D(
           ((t = b()) == null ? void 0 : t.isAeaBotAccount(r)) === !0
             ? o("WAWebWidFactory").asUserWidOrThrow(v)
-            : n != null
-              ? n
+            : S != null
+              ? S
               : r,
           v,
-          E,
-          T,
+          I,
+          x,
           f == null ? void 0 : f.identityKey,
-          S.primaryWithoutDelivery === !0
+          R.primaryWithoutDelivery === !0
             ? {
                 keyBeforePreparation: C,
-                rangeIndicatesKeyChange: S.isIdentityChangedSinceSend,
+                rangeIndicatesKeyChange: R.isIdentityChangedSinceSend,
               }
             : void 0,
         ))
       ) {
-        var x = {
+        var $ = {
           to: s,
           participant: l,
-          msgRecord: E,
-          retryContext: I,
+          msgRecord: I,
+          retryContext: T,
           retryCount: c,
           isLidBot: g,
           sessionScope: p,
         };
-        (u && (x.recipient = u),
-          i && (x.lidOrigin = i),
-          n && (x.accountLid = n),
-          S.identityPin != null && (x.identityKey = S.identityPin),
-          await o("WAWebSendRetryMsgJob").sendRetry(x));
+        (u && ($.recipient = u),
+          i && ($.lidOrigin = i),
+          S && ($.accountLid = S),
+          R.identityPin != null && ($.identityKey = R.identityPin),
+          await o("WAWebSendRetryMsgJob").sendRetry($));
       }
     }
     function k(e, t, n, r) {
@@ -355,6 +359,7 @@ __d(
     function I(e) {
       return (
         e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID) ||
+        e.equals(o("WAWebWorkTransportBot").WORK_TRANSPORT_BOT_WID) ||
         o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(e)
       );
     }

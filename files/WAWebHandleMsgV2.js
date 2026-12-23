@@ -32,6 +32,7 @@ __d(
     "WAWebSessionScope",
     "WAWebStatusSessionGatingUtils",
     "WAWebUnavailableFanoutPlaceholderType",
+    "WAWebWorkBotIncomingMessage",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -55,6 +56,16 @@ __d(
           l,
         );
       var u = s.success;
+      if (
+        o("WAWebWorkBotIncomingMessage").shouldDropWorkBotMessage(
+          u.msgInfo.author,
+        )
+      )
+        return y(
+          e,
+          o("WAWebCreateNackFromStanza").NackReason.UnsupportedMessage,
+          l,
+        );
       (a && (u.msgMeta.isGroupStatus = !0),
         l && (u.msgMeta.isStatusStanza = !0),
         m(u));

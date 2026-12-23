@@ -7,24 +7,33 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
-      var t = {
+    function e(e, t) {
+      var n = {
         accountGeneration: o(
           "WAWebHatchVmConnection",
         ).getHatchVmAccountGeneration(),
         aiSessionId: o(
           "WAWebHatchConnectionsAiSession",
         ).readHatchConnectionsTapAiSessionId(),
+        entryPoint: t,
       };
       return (
-        o("WAWebHatchConnectionsLogging").logHatchConnections(e, t.aiSessionId),
-        t
+        o("WAWebHatchConnectionsLogging").logHatchConnections(
+          e,
+          n.aiSessionId,
+          t,
+        ),
+        n
       );
     }
     function s(e, t, n) {
       var r = u(t) ? n : e;
       r != null &&
-        o("WAWebHatchConnectionsLogging").logHatchConnections(r, t.aiSessionId);
+        o("WAWebHatchConnectionsLogging").logHatchConnections(
+          r,
+          t.aiSessionId,
+          t.entryPoint,
+        );
     }
     function u(e) {
       return (
@@ -32,26 +41,27 @@ __d(
         o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
       );
     }
-    function c(t) {
-      var n = e(
+    function c(t, n) {
+      var r = e(
         t === "confirm"
           ? { action: "connection_confirm_tap" }
           : { action: "connection_not_them_tap" },
+        n,
       );
       return function (e) {
-        var r = o("WAWebHatchConnectionsLogging").hatchConnectionConfirmStatus(
+        var n = o("WAWebHatchConnectionsLogging").hatchConnectionConfirmStatus(
           t,
           e,
         );
         s(
           {
             action: "connection_confirm_result",
-            confirm_status: r,
+            confirm_status: n,
             failure_reason: o(
               "WAWebHatchConnectionsLogging",
-            ).hatchConnectionFailureReason(r, e.failureClass),
+            ).hatchConnectionFailureReason(n, e.failureClass),
           },
-          n,
+          r,
           {
             action: "connection_confirm_result",
             confirm_status: "failed",

@@ -21,13 +21,24 @@ __d(
       d,
       m,
       p = '[data-testid="conversation-panel-messages"]',
-      _ = r("JSResourceForInteraction")("WAWebHatchPeerInviteActions").__setRef(
+      _ = 1,
+      f = r("JSResourceForInteraction")("WAWebHatchPeerInviteActions").__setRef(
         "WAWebHatchPeerInviteLinkIntercept",
       );
-    function f(t, n) {
+    function g(e, t) {
+      if (e.type === "auxclick" && e.button !== _) return !1;
+      var n = e.target,
+        r = n instanceof Element ? n.closest("a") : null;
+      if (!(r instanceof HTMLElement)) return !1;
+      var o = r.getAttribute("href");
+      return o == null || o === "" || !t(r) || !h(o, r)
+        ? !1
+        : (e.preventDefault(), !0);
+    }
+    function h(t, n) {
       var a, i, l;
       try {
-        l = h(t);
+        l = C(t);
       } catch (t) {
         return (
           o("WALogger")
@@ -61,7 +72,7 @@ __d(
             "[hatch-peer-invite] link claimed",
           ])),
       );
-      var s = y(n)
+      var s = b(n)
           ? o(
               "WAWebHatchConnectionsAiSession",
             ).readHatchConnectionsTapAiSessionId()
@@ -74,7 +85,7 @@ __d(
             ? a
             : null;
       return (
-        _.load().then(
+        f.load().then(
           function (e) {
             e.openHatchPeerInviteInMuse(t, s, p).catch(function (e) {
               o("WALogger")
@@ -98,13 +109,13 @@ __d(
               )
               .catching(r("getErrorSafe")(e))
               .sendLogs("hatch-peer-invite-load-failed"),
-              g(t));
+              y(t));
           },
         ),
         !0
       );
     }
-    function g(e) {
+    function y(e) {
       o("WDSToastImperativeHost").showWDSToast({
         action: {
           label: s._(/*BTDS*/ ""),
@@ -118,7 +129,7 @@ __d(
         type: "error",
       });
     }
-    function h(e) {
+    function C(e) {
       var t = o("WAWebHatchPeerInviteUrl").getHatchPeerInviteUrlMismatch(e);
       if (t === "not_url" || t === "other_host") return "not_invite_host";
       if (t != null) return t;
@@ -139,13 +150,14 @@ __d(
           ? "claim"
           : "gate_off";
     }
-    function y(e) {
+    function b(e) {
       return (
         e.closest(p) != null &&
         o("WAWebChatCollection").ChatCollection.getActive() != null
       );
     }
-    l.maybeOpenHatchPeerInviteInMuse = f;
+    ((l.maybeOpenHatchPeerInviteFromClick = g),
+      (l.maybeOpenHatchPeerInviteInMuse = h));
   },
   226,
 );

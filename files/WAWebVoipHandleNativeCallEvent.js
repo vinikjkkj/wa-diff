@@ -24,6 +24,7 @@ __d(
     "WAWebVoipContactUtils",
     "WAWebVoipCrashRecovery",
     "WAWebVoipDtlsCertCallRegistration",
+    "WAWebVoipE2eeTypeStore",
     "WAWebVoipErrorLogUpload",
     "WAWebVoipFocusTracker",
     "WAWebVoipGatingUtils",
@@ -1170,6 +1171,7 @@ __d(
         !o("WAWebVoipCallStateUtils").isCallTerminal(l);
       (c &&
         (o("WAWebVoipCleanupExperiment").exposeCleanupAtCallStart(a),
+        o("WAWebVoipE2eeTypeStore").resetInProgressCall(),
         o("WAWebVoipCameraFingerprintLogging").resetCameraFingerprintLogging(),
         o("WAWebVoipHardwareInfo").ensureHardwareInfoDetected(),
         o("WAWebVoipErrorLogUpload").resetReconnectingStateForNewCall(),
@@ -1272,7 +1274,8 @@ __d(
           ),
           o("WAWebVoipOfferAckLatencyStore").dropOfferAckLatencyOfOtherCall(
             s.callId,
-          )));
+          ),
+          o("WAWebVoipE2eeTypeStore").noteInProgressCall(s.callId)));
       var d = o("WAWebVoipGatingUtils").isWebTransportEnabled();
       o("WAWebVoipGatingUtils").markCurrentCallAsGroup(s.isGroupCall === !0);
       var m =

@@ -67,6 +67,8 @@ __d(
         CAMPAIGN_ISSUES_CHIP: "campaign_issues_chip",
         CAMPAIGN_ISSUES_LOAD: "campaign_issues_load",
         CANCEL: "cancel",
+        CAP_DISCOVERY_BANNER: "cap_discovery_banner",
+        CAP_DISCOVERY_DIALOG: "cap_discovery_dialog",
         CHAT_LIST_CONTEXT_MENU: "chat_list_context_menu",
         CHECKOUT_FETCH: "checkout_fetch",
         CHOOSE_AUDIENCE_BUTTON: "choose_audience_button",

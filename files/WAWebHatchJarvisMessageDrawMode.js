@@ -1,6 +1,7 @@
 __d(
   "WAWebHatchJarvisMessageDrawMode",
   [
+    "WAWebGroupMuseMemberAccess",
     "WAWebHatchJarvisPayload",
     "WAWebHatchJarvisReplyGate",
     "WAWebUnifiedResponseUtils",
@@ -13,7 +14,11 @@ __d(
       var n = t.sender,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e),
         a = o("WAWebHatchJarvisReplyGate").getHatchJarvisDrawMode(r);
-      return a === "none" && c(t) ? "member" : a;
+      return a === "none" &&
+        c(t) &&
+        o("WAWebGroupMuseMemberAccess").isGroupMuseMemberAccessOpen()
+        ? "member"
+        : a;
     }
     function c(e) {
       var t = e.chatId,

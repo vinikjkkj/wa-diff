@@ -218,7 +218,7 @@ __d(
           privateAuth: s,
         });
       } finally {
-        c();
+        c(d);
       }
       e: {
         var p = d;

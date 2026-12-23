@@ -21,6 +21,10 @@ __d(
             n("boundaryTimestampMs"),
             n("editTimestampMs"),
             r("options", o("WAWebStorageSchema").EncryptedValueType.STRING),
+            r(
+              "originalOptions",
+              o("WAWebStorageSchema").EncryptedValueType.STRING,
+            ),
           ],
         )
         .view(function (e) {

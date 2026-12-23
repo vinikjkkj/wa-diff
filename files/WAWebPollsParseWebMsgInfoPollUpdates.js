@@ -5,6 +5,7 @@ __d(
     "WALongInt",
     "WAWebAddOnParseWebMsgInfo",
     "WAWebMsgType",
+    "WAWebPollPendingOptionHashes",
     "WAWebPollVoteTCMetadata",
     "WAWebPollsCreateOptionLocalIdMap",
     "WAWebPollsGatingUtils",
@@ -82,6 +83,13 @@ __d(
                 allowUnresolvedOptions: o(
                   "WAWebPollsGatingUtils",
                 ).isPollVoteForUnlistedOptionReceivingEnabled(),
+                keepSelectedOptionHashes:
+                  o(
+                    "WAWebPollsGatingUtils",
+                  ).isPollEditOptionRemovalReceivingEnabled() &&
+                  s.selectedOptions.every(
+                    o("WAWebPollPendingOptionHashes").isOptionHash,
+                  ),
               });
             return {
               voteData: p,

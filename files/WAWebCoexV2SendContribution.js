@@ -65,30 +65,31 @@ __d(
     async function c(e) {
       var t = e.botAttrs,
         n = e.editType,
-        r = e.msg,
-        a = e.msgProtobuf,
-        i = e.relayPlan;
-      if (i == null) return null;
-      var l = await o("WAWebCoexV2RelayEditProto").genBotRelayProtobuf(
-          a,
-          o("WAWebMsgGetters").getMessageSecret(r),
+        r = e.extraTargets,
+        a = e.msg,
+        i = e.msgProtobuf,
+        l = e.relayPlan;
+      if (l == null) return null;
+      var s = await o("WAWebCoexV2RelayEditProto").genBotRelayProtobuf(
+          i,
+          o("WAWebMsgGetters").getMessageSecret(a),
         ),
-        s = i.peerLid,
-        u = i.selfIsCoexV2,
-        c = i.selfLid,
-        d = [c, s].filter(Boolean),
-        m = await _(r, l, n, d, null, u, t, {
+        u = l.peerLid,
+        c = l.selfIsCoexV2,
+        d = l.selfLid,
+        m = [d, u].filter(Boolean),
+        p = await _(a, s, n, r == null ? m : [].concat(m, r), null, c, t, {
           destination: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
           receiverDevice: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
         });
-      return m == null
+      return p == null
         ? null
         : {
-            node: m.node,
+            node: p.node,
             seedReceipts: function () {
-              return h(r.id.id, d, r.t);
+              return h(a.id.id, m, a.t);
             },
-            shouldHaveIdentity: m.shouldHaveIdentity,
+            shouldHaveIdentity: p.shouldHaveIdentity,
           };
     }
     function d(e, t) {

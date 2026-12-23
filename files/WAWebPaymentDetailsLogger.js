@@ -15,7 +15,6 @@ __d(
     "WAWebMsgCollection",
     "WAWebMsgType",
     "WAWebPaymentDetailsGating",
-    "WAWebPaymentDetailsModelFactory",
     "WAWebPaymentDetailsModels",
     "WAWebPaymentsUserActionWamEvent",
     "WAWebPsStructuredMessageInteractionWamEvent",
@@ -63,14 +62,14 @@ __d(
       C = d.Mirrored(["P2P", "P2M"]),
       b = { referral: _.CHAT_BUBBLE, screen: f.CHAT };
     function v(e, t) {
-      return w(
+      return M(
         e,
         o("WAWebWamEnumPaymentActionTypes").PAYMENT_ACTION_TYPES.VIEW,
         t,
       );
     }
     function S(e, t) {
-      return w(
+      return M(
         e,
         o("WAWebWamEnumPaymentActionTypes").PAYMENT_ACTION_TYPES.CLICK,
         t,
@@ -252,7 +251,6 @@ __d(
                   c,
                   d,
                   i,
-                  M(t),
                 )
               : o("WAWebBrPixRequestRowAttributes").getCopyPixKeyAttributes(
                   c,
@@ -325,15 +323,7 @@ __d(
           .sendLogs("br-payment-details-state-logging-failed");
       }
     }
-    function M(e) {
-      var t = o("WAWebPaymentDetailsModelFactory").getPaymentDetailsModel({
-          isPaymentFromMe: e.id.fromMe,
-          payload: e.interactivePayload,
-        }),
-        n = t.requestedAmount;
-      return n != null ? n.amount1000 / 1e3 : null;
-    }
-    async function w(e, t, n) {
+    async function M(e, t, n) {
       var a = e.paymentMsg,
         i = e.referral,
         l = n.actionTarget,

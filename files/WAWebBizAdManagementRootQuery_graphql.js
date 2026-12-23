@@ -11,43 +11,50 @@ __d(
           name: "check_other_account_ads",
         },
         r = {
+          defaultValue: !1,
+          kind: "LocalArgument",
+          name: "check_wa_status_placement",
+        },
+        o = {
           defaultValue: null,
           kind: "LocalArgument",
           name: "draft_page_id",
         },
-        o = { defaultValue: null, kind: "LocalArgument", name: "first" },
-        a = { defaultValue: null, kind: "LocalArgument", name: "options" },
-        i = { defaultValue: null, kind: "LocalArgument", name: "page_id_1" },
-        l = { defaultValue: null, kind: "LocalArgument", name: "page_id_2" },
-        s = { kind: "Variable", name: "options", variableName: "options" },
-        u = { kind: "Variable", name: "page_id_1", variableName: "page_id_1" },
-        c = { kind: "Variable", name: "page_id_2", variableName: "page_id_2" },
-        d = [
+        a = { defaultValue: null, kind: "LocalArgument", name: "first" },
+        i = { defaultValue: null, kind: "LocalArgument", name: "options" },
+        l = { defaultValue: null, kind: "LocalArgument", name: "page_id_1" },
+        s = { defaultValue: null, kind: "LocalArgument", name: "page_id_2" },
+        u = { kind: "Variable", name: "options", variableName: "options" },
+        c = { kind: "Variable", name: "page_id_1", variableName: "page_id_1" },
+        d = { kind: "Variable", name: "page_id_2", variableName: "page_id_2" },
+        m = [
           { kind: "Variable", name: "after", variableName: "after" },
           { kind: "Variable", name: "first", variableName: "first" },
-          s,
           u,
           c,
+          d,
         ],
-        m = {
+        p = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        p = [
-          { kind: "Variable", name: "page_id", variableName: "draft_page_id" },
-          { kind: "Literal", name: "product", value: "BOOSTED_MESSAGE" },
-        ],
         _ = {
+          kind: "Variable",
+          name: "page_id",
+          variableName: "draft_page_id",
+        },
+        f = [_, { kind: "Literal", name: "product", value: "BOOSTED_MESSAGE" }],
+        g = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "__typename",
           storageKey: null,
         },
-        f = {
+        h = {
           alias: null,
           args: [{ kind: "Literal", name: "is_forced", value: !0 }],
           concreteType: "AdAccount",
@@ -62,63 +69,63 @@ __d(
               name: "legacy_account_id",
               storageKey: null,
             },
-            m,
+            p,
           ],
           storageKey: "ad_account(is_forced:true)",
         },
-        g = {
+        y = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "message",
           storageKey: null,
         },
-        h = {
+        C = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "picture",
           storageKey: null,
         },
-        y = {
+        b = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_hash",
           storageKey: null,
         },
-        C = {
+        v = {
           alias: null,
           args: null,
           concreteType: "AdObjectStoryChildLinkDataSpecification",
           kind: "LinkedField",
           name: "child_attachments",
           plural: !0,
-          selections: [h],
-          storageKey: null,
-        },
-        b = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "image_url",
-          storageKey: null,
-        },
-        v = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "video_id",
+          selections: [C],
           storageKey: null,
         },
         S = {
           alias: null,
           args: null,
           kind: "ScalarField",
+          name: "image_url",
+          storageKey: null,
+        },
+        R = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "video_id",
+          storageKey: null,
+        },
+        L = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
           name: "formatted_for_lwi",
           storageKey: null,
         },
-        R = [
+        E = [
           {
             alias: null,
             args: null,
@@ -134,7 +141,7 @@ __d(
             name: "spec",
             plural: !1,
             selections: [
-              _,
+              g,
               {
                 alias: null,
                 args: null,
@@ -170,10 +177,10 @@ __d(
                 kind: "LinkedField",
                 name: "budget",
                 plural: !1,
-                selections: [S],
+                selections: [L],
                 storageKey: null,
               },
-              f,
+              h,
               {
                 alias: null,
                 args: null,
@@ -204,7 +211,7 @@ __d(
                         name: "body",
                         storageKey: null,
                       },
-                      b,
+                      S,
                       {
                         alias: null,
                         args: null,
@@ -228,7 +235,7 @@ __d(
                             name: "link_data",
                             plural: !1,
                             selections: [
-                              g,
+                              y,
                               {
                                 alias: null,
                                 args: null,
@@ -236,7 +243,7 @@ __d(
                                 name: "link",
                                 storageKey: null,
                               },
-                              C,
+                              v,
                             ],
                             storageKey: null,
                           },
@@ -247,7 +254,7 @@ __d(
                             kind: "LinkedField",
                             name: "video_data",
                             plural: !1,
-                            selections: [g, v, b],
+                            selections: [y, R, S],
                             storageKey: null,
                           },
                         ],
@@ -256,7 +263,7 @@ __d(
                     ],
                     storageKey: null,
                   },
-                  m,
+                  p,
                 ],
                 storageKey: null,
               },
@@ -275,7 +282,7 @@ __d(
                     name: "target_spec_string_without_placements",
                     storageKey: null,
                   },
-                  m,
+                  p,
                 ],
                 storageKey: null,
               },
@@ -296,7 +303,7 @@ __d(
             ],
             storageKey: null,
           },
-          m,
+          p,
           {
             alias: null,
             args: null,
@@ -305,7 +312,7 @@ __d(
             name: "boosting_info",
             plural: !1,
             selections: [
-              _,
+              g,
               {
                 alias: null,
                 args: [
@@ -331,7 +338,7 @@ __d(
                     name: "currency",
                     storageKey: null,
                   },
-                  S,
+                  L,
                 ],
                 storageKey: null,
               },
@@ -413,14 +420,14 @@ __d(
                 ],
                 storageKey: 'ad_insights(metrics:["REACH","RESULTS","CLICKS"])',
               },
-              m,
+              p,
             ],
             storageKey: null,
           },
         ];
       return {
         fragment: {
-          argumentDefinitions: [e, t, r, o, a, i, l],
+          argumentDefinitions: [e, t, r, o, a, i, l, s],
           kind: "Fragment",
           metadata: null,
           name: "WAWebBizAdManagementRootQuery",
@@ -434,18 +441,23 @@ __d(
                 },
                 {
                   kind: "Variable",
+                  name: "check_wa_status_placement",
+                  variableName: "check_wa_status_placement",
+                },
+                {
+                  kind: "Variable",
                   name: "draft_page_id",
                   variableName: "draft_page_id",
                 },
-                s,
                 u,
                 c,
+                d,
               ],
               kind: "FragmentSpread",
               name: "WAWebBizAdManagementRootContent_static",
             },
             {
-              args: d,
+              args: m,
               kind: "FragmentSpread",
               name: "WAWebBizAdManagementRootContent_query",
             },
@@ -455,7 +467,7 @@ __d(
         },
         kind: "Request",
         operation: {
-          argumentDefinitions: [i, l, r, a, o, e, t],
+          argumentDefinitions: [l, s, o, i, a, e, t, r],
           kind: "Operation",
           name: "WAWebBizAdManagementRootQuery",
           selections: [
@@ -501,7 +513,7 @@ __d(
                   ],
                   storageKey: null,
                 },
-                m,
+                p,
               ],
               storageKey: null,
             },
@@ -520,7 +532,7 @@ __d(
                   selections: [
                     {
                       alias: null,
-                      args: [s, u, c],
+                      args: [u, c, d],
                       kind: "ScalarField",
                       name: "has_waa_identity_ads_from_other_ad_accounts",
                       storageKey: null,
@@ -528,14 +540,28 @@ __d(
                   ],
                 },
                 {
+                  condition: "check_wa_status_placement",
+                  kind: "Condition",
+                  passingValue: !0,
+                  selections: [
+                    {
+                      alias: null,
+                      args: [_],
+                      kind: "ScalarField",
+                      name: "is_wa_status_placement_enabled",
+                      storageKey: null,
+                    },
+                  ],
+                },
+                {
                   alias: null,
-                  args: p,
+                  args: f,
                   concreteType: "AdsLWIDraftWrapper",
                   kind: "LinkedField",
                   name: "latest_wa_web_draft",
                   plural: !1,
                   selections: [
-                    m,
+                    p,
                     {
                       alias: null,
                       args: null,
@@ -551,8 +577,8 @@ __d(
                       name: "spec",
                       plural: !1,
                       selections: [
-                        _,
-                        f,
+                        g,
+                        h,
                         {
                           alias: null,
                           args: null,
@@ -585,7 +611,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "link_data",
                                       plural: !1,
-                                      selections: [g, h, y, C],
+                                      selections: [y, C, b, v],
                                       storageKey: null,
                                     },
                                     {
@@ -596,7 +622,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "video_data",
                                       plural: !1,
-                                      selections: [g, b, y, v],
+                                      selections: [y, S, b, R],
                                       storageKey: null,
                                     },
                                   ],
@@ -605,7 +631,7 @@ __d(
                               ],
                               storageKey: null,
                             },
-                            m,
+                            p,
                           ],
                           storageKey: null,
                         },
@@ -617,7 +643,7 @@ __d(
                 },
                 {
                   alias: null,
-                  args: p,
+                  args: f,
                   concreteType: "CTWADraftThumbnail",
                   kind: "LinkedField",
                   name: "latest_wa_web_draft_thumbnail",
@@ -635,7 +661,7 @@ __d(
                 },
                 {
                   alias: null,
-                  args: d,
+                  args: m,
                   concreteType: "CTWAAPIAllUserAdsConnection",
                   kind: "LinkedField",
                   name: "all_user_ads",
@@ -657,10 +683,10 @@ __d(
                           name: "node",
                           plural: !1,
                           selections: [
-                            _,
+                            g,
                             {
                               kind: "InlineFragment",
-                              selections: [m],
+                              selections: [p],
                               type: "Node",
                               abstractKey: "__isNode",
                             },
@@ -682,7 +708,7 @@ __d(
                               name: "wrapper_renderer",
                               plural: !1,
                               selections: [
-                                _,
+                                g,
                                 {
                                   kind: "InlineFragment",
                                   selections: [
@@ -694,7 +720,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "boosted_component",
                                       plural: !1,
-                                      selections: R,
+                                      selections: E,
                                       storageKey: null,
                                     },
                                   ],
@@ -712,7 +738,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "async_request",
                                       plural: !1,
-                                      selections: R,
+                                      selections: E,
                                       storageKey: null,
                                     },
                                   ],
@@ -766,7 +792,7 @@ __d(
                 },
                 {
                   alias: null,
-                  args: d,
+                  args: m,
                   filters: ["page_id_1", "page_id_2", "options"],
                   handle: "connection",
                   key: "WAWebBizAdManagementRoot_all_user_ads",

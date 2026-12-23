@@ -887,23 +887,24 @@ __d(
             o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(t),
           );
     }
-    function Ae() {
-      var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
-        t = Date.now(),
-        n = J;
+    function Ae(e) {
+      var t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
+      if (e != null && e !== t) return Promise.resolve(!1);
+      var n = Date.now(),
+        r = J;
       if (
-        n != null &&
-        n.generation === e &&
-        (n.fetched != null || t - n.atMs < w)
+        r != null &&
+        r.generation === t &&
+        (r.fetched != null || n - r.atMs < w)
       ) {
-        var r;
-        return (r = n.fetched) != null ? r : Promise.resolve(!1);
+        var a;
+        return (a = r.fetched) != null ? a : Promise.resolve(!1);
       }
-      var a = { atMs: t, fetched: null, generation: e },
-        i = Fe().finally(function () {
-          a.fetched = null;
+      var i = { atMs: n, fetched: null, generation: t },
+        l = Fe().finally(function () {
+          i.fetched = null;
         });
-      return ((a.fetched = i), (J = a), i);
+      return ((i.fetched = l), (J = i), l);
     }
     async function Fe() {
       var e = await Ze("fetch-inbox", async function (e) {

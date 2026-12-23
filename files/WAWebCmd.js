@@ -107,7 +107,7 @@ __d(
               r,
             );
           }),
-          (a.muteChatFromEntryPoint = function (t, n, r, a, i) {
+          (a.muteChatFromEntryPoint = function (t, n, r, a, i, l) {
             this.trigger(
               "mute_chat_from_entrypoint",
               o("WAWebStateUtils").unproxy(t),
@@ -116,6 +116,7 @@ __d(
               a,
               void 0,
               i,
+              l,
             );
           }),
           (a.assignChat = function (t, n) {

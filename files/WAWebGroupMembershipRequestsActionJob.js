@@ -41,24 +41,26 @@ __d(
           rejectArgs: l,
         }),
         d = await c(u, n);
-      return (
-        n === s.Reject &&
-          (await o(
+      if (n === s.Reject) {
+        var m = d
+          .filter(function (e) {
+            var t = e.error;
+            return t == null;
+          })
+          .map(function (e) {
+            var t = e.wid;
+            return t;
+          });
+        await Promise.all([
+          o(
             "WAWebGroupMembershipFormCleanupEntryPoints",
-          ).deleteGroupMembershipFormIdentityRecords(
-            e,
-            d
-              .filter(function (e) {
-                var t = e.error;
-                return t == null;
-              })
-              .map(function (e) {
-                var t = e.wid;
-                return t;
-              }),
-          )),
-        d
-      );
+          ).deleteGroupMembershipFormIdentityRecords(e, m),
+          o(
+            "WAWebGroupMembershipFormCleanupEntryPoints",
+          ).deleteGroupMembershipFormRequesterAnswers(e, m),
+        ]);
+      }
+      return d;
     }
     function c(e, t) {
       return (function (e) {

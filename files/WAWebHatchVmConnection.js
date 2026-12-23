@@ -824,7 +824,7 @@ __d(
           credentials: t,
         });
       } finally {
-        s();
+        s(u);
       }
       e: {
         var c = u;

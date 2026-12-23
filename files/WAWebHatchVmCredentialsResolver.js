@@ -417,7 +417,8 @@ __d(
               a = t.isForced,
               i = t.token,
               l = this.$8,
-              s = (e = this.$19.get(r.vmId)) != null ? e : this.$39(i, r.vmId),
+              s =
+                (e = this.$19.get(r.vmId)) != null ? e : this.$39(i, r.vmId, o),
               u = s.wake,
               c = s.wakeTimeline;
             return (
@@ -439,23 +440,25 @@ __d(
               }
             );
           }),
-          (n.$39 = function (t, n) {
+          (n.$39 = function (t, n, r) {
             var e = this,
-              r = {
+              a = {
                 startedAtMs: o(
                   "WAWebHatchVmConnectTimeline",
                 ).hatchVmTimelineNow(),
                 settled: null,
               },
-              a = this.$7.wake(t, n).catch(function () {
-                return S;
-              }),
-              i = { wake: a, wakeTimeline: { source: "shared", timing: r } };
+              i = this.$7
+                .wake(t, n, { trackRun: r === this.$11 })
+                .catch(function () {
+                  return S;
+                }),
+              l = { wake: i, wakeTimeline: { source: "shared", timing: a } };
             return (
-              this.$19.set(n, i),
-              a.then(function (t) {
-                (o("WAWebHatchVmConnectTimeline").settleHatchVmWakeTiming(r, t),
-                  e.$19.get(n) === i && e.$19.delete(n),
+              this.$19.set(n, l),
+              i.then(function (t) {
+                (o("WAWebHatchVmConnectTimeline").settleHatchVmWakeTiming(a, t),
+                  e.$19.get(n) === l && e.$19.delete(n),
                   (t.kind === "failure" || t.kind === "not_found") &&
                     o("WALogger")
                       .WARN(
@@ -466,7 +469,7 @@ __d(
                       )
                       .sendLogs("hatch-vm-credentials-wake-failed"));
               }),
-              { wake: a, wakeTimeline: { source: "sent", timing: r } }
+              { wake: i, wakeTimeline: { source: "sent", timing: a } }
             );
           }),
           (n.$34 = function (t, n) {

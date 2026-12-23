@@ -29,16 +29,21 @@ __d(
     function m(e, t, n, r) {
       return p(e, t, n, null, r);
     }
-    async function p(e, t, n, r, o) {
-      if (!(await _(t, r, n, o))) return null;
-      var a = await f(e, r, o);
-      return a == null
+    async function p(e, t, n, r, a) {
+      if (!(await _(t, r, n, a))) return null;
+      var i = await f(e, r, a);
+      return i == null
         ? null
-        : a.kind === "needs_confirmation"
-          ? p(e, t, n, a.token, o)
-          : a.kind === "published"
-            ? a.url
-            : !1;
+        : i.kind === "needs_confirmation"
+          ? p(e, t, n, i.token, a)
+          : i.kind === "refused"
+            ? (await o(
+                "WAWebHatchConfirmPublishDialog.react",
+              ).showHatchSpacePublishRefused(t, i.message, a),
+              null)
+            : i.kind === "published"
+              ? i.url
+              : !1;
     }
     async function _(e, t, n, r) {
       if (r.aborted) return !1;

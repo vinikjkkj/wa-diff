@@ -296,7 +296,7 @@ __d(
                   }),
                 ),
               T.then(function (e) {
-                e.status === 200 && S();
+                return (e.status === 200 && S(), e);
               }).finally(function () {
                 t.promises.mute = null;
               })

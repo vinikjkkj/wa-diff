@@ -37,6 +37,7 @@ __d(
     "WAWebStatusSessionGatingUtils",
     "WAWebUnavailableFanoutPlaceholderType",
     "WAWebWorkAccountContactAction",
+    "WAWebWorkBotIncomingMessage",
     "cr:22371",
     "cr:4122",
     "getErrorSafe",
@@ -69,11 +70,21 @@ __d(
           S,
         );
       var L = R.success;
-      (b && (L.msgMeta.isGroupStatus = !0),
+      if (
+        (b && (L.msgMeta.isGroupStatus = !0),
         S && (L.msgMeta.isStatusStanza = !0),
-        o(
-          "WAWebMaybePostOfflineCountTooHighMetric",
-        ).maybePostOfflineCountTooHigh(L),
+        o("WAWebWorkBotIncomingMessage").shouldDropWorkBotMessage(
+          L.msgInfo.author,
+        ))
+      )
+        return f(
+          t,
+          o("WAWebCreateNackFromStanza").NackReason.UnsupportedMessage,
+          S,
+        );
+      (o(
+        "WAWebMaybePostOfflineCountTooHighMetric",
+      ).maybePostOfflineCountTooHigh(L),
         L.dehydratedPaymentNode === "pay"
           ? o("WAWebPaymentsODS").logDehydratedPayNodeFutureproofed()
           : L.dehydratedPaymentNode === "transaction" &&

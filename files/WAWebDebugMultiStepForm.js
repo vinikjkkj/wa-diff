@@ -103,7 +103,6 @@ __d(
       });
     }
     async function m() {
-      r("vulture")("hX_l5uOjzVlxyjOFtfHgCPZi5KY=");
       var e = d(
         ["party_type", "guest_count", "priorities"],
         [

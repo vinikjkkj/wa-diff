@@ -36,30 +36,29 @@ __d(
         l = t.to;
       return l.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)
         ? { kind: "applicable", result: b(n, i, r) }
-        : l.isFbidBot()
-          ? (a == null ? void 0 : a.hasAdditionalRetryTargets) !== !0
-            ? { kind: "not_applicable" }
-            : o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled()
-              ? {
-                  kind: "fallback",
-                  result: v({
-                    agentWid: l,
-                    hasAdditionalRetryTargets: !0,
-                    msgRecord: n,
-                    recipient: r,
-                    retryCount: i,
-                  }),
-                }
-              : (o("WALogger")
-                  .LOG(
-                    e ||
-                      (e = babelHelpers.taggedTemplateLiteralLoose([
-                        "[coexv2] invoked-agent retry: send flag off; using ordinary retry",
-                      ])),
-                  )
-                  .sendLogs("coexv2-invoked-agent-retry-flag-off"),
-                { kind: "fallback", result: Promise.resolve(null) })
-          : { kind: "not_applicable" };
+        : !l.isFbidBot() ||
+            (a == null ? void 0 : a.hasAdditionalRetryTargets) !== !0
+          ? null
+          : o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled()
+            ? {
+                kind: "fallback",
+                result: S({
+                  agentWid: l,
+                  hasAdditionalRetryTargets: !0,
+                  msgRecord: n,
+                  recipient: r,
+                  retryCount: i,
+                }),
+              }
+            : (o("WALogger")
+                .LOG(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "[coexv2] invoked-agent retry: send flag off; using ordinary retry",
+                    ])),
+                )
+                .sendLogs("coexv2-invoked-agent-retry-flag-off"),
+              { kind: "fallback", result: Promise.resolve(null) });
     }
     async function b(e, t, n) {
       if (n == null)
@@ -74,8 +73,8 @@ __d(
             .sendLogs("coexv2-retry-missing-recipient"),
           null
         );
-      var a = e.data,
-        i = a.id.id;
+      var r = e.data,
+        a = r.id.id;
       if (!o("WAWebCoexV2GatingUtils").isCoexV2SendEnabled())
         return (
           o("WALogger")
@@ -85,15 +84,15 @@ __d(
                   "[coexv2] retry: send flag off; dropping bot retry for ",
                   "",
                 ])),
-              i,
+              a,
             )
             .sendLogs("coexv2-retry-flag-off"),
           null
         );
-      var l = await o(
+      var i = await o(
         "WAWebApiCoexV2RelayReceiptStore",
-      ).getUndeliveredCoexV2Lids(i);
-      if (l.length === 0)
+      ).getUndeliveredCoexV2Lids(a);
+      if (i.length === 0)
         return (
           o("WALogger").LOG(
             c ||
@@ -101,86 +100,97 @@ __d(
                 "[coexv2] retry: no undelivered LIDs for ",
                 "",
               ])),
-            i,
+            a,
           ),
           null
         );
-      var m = await R(e, l),
-        p = m.selfHosted,
-        _ = m.survivors;
-      if (_.length === 0)
-        return (
-          o("WALogger").LOG(
+      var l = await L(e, i),
+        m = l.selfHosted,
+        p = l.survivors;
+      return p.length === 0
+        ? (o("WALogger").LOG(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
                 "[coexv2] retry: no surviving targets for ",
                 "",
               ])),
-            i,
+            a,
           ),
-          null
-        );
-      var f = o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
-          o("WAWebOutgoingMessage").OutgoingMessageOriginType.Retry,
-          e,
+          null)
+        : v(
+            e,
+            t,
+            n,
+            o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
+              o("WAWebOutgoingMessage").OutgoingMessageOriginType.Retry,
+              e,
+            ),
+            p,
+            m,
+            {
+              destination: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+              receiverDevice: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+            },
+          );
+    }
+    async function v(e, t, n, a, i, l, s, u) {
+      u === void 0 && (u = !0);
+      var c = e.data,
+        d = c.id.id,
+        m = await o("WAWebCoexV2RelayEditProto").genBotRelayProtobuf(
+          a,
+          o("WAWebMsgGetters").getMessageSecret(c),
         ),
-        g = await o("WAWebCoexV2RelayEditProto").genBotRelayProtobuf(
-          f,
-          o("WAWebMsgGetters").getMessageSecret(a),
-        ),
-        h = o("WAWebSendMsgBotStanza").getIsBizBotFeedback(a, a.id.remote),
-        y = await o(
+        p = o("WAWebSendMsgBotStanza").getIsBizBotFeedback(c, c.id.remote),
+        _ = await o(
           "WAWebCoexV2SendContribution",
         ).genSimpleSignalBotNodeForTargets(
-          a,
-          g,
-          o("WAWebMsgGetters").getWamEditType(a),
-          _,
+          c,
+          m,
+          o("WAWebMsgGetters").getWamEditType(c),
+          i,
           t,
-          p,
+          l,
           {
             clientThreadId: null,
-            localAutomatedType: h
+            localAutomatedType: p
               ? null
-              : o("WAWebBotTypes").getBotLocalAutomatedType(a.bizBotType),
+              : o("WAWebBotTypes").getBotLocalAutomatedType(c.bizBotType),
             modeSelected: null,
             modeSelection: null,
-            type: o("WAWebSendMsgBotStanza").getBotStanzaType(a),
+            type: o("WAWebSendMsgBotStanza").getBotStanzaType(c),
           },
-          {
-            destination: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
-            receiverDevice: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
-          },
+          s,
         );
-      if (y == null)
+      if (_ == null)
         throw r("err")(
           "[coexv2] retry: failed to build relay bot node for " +
-            _.length +
+            i.length +
             " undelivered target(s)",
         );
-      var C = o("WAWebSendMsgMetaNode").genMetaNode({
-        chatId: a.id.remote,
+      var f = o("WAWebSendMsgMetaNode").genMetaNode({
+        chatId: c.id.remote,
         groupData: null,
         includeAttributes: {
-          appendHostedSenderIntent: !0,
+          appendHostedSenderIntent: u,
           omitEngagementOrigin: !0,
         },
-        msgProtobuf: f,
+        msgProtobuf: a,
         msgRecord: e,
       });
       return o("WAWap").wap(
         "message",
         {
-          id: o("WAWap").CUSTOM_STRING(i),
+          id: o("WAWap").CUSTOM_STRING(d),
           to: o("WAWebCommsWapMd").CHAT_JID(n),
-          type: o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(f),
-          edit: o("WAWebSendMsgCommonApi").editAttribute(f, a.subtype),
+          type: o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(a),
+          edit: o("WAWebSendMsgCommonApi").editAttribute(a, c.subtype),
         },
-        y.node,
-        C,
+        _.node,
+        f,
       );
     }
-    async function v(e) {
+    async function S(e) {
       var t = e.agentWid,
         n = e.hasAdditionalRetryTargets,
         a = e.msgRecord,
@@ -202,9 +212,9 @@ __d(
           ),
           null
         );
-      var d = await S(u);
+      var d = await R(u);
       try {
-        var f = await R(a, d, !0),
+        var f = await L(a, d, !0),
           g = f.selfHosted,
           h = f.survivors;
         if (h.length === 0)
@@ -253,7 +263,7 @@ __d(
             },
             l,
           ),
-          L = v.shouldHaveIdentity
+          S = v.shouldHaveIdentity
             ? o("WAWap").wap(
                 "device-identity",
                 null,
@@ -283,7 +293,7 @@ __d(
               edit: o("WAWebSendMsgCommonApi").editAttribute(C, s.subtype),
             },
             v.node,
-            L,
+            S,
             E,
           )
         );
@@ -302,7 +312,7 @@ __d(
         );
       }
     }
-    async function S(e) {
+    async function R(e) {
       var t,
         n = !0;
       try {
@@ -345,7 +355,7 @@ __d(
         );
       return t;
     }
-    async function R(e, t, n) {
+    async function L(e, t, n) {
       n === void 0 && (n = !1);
       var r = e.data.id.remote,
         a = await Promise.all([
@@ -367,7 +377,7 @@ __d(
         c = [],
         d = [];
       for (var m of t) {
-        var p = L(m, n);
+        var p = E(m, n);
         p != null &&
           (o("WAWebUserUtils").isMeAccount(p)
             ? i && c.push(p)
@@ -390,7 +400,7 @@ __d(
             : f;
       return { selfHosted: i, survivors: [].concat(c, g) };
     }
-    function L(e, t) {
+    function E(e, t) {
       var n;
       try {
         n = o("WAWebWidFactory").createUserWidOrThrow(e);
@@ -433,7 +443,8 @@ __d(
     }
     ((l.getCoexV2RetryDispatch = C),
       (l.buildCoexV2RetryStanza = b),
-      (l.buildCoexV2InvokedAgentRetryStanza = v));
+      (l.buildSimpleSignalRetryStanza = v),
+      (l.buildCoexV2InvokedAgentRetryStanza = S));
   },
   98,
 );

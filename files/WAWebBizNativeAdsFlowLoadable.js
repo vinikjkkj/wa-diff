@@ -154,7 +154,9 @@ __d(
         o("WAWebBizNativeAdsQplHelpers").endAdsManagementQplCancel();
         return;
       }
-      (n && e === "HAS_FB_ADS_NO_FB_ACCESS_TOKEN") ||
+      (n &&
+        (e === "HAS_FB_ADS_NO_FB_ACCESS_TOKEN" ||
+          (e === "HAS_FB_ADS_WAA_ACTIVE" && r("justknobx")._("9286")))) ||
         ((e === "FIRST_TIME_NOT_WAA_ELIGIBLE" ||
           e === "HAS_FB_ADS_NO_FB_ACCESS_TOKEN" ||
           e === "HAS_FB_ADS_WAA_ACTIVE") &&

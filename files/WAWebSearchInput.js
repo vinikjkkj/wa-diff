@@ -129,23 +129,17 @@ __d(
         },
       },
       _ = {
-        inputWrapper: { backgroundColor: "x1od0jb8", $$css: !0 },
         inputWrapperRefreshed: {
           backgroundColor: "x4wrhlh x1l0ey4t",
           $$css: !0,
         },
-        inputPlaceholder: { color: "xhslqc4", $$css: !0 },
-        iconSearch: { color: "xhslqc4", $$css: !0 },
         iconCloseSearch: { color: "xhslqc4", $$css: !0 },
       },
       f = {
-        inputWrapper: { backgroundColor: "x1od0jb8", $$css: !0 },
         inputWrapperRefreshed: {
           backgroundColor: "x4wrhlh x1l0ey4t",
           $$css: !0,
         },
-        inputPlaceholder: { color: "xhslqc4", $$css: !0 },
-        iconSearch: { color: "xhslqc4", $$css: !0 },
         iconCloseSearch: { color: "xhslqc4", $$css: !0 },
       };
     function g(e) {
@@ -227,17 +221,17 @@ __d(
             U(!1),
             e.onBlur != null && e.onBlur(n));
         },
-        Z;
-      switch (n) {
-        case "darker":
-          Z = f;
-          break;
-        case "default":
-        default:
-          Z = _;
-          break;
-      }
-      var ee = null,
+        Z =
+          n === "darker"
+            ? {
+                iconCloseSearch: f.iconCloseSearch,
+                inputWrapperRefreshed: f.inputWrapperRefreshed,
+              }
+            : {
+                iconCloseSearch: _.iconCloseSearch,
+                inputWrapperRefreshed: _.inputWrapperRefreshed,
+              },
+        ee = null,
         te = u.jsx(r("WDSIconIcSearch.react"), {
           testid: "search-refreshed-thin",
           height: 20,

@@ -258,7 +258,7 @@ __d(
       return (
         o("WAWebBotUtils").isHatchBot(e) &&
         t != null &&
-        o("WAWebUnifiedResponseUtils").isHatchProgressStatusOnly(t)
+        o("WAWebUnifiedResponseUtils").isProgressStatusOnly(t)
       );
     }
     function I(e, t, n, r) {

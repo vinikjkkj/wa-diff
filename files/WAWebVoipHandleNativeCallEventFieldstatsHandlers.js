@@ -277,6 +277,7 @@ __d(
           callReachability: o(
             "WAWebVoipCallReachabilityStore",
           ).getCallReachability(),
+          e2eeType: o("WAWebVoipE2eeTypeStore").getInProgressCallE2eeType(),
           incomingCallNotificationState: o(
             "WAWebVoipIncomingCallNotificationStateStore",
           ).resolveIncomingCallNotificationState(
@@ -344,6 +345,7 @@ __d(
           o("WAWebVoipCalleeOfferToRingStore").resetCalleeOfferToRing(),
           o("WAWebVoipOfferAckLatencyStore").resetOfferAckLatency(),
           o("WAWebVoipTabStateAtOfferStore").resetTabStateAtOffer(),
+          o("WAWebVoipE2eeTypeStore").resetInProgressCall(),
           o("WAWebVoipLobbyVisibilityStore").resetLobbyVisibility(),
           o(
             "WAWebVoipCallStartUnifiedSessionStore",
@@ -970,7 +972,7 @@ __d(
             fe(c, e.callEnterPipModeCount),
             ce(c, e.calleeOfferToRingT),
             de(c, e.offerAckLatencyMs),
-            o("WAWebVoipE2eeTypeStore").stampCallE2eeType(c, M),
+            o("WAWebVoipE2eeTypeStore").stampE2eeType(c, e.e2eeType),
             o("WAWebVoipTabStateAtOfferStore").maybeStampTabStateAtOffer(
               c,
               e.tabStateAtOffer,

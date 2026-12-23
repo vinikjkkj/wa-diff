@@ -6,6 +6,7 @@ __d(
     "WAWebBizAdCreationConsts",
     "WAWebBizAdManagementOtherAccountAdsCheck",
     "WAWebBizAdManagementRootQuery$Parameters",
+    "WAWebBizAdManagementWAStatusPlacementCheck",
     "WAWebBizNativeAdsQplHelpers",
     "WAWebBizNativeAdsStoredFBIdentityStore",
     "WAWebBizUseLinkedPageForAdsUserPrefs",
@@ -230,6 +231,9 @@ __d(
                 isFacebookIdentity: t === "FB",
                 waAdsIdentityPageHasCreatedAd: E.waAdsIdentityPageHasCreatedAd,
               }),
+              check_wa_status_placement: o(
+                "WAWebBizAdManagementWAStatusPlacementCheck",
+              ).shouldCheckWAStatusPlacement(),
               draft_page_id: A.draftPageId,
               first: o("WAWebBizAdCreationConsts")
                 .AD_MANAGEMENT_INITIAL_LOAD_COUNT,

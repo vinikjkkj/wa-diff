@@ -34,6 +34,7 @@ __d(
     "WAWebWamEnumRetryRejectReason",
     "WAWebWamMsgUtils",
     "WAWebWidFactory",
+    "WAWebWorkCopyRetry",
     "cr:17732",
     "cr:510",
     "gkx",
@@ -120,17 +121,19 @@ __d(
       return e.isGroup() ? R(e, t) : null;
     }
     async function E(t) {
-      var n = t.chat,
-        r = t.identity,
-        a = t.isAlternateRequester,
-        i = t.isPq,
-        l = t.loadedSentMessage,
-        c = t.originalMsgId,
-        d = t.requester,
-        m = t.retryCount,
-        p = t.sessionScope,
-        _ = l != null ? l : await R(n, c);
-      if (_ == null)
+      var n,
+        r = t.accountLid,
+        a = t.chat,
+        i = t.identity,
+        l = t.isAlternateRequester,
+        c = t.isPq,
+        d = t.loadedSentMessage,
+        m = t.originalMsgId,
+        p = t.requester,
+        _ = t.retryCount,
+        f = t.sessionScope,
+        g = d != null ? d : await R(a, m);
+      if (g == null)
         return (
           o("WALogger").WARN(
             e ||
@@ -138,22 +141,22 @@ __d(
                 "getMsgIfAuthorized: can not find msg ",
                 ".",
               ])),
-            c,
+            m,
           ),
           null
         );
-      var f = _.messageRowId,
-        g = _.msgKey,
-        h = _.msgRecord,
-        y =
-          h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
-            ? r == null
+      var h = g.messageRowId,
+        y = g.msgKey,
+        C = g.msgRecord,
+        b =
+          C.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
+            ? i == null
               ? void 0
-              : r.sentAddonRowId
-            : r == null
+              : i.sentAddonRowId
+            : i == null
               ? void 0
-              : r.rowId;
-      if (f == null)
+              : i.rowId;
+      if (h == null)
         return (
           o("WALogger").WARN(
             s ||
@@ -161,86 +164,92 @@ __d(
                 "getMsgIfAuthorized: msg missing rowId ",
                 ".",
               ])),
-            g.toString(),
+            y.toString(),
           ),
           null
         );
-      var C = await o(
+      var v = await ((n = o(
           "WAWebCoexV2RetryAuthorization",
-        ).getCoexV2RelayRetryEligibility(d, c),
-        b =
-          C != null
+        ).getCoexV2RelayRetryEligibility(p, m)) != null
+          ? n
+          : o("WAWebWorkCopyRetry").getWorkCopyRetryEligibility(
+              p,
+              C.data.id,
+              r,
+            )),
+        S =
+          v != null
             ? {
                 hasAdditionalRetryTargets: !1,
                 primaryWithoutDelivery: !1,
-                retryEligibility: C,
+                retryEligibility: v,
               }
             : await o(
                 "WAWebApiMessageInfoStore",
               ).getRetryEligibilityWithMetadata({
-                identityRowId: y,
-                messageRowId: f,
-                msgKey: g,
-                receiver: d,
+                identityRowId: b,
+                messageRowId: h,
+                msgKey: y,
+                receiver: p,
               }),
-        v = b.hasAdditionalRetryTargets,
-        S = b.primaryWithoutDelivery,
-        L = b.retryEligibility,
-        E =
-          L ===
+        L = S.hasAdditionalRetryTargets,
+        E = S.primaryWithoutDelivery,
+        I = S.retryEligibility,
+        T =
+          I ===
           o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_RECORD_MISSING,
-        I = E
+        D = T
           ? o("WAWebApiContact").getAlternateDeviceWid(
-              o("WAWebWidFactory").createDeviceWidFromWidOrThrow(d),
+              o("WAWebWidFactory").createDeviceWidFromWidOrThrow(p),
             )
           : null;
-      if (I) {
-        var T = await o(
+      if (D) {
+        var x = await o(
           "WAWebApiMessageInfoStore",
         ).getRetryEligibilityWithMetadata({
-          identityRowId: y,
-          messageRowId: f,
-          msgKey: g,
-          receiver: I,
+          identityRowId: b,
+          messageRowId: h,
+          msgKey: y,
+          receiver: D,
         });
-        ((v = T.hasAdditionalRetryTargets),
-          (S = T.primaryWithoutDelivery),
-          (L = T.retryEligibility));
+        ((L = x.hasAdditionalRetryTargets),
+          (E = x.primaryWithoutDelivery),
+          (I = x.retryEligibility));
       }
-      (h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
-        (await h.data.waitForPrep()),
-        (L = k(L, h)));
-      var D;
-      if (L === o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE) {
-        var x,
-          $ = await o("WAWebSendIdentityCutoff").decideRetryIdentity(
-            n,
-            d,
-            r == null ? void 0 : r.identityKey,
+      (C.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
+        (await C.data.waitForPrep()),
+        (I = k(I, C)));
+      var $;
+      if (I === o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE) {
+        var P,
+          N = await o("WAWebSendIdentityCutoff").decideRetryIdentity(
+            a,
+            p,
+            i == null ? void 0 : i.identityKey,
             {
               kind:
-                h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
+                C.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
                   ? "addon"
                   : "message",
               rowId:
-                (x =
-                  h.type ===
+                (P =
+                  C.type ===
                   o("WAWebSendMsgTypes").SendMessageRecordType.Message
-                    ? o("WAWebQueuedSendGate").getClickRowId(String(h.data.id))
+                    ? o("WAWebQueuedSendGate").getClickRowId(String(C.data.id))
                     : null) != null
-                  ? x
-                  : f,
+                  ? P
+                  : h,
             },
           );
-        ($.refused &&
-          (a !== !0 &&
+        (N.refused &&
+          (l !== !0 &&
             o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
               "web.e2e.identity_cutoff.retry_refused",
             ),
-          (L = o("WAWebApiMessageInfoStore").RetryEligibilityResult
+          (I = o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_CHANGED_IDENTITY)),
-          (D = $.identityPin));
+          ($ = N.identityPin));
       }
       o("WALogger")
         .LOG(
@@ -251,74 +260,74 @@ __d(
               " retry eligibility ",
               "",
             ])),
-          c,
-          String(d),
-          L,
+          m,
+          String(p),
+          I,
         )
         .tags("messaging");
-      var P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
-        N = !1;
+      var M = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
+        w = !1;
       switch (
-        (h.data.type === o("WAWebMsgType").MSG_TYPE.REVOKED &&
-          ((N = !0),
-          (h.data.type = "protocol"),
-          (h.data.subtype =
-            h.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
-        L)
+        (C.data.type === o("WAWebMsgType").MSG_TYPE.REVOKED &&
+          ((w = !0),
+          (C.data.type = "protocol"),
+          (C.data.subtype =
+            C.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
+        I)
       ) {
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE:
           return babelHelpers.extends(
             {
-              msgRecord: h,
-              retryContext: { hasAdditionalRetryTargets: v },
-              primaryWithoutDelivery: S,
-              isIdentityChangedSinceSend: C == null && (y == null || f < y),
+              msgRecord: C,
+              retryContext: { hasAdditionalRetryTargets: L },
+              primaryWithoutDelivery: E,
+              isIdentityChangedSinceSend: v == null && (b == null || h < b),
             },
-            D != null ? { identityPin: D } : null,
+            $ != null ? { identityPin: $ } : null,
           );
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_ALREADY_DELIVERED:
-          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          M = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DOUBLE_CHECKMARK;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_CHANGED_IDENTITY:
-          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          M = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .IDENTITY_CHANGE;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_NOT_SENDING_DEVICE:
-          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          M = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DEVICE_NOT_RECIPIENT;
           break;
         default:
-          P = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
+          M = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
           break;
       }
-      var M = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
-          isPq: i === !0,
+      var A = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
+          isPq: c === !0,
           pqFallbackReason:
-            i === !1
+            c === !1
               ? o("WAWebWamEnumPqFallbackReason").PQ_FALLBACK_REASON
                   .PQ_NO_SESSION_REGULAR_FALLBACK
               : void 0,
-          senderDeviceType: d.isCompanion()
+          senderDeviceType: p.isCompanion()
             ? o("WAWebWamEnumDeviceType").DEVICE_TYPE.COMPANION
             : o("WAWebWamEnumDeviceType").DEVICE_TYPE.PRIMARY,
-          messageType: o("WAWebWamMsgUtils").getWamMessageType(h.data),
-          msgRetryCount: m,
-          retryRevoke: N,
-          retryRejectReason: P,
-          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(p),
+          messageType: o("WAWebWamMsgUtils").getWamMessageType(C.data),
+          msgRetryCount: _,
+          retryRevoke: w,
+          retryRejectReason: M,
+          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(f),
         }),
-        w = o("WAWebWamMsgUtils").getWamE2eSenderType(d);
+        F = o("WAWebWamMsgUtils").getWamE2eSenderType(p);
       return (
-        w != null && (M.e2eSenderType = w),
-        d.isHosted() &&
-          (M.encryptionType = o(
+        F != null && (A.e2eSenderType = F),
+        p.isHosted() &&
+          (A.encryptionType = o(
             "WAWebWamEnumEncryptionTypeCode",
           ).ENCRYPTION_TYPE_CODE.COEX),
-        M.commit(),
+        A.commit(),
         null
       );
     }

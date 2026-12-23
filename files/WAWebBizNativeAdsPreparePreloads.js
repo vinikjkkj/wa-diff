@@ -7,6 +7,7 @@ __d(
     "WAWebBizAdCreationRoot.entrypoint",
     "WAWebBizAdManagementOtherAccountAdsCheck",
     "WAWebBizAdManagementRootQuery$Parameters",
+    "WAWebBizAdManagementWAStatusPlacementCheck",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -50,6 +51,9 @@ __d(
             waAdsIdentityPageHasCreatedAd:
               e.linkedPagesInfo.waAdsIdentityPageHasCreatedAd,
           }),
+          check_wa_status_placement: o(
+            "WAWebBizAdManagementWAStatusPlacementCheck",
+          ).shouldCheckWAStatusPlacement(),
           draft_page_id: e.adManagementQueryVariables.draftPageId,
           first: o("WAWebBizAdCreationConsts").AD_MANAGEMENT_INITIAL_LOAD_COUNT,
           options: {},

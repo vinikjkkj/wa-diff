@@ -39,8 +39,9 @@ __d(
           });
     }
     async function c(e) {
-      return (await d(e)) &&
-        o("WAWebHatchBackendGating").isGroupMuseMemberAccessEnabledOnBackend()
+      return o(
+        "WAWebHatchBackendGating",
+      ).isGroupMuseMemberAccessEnabledOnBackend() && (await d(e))
         ? s
         : [];
     }

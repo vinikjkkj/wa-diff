@@ -17,6 +17,7 @@ __d(
     "WAWebUsernameTypes",
     "WAWebWidFactory",
     "getErrorSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -195,10 +196,10 @@ __d(
     }
     async function S(e, t) {
       var n = await L(e),
-        r = n.groupWid,
-        a = n.isLidAddressingMode,
-        i = t.lid;
-      if (i == null)
+        a = n.groupWid,
+        i = n.isLidAddressingMode,
+        l = t.lid;
+      if (l == null)
         throw (
           o("WALogger")
             .ERROR(
@@ -210,9 +211,12 @@ __d(
             .sendLogs("org-admin-remove-participant-missing-lid"),
           new (o("WAWebMiscErrors").ActionError)()
         );
-      var l = o("WAWebWidFactory").createUserLidOrThrow(i, "lid"),
-        d = a ? l : o("WAWebApiContact").getPnIfLidIsLatestMapping(l);
-      if (d == null)
+      var d = o("WAWebWidFactory").createUserLidOrThrow(l, "lid"),
+        m =
+          r("justknobx")._("1426") || i
+            ? d
+            : o("WAWebApiContact").getPnIfLidIsLatestMapping(d);
+      if (m == null)
         throw (
           o("WALogger")
             .ERROR(
@@ -224,18 +228,18 @@ __d(
             .sendLogs("org-admin-remove-participant-missing-pn"),
           new (o("WAWebMiscErrors").ActionError)()
         );
-      var m = await (
+      var p = await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupParticipantsService").GroupParticipantsService,
               ).removeGroupParticipants
             : o("WAWebGroupModifyParticipantsJob").removeGroupParticipants
-        )(r, [d], a),
-        p = m.participants.find(function (e) {
+        )(a, [m], i),
+        _ = p.participants.find(function (e) {
           return e.code !== "200";
         });
-      if (m.status !== g || p != null) {
-        var _;
+      if (p.status !== g || _ != null) {
+        var f;
         throw (
           o("WALogger")
             .ERROR(
@@ -245,8 +249,8 @@ __d(
                   " and code ",
                   "",
                 ])),
-              m.status,
-              (_ = p == null ? void 0 : p.code) != null ? _ : "missing",
+              p.status,
+              (f = _ == null ? void 0 : _.code) != null ? f : "missing",
             )
             .sendLogs("org-admin-remove-participant-failed"),
           new (o("WAWebMiscErrors").ActionError)()

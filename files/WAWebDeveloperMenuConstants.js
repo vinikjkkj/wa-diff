@@ -6,6 +6,7 @@ __d(
       "Menu",
       "ABProps",
       "GroupABProps",
+      "GroupMetaConfig",
       "DebugCommands",
       "HatchComputer",
       "HatchBrowserViewer",

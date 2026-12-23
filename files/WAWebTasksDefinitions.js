@@ -118,84 +118,87 @@ __d(
       G,
       z,
       j,
-      K = (j = r("requireDeferred"))(
+      K,
+      Q = (K = r("requireDeferred"))(
         "WAWebBizBroadcastAudienceRefreshJob",
       ).__setRef("WAWebTasksDefinitions"),
-      Q = j("WAWebCanonicalCredentialRecoveryJob").__setRef(
+      X = K("WAWebCanonicalCredentialRecoveryJob").__setRef(
         "WAWebTasksDefinitions",
       ),
-      X = j("WAWebConsumerFetchQuickPromotions").__setRef(
+      Y = K("WAWebConsumerFetchQuickPromotions").__setRef(
         "WAWebTasksDefinitions",
       ),
-      Y = j("WAWebFetchQuickPromotions").__setRef("WAWebTasksDefinitions"),
-      J = j("WAWebGroupMembershipFormMemberAnswersSweep").__setRef(
+      J = K("WAWebFetchQuickPromotions").__setRef("WAWebTasksDefinitions"),
+      Z = K("WAWebGroupMembershipFormMemberAnswersSweep").__setRef(
         "WAWebTasksDefinitions",
       ),
-      Z = j("WAWebPQSessionUpgradeJob").__setRef("WAWebTasksDefinitions"),
-      ee = j("WAWebUploadPQPrekeysJob").__setRef("WAWebTasksDefinitions"),
-      te = r("JSResourceForInteraction")(
+      ee = K("WAWebPQSessionUpgradeJob").__setRef("WAWebTasksDefinitions"),
+      te = K("WAWebUploadPQPrekeysJob").__setRef("WAWebTasksDefinitions"),
+      ne = K("WAWebWorkCopyReceiptStore").__setRef("WAWebTasksDefinitions"),
+      re = r("JSResourceForInteraction")(
         "WAWebNewsletterAdminProfileStore",
       ).__setRef("WAWebTasksDefinitions"),
-      ne = o("WATimeUtils").MINUTE_SECONDS * 15,
-      re = o("WATimeUtils").HOUR_SECONDS * 4,
-      oe = [
-        (z = o("WAWebTasksTaskType")).TaskType.AEA_CONSUMER_BACKFILL,
-        z.TaskType.CANONICAL_ENT_TOKEN_REFRESH,
-        z.TaskType.CLEAN_TC_TOKENS,
-        z.TaskType.LOG_DAILY_STATS,
-        z.TaskType.ROTATE_KEY,
-        z.TaskType.SYNC_AB_PROPS,
-        z.TaskType.SYNC_CONTACTS,
-        z.TaskType.REPORT_SYNCD_ACTION_STAT,
-        z.TaskType.LT_HASH_CHECK,
-        z.TaskType.REQUEST_ALL_SYNCD_MISSING_KEYS,
-        z.TaskType.REPORT_SYNCD_KEY_STATS,
-        z.TaskType.SYNCD_SYNC_ALL_COLLECTIONS,
-        z.TaskType.CLEAN_ORPHAN_ADD_ONS,
-        z.TaskType.CLEAN_POLL_PENDING_UPDATES,
-        z.TaskType.CLEAN_EXPIRED_UTM,
-        z.TaskType.SEND_NON_MESSAGE_DATA_REQUEST,
-        z.TaskType.LOG_HISTORY_SYNC_STATUS_AFTER_PAIRING,
-        z.TaskType.DELETE_NEWSLETTER_PREVIEW_CHATS,
-        z.TaskType.REPORT_DB_VERSIONS,
-        z.TaskType.UPDATE_EXPIRED_TEXT_STATUS,
-        z.TaskType.RESTART_RECENT_SYNC,
-        z.TaskType.CLEANUP_REPORTING_TABLE,
-        z.TaskType.CLEANUP_GROUP_HISTORY_REPORTING_TOKEN_TABLE,
-        z.TaskType.SWEEP_GROUP_MEMBERSHIP_FORM_MEMBER_ANSWERS,
-        z.TaskType.CLEANUP_SCHEDULED_MSG_REVEAL_KEYS,
-        z.TaskType.CLEANUP_COEXV2_MESSAGING_STORES,
-        z.TaskType.CLEANUP_GROUP_ROOT_KEYS,
-        z.TaskType.GROUP_ROOT_KEY_RECOVERY,
-        z.TaskType.WAFFLE_SCHEDULED_TASKS,
-        z.TaskType.CLEAR_GALAXY_FLOWS_CACHE,
-        z.TaskType.CLEAR_FALCO_BUFFER,
-        z.TaskType.SEND_WAM_FINGERPRINT,
-        z.TaskType.INACTIVE_GROUP_LID_MIGRATION,
-        z.TaskType.QUERY_MISSING_PARENT_GROUPS,
-        z.TaskType.CLEAN_META_AI_BOT_SESSION,
-        z.TaskType.PURGE_QPL_STORAGE,
-        z.TaskType.CLEAN_WEBTP_SHARED_SESSIONS,
-        z.TaskType.CLEAN_EXPIRED_QUARANTINE_DATA,
-        z.TaskType.CLEAN_EXPIRED_MUSIC_LYRICS,
-        z.TaskType.CLEAN_EXPIRED_NEWSLETTER_ADMIN_PROFILES,
-        z.TaskType.OPUS_MIGRATION,
-        z.TaskType.PQ_SESSION_UPGRADE,
-        z.TaskType.FETCH_QUICK_PROMOTIONS,
-        z.TaskType.SYNC_ORGS,
-      ],
-      ae = [
-        z.TaskType.CLEANUP_3PD_SIGNALS_TABLE,
-        z.TaskType.CLEANUP_STALE_CAMPAIGNS,
-        z.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
-        z.TaskType.REFRESH_FOR_YOU_SUGGESTION,
-      ],
+      oe = o("WATimeUtils").MINUTE_SECONDS * 15,
+      ae = o("WATimeUtils").HOUR_SECONDS * 4,
       ie = [
-        z.TaskType.LOG_DB_ROW_COUNTS,
-        z.TaskType.MONITOR_DB_STORAGE,
-        z.TaskType.TEE_TEST_REQUEST,
+        (j = o("WAWebTasksTaskType")).TaskType.AEA_CONSUMER_BACKFILL,
+        j.TaskType.CANONICAL_ENT_TOKEN_REFRESH,
+        j.TaskType.CLEAN_TC_TOKENS,
+        j.TaskType.LOG_DAILY_STATS,
+        j.TaskType.ROTATE_KEY,
+        j.TaskType.SYNC_AB_PROPS,
+        j.TaskType.SYNC_CONTACTS,
+        j.TaskType.REPORT_SYNCD_ACTION_STAT,
+        j.TaskType.LT_HASH_CHECK,
+        j.TaskType.REQUEST_ALL_SYNCD_MISSING_KEYS,
+        j.TaskType.REPORT_SYNCD_KEY_STATS,
+        j.TaskType.SYNCD_SYNC_ALL_COLLECTIONS,
+        j.TaskType.CLEAN_ORPHAN_ADD_ONS,
+        j.TaskType.CLEAN_POLL_PENDING_UPDATES,
+        j.TaskType.CLEAN_EXPIRED_UTM,
+        j.TaskType.SEND_NON_MESSAGE_DATA_REQUEST,
+        j.TaskType.LOG_HISTORY_SYNC_STATUS_AFTER_PAIRING,
+        j.TaskType.DELETE_NEWSLETTER_PREVIEW_CHATS,
+        j.TaskType.REPORT_DB_VERSIONS,
+        j.TaskType.UPDATE_EXPIRED_TEXT_STATUS,
+        j.TaskType.RESTART_RECENT_SYNC,
+        j.TaskType.CLEANUP_REPORTING_TABLE,
+        j.TaskType.CLEANUP_GROUP_HISTORY_REPORTING_TOKEN_TABLE,
+        j.TaskType.SWEEP_GROUP_MEMBERSHIP_FORM_MEMBER_ANSWERS,
+        j.TaskType.CLEANUP_SCHEDULED_MSG_REVEAL_KEYS,
+        j.TaskType.CLEANUP_COEXV2_MESSAGING_STORES,
+        j.TaskType.CLEANUP_WORK_COPY_RECEIPTS,
+        j.TaskType.CLEANUP_GROUP_ROOT_KEYS,
+        j.TaskType.GROUP_ROOT_KEY_RECOVERY,
+        j.TaskType.WAFFLE_SCHEDULED_TASKS,
+        j.TaskType.CLEAR_GALAXY_FLOWS_CACHE,
+        j.TaskType.CLEAR_FALCO_BUFFER,
+        j.TaskType.SEND_WAM_FINGERPRINT,
+        j.TaskType.INACTIVE_GROUP_LID_MIGRATION,
+        j.TaskType.QUERY_MISSING_PARENT_GROUPS,
+        j.TaskType.CLEAN_META_AI_BOT_SESSION,
+        j.TaskType.PURGE_QPL_STORAGE,
+        j.TaskType.CLEAN_WEBTP_SHARED_SESSIONS,
+        j.TaskType.CLEAN_EXPIRED_QUARANTINE_DATA,
+        j.TaskType.CLEAN_EXPIRED_MUSIC_LYRICS,
+        j.TaskType.CLEAN_EXPIRED_NEWSLETTER_ADMIN_PROFILES,
+        j.TaskType.OPUS_MIGRATION,
+        j.TaskType.PQ_SESSION_UPGRADE,
+        j.TaskType.FETCH_QUICK_PROMOTIONS,
+        j.TaskType.SYNC_ORGS,
+      ],
+      le = [
+        j.TaskType.CLEANUP_3PD_SIGNALS_TABLE,
+        j.TaskType.CLEANUP_STALE_CAMPAIGNS,
+        j.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
+        j.TaskType.REFRESH_FOR_YOU_SUGGESTION,
+      ],
+      se = [
+        j.TaskType.LOG_DB_ROW_COUNTS,
+        j.TaskType.MONITOR_DB_STORAGE,
+        j.TaskType.TEE_TEST_REQUEST,
       ];
-    function le(t) {
+    function ue(t) {
       return t === o("WAWebTasksTaskType").TaskType.AEA_CONSUMER_BACKFILL
         ? n("cr:878") == null
           ? void 0
@@ -357,7 +360,7 @@ __d(
                               o("WATimeUtils").HOUR_SECONDS
                             );
                           }
-                          se();
+                          ce();
                         }
                         return 27 * o("WATimeUtils").DAY_SECONDS;
                       }
@@ -805,7 +808,7 @@ __d(
                                                               ).waitForABPropConfigsReady();
                                                               try {
                                                                 var e =
-                                                                    await J.load(),
+                                                                    await Z.load(),
                                                                   t =
                                                                     e.sweepGroupMembershipFormMemberAnswers;
                                                                 return await t();
@@ -908,20 +911,20 @@ __d(
                                                                         },
                                                                       );
                                                                   }
-                                                                  return ne;
+                                                                  return oe;
                                                                 }
                                                               : t ===
                                                                   o(
                                                                     "WAWebTasksTaskType",
                                                                   ).TaskType
-                                                                    .CLEANUP_GROUP_ROOT_KEYS
+                                                                    .CLEANUP_WORK_COPY_RECEIPTS
                                                                 ? async function () {
                                                                     try {
-                                                                      await o(
-                                                                        "WAWebGroupRootKeyEntryPoints",
-                                                                      ).pruneExpiredGroupRootKeys(
-                                                                        Date.now(),
-                                                                      );
+                                                                      var e =
+                                                                          await ne.load(),
+                                                                        t =
+                                                                          e.pruneExpiredWorkCopyReceipts;
+                                                                      await t();
                                                                     } catch (e) {
                                                                       o(
                                                                         "WALogger",
@@ -931,7 +934,7 @@ __d(
                                                                             (I =
                                                                               babelHelpers.taggedTemplateLiteralLoose(
                                                                                 [
-                                                                                  "[group-root-key] failed to prune expired group root keys",
+                                                                                  "[wawo] failed to prune expired Work copy receipts",
                                                                                 ],
                                                                               )),
                                                                         )
@@ -941,68 +944,7 @@ __d(
                                                                           )(e),
                                                                         )
                                                                         .sendLogs(
-                                                                          "group-root-key-prune-failed",
-                                                                          {
-                                                                            sampling: 0.01,
-                                                                          },
-                                                                        );
-                                                                    }
-                                                                    try {
-                                                                      await o(
-                                                                        "WAWebUpdateDbForCommunityAction",
-                                                                      ).retryFailedGroupEncryptionDataDeletions();
-                                                                    } catch (e) {
-                                                                      o(
-                                                                        "WALogger",
-                                                                      )
-                                                                        .ERROR(
-                                                                          T ||
-                                                                            (T =
-                                                                              babelHelpers.taggedTemplateLiteralLoose(
-                                                                                [
-                                                                                  "[group-root-key] failed to retry deleting group encryption data",
-                                                                                ],
-                                                                              )),
-                                                                        )
-                                                                        .catching(
-                                                                          r(
-                                                                            "getErrorSafe",
-                                                                          )(e),
-                                                                        )
-                                                                        .sendLogs(
-                                                                          "group-encryption-data-delete-retry-failed",
-                                                                          {
-                                                                            sampling: 0.01,
-                                                                          },
-                                                                        );
-                                                                    }
-                                                                    try {
-                                                                      await o(
-                                                                        "WAWebGroupMembershipFormCleanupEntryPoints",
-                                                                      ).pruneExpiredGroupMembershipFormRequests();
-                                                                    } catch (e) {
-                                                                      o(
-                                                                        "WALogger",
-                                                                      )
-                                                                        .ERROR(
-                                                                          D ||
-                                                                            (D =
-                                                                              babelHelpers.taggedTemplateLiteralLoose(
-                                                                                [
-                                                                                  "[GMF] failed to prune expired membership form requests",
-                                                                                ],
-                                                                              )),
-                                                                        )
-                                                                        .catching(
-                                                                          r(
-                                                                            "getErrorSafe",
-                                                                          )(e),
-                                                                        )
-                                                                        .sendLogs(
-                                                                          "group-membership-form-prune-failed",
-                                                                          {
-                                                                            sampling: 0.01,
-                                                                          },
+                                                                          "wawo-archive-receipt-prune-failed",
                                                                         );
                                                                     }
                                                                     return o(
@@ -1014,155 +956,246 @@ __d(
                                                                     o(
                                                                       "WAWebTasksTaskType",
                                                                     ).TaskType
-                                                                      .GROUP_ROOT_KEY_RECOVERY
+                                                                      .CLEANUP_GROUP_ROOT_KEYS
                                                                   ? async function () {
-                                                                      await o(
-                                                                        "WAWebABPropsCache",
-                                                                      ).waitForABPropConfigsReady();
-                                                                      var e = o(
-                                                                        "WAWebGroupRootKeyGatingUtils",
-                                                                      ).isGroupRootKeyEnabled()
-                                                                        ? await o(
-                                                                            "WAWebGroupRootKeyEntryPoints",
-                                                                          ).runRootKeyRecoverySweep()
-                                                                        : null;
-                                                                      return Math.min(
-                                                                        Math.floor(
-                                                                          o(
-                                                                            "WAWebGroupRootKeyGatingUtils",
-                                                                          ).getRequestThrottleMs() /
-                                                                            1e3,
-                                                                        ),
-                                                                        re,
-                                                                        e !=
-                                                                          null
-                                                                          ? Math.max(
-                                                                              o(
-                                                                                "WATimeUtils",
-                                                                              )
-                                                                                .MINUTE_SECONDS,
-                                                                              Math.ceil(
-                                                                                (e -
-                                                                                  o(
-                                                                                    "WATimeUtils",
-                                                                                  ).unixTimeMs()) /
-                                                                                  1e3,
-                                                                              ),
-                                                                            )
-                                                                          : 1 /
-                                                                              0,
-                                                                      );
+                                                                      try {
+                                                                        await o(
+                                                                          "WAWebGroupRootKeyEntryPoints",
+                                                                        ).pruneExpiredGroupRootKeys(
+                                                                          Date.now(),
+                                                                        );
+                                                                      } catch (e) {
+                                                                        o(
+                                                                          "WALogger",
+                                                                        )
+                                                                          .ERROR(
+                                                                            T ||
+                                                                              (T =
+                                                                                babelHelpers.taggedTemplateLiteralLoose(
+                                                                                  [
+                                                                                    "[group-root-key] failed to prune expired group root keys",
+                                                                                  ],
+                                                                                )),
+                                                                          )
+                                                                          .catching(
+                                                                            r(
+                                                                              "getErrorSafe",
+                                                                            )(
+                                                                              e,
+                                                                            ),
+                                                                          )
+                                                                          .sendLogs(
+                                                                            "group-root-key-prune-failed",
+                                                                            {
+                                                                              sampling: 0.01,
+                                                                            },
+                                                                          );
+                                                                      }
+                                                                      try {
+                                                                        await o(
+                                                                          "WAWebUpdateDbForCommunityAction",
+                                                                        ).retryFailedGroupEncryptionDataDeletions();
+                                                                      } catch (e) {
+                                                                        o(
+                                                                          "WALogger",
+                                                                        )
+                                                                          .ERROR(
+                                                                            D ||
+                                                                              (D =
+                                                                                babelHelpers.taggedTemplateLiteralLoose(
+                                                                                  [
+                                                                                    "[group-root-key] failed to retry deleting group encryption data",
+                                                                                  ],
+                                                                                )),
+                                                                          )
+                                                                          .catching(
+                                                                            r(
+                                                                              "getErrorSafe",
+                                                                            )(
+                                                                              e,
+                                                                            ),
+                                                                          )
+                                                                          .sendLogs(
+                                                                            "group-encryption-data-delete-retry-failed",
+                                                                            {
+                                                                              sampling: 0.01,
+                                                                            },
+                                                                          );
+                                                                      }
+                                                                      try {
+                                                                        await o(
+                                                                          "WAWebGroupMembershipFormCleanupEntryPoints",
+                                                                        ).pruneExpiredGroupMembershipFormRequests();
+                                                                      } catch (e) {
+                                                                        o(
+                                                                          "WALogger",
+                                                                        )
+                                                                          .ERROR(
+                                                                            x ||
+                                                                              (x =
+                                                                                babelHelpers.taggedTemplateLiteralLoose(
+                                                                                  [
+                                                                                    "[GMF] failed to prune expired membership form requests",
+                                                                                  ],
+                                                                                )),
+                                                                          )
+                                                                          .catching(
+                                                                            r(
+                                                                              "getErrorSafe",
+                                                                            )(
+                                                                              e,
+                                                                            ),
+                                                                          )
+                                                                          .sendLogs(
+                                                                            "group-membership-form-prune-failed",
+                                                                            {
+                                                                              sampling: 0.01,
+                                                                            },
+                                                                          );
+                                                                      }
+                                                                      return o(
+                                                                        "WATimeUtils",
+                                                                      )
+                                                                        .DAY_SECONDS;
                                                                     }
                                                                   : t ===
                                                                       o(
                                                                         "WAWebTasksTaskType",
                                                                       ).TaskType
-                                                                        .CLEANUP_3PD_SIGNALS_TABLE
+                                                                        .GROUP_ROOT_KEY_RECOVERY
                                                                     ? async function () {
-                                                                        try {
+                                                                        await o(
+                                                                          "WAWebABPropsCache",
+                                                                        ).waitForABPropConfigsReady();
+                                                                        var e =
                                                                           o(
-                                                                            "WAWebABProps",
-                                                                          ).getABPropConfigValue(
-                                                                            "ctwa_download_3pd_signals",
-                                                                          ) &&
-                                                                            (await o(
-                                                                              "WAWebDownloads3PDSignalsDatabaseApi",
-                                                                            ).cleanup3PDSignalsTable());
-                                                                        } catch (e) {
-                                                                          o(
-                                                                            "WALogger",
-                                                                          )
-                                                                            .ERROR(
-                                                                              x ||
-                                                                                (x =
-                                                                                  babelHelpers.taggedTemplateLiteralLoose(
-                                                                                    [
-                                                                                      "Failed to cleanup 3PD Signals table: ",
-                                                                                      "",
-                                                                                    ],
-                                                                                  )),
-                                                                              e,
-                                                                            )
-                                                                            .tags(
-                                                                              "3pd-signals",
-                                                                            );
-                                                                        }
-                                                                        return o(
-                                                                          "WATimeUtils",
-                                                                        )
-                                                                          .DAY_SECONDS;
+                                                                            "WAWebGroupRootKeyGatingUtils",
+                                                                          ).isGroupRootKeyEnabled()
+                                                                            ? await o(
+                                                                                "WAWebGroupRootKeyEntryPoints",
+                                                                              ).runRootKeyRecoverySweep()
+                                                                            : null;
+                                                                        return Math.min(
+                                                                          Math.floor(
+                                                                            o(
+                                                                              "WAWebGroupRootKeyGatingUtils",
+                                                                            ).getRequestThrottleMs() /
+                                                                              1e3,
+                                                                          ),
+                                                                          ae,
+                                                                          e !=
+                                                                            null
+                                                                            ? Math.max(
+                                                                                o(
+                                                                                  "WATimeUtils",
+                                                                                )
+                                                                                  .MINUTE_SECONDS,
+                                                                                Math.ceil(
+                                                                                  (e -
+                                                                                    o(
+                                                                                      "WATimeUtils",
+                                                                                    ).unixTimeMs()) /
+                                                                                    1e3,
+                                                                                ),
+                                                                              )
+                                                                            : 1 /
+                                                                                0,
+                                                                        );
                                                                       }
                                                                     : t ===
                                                                         o(
                                                                           "WAWebTasksTaskType",
                                                                         )
                                                                           .TaskType
-                                                                          .FETCH_QUICK_PROMOTIONS
+                                                                          .CLEANUP_3PD_SIGNALS_TABLE
                                                                       ? async function () {
-                                                                          if (
+                                                                          try {
                                                                             o(
-                                                                              "WAWebMobilePlatforms",
-                                                                            ).isSMB()
-                                                                          ) {
+                                                                              "WAWebABProps",
+                                                                            ).getABPropConfigValue(
+                                                                              "ctwa_download_3pd_signals",
+                                                                            ) &&
+                                                                              (await o(
+                                                                                "WAWebDownloads3PDSignalsDatabaseApi",
+                                                                              ).cleanup3PDSignalsTable());
+                                                                          } catch (e) {
                                                                             o(
                                                                               "WALogger",
-                                                                            ).LOG(
-                                                                              $ ||
-                                                                                ($ =
-                                                                                  babelHelpers.taggedTemplateLiteralLoose(
-                                                                                    [
-                                                                                      "fetchQuickPromotions: fetching quick promotions",
-                                                                                    ],
-                                                                                  )),
-                                                                            );
-                                                                            var e =
-                                                                                await Y.load(),
-                                                                              t =
-                                                                                e.fetchQuickPromotions;
-                                                                            await t();
-                                                                          } else {
-                                                                            var n =
-                                                                                await X.load(),
-                                                                              r =
-                                                                                n.fetchConsumerQuickPromotions;
-                                                                            (o(
-                                                                              "WALogger",
-                                                                            ).LOG(
-                                                                              P ||
-                                                                                (P =
-                                                                                  babelHelpers.taggedTemplateLiteralLoose(
-                                                                                    [
-                                                                                      "fetchConsumerQuickPromotions: fetching",
-                                                                                    ],
-                                                                                  )),
-                                                                            ),
-                                                                              await r());
-                                                                          }
-                                                                          return (
-                                                                            o(
-                                                                              "WAWebQuickPromotionGating",
-                                                                            ).qpGraphQLFetchIntervalMinutes() *
-                                                                            o(
-                                                                              "WATimeUtils",
                                                                             )
-                                                                              .MINUTE_SECONDS
-                                                                          );
+                                                                              .ERROR(
+                                                                                $ ||
+                                                                                  ($ =
+                                                                                    babelHelpers.taggedTemplateLiteralLoose(
+                                                                                      [
+                                                                                        "Failed to cleanup 3PD Signals table: ",
+                                                                                        "",
+                                                                                      ],
+                                                                                    )),
+                                                                                e,
+                                                                              )
+                                                                              .tags(
+                                                                                "3pd-signals",
+                                                                              );
+                                                                          }
+                                                                          return o(
+                                                                            "WATimeUtils",
+                                                                          )
+                                                                            .DAY_SECONDS;
                                                                         }
                                                                       : t ===
                                                                           o(
                                                                             "WAWebTasksTaskType",
                                                                           )
                                                                             .TaskType
-                                                                            .WAFFLE_SCHEDULED_TASKS
+                                                                            .FETCH_QUICK_PROMOTIONS
                                                                         ? async function () {
+                                                                            if (
+                                                                              o(
+                                                                                "WAWebMobilePlatforms",
+                                                                              ).isSMB()
+                                                                            ) {
+                                                                              o(
+                                                                                "WALogger",
+                                                                              ).LOG(
+                                                                                P ||
+                                                                                  (P =
+                                                                                    babelHelpers.taggedTemplateLiteralLoose(
+                                                                                      [
+                                                                                        "fetchQuickPromotions: fetching quick promotions",
+                                                                                      ],
+                                                                                    )),
+                                                                              );
+                                                                              var e =
+                                                                                  await J.load(),
+                                                                                t =
+                                                                                  e.fetchQuickPromotions;
+                                                                              await t();
+                                                                            } else {
+                                                                              var n =
+                                                                                  await Y.load(),
+                                                                                r =
+                                                                                  n.fetchConsumerQuickPromotions;
+                                                                              (o(
+                                                                                "WALogger",
+                                                                              ).LOG(
+                                                                                N ||
+                                                                                  (N =
+                                                                                    babelHelpers.taggedTemplateLiteralLoose(
+                                                                                      [
+                                                                                        "fetchConsumerQuickPromotions: fetching",
+                                                                                      ],
+                                                                                    )),
+                                                                              ),
+                                                                                await r());
+                                                                            }
                                                                             return (
-                                                                              await o(
-                                                                                "WAWebAccountLinkingScheduledJobs",
-                                                                              ).scheduledWaffleJobs(),
+                                                                              o(
+                                                                                "WAWebQuickPromotionGating",
+                                                                              ).qpGraphQLFetchIntervalMinutes() *
                                                                               o(
                                                                                 "WATimeUtils",
                                                                               )
-                                                                                .DAY_SECONDS
+                                                                                .MINUTE_SECONDS
                                                                             );
                                                                           }
                                                                         : t ===
@@ -1170,17 +1203,16 @@ __d(
                                                                               "WAWebTasksTaskType",
                                                                             )
                                                                               .TaskType
-                                                                              .CLEAR_GALAXY_FLOWS_CACHE
+                                                                              .WAFFLE_SCHEDULED_TASKS
                                                                           ? async function () {
                                                                               return (
                                                                                 await o(
-                                                                                  "WAWebGalaxyFlowsUtils",
-                                                                                ).clearGalaxyFlowsCache(),
-                                                                                7 *
-                                                                                  o(
-                                                                                    "WATimeUtils",
-                                                                                  )
-                                                                                    .DAY_SECONDS
+                                                                                  "WAWebAccountLinkingScheduledJobs",
+                                                                                ).scheduledWaffleJobs(),
+                                                                                o(
+                                                                                  "WATimeUtils",
+                                                                                )
+                                                                                  .DAY_SECONDS
                                                                               );
                                                                             }
                                                                           : t ===
@@ -1188,19 +1220,17 @@ __d(
                                                                                 "WAWebTasksTaskType",
                                                                               )
                                                                                 .TaskType
-                                                                                .CLEAR_FALCO_BUFFER
-                                                                            ? async function (
-                                                                                e,
-                                                                              ) {
+                                                                                .CLEAR_GALAXY_FLOWS_CACHE
+                                                                            ? async function () {
                                                                                 return (
-                                                                                  e ||
-                                                                                    (await o(
-                                                                                      "WAWebClearFalcoBufferJob",
-                                                                                    ).clearFalcoBufferJob()),
-                                                                                  o(
-                                                                                    "WATimeUtils",
-                                                                                  )
-                                                                                    .DAY_SECONDS
+                                                                                  await o(
+                                                                                    "WAWebGalaxyFlowsUtils",
+                                                                                  ).clearGalaxyFlowsCache(),
+                                                                                  7 *
+                                                                                    o(
+                                                                                      "WATimeUtils",
+                                                                                    )
+                                                                                      .DAY_SECONDS
                                                                                 );
                                                                               }
                                                                             : t ===
@@ -1208,17 +1238,19 @@ __d(
                                                                                   "WAWebTasksTaskType",
                                                                                 )
                                                                                   .TaskType
-                                                                                  .SEND_WAM_FINGERPRINT
-                                                                              ? async function () {
+                                                                                  .CLEAR_FALCO_BUFFER
+                                                                              ? async function (
+                                                                                  e,
+                                                                                ) {
                                                                                   return (
-                                                                                    await o(
-                                                                                      "WAWebFingerprintJob",
-                                                                                    ).sendWamFingerprintJob(),
+                                                                                    e ||
+                                                                                      (await o(
+                                                                                        "WAWebClearFalcoBufferJob",
+                                                                                      ).clearFalcoBufferJob()),
                                                                                     o(
                                                                                       "WATimeUtils",
                                                                                     )
-                                                                                      .DAY_SECONDS *
-                                                                                      2
+                                                                                      .DAY_SECONDS
                                                                                   );
                                                                                 }
                                                                               : t ===
@@ -1226,208 +1258,193 @@ __d(
                                                                                     "WAWebTasksTaskType",
                                                                                   )
                                                                                     .TaskType
-                                                                                    .INACTIVE_GROUP_LID_MIGRATION
+                                                                                    .SEND_WAM_FINGERPRINT
                                                                                 ? async function () {
-                                                                                    var e =
+                                                                                    return (
+                                                                                      await o(
+                                                                                        "WAWebFingerprintJob",
+                                                                                      ).sendWamFingerprintJob(),
                                                                                       o(
-                                                                                        "WAWebUserPrefsMultiDevice",
-                                                                                      ).getPairingTimestamp();
-                                                                                    if (
-                                                                                      e !=
-                                                                                      null
-                                                                                    ) {
-                                                                                      var t =
-                                                                                          o(
-                                                                                            "WATimeUtils",
-                                                                                          ).unixTime() -
-                                                                                          e,
-                                                                                        n =
-                                                                                          o(
-                                                                                            "WATimeUtils",
-                                                                                          ).MINUTE_SECONDS;
-                                                                                      if (
-                                                                                        t <
-                                                                                        n
-                                                                                      )
-                                                                                        return (
-                                                                                          n -
-                                                                                          t
-                                                                                        );
-                                                                                      try {
-                                                                                        await o(
-                                                                                          "WAWebInactiveGroupLidMigrationJob",
-                                                                                        ).migrateInactiveGroupsToLid();
-                                                                                      } catch (e) {
-                                                                                        o(
-                                                                                          "WALogger",
-                                                                                        )
-                                                                                          .ERROR(
-                                                                                            N ||
-                                                                                              (N =
-                                                                                                babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                  [
-                                                                                                    "Failed to run LID inactive group migration: ",
-                                                                                                    "",
-                                                                                                  ],
-                                                                                                )),
-                                                                                            e,
-                                                                                          )
-                                                                                          .verbose();
-                                                                                      }
-                                                                                      return o(
                                                                                         "WATimeUtils",
                                                                                       )
-                                                                                        .DAY_SECONDS;
-                                                                                    }
-                                                                                    return 30;
+                                                                                        .DAY_SECONDS *
+                                                                                        2
+                                                                                    );
                                                                                   }
                                                                                 : t ===
                                                                                     o(
                                                                                       "WAWebTasksTaskType",
                                                                                     )
                                                                                       .TaskType
-                                                                                      .QUERY_MISSING_PARENT_GROUPS
+                                                                                      .INACTIVE_GROUP_LID_MIGRATION
                                                                                   ? async function () {
-                                                                                      try {
-                                                                                        await o(
-                                                                                          "WAWebQueryMissingParentGroupJob",
-                                                                                        ).queryMissingParentGroups();
-                                                                                      } catch (e) {
+                                                                                      var e =
                                                                                         o(
-                                                                                          "WALogger",
-                                                                                        )
-                                                                                          .ERROR(
-                                                                                            M ||
-                                                                                              (M =
-                                                                                                babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                  [
-                                                                                                    "Failed to query missing parent groups: ",
-                                                                                                    "",
-                                                                                                  ],
-                                                                                                )),
+                                                                                          "WAWebUserPrefsMultiDevice",
+                                                                                        ).getPairingTimestamp();
+                                                                                      if (
+                                                                                        e !=
+                                                                                        null
+                                                                                      ) {
+                                                                                        var t =
+                                                                                            o(
+                                                                                              "WATimeUtils",
+                                                                                            ).unixTime() -
                                                                                             e,
-                                                                                          )
-                                                                                          .verbose()
-                                                                                          .sendLogs(
-                                                                                            "query-missing-parent-groups-failed",
+                                                                                          n =
+                                                                                            o(
+                                                                                              "WATimeUtils",
+                                                                                            ).MINUTE_SECONDS;
+                                                                                        if (
+                                                                                          t <
+                                                                                          n
+                                                                                        )
+                                                                                          return (
+                                                                                            n -
+                                                                                            t
                                                                                           );
+                                                                                        try {
+                                                                                          await o(
+                                                                                            "WAWebInactiveGroupLidMigrationJob",
+                                                                                          ).migrateInactiveGroupsToLid();
+                                                                                        } catch (e) {
+                                                                                          o(
+                                                                                            "WALogger",
+                                                                                          )
+                                                                                            .ERROR(
+                                                                                              M ||
+                                                                                                (M =
+                                                                                                  babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                    [
+                                                                                                      "Failed to run LID inactive group migration: ",
+                                                                                                      "",
+                                                                                                    ],
+                                                                                                  )),
+                                                                                              e,
+                                                                                            )
+                                                                                            .verbose();
+                                                                                        }
+                                                                                        return o(
+                                                                                          "WATimeUtils",
+                                                                                        )
+                                                                                          .DAY_SECONDS;
                                                                                       }
-                                                                                      return o(
-                                                                                        "WATimeUtils",
-                                                                                      )
-                                                                                        .DAY_SECONDS;
+                                                                                      return 30;
                                                                                     }
                                                                                   : t ===
                                                                                       o(
                                                                                         "WAWebTasksTaskType",
                                                                                       )
                                                                                         .TaskType
-                                                                                        .CANONICAL_ENT_TOKEN_REFRESH
+                                                                                        .QUERY_MISSING_PARENT_GROUPS
                                                                                     ? async function () {
-                                                                                        if (
-                                                                                          n(
-                                                                                            "cr:18918",
-                                                                                          ) !=
-                                                                                            null &&
+                                                                                        try {
+                                                                                          await o(
+                                                                                            "WAWebQueryMissingParentGroupJob",
+                                                                                          ).queryMissingParentGroups();
+                                                                                        } catch (e) {
                                                                                           o(
-                                                                                            "WAWebCanonicalGating",
-                                                                                          ).isCanonicalAuthV2Enabled()
-                                                                                        )
-                                                                                          return await n(
-                                                                                            "cr:18918",
-                                                                                          ).ensureCanonicalAuthV2Credentials();
-                                                                                        if (
-                                                                                          !o(
-                                                                                            "WAWebCanonicalGating",
-                                                                                          ).isCanonicalRecoveryEnabled()
-                                                                                        )
-                                                                                          return o(
-                                                                                            "WATimeUtils",
+                                                                                            "WALogger",
                                                                                           )
-                                                                                            .DAY_SECONDS;
-                                                                                        var e =
-                                                                                            await Q.load(),
-                                                                                          t =
-                                                                                            e.maybeRecoverCanonicalCredentials,
-                                                                                          r =
-                                                                                            await t();
-                                                                                        return r;
+                                                                                            .ERROR(
+                                                                                              w ||
+                                                                                                (w =
+                                                                                                  babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                    [
+                                                                                                      "Failed to query missing parent groups: ",
+                                                                                                      "",
+                                                                                                    ],
+                                                                                                  )),
+                                                                                              e,
+                                                                                            )
+                                                                                            .verbose()
+                                                                                            .sendLogs(
+                                                                                              "query-missing-parent-groups-failed",
+                                                                                            );
+                                                                                        }
+                                                                                        return o(
+                                                                                          "WATimeUtils",
+                                                                                        )
+                                                                                          .DAY_SECONDS;
                                                                                       }
                                                                                     : t ===
                                                                                         o(
                                                                                           "WAWebTasksTaskType",
                                                                                         )
                                                                                           .TaskType
-                                                                                          .CLEAN_META_AI_BOT_SESSION
+                                                                                          .CANONICAL_ENT_TOKEN_REFRESH
                                                                                       ? async function () {
-                                                                                          return (
-                                                                                            await o(
-                                                                                              "WAWebMetaAiBotSessionCleanupJob",
-                                                                                            ).maybeCleanupMetaAiBotSession(),
+                                                                                          if (
+                                                                                            n(
+                                                                                              "cr:18918",
+                                                                                            ) !=
+                                                                                              null &&
                                                                                             o(
+                                                                                              "WAWebCanonicalGating",
+                                                                                            ).isCanonicalAuthV2Enabled()
+                                                                                          )
+                                                                                            return await n(
+                                                                                              "cr:18918",
+                                                                                            ).ensureCanonicalAuthV2Credentials();
+                                                                                          if (
+                                                                                            !o(
+                                                                                              "WAWebCanonicalGating",
+                                                                                            ).isCanonicalRecoveryEnabled()
+                                                                                          )
+                                                                                            return o(
                                                                                               "WATimeUtils",
                                                                                             )
-                                                                                              .DAY_SECONDS
-                                                                                          );
+                                                                                              .DAY_SECONDS;
+                                                                                          var e =
+                                                                                              await X.load(),
+                                                                                            t =
+                                                                                              e.maybeRecoverCanonicalCredentials,
+                                                                                            r =
+                                                                                              await t();
+                                                                                          return r;
                                                                                         }
                                                                                       : t ===
                                                                                           o(
                                                                                             "WAWebTasksTaskType",
                                                                                           )
                                                                                             .TaskType
-                                                                                            .CLEAN_WEBTP_SHARED_SESSIONS
+                                                                                            .CLEAN_META_AI_BOT_SESSION
                                                                                         ? async function () {
-                                                                                            if (
-                                                                                              (await o(
-                                                                                                "WAWebABPropsCache",
-                                                                                              ).waitForABPropConfigsReady(),
-                                                                                              !r(
-                                                                                                "justknobx",
-                                                                                              )._(
-                                                                                                "2214",
-                                                                                              ))
-                                                                                            )
-                                                                                              return o(
+                                                                                            return (
+                                                                                              await o(
+                                                                                                "WAWebMetaAiBotSessionCleanupJob",
+                                                                                              ).maybeCleanupMetaAiBotSession(),
+                                                                                              o(
                                                                                                 "WATimeUtils",
                                                                                               )
-                                                                                                .DAY_SECONDS;
-                                                                                            try {
-                                                                                              await o(
-                                                                                                "WAWebRemoveExpiredWebTPSharedSessions",
-                                                                                              ).removeExpiredWebTPSharedSessions();
-                                                                                            } catch (e) {
-                                                                                              o(
-                                                                                                "WALogger",
-                                                                                              )
-                                                                                                .ERROR(
-                                                                                                  w ||
-                                                                                                    (w =
-                                                                                                      babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                        [
-                                                                                                          "Failed to clean expired WebTP shared sessions: ",
-                                                                                                          "",
-                                                                                                        ],
-                                                                                                      )),
-                                                                                                  e,
-                                                                                                )
-                                                                                                .verbose();
-                                                                                            }
-                                                                                            return o(
-                                                                                              "WATimeUtils",
-                                                                                            )
-                                                                                              .DAY_SECONDS;
+                                                                                                .DAY_SECONDS
+                                                                                            );
                                                                                           }
                                                                                         : t ===
                                                                                             o(
                                                                                               "WAWebTasksTaskType",
                                                                                             )
                                                                                               .TaskType
-                                                                                              .PURGE_QPL_STORAGE
+                                                                                              .CLEAN_WEBTP_SHARED_SESSIONS
                                                                                           ? async function () {
+                                                                                              if (
+                                                                                                (await o(
+                                                                                                  "WAWebABPropsCache",
+                                                                                                ).waitForABPropConfigsReady(),
+                                                                                                !r(
+                                                                                                  "justknobx",
+                                                                                                )._(
+                                                                                                  "2214",
+                                                                                                ))
+                                                                                              )
+                                                                                                return o(
+                                                                                                  "WATimeUtils",
+                                                                                                )
+                                                                                                  .DAY_SECONDS;
                                                                                               try {
                                                                                                 await o(
-                                                                                                  "WAWebQplStorage",
-                                                                                                ).destroy();
+                                                                                                  "WAWebRemoveExpiredWebTPSharedSessions",
+                                                                                                ).removeExpiredWebTPSharedSessions();
                                                                                               } catch (e) {
                                                                                                 o(
                                                                                                   "WALogger",
@@ -1437,7 +1454,7 @@ __d(
                                                                                                       (A =
                                                                                                         babelHelpers.taggedTemplateLiteralLoose(
                                                                                                           [
-                                                                                                            "Failed to purge deprecated qpl-storage: ",
+                                                                                                            "Failed to clean expired WebTP shared sessions: ",
                                                                                                             "",
                                                                                                           ],
                                                                                                         )),
@@ -1446,21 +1463,21 @@ __d(
                                                                                                   .verbose();
                                                                                               }
                                                                                               return o(
-                                                                                                "WATaskScheduler",
+                                                                                                "WATimeUtils",
                                                                                               )
-                                                                                                .DO_NOT_RESCHEDULE;
+                                                                                                .DAY_SECONDS;
                                                                                             }
                                                                                           : t ===
                                                                                               o(
                                                                                                 "WAWebTasksTaskType",
                                                                                               )
                                                                                                 .TaskType
-                                                                                                .CLEANUP_STALE_CAMPAIGNS
+                                                                                                .PURGE_QPL_STORAGE
                                                                                             ? async function () {
                                                                                                 try {
                                                                                                   await o(
-                                                                                                    "WAWebBizBroadcastCampaignCleanup",
-                                                                                                  ).cleanupStaleCampaigns();
+                                                                                                    "WAWebQplStorage",
+                                                                                                  ).destroy();
                                                                                                 } catch (e) {
                                                                                                   o(
                                                                                                     "WALogger",
@@ -1470,36 +1487,30 @@ __d(
                                                                                                         (F =
                                                                                                           babelHelpers.taggedTemplateLiteralLoose(
                                                                                                             [
-                                                                                                              "Failed to cleanup stale campaigns: ",
+                                                                                                              "Failed to purge deprecated qpl-storage: ",
                                                                                                               "",
                                                                                                             ],
                                                                                                           )),
                                                                                                       e,
                                                                                                     )
-                                                                                                    .tags(
-                                                                                                      "wa-smb",
-                                                                                                      "business-broadcast",
-                                                                                                    );
+                                                                                                    .verbose();
                                                                                                 }
-                                                                                                return (
-                                                                                                  o(
-                                                                                                    "WATimeUtils",
-                                                                                                  )
-                                                                                                    .DAY_SECONDS *
-                                                                                                  5
-                                                                                                );
+                                                                                                return o(
+                                                                                                  "WATaskScheduler",
+                                                                                                )
+                                                                                                  .DO_NOT_RESCHEDULE;
                                                                                               }
                                                                                             : t ===
                                                                                                 o(
                                                                                                   "WAWebTasksTaskType",
                                                                                                 )
                                                                                                   .TaskType
-                                                                                                  .CLEAN_EXPIRED_QUARANTINE_DATA
+                                                                                                  .CLEANUP_STALE_CAMPAIGNS
                                                                                               ? async function () {
                                                                                                   try {
                                                                                                     await o(
-                                                                                                      "WAWebQuarantineDataCleanupJob",
-                                                                                                    ).cleanExpiredQuarantineDataJob();
+                                                                                                      "WAWebBizBroadcastCampaignCleanup",
+                                                                                                    ).cleanupStaleCampaigns();
                                                                                                   } catch (e) {
                                                                                                     o(
                                                                                                       "WALogger",
@@ -1509,30 +1520,36 @@ __d(
                                                                                                           (O =
                                                                                                             babelHelpers.taggedTemplateLiteralLoose(
                                                                                                               [
-                                                                                                                "Failed to cleanup expired quarantine data: ",
+                                                                                                                "Failed to cleanup stale campaigns: ",
                                                                                                                 "",
                                                                                                               ],
                                                                                                             )),
                                                                                                         e,
                                                                                                       )
-                                                                                                      .verbose();
+                                                                                                      .tags(
+                                                                                                        "wa-smb",
+                                                                                                        "business-broadcast",
+                                                                                                      );
                                                                                                   }
-                                                                                                  return o(
-                                                                                                    "WATimeUtils",
-                                                                                                  )
-                                                                                                    .DAY_SECONDS;
+                                                                                                  return (
+                                                                                                    o(
+                                                                                                      "WATimeUtils",
+                                                                                                    )
+                                                                                                      .DAY_SECONDS *
+                                                                                                    5
+                                                                                                  );
                                                                                                 }
                                                                                               : t ===
                                                                                                   o(
                                                                                                     "WAWebTasksTaskType",
                                                                                                   )
                                                                                                     .TaskType
-                                                                                                    .CLEAN_EXPIRED_MUSIC_LYRICS
+                                                                                                    .CLEAN_EXPIRED_QUARANTINE_DATA
                                                                                                 ? async function () {
                                                                                                     try {
                                                                                                       await o(
-                                                                                                        "WAWebMusicLyricsRetentionJob",
-                                                                                                      ).cleanExpiredMusicLyricsJob();
+                                                                                                        "WAWebQuarantineDataCleanupJob",
+                                                                                                      ).cleanExpiredQuarantineDataJob();
                                                                                                     } catch (e) {
                                                                                                       o(
                                                                                                         "WALogger",
@@ -1542,23 +1559,13 @@ __d(
                                                                                                             (B =
                                                                                                               babelHelpers.taggedTemplateLiteralLoose(
                                                                                                                 [
-                                                                                                                  "Failed to clean up expired music lyrics: ",
+                                                                                                                  "Failed to cleanup expired quarantine data: ",
                                                                                                                   "",
                                                                                                                 ],
                                                                                                               )),
                                                                                                           e,
                                                                                                         )
-                                                                                                        .catching(
-                                                                                                          r(
-                                                                                                            "getErrorSafe",
-                                                                                                          )(
-                                                                                                            e,
-                                                                                                          ),
-                                                                                                        )
-                                                                                                        .verbose()
-                                                                                                        .sendLogs(
-                                                                                                          "music-lyrics-retention-failed",
-                                                                                                        );
+                                                                                                        .verbose();
                                                                                                     }
                                                                                                     return o(
                                                                                                       "WATimeUtils",
@@ -1570,14 +1577,12 @@ __d(
                                                                                                       "WAWebTasksTaskType",
                                                                                                     )
                                                                                                       .TaskType
-                                                                                                      .CLEAN_EXPIRED_NEWSLETTER_ADMIN_PROFILES
+                                                                                                      .CLEAN_EXPIRED_MUSIC_LYRICS
                                                                                                   ? async function () {
                                                                                                       try {
-                                                                                                        var e =
-                                                                                                            await te.load(),
-                                                                                                          t =
-                                                                                                            e.deleteExpiredNewsletterAdminProfiles;
-                                                                                                        await t();
+                                                                                                        await o(
+                                                                                                          "WAWebMusicLyricsRetentionJob",
+                                                                                                        ).cleanExpiredMusicLyricsJob();
                                                                                                       } catch (e) {
                                                                                                         o(
                                                                                                           "WALogger",
@@ -1587,9 +1592,11 @@ __d(
                                                                                                               (W =
                                                                                                                 babelHelpers.taggedTemplateLiteralLoose(
                                                                                                                   [
-                                                                                                                    "newsletter admin profile cleanup failed",
+                                                                                                                    "Failed to clean up expired music lyrics: ",
+                                                                                                                    "",
                                                                                                                   ],
                                                                                                                 )),
+                                                                                                            e,
                                                                                                           )
                                                                                                           .catching(
                                                                                                             r(
@@ -1598,11 +1605,9 @@ __d(
                                                                                                               e,
                                                                                                             ),
                                                                                                           )
+                                                                                                          .verbose()
                                                                                                           .sendLogs(
-                                                                                                            "newsletter-admin-profiles-cleanup-failed",
-                                                                                                            {
-                                                                                                              sampling: 0.1,
-                                                                                                            },
+                                                                                                            "music-lyrics-retention-failed",
                                                                                                           );
                                                                                                       }
                                                                                                       return o(
@@ -1615,232 +1620,242 @@ __d(
                                                                                                         "WAWebTasksTaskType",
                                                                                                       )
                                                                                                         .TaskType
-                                                                                                        .OPUS_MIGRATION
+                                                                                                        .CLEAN_EXPIRED_NEWSLETTER_ADMIN_PROFILES
                                                                                                     ? async function () {
-                                                                                                        await o(
-                                                                                                          "WAWebABPropsCache",
-                                                                                                        ).waitForABPropConfigsReady();
-                                                                                                        var e =
+                                                                                                        try {
+                                                                                                          var e =
+                                                                                                              await re.load(),
+                                                                                                            t =
+                                                                                                              e.deleteExpiredNewsletterAdminProfiles;
+                                                                                                          await t();
+                                                                                                        } catch (e) {
                                                                                                           o(
-                                                                                                            "WAWebABProps",
-                                                                                                          ).getABPropConfigValue(
-                                                                                                            "opus_enabled",
-                                                                                                          );
-                                                                                                        if (
-                                                                                                          !e
-                                                                                                        )
-                                                                                                          return o(
-                                                                                                            "WATimeUtils",
+                                                                                                            "WALogger",
                                                                                                           )
-                                                                                                            .DAY_SECONDS;
-                                                                                                        var t =
-                                                                                                          o(
-                                                                                                            "WAWebABProps",
-                                                                                                          ).getABPropConfigValue(
-                                                                                                            "opus_t",
-                                                                                                          );
-                                                                                                        if (
-                                                                                                          t ==
-                                                                                                          null
-                                                                                                        )
-                                                                                                          return o(
-                                                                                                            "WATimeUtils",
-                                                                                                          )
-                                                                                                            .DAY_SECONDS;
-                                                                                                        var n =
-                                                                                                          o(
-                                                                                                            "WATimeUtils",
-                                                                                                          ).unixTime();
-                                                                                                        return n <
-                                                                                                          t
-                                                                                                          ? t -
-                                                                                                              n
-                                                                                                          : (await o(
-                                                                                                              "WAWebOpusMigration",
-                                                                                                            ).runOpusMigration(),
-                                                                                                            o(
-                                                                                                              "WATaskScheduler",
+                                                                                                            .ERROR(
+                                                                                                              q ||
+                                                                                                                (q =
+                                                                                                                  babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                                    [
+                                                                                                                      "newsletter admin profile cleanup failed",
+                                                                                                                    ],
+                                                                                                                  )),
                                                                                                             )
-                                                                                                              .DO_NOT_RESCHEDULE);
+                                                                                                            .catching(
+                                                                                                              r(
+                                                                                                                "getErrorSafe",
+                                                                                                              )(
+                                                                                                                e,
+                                                                                                              ),
+                                                                                                            )
+                                                                                                            .sendLogs(
+                                                                                                              "newsletter-admin-profiles-cleanup-failed",
+                                                                                                              {
+                                                                                                                sampling: 0.1,
+                                                                                                              },
+                                                                                                            );
+                                                                                                        }
+                                                                                                        return o(
+                                                                                                          "WATimeUtils",
+                                                                                                        )
+                                                                                                          .DAY_SECONDS;
                                                                                                       }
                                                                                                     : t ===
                                                                                                         o(
                                                                                                           "WAWebTasksTaskType",
                                                                                                         )
                                                                                                           .TaskType
-                                                                                                          .SYNC_ORGS
+                                                                                                          .OPUS_MIGRATION
                                                                                                       ? async function () {
-                                                                                                          try {
-                                                                                                            await o(
-                                                                                                              "WAWebOrgBackgroundSyncJob",
-                                                                                                            ).runOrgBackgroundSync();
-                                                                                                          } catch (e) {
+                                                                                                          await o(
+                                                                                                            "WAWebABPropsCache",
+                                                                                                          ).waitForABPropConfigsReady();
+                                                                                                          var e =
                                                                                                             o(
-                                                                                                              "WALogger",
-                                                                                                            )
-                                                                                                              .ERROR(
-                                                                                                                q ||
-                                                                                                                  (q =
-                                                                                                                    babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                                      [
-                                                                                                                        "Failed to sync orgs in the background: ",
-                                                                                                                        "",
-                                                                                                                      ],
-                                                                                                                    )),
-                                                                                                                e,
-                                                                                                              )
-                                                                                                              .verbose();
-                                                                                                          }
-                                                                                                          return o(
-                                                                                                            "WATimeUtils",
+                                                                                                              "WAWebABProps",
+                                                                                                            ).getABPropConfigValue(
+                                                                                                              "opus_enabled",
+                                                                                                            );
+                                                                                                          if (
+                                                                                                            !e
                                                                                                           )
-                                                                                                            .DAY_SECONDS;
+                                                                                                            return o(
+                                                                                                              "WATimeUtils",
+                                                                                                            )
+                                                                                                              .DAY_SECONDS;
+                                                                                                          var t =
+                                                                                                            o(
+                                                                                                              "WAWebABProps",
+                                                                                                            ).getABPropConfigValue(
+                                                                                                              "opus_t",
+                                                                                                            );
+                                                                                                          if (
+                                                                                                            t ==
+                                                                                                            null
+                                                                                                          )
+                                                                                                            return o(
+                                                                                                              "WATimeUtils",
+                                                                                                            )
+                                                                                                              .DAY_SECONDS;
+                                                                                                          var n =
+                                                                                                            o(
+                                                                                                              "WATimeUtils",
+                                                                                                            ).unixTime();
+                                                                                                          return n <
+                                                                                                            t
+                                                                                                            ? t -
+                                                                                                                n
+                                                                                                            : (await o(
+                                                                                                                "WAWebOpusMigration",
+                                                                                                              ).runOpusMigration(),
+                                                                                                              o(
+                                                                                                                "WATaskScheduler",
+                                                                                                              )
+                                                                                                                .DO_NOT_RESCHEDULE);
                                                                                                         }
                                                                                                       : t ===
                                                                                                           o(
                                                                                                             "WAWebTasksTaskType",
                                                                                                           )
                                                                                                             .TaskType
-                                                                                                            .PQ_SESSION_UPGRADE
+                                                                                                            .SYNC_ORGS
                                                                                                         ? async function () {
-                                                                                                            await o(
-                                                                                                              "WAWebABPropsCache",
-                                                                                                            ).waitForABPropConfigsReady();
-                                                                                                            var e =
-                                                                                                              o(
-                                                                                                                "WAWebPQGatingUtils",
-                                                                                                              ).getPqSessionUpgradePolicy();
-                                                                                                            if (
-                                                                                                              e ==
-                                                                                                              null
-                                                                                                            )
-                                                                                                              return o(
-                                                                                                                "WATimeUtils",
-                                                                                                              )
-                                                                                                                .DAY_SECONDS;
                                                                                                             try {
-                                                                                                              var t =
-                                                                                                                  await Z.load(),
-                                                                                                                n =
-                                                                                                                  t.runPQSessionUpgradeJob;
-                                                                                                              return await n(
-                                                                                                                e,
-                                                                                                              );
+                                                                                                              await o(
+                                                                                                                "WAWebOrgBackgroundSyncJob",
+                                                                                                              ).runOrgBackgroundSync();
                                                                                                             } catch (e) {
-                                                                                                              return (
-                                                                                                                o(
-                                                                                                                  "WALogger",
+                                                                                                              o(
+                                                                                                                "WALogger",
+                                                                                                              )
+                                                                                                                .ERROR(
+                                                                                                                  U ||
+                                                                                                                    (U =
+                                                                                                                      babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                                        [
+                                                                                                                          "Failed to sync orgs in the background: ",
+                                                                                                                          "",
+                                                                                                                        ],
+                                                                                                                      )),
+                                                                                                                  e,
                                                                                                                 )
-                                                                                                                  .ERROR(
-                                                                                                                    U ||
-                                                                                                                      (U =
-                                                                                                                        babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                                          [
-                                                                                                                            "Failed to upgrade PQ sessions",
-                                                                                                                          ],
-                                                                                                                        )),
-                                                                                                                  )
-                                                                                                                  .catching(
-                                                                                                                    r(
-                                                                                                                      "getErrorSafe",
-                                                                                                                    )(
-                                                                                                                      e,
-                                                                                                                    ),
-                                                                                                                  )
-                                                                                                                  .sendLogs(
-                                                                                                                    "pq-session-upgrade-task-failed",
-                                                                                                                  ),
-                                                                                                                o(
-                                                                                                                  "WATimeUtils",
-                                                                                                                )
-                                                                                                                  .DAY_SECONDS
-                                                                                                              );
+                                                                                                                .verbose();
                                                                                                             }
+                                                                                                            return o(
+                                                                                                              "WATimeUtils",
+                                                                                                            )
+                                                                                                              .DAY_SECONDS;
                                                                                                           }
                                                                                                         : t ===
                                                                                                             o(
                                                                                                               "WAWebTasksTaskType",
                                                                                                             )
                                                                                                               .TaskType
-                                                                                                              .REFRESH_AUDIENCE_EXPRESSIONS
-                                                                                                          ? async function (
-                                                                                                              e,
-                                                                                                            ) {
+                                                                                                              .PQ_SESSION_UPGRADE
+                                                                                                          ? async function () {
+                                                                                                              await o(
+                                                                                                                "WAWebABPropsCache",
+                                                                                                              ).waitForABPropConfigsReady();
+                                                                                                              var e =
+                                                                                                                o(
+                                                                                                                  "WAWebPQGatingUtils",
+                                                                                                                ).getPqSessionUpgradePolicy();
                                                                                                               if (
-                                                                                                                e
+                                                                                                                e ==
+                                                                                                                null
                                                                                                               )
                                                                                                                 return o(
                                                                                                                   "WATimeUtils",
                                                                                                                 )
-                                                                                                                  .HOUR_SECONDS;
+                                                                                                                  .DAY_SECONDS;
                                                                                                               try {
                                                                                                                 var t =
-                                                                                                                    await K.load(),
+                                                                                                                    await ee.load(),
                                                                                                                   n =
-                                                                                                                    t.refreshTimeBasedAudiences;
-                                                                                                                await n();
+                                                                                                                    t.runPQSessionUpgradeJob;
+                                                                                                                return await n(
+                                                                                                                  e,
+                                                                                                                );
                                                                                                               } catch (e) {
-                                                                                                                o(
-                                                                                                                  "WALogger",
-                                                                                                                )
-                                                                                                                  .ERROR(
-                                                                                                                    V ||
-                                                                                                                      (V =
-                                                                                                                        babelHelpers.taggedTemplateLiteralLoose(
-                                                                                                                          [
-                                                                                                                            "Failed to refresh audience expressions: ",
-                                                                                                                            "",
-                                                                                                                          ],
-                                                                                                                        )),
-                                                                                                                    e,
+                                                                                                                return (
+                                                                                                                  o(
+                                                                                                                    "WALogger",
                                                                                                                   )
-                                                                                                                  .tags(
-                                                                                                                    "wa-smb",
-                                                                                                                    "business-broadcast",
-                                                                                                                    "audience-refresh",
-                                                                                                                  );
+                                                                                                                    .ERROR(
+                                                                                                                      V ||
+                                                                                                                        (V =
+                                                                                                                          babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                                            [
+                                                                                                                              "Failed to upgrade PQ sessions",
+                                                                                                                            ],
+                                                                                                                          )),
+                                                                                                                    )
+                                                                                                                    .catching(
+                                                                                                                      r(
+                                                                                                                        "getErrorSafe",
+                                                                                                                      )(
+                                                                                                                        e,
+                                                                                                                      ),
+                                                                                                                    )
+                                                                                                                    .sendLogs(
+                                                                                                                      "pq-session-upgrade-task-failed",
+                                                                                                                    ),
+                                                                                                                  o(
+                                                                                                                    "WATimeUtils",
+                                                                                                                  )
+                                                                                                                    .DAY_SECONDS
+                                                                                                                );
                                                                                                               }
-                                                                                                              return (
-                                                                                                                o(
-                                                                                                                  "WATimeUtils",
-                                                                                                                )
-                                                                                                                  .HOUR_SECONDS *
-                                                                                                                6
-                                                                                                              );
                                                                                                             }
                                                                                                           : t ===
                                                                                                               o(
                                                                                                                 "WAWebTasksTaskType",
                                                                                                               )
                                                                                                                 .TaskType
-                                                                                                                .REFRESH_FOR_YOU_SUGGESTION
+                                                                                                                .REFRESH_AUDIENCE_EXPRESSIONS
                                                                                                             ? async function (
                                                                                                                 e,
                                                                                                               ) {
+                                                                                                                if (
+                                                                                                                  e
+                                                                                                                )
+                                                                                                                  return o(
+                                                                                                                    "WATimeUtils",
+                                                                                                                  )
+                                                                                                                    .HOUR_SECONDS;
+                                                                                                                try {
+                                                                                                                  var t =
+                                                                                                                      await Q.load(),
+                                                                                                                    n =
+                                                                                                                      t.refreshTimeBasedAudiences;
+                                                                                                                  await n();
+                                                                                                                } catch (e) {
+                                                                                                                  o(
+                                                                                                                    "WALogger",
+                                                                                                                  )
+                                                                                                                    .ERROR(
+                                                                                                                      H ||
+                                                                                                                        (H =
+                                                                                                                          babelHelpers.taggedTemplateLiteralLoose(
+                                                                                                                            [
+                                                                                                                              "Failed to refresh audience expressions: ",
+                                                                                                                              "",
+                                                                                                                            ],
+                                                                                                                          )),
+                                                                                                                      e,
+                                                                                                                    )
+                                                                                                                    .tags(
+                                                                                                                      "wa-smb",
+                                                                                                                      "business-broadcast",
+                                                                                                                      "audience-refresh",
+                                                                                                                    );
+                                                                                                                }
                                                                                                                 return (
-                                                                                                                  e ||
-                                                                                                                    (await o(
-                                                                                                                      "WAWebABPropsCache",
-                                                                                                                    ).waitForABPropConfigsReady(),
-                                                                                                                    o(
-                                                                                                                      "WAWebABProps",
-                                                                                                                    ).getABPropConfigValue(
-                                                                                                                      "for_you_suggestion_run_cron_job_enabled",
-                                                                                                                      {
-                                                                                                                        suppressExposure:
-                                                                                                                          !0,
-                                                                                                                      },
-                                                                                                                    ) &&
-                                                                                                                      o(
-                                                                                                                        "WAWebBackendApi",
-                                                                                                                      ).frontendFireAndForget(
-                                                                                                                        "refreshBizBroadcastForYouSuggestion",
-                                                                                                                        {},
-                                                                                                                      )),
                                                                                                                   o(
                                                                                                                     "WATimeUtils",
                                                                                                                   )
-                                                                                                                    .DAY_SECONDS
+                                                                                                                    .HOUR_SECONDS *
+                                                                                                                  6
                                                                                                                 );
                                                                                                               }
                                                                                                             : t ===
@@ -1848,38 +1863,73 @@ __d(
                                                                                                                   "WAWebTasksTaskType",
                                                                                                                 )
                                                                                                                   .TaskType
-                                                                                                                  .TEE_TEST_REQUEST
-                                                                                                              ? function (
+                                                                                                                  .REFRESH_FOR_YOU_SUGGESTION
+                                                                                                              ? async function (
                                                                                                                   e,
                                                                                                                 ) {
-                                                                                                                  return n(
-                                                                                                                    "cr:35012",
-                                                                                                                  ) ==
-                                                                                                                    null
-                                                                                                                    ? Promise.resolve(
-                                                                                                                        o(
-                                                                                                                          "WATaskScheduler",
-                                                                                                                        )
-                                                                                                                          .DO_NOT_RESCHEDULE,
-                                                                                                                      )
-                                                                                                                    : n(
-                                                                                                                        "cr:35012",
-                                                                                                                      ).runTeeTestRequestTask(
+                                                                                                                  return (
+                                                                                                                    e ||
+                                                                                                                      (await o(
+                                                                                                                        "WAWebABPropsCache",
+                                                                                                                      ).waitForABPropConfigsReady(),
+                                                                                                                      o(
+                                                                                                                        "WAWebABProps",
+                                                                                                                      ).getABPropConfigValue(
+                                                                                                                        "for_you_suggestion_run_cron_job_enabled",
                                                                                                                         {
-                                                                                                                          isFirstRun:
-                                                                                                                            e,
+                                                                                                                          suppressExposure:
+                                                                                                                            !0,
                                                                                                                         },
-                                                                                                                      );
-                                                                                                                }
-                                                                                                              : (function () {
-                                                                                                                  throw Error(
-                                                                                                                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                                                                                                      t,
+                                                                                                                      ) &&
+                                                                                                                        o(
+                                                                                                                          "WAWebBackendApi",
+                                                                                                                        ).frontendFireAndForget(
+                                                                                                                          "refreshBizBroadcastForYouSuggestion",
+                                                                                                                          {},
+                                                                                                                        )),
+                                                                                                                    o(
+                                                                                                                      "WATimeUtils",
+                                                                                                                    )
+                                                                                                                      .DAY_SECONDS
                                                                                                                   );
-                                                                                                                })();
+                                                                                                                }
+                                                                                                              : t ===
+                                                                                                                  o(
+                                                                                                                    "WAWebTasksTaskType",
+                                                                                                                  )
+                                                                                                                    .TaskType
+                                                                                                                    .TEE_TEST_REQUEST
+                                                                                                                ? function (
+                                                                                                                    e,
+                                                                                                                  ) {
+                                                                                                                    return n(
+                                                                                                                      "cr:35012",
+                                                                                                                    ) ==
+                                                                                                                      null
+                                                                                                                      ? Promise.resolve(
+                                                                                                                          o(
+                                                                                                                            "WATaskScheduler",
+                                                                                                                          )
+                                                                                                                            .DO_NOT_RESCHEDULE,
+                                                                                                                        )
+                                                                                                                      : n(
+                                                                                                                          "cr:35012",
+                                                                                                                        ).runTeeTestRequestTask(
+                                                                                                                          {
+                                                                                                                            isFirstRun:
+                                                                                                                              e,
+                                                                                                                          },
+                                                                                                                        );
+                                                                                                                  }
+                                                                                                                : (function () {
+                                                                                                                    throw Error(
+                                                                                                                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                                                                                                        t,
+                                                                                                                    );
+                                                                                                                  })();
     }
-    function se() {
-      ee.load()
+    function ce() {
+      te.load()
         .then(function (e) {
           var t = e.generateAndUploadPQPreKeys;
           return t();
@@ -1887,8 +1937,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              H ||
-                (H = babelHelpers.taggedTemplateLiteralLoose([
+              G ||
+                (G = babelHelpers.taggedTemplateLiteralLoose([
                   "RotateKeyTask: PQ prekey re-upload failed",
                 ])),
             )
@@ -1896,7 +1946,7 @@ __d(
             .sendLogs("pq-prekeys-reupload-failed");
         });
     }
-    function ue() {
+    function de() {
       return {
         scheduledTimeResolver: {
           get: function (t) {
@@ -1913,12 +1963,12 @@ __d(
         },
       };
     }
-    function ce(e) {
-      var t = le(e);
+    function me(e) {
+      var t = ue(e);
       t != null &&
         (o("WALogger").LOG(
-          G ||
-            (G = babelHelpers.taggedTemplateLiteralLoose([
+          z ||
+            (z = babelHelpers.taggedTemplateLiteralLoose([
               "maybeRegisterTask: registering task ",
               "",
             ])),
@@ -1926,13 +1976,13 @@ __d(
         ),
         o("WATaskScheduler").registerTask(e, t));
     }
-    function de() {
-      (o("WATaskScheduler").startScheduler(ue()),
-        oe.forEach(ce),
-        o("WAWebMobilePlatforms").isSMB() && ae.forEach(ce),
-        r("gkx")("26258") || ie.forEach(ce));
+    function pe() {
+      (o("WATaskScheduler").startScheduler(de()),
+        ie.forEach(me),
+        o("WAWebMobilePlatforms").isSMB() && le.forEach(me),
+        r("gkx")("26258") || se.forEach(me));
     }
-    l.registerTasks = de;
+    l.registerTasks = pe;
   },
   98,
 );

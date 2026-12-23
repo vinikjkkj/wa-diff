@@ -79,6 +79,7 @@ __d(
     "WDSToast.react",
     "countWhere",
     "err",
+    "getErrorSafe",
     "gkx",
     "isStringNullOrEmpty",
     "qpl",
@@ -94,9 +95,12 @@ __d(
     var e,
       u,
       c,
-      d = c || (c = o("react")),
-      m = r("qpl")._(701183376, "3423"),
-      p = new Map([
+      d,
+      m,
+      p,
+      _ = p || (p = o("react")),
+      f = r("qpl")._(701183376, "3423"),
+      g = new Map([
         [
           o("WAWebWamEnumMuteEntryPoint").MUTE_ENTRY_POINT.CONTACT_INFO,
           o("WAWebWamEnumMmUserControlsEntryPoint").MM_USER_CONTROLS_ENTRY_POINT
@@ -108,11 +112,11 @@ __d(
             .BOTTOM_SHEET,
         ],
       ]);
-    function _(e) {
+    function h(e) {
       var t = e.chat,
         n = e.muteEntryPoint,
         r = e.shouldMute,
-        a = p.get(n);
+        a = g.get(n);
       if (a != null) {
         var i = t.contact;
         if (i != null) {
@@ -142,28 +146,28 @@ __d(
         }
       }
     }
-    function f(t) {
+    function y(t) {
       var n,
         a,
         i = t.activeNavBarItem,
         l = t.updateActiveNavBarItem,
         c = r("useWAWebUIM")(),
-        p = o("WDSToast.react").useWDSToast(),
-        f = p.showToast,
-        g = function (t) {
+        d = o("WDSToast.react").useWDSToast(),
+        m = d.showToast,
+        p = function (t) {
           var e = t.onSend,
             n = t.product;
           o("WAWebModalManager").ModalManager.open(
-            d.jsx(o("WAWebSendProductModalLoadable").SendProductModalLoadable, {
+            _.jsx(o("WAWebSendProductModalLoadable").SendProductModalLoadable, {
               product: n,
               onSend: e,
             }),
             { transition: "modal-flow", uim: c },
           );
         },
-        h = function (t, n) {
+        g = function (t, n) {
           o("WAWebModalManager").ModalManager.openMedia(
-            d.jsx(
+            _.jsx(
               o("WAWebProductCatalogProductImageViewFlowLoadable")
                 .ProductCatalogProductImageViewFlowLoadable,
               {
@@ -179,7 +183,7 @@ __d(
         },
         y = function (t, n, r, a, i) {
           o("WAWebModalManager").ModalManager.open(
-            d.jsx(
+            _.jsx(
               o("WAWebGroupsV4InviteFlowLoadable").GroupsV4InviteFlowLoadable,
               {
                 participantNeedInvite: t,
@@ -191,7 +195,7 @@ __d(
             ),
           );
         },
-        C = function (t) {
+        v = function (t) {
           o("WAWebHeaderInfoPanelActions").openInfoPanel({
             chat: t,
             profileEntryPoint: o("WAWebWamEnumProfileEntryPoint")
@@ -199,10 +203,11 @@ __d(
             uim: c,
           });
         },
-        b = function (t, n, a, i, l, u) {
+        S = function (t, n, a, i, l, u, d) {
           if ((i === void 0 && (i = !0), l === void 0 && (l = !0), n)) {
             var e = function (n, r, i) {
-              var e =
+              var e = C(d),
+                s =
                   i === 1
                     ? o("WAWebWamEnumMuteEntryPoint").MUTE_ENTRY_POINT
                         .CHAT_LIST_SCREEN
@@ -211,34 +216,31 @@ __d(
                           .CONTACT_INFO
                       : o("WAWebWamEnumMuteEntryPoint").MUTE_ENTRY_POINT
                           .CONVERSATION_SCREEN,
-                s = r === 1 / 0 ? -1 : r;
+                u = r === 1 / 0 ? -1 : r;
               (o("WAWebChatGetters").getIsPSA(t) && a !== 0
-                ? o("WAWebWamChatPSALogger").logChatPSAMute(e, s)
+                ? o("WAWebWamChatPSALogger").logChatPSAMute(s, u)
                 : !o("WAWebChatGetters").getIsPSA(t) &&
                   !o("WAWebChatGetters").getIsNewsletter(t) &&
-                  o("WAWebChatMuteLogger").logChatMute(t, e, s),
-                t.pendingAction++,
-                t.mute
-                  .mute({ expiration: n, sendDevice: !0, showToast: l })
-                  .finally(function () {
-                    t.pendingAction--;
-                  }),
-                (t.isBusinessGroup() || t.contact.isBusiness) &&
-                  new (o(
-                    "WAWebBusinessMuteWamEvent",
-                  ).BusinessMuteWamEvent)().commit(),
+                  o("WAWebChatMuteLogger").logChatMute(t, s, u),
+                t.pendingAction++);
+              var c = t.mute
+                .mute({ expiration: n, sendDevice: !0, showToast: l })
+                .finally(function () {
+                  t.pendingAction--;
+                });
+              ((t.isBusinessGroup() || t.contact.isBusiness) &&
+                new (o(
+                  "WAWebBusinessMuteWamEvent",
+                ).BusinessMuteWamEvent)().commit(),
                 o(
                   "WAWebMmSignalSharingLoggingEvents",
                 ).logMmSignalSharingUserMuteEvent({ chat: t }),
-                _({ chat: t, muteEntryPoint: e, shouldMute: !0 }),
-                o(
-                  "WAWebQbmThreadLevelActionLogEventLazy",
-                ).logQbmThreadLevelAction({
+                h({ chat: t, muteEntryPoint: s, shouldMute: !0 }),
+                b({
                   chat: t,
-                  threadActionEntryPoint: o(
-                    "WAWebQbmThreadLevelActionLogEventLazy",
-                  ).threadActionEntryPointFromMuteEntryPoint(e),
-                  threadLevelAction: "MUTE",
+                  mutePromise: c,
+                  muteWamEntryPoint: s,
+                  settleQbmAttribution: e,
                 }));
             };
             if (u != null)
@@ -247,7 +249,7 @@ __d(
             else if (i) {
               var m = s._(/*BTDS*/ "");
               o("WAWebModalManager").ModalManager.open(
-                d.jsx(r("WAWebMutePopup.react"), {
+                _.jsx(r("WAWebMutePopup.react"), {
                   title: m,
                   mute: t.mute,
                   onMute: e,
@@ -286,7 +288,7 @@ __d(
                 new (o(
                   "WAWebBusinessUnmuteWamEvent",
                 ).BusinessUnmuteWamEvent)().commit(),
-              _({ chat: t, muteEntryPoint: g, shouldMute: !1 }),
+              h({ chat: t, muteEntryPoint: g, shouldMute: !1 }),
               o(
                 "WAWebQbmThreadLevelActionLogEventLazy",
               ).logQbmThreadLevelAction({
@@ -298,7 +300,7 @@ __d(
               }));
           }
         },
-        v = function (t, n, a) {
+        R = function (t, n, a) {
           if (t) {
             var e = s._(/*BTDS*/ "", [s._plural(t.length)]);
             if (n) {
@@ -321,7 +323,7 @@ __d(
                   a());
               };
               o("WAWebModalManager").ModalManager.open(
-                d.jsx(r("WAWebMutePopup.react"), {
+                _.jsx(r("WAWebMutePopup.react"), {
                   title: e,
                   mute: t[0].mute,
                   onMute: i,
@@ -344,10 +346,10 @@ __d(
                 a());
           }
         },
-        S = function (t, n, r, o) {
-          return b(t, n, 0, r, o);
+        L = function (t, n, r, o) {
+          return S(t, n, 0, r, o);
         },
-        R = function (t, n, r) {
+        E = function (t, n, r) {
           var e = o("WAWebMuteExpirations").calculateMuteExpiration(n);
           (o("WAWebUserPrefsGeneral").setLastChatMuteDuration(n),
             t.pendingAction++,
@@ -361,7 +363,7 @@ __d(
             o(
               "WAWebMmSignalSharingLoggingEvents",
             ).logMmSignalSharingUserMuteEvent({ chat: t }),
-            _({ chat: t, muteEntryPoint: r, shouldMute: !0 }),
+            h({ chat: t, muteEntryPoint: r, shouldMute: !0 }),
             o("WAWebQbmThreadLevelActionLogEventLazy").logQbmThreadLevelAction({
               chat: t,
               threadActionEntryPoint: o(
@@ -370,7 +372,7 @@ __d(
               threadLevelAction: "MUTE",
             }));
         },
-        L = function (t) {
+        k = function (t) {
           var e = o("WAWebABProps").getABPropConfigValue(
             "wa_web_enable_granular_notifications",
           );
@@ -385,7 +387,7 @@ __d(
               "WAWebMuteCollection",
             ).MuteCollection.setGlobalStatusNotificationReactionsEnabled(t));
         },
-        E = function (t, n, a) {
+        I = function (t, n, a) {
           a === void 0 && (a = !1);
           var e = s._(/*BTDS*/ ""),
             i = s._(/*BTDS*/ ""),
@@ -393,8 +395,8 @@ __d(
           if (n) {
             var u = function (n, a) {
               (t.mute({ expiration: n }),
-                L(!1),
-                f({
+                k(!1),
+                m({
                   testid: "toast-body",
                   align: "start",
                   type: "default",
@@ -406,7 +408,7 @@ __d(
                 }));
             };
             o("WAWebModalManager").ModalManager.open(
-              d.jsx(r("WAWebMutePopup.react"), {
+              _.jsx(r("WAWebMutePopup.react"), {
                 mute: t,
                 title: e,
                 onMute: u,
@@ -415,23 +417,23 @@ __d(
             );
           } else {
             if (a) {
-              (t.unmute(), L(!0));
+              (t.unmute(), k(!0));
               return;
             }
-            var m = function () {
+            var d = function () {
               (t.unmute(),
-                L(!0),
+                k(!0),
                 o("WAWebModalManager").ModalManager.close(),
                 o("WAWebToastManager").ToastManager.open(
-                  d.jsx(o("WAWebToast.react").Toast, {
+                  _.jsx(o("WAWebToast.react").Toast, {
                     msg: i,
                     id: o("WAWebToast.react").genId(),
                   }),
                 ));
             };
             o("WAWebModalManager").ModalManager.open(
-              d.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
-                onOK: m,
+              _.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
+                onOK: d,
                 okText: s._(/*BTDS*/ ""),
                 onCancel: o("WAWebModalManager").closeModalManager,
                 cancelText: r("WAWebFbtCommon")("Cancel"),
@@ -440,7 +442,7 @@ __d(
             );
           }
         },
-        k = function (t, n) {
+        T = function (t, n) {
           var e = n.entryPoint,
             a = n.loggingParams,
             i = function (r) {
@@ -470,16 +472,16 @@ __d(
                 }));
             };
           o("WDSDialogBridge").openWDSDialog(
-            d.jsx(r("WAWebDeleteChatDialogV2.react"), {
+            _.jsx(r("WAWebDeleteChatDialogV2.react"), {
               chatId: t.id,
               onDeleteOrExit: i,
             }),
           );
         },
-        I = function (t) {
-          k(t, { entryPoint: 0 });
+        D = function (t) {
+          T(t, { entryPoint: 0 });
         },
-        T = function (t, n) {
+        x = function (t, n) {
           (t.pendingAction++,
             o("WAWebSetPinChatAction")
               .setPin(t, n)
@@ -488,7 +490,7 @@ __d(
                 t.pendingAction--;
               }));
         },
-        D = function (t, n, a) {
+        $ = function (t, n, a) {
           (t.pendingAction++,
             n
               ? o("WAWebAddToFavoritesAction")
@@ -504,7 +506,7 @@ __d(
                     t.pendingAction--;
                   }));
         },
-        x = function (t, n) {
+        P = function (t, n) {
           var e = function () {
             o("WAWebAiChatActionLogger").logAiChatListAction(
               t.id,
@@ -513,30 +515,30 @@ __d(
             );
           };
           o("WDSDialogBridge").openWDSDialog(
-            d.jsx(r("WAWebClearChatPopup.react"), {
+            _.jsx(r("WAWebClearChatPopup.react"), {
               chatId: t.id,
               onConfirm: e,
             }),
           );
         },
-        $ = function (t, n) {
+        N = function (t, n) {
           o("WDSDialogBridge").openWDSDialog(
-            d.jsx(
+            _.jsx(
               o("WAWebClearSelectedChatsPopupLoadable")
                 .ClearSelectedChatsPopupLoadable,
               { chats: t, onComplete: n },
             ),
           );
         },
-        P = function (t, n) {
+        M = function (t, n) {
           o("WDSDialogBridge").openWDSDialog(
-            d.jsx(r("WAWebDeleteSelectedChatsPopup.react"), {
+            _.jsx(r("WAWebDeleteSelectedChatsPopup.react"), {
               chats: t,
               onComplete: n,
             }),
           );
         },
-        N = function (t) {
+        w = function (t) {
           var e = t.archive,
             n = t.chat,
             a = t.entryPoint,
@@ -570,14 +572,14 @@ __d(
                 n.pendingAction--;
               }));
         },
-        M = function (t) {
+        A = function (t) {
           var e = t.archive,
             n = t.chat,
             r = t.entryPoint,
             o = r === void 0 ? 0 : r,
             a = t.isBulkAction,
             i = t.showToast;
-          N({
+          w({
             archive: e,
             chat: n,
             entryPoint: o,
@@ -585,7 +587,7 @@ __d(
             showToast: i,
           });
         },
-        w = function (t, n) {
+        F = function (t, n) {
           (n ||
             o("WAWebQbmThreadLevelActionLogEventLazy").logQbmThreadLevelAction({
               chat: t,
@@ -599,7 +601,7 @@ __d(
                 t.pendingAction--;
               }));
         },
-        A = function (t, n) {
+        O = function (t, n) {
           if (
             !t ||
             t.some(function (e) {
@@ -611,16 +613,16 @@ __d(
             ? o("WAWebActionToast.react").genId()
             : n;
           o("WAWebToastManager").ToastManager.open(
-            d.jsx(o("WAWebToast.react").Toast, {
+            _.jsx(o("WAWebToast.react").Toast, {
               id: e,
               msg: s._(/*BTDS*/ "", [s._plural(t.length)]),
             }),
           );
         },
-        F = function (t, n) {
+        B = function (t, n) {
           if (o("WAWebChatAssignmentUtils").canAssignChat(t) === !1) {
             o("WAWebModalManager").ModalManager.open(
-              d.jsx(r("WAWebBizChatAssignmentAiRepliesModal.react"), {
+              _.jsx(r("WAWebBizChatAssignmentAiRepliesModal.react"), {
                 chatId: t.id,
               }),
             );
@@ -629,25 +631,25 @@ __d(
           var e = o(
             "WAWebChatAssignmentLogEvents.flow",
           ).ChatAssignmentEntryPointType.getName(n);
-          (o("WAWebQplFlowWrapper").QPL.markerStart(m, {
+          (o("WAWebQplFlowWrapper").QPL.markerStart(f, {
             annotations: { string: { CHAT_ASSIGNMENT_ENTRY_POINT: e } },
           }),
             o("WAWebModalManager").ModalManager.open(
-              d.jsx(r("WAWebBizChatAssignmentModal.react"), {
+              _.jsx(r("WAWebBizChatAssignmentModal.react"), {
                 chatIds: [t.id],
                 entryPoint: n,
               }),
             ));
         },
-        O = function (t, n) {
+        W = function (t, n) {
           o("WAWebBizAiAgentStatusUtils").canChangeAiReplyStatus(t) &&
             (n
               ? o("WAWebModalManager").ModalManager.open(
-                  d.jsx(r("WAWebBizAiRepliesControlPopup.react"), { chat: t }),
+                  _.jsx(r("WAWebBizAiRepliesControlPopup.react"), { chat: t }),
                 )
               : o("WAWebAIAgentAIReplyUtils").mutateAiReplyStatus(t));
         },
-        B = function (n, a, i, l, u, c) {
+        q = function (n, a, i, l, u, c) {
           u === void 0 && (u = "LEFT");
           var t = a.list;
           if (
@@ -657,12 +659,12 @@ __d(
             })
           )
             return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-          var m = r("isStringNullOrEmpty")(l)
+          var d = r("isStringNullOrEmpty")(l)
               ? o("WAWebActionToast.react").genId()
               : l,
-            p = t.length,
-            _ = new AbortController(),
-            f = _.signal,
+            m = t.length,
+            p = new AbortController(),
+            f = p.signal,
             g;
           if (a.type !== "addon") {
             (o("WAWebActionListenerHelpers").logSnackbarDeleteUndoMetric(
@@ -684,17 +686,17 @@ __d(
                   o("WAWebCmd").Cmd.botTogglePluginSearchDetailsToggle(r, !1);
               }),
               (n.pendingDeleteForMeCount += a.list.length));
-            var h = s._(/*BTDS*/ "", [s._plural(p, "number_of_messages")]),
+            var h = s._(/*BTDS*/ "", [s._plural(m, "number_of_messages")]),
               y =
-                p === 1
+                m === 1
                   ? s._(/*BTDS*/ "")
-                  : s._(/*BTDS*/ "", [s._plural(p, "number_of_messages")]),
+                  : s._(/*BTDS*/ "", [s._plural(m, "number_of_messages")]),
               C = c === "mediaHub" ? h : y;
             g = new (o("WAWebActionToast.react").ActionType)(C, {
               actionText: s._(/*BTDS*/ ""),
               testid: "chat_thread_delete_msg_undo_button",
               actionHandler: async function () {
-                (_.abort(),
+                (p.abort(),
                   a.list.forEach(function (e) {
                     e.pendingDeleteForMe = !1;
                   }),
@@ -707,12 +709,12 @@ __d(
                     a,
                     "undo",
                   ),
-                  await A(a.list, m));
+                  await O(a.list, d));
               },
             });
           } else
             g = new (o("WAWebActionToast.react").ActionType)(
-              s._(/*BTDS*/ "", [s._plural(p)]),
+              s._(/*BTDS*/ "", [s._plural(m)]),
             );
           var b = Promise.resolve();
           a.type !== "addon" &&
@@ -736,7 +738,7 @@ __d(
                 );
               })
               .then(function (e) {
-                if (((n.pendingDeleteForMeCount -= e), e === p))
+                if (((n.pendingDeleteForMeCount -= e), e === m))
                   return (
                     o(
                       "WAWebActionListenerHelpers",
@@ -749,10 +751,10 @@ __d(
                     a.type !== "addon"
                       ? null
                       : new (o("WAWebActionToast.react").ActionType)(
-                          s._(/*BTDS*/ "", [s._plural(p, "count")]),
+                          s._(/*BTDS*/ "", [s._plural(m, "count")]),
                         )
                   );
-                var t = p - e;
+                var t = m - e;
                 return new (o("WAWebActionToast.react").ActionType)(
                   s._(/*BTDS*/ "", [s._plural(t)]),
                 );
@@ -767,20 +769,20 @@ __d(
                       ])),
                   ),
                   new (o("WAWebActionToast.react").ActionType)(
-                    s._(/*BTDS*/ "", [s._plural(p)]),
+                    s._(/*BTDS*/ "", [s._plural(m)]),
                     {
                       actionText: s._(/*BTDS*/ ""),
                       testid: "chat_thread_delete_msg_retry_button",
                       actionHandler: function () {
-                        return B(n, a, !1, m, u);
+                        return q(n, a, !1, d, u);
                       },
                     },
                   )
                 );
               })),
             o("WAWebToastManager").ToastManager.open(
-              d.jsx(o("WAWebActionToast.react").ActionToast, {
-                id: m,
+              _.jsx(o("WAWebActionToast.react").ActionToast, {
+                id: d,
                 toastPosition: u,
                 initialAction: g,
                 pendingAction: b,
@@ -789,20 +791,20 @@ __d(
             b
           );
         },
-        W = function (t, n) {
+        U = function (t, n) {
           throw r("err")("This call is not supported");
         },
-        q = function (t, n, a) {
+        V = function (t, n, a) {
           var e,
             i,
             l = a.clearMedia,
             c =
               (e = a.toastId) != null ? e : o("WAWebActionToast.react").genId(),
-            m = (i = a.toastPosition) != null ? i : "LEFT",
-            p = n.list;
-          if (!p)
+            d = (i = a.toastPosition) != null ? i : "LEFT",
+            m = n.list;
+          if (!m)
             return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-          var _ = p.reduce(
+          var p = m.reduce(
               function (e, t) {
                 var n =
                     o("WAWebMsgActionCapability").canSenderRevokeMsg(t) ||
@@ -819,12 +821,12 @@ __d(
               },
               [!1, null],
             ),
-            f = _[0],
-            g = _[1];
+            f = p[0],
+            g = p[1];
           if (f)
             return Promise.reject(new (o("WAWebMiscErrors").ActionError)());
-          g && W(t, g);
-          var h = p.length,
+          g && U(t, g);
+          var h = m.length,
             y = new (o("WAWebActionToast.react").ActionType)(
               o("WAWebChatGetters").getIsNewsletter(t)
                 ? s._(/*BTDS*/ "", [s._plural(h)])
@@ -885,9 +887,9 @@ __d(
           });
           return (
             o("WAWebToastManager").ToastManager.open(
-              d.jsx(o("WAWebActionToast.react").ActionToast, {
+              _.jsx(o("WAWebActionToast.react").ActionToast, {
                 id: c,
-                toastPosition: m,
+                toastPosition: d,
                 initialAction: y,
                 pendingAction: v,
               }),
@@ -895,18 +897,18 @@ __d(
             v
           );
         },
-        U = function (t, n) {
+        H = function (t, n) {
           o("WAWebModalManager").ModalManager.open(
-            d.jsx(r("WAWebBizMerchantDetailsEntityTypePopup.react"), {
+            _.jsx(r("WAWebBizMerchantDetailsEntityTypePopup.react"), {
               legalEntityDetails: t,
               onSave: n,
             }),
             { transition: "modal", uim: c },
           );
         },
-        V = function (t, n, a, i, l, s, u) {
+        G = function (t, n, a, i, l, s, u) {
           o("WAWebModalManager").ModalManager.open(
-            d.jsx(r("WAWebCountrySelectorPopup.react"), {
+            _.jsx(r("WAWebCountrySelectorPopup.react"), {
               title: t,
               description: n,
               countryCode: a,
@@ -918,13 +920,13 @@ __d(
             { transition: "modal", uim: c },
           );
         },
-        H = function () {
+        z = function () {
           o("WAWebModalManager").ModalManager.open(
-            d.jsx(o("WAWebCommandPalette.react").CommandPaletteModal, {}),
+            _.jsx(o("WAWebCommandPalette.react").CommandPaletteModal, {}),
             { transition: "modal", uim: c },
           );
         },
-        G = function (t) {
+        j = function (t) {
           var e = t === void 0 ? {} : t,
             n = e.options,
             o = e.prefilledDescription,
@@ -941,9 +943,9 @@ __d(
               e({ options: n, prefilledDescription: o, prefilledTitle: a });
             });
         },
-        z = function (t, n, r, a) {
+        K = function (t, n, r, a) {
           o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-            d.jsx(
+            _.jsx(
               o("WAWebEventInfoFlowLoadable").EventInfoFlowLoadable,
               { chat: t, msg: n, onBack: r, onEnd: a },
               "event-info-drawer-" + n.id.toString(),
@@ -955,21 +957,21 @@ __d(
         (n = o("useWAWebListener")).useListener(
           (a = o("WAWebCmd")).Cmd,
           ["mute_all_reactions"],
-          E,
+          I,
         ),
-        n.useListener(a.Cmd, ["mute_chat"], S),
-        n.useListener(a.Cmd, ["mute_chat_multiselect"], v),
-        n.useListener(a.Cmd, ["mute_chat_with_duration"], R),
-        n.useListener(a.Cmd, ["mute_chat_from_entrypoint"], b),
-        n.useListener(a.Cmd, ["archive_chat"], M),
-        n.useListener(a.Cmd, ["archive_chat_from_entrypoint"], N),
-        n.useListener(a.Cmd, ["clear_chat"], x),
-        n.useListener(a.Cmd, ["clear_selected_chats"], $),
-        n.useListener(a.Cmd, ["delete_selected_chats"], P),
-        n.useListener(a.Cmd, ["mark_chat_unread"], w),
-        n.useListener(a.Cmd, ["pin_chat"], T),
-        n.useListener(a.Cmd, ["assign_chat"], F),
-        n.useListener(a.Cmd, ["favorite_chat"], D),
+        n.useListener(a.Cmd, ["mute_chat"], L),
+        n.useListener(a.Cmd, ["mute_chat_multiselect"], R),
+        n.useListener(a.Cmd, ["mute_chat_with_duration"], E),
+        n.useListener(a.Cmd, ["mute_chat_from_entrypoint"], S),
+        n.useListener(a.Cmd, ["archive_chat"], A),
+        n.useListener(a.Cmd, ["archive_chat_from_entrypoint"], w),
+        n.useListener(a.Cmd, ["clear_chat"], P),
+        n.useListener(a.Cmd, ["clear_selected_chats"], N),
+        n.useListener(a.Cmd, ["delete_selected_chats"], M),
+        n.useListener(a.Cmd, ["mark_chat_unread"], F),
+        n.useListener(a.Cmd, ["pin_chat"], x),
+        n.useListener(a.Cmd, ["assign_chat"], B),
+        n.useListener(a.Cmd, ["favorite_chat"], $),
         n.useListener(
           a.Cmd,
           ["send_star_msgs"],
@@ -980,29 +982,100 @@ __d(
           ["send_unstar_msgs"],
           o("WAWebActionListenerHelpers").handleSendUnstarMsgs,
         ),
-        n.useListener(a.Cmd, ["send_delete_msgs"], B),
-        n.useListener(a.Cmd, ["send_revoke_msgs"], q),
-        n.useListener(a.Cmd, ["delete_or_exit_chat"], I),
-        n.useListener(a.Cmd, ["delete_or_exit_chat_from_entrypoint"], k),
-        n.useListener(a.Cmd, ["product_image_viewer_modal"], h),
-        n.useListener(a.Cmd, ["mute_all_reactions"], E),
-        n.useListener(a.Cmd, ["attach_product"], g),
-        n.useListener(a.Cmd, ["show_country_selector_popup"], V),
-        n.useListener(a.Cmd, "show_merchant_details_entity_type_popup", U),
+        n.useListener(a.Cmd, ["send_delete_msgs"], q),
+        n.useListener(a.Cmd, ["send_revoke_msgs"], V),
+        n.useListener(a.Cmd, ["delete_or_exit_chat"], D),
+        n.useListener(a.Cmd, ["delete_or_exit_chat_from_entrypoint"], T),
+        n.useListener(a.Cmd, ["product_image_viewer_modal"], g),
+        n.useListener(a.Cmd, ["mute_all_reactions"], I),
+        n.useListener(a.Cmd, ["attach_product"], p),
+        n.useListener(a.Cmd, ["show_country_selector_popup"], G),
+        n.useListener(a.Cmd, "show_merchant_details_entity_type_popup", H),
         n.useListener(a.Cmd, ["open_groups_v4_invite_request_flow"], y),
-        n.useListener(a.Cmd, ["open_profile"], C),
-        n.useListener(a.Cmd, ["open_command_palette"], H),
+        n.useListener(a.Cmd, ["open_profile"], v),
+        n.useListener(a.Cmd, ["open_command_palette"], z),
         r("useWAWebBotActionListeners")(i, l),
         r("useWAWebCustomerManagerActionListeners")(i, l),
         r("useWAWebCommunityActionListeners")(),
         r("useWAWebNewsletterActionListeners")(),
-        n.useListener(a.Cmd, ["trigger_bugreport_v2"], G),
-        n.useListener(a.Cmd, ["open_event_info_drawer"], z),
-        n.useListener(a.Cmd, ["change_ai_reply_status"], O),
+        n.useListener(a.Cmd, ["trigger_bugreport_v2"], j),
+        n.useListener(a.Cmd, ["open_event_info_drawer"], K),
+        n.useListener(a.Cmd, ["change_ai_reply_status"], W),
         null
       );
     }
-    ((f.displayName = f.name + " [from " + i.id + "]"), (l.default = f));
+    y.displayName = y.name + " [from " + i.id + "]";
+    function C(e) {
+      try {
+        return e == null ? void 0 : e();
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "[qbm] mute attribution claim failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("qbm-mute-attribution-claim-failed"),
+          null
+        );
+      }
+    }
+    function b(e) {
+      var t = e.chat,
+        n = e.mutePromise,
+        a = e.muteWamEntryPoint,
+        i = e.settleQbmAttribution,
+        l = {
+          chat: t,
+          threadActionEntryPoint: o(
+            "WAWebQbmThreadLevelActionLogEventLazy",
+          ).threadActionEntryPointFromMuteEntryPoint(a),
+          threadLevelAction: "MUTE",
+        };
+      if (i == null) {
+        o("WAWebQbmThreadLevelActionLogEventLazy").logQbmThreadLevelAction(l);
+        return;
+      }
+      n.then(
+        function (e) {
+          return (e == null ? void 0 : e.status) === 200;
+        },
+        function (e) {
+          return (
+            o("WALogger")
+              .WARN(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                    "[qbm] attributed mute failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("qbm-attributed-mute-failed"),
+            !1
+          );
+        },
+      )
+        .then(function (e) {
+          o("WAWebQbmThreadLevelActionLogEventLazy").logQbmThreadLevelAction(
+            babelHelpers.extends({}, l, i(e)),
+          );
+        })
+        .catch(function (e) {
+          o("WALogger")
+            .WARN(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "[qbm] mute row settle failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("qbm-mute-row-settle-failed");
+        });
+    }
+    l.default = y;
   },
   226,
 );

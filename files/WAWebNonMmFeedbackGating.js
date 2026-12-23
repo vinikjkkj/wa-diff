@@ -11,8 +11,15 @@ __d(
     function s() {
       return o("WAWebABProps").getABPropConfigValue("non_mm_ini_ui_enabled");
     }
+    function u() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "non_mm_ini_logging_enabled",
+        { suppressExposure: !0 },
+      );
+    }
     ((l.isNonMmFeedbackPrereqEnabled = e),
-      (l.readNonMmFeedbackUiEnabledWithExposure = s));
+      (l.readNonMmFeedbackUiEnabledWithExposure = s),
+      (l.isNonMmFeedbackLoggingEnabled = u));
   },
   98,
 );

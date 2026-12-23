@@ -468,22 +468,25 @@ __d(
               ? !0
               : this.supportedTypes.has(t);
           }),
-          (a.$AttachMediaImpl$p_29 = async function (t, n, r) {
-            var e;
-            if (((this.originalAttachment = t), r !== !0)) {
-              var a = await ((e = this.$AttachMediaImpl$p_8) != null
+          (a.$AttachMediaImpl$p_29 = async function (t) {
+            var e,
+              n = t.attachmentPromise,
+              r = t.file,
+              a = t.isGif;
+            if (((this.originalAttachment = n), a !== !0)) {
+              var i = await ((e = this.$AttachMediaImpl$p_8) != null
                   ? e
                   : this.$AttachMediaImpl$p_16({
-                      file: n,
+                      file: r,
                       signal: new AbortController().signal,
                     })),
-                i = a.height,
-                l = a.width;
-              ((this.hdEligible = o("WAWebHDMediaUtils").isHdPhoto(i, l)),
+                l = i.height,
+                s = i.width;
+              ((this.hdEligible = o("WAWebHDMediaUtils").isHdPhoto(l, s)),
                 this.hdEligible &&
-                  (await this.$AttachMediaImpl$p_30(n, {
-                    height: i,
-                    width: l,
+                  (await this.$AttachMediaImpl$p_30(r, {
+                    height: l,
+                    width: s,
                   })));
             }
           }),
@@ -622,7 +625,11 @@ __d(
                 if (p) {
                   if (
                     e.$AttachMediaImpl$p_33() ||
-                    (await e.$AttachMediaImpl$p_29(t, l, c.isGif),
+                    (await e.$AttachMediaImpl$p_29({
+                      attachmentPromise: t,
+                      file: l,
+                      isGif: c.isGif,
+                    }),
                     e.$AttachMediaImpl$p_33())
                   )
                     return e.$AttachMediaImpl$p_19(t);
@@ -661,7 +668,11 @@ __d(
                   };
                 (c.type === o("WAWebMsgType").MSG_TYPE.IMAGE &&
                   !p &&
-                  (await e.$AttachMediaImpl$p_29(t, l, c.isGif)),
+                  (await e.$AttachMediaImpl$p_29({
+                    attachmentPromise: t,
+                    file: l,
+                    isGif: c.isGif,
+                  })),
                   c.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
                     _ &&
                     ((g.fullPreview = _.url),

@@ -75,8 +75,7 @@ __d(
         l.map(async function (t) {
           var l, s;
           (t.id instanceof r("WAWebMsgKey") ||
-            (t.self != null,
-            Z++,
+            (Z++,
             (t.id = new (r("WAWebMsgKey"))({
               from: t.from,
               to: t.to,

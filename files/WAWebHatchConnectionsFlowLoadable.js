@@ -16,23 +16,27 @@ __d(
     "use strict";
     var e,
       u = e || (e = o("react")),
-      c = e.useState,
-      d = !1,
-      m = r("WAWebLazyLoadedRetriable")(async function () {
+      c = e,
+      d = c.useContext,
+      m = c.useState,
+      p = !1,
+      _ = u.createContext("settings"),
+      f = r("WAWebLazyLoadedRetriable")(async function () {
         var e = await r("JSResourceForInteraction")(
           "WAWebHatchConnectionsFlow.react",
         )
           .__setRef("WAWebHatchConnectionsFlowLoadable")
           .load();
-        return ((d = !0), e);
+        return ((p = !0), e);
       }, "WAWebHatchConnectionsFlow"),
-      p = r("react-loadable")({
-        loader: m,
+      g = r("react-loadable")({
+        loader: f,
         loading: function (t) {
-          return u.jsx(f, { error: !!t.error });
+          return u.jsx(y, { error: !!t.error });
         },
       });
-    function _(e) {
+    function h(e) {
+      var t;
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
           var t;
@@ -41,31 +45,36 @@ __d(
         u.jsx(r("WAWebHatchM2MConsentGate.react"), {
           onClose: e.onClose,
           title: s._(/*BTDS*/ ""),
-          children: u.jsx(p, babelHelpers.extends({}, e)),
+          children: u.jsx(_.Provider, {
+            value: (t = e.entryPoint) != null ? t : "settings",
+            children: u.jsx(g, babelHelpers.extends({}, e)),
+          }),
         })
       );
     }
-    _.displayName = _.name + " [from " + i.id + "]";
-    function f(e) {
+    h.displayName = h.name + " [from " + i.id + "]";
+    function y(e) {
       var t = e.error,
-        n = c(
+        n = m(
           o("WAWebHatchConnectionsAiSession")
             .readHatchConnectionsVisitAiSessionId,
         ),
-        a = n[0];
+        a = n[0],
+        i = d(_);
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
-          d ||
+          p ||
             o("WAWebHatchConnectionsLogging").logHatchConnections(
               { action: "connections_page_impression", list_state: "loading" },
               a,
+              i,
             );
         }),
         u.jsx(r("WAWebHatchLoadingDrawer.react"), { error: t })
       );
     }
-    ((f.displayName = f.name + " [from " + i.id + "]"),
-      (l.WAWebHatchConnectionsFlowLoadable = _));
+    ((y.displayName = y.name + " [from " + i.id + "]"),
+      (l.WAWebHatchConnectionsFlowLoadable = h));
   },
   226,
 );

@@ -28,8 +28,8 @@ __d(
           value: 10,
         },
         username: {
-          options: { minWidth: 160 },
-          preferredWidth: 220,
+          options: { minWidth: 200 },
+          preferredWidth: 240,
           shrink: 1,
           type: "proportional",
           value: 10,

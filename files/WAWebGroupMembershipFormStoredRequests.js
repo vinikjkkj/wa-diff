@@ -109,6 +109,9 @@ __d(
           !0);
     }
     function C(e) {
+      return b(e).request;
+    }
+    function b(e) {
       var t =
           o(
             "WAWebGroupMembershipFormGating",
@@ -153,23 +156,25 @@ __d(
           },
           [n, a],
         ),
-        l = i.retry,
-        u = i.value;
+        l = i.loading,
+        u = i.retry,
+        d = i.value;
       return (
         c(
           function () {
-            return _(l);
+            return _(u);
           },
-          [l],
+          [u],
         ),
-        u
+        { isLoading: l, request: d }
       );
     }
     ((l.fetchStoredGroupMembershipFormRequest = f),
       (l.saveDevStoredGroupMembershipFormRequest = g),
       (l.clearStoredGroupMembershipFormRequest = h),
       (l.resubmitStoredGroupMembershipFormRequest = y),
-      (l.useStoredGroupMembershipFormRequest = C));
+      (l.useStoredGroupMembershipFormRequest = C),
+      (l.useStoredGroupMembershipFormRequestState = b));
   },
   98,
 );

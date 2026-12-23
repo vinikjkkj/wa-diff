@@ -34,6 +34,7 @@ __d(
         "sweepGroupMembershipFormMemberAnswers",
       CLEANUP_SCHEDULED_MSG_REVEAL_KEYS: "cleanupScheduledMsgRevealKeys",
       CLEANUP_COEXV2_MESSAGING_STORES: "cleanupCoexV2MessagingStores",
+      CLEANUP_WORK_COPY_RECEIPTS: "cleanupWorkCopyReceipts",
       CLEANUP_GROUP_ROOT_KEYS: "cleanupGroupRootKeys",
       GROUP_ROOT_KEY_RECOVERY: "groupRootKeyRecovery",
       CLEANUP_3PD_SIGNALS_TABLE: "cleanup3PDSignalsTable",

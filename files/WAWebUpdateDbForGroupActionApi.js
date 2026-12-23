@@ -24,6 +24,7 @@ __d(
     "WAWebGroupHistoryParticipantJob",
     "WAWebGroupMembershipApprovalRequestsJob",
     "WAWebGroupMembershipFormCleanupEntryPoints",
+    "WAWebGroupMembershipFormMemberAnswersEntryPoints",
     "WAWebGroupMetadataGetters",
     "WAWebGroupParticipantsJob",
     "WAWebGroupQueryBridge",
@@ -112,7 +113,11 @@ __d(
             return o("WAWebUserUtils").isMeAccount(t);
           });
           if (
-            (O && o("WAWebGroupDataEpoch").beginGroupJoin(i),
+            (O &&
+              (o("WAWebGroupDataEpoch").beginGroupJoin(i),
+              o(
+                "WAWebGroupMembershipFormCleanupEntryPoints",
+              ).deleteAllGroupMembershipFormMemberAnswers(i)),
             A.push(
               o("WAWebGroupParticipantsJob")
                 .addParticipantsJob({
@@ -140,15 +145,25 @@ __d(
                 }),
             ),
             A.push(
-              o(
-                "WAWebGroupMembershipApprovalRequestsJob",
-              ).removeMembershipApprovalRequestsJob(
-                i,
-                n.participants.map(function (e) {
-                  return e.id;
+              o("WAWebGroupMembershipFormMemberAnswersEntryPoints")
+                .keepGroupMembershipFormAnswersOfNewMembers(
+                  i,
+                  n.participants.filter(function (e) {
+                    var t = e.id;
+                    return !o("WAWebUserUtils").isMeAccount(t);
+                  }),
+                )
+                .then(function () {
+                  return o(
+                    "WAWebGroupMembershipApprovalRequestsJob",
+                  ).removeMembershipApprovalRequestsJob(
+                    i,
+                    n.participants.map(function (e) {
+                      return e.id;
+                    }),
+                    a,
+                  );
                 }),
-                a,
-              ),
             ),
             A.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(i, {
@@ -220,21 +235,23 @@ __d(
                   a,
                 )
                 .then(function () {
-                  !U &&
+                  if (
+                    !U &&
                     n.reason !==
-                      o("WAWebGroupType").REMOVE_REASON
-                        .DEFAULT_SUBGROUP_DEMOTE &&
-                    o(
+                      o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE
+                  ) {
+                    var e = n.participants.map(function (e) {
+                      var t = e.id,
+                        n = e.lid;
+                      return n != null ? n : t;
+                    });
+                    (o(
                       "WAWebGroupMembershipFormCleanupEntryPoints",
-                    ).deleteGroupMembershipFormIdentityRecords(
-                      r,
-                      n.participants.map(function (e) {
-                        var t = e.id,
-                          n = e.lid;
-                        return n != null ? n : t;
-                      }),
-                      G,
-                    );
+                    ).deleteGroupMembershipFormIdentityRecords(r, e, G),
+                      o(
+                        "WAWebGroupMembershipFormCleanupEntryPoints",
+                      ).deleteGroupMembershipFormMemberAnswers(r, e, t.ts));
+                  }
                 })
                 .catch(
                   o("WAFilteredCatch").filteredCatch(
@@ -339,6 +356,9 @@ __d(
                 "WAWebGroupGetMembershipApprovalRequestsJob",
               ).removeAllMembershipApprovalRequestsAfterWrites(i),
             ),
+            o(
+              "WAWebGroupMembershipFormCleanupEntryPoints",
+            ).deleteAllGroupMembershipFormMemberAnswers(i),
             A.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                 i,
@@ -906,9 +926,12 @@ __d(
             o("WAWebGroupMembershipApprovalRequestsJob")
               .removeMembershipApprovalRequestsJob(i, n.requests, a)
               .then(function () {
-                o(
+                (o(
                   "WAWebGroupMembershipFormCleanupEntryPoints",
-                ).deleteGroupMembershipFormIdentityRecords(i, n.requests);
+                ).deleteGroupMembershipFormIdentityRecords(i, n.requests),
+                  o(
+                    "WAWebGroupMembershipFormCleanupEntryPoints",
+                  ).deleteGroupMembershipFormRequesterAnswers(i, n.requests));
               }),
           );
           break;

@@ -1,6 +1,11 @@
 __d(
   "WAWebAeaIdentityBusinessRead",
-  ["WAWebApiVerifiedBusinessName", "WAWebBotUtils", "WAWebODS"],
+  [
+    "WAWebApiContact",
+    "WAWebApiVerifiedBusinessName",
+    "WAWebBotUtils",
+    "WAWebODS",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = 16;
     function s(t) {
@@ -15,7 +20,7 @@ __d(
             o = 0,
             a = function () {
               var r = t.slice(i, i + e);
-              if (r.length > 1 && r.every(d)) {
+              if (r.length > 1 && r.every(m)) {
                 var a = {
                   users: r.map(function (e) {
                     return e.user;
@@ -71,13 +76,25 @@ __d(
     function c(e) {
       var t = new Set();
       for (var n of e) {
-        var r = n.user;
-        if (!r.isLid() || r.device != null || t.has(r.user)) return !1;
-        t.add(r.user);
+        var r = n.user,
+          o = d(r);
+        if (o == null || t.has(o.user)) return !1;
+        t.add(o.user);
       }
       return !0;
     }
     function d(e) {
+      if (e.device != null) return null;
+      if (e.isLid()) return e;
+      if (!e.isRegularUserPn() || e.isHosted()) return null;
+      var t = o("WAWebApiContact").getCurrentLid(e);
+      return t != null &&
+        t.isRegularUser() &&
+        !t.equals(o("WAWebBotUtils").META_BOT_LID_WID)
+        ? t
+        : null;
+    }
+    function m(e) {
       var t = e.aeaEvidence,
         n = e.user;
       return (

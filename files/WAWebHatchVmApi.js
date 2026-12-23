@@ -9,21 +9,26 @@ __d(
       c = 400,
       d = "already exists; set replace_existing=true",
       m = "custom_connector_name_taken",
-      p = {
+      p = "VM rejected the request",
+      _ = /^VM returned HTTP \d+$/;
+    function f(e) {
+      return e === p || _.test(e);
+    }
+    var g = {
         detail: "Scheduled task ID is invalid",
         kind: "Failure",
         reason: "TRANSPORT",
       },
-      _ = { detail: "Approval ID is invalid", kind: "Failure" },
-      f = {
+      h = { detail: "Approval ID is invalid", kind: "Failure" },
+      y = {
         detail: "Peer image ID is invalid",
         kind: "Failure",
         reason: "TRANSPORT",
       };
-    function g(e) {
+    function C(e) {
       return e != null && typeof e == "object" && !Array.isArray(e);
     }
-    function h(e, t, n, r) {
+    function b(e, t, n, r) {
       var o = r === void 0 ? {} : { errorCode: r };
       return n === void 0
         ? babelHelpers.extends({}, o, {
@@ -38,7 +43,7 @@ __d(
             value: n,
           });
     }
-    var y = (function () {
+    var v = (function () {
       function t(e) {
         this.$1 = e;
       }
@@ -73,7 +78,7 @@ __d(
           return this.$1.openStream(
             {
               accept: "application/x-ndjson",
-              body: v({ capabilities: [].concat(t) }),
+              body: L({ capabilities: [].concat(t) }),
               method: "POST",
               path: o("WAWebHatchVmTransport").JarvisPaths.ACTIVITY_SUBSCRIBE,
             },
@@ -101,7 +106,7 @@ __d(
         (r.deleteScheduledTask = function (t, n) {
           var e = o("WAWebHatchVmTransport").JarvisPaths.SCHEDULED_TASK(t);
           return e == null
-            ? Promise.resolve(p)
+            ? Promise.resolve(g)
             : this.request(
                 "DELETE",
                 e,
@@ -117,7 +122,7 @@ __d(
             n,
           );
           return e == null
-            ? Promise.resolve(p)
+            ? Promise.resolve(g)
             : this.request(
                 "GET",
                 e,
@@ -129,7 +134,7 @@ __d(
         (r.approvalDetail = function (t, n) {
           var e = o("WAWebHatchVmTransport").JarvisPaths.APPROVAL_DETAIL(t);
           return e == null
-            ? Promise.resolve(_)
+            ? Promise.resolve(h)
             : this.request(
                 "GET",
                 e,
@@ -211,7 +216,7 @@ __d(
               var c = a.body,
                 d = a.statusCode;
               return d < 200 || d >= 300
-                ? h("VM returned HTTP " + d, d)
+                ? b("VM returned HTTP " + d, d)
                 : { kind: "Ok", value: c };
             }
             throw Error(
@@ -222,7 +227,7 @@ __d(
         }),
         (r.peerImage = function (t, n, r, a) {
           var e = o("WAWebHatchVmTransport").JarvisPaths.PEERS_IMAGE(t, n, r);
-          return e == null ? Promise.resolve(f) : this.computerScreenshot(e, a);
+          return e == null ? Promise.resolve(y) : this.computerScreenshot(e, a);
         }),
         (r.peerConnectIntroImage = function (t, n) {
           return this.computerScreenshot(
@@ -234,7 +239,7 @@ __d(
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CLIENT_REGISTER_CAPABILITIES,
-            { body: v(t), responseShape: "flat-or-envelope" },
+            { body: L(t), responseShape: "flat-or-envelope" },
           );
         }),
         (r.connectors = function (t, n) {
@@ -302,7 +307,7 @@ __d(
           return this.request(
             "PATCH",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_POLICY(t),
-            { body: v({ connector: t, methods: n }), service: "sentinel" },
+            { body: L({ connector: t, methods: n }), service: "sentinel" },
           );
         }),
         (r.connectorResetPermissions = function (t) {
@@ -310,7 +315,7 @@ __d(
             "DELETE",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_POLICY(t),
             {
-              body: v({ reason: "settings_permissions_connector_reset" }),
+              body: L({ reason: "settings_permissions_connector_reset" }),
               service: "sentinel",
             },
           );
@@ -333,7 +338,7 @@ __d(
           return this.request(
             "PATCH",
             o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_SETTINGS,
-            { body: v(t), service: "sentinel" },
+            { body: L(t), service: "sentinel" },
           );
         }),
         (r.activePermissions = function (t, n) {
@@ -361,14 +366,14 @@ __d(
           return this.request(
             "PATCH",
             o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_SCOPE(t, n),
-            { body: v(r), service: "sentinel" },
+            { body: L(r), service: "sentinel" },
           );
         }),
         (r.activePermissionSetMode = function (t) {
           return this.request(
             "PATCH",
             o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_ACTIVE,
-            { body: v(t), service: "sentinel" },
+            { body: L(t), service: "sentinel" },
           );
         }),
         (r.permissionRevoke = function (t, n) {
@@ -378,7 +383,7 @@ __d(
               "POST",
               o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_REVOKE,
               {
-                body: v(
+                body: L(
                   babelHelpers.extends({}, t, { actor: "web", reason: n }),
                 ),
                 service: "sentinel",
@@ -391,7 +396,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_RESET,
             {
-              body: v({ reason: "settings_permissions_reset" }),
+              body: L({ reason: "settings_permissions_reset" }),
               service: "sentinel",
             },
           );
@@ -408,7 +413,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.WALLET_PREFERENCE_SAVE,
             {
-              body: v(t),
+              body: L(t),
               responseShape: "flat-or-envelope",
               service: "daemon",
             },
@@ -422,11 +427,11 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_SCOPE_LINK(t, n),
             {
-              body: v(
+              body: L(
                 babelHelpers.extends(
                   {},
                   e == null ? {} : { callback_client: e },
-                  b(r),
+                  R(r),
                 ),
               ),
             },
@@ -455,7 +460,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.FOA_AUTH_CALLBACK,
             babelHelpers.extends({}, r, {
-              body: v({ account_ids: Array.from(new Set(n)), provider: t }),
+              body: L({ account_ids: Array.from(new Set(n)), provider: t }),
               service: "authd",
             }),
           );
@@ -465,7 +470,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.API_KEY_AUTH_CALLBACK,
             babelHelpers.extends({}, a, {
-              body: v(
+              body: L(
                 r == null
                   ? { key: n, provider: t }
                   : { key: n, provider: t, session_id: r },
@@ -480,7 +485,7 @@ __d(
             o("WAWebHatchVmTransport").JarvisPaths.CONSENT_AUTH_CALLBACK,
             babelHelpers.extends({}, r, {
               allowEmptySuccess: !0,
-              body: v(
+              body: L(
                 n == null ? { provider: t } : { provider: t, session_id: n },
               ),
               responseShape: "flat-or-envelope",
@@ -492,7 +497,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_CONNECT(t),
             babelHelpers.extends({}, r, {
-              body: v(n == null ? {} : { session_id: n }),
+              body: L(n == null ? {} : { session_id: n }),
               responseShape: "flat-or-envelope",
             }),
           );
@@ -501,7 +506,7 @@ __d(
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CONNECTOR_DISCONNECT(t),
-            { body: v(n == null ? {} : { session_id: n }) },
+            { body: L(n == null ? {} : { session_id: n }) },
           );
         }),
         (r.peerInviteOpen = function (t, n, r) {
@@ -509,7 +514,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PEERS_INVITES_OPEN,
             babelHelpers.extends({}, r, {
-              body: v(babelHelpers.extends({ invitation_url: t }, b(n))),
+              body: L(babelHelpers.extends({ invitation_url: t }, R(n))),
               responseShape: "flat-or-envelope",
             }),
           );
@@ -519,7 +524,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.PEERS_INVITES_ACCEPT,
             babelHelpers.extends({}, r, {
-              body: v(babelHelpers.extends({ fragment: t }, b(n))),
+              body: L(babelHelpers.extends({ fragment: t }, R(n))),
               responseShape: "flat-or-envelope",
             }),
           );
@@ -564,13 +569,13 @@ __d(
             t,
             n,
           );
-          return e == null ? Promise.resolve(f) : this.computerScreenshot(e, r);
+          return e == null ? Promise.resolve(y) : this.computerScreenshot(e, r);
         }),
         (r.openChatSubscription = function (t, n) {
           return this.$1.openStream(
             {
               accept: "application/x-ndjson",
-              body: v({ chat_id: t }),
+              body: L({ chat_id: t }),
               method: "POST",
               path: o("WAWebHatchVmTransport").JarvisPaths.CHATS_SUBSCRIBE,
             },
@@ -582,7 +587,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.OAUTH_CALLBACK,
             {
-              body: v(babelHelpers.extends({ auth_intent: "connect" }, t)),
+              body: L(babelHelpers.extends({ auth_intent: "connect" }, t)),
               responseShape: "flat-or-envelope",
               service: "authd",
             },
@@ -608,14 +613,14 @@ __d(
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CREDENTIALS_CAPTURE,
-            { body: v(t), service: "authd", timeoutMs: u },
+            { body: L(t), service: "authd", timeoutMs: u },
           );
         }),
         (r.credentialUpdate = function (t) {
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CREDENTIALS_CATALOG_UPDATE,
-            { body: v(t), service: "authd", timeoutMs: u },
+            { body: L(t), service: "authd", timeoutMs: u },
           );
         }),
         (r.credentialDelete = function (t) {
@@ -623,7 +628,7 @@ __d(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CREDENTIALS_CATALOG_DELETE,
             {
-              body: v({ credential_type: "browser", id: t }),
+              body: L({ credential_type: "browser", id: t }),
               service: "authd",
               timeoutMs: u,
             },
@@ -633,17 +638,17 @@ __d(
           var e = await this.exchange(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CUSTOM_CONNECTORS_REGISTER,
-            { body: v(t), service: "authd", timeoutMs: u },
+            { body: L(t), service: "authd", timeoutMs: u },
           );
-          return C(e)
-            ? h("custom connector name already registered", c, void 0, m)
-            : S(e, "authd", "service-default", !1);
+          return S(e)
+            ? b("custom connector name already registered", c, void 0, m)
+            : E(e, "authd", "service-default", !1);
         }),
         (r.customConnectorList = function () {
           return this.request(
             "POST",
             o("WAWebHatchVmTransport").JarvisPaths.CUSTOM_CONNECTORS_LIST,
-            { body: v({}), service: "authd", timeoutMs: u },
+            { body: L({}), service: "authd", timeoutMs: u },
           );
         }),
         (r.connectorAccounts = function (t, n) {
@@ -661,7 +666,7 @@ __d(
               o("WAWebHatchOAuthCallbackClient").getHatchOAuthCallbackClient(),
               n,
             ),
-            { body: v({}) },
+            { body: L({}) },
           );
         }),
         (r.connectorAccountUnlink = function (t, n) {
@@ -671,7 +676,7 @@ __d(
               t,
               n,
             ),
-            { body: v({}) },
+            { body: L({}) },
           );
         }),
         (r.openEventSubscription = function (t, n, r) {
@@ -680,7 +685,7 @@ __d(
             this.$1.openStream(
               {
                 accept: "application/x-ndjson",
-                body: v(r),
+                body: L(r),
                 method: "POST",
                 path: t,
               },
@@ -690,7 +695,7 @@ __d(
         }),
         (r.browserTaskPost = function (t, n, r) {
           return this.$1.send({
-            body: r === void 0 ? void 0 : v(r),
+            body: r === void 0 ? void 0 : L(r),
             method: "POST",
             path: o("WAWebHatchVmTransport").JarvisPaths.BROWSER_TASK(t, n),
             timeoutMs: s,
@@ -712,7 +717,7 @@ __d(
           var e,
             o,
             a = await this.exchange(t, n, r);
-          return S(
+          return E(
             a,
             (e = r == null ? void 0 : r.service) != null ? e : "daemon",
             (o = r == null ? void 0 : r.responseShape) != null
@@ -747,20 +752,20 @@ __d(
         t
       );
     })();
-    function C(e) {
+    function S(e) {
       return (
         e.kind === "response" &&
         e.statusCode === c &&
         new TextDecoder().decode(e.body).includes(d)
       );
     }
-    function b(e) {
+    function R(e) {
       return e != null ? { session_id: e } : {};
     }
-    function v(e) {
+    function L(e) {
       return new TextEncoder().encode(JSON.stringify(e));
     }
-    function S(e, t, n, r) {
+    function E(e, t, n, r) {
       e: {
         var o = e;
         if (
@@ -797,7 +802,7 @@ __d(
         ) {
           var u = o.body,
             c = o.statusCode;
-          return R(u, c, t, n, r);
+          return k(u, c, t, n, r);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -805,73 +810,76 @@ __d(
         );
       }
     }
-    function R(e, t, n, r, o) {
+    function k(e, t, n, r, o) {
       var a = t < 200 || t >= 300,
         i = n !== "daemon";
-      if (E(e, a, i, o)) return { kind: "Ok", value: null };
+      if (T(e, a, i, o)) return { kind: "Ok", value: null };
       var l;
       try {
         l = JSON.parse(new TextDecoder().decode(e));
       } catch (e) {
         return a
-          ? h("VM returned HTTP " + t, t)
+          ? b("VM returned HTTP " + t, t)
           : { detail: "VM returned malformed JSON", kind: "Unreadable" };
       }
       var s = i || r === "flat-or-envelope",
         u = s ? l : void 0;
-      return k(l, i, r) ? I(l, t, u) : L(u, t, a);
+      return D(l, i, r) ? x(l, t, u) : I(u, t, a);
     }
-    function L(e, t, n) {
+    function I(e, t, n) {
       return n
-        ? h("VM returned HTTP " + t, t, e, x(e != null ? e : null))
+        ? b("VM returned HTTP " + t, t, e, N(e != null ? e : null))
         : e === void 0
           ? { detail: "VM returned an invalid envelope", kind: "Unreadable" }
           : { kind: "Ok", value: e };
     }
-    function E(e, t, n, r) {
+    function T(e, t, n, r) {
       return !t && e.length === 0 && (n || r);
     }
-    function k(e, t, n) {
+    function D(e, t, n) {
       var r;
       return (t && n !== "flat-or-envelope") ||
-        !g(e) ||
+        !C(e) ||
         typeof e.ok != "boolean"
         ? !1
         : e.ok === !1 ||
             n === "service-default" ||
             e.result !== void 0 ||
             typeof e.error == "string" ||
-            g((r = e.error) != null ? r : null);
+            C((r = e.error) != null ? r : null);
     }
-    function I(e, t, n) {
+    function x(e, t, n) {
       if (e.ok !== !0) {
         var r;
-        return h(D((r = e.error) != null ? r : null), t, T(e, n), x(e));
+        return b(P((r = e.error) != null ? r : null), t, $(e, n), N(e));
       }
       return t < 200 || t >= 300
-        ? h("VM returned HTTP " + t, t, e.result)
+        ? b("VM returned HTTP " + t, t, e.result)
         : e.result === void 0
           ? { detail: "VM envelope omitted result", kind: "Unreadable" }
           : { kind: "Ok", value: e.result };
     }
-    function T(e, t) {
+    function $(e, t) {
       return e.result === void 0 && e.error === void 0 ? t : e.result;
     }
-    function D(e) {
+    function P(e) {
       if (typeof e == "string") return e;
-      var t = g(e) ? e.message : null;
-      return typeof t == "string" ? t : "VM rejected the request";
+      var t = C(e) ? e.message : null;
+      return typeof t == "string" ? t : p;
     }
-    function x(e) {
+    function N(e) {
       var t;
-      if (g(e)) {
+      if (C(e)) {
         var n = (t = e.error) != null ? t : null,
-          r = g(n) ? n.code : null,
+          r = C(n) ? n.code : null,
           o = typeof r == "string" && r !== "" ? r : e.code;
         return typeof o == "string" && o !== "" ? o : void 0;
       }
     }
-    ((l.CUSTOM_CONNECTOR_NAME_TAKEN = m), (l.WAWebHatchVmApi = y));
+    ((l.CUSTOM_CONNECTOR_NAME_TAKEN = m),
+      (l.VM_REJECTED_DETAIL = p),
+      (l.isVmPlaceholderDetail = f),
+      (l.WAWebHatchVmApi = v));
   },
   98,
 );

@@ -6,6 +6,7 @@ __d(
     "WADeprecatedWapParser",
     "WALogger",
     "WAPromiseTimeout",
+    "WASmaxParseUtils",
     "WAWebABPropsLocalStorage",
     "WAWebAbPropsSyncJob",
     "WAWebBackendEventBus",
@@ -16,6 +17,8 @@ __d(
     "WAWebDbEncryptionKey",
     "WAWebEnvironment",
     "WAWebForceFlushWamBuffers",
+    "WAWebGroupMetaConfigEmergencyPush",
+    "WAWebGroupMetaConfigGating",
     "WAWebMediaHosts",
     "WAWebOfflineResumeUtils",
     "WAWebOfflineSyncQplSession",
@@ -39,13 +42,14 @@ __d(
       s,
       u,
       c,
-      d =
+      d,
+      m =
         n("cr:17219") == null
           ? void 0
           : n("cr:17219").getWindowsBridge(
               r("WAWebWindowsHybridBridgeInitiator").WAWebHandleSuccess,
             ),
-      m = new (r("WADeprecatedWapParser"))("successParser", function (e) {
+      p = new (r("WADeprecatedWapParser"))("successParser", function (e) {
         return (
           e.assertTag("success"),
           {
@@ -59,13 +63,13 @@ __d(
           }
         );
       });
-    async function p(t) {
+    async function _(t) {
       var a, i, l;
       (o("WAWebPageLoadLogging").addPageLoadQplPoint("success_received"),
         o("WAWebOfflineSyncQplSession").OfflineSyncQpl.mark(
           o("WAWebOfflineSyncQplSession").OfflineSyncPoint.SuccessReceived,
         ));
-      var s = m.parse(t);
+      var s = p.parse(t);
       if (s.error)
         return (
           o("WALogger").ERROR(
@@ -81,7 +85,7 @@ __d(
       var u = s.success;
       (o("WAWebChatdLoginOutcomeCounters").countChatdLoginAccepted(),
         o("WAWebChatdLoginIdentity").onChatdLoginSucceeded(),
-        _(),
+        f(),
         o("WAWebUpdateClockSkewUtils").updateClockSkew(u.ts),
         o("WAWebUpdateMeLidUtils").updateMeLid(
           u.lid != null ? o("WAWebWidFactory").createWid(u.lid) : null,
@@ -106,44 +110,68 @@ __d(
           "WAWebCryptoEncKeyHelper",
         ).generateFinalDbEncryptionAndFtsKeyForInvoker(c),
         o("WAWebOfflineResumeUtils").startGroupsAndContactsRestoreAtLogin(),
-        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && f(c),
-        d == null || (a = d.contacts) == null || a.initialize());
-      var p = (i = u.abpropsRefreshId) != null ? i : 0,
-        h = o("WAWebABPropsLocalStorage").getRefreshId(),
-        y = r("justknobx")._("2086"),
-        C = o("WAWebABPropsLocalStorage").getWebRefreshId();
+        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && h(c),
+        m == null || (a = m.contacts) == null || a.initialize());
+      var d = (i = u.abpropsRefreshId) != null ? i : 0,
+        _ = o("WAWebABPropsLocalStorage").getRefreshId(),
+        C = r("justknobx")._("2086"),
+        b = o("WAWebABPropsLocalStorage").getWebRefreshId();
       if (
-        (C !== y && o("WAWebABPropsLocalStorage").setWebRefreshId(y),
-        (p !== 0 && h !== p) || (y !== 0 && C !== y))
+        (b !== C && o("WAWebABPropsLocalStorage").setWebRefreshId(C),
+        (d !== 0 && _ !== d) || (C !== 0 && b !== C))
       ) {
-        var b = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
-        b &&
+        var v = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
+        v &&
           (await o("WAWebAbPropsSyncJob").syncABPropsTask({
-            localRefreshId: h !== p ? h : C,
+            localRefreshId: _ !== d ? _ : b,
             shouldSendHash: !1,
           }));
       }
-      var v = (l = u.groupAbpropsRefreshId) != null ? l : 0,
-        S = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
-      (v !== 0 &&
-        v !== S &&
+      var S = (l = u.groupAbpropsRefreshId) != null ? l : 0,
+        R = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
+      (S !== 0 &&
+        S !== R &&
         o("WAWebABPropsLocalStorage").setGroupAbPropsEmergencyPushTimestamp(
           u.ts,
         ),
-        await g(1e3));
+        o("WAWebGroupMetaConfigGating").isGroupMetaConfigEnabled() && g(t),
+        await y(1e3));
     }
-    function _() {
+    function f() {
       !o("WAWebWamDeviceLinkReporter").hasPendingDeviceLinkEvent() ||
         !r("justknobx")._("8929") ||
         (o("WAWebWamPageLoadReporter").startWamProcessing() &&
           o("WAWebForceFlushWamBuffers").forceFlushAllWamAndQplBuffers(!1));
     }
-    async function f(e) {
-      var t = d == null ? void 0 : d.serverEncKeySaltBridge;
-      if (t == null) {
-        o("WALogger").ERROR(
+    function g(e) {
+      var t = o("WASmaxParseUtils").optional(
+        o("WASmaxParseUtils").attrIntRange,
+        e,
+        "mc_ep_version",
+        0,
+        void 0,
+      );
+      if (!t.success) {
+        o("WALogger").WARN(
           s ||
             (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[group-mc] could not read mc_ep_version from success: ",
+              "",
+            ])),
+          t.error,
+        );
+        return;
+      }
+      o("WAWebGroupMetaConfigEmergencyPush").noteGroupMetaConfigEpVersion(
+        t.value,
+      );
+    }
+    async function h(e) {
+      var t = m == null ? void 0 : m.serverEncKeySaltBridge;
+      if (t == null) {
+        o("WALogger").ERROR(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
               "[saveServerEncKeySalt] bridge unavailable",
             ])),
         );
@@ -153,7 +181,7 @@ __d(
         r = o("WABase64").encodeB64(n.encode(e));
       await t.setServerEncKeySalt(r);
     }
-    async function g(e) {
+    async function y(e) {
       try {
         await o("WAPromiseTimeout").promiseTimeout(
           o("WAWebMediaHosts").mediaHosts.forceRefresh(
@@ -165,16 +193,16 @@ __d(
         e instanceof o("WACustomError").TimeoutError
           ? o("WALogger")
               .LOG(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
                     "fetching mms4 hosts on startup exceeded timeout",
                   ])),
               )
               .sendLogs("mms4-fetch-host-timeout", { sampling: 0 })
           : o("WALogger")
               .ERROR(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
                     "fetching mms4 hosts on startup failed: ",
                     "",
                   ])),
@@ -183,7 +211,7 @@ __d(
               .sendLogs("mms4-fetch-host-failed");
       }
     }
-    l.default = p;
+    l.default = _;
   },
   98,
 );

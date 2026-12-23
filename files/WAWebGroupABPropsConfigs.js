@@ -21,6 +21,7 @@ __d(
       ],
       group_history_settings_toggle_ui_group_level: [23246, "bool", !1, !1],
       group_settings_ia_group_level: [35639, "int", -1, -1],
+      in_chat_expanded_pinboard_enabled_group_level: [48096, "int", -1, -1],
       member_tag_chip_on_bubble_version_group_level: [35227, "int", -1, -1],
       member_tag_chip_on_contact_card_group_level_enabled: [
         36156,
@@ -29,6 +30,12 @@ __d(
         !1,
       ],
       member_tag_chip_on_preview_group_level_enabled: [36504, "bool", !1, !1],
+      pinned_message_banner_notch_animation_enabled_group_level: [
+        48097,
+        "int",
+        -1,
+        -1,
+      ],
       pinned_messages_infinite_sender_group_level_enabled: [
         38083,
         "bool",

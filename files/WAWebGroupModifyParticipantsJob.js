@@ -8,6 +8,7 @@ __d(
     "WASmaxGroupsRemoveParticipantsRPC",
     "WAWebBackendErrors",
     "WAWebCoreActionsODS",
+    "WAWebGroupRemoveParticipantWids",
     "WAWebGroupsPrivacyTokenUtils",
     "WAWebJidToWid",
     "WAWebLidMigrationUtils",
@@ -19,33 +20,41 @@ __d(
     "WAWebWidFactory",
     "WAWebWidToJid",
     "cr:2754",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d, m, p, _, f, g, h, y, C;
-    async function b(t, n, r) {
-      var a = T(n, r, "remove"),
-        i = await o(
+    async function b(t, n, a) {
+      var i = r("justknobx")._("1426")
+          ? o("WAWebGroupRemoveParticipantWids").toRemoveParticipantWids(n)
+          : T(n, a, "remove"),
+        l = new Map(
+          i.map(function (e, t) {
+            return [o("WAWebWidToJid").widToUserJid(e), n[t]];
+          }),
+        ),
+        u = await o(
           "WASmaxGroupsRemoveParticipantsRPC",
         ).sendRemoveParticipantsRPC({
-          participantArgs: a.map(function (e) {
-            return { participantJid: o("WAWebWidToJid").widToUserJid(e) };
+          participantArgs: Array.from(l.keys(), function (e) {
+            return { participantJid: e };
           }),
           iqTo: o("WAWebWidToJid").widToGroupJid(t),
           hasRemoveLinkedGroupsTrue: !1,
         });
       e: {
-        var l = i;
+        var c = u;
         if (
-          ((typeof l == "object" && l !== null) || typeof l == "function") &&
-          l.name === "RemoveParticipantsResponseSuccess" &&
-          ((typeof l.value == "object" && l.value !== null) ||
-            typeof l.value == "function") &&
-          "removeParticipant" in l.value
+          ((typeof c == "object" && c !== null) || typeof c == "function") &&
+          c.name === "RemoveParticipantsResponseSuccess" &&
+          ((typeof c.value == "object" && c.value !== null) ||
+            typeof c.value == "function") &&
+          "removeParticipant" in c.value
         ) {
-          var u = l.value.removeParticipant,
-            c = u;
+          var d = c.value.removeParticipant,
+            m = d;
           if (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()) {
-            var d = c.reduce(function (e, t) {
+            var p = m.reduce(function (e, t) {
               var n,
                 r = t.jid,
                 a = (n = t.usernameAttMixin) == null ? void 0 : n.username;
@@ -58,29 +67,33 @@ __d(
                 e
               );
             }, []);
-            d.length > 0 && (await o("WAWebSetUsernameJob").setUsernamesJob(d));
+            p.length > 0 && (await o("WAWebSetUsernameJob").setUsernamesJob(p));
           }
           return {
             status: 207,
-            participants: c.map(function (e) {
+            participants: m.map(function (e) {
               var t,
                 n,
                 r,
-                a =
+                a,
+                i =
                   (t =
                     e.participantNotInGroupOrParticipantNotAllowedOrParticipantNotAcceptableOrRemoveParticipantsLinkedGroupsServerErrorMixinGroup) ==
                   null
                     ? void 0
                     : t.value.error;
               return {
-                userWid: o("WAWebJidToWid").userJidToUserWid(e.jid),
-                username:
-                  (n =
-                    (r = e.usernameAttMixin) == null ? void 0 : r.username) !=
-                  null
+                userWid:
+                  (n = l.get(e.jid)) != null
                     ? n
+                    : o("WAWebJidToWid").userJidToUserWid(e.jid),
+                username:
+                  (r =
+                    (a = e.usernameAttMixin) == null ? void 0 : a.username) !=
+                  null
+                    ? r
                     : null,
-                code: a != null ? a : "200",
+                code: i != null ? i : "200",
                 invite_code: null,
                 invite_code_exp: null,
               };
@@ -88,58 +101,27 @@ __d(
           };
         }
         if (
-          ((typeof l == "object" && l !== null) || typeof l == "function") &&
-          l.name === "RemoveParticipantsResponseClientError" &&
-          ((typeof l.value == "object" && l.value !== null) ||
-            typeof l.value == "function") &&
-          ((typeof l.value.errorRemoveParticipantsClientErrors == "object" &&
-            l.value.errorRemoveParticipantsClientErrors !== null) ||
-            typeof l.value.errorRemoveParticipantsClientErrors == "function") &&
-          ((typeof l.value.errorRemoveParticipantsClientErrors.value ==
+          ((typeof c == "object" && c !== null) || typeof c == "function") &&
+          c.name === "RemoveParticipantsResponseClientError" &&
+          ((typeof c.value == "object" && c.value !== null) ||
+            typeof c.value == "function") &&
+          ((typeof c.value.errorRemoveParticipantsClientErrors == "object" &&
+            c.value.errorRemoveParticipantsClientErrors !== null) ||
+            typeof c.value.errorRemoveParticipantsClientErrors == "function") &&
+          ((typeof c.value.errorRemoveParticipantsClientErrors.value ==
             "object" &&
-            l.value.errorRemoveParticipantsClientErrors.value !== null) ||
-            typeof l.value.errorRemoveParticipantsClientErrors.value ==
+            c.value.errorRemoveParticipantsClientErrors.value !== null) ||
+            typeof c.value.errorRemoveParticipantsClientErrors.value ==
               "function") &&
-          "code" in l.value.errorRemoveParticipantsClientErrors.value &&
-          "text" in l.value.errorRemoveParticipantsClientErrors.value
+          "code" in c.value.errorRemoveParticipantsClientErrors.value &&
+          "text" in c.value.errorRemoveParticipantsClientErrors.value
         ) {
-          var m = l.value.errorRemoveParticipantsClientErrors.value.code,
-            p = l.value.errorRemoveParticipantsClientErrors.value.text;
+          var _ = c.value.errorRemoveParticipantsClientErrors.value.code,
+            f = c.value.errorRemoveParticipantsClientErrors.value.text;
           return (
             o("WALogger").WARN(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "error sending remove group participants iq: ",
-                  "",
-                ])),
-              m,
-            ),
-            Promise.reject(
-              new (o("WAWebBackendErrors").ServerStatusCodeError)(+m, p),
-            )
-          );
-          break e;
-        }
-        if (
-          ((typeof l == "object" && l !== null) || typeof l == "function") &&
-          l.name === "RemoveParticipantsResponseServerError" &&
-          ((typeof l.value == "object" && l.value !== null) ||
-            typeof l.value == "function") &&
-          ((typeof l.value.errorServerErrors == "object" &&
-            l.value.errorServerErrors !== null) ||
-            typeof l.value.errorServerErrors == "function") &&
-          ((typeof l.value.errorServerErrors.value == "object" &&
-            l.value.errorServerErrors.value !== null) ||
-            typeof l.value.errorServerErrors.value == "function") &&
-          "code" in l.value.errorServerErrors.value &&
-          "text" in l.value.errorServerErrors.value
-        ) {
-          var _ = l.value.errorServerErrors.value.code,
-            f = l.value.errorServerErrors.value.text;
-          return (
-            o("WALogger").WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
                   "error sending remove group participants iq: ",
                   "",
                 ])),
@@ -151,9 +133,40 @@ __d(
           );
           break e;
         }
+        if (
+          ((typeof c == "object" && c !== null) || typeof c == "function") &&
+          c.name === "RemoveParticipantsResponseServerError" &&
+          ((typeof c.value == "object" && c.value !== null) ||
+            typeof c.value == "function") &&
+          ((typeof c.value.errorServerErrors == "object" &&
+            c.value.errorServerErrors !== null) ||
+            typeof c.value.errorServerErrors == "function") &&
+          ((typeof c.value.errorServerErrors.value == "object" &&
+            c.value.errorServerErrors.value !== null) ||
+            typeof c.value.errorServerErrors.value == "function") &&
+          "code" in c.value.errorServerErrors.value &&
+          "text" in c.value.errorServerErrors.value
+        ) {
+          var g = c.value.errorServerErrors.value.code,
+            h = c.value.errorServerErrors.value.text;
+          return (
+            o("WALogger").WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "error sending remove group participants iq: ",
+                  "",
+                ])),
+              g,
+            ),
+            Promise.reject(
+              new (o("WAWebBackendErrors").ServerStatusCodeError)(+g, h),
+            )
+          );
+          break e;
+        }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            l,
+            c,
         );
       }
     }

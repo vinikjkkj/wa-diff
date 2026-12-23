@@ -4,6 +4,7 @@ __d(
     "fbt",
     "WALogger",
     "WAWebABProps",
+    "WAWebHatchLinkedAccountEpoch",
     "WAWebHatchVmConnection",
     "WAWebHatchVmCredentials",
     "WDSToastImperativeHost",
@@ -22,13 +23,26 @@ __d(
       );
     }
     function f() {
+      return h(!0);
+    }
+    function g() {
+      var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
+      return h(!1).then(function (t) {
+        return { consent: t, generation: e };
+      });
+    }
+    function h(t) {
       if (!_()) return Promise.resolve("allowed");
-      var t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
-        n = p;
-      if (n != null && n.generation === t) return n.read;
-      var r = b(t, 0)
-        .then(function (n) {
-          return t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
+      var n = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        r = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        a = p;
+      if (a != null && a.generation === n && a.accountEpoch === r)
+        return ((a.isTapWaiting = a.isTapWaiting || t), a.read);
+      var i = R(n, 0)
+        .then(function (t) {
+          return n !==
+            o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+            r !== o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
             ? "unknown"
             : (o("WALogger").LOG(
                 e ||
@@ -36,9 +50,9 @@ __d(
                     "hatch-m2m-consent: read ",
                     "",
                   ])),
-                n,
+                t,
               ),
-              n);
+              t);
         })
         .catch(function () {
           return (
@@ -55,38 +69,67 @@ __d(
         })
         .finally(function () {
           var e;
-          ((e = p) == null ? void 0 : e.read) === r && (p = null);
+          ((e = p) == null ? void 0 : e.read) === i && (p = null);
         });
-      return ((p = { generation: t, read: r }), r);
+      return (
+        (p = { accountEpoch: r, generation: n, isTapWaiting: t, read: i }),
+        i
+      );
     }
-    function g(e, t) {
+    function y(e, t, n) {
       if (!_()) {
         e();
         return;
       }
-      if (!h()) {
-        var n = o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
-        f().then(function (r) {
-          n === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
-            (r === "allowed" ? e() : (y(r), t == null || t()));
-        });
+      if (b()) {
+        n == null || n();
+        return;
       }
+      var r = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        a = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch();
+      f().then(function (i) {
+        if (
+          r !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+          a !== o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
+        ) {
+          n == null || n();
+          return;
+        }
+        i === "allowed" ? e() : (v(i), t == null || t());
+      });
     }
-    function h() {
-      var e;
+    async function C() {
+      if (!_()) return !0;
+      if (b()) return !1;
+      var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        t = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        n = await f();
+      return e !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+        t !== o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
+        ? !1
+        : n !== "allowed"
+          ? (v(n), !1)
+          : !0;
+    }
+    function b() {
+      var e = p;
       return (
-        ((e = p) == null ? void 0 : e.generation) ===
-        o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
+        e != null &&
+        e.isTapWaiting &&
+        e.generation ===
+          o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
+        e.accountEpoch ===
+          o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
       );
     }
-    function y(e) {
+    function v(e) {
       o("WDSToastImperativeHost").showWDSToast({
         dedupId: m,
-        message: C(e),
+        message: S(e),
         type: "error",
       });
     }
-    function C(e) {
+    function S(e) {
       return e === "not_accepted"
         ? s._(/*BTDS*/ "")
         : e === "unknown"
@@ -98,7 +141,7 @@ __d(
               );
             })();
     }
-    async function b(e, t) {
+    async function R(e, t) {
       var n = await o(
         "WAWebHatchVmCredentials",
       ).waWebHatchVmCredentials.readChannelTosStatus();
@@ -106,15 +149,15 @@ __d(
         return "unknown";
       var r = d[t];
       return n.kind !== "retryable" || r == null
-        ? v(n)
+        ? L(n)
         : (await new Promise(function (e) {
             return self.setTimeout(e, r);
           }),
           e !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
             ? "unknown"
-            : b(e, t + 1));
+            : R(e, t + 1));
     }
-    function v(e) {
+    function L(e) {
       return e.kind !== "ok"
         ? (o("WALogger")
             .WARN(
@@ -133,10 +176,12 @@ __d(
     }
     ((l.isHatchM2MFeatureConsentEnabled = _),
       (l.readHatchM2MConsent = f),
-      (l.continueAfterHatchM2MConsent = g),
-      (l.isHatchM2MConsentReadRunning = h),
-      (l.showHatchM2MConsentToast = y),
-      (l.hatchM2MConsentRefusalText = C));
+      (l.readHatchM2MConsentInBackground = g),
+      (l.continueAfterHatchM2MConsent = y),
+      (l.isHatchM2MActionAllowed = C),
+      (l.isHatchM2MConsentReadRunning = b),
+      (l.showHatchM2MConsentToast = v),
+      (l.hatchM2MConsentRefusalText = S));
   },
   226,
 );

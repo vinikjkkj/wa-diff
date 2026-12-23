@@ -151,6 +151,8 @@ __d(
     "cr:17219",
     "cr:19083",
     "cr:21431",
+    "cr:27562",
+    "cr:32375",
     "cr:34874",
     "cr:37719",
     "cr:37961",
@@ -200,10 +202,14 @@ __d(
         function () {
           return n("cr:37719");
         },
-      ),
-      F = 6e4,
-      O = !1;
-    function B() {
+      );
+    function F() {
+      var e;
+      return (e = n("cr:27562")) != null ? e : n("cr:32375");
+    }
+    var O = 6e4,
+      B = !1;
+    function W() {
       (r("WAWebSyncBootstrap").setupHistorySyncJobQuotaOverride(),
         o("WAWebBackendEventBus").BackendEventBus.onStorageInitializationError(
           async function () {
@@ -267,7 +273,7 @@ __d(
                     "[StartBackend]: start initial setup",
                   ])),
               ),
-                await Z(),
+                await ee(),
                 o("WALogger").LOG(
                   u ||
                     (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -299,39 +305,40 @@ __d(
             (o(
               "WAWebLabyrinthAddPeerPayloadCopy",
             ).deleteAddPeerPayloadCopyWhileOnboardingOff(),
-              (e = W()) == null || e.runLabyrinthCompanionOnboarding());
+              (e = q()) == null || e.runLabyrinthCompanionOnboarding());
           },
         ),
-        (O = !0));
-    }
-    function W() {
-      return n("cr:19083");
+        (B = !0));
     }
     function q() {
+      return n("cr:19083");
+    }
+    function U() {
       o("WAWebCommonCTWADataSharing").fetchDataSharingSettingAndUpdateModel();
     }
-    function U(e) {
+    function V(e) {
       o("WAWebBackendApi").frontendFireAndForget("updatePushManager", {
         afterPairing: e,
       });
     }
-    async function V() {
+    async function H() {
       o("WAWebPageLoadLogging").startPageLoadQplMeasure("startBackend");
-      var e = await H();
+      var e = await G();
       return (
         o("WAWebPageLoadLogging").endPageLoadQplMeasure("startBackend"),
         e
       );
     }
-    async function H() {
+    async function G() {
+      var e;
       (o(
         "WAWebUserPrefsWorkerCompatibleMainThread",
       ).initializeUserPrefsWorkerCompatibleMainThread(),
-        O || B());
-      var e = await o(
+        B || W());
+      var t = await o(
         "WAWebSignalStoreApi",
       ).waSignalStore.getRegistrationInfo();
-      if (!e) {
+      if (!t) {
         o("WALogger").LOG(
           d ||
             (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -340,7 +347,7 @@ __d(
         );
         return;
       }
-      var t = G();
+      var a = z();
       (o("WAWebBackendWorkerInitState").startWorkerInitDataTimeout(),
         o("WALogger").LOG(
           m ||
@@ -351,32 +358,33 @@ __d(
           o("WAWebUserUtils").getMeDeviceLidOrThrow(),
         ),
         o("WAWebAeaRollout").isAeaEnforcementEnabled());
-      var a = A();
+      var i = A();
       if (
-        (a == null || a.startAeaStallActivityCounters(),
-        o("WAWebAeaOnlineQueueTiming").startAeaOnlineQueueTiming(a != null, t),
+        (i == null || i.startAeaStallActivityCounters(),
+        o("WAWebAeaOnlineQueueTiming").startAeaOnlineQueueTiming(i != null, a),
+        (e = F()) == null || e.startAeaEarlyStallSource(i != null, a),
         n("cr:21431") == null || n("cr:21431").startLabyrinthShadowTriggers(),
         r("WAWebEnvironment").isWindows)
       ) {
-        var i =
+        var l =
           r("WAWebLocalStorage") == null
             ? void 0
             : r("WAWebLocalStorage").getItem(
                 o("WAWebUserPrefsKeys").KEYS.WINDOWS_PENDING_CLIENT_KEY_SETUP,
               );
-        if (i != null) {
-          var l,
-            s,
-            u = o("WAWebUserPrefsMultiDevice").getNoiseInfo(),
-            c = u == null || (l = u.staticKeyPair) == null ? void 0 : l.privKey,
-            y = c != null ? o("WABase64").encodeB64(c) : "";
+        if (l != null) {
+          var s,
+            u,
+            c = o("WAWebUserPrefsMultiDevice").getNoiseInfo(),
+            y = c == null || (s = c.staticKeyPair) == null ? void 0 : s.privKey,
+            C = y != null ? o("WABase64").encodeB64(y) : "";
           (await (n("cr:17219") == null ||
-          (s = n("cr:17219").getWindowsBridge(
+          (u = n("cr:17219").getWindowsBridge(
             r("WAWebWindowsHybridBridgeInitiator").WAWebStartBackend,
           )) == null ||
-          (s = s.getClientKeyBridge()) == null
+          (u = u.getClientKeyBridge()) == null
             ? void 0
-            : s.setClientKey(y)),
+            : u.setClientKey(C)),
             await o("WAWebFtsClient").ftsClient.initExternalStorage(),
             r("WAWebLocalStorage") == null ||
               r("WAWebLocalStorage").removeItem(
@@ -403,11 +411,11 @@ __d(
         ).BackendEventBus.triggerStorageInitializationError(e);
       }
       (o("WAWebInitWaitForEvents").initOfflineResumeWaitForEvents(),
-        ne(),
+        re(),
         o(
           "WAWebWamOfflineResumeReporter",
         ).OfflineResumeReporter.setLastPushCompleteTimestamp());
-      var C = ae();
+      var b = ie();
       (o("WAWebPrimaryFeatures").loadPrimaryFeatures(),
         o("WAWebPrimaryVersion")
           .maybeBackfillStoredPrimaryCurrentVersion()
@@ -423,9 +431,9 @@ __d(
               .sendLogs("primary-version-backfill-failed");
           }),
         o("WAWebMediaHosts").mediaHosts.maybeLoadMediaConnFromStorage());
-      var b = o("WAWebUserPrefsHistorySync").getInitialHistorySyncComplete();
+      var v = o("WAWebUserPrefsHistorySync").getInitialHistorySyncComplete();
       if (
-        (!b &&
+        (!v &&
           !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() &&
           (o("WALogger").LOG(
             _ ||
@@ -434,9 +442,9 @@ __d(
               ])),
           ),
           o("WAWebWaitForInitialChatsSynced").initWaitForInitialChatsSynced()),
-        await ie(C),
-        await ue(),
-        Y(),
+        await le(b),
+        await ce(),
+        J(),
         o("WAWebABPropsWamGlobals").setAbPropDependingGlobalWamAttributes(),
         o("WAWebBootstrapOrgsWhenEnabled").bootstrapOrgsWhenEnabled(),
         o(
@@ -480,15 +488,15 @@ __d(
         ),
         o("WAWebBuildConstants").WINDOWS_OFFLINE)
       ) {
-        var v,
-          S = await (n("cr:17219") == null ||
-          (v = n("cr:17219").getWindowsBridge(
+        var S,
+          R = await (n("cr:17219") == null ||
+          (S = n("cr:17219").getWindowsBridge(
             r("WAWebWindowsHybridBridgeInitiator").WAWebStartBackend,
           )) == null ||
-          (v = v.serverEncKeySaltBridge) == null
+          (S = S.serverEncKeySaltBridge) == null
             ? void 0
-            : v.getServerEncKeySalt());
-        if (S == null)
+            : S.getServerEncKeySalt());
+        if (R == null)
           o("WALogger").ERROR(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -496,15 +504,15 @@ __d(
               ])),
           );
         else {
-          var R = new TextDecoder(),
-            L = o("WABase64").decodeB64(S),
-            E = R.decode(L);
+          var L = new TextDecoder(),
+            E = o("WABase64").decodeB64(R),
+            k = L.decode(E);
           (await o(
             "WAWebDbEncryptionKey",
-          ).DbEncKeyStore.generateFinalDbEncryptionAndFtsKey(E),
+          ).DbEncKeyStore.generateFinalDbEncryptionAndFtsKey(k),
             await o(
               "WAWebCryptoEncKeyHelper",
-            ).generateFinalDbEncryptionAndFtsKeyForInvoker(E));
+            ).generateFinalDbEncryptionAndFtsKeyForInvoker(k));
         }
         (o("WAWebBackendEventBus").BackendEventBus.triggerOfflineDeliveryEnd(),
           await o(
@@ -513,11 +521,11 @@ __d(
           o("WAWebOfflineResumeUtils").loadMainScreen({}));
       } else
         (await o("WAComms").startHandlingRequests(),
-          self.setTimeout(z, F),
+          self.setTimeout(j, O),
           await o(
             "WAWebDbEncryptionKey",
           ).DbEncKeyStore.waitForFinalDbMsgEncKey());
-      (K() && o("WAWebLazyPersistedQueue").schedulePersistedQueuesPreload(),
+      (Q() && o("WAWebLazyPersistedQueue").schedulePersistedQueuesPreload(),
         o(
           "WAWebLid1x1MigrationManager",
         ).ThreadMigrationManager.addDependentMigrationTask(
@@ -560,11 +568,11 @@ __d(
           "WAWebPassiveModeManager",
         ).PassiveTaskManager.waitForPassiveTaskEnd(),
         await o("WAWebSyncdCoreApi").initialize());
-      var k = !(await r("WAWebSyncBootstrap").isCriticalDataSynced());
+      var I = !(await r("WAWebSyncBootstrap").isCriticalDataSynced());
       (o("WAWebPageLoadLogging").addPageLoadQplAnnotation({
-        syncd_critical_bootstrap_needed: k,
+        syncd_critical_bootstrap_needed: I,
       }),
-        k
+        I
           ? await r("WAWebSyncBootstrap").syncCriticalData()
           : o("WALogger").LOG(
               h ||
@@ -577,7 +585,7 @@ __d(
           {},
         ),
         o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ||
-          (await J(),
+          (await Z(),
           o("WAWebCustomerManagerGating").customerManagerEnabled() &&
             o("WAWebBackendApi").frontendFireAndForget(
               "startServerLeadStageRepull",
@@ -585,16 +593,16 @@ __d(
             )),
         await o("WAWebBackendApi").frontendSendAndReceive("initializePME", {}),
         o("WAWebSubscriptions").runSubscriptionsManager(),
-        j(),
+        K(),
         o(
           "WAWebPrefetchMetaOnePromoEligibility",
         ).prefetchMetaOnePromoEligibility(),
-        U(t),
+        V(a),
         o("WAWebBackendApi").frontendFireAndForget(
           "updatePeriodicBackgroundSyncRegistration",
           {},
         ),
-        q(),
+        U(),
         o("WAWebInitBotGatingHelpers")
           .initBotGatingHelpers()
           .then(o("WAWebInitializeBots").initializeBots)
@@ -604,7 +612,7 @@ __d(
         o("WAWebStoreSpecialAbProps").storeSpecialAbProps(),
         o("WAComms").startHandlingRequests());
     }
-    function G() {
+    function z() {
       var e = o("WAWebCompanionRegUtils").takePairingForPushCount();
       return (
         e &&
@@ -614,7 +622,7 @@ __d(
         e
       );
     }
-    function z() {
+    function j() {
       if (
         !(
           o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd ||
@@ -637,7 +645,7 @@ __d(
                 ", commsInWorker=",
                 ")",
               ])),
-            F,
+            O,
             e != null ? e : "none",
             o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd,
             o("WAWebBackendEventBus").BackendEventBus.socketState,
@@ -646,7 +654,7 @@ __d(
           .sendLogs("offline-delivery-end-fallback-timer");
       }
     }
-    async function j() {
+    async function K() {
       if (o("WAWebMobilePlatforms").isSMB())
         try {
           var e = await r("JSResourceForInteraction")(
@@ -668,28 +676,28 @@ __d(
             .sendLogs("subscription-entry-points-prefetch-failed");
         }
     }
-    function K() {
+    function Q() {
       var e = o("WAWebUserPrefsHistorySync").getHistorySyncStatus(),
         t =
           (e == null ? void 0 : e.fullCompleted) === !0 ||
           (e == null ? void 0 : e.recentCompleted) === !0;
       return o("WAWebUserPrefsAppStateSync").getAllCriticalDataSynced() && t;
     }
-    async function Q(e) {
+    async function X(e) {
       (e === void 0 && (e = { passive: !1, pull: !0 }),
         o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
           comms_hidden_at_start: document.hidden,
         }));
       var t = o("WAWebDocumentHiddenTimer").startDocumentHiddenTimer();
       try {
-        await X(e);
+        await Y(e);
       } finally {
         o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
           comms_hidden_ms: t(),
         });
       }
     }
-    async function X(e) {
+    async function Y(e) {
       o("WAWebPageLoadLogging").startPageLoadQplMeasure("startWebComms");
       var t = o("WAWebCommsConfig").getCommsConfig(e);
       (o("WAWebPageLoadLogging").startPageLoadQplMeasure("waitForMain"),
@@ -734,7 +742,7 @@ __d(
           o("WAWebPageLoadLogging").endPageLoadQplMeasure("waitForConnection")),
         o("WAWebPageLoadLogging").endPageLoadQplMeasure("startWebComms"));
     }
-    function Y() {
+    function J() {
       var e,
         t =
           (e = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) == null
@@ -747,7 +755,7 @@ __d(
           ),
         });
     }
-    async function J() {
+    async function Z() {
       var e;
       ((e = o("WAWebBackendApi")).frontendFireAndForget(
         "applyContactBusinessProps",
@@ -778,7 +786,7 @@ __d(
         e.frontendFireAndForget("checkOrphanAssignments", {}),
         e.frontendFireAndForget("restoreChatAssignments", {}));
     }
-    async function Z() {
+    async function ee() {
       if (
         (o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
         o("WAWebUserPrefsNotifications").migrateNotificationClickedOnce(),
@@ -829,7 +837,7 @@ __d(
         ).startNewsletterAdminProfileHydrationWhenEnabled());
       var e = Promise.resolve();
       (o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
-        ? (e = re()
+        ? (e = oe()
             .then(function () {
               (o("WAWebBackendApi").frontendFireAndForget(
                 "clearStatusForRemovedContact",
@@ -859,7 +867,7 @@ __d(
             { isStartupSync: !0 },
           ),
         o("WAWebUserPrefsAppStateSync").getAllCriticalDataSynced() &&
-          e.then(ee),
+          e.then(te),
         o("WAWebTasksDefinitions").registerTasks(),
         o("WAWebSignalSessionCleanupJob").cleanupCorruptedSignalSessions(),
         o(
@@ -930,7 +938,7 @@ __d(
         ),
         o("WAWebGetReachoutTimelockJob").fetchReachoutTimelock());
     }
-    function ee() {
+    function te() {
       return M.load()
         .then(async function (e) {
           var t = e.bootstrapNewsletterBackend;
@@ -948,9 +956,9 @@ __d(
             .sendLogs("newsletter-bootstrap-retry-failed");
         });
     }
-    var te = null;
-    function ne() {
-      ((te = null),
+    var ne = null;
+    function re() {
+      ((ne = null),
         r("justknobx")._("9033") &&
           r("WAWebEventsWaitForBbEvent")(
             o("WAWebBackendEventBus").BackendEventBus,
@@ -961,7 +969,7 @@ __d(
                 o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled() &&
                 !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled()
               )
-                return oe();
+                return ae();
             })
             .catch(function (e) {
               o("WALogger")
@@ -975,19 +983,19 @@ __d(
                 .sendLogs("newsletter-metadata-restore-scheduling-failed");
             }));
     }
-    async function re() {
-      var e = te;
-      (e != null && (await e)) || (await oe());
+    async function oe() {
+      var e = ne;
+      (e != null && (await e)) || (await ae());
     }
-    function oe() {
+    function ae() {
       return (
-        te == null &&
-          (te = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
+        ne == null &&
+          (ne = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
             .restoreNewsletterMetadataWithLoadingStage()
             .then(o("WAWebBoolFunc").returnTrue)
             .catch(function (e) {
               return (
-                (te = null),
+                (ne = null),
                 o("WALogger")
                   .WARN(
                     T ||
@@ -999,10 +1007,10 @@ __d(
                 !1
               );
             })),
-        te
+        ne
       );
     }
-    async function ae() {
+    async function ie() {
       var e = null;
       if (
         o(
@@ -1056,10 +1064,10 @@ __d(
       }
       return e;
     }
-    async function ie(e) {
+    async function le(e) {
       try {
         await o("WAPromiseTimeout").promiseTimeout(
-          le(e),
+          se(e),
           r("WAWebSWBus").REQUEST_REPLY_WAIT_MS,
         );
       } catch (e) {
@@ -1083,20 +1091,20 @@ __d(
           .sendLogs("sw-push-treatment-handoff-failed");
       }
     }
-    async function le(e) {
+    async function se(e) {
       var t;
       if (
         !(
           ((t = window.navigator.serviceWorker) == null
             ? void 0
-            : t.controller) == null || !(await se())
+            : t.controller) == null || !(await ue())
         )
       ) {
         var n = await e;
         if (n != null) throw n;
       }
     }
-    async function se() {
+    async function ue() {
       try {
         return await o("WAWebWorkerStorage").hasPushOfflineResumeTreatment();
       } catch (e) {
@@ -1114,7 +1122,7 @@ __d(
         );
       }
     }
-    async function ue() {
+    async function ce() {
       var e = { pull: !0 };
       (o("WAWebGetMessageCache").setMessageCache(
         o("WAWebMessageProcessorCache").messageProcessorCache,
@@ -1143,12 +1151,12 @@ __d(
         o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible").setInstance(
           o("WAWebOfflineResumeMsgProcessReporter").msgProcessReporter,
         ),
-        await Q(e));
+        await X(e));
     }
-    ((l.setupStartBackendListeners = B),
-      (l.requestPushManagerUpdate = U),
-      (l.startBackend = V),
-      (l.startWebComms = Q));
+    ((l.setupStartBackendListeners = W),
+      (l.requestPushManagerUpdate = V),
+      (l.startBackend = H),
+      (l.startWebComms = X));
   },
   98,
 );

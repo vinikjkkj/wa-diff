@@ -10,7 +10,11 @@ __d(
         n = e.replace("_and_above", "").split("_ver_")[1],
         o = n ? n.split("_to_")[0] : null,
         a = n ? n.split("_to_")[1] : null;
-      return { os: t, min_version: o || null, max_version: a || null };
+      return {
+        os: t,
+        min_version: o != null && o !== "" ? o : null,
+        max_version: a != null && a !== "" ? a : null,
+      };
     }
     function s(e, t, n) {
       return r("isFalsey")(t)

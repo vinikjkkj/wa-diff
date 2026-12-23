@@ -124,8 +124,7 @@ __d(
             })
             .count() > 0;
     }
-    var _ = ["AUTOMATED_PRODUCT_TAGS", "REASONS_TO_SHOP"];
-    function f(e, t) {
+    function _(e, t) {
       return e == null || e[t] == null
         ? !1
         : r("AdsClientAdAssetFeedSpecFields").every(function (n) {
@@ -135,17 +134,17 @@ __d(
               : o("AdsAssetFeedUtils").isEmptyAssetFeedValue(r);
           });
     }
-    function g(e) {
+    function f(e) {
       var t, n;
       if (((t = e.creative) == null ? void 0 : t.asset_feed_spec) === null)
         return !1;
       var r = (n = e.creative) == null ? void 0 : n.asset_feed_spec,
-        o = f(r, "shops_bundle"),
-        a = f(r, "reasons_to_shop");
+        o = _(r, "shops_bundle"),
+        a = _(r, "reasons_to_shop");
       return o || a;
     }
-    var h = { mode: "automatic" },
-      y = {
+    var g = { mode: "automatic" },
+      h = {
         mode: "manual",
         components: r("immutable").List([
           { name: "AUTOMATED_PRODUCT_TAGS", enabled: !1 },
@@ -156,10 +155,9 @@ __d(
       (l.getComponentFromType = d),
       (l.getEditorState = m),
       (l.isShopAdsBundle = p),
-      (l.shopAdsBundleComponentList = _),
-      (l.isAdgroupUsingOnlyShopAdsBundleAssetFeedFromRecord = g),
-      (l.SHOP_ADS_BUNDLE_DEFAULT_EDITOR_STATE = h),
-      (l.SHOP_ADS_BUNDLE_DISBLED_EDITOR_STATE = y));
+      (l.isAdgroupUsingOnlyShopAdsBundleAssetFeedFromRecord = f),
+      (l.SHOP_ADS_BUNDLE_DEFAULT_EDITOR_STATE = g),
+      (l.SHOP_ADS_BUNDLE_DISBLED_EDITOR_STATE = h));
   },
   226,
 );

@@ -15,18 +15,20 @@ __d(
     "WAWebSendMsgCreateDeviceStanza",
     "WAWebStatusGatingUtils",
     "WAWebWid",
+    "WAWebWorkCopyRetry",
   ],
   function (t, n, r, o, a, i, l, s) {
     var e, u;
     async function c(t) {
-      var n = t.msgRecord,
-        r = t.participant,
-        a = t.recipient,
-        i = t.retryContext,
-        l = t.retryCount,
-        c = t.to,
-        p = n.data.id.id,
-        _ = r || c;
+      var n,
+        r = t.msgRecord,
+        a = t.participant,
+        i = t.recipient,
+        l = t.retryContext,
+        c = t.retryCount,
+        p = t.to,
+        _ = r.data.id.id,
+        f = a || p;
       if (
         (o("WALogger")
           .LOG(
@@ -38,62 +40,62 @@ __d(
                 ", count: ",
                 "",
               ])),
-            p,
-            c.toString(),
-            _.toString(),
-            l,
+            _,
+            p.toString(),
+            f.toString(),
+            c,
           )
           .tags("messaging"),
-        c.isStatus() &&
+        p.isStatus() &&
           o("WAWebStatusGatingUtils").isStatusPublishViaSmaxEnabled())
       )
         return d(t);
-      var f,
-        g = "message",
-        h,
-        y = o("WAWebSendCoexV2RetryMsgJob").getCoexV2RetryDispatch({
-          msgRecord: n,
-          recipient: a,
-          retryContext: i,
-          retryCount: l,
-          to: c,
-        });
+      var g,
+        h = "message",
+        y,
+        C =
+          (n = o("WAWebSendCoexV2RetryMsgJob").getCoexV2RetryDispatch({
+            msgRecord: r,
+            recipient: i,
+            retryContext: l,
+            retryCount: c,
+            to: p,
+          })) != null
+            ? n
+            : o("WAWebWorkCopyRetry").getWorkCopyRetryDispatch(t);
       e: {
-        var C = y;
+        var b = C;
         if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.kind === "applicable" &&
-          "result" in C
+          ((typeof b == "object" && b !== null) || typeof b == "function") &&
+          b.kind === "applicable" &&
+          "result" in b
         ) {
-          var b = C.result;
-          if (((h = await b), h == null)) return;
+          var v = b.result;
+          if (((y = await v), y == null)) return;
           break e;
         }
         if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.kind === "fallback" &&
-          "result" in C
+          ((typeof b == "object" && b !== null) || typeof b == "function") &&
+          b.kind === "fallback" &&
+          "result" in b
         ) {
-          var v = C.result;
-          h = await v;
+          var S = b.result;
+          y = await S;
           break e;
         }
-        if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.kind === "not_applicable"
-        ) {
-          h = null;
+        if (b == null) {
+          y = null;
           break e;
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            C,
+            b,
         );
       }
-      if (h != null) f = h;
+      if (y != null) g = y;
       else {
-        var S = await m(t);
-        ((f = S.stanza), (g = S.statusStanzaClass));
+        var R = await m(t);
+        ((g = R.stanza), (h = R.statusStanzaClass));
       }
       o("WALogger")
         .LOG(
@@ -103,26 +105,26 @@ __d(
               " to ",
               "",
             ])),
-          p,
-          c.toString(),
+          _,
+          p.toString(),
         )
         .tags("messaging");
-      var R = c.isStatus() ? null : r,
-        L = c;
+      var L = p.isStatus() ? null : a,
+        E = p;
       return (
-        c.isBot() &&
-          a != null &&
-          !(a != null && a.isBot()) &&
-          ((R = c), a != null || s(0, 75958), (L = a)),
+        p.isBot() &&
+          i != null &&
+          !(i != null && i.isBot()) &&
+          ((L = p), i != null || s(0, 75958), (E = i)),
         o(
           "WAWebDeprecatedSendIqWorkerCompatible",
         ).deprecatedSendStanzaAndWaitForAck(
-          f,
+          g,
           o("WAWebCommsAckParser").toCoreAckTemplate({
-            id: p,
-            class: c.isStatus() ? g : "message",
-            from: L,
-            participant: R,
+            id: _,
+            class: p.isStatus() ? h : "message",
+            from: E,
+            participant: L,
           }),
         )
       );

@@ -44,6 +44,32 @@ __d(
             t,
           );
         },
+        sampledPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.monitored.late_sampled_pages",
+          );
+        },
+        recentPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.monitored.late_recent_start_pages",
+          );
+        },
+        noRecentPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.monitored.late_no_recent_start_pages",
+          );
+        },
+        lateMessage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.monitored.late_messages",
+          );
+        },
+        overMs: function (t) {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.monitored.late_over_ms",
+            t,
+          );
+        },
       },
       s = {
         page: function () {
@@ -76,6 +102,32 @@ __d(
             t,
           );
         },
+        sampledPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.load_only.late_sampled_pages",
+          );
+        },
+        recentPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.load_only.late_recent_start_pages",
+          );
+        },
+        noRecentPage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.load_only.late_no_recent_start_pages",
+          );
+        },
+        lateMessage: function () {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.load_only.late_messages",
+          );
+        },
+        overMs: function (t) {
+          return r("WAWebODS").incr(
+            "web.aea.online_queue.load_only.late_over_ms",
+            t,
+          );
+        },
       },
       u = !1,
       c = 100;
@@ -103,10 +155,12 @@ __d(
       var t = o("WATimeUtils").unixTimeMs(),
         n = o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd
           ? t
-          : null;
+          : null,
+        r = -1 / 0,
+        a = p(e);
       (o("WAWebBackendEventBus").BackendEventBus.onOfflineDeliveryStateReset(
         function () {
-          ((t = o("WATimeUtils").unixTimeMs()), (n = null));
+          ((t = o("WATimeUtils").unixTimeMs()), (n = null), (r = -1 / 0));
         },
       ),
         o("WAWebBackendEventBus").BackendEventBus.onOfflineDeliveryEnd(
@@ -121,25 +175,41 @@ __d(
         }),
         e.page(),
         o("WAWebMessageReceiveFlow").setOnlineMessageQueueObserver(
-          function (r, a) {
-            var i = n;
+          function (i, l) {
+            var s = n;
             if (
-              r == null ||
-              a == null ||
-              r < t ||
-              a < r ||
-              !Number.isFinite(a - r) ||
-              a - r >= o("WATimeUtils").DAY_MILLISECONDS
+              i == null ||
+              l == null ||
+              i < t ||
+              l < i ||
+              !Number.isFinite(l - i) ||
+              l - i >= o("WATimeUtils").DAY_MILLISECONDS
             ) {
               e.excluded();
               return;
             }
-            if ((e.message(), i == null || r < i)) {
-              var l = Math.min(a, i != null ? i : a);
-              (e.during(), e.beforeMs(l - r), e.drainMs(a - l));
-            } else e.afterMs(a - r);
+            e.message();
+            var u = l - r;
+            if (((r = Math.max(r, l)), s == null || i < s)) {
+              var c = Math.min(l, s != null ? s : l);
+              (e.during(), e.beforeMs(c - i), e.drainMs(l - c));
+            } else (e.afterMs(l - i), a(l - i, u));
           },
-        ));
+        ),
+        e.sampledPage());
+    }
+    function p(e) {
+      var t = !1;
+      return function (n, r) {
+        n < o("WATimeUtils").MINUTE_MILLISECONDS ||
+          (e.lateMessage(),
+          e.overMs(n - o("WATimeUtils").MINUTE_MILLISECONDS),
+          !t &&
+            ((t = !0),
+            r > 0 && r < o("WATimeUtils").MINUTE_MILLISECONDS
+              ? e.recentPage()
+              : e.noRecentPage()));
+      };
     }
     l.startAeaOnlineQueueTiming = d;
   },

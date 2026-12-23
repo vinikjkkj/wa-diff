@@ -113,7 +113,10 @@ __d(
     function _(e) {
       return "biz_broadcast_pro_chat_banner_" + e;
     }
-    var f = n("$InternalEnum")({
+    function f(e) {
+      return "bb_cap_discovery_" + e;
+    }
+    var g = n("$InternalEnum")({
         EPHEMERAL: "ephemeral",
         EPHEMERAL_VIEW_ONCE: "ephemeral_view_once",
         EPHEMERAL_VIEW_ONCE_RECEIVER: "ephemeral_view_once_receiver",
@@ -159,7 +162,7 @@ __d(
           "web_sharable_events_activation_banner",
         WEB_CONTACTS_AND_GROUPS_INTRO: "web_contacts_and_groups_intro",
       }),
-      g = {
+      h = {
         COOL_OFF_NUX: {
           INCOMPLETE_BUSINESS_PROFILE_BANNER:
             "incomplete_business_profile_banner",
@@ -252,7 +255,7 @@ __d(
           WEB_SHARABLE_EVENTS_NAV_NUX: "web_sharable_events_nav_nux",
         },
       },
-      h = {
+      y = {
         DEFAULT: "default_cool_off_banners_key",
         CATALOG: "catalog_banners_key",
         CTWA_SUGGESTION: "ctwa_suggestion_banners_key",
@@ -263,7 +266,7 @@ __d(
         CUSTOMER_MANAGER_EDUCATION_BANNER:
           "customer_manager_education_banner_cool_off_key",
       };
-    function y(e) {
+    function C(e) {
       return e + "_cool_off";
     }
     ((i.NUX = e),
@@ -275,10 +278,11 @@ __d(
       (i.getSubgroupSuggestionsBannerNuxKey = m),
       (i.getAILabelBannerNuxKey = p),
       (i.getBizBroadcastProChatBannerNuxKey = _),
-      (i.NuxSyncKey = f),
-      (i.NuxKeyTypes = g),
-      (i.CoolOffPeriodKeys = h),
-      (i.asCoolOffNuxType = y));
+      (i.getBBCapDiscoveryNuxSyncKey = f),
+      (i.NuxSyncKey = g),
+      (i.NuxKeyTypes = h),
+      (i.CoolOffPeriodKeys = y),
+      (i.asCoolOffNuxType = C));
   },
   66,
 );

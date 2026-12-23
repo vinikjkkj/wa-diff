@@ -93,7 +93,8 @@ __d(
     ((l.getVoipWasmFetchState = u),
       (l.getVoipWasmDownloadAnnotations = c),
       (l.getVoipWasmFetchTiming = d),
-      (l.getVoipWasmPrefetchState = m));
+      (l.getVoipWasmPrefetchState = m),
+      (l.isResourceTimingBufferFull = f));
   },
   98,
 );

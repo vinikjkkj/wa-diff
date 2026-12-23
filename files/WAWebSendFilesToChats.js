@@ -152,7 +152,7 @@ __d(
             message: s._(/*BTDS*/ "", [
               s._param("chat-count", g, [0]),
               s._plural(g),
-              s._param("file-name", "'" + h + "'"),
+              s._param("file-name", h),
             ]),
           });
         }

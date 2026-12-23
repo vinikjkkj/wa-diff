@@ -17,7 +17,6 @@ __d(
     "WAWebChatContextMenuItemPin.react",
     "WAWebChatContextMenuItemViewInfo.react",
     "WAWebCmd",
-    "WAWebDropdownItemSeparator.react",
     "WAWebGetMaybeChatById",
     "WAWebInboxFiltersGatingUtils",
     "WAWebL10NIsUsingSupportedBritishEnglishLocale",
@@ -212,7 +211,7 @@ __d(
           onSMBLabelMenuItemClick: x,
         }),
       ),
-        I.push(p.jsx(r("WAWebDropdownItemSeparator.react"), {})),
+        I.push(p.jsx(r("WDSMenuItem.react"), { type: "separator" })),
         m.isBot() ||
           I.push(
             p.jsx(r("WAWebChatContextMenuItemBlock.react"), { chatId: m }),

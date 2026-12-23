@@ -3,58 +3,61 @@ __d(
   [
     "WALogger",
     "WAWebFalcoCanonicalAppVersion",
+    "WAWebHatchLinkedAccountEpoch",
     "WAWebHatchVmConnectTimeline",
     "WAWebNoop",
+    "WaHatchVmCredentialsCallFailedFalcoEvent",
     "WaHatchVmCredentialsReliabilityFalcoEvent",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = { reason: "unknown", step: "last_step" },
-      u = { reason: "noise_channel_refused", step: "noise_connect" },
-      c = { reason: "unusable_vm", step: "select_vm" },
-      d = { reason: "token_mint_failed", step: "abra_token_mint" },
-      m = { reason: "transport_failed", step: "last_call" },
-      p = { reason: "no_vm", step: "fetch_vms" },
-      _ = {
-        attestation_rejected: u,
-        channel_not_linked: p,
+      s,
+      u = { reason: "unknown", step: "last_step" },
+      c = { reason: "noise_channel_refused", step: "noise_connect" },
+      d = { reason: "unusable_vm", step: "select_vm" },
+      m = { reason: "token_mint_failed", step: "abra_token_mint" },
+      p = { reason: "transport_failed", step: "last_call" },
+      _ = { reason: "no_vm", step: "fetch_vms" },
+      f = {
+        attestation_rejected: c,
+        channel_not_linked: _,
         closed: { reason: "noise_closed", step: "noise_connect" },
-        cvm_account: p,
-        cvm_downgrade_refused: c,
-        cvm_enrollment_required: u,
+        cvm_account: _,
+        cvm_downgrade_refused: d,
+        cvm_enrollment_required: c,
         cvm_key_not_found: {
           reason: "noise_credential_unavailable",
           step: "noise_connect",
         },
-        cvm_key_rejected: u,
-        cvm_notary_unavailable: c,
-        cvm_replacement_in_progress: c,
-        cvm_vm_id_mismatch: c,
-        empty_token: d,
+        cvm_key_rejected: c,
+        cvm_notary_unavailable: d,
+        cvm_replacement_in_progress: d,
+        cvm_vm_id_mismatch: d,
+        empty_token: m,
         forbidden: { reason: "http_error", step: "last_call" },
-        handshake_failed: u,
-        handshake_timeout: u,
+        handshake_failed: c,
+        handshake_timeout: c,
         http: { reason: "http_error", step: "last_call" },
         lease_pending: { reason: "no_vm", step: "lease_vm" },
         malformed: { reason: "malformed_response", step: "last_call" },
-        mint_failed: d,
-        network: m,
+        mint_failed: m,
+        network: p,
         no_vm: { reason: "no_vm", step: "lease_or_fetch" },
         not_running: { reason: "wake_timed_out", step: "wake_vm" },
         offline: { reason: "noise_unreachable", step: "noise_connect" },
         setup_failed: { reason: "unknown", step: "noise_connect" },
         superseded: { reason: "account_changed", step: "last_step" },
-        threw: s,
-        timeout: m,
+        threw: u,
+        timeout: p,
         unauthorized: { reason: "token_unauthorized", step: "last_call" },
         unreachable: { reason: "noise_unreachable", step: "noise_connect" },
-        unsupported_vm_type: c,
+        unsupported_vm_type: d,
         vm_state: { reason: "vm_not_wakeable", step: "wake_vm" },
-        ws_dropped: u,
+        ws_dropped: c,
       },
-      f = {
+      g = {
         abra_token_mint: 1,
         fetch_vms: 2,
         lease_vm: 3,
@@ -62,7 +65,7 @@ __d(
         select_vm: 4,
         wake_vm: 5,
       },
-      g = {
+      h = {
         account_changed: 5,
         http_error: 21,
         malformed_response: 25,
@@ -70,6 +73,7 @@ __d(
         noise_channel_refused: 42,
         noise_closed: 46,
         noise_credential_unavailable: 40,
+        noise_timed_out: 45,
         noise_unreachable: 44,
         not_abra_linked: 1,
         service_unavailable: 22,
@@ -82,128 +86,131 @@ __d(
         vm_not_wakeable: 30,
         wake_timed_out: 31,
       },
-      h = { cancelled: 3, connected: 1, failed: 2 },
-      y = { cancelled: 0, connected: 2, failed: 1 },
-      C = { cached: 1, minted: 2 },
-      b = 2,
-      v = 3,
-      S = new Map([
+      y = { cancelled: 3, connected: 1, failed: 2 },
+      C = { cancelled: 0, connected: 2, failed: 1 },
+      b = { cached: 1, minted: 2 },
+      v = 2,
+      S = 3,
+      R = new Map([
         ["CREATING", 1],
         ["DELETING", 4],
         ["DISABLED", 8],
         ["ERROR", 5],
         ["UPDATING", 7],
       ]),
-      R = 0,
-      L = new Set([502, 503]),
-      E = "NOT_ABRA_LINKED",
-      k = null,
-      I = 0,
-      T = null;
-    function D(e, t) {
-      t !== T && ((T = t), (I = 0));
-      var n = k,
+      L = 0,
+      E = new Set([502, 503]),
+      k = "NOT_ABRA_LINKED",
+      I = null,
+      T = 0,
+      D = null;
+    function x(e, t) {
+      t !== D && ((D = t), (T = 0));
+      var n = I,
         r =
           n != null && n.accountKey === t
             ? n
-            : new O({ accountKey: t, attempt: I + 1, trigger: e ? v : b });
+            : new B({ accountKey: t, attempt: T + 1, trigger: e ? S : v });
       return (
-        (k = r),
+        (I = r),
         r.join(),
         function (e, t) {
           return r.leave(e, t);
         }
       );
     }
-    function x() {
-      var e;
-      (e = k) == null || e.noteTokenCached();
-    }
     function $() {
       var e;
-      (e = k) == null || e.noteMintStarted();
+      (e = I) == null || e.noteTokenCached();
     }
-    function P(e) {
-      var t;
-      (t = k) == null || t.noteMinted(e);
-    }
-    function N() {
+    function P() {
       var e;
-      (e = k) == null || e.noteReminted();
+      (e = I) == null || e.noteMintStarted();
     }
-    function M(e) {
+    function N(e) {
       var t;
-      (t = k) == null || t.noteVmSelected(e);
+      (t = I) == null || t.noteMinted(e);
     }
-    function w() {
+    function M() {
       var e;
-      (e = k) == null || e.noteResolved();
+      (e = I) == null || e.noteReminted();
     }
-    function A(e, t) {
+    function w(e) {
+      var t;
+      (t = I) == null || t.noteVmSelected(e);
+    }
+    function A() {
+      var e;
+      (e = I) == null || e.noteResolved();
+    }
+    function F(e, t) {
       var n,
-        r = (n = k) == null ? void 0 : n.startCall(e);
+        r = (n = I) == null ? void 0 : n.startCall(e);
       return (
         r != null &&
           t.then(
             function (e) {
-              return r(e.status);
+              return r(e.status, e.ok);
             },
             function () {
-              return r(null);
+              return r(null, !1);
             },
           ),
         t
       );
     }
-    function F() {
+    function O() {
       var e, t;
-      return (e = (t = k) == null ? void 0 : t.startDial()) != null
+      return (e = (t = I) == null ? void 0 : t.startDial()) != null
         ? e
         : r("WAWebNoop");
     }
-    var O = (function () {
+    var B = (function () {
       function t(e) {
         var t = e.accountKey,
           n = e.attempt,
           r = e.trigger;
-        ((this.$2 = 0),
+        ((this.$1 = o(
+          "WAWebHatchLinkedAccountEpoch",
+        ).getHatchLinkedAccountEpoch()),
           (this.$3 = 0),
           (this.$4 = 0),
-          (this.$5 = null),
-          (this.$6 = !1),
+          (this.$5 = 0),
+          (this.$6 = null),
           (this.$7 = !1),
           (this.$8 = !1),
-          (this.$9 = null),
+          (this.$9 = !1),
           (this.$10 = null),
-          (this.$11 = 0),
-          (this.$12 = null),
+          (this.$11 = null),
+          (this.$12 = 0),
           (this.$13 = null),
           (this.$14 = null),
           (this.$15 = null),
-          (this.$16 = 0),
-          (this.$17 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow()),
-          (this.$19 = null),
+          (this.$16 = null),
+          (this.$17 = 0),
+          (this.$18 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow()),
           (this.$20 = null),
-          (this.$21 = 0),
+          (this.$21 = null),
+          (this.$22 = 0),
           (this.accountKey = t),
-          (this.$1 = n),
-          (this.$18 = r));
+          (this.$2 = n),
+          (this.$19 = r));
       }
       var n = t.prototype;
       return (
         (n.join = function () {
-          (this.$3++, (this.$15 = null));
+          (this.$4++, (this.$16 = null));
         }),
         (n.leave = function (n, a) {
           var t = this;
-          this.$3--;
-          var i = this.$5,
-            l = i != null && y[i.kind] > y[n.kind] ? i : n;
-          if (((this.$5 = l), !(this.$3 > 0))) {
+          this.$4--;
+          var i = this.$6,
+            l = i != null && C[i.kind] > C[n.kind] ? i : n;
+          if (((this.$6 = l), !(this.$4 > 0))) {
             if (l.kind !== "connected" && a != null) {
-              this.$15 = a;
+              this.$16 = a;
               var s = function () {
-                t.$15 === a && t.$22(l);
+                t.$16 === a && t.$23(l);
               };
               a.then(s, s).catch(function (t) {
                 o("WALogger")
@@ -217,88 +224,136 @@ __d(
               });
               return;
             }
-            this.$22(l);
+            this.$23(l);
           }
         }),
         (n.noteTokenCached = function () {
           var e;
-          ((e = this.$12) != null || (this.$12 = C.cached),
-            (this.$10 = "abra_token_mint"));
+          ((e = this.$13) != null || (this.$13 = b.cached),
+            (this.$11 = "abra_token_mint"));
         }),
         (n.noteMintStarted = function () {
-          ((this.$7 = !0), (this.$10 = "abra_token_mint"));
+          ((this.$8 = !0), (this.$11 = "abra_token_mint"));
         }),
         (n.noteMinted = function (t) {
           if (
-            ((this.$8 = t.kind === "failure" && t.detail === E),
+            ((this.$9 = t.kind === "failure" && t.detail === k),
             t.kind === "ok")
           ) {
             var e;
-            (e = this.$12) != null || (this.$12 = C.minted);
+            (e = this.$13) != null || (this.$13 = b.minted);
           }
         }),
         (n.noteReminted = function () {
-          this.$16++;
+          this.$17++;
         }),
         (n.noteVmSelected = function (t) {
           var e, n, r;
-          ((e = this.$20) != null ||
-            (this.$20 =
-              (n = S.get(
+          ((e = this.$21) != null ||
+            (this.$21 =
+              (n = R.get(
                 (r = t == null ? void 0 : t.toUpperCase()) != null ? r : "",
               )) != null
                 ? n
-                : R),
-            (this.$10 = "select_vm"));
+                : L),
+            (this.$11 = "select_vm"));
         }),
         (n.noteResolved = function () {
           var e;
-          (e = this.$19) != null ||
-            (this.$19 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow());
+          (e = this.$20) != null ||
+            (this.$20 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow());
         }),
         (n.startCall = function (t) {
           var e = this;
+          if ((this.$3++, t === "wake_vm")) {
+            var n = ++this.$22;
+            return function (r, o) {
+              o || e.$24({ attempt: n, httpStatus: r, reason: q(r), step: t });
+            };
+          }
           return (
-            this.$2++,
-            t === "wake_vm"
-              ? (this.$21++, r("WAWebNoop"))
-              : ((this.$11 += t === "lease_vm" ? 1 : 0),
-                (this.$10 = t),
-                function (n) {
-                  e.$6 || (e.$9 = { httpStatus: n, step: t });
-                })
+            (this.$12 += t === "lease_vm" ? 1 : 0),
+            (this.$11 = t),
+            function (n) {
+              e.$7 || (e.$10 = { httpStatus: n, step: t });
+            }
           );
         }),
         (n.startDial = function () {
           var e,
-            t = this;
+            t = this,
+            n = ++this.$5;
           return (
-            this.$4++,
-            (e = this.$14) != null ||
-              (this.$14 = o(
+            (e = this.$15) != null ||
+              (this.$15 = o(
                 "WAWebHatchVmConnectTimeline",
               ).hatchVmTimelineNow()),
-            (this.$13 = null),
-            (this.$10 = "noise_connect"),
-            function () {
-              t.$6 ||
-                (t.$13 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow());
+            (this.$14 = null),
+            (this.$11 = "noise_connect"),
+            function (e) {
+              if (!t.$7) {
+                t.$14 = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow();
+                var r = W(e);
+                r != null &&
+                  !t.$25() &&
+                  t.$24({ attempt: n, reason: r, step: "noise_connect" });
+              }
             }
           );
         }),
-        (n.$22 = function (t) {
-          if (!this.$6) {
-            ((this.$6 = !0), k === this && (k = null));
-            var e = this.$23();
+        (n.$25 = function () {
+          var e;
+          return (
+            this.$16 != null &&
+            ((e = this.$6) == null ? void 0 : e.kind) === "cancelled"
+          );
+        }),
+        (n.$24 = function (t) {
+          var e = t.attempt,
+            n = t.httpStatus,
+            a = t.reason,
+            i = t.step;
+          if (
+            this.$1 ===
+            o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
+          ) {
+            var l = this.$19;
+            try {
+              r("WaHatchVmCredentialsCallFailedFalcoEvent").log(function () {
+                return {
+                  app_version: r("WAWebFalcoCanonicalAppVersion")(),
+                  call_attempt: String(e),
+                  failure_reason: h[a],
+                  http_status: n != null ? String(n) : void 0,
+                  step: g[i],
+                  trigger: l,
+                };
+              });
+            } catch (e) {
+              o("WALogger")
+                .WARN(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-vm: could not log failed call",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e));
+            }
+          }
+        }),
+        (n.$23 = function (t) {
+          if (!this.$7) {
+            ((this.$7 = !0), I === this && (I = null));
+            var e = this.$26();
             if (
-              (this.accountKey === T &&
-                (I =
+              (this.accountKey === D &&
+                (T =
                   t.kind === "connected"
                     ? 0
                     : t.kind === "failed" && e
-                      ? I + 1
+                      ? T + 1
                       : t.kind === "failed" || t.kind === "cancelled"
-                        ? I
+                        ? T
                         : (function () {
                             throw Error(
                               "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -307,113 +362,153 @@ __d(
                           })()),
               !!e)
             ) {
-              var n = this.$24(t);
+              var n = this.$27(t);
               r("WaHatchVmCredentialsReliabilityFalcoEvent").log(function () {
                 return n;
               });
             }
           }
         }),
-        (n.$23 = function () {
-          return this.$2 + this.$4 > 0 || this.$7 || this.$12 != null;
+        (n.$26 = function () {
+          return this.$3 + this.$5 > 0 || this.$8 || this.$13 != null;
         }),
-        (n.$24 = function (t) {
+        (n.$27 = function (t) {
           var e,
             n,
             a = t.kind === "connected";
           return babelHelpers.extends(
             {},
-            t.kind === "failed" ? this.$25(t.cause) : null,
-            this.$26(o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow()),
+            t.kind === "failed" ? this.$28(t.cause) : null,
+            this.$29(o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow()),
             {
-              abra_mint_source: (e = this.$12) != null ? e : void 0,
-              abra_remint_count: String(this.$16),
+              abra_mint_source: (e = this.$13) != null ? e : void 0,
+              abra_remint_count: String(this.$17),
               app_version: r("WAWebFalcoCanonicalAppVersion")(),
-              attempt: String(this.$1),
-              lease_requested: this.$11 > 0,
-              noise_attempt_count: String(this.$4),
-              recovered_by_abra_remint: a && this.$16 > 0,
+              attempt: String(this.$2),
+              lease_requested: this.$12 > 0,
+              noise_attempt_count: String(this.$5),
+              recovered_by_abra_remint: a && this.$17 > 0,
               recovered_by_vm_refetch: !1,
-              run_result: h[t.kind],
-              trigger: this.$18,
-              vm_state_at_select: (n = this.$20) != null ? n : void 0,
-              wake_request_count: String(this.$21),
+              run_result: y[t.kind],
+              trigger: this.$19,
+              vm_state_at_select: (n = this.$21) != null ? n : void 0,
+              wake_request_count: String(this.$22),
             },
           );
         }),
-        (n.$25 = function (t) {
+        (n.$28 = function (t) {
           var e,
-            n = t == null ? s : _[t],
+            n = t == null ? u : f[t],
             r =
               n.step === "last_call"
-                ? (e = this.$9) == null
+                ? (e = this.$10) == null
                   ? void 0
                   : e.httpStatus
                 : null,
-            o = this.$27(n.step);
+            o = this.$30(n.step);
           return {
-            failure_reason: g[this.$28(n.reason, r)],
-            failure_step: o != null ? f[o] : void 0,
+            failure_reason: h[this.$31(n.reason, r)],
+            failure_step: o != null ? g[o] : void 0,
             http_status: r != null ? String(r) : void 0,
           };
         }),
-        (n.$27 = function (t) {
+        (n.$30 = function (t) {
           var e = this;
           return (function (t) {
             if (t === "last_call") {
               var n, r;
-              return (n = (r = e.$9) == null ? void 0 : r.step) != null
+              return (n = (r = e.$10) == null ? void 0 : r.step) != null
                 ? n
-                : e.$10;
+                : e.$11;
             }
-            if (t === "last_step") return e.$10;
+            if (t === "last_step") return e.$11;
             if (t === "lease_or_fetch")
-              return e.$11 > 0 ? "lease_vm" : "fetch_vms";
+              return e.$12 > 0 ? "lease_vm" : "fetch_vms";
             {
               var o = t;
               return o;
             }
           })(t);
         }),
-        (n.$28 = function (t, n) {
+        (n.$31 = function (t, n) {
           var e = this;
           return (function (t) {
-            if (t === "token_mint_failed" && e.$8) return "not_abra_linked";
-            if (t === "token_unauthorized" && e.$16 > 0)
+            if (t === "token_mint_failed" && e.$9) return "not_abra_linked";
+            if (t === "token_unauthorized" && e.$17 > 0)
               return "token_unauthorized_after_remint";
-            if (t === "http_error" && L.has(n)) return "service_unavailable";
+            if (t === "http_error" && E.has(n)) return "service_unavailable";
             {
               var r = t;
               return r;
             }
           })(t);
         }),
-        (n.$26 = function (t) {
+        (n.$29 = function (t) {
           var e,
-            n = this.$14,
-            r = this.$19;
+            n = this.$15,
+            r = this.$20;
           return {
-            duration_ms: B(this.$17, t),
+            duration_ms: U(this.$18, t),
             noise_duration_ms:
-              n != null ? B(n, (e = this.$13) != null ? e : t) : void 0,
-            vm_resolve_duration_ms: r != null ? B(this.$17, r) : void 0,
+              n != null ? U(n, (e = this.$14) != null ? e : t) : void 0,
+            vm_resolve_duration_ms: r != null ? U(this.$18, r) : void 0,
           };
         }),
         t
       );
     })();
-    function B(e, t) {
+    function W(e) {
+      return (function (e) {
+        if (e == null) return "unknown";
+        if (
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.kind === "Ready") ||
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.kind === "Failure" &&
+            e.cause === "superseded")
+        )
+          return null;
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "Failure" &&
+          e.cause === "handshake_timeout"
+        )
+          return "noise_timed_out";
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "Failure" &&
+          "cause" in e
+        ) {
+          var t = e.cause;
+          return f[t].reason;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(e);
+    }
+    function q(e) {
+      return e == null
+        ? "transport_failed"
+        : e === 401
+          ? "token_unauthorized"
+          : E.has(e)
+            ? "service_unavailable"
+            : "http_error";
+    }
+    function U(e, t) {
       return String(Math.round(t - e));
     }
-    ((l.startHatchVmReliabilityRun = D),
-      (l.noteHatchVmRunTokenCached = x),
-      (l.noteHatchVmRunMintStarted = $),
-      (l.noteHatchVmRunMinted = P),
-      (l.noteHatchVmRunReminted = N),
-      (l.noteHatchVmRunVmSelected = M),
-      (l.noteHatchVmRunResolved = w),
-      (l.trackHatchVmRunCall = A),
-      (l.startHatchVmRunDial = F));
+    ((l.startHatchVmReliabilityRun = x),
+      (l.noteHatchVmRunTokenCached = $),
+      (l.noteHatchVmRunMintStarted = P),
+      (l.noteHatchVmRunMinted = N),
+      (l.noteHatchVmRunReminted = M),
+      (l.noteHatchVmRunVmSelected = w),
+      (l.noteHatchVmRunResolved = A),
+      (l.trackHatchVmRunCall = F),
+      (l.startHatchVmRunDial = O));
   },
   98,
 );

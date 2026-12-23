@@ -693,6 +693,9 @@ __d(
     function Sr() {
       return o("WAWebModelStorageUtils").getStorage().versions.version(229);
     }
+    function Rr() {
+      return o("WAWebModelStorageUtils").getStorage().versions.version(230);
+    }
     ((l.pendingMutationsCreateTable = s),
       (l.collectionVersionCreateTable = u),
       (l.syncActionsCreateTable = c),
@@ -922,7 +925,8 @@ __d(
       (l.rcodResumeCreateTable = Cr),
       (l.rcodResumeBoundaryCreateTable = br),
       (l.pollOptionReplayEntriesCreateTable = vr),
-      (l.pollOptionReplayBaseCreateTable = Sr));
+      (l.pollOptionReplayBaseCreateTable = Sr),
+      (l.workCopyReceiptCreateTable = Rr));
   },
   98,
 );

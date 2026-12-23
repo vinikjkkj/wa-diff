@@ -17,6 +17,7 @@ __d(
     "WAWebEnvironment",
     "WAWebFeatureDetectionDetermineIncognito",
     "WAWebGroupABPropsCache",
+    "WAWebGroupMetaConfigCache",
     "WAWebInvocationInterface",
     "WAWebLocalStorage",
     "WAWebLocalWipeRecord",
@@ -336,6 +337,7 @@ __d(
             }
             (o("WAWebABPropsCache").clearABPropConfigs(),
               o("WAWebGroupABPropsCache").clearGroupABPropConfigs(),
+              o("WAWebGroupMetaConfigCache").clearGroupMetaConfigCache(),
               l || o("WAWebSocketLogoutUtils").removeLogoutDirtyBit(),
               await e(),
               o("WAWebReloadAfterLogout").reloadAfterLogout(l, t, a));

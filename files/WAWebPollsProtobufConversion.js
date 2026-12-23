@@ -18,25 +18,28 @@ __d(
       var t = e.ack,
         n = e.allowUnresolvedOptions,
         a = n === void 0 ? !1 : n,
-        i = e.optionLocalIdMap,
-        l = e.originalOptionHashes,
-        s = e.parentMsgKey,
-        c = e.pollVoteMsgKey,
-        d = e.read,
-        m = e.sender,
-        p = e.senderTimestampMs,
-        _ = e.t,
-        f = e.voteProtobuf;
+        i = e.keepSelectedOptionHashes,
+        l = i === void 0 ? !1 : i,
+        s = e.optionLocalIdMap,
+        c = e.originalOptionHashes,
+        d = e.parentMsgKey,
+        m = e.pollVoteMsgKey,
+        p = e.read,
+        _ = e.sender,
+        f = e.senderTimestampMs,
+        g = e.t,
+        h = e.voteProtobuf;
       return babelHelpers.extends(
-        { msgKey: c, parentMsgKey: r("nullthrows")(s) },
-        u(f.selectedOptions, i, a, l != null ? l : []),
+        { msgKey: m, parentMsgKey: r("nullthrows")(d) },
+        u(h.selectedOptions, s, a, c != null ? c : []),
         {
-          senderTimestampMs: o("WALongInt").numberOrThrowIfTooLarge(p),
-          t: o("WALongInt").maybeNumberOrThrowIfTooLarge(_),
-          sender: m,
+          senderTimestampMs: o("WALongInt").numberOrThrowIfTooLarge(f),
+          t: o("WALongInt").maybeNumberOrThrowIfTooLarge(g),
+          sender: _,
           ack: t,
-          read: d,
+          read: p,
         },
+        l ? { selectedOptionHashes: h.selectedOptions } : null,
       );
     }
     function u(e, t, n, r) {

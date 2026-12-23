@@ -5,6 +5,7 @@ __d(
     "WAWebLazyLoadedRetriable",
     "WAWebNonMmFeedbackDialogRequestGuard",
     "WAWebNonMmFeedbackState",
+    "WAWebNonMmFeedbackTelemetry",
     "WAWebNoop",
     "WDSDialogBridge",
     "react",
@@ -35,11 +36,12 @@ __d(
         o("WAWebNonMmFeedbackState").undoNonMmFeedback(t);
         return;
       }
-      o("WDSDialogBridge").openWDSDialogWithLifetime(
+      (o("WDSDialogBridge").openWDSDialogWithLifetime(
         s.jsx(l, { chat: e, rating: t }),
         r("WAWebNoop"),
         d(t),
-      );
+      ),
+        o("WAWebNonMmFeedbackTelemetry").logNonMmFeedbackRated(t));
     }
     function d(e) {
       var t = e.msgKey.id;

@@ -408,14 +408,14 @@ __d(
               method: "GET",
               signal: n.signal,
             });
-            if (!o.ok) return { kind: B(o.status) };
+            if (!o.ok) return { kind: W(o.status) };
             var a = await o.json(),
               i =
                 a != null && typeof a == "object" && !Array.isArray(a)
                   ? a.acceptance
                   : null;
             if (typeof i != "string") return { kind: "retryable" };
-            var l = W(i);
+            var l = q(i);
             return l != null
               ? { acceptance: l, kind: "ok" }
               : { kind: "failed" };
@@ -433,11 +433,14 @@ __d(
             url: p,
           });
         }),
-        (t.wake = function (t, n) {
+        (t.wake = function (t, n, r) {
+          var e = r === void 0 ? { trackRun: !0 } : r,
+            o = e.trackRun;
           return this.$4({
             abraToken: t,
             body: { retry_count: 0, vm_id: n },
             label: "wake",
+            trackRun: o,
             url: _,
           });
         }),
@@ -445,60 +448,62 @@ __d(
           var e = t.abraToken,
             n = t.body,
             r = t.label,
-            a = t.url,
-            i = e.trim();
-          if (i === "")
+            o = t.trackRun,
+            a = o === void 0 ? !0 : o,
+            i = t.url,
+            l = e.trim();
+          if (l === "")
             return {
               cause: "empty_token",
               detail: "ABRA token is empty",
               kind: "failure",
             };
-          var l = new AbortController(),
-            s = self.setTimeout(function () {
-              return l.abort();
+          var s = new AbortController(),
+            u = self.setTimeout(function () {
+              return s.abort();
             }, c),
-            u;
+            d;
           try {
-            u = await o("WAWebHatchVmReliabilityRun").trackHatchVmRunCall(
-              L[r],
-              this.$1(a, {
+            d = await B(
+              { label: r, trackRun: a },
+              this.$1(i, {
                 body: JSON.stringify(n),
                 headers: {
                   Accept: "application/json",
-                  Authorization: "Bearer " + i,
+                  Authorization: "Bearer " + l,
                   "Content-Type": "application/json",
                 },
                 method: "POST",
-                signal: l.signal,
+                signal: s.signal,
               }),
             );
           } catch (e) {
-            var d = l.signal.aborted;
+            var m = s.signal.aborted;
             return (
-              T(r, d ? "timeout" : "transport"),
+              T(r, m ? "timeout" : "transport"),
               {
-                cause: d ? "timeout" : "network",
-                detail: d
+                cause: m ? "timeout" : "network",
+                detail: m
                   ? "VM " + r + " request timed out"
                   : "VM " + r + " request failed",
                 kind: "failure",
               }
             );
           } finally {
-            self.clearTimeout(s);
+            self.clearTimeout(u);
           }
-          if (u.status === 401)
+          if (d.status === 401)
             return {
               detail: "ABRA token was refused for the VM " + r,
               kind: "unauthorized",
             };
-          if (!u.ok) {
-            var m = "VM " + r + " request returned HTTP " + u.status;
-            return u.status === 404
-              ? { detail: m, kind: "not_found" }
+          if (!d.ok) {
+            var p = "VM " + r + " request returned HTTP " + d.status;
+            return d.status === 404
+              ? { detail: p, kind: "not_found" }
               : {
-                  cause: u.status === 403 ? "forbidden" : "http",
-                  detail: m,
+                  cause: d.status === 403 ? "forbidden" : "http",
+                  detail: p,
                   kind: "failure",
                 };
           }
@@ -507,14 +512,21 @@ __d(
         e
       );
     })();
-    function B(e) {
+    function B(e, t) {
+      var n = e.label,
+        r = e.trackRun;
+      return r
+        ? o("WAWebHatchVmReliabilityRun").trackHatchVmRunCall(L[n], t)
+        : t;
+    }
+    function W(e) {
       return e === 401
         ? "unauthorized"
         : e === h || e === y || e >= C
           ? "retryable"
           : "failed";
     }
-    function W(e) {
+    function q(e) {
       return e === "accepted"
         ? "accepted"
         : e === "not_accepted"

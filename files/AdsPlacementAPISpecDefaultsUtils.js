@@ -235,7 +235,9 @@ __d(
           return !n.has(e.apiPosition) && N(e, t);
         })
         .filter(function (e) {
-          return !t.isReelsTrendingAds || e.getIneligibilityReason(t) == null;
+          return (
+            t.isReelsTrendingAds !== !0 || e.getIneligibilityReason(t) == null
+          );
         });
       return D(e, t, r)
         .map(function (e) {
@@ -260,7 +262,8 @@ __d(
               e.isEnabled(t.capabilities, t.account) &&
               !n.has(e.apiPosition) &&
               N(e, t) &&
-              (!t.isReelsTrendingAds || e.getIneligibilityReason(t) == null)
+              (t.isReelsTrendingAds !== !0 ||
+                e.getIneligibilityReason(t) == null)
             );
           });
     }

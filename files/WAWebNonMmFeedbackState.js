@@ -17,22 +17,29 @@ __d(
       var r = o("WAWebMsgGetters").getId(e);
       if (s.has(r.toString())) return null;
       var a = { entryPoint: n, msgKey: r, polarity: t, token: c++ };
-      return (s.set(r.toString(), a), f(), a);
+      return (s.set(r.toString(), a), g(), a);
     }
     function m(e) {
       var t,
         n = e.msgKey.toString();
       return ((t = s.get(n)) == null ? void 0 : t.token) !== e.token
         ? !1
-        : (s.delete(n), f(), !0);
+        : (s.delete(n), g(), !0);
     }
     function p(e) {
+      var t;
+      return (
+        ((t = s.get(e.msgKey.toString())) == null ? void 0 : t.token) ===
+        e.token
+      );
+    }
+    function _(e) {
       var t;
       return (t = s.get(o("WAWebMsgGetters").getId(e).toString())) == null
         ? void 0
         : t.polarity;
     }
-    function _(e) {
+    function f(e) {
       return (
         u.add(e),
         function () {
@@ -40,7 +47,7 @@ __d(
         }
       );
     }
-    function f() {
+    function g() {
       u.forEach(function (t) {
         try {
           t();
@@ -59,8 +66,9 @@ __d(
     }
     ((l.submitNonMmFeedback = d),
       (l.undoNonMmFeedback = m),
-      (l.getNonMmFeedbackPolarity = p),
-      (l.subscribeToNonMmFeedbackState = _));
+      (l.isNonMmFeedbackRatingCurrent = p),
+      (l.getNonMmFeedbackPolarity = _),
+      (l.subscribeToNonMmFeedbackState = f));
   },
   98,
 );

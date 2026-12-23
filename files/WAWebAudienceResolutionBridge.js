@@ -692,7 +692,8 @@ __d(
         : null;
     }
     function z(e, t, n) {
-      var r = ie(e, "web_or_mobile");
+      var r = ie(e, "web_or_mobile"),
+        a = e.version === c;
       return (
         ae(n) &&
         w(t.id) != null &&
@@ -702,8 +703,8 @@ __d(
             [t.id],
           ) &&
         r != null &&
-        X(r, t) &&
-        Z(r.audienceExpression, t.audienceExpression, n, e.version === c)
+        X(r, t, a) &&
+        Z(r.audienceExpression, t.audienceExpression, n, a)
       );
     }
     function j(e, t) {
@@ -750,28 +751,31 @@ __d(
           : r.savedRecipientLids
         : null;
     }
-    function X(e, t) {
-      var n;
+    function X(e, t, n) {
+      var r;
       return (
         e.deleted !== !0 &&
         e.$$unknownFieldCount === 0 &&
         e.labelIds.length === 0 &&
         o("WADeepEquals").deepEqual(t.labels, []) &&
-        (((n = e.customAudienceFbid) == null ? void 0 : n.trim()) || void 0) ===
+        (((r = e.customAudienceFbid) == null ? void 0 : r.trim()) || void 0) ===
           t.customAudienceFbid &&
-        Y(e.participants, t)
+        Y(e.participants, t, n && e.audienceExpression == null)
       );
     }
-    function Y(e, t) {
-      var n = t.audienceExpression,
-        r = ue(e),
-        a = Array.from(r != null ? r : []);
-      return (
-        n.type === o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT &&
-        r != null &&
-        J(n.userJids, a) &&
-        J(t.recipients, a)
-      );
+    function Y(e, t, n) {
+      var r = t.audienceExpression,
+        a = ue(e);
+      if (
+        r.type !== o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT ||
+        a == null
+      )
+        return !1;
+      var i = n ? o("WAWebUserUtils").getMeLidUserOrThrow().toString() : null,
+        l = Array.from(a).filter(function (e) {
+          return e !== i;
+        });
+      return J(r.userJids, l) && J(t.recipients, l);
     }
     function J(e, t) {
       return (

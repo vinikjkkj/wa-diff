@@ -29,12 +29,30 @@ __d(
             error: !!t.error,
           });
         },
+      }),
+      m = r("WAWebLazyLoadedRetriable")(function () {
+        return r("JSResourceForInteraction")(
+          "WAWebGroupMembershipFormMemberResponsesModal.react",
+        )
+          .__setRef("WAWebGroupMembershipFormResponsesModalLoadable")
+          .load();
+      }, "GroupMembershipFormMemberResponsesModal"),
+      p = r("WAWebLoadable")({
+        loader: m,
+        loading: function (t) {
+          return u.jsx(r("WAWebLoadingModal.react"), {
+            theme: o("WAWebModal.react").ModalTheme.Flex,
+            title: s._(/*BTDS*/ ""),
+            error: !!t.error,
+          });
+        },
       });
-    function m() {
+    function _() {
       c().catch(r("WAWebNoop"));
     }
     ((l.GroupMembershipFormRequestResponsesModalLoadable = d),
-      (l.preloadGroupMembershipFormRequestResponsesModal = m));
+      (l.GroupMembershipFormMemberResponsesModalLoadable = p),
+      (l.preloadGroupMembershipFormRequestResponsesModal = _));
   },
   226,
 );

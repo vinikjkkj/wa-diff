@@ -13,7 +13,13 @@ __d(
     var e = r("JSResourceForInteraction")(
         "WAWebGroupMembershipFormAnswersJob",
       ).__setRef("WAWebGroupMembershipRequestsServiceWebLive"),
-      s = o(
+      s = r("JSResourceForInteraction")(
+        "WAWebGroupMembershipFormMemberAnswerIdsJob",
+      ).__setRef("WAWebGroupMembershipRequestsServiceWebLive"),
+      u = r("JSResourceForInteraction")(
+        "WAWebGroupMembershipFormMemberAnswersJob",
+      ).__setRef("WAWebGroupMembershipRequestsServiceWebLive"),
+      c = o(
         "WAWebGroupMembershipRequestsService",
       ).GroupMembershipRequestsService.make(function* () {
         var t = {
@@ -68,10 +74,26 @@ __d(
               });
             });
           },
+          getGroupMembershipFormMemberAnswerIds: function (t) {
+            return o("WebDi.Async").fromPromise(function () {
+              return s.load().then(function (e) {
+                var n = e.getGroupMembershipFormMemberAnswerIds;
+                return n(t);
+              });
+            });
+          },
+          loadGroupMembershipFormMemberAnswers: function (t, n) {
+            return o("WebDi.Async").fromPromise(function () {
+              return u.load().then(function (e) {
+                var r = e.loadGroupMembershipFormMemberAnswers;
+                return r(t, n);
+              });
+            });
+          },
         };
         return t;
       });
-    l.GroupMembershipRequestsServiceWebLive = s;
+    l.GroupMembershipRequestsServiceWebLive = c;
   },
   98,
 );

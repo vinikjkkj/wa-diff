@@ -131,6 +131,9 @@ __d(
         ack: e.ack,
         read: o("WAWebUserUtils").isMeAccount(u),
         allowUnresolvedOptions: d,
+        keepSelectedOptionHashes: o(
+          "WAWebPollsGatingUtils",
+        ).isPollEditOptionRemovalReceivingEnabled(),
         originalOptionHashes: t.pollOriginalOptionHashes,
       });
     }
