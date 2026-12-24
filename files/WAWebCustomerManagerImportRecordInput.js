@@ -9,7 +9,8 @@ __d(
     "err",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e = /^\+?[\d\s().-]+$/;
+    function s(e) {
       var t,
         n = e.lid;
       if (n == null)
@@ -30,18 +31,18 @@ __d(
         note: o(
           "WAWebCustomerManagerImportTemplateUtils",
         ).readCustomerManagerImportColumn(e, "note"),
-        phoneNumber: s(e),
+        phoneNumber: u(e),
         profileWid: o("WAWebJidToWid").lidUserJidToUserLid(n),
         username: null,
       };
     }
-    function s(e) {
+    function u(e) {
       var t = e.verifiedPhoneJid;
       return t != null
         ? o("WAJids").phoneNumberFromJid(t)
         : o("WAWebContactImportFileProcessor").normalizePhoneNumber(e.phone);
     }
-    function u(e) {
+    function c(e) {
       var t, n;
       return e.isNamePhoneFallback === !0
         ? ""
@@ -53,9 +54,23 @@ __d(
             .trim()
             .replace(/\s+/g, " ");
     }
-    ((l.buildCustomerRecordInput = e),
-      (l.getImportedInternationalPhoneNumber = s),
-      (l.getImportedCustomerName = u));
+    function d(e, t) {
+      return t == null || m(e, t) ? c(e) : t;
+    }
+    function m(t, n) {
+      var r = o("WAWebContactImportFileProcessor").normalizePhoneNumber(n);
+      return (
+        r !== "" &&
+        e.test(n) &&
+        (r ===
+          o("WAWebContactImportFileProcessor").normalizePhoneNumber(t.phone) ||
+          r === u(t))
+      );
+    }
+    ((l.buildCustomerRecordInput = s),
+      (l.getImportedInternationalPhoneNumber = u),
+      (l.getImportedCustomerName = c),
+      (l.getImportedProfileName = d));
   },
   98,
 );

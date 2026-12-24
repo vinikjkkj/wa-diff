@@ -324,9 +324,6 @@ __d(
                 return e.result;
               });
         }),
-        (n.resetAvailabilityForTests = function () {
-          n.$WAWebVoipVideoWebCodecsRenderer$p_20 = null;
-        }),
         (n.$WAWebVoipVideoWebCodecsRenderer$p_21 = async function (t, r) {
           var e = window.performance.now();
           if (

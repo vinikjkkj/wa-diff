@@ -47,11 +47,13 @@ __d(
           externalSources: Array.from(new Set(n.concat(i))).join(","),
         };
       } catch (e) {
+        var l;
         return {
           extensionIds: "error",
           externalSources:
-            r("InsecureRandom").random() < 0.1
-              ? r("getErrorSafe")(e).stack
+            r("InsecureRandom").random() < 0.1 &&
+            (l = r("getErrorSafe")(e).stack) != null
+              ? l
               : "",
         };
       }

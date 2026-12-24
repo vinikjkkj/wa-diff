@@ -61,6 +61,7 @@ __d(
       "interstitial_nux",
       "presence_management_error_disclosure_modal",
       "security_center_scorecard",
+      "whatsapp_mbs_1p_marketing_campaigns",
       "bizapp_balance_tracker",
       "lwi_bloks_bizapp",
       "mbs_all_tools_menu",

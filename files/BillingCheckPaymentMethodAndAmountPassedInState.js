@@ -4,7 +4,6 @@ __d(
     "BillingCheckPaymentMethodAndAmountPassedInStateQuery.graphql",
     "BillingCurrencyAmount",
     "BillingWizardDecisionState",
-    "asyncToGeneratorRuntime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -28,63 +27,66 @@ __d(
           );
         }
         babelHelpers.inheritsLoose(t, e);
-        var r = t.prototype;
+        var n = t.prototype;
         return (
-          (r.onDecide = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, t) {
-                var n,
-                  r,
-                  a = t.relay.fetchQuery,
-                  i = o("BillingCurrencyAmount").getFromPaymentAmountInput(
-                    e.paymentAmount,
-                  ),
-                  l = e.isSecureBilling,
-                  u = e.paymentAccountID,
-                  c = e.paymentMethodID;
-                if (c == null || i == null || i.isZero())
-                  return { event: "onNoOrInvalidCredential", newProps: e };
-                var d = yield a({
-                    query: s,
-                    queryName: s.params.name,
-                    variables: { paymentAccountID: u },
-                  }),
-                  m =
-                    (n =
-                      (r = d.payment_account) == null
-                        ? void 0
-                        : r.billing_payment_methods) != null
-                      ? n
-                      : [],
-                  p = m.some(function (e) {
-                    var t, n;
-                    return (
-                      ((t = e.credential) == null
-                        ? void 0
-                        : t.credential_id) === c ||
-                      ((n = e.credential) == null ? void 0 : n.id) === c
-                    );
-                  });
-                return p
-                  ? {
-                      event: "onValidCredentialPassedIn",
-                      newProps: babelHelpers.extends({}, e, {
-                        isSecureBilling: l,
-                      }),
-                    }
-                  : {
-                      event: "onNoOrInvalidCredential",
-                      newProps: babelHelpers.extends({}, e, {
-                        paymentMethodID: void 0,
-                      }),
-                    };
-              },
-            );
-            function t(t, n) {
-              return e.apply(this, arguments);
+          (n.onDecide = async function (t, n) {
+            var e,
+              r,
+              a,
+              i = n.relay.fetchQuery,
+              l = o("BillingCurrencyAmount").getFromPaymentAmountInput(
+                t.paymentAmount,
+              ),
+              u = t.isSecureBilling,
+              c = t.paymentAccountID,
+              d = t.paymentMethodID;
+            if (d == null || l == null || l.isZero())
+              return { event: "onNoOrInvalidCredential", newProps: t };
+            var m = await i({
+                query: s,
+                queryName: s.params.name,
+                variables: { paymentAccountID: c },
+              }),
+              p =
+                (e = m.pay_payment_account) == null
+                  ? void 0
+                  : e.billable_account;
+            if ((p == null ? void 0 : p.viewer_can_manage_billing) === !1) {
+              var _;
+              return {
+                event: "onNoBillingWrite",
+                newProps: babelHelpers.extends({}, t, {
+                  businessID: (_ = p.owning_business) == null ? void 0 : _.id,
+                  paymentIntent: "PAY_NOW",
+                }),
+              };
             }
-            return t;
-          })()),
+            var f =
+                (r =
+                  (a = m.pay_payment_account) == null
+                    ? void 0
+                    : a.billing_payment_methods) != null
+                  ? r
+                  : [],
+              g = f.some(function (e) {
+                var t, n;
+                return (
+                  ((t = e.credential) == null ? void 0 : t.credential_id) ===
+                    d || ((n = e.credential) == null ? void 0 : n.id) === d
+                );
+              });
+            return g
+              ? {
+                  event: "onValidCredentialPassedIn",
+                  newProps: babelHelpers.extends({}, t, { isSecureBilling: u }),
+                }
+              : {
+                  event: "onNoOrInvalidCredential",
+                  newProps: babelHelpers.extends({}, t, {
+                    paymentMethodID: void 0,
+                  }),
+                };
+          }),
           t
         );
       })(o("BillingWizardDecisionState").DecisionState);

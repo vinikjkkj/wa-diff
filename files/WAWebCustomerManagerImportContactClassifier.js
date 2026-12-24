@@ -239,12 +239,9 @@ __d(
         c = {
           canBackfillLeadStage: u.leadStage != null && a != null,
           leadStageToBackfill: a != null ? a : u.leadStage,
-          profileName:
-            i != null
-              ? i
-              : o(
-                  "WAWebCustomerManagerImportRecordInput",
-                ).getImportedCustomerName(e),
+          profileName: o(
+            "WAWebCustomerManagerImportRecordInput",
+          ).getImportedProfileName(e, i),
         };
       if (
         !l &&

@@ -122,7 +122,8 @@ __d(
     ((l.getMixedSelectionChats = d),
       (l.muteChatsFromContactsAndGroups = m),
       (l.shouldArchiveChats = p),
-      (l.archiveChatsFromContactsAndGroups = _));
+      (l.archiveChatsFromContactsAndGroups = _),
+      (l.canStillUndo = C));
   },
   226,
 );

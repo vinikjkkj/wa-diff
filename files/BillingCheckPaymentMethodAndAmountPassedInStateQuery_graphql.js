@@ -20,7 +20,38 @@ __d(
             variableName: "paymentAccountID",
           },
         ],
-        r = [
+        r = {
+          alias: null,
+          args: [{ kind: "Literal", name: "intent", value: "PAY_NOW" }],
+          kind: "ScalarField",
+          name: "viewer_can_manage_billing",
+          storageKey: 'viewer_can_manage_billing(intent:"PAY_NOW")',
+        },
+        o = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "id",
+          storageKey: null,
+        },
+        a = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              alias: null,
+              args: null,
+              concreteType: "AdBusiness",
+              kind: "LinkedField",
+              name: "owning_business",
+              plural: !1,
+              selections: [o],
+              storageKey: null,
+            },
+          ],
+          type: "AdAccount",
+          abstractKey: null,
+        },
+        i = [
           {
             alias: null,
             args: null,
@@ -29,32 +60,25 @@ __d(
             storageKey: null,
           },
         ],
-        o = {
+        l = {
           kind: "InlineFragment",
-          selections: r,
+          selections: i,
           type: "ExternalCreditCard",
           abstractKey: null,
         },
-        a = {
+        s = {
           kind: "InlineFragment",
-          selections: r,
+          selections: i,
           type: "DirectDebit",
           abstractKey: null,
         },
-        i = {
+        u = {
           kind: "InlineFragment",
-          selections: r,
+          selections: i,
           type: "PaymentPaypalBillingAgreement",
           abstractKey: null,
         },
-        l = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "id",
-          storageKey: null,
-        },
-        s = {
+        c = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -73,9 +97,19 @@ __d(
               args: t,
               concreteType: null,
               kind: "LinkedField",
-              name: "payment_account",
+              name: "pay_payment_account",
               plural: !1,
               selections: [
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "billable_account",
+                  plural: !1,
+                  selections: [r, a],
+                  storageKey: null,
+                },
                 {
                   alias: null,
                   args: null,
@@ -91,7 +125,7 @@ __d(
                       kind: "LinkedField",
                       name: "credential",
                       plural: !1,
-                      selections: [o, a, i, l],
+                      selections: [l, s, u, o],
                       storageKey: null,
                     },
                   ],
@@ -115,10 +149,20 @@ __d(
               args: t,
               concreteType: null,
               kind: "LinkedField",
-              name: "payment_account",
+              name: "pay_payment_account",
               plural: !1,
               selections: [
-                s,
+                c,
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "billable_account",
+                  plural: !1,
+                  selections: [c, r, a, o],
+                  storageKey: null,
+                },
                 {
                   alias: null,
                   args: null,
@@ -134,13 +178,13 @@ __d(
                       kind: "LinkedField",
                       name: "credential",
                       plural: !1,
-                      selections: [s, o, a, i, l],
+                      selections: [c, l, s, u, o],
                       storageKey: null,
                     },
                   ],
                   storageKey: null,
                 },
-                l,
+                o,
               ],
               storageKey: null,
             },

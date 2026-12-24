@@ -309,24 +309,20 @@ __d(
     function w(e, t) {
       var n,
         r,
-        a,
-        i = o("WAWebCustomerManagerImportRecordInput").buildCustomerRecordInput(
+        a = o("WAWebCustomerManagerImportRecordInput").buildCustomerRecordInput(
           e,
         );
       return {
         contact: e,
-        input: i,
-        profileName:
-          (n = t == null ? void 0 : t.savedContactName) != null
-            ? n
-            : o(
-                "WAWebCustomerManagerImportRecordInput",
-              ).getImportedCustomerName(e),
+        input: a,
+        profileName: o(
+          "WAWebCustomerManagerImportRecordInput",
+        ).getImportedProfileName(e, t == null ? void 0 : t.savedContactName),
         savedContactName: t == null ? void 0 : t.savedContactName,
         wasNewContact:
-          (r = t == null ? void 0 : t.wasNewContact) != null ? r : !0,
+          (n = t == null ? void 0 : t.wasNewContact) != null ? n : !0,
         wasNewProfile:
-          (a = t == null ? void 0 : t.wasNewProfile) != null ? a : !0,
+          (r = t == null ? void 0 : t.wasNewProfile) != null ? r : !0,
       };
     }
     async function A(e, t) {
@@ -821,7 +817,9 @@ __d(
     }
     function te(e, t) {
       return babelHelpers.extends({}, e, {
-        profileName: t != null ? t : e.profileName,
+        profileName: o(
+          "WAWebCustomerManagerImportRecordInput",
+        ).getImportedProfileName(e.contact, t),
         savedContactName: t,
         wasNewContact: !1,
       });
@@ -870,8 +868,7 @@ __d(
     }
     async function ae(e, t) {
       var n,
-        r,
-        a =
+        r =
           e.input.leadStage != null
             ? await o(
                 "WAWebCustomerManagerImportLeadMerge",
@@ -881,15 +878,12 @@ __d(
         await o(
           "WAWebCustomerManagerImportProfileMerge",
         ).fillMissingImportedProfileFields(e.input, t, {
-          canBackfillLeadStage: (a == null ? void 0 : a.isMember) === !0,
+          canBackfillLeadStage: (r == null ? void 0 : r.isMember) === !0,
           leadStageToBackfill:
-            (n = a == null ? void 0 : a.stage) != null ? n : e.input.leadStage,
-          profileName:
-            (r = e.savedContactName) != null
-              ? r
-              : o(
-                  "WAWebCustomerManagerImportRecordInput",
-                ).getImportedCustomerName(e.contact),
+            (n = r == null ? void 0 : r.stage) != null ? n : e.input.leadStage,
+          profileName: o(
+            "WAWebCustomerManagerImportRecordInput",
+          ).getImportedProfileName(e.contact, e.savedContactName),
         }),
         "existing"
       );

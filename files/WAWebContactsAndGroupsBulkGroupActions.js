@@ -9,6 +9,7 @@ __d(
     "WAWebChatEphemerality",
     "WAWebChatGetters",
     "WAWebCmd",
+    "WAWebContactsAndGroupsMixedSelectionActions",
     "WAWebContactsAndGroupsOneByOne",
     "WAWebDisappearingMessagesMuseAgentBlock",
     "WAWebFrontendChatGetters",
@@ -16,6 +17,7 @@ __d(
     "WAWebNoop",
     "WAWebRemoveFromFavoritesAction",
     "WAWebSetArchiveChatAction",
+    "WAWebSetArchiveChatActionUtils",
     "WAWebToastManager",
     "WAWebUpdateUnreadChatAction",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
@@ -86,14 +88,27 @@ __d(
         })
       );
     }
-    function y(t, r) {
-      var a = t.filter(function (e) {
-          return e.archive !== r;
+    function y(e, t) {
+      return C(
+        e.filter(function (e) {
+          return (
+            o("WAWebSetArchiveChatActionUtils").canArchiveChat(e) &&
+            e.archive !== t
+          );
         }),
-        i = null,
+        t,
+        o("WAWebActionToast.react").genId(),
+      );
+    }
+    function C(t, r, a) {
+      if (t.length === 0)
+        return (e || (e = n("Promise"))).resolve(
+          o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(0, null),
+        );
+      var i = null,
         l = (e || (e = n("Promise")))
           .all(
-            a.map(function (e) {
+            t.map(function (e) {
               return o("WAWebSetArchiveChatAction")
                 .setArchive(e, r, !1)
                 .catch(function (e) {
@@ -106,37 +121,62 @@ __d(
           )
           .then(function () {
             return o("WAWebContactsAndGroupsOneByOne").getBulkActionResult(
-              a.filter(function (e) {
+              t.filter(function (e) {
                 return e.archive !== r;
               }).length,
               i,
             );
           }),
-        s = l.then(function (e) {
-          var t = e.failedCount;
+        u = l.then(function (e) {
+          var n = e.failedCount,
+            i = t.filter(function (e) {
+              return e.archive === r;
+            });
           return new (o("WAWebActionToast.react").ActionType)(
-            t === 0 ? R(r, a.length) : L(r, t),
+            n === 0 ? L(r, t.length) : E(r, n),
+            i.length > 0 &&
+              i.every(function (e) {
+                return o("WAWebSetArchiveChatActionUtils").canUndoArchiveAction(
+                  e,
+                  r,
+                );
+              })
+              ? {
+                  actionText: s._(/*BTDS*/ ""),
+                  actionHandler: function () {
+                    return C(
+                      i.filter(
+                        o("WAWebContactsAndGroupsMixedSelectionActions")
+                          .canStillUndo,
+                      ),
+                      !r,
+                      a,
+                    );
+                  },
+                }
+              : null,
           );
         });
       return (
         o("WAWebToastManager").ToastManager.open(
           c.jsx(o("WAWebActionToast.react").ActionToast, {
+            id: a,
             initialAction: new (o("WAWebActionToast.react").ActionType)(
-              S(r, a.length),
+              R(r, t.length),
             ),
-            pendingAction: s,
+            pendingAction: u,
           }),
         ),
         l
       );
     }
-    function C(e, t) {
+    function b(e, t) {
       var n = e.filter(function (e) {
         return o("WAWebMuteGetters").getIsMuted(e.mute) !== t;
       });
       o("WAWebCmd").Cmd.muteChatMultiselect(n, t, r("WAWebNoop"));
     }
-    function b(t, r) {
+    function v(t, r) {
       var a = t
         .filter(function (e) {
           return o("WAWebFrontendChatGetters").getIsFavorite(e) !== r;
@@ -155,7 +195,7 @@ __d(
             entryPoint: i,
           });
     }
-    function v(t, a) {
+    function S(t, a) {
       var i = t.filter(function (e) {
         return o("WAWebChatGetters").getHasUnread(e) === a;
       });
@@ -182,25 +222,20 @@ __d(
             return e.status === "rejected";
           }).length;
           return new (o("WAWebActionToast.react").ActionType)(
-            t === 0 ? k(a, i.length) : I(a, t),
+            t === 0 ? I(a, i.length) : T(a, t),
           );
         });
       return (
         o("WAWebToastManager").ToastManager.open(
           c.jsx(o("WAWebActionToast.react").ActionToast, {
             initialAction: new (o("WAWebActionToast.react").ActionType)(
-              E(a, i.length),
+              k(a, i.length),
             ),
             pendingAction: l,
           }),
         ),
         l.then(r("WAWebNoop"))
       );
-    }
-    function S(e, t) {
-      return e
-        ? s._(/*BTDS*/ "", [s._plural(t, "count")])
-        : s._(/*BTDS*/ "", [s._plural(t, "count")]);
     }
     function R(e, t) {
       return e
@@ -227,6 +262,11 @@ __d(
         ? s._(/*BTDS*/ "", [s._plural(t, "count")])
         : s._(/*BTDS*/ "", [s._plural(t, "count")]);
     }
+    function T(e, t) {
+      return e
+        ? s._(/*BTDS*/ "", [s._plural(t, "count")])
+        : s._(/*BTDS*/ "", [s._plural(t, "count")]);
+    }
     ((l.getBulkActionGroups = d),
       (l.shouldArchiveGroups = m),
       (l.shouldMuteGroups = p),
@@ -235,9 +275,9 @@ __d(
       (l.canDeleteGroups = g),
       (l.canChangeGroupsDisappearingTimer = h),
       (l.archiveGroupsFromContactsAndGroups = y),
-      (l.muteGroupsFromContactsAndGroups = C),
-      (l.favoriteGroupsFromContactsAndGroups = b),
-      (l.markGroupsReadFromContactsAndGroups = v));
+      (l.muteGroupsFromContactsAndGroups = b),
+      (l.favoriteGroupsFromContactsAndGroups = v),
+      (l.markGroupsReadFromContactsAndGroups = S));
   },
   226,
 );

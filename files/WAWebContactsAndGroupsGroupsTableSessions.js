@@ -5,7 +5,7 @@ __d(
     var e = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue(null),
-      s = "members",
+      s = "recent",
       u = o(
         "WAWebContactsAndGroupsSortPrefs",
       ).createContactsAndGroupsSortSession(

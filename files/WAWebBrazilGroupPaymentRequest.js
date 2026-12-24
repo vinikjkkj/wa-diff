@@ -2,6 +2,7 @@ __d(
   "WAWebBrazilGroupPaymentRequest",
   [
     "WAWebBrReceiptAndStateGroupsGating",
+    "WAWebBrazilGroupPayerStatus",
     "WAWebBrazilPaymentState",
     "WAWebBrazilPaymentStateKeys",
     "WAWebPaymentDetailsModels",
@@ -41,7 +42,11 @@ __d(
       );
     }
     function m(e, t) {
-      return s(e, t) && c(t) && d();
+      return (
+        s(e, t) &&
+        o("WAWebBrazilGroupPayerStatus").getGroupPayerStatus(t) != null &&
+        d()
+      );
     }
     function p(e) {
       return e.remote.isGroup() && !e.fromMe ? e.participant : null;

@@ -73,10 +73,30 @@ __d(
               };
             return s.jsx(
               o("BillingPayNowLandingScreen.react").BillingPayNowLandingScreen,
-              babelHelpers.extends({}, t, {
+              {
+                adAccountID: t.adAccountID,
+                confirmedPaymentID: t.confirmedPaymentID,
+                failedPaymentMAIBAEligibilityPromise:
+                  t.failedPaymentMAIBAEligibilityPromise,
+                failedPaymentOperation: t.failedPaymentOperation,
+                isRemovingPfs: t.isRemovingPfs,
                 onChangePM: i,
                 onSubmitPaymentMethod: a,
-              }),
+                paymentAccountID: t.paymentAccountID,
+                paymentAmount: t.paymentAmount,
+                paymentAmountMode: t.paymentAmountMode,
+                paymentErrorCode: t.paymentErrorCode,
+                paymentMethodID: t.paymentMethodID,
+                paymentMethodToRemoveID: t.paymentMethodToRemoveID,
+                paymentMethodType: t.paymentMethodType,
+                preloadedQuery: t.preloadedQuery,
+                redirectToUpperBoundAddFunds: t.redirectToUpperBoundAddFunds,
+                removingLastPaymentMethod: t.removingLastPaymentMethod,
+                shouldEvaluateFailedPaymentMAIBAAutoOpen:
+                  t.shouldEvaluateFailedPaymentMAIBAAutoOpen,
+                showPaymentProcessingError: t.showPaymentProcessingError,
+                wrapperProps: t.wrapperProps,
+              },
             );
           }),
           t

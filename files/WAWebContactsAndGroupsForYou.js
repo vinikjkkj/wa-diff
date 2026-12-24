@@ -30,7 +30,7 @@ __d(
         .flatMap(function (e) {
           return e.unreadMentionMetadata.unreadMentionCollection.map(
             function (t) {
-              return { chat: e, msgKey: t.id, t: C(t.timestamp) };
+              return { chat: e, msgKey: t.id, t: b(t.timestamp) };
             },
           );
         })
@@ -52,51 +52,74 @@ __d(
         s = [];
       for (var u of t) {
         var c = u.chat,
-          d = u.msgKey;
-        if (a.length === e || s.length === e) break;
-        var m = o("WAWebMsgCollection").MsgCollection.get(d);
-        if (m == null) {
+          d = u.msgKey,
+          m = u.t;
+        if (s.length === e || _(a, m)) break;
+        var p = o("WAWebMsgCollection").MsgCollection.get(d);
+        if (p == null) {
           (l.push(d), n.has(d) || s.push(d));
           continue;
         }
-        if (!g(m, r)) {
-          var p = y(m);
-          p != null ? a.push({ chat: c, kind: p, msg: m, t: m.t }) : i.push(d);
+        if (!h(p, r)) {
+          var f = C(p);
+          f != null ? a.push({ chat: c, kind: f, msg: p, t: p.t }) : i.push(d);
         }
       }
-      return { items: a, leftOutKeys: i, missingKeys: l, unloadedKeys: s };
+      return (
+        a.sort(function (e, t) {
+          return t.t - e.t;
+        }),
+        {
+          items: a.slice(0, e),
+          leftOutKeys: i,
+          missingKeys: l,
+          unloadedKeys: s,
+        }
+      );
     }
-    function _(e) {
+    function _(t, n) {
+      if (t.length < e) return !1;
+      var r = t
+        .map(function (e) {
+          var t = e.t;
+          return t;
+        })
+        .sort(function (e, t) {
+          return t - e;
+        });
+      return r[e - 1] > n;
+    }
+    function f(e) {
       var t = null;
       return (
         e.forEach(function (e) {
           var n = e.msg,
-            r = f(n);
+            r = g(n);
           r != null && (t == null || r < t) && (t = r);
         }),
         t
       );
     }
-    function f(e) {
+    function g(e) {
       return o("WAWebMsgGetters").getIsKept(e)
         ? null
         : o("WAWebMsgGetters").getEphemeralExpirationTimestamp(e);
     }
-    function g(e, t) {
-      var n = f(e);
+    function h(e, t) {
+      var n = g(e);
       return n != null && n <= t;
     }
-    function h(e) {
-      return y(e) != null;
-    }
     function y(e) {
+      return C(e) != null;
+    }
+    function C(e) {
       return o("WAWebMsgGetters").getRepliedToMyMessage(e)
         ? "reply"
         : o("WAWebMsgGetters").getHasMentionOfMe(e)
           ? "mention"
           : null;
     }
-    function C(e) {
+    function b(e) {
       return e == null ? 0 : e > s ? Math.floor(e / u) : e;
     }
     ((l.FOR_YOU_MAX_ITEMS = e),
@@ -106,8 +129,8 @@ __d(
       (l.getForYouChats = c),
       (l.getForYouRefs = m),
       (l.readForYou = p),
-      (l.getNextForYouExpiry = _),
-      (l.isForYouMessage = h));
+      (l.getNextForYouExpiry = f),
+      (l.isForYouMessage = y));
   },
   98,
 );
