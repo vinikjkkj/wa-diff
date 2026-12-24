@@ -11,6 +11,7 @@ __d(
     "WAWebEnvironment",
     "WAWebForceFlushWamBuffers",
     "WAWebLoggedOutSeparationGating",
+    "WAWebMainThreadAnrStats",
     "WAWebODS",
     "WAWebPageLoadLogging",
     "WAWebPageLoadMainThreadStats",
@@ -88,7 +89,8 @@ __d(
           a = t.linkAttempts,
           i = t.state;
         if (
-          ((e = _) == null ||
+          (o("WAWebMainThreadAnrStats").recordSharedDictionaryState(i),
+          (e = _) == null ||
             e.annotate(
               babelHelpers.extends(
                 { string: { wa_web_rsrc_shared_dictionary_state: i } },

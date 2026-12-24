@@ -7,6 +7,7 @@ __d(
     "WAWebCrashContextUtils",
     "WAWebEnvironment",
     "WAWebLowEndDeviceApi",
+    "WAWebMainThreadAnrStats",
     "WAWebMainThreadStallObservers",
     "WAWebODS",
     "WAWebPdfViewerAnrTracker",
@@ -209,6 +210,10 @@ __d(
           return;
         }
         (r("WAWebODS").incr("web.perf.anr.count"),
+          o("WAWebMainThreadAnrStats").recordAnrSinceLoad(
+            n,
+            D(a - n, y, "12h_plus"),
+          ),
           o("WAWebMainThreadStallObservers").notifyMainThreadStallObservers(
             a - n,
             a,

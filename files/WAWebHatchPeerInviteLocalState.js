@@ -51,7 +51,7 @@ __d(
       );
     }
     function b(e) {
-      if ((F(), e == null)) return !1;
+      if ((O(), e == null)) return !1;
       try {
         return r("WAWebUserPrefsStore").getUser(d) === e;
       } catch (e) {
@@ -59,7 +59,7 @@ __d(
       }
     }
     function v(t) {
-      F();
+      O();
       try {
         r("WAWebUserPrefsStore").setUser(d, t);
       } catch (t) {
@@ -107,51 +107,76 @@ __d(
     }
     function E(e) {
       var t;
-      return V((t = N(e)) == null ? void 0 : t.state);
+      return H((t = M(e)) == null ? void 0 : t.state);
     }
     function k(e) {
       var t, n;
-      return (t = (n = N(e)) == null ? void 0 : n.museId) != null ? t : null;
+      return (t = (n = M(e)) == null ? void 0 : n.museId) != null ? t : null;
     }
-    function I(e, t) {
+    function I() {
+      O();
+      var e = new Set(),
+        t = y();
+      if (t == null) return e;
+      var n = q(t) + ":",
+        r = new Map();
+      for (var o of U()) {
+        var a = o[0],
+          i = o[1],
+          l = o[2];
+        r.set(a, { museId: l, state: i });
+      }
+      return (
+        h.forEach(function (e, t) {
+          return r.set(t, e);
+        }),
+        r.forEach(function (t, r) {
+          var o = t.museId,
+            a = t.state;
+          r.startsWith(n) && a === "requested" && o != null && e.add(o);
+        }),
+        e
+      );
+    }
+    function T(e, t) {
       var n,
         r,
-        o = (n = N(e)) == null ? void 0 : n.state;
+        o = (n = M(e)) == null ? void 0 : n.state;
       return o != null || t == null
         ? o === "expired"
-        : ((r = M(B(t))) == null ? void 0 : r.state) === "expired";
-    }
-    function T(e, t, n) {
-      P(e, t, n, !1);
+        : ((r = w(W(t))) == null ? void 0 : r.state) === "expired";
     }
     function D(e, t, n) {
-      var r = H(t);
-      r != null
-        ? P(e, r, n, t === "already_paired")
-        : t === "expired" && (F(), w(O(e)));
+      N(e, t, n, !1);
     }
-    function x(e) {
-      var t;
-      return ((t = N(e)) == null ? void 0 : t.isAlreadyPaired) === !0;
+    function x(e, t, n) {
+      var r = G(t);
+      r != null
+        ? N(e, r, n, t === "already_paired")
+        : t === "expired" && (O(), A(B(e)));
     }
     function $(e) {
-      (F(), w(B(e)));
+      var t;
+      return ((t = M(e)) == null ? void 0 : t.isAlreadyPaired) === !0;
     }
-    function P(e, t, n, r) {
-      (F(),
-        A(O(e), {
+    function P(e) {
+      (O(), A(W(e)));
+    }
+    function N(e, t, n, r) {
+      (O(),
+        F(B(e), {
           isAlreadyPaired: r,
           museId: t === "requested" ? n : null,
           state: t,
         }));
     }
-    function N(e) {
-      return (F(), M(O(e)));
-    }
     function M(e) {
+      return (O(), w(B(e)));
+    }
+    function w(e) {
       var t;
       if (e == null) return null;
-      var n = q().find(function (t) {
+      var n = U().find(function (t) {
         var n = t[0];
         return n === e;
       });
@@ -161,15 +186,15 @@ __d(
           ? { isAlreadyPaired: n[3], museId: n[2], state: n[1] }
           : null;
     }
-    function w(e) {
-      M(e) == null && A(e, { museId: null, state: "expired" });
+    function A(e) {
+      w(e) == null && F(e, { museId: null, state: "expired" });
     }
-    function A(e, t) {
+    function F(e, t) {
       var n;
       if (e != null) {
         var r = []
           .concat(
-            q().filter(function (t) {
+            U().filter(function (t) {
               var n = t[0];
               return n !== e;
             }),
@@ -183,30 +208,30 @@ __d(
             ],
           )
           .slice(-p);
-        (G(m, JSON.stringify(r)) ? h.delete(e) : h.set(e, t),
+        (z(m, JSON.stringify(r)) ? h.delete(e) : h.set(e, t),
           g.forEach(function (e) {
             return e();
           }));
       }
     }
-    function F() {
+    function O() {
       _ ||
         ((_ = !0),
         o("WAWebHatchVmConnection").subscribeToHatchVmAccountChange(R));
     }
-    function O(e) {
+    function B(e) {
       var t = y(),
         n = o("WAWebHatchPeerInviteUrl").getHatchPeerInviteFragment(e);
-      return t != null && n != null ? W(t) + ":" + W(n) : null;
-    }
-    function B(e) {
-      var t = y();
-      return t != null ? W(t) + ":delivery:" + W(e) : null;
+      return t != null && n != null ? q(t) + ":" + q(n) : null;
     }
     function W(e) {
+      var t = y();
+      return t != null ? q(t) + ":delivery:" + q(e) : null;
+    }
+    function q(e) {
       return r("WACrc32")(o("WABinary").Binary.build(e)).toString(16);
     }
-    function q() {
+    function U() {
       var e;
       try {
         var t =
@@ -220,13 +245,13 @@ __d(
       return Array.isArray(e)
         ? e.flatMap(function (e) {
             if (!Array.isArray(e) || typeof e[0] != "string") return [];
-            var t = U(e[1]),
+            var t = V(e[1]),
               n = typeof e[2] == "string" ? e[2] : null;
             return t != null ? [[e[0], t, n, e[3] === !0]] : [];
           })
         : [];
     }
-    function U(e) {
+    function V(e) {
       return e === "requested"
         ? "requested"
         : e === "connected"
@@ -235,14 +260,14 @@ __d(
             ? "expired"
             : null;
     }
-    function V(e) {
+    function H(e) {
       return e === "requested"
         ? "requested"
         : e === "connected"
           ? "connected"
           : null;
     }
-    function H(e) {
+    function G(e) {
       return e === "requested"
         ? "requested"
         : e === "connected" || e === "already_paired"
@@ -260,7 +285,7 @@ __d(
                 );
               })();
     }
-    function G(e, t) {
+    function z(e, t) {
       if (r("WAWebLocalStorage") == null) return !1;
       try {
         return (r("WAWebLocalStorage").setItem(e, t), !0);
@@ -288,11 +313,12 @@ __d(
       (l.subscribeHatchPeerInviteConnectStates = L),
       (l.getHatchPeerInviteConnectState = E),
       (l.getHatchPeerInviteMuseId = k),
-      (l.isHatchPeerInviteExpired = I),
-      (l.saveHatchPeerInviteConnectState = T),
-      (l.saveHatchPeerInviteAcceptOutcome = D),
-      (l.isHatchPeerInviteAlreadyPaired = x),
-      (l.markHatchPeerDeliveryExpired = $));
+      (l.getHatchPeerInviteRequestedMuseIds = I),
+      (l.isHatchPeerInviteExpired = T),
+      (l.saveHatchPeerInviteConnectState = D),
+      (l.saveHatchPeerInviteAcceptOutcome = x),
+      (l.isHatchPeerInviteAlreadyPaired = $),
+      (l.markHatchPeerDeliveryExpired = P));
   },
   98,
 );

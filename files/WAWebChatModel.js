@@ -923,6 +923,9 @@ __d(
             var e;
             b.set(this, ((e = b.get(this)) != null ? e : 0) + 1);
           }),
+          (a.isInEmbeddedView = function () {
+            return b.has(this);
+          }),
           (a.releaseEmbeddedView = function () {
             var e,
               t = ((e = b.get(this)) != null ? e : 0) - 1;

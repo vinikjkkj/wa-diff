@@ -8,6 +8,7 @@ __d(
     "WAWebABProps",
     "WAWebAudienceExpressionTypes",
     "WAWebBizBroadcastAudienceDuplicateCheck",
+    "WAWebBizBroadcastAudienceFailureKind",
     "WAWebBizBroadcastCoreInboxListSendUtils",
     "WAWebBizBroadcastCreationState",
     "WAWebBizBroadcastProListUtils",
@@ -18,6 +19,7 @@ __d(
     "WAWebBizBroadcastsRecipientUtils",
     "WAWebBroadcastListAction",
     "WAWebBroadcastMetadataCollection",
+    "WAWebBusinessBroadcastUserJourneyLogger",
     "WAWebChatCollection",
     "WAWebChatGetters",
     "WAWebChatGroupUtils",
@@ -31,8 +33,9 @@ __d(
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
-      u = 100;
-    function c() {
+      u,
+      c = 100;
+    function d() {
       var e = o("WAWebChatCollection").ChatCollection.filter(function (e) {
         var t;
         return (
@@ -77,16 +80,16 @@ __d(
         );
       });
     }
-    function d(e) {
-      var t = c();
+    function m(e) {
+      var t = d();
       if (e == null) return t;
       var n = new Set(e);
       return t.filter(function (e) {
         return !n.has(e.broadcastJid);
       });
     }
-    async function m(e, t) {
-      var n = f(e);
+    async function p(e, t) {
+      var n = g(e);
       if (n == null) return null;
       var a = n.broadcastJid,
         i = n.limit,
@@ -96,24 +99,24 @@ __d(
         l.savedRecipientLids.length <
           o("WAWebBizBroadcastRecipientLimitCommon").MIN_RECIPIENTS ||
         l.savedRecipientLids.length > i ||
-        !_()
+        !f()
       )
         return null;
       var s = await t.resolveInboxListRecipientLids(e),
-        u = p(n, l, e, s);
+        u = _(n, l, e, s);
       return u != null &&
         (await t.isCurrentCoreInboxListLink(a, e, l)) === !0 &&
-        r("shallowEqual")(n, f(e))
+        r("shallowEqual")(n, g(e))
         ? u
         : null;
     }
-    function p(e, t, n, r) {
+    function _(e, t, n, r) {
       var a = e.broadcastJid,
         i = e.limit;
       if (
         r == null ||
         r.length !== t.savedRecipientLids.length ||
-        !_() ||
+        !f() ||
         !o(
           "WAWebBizBroadcastCoreInboxListSendUtils",
         ).canReuseCoreInboxListAudience(
@@ -133,7 +136,7 @@ __d(
         ? { broadcastJid: a, listId: n, snapshot: l.snapshot }
         : null;
     }
-    function _() {
+    function f() {
       return (
         o("WAWebBizBroadcastCreationState").getBizBroadcastCreationState() ===
           o("WAWebBizBroadcastCreationState").BizBroadcastCreationState.CORE &&
@@ -142,21 +145,21 @@ __d(
         )
       );
     }
-    function f(e) {
-      if (!/^[0-9]+$/.test(e) || !_()) return null;
+    function g(e) {
+      if (!/^[0-9]+$/.test(e) || !f()) return null;
       var t = o("WAWebLabelCollection").LabelCollection.get(e),
         n = o("WAWebBizBroadcastRecipientLimitCommon").getRecipientLimit();
       return t == null ||
         t.name == null ||
         t.name.trim() === "" ||
         t.isActive === !1 ||
-        !g(t) ||
+        !h(t) ||
         !Number.isSafeInteger(n) ||
         n < o("WAWebBizBroadcastRecipientLimitCommon").MIN_RECIPIENTS
         ? null
-        : h(t, n);
+        : y(t, n);
     }
-    function g(e) {
+    function h(e) {
       return (
         e.type === o("WAWebSchemaLabel").ListType.CUSTOM ||
         (e.type === o("WAWebSchemaLabel").ListType.FAVORITES &&
@@ -169,13 +172,13 @@ __d(
           }))
       );
     }
-    function h(e, t) {
+    function y(e, t) {
       var n = e.type,
         a = null,
         i = 0;
       for (var l of r("WAWebBroadcastMetadataCollection").getModelsArray()) {
         var s = o("WAWebChatCollection").ChatCollection.get(l.id);
-        if (!(s == null || !y(l, e.id))) {
+        if (!(s == null || !C(l, e.id))) {
           var u = o("WAJids").validateBroadcastJid(s.id.toString()),
             c = Number(s.id.user);
           if (
@@ -206,7 +209,7 @@ __d(
         ? a
         : null;
     }
-    function y(e, t) {
+    function C(e, t) {
       var n = o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(
         e.audienceExpression,
       );
@@ -220,7 +223,7 @@ __d(
         n[0] === t
       );
     }
-    function C(e) {
+    function b(e) {
       var t = e.action,
         n = e.audienceListItem,
         a = e.onRefreshAudienceList,
@@ -257,22 +260,34 @@ __d(
         message: l,
       });
     }
-    function b() {
+    function v() {
       o("WDSToastImperativeHost").showWDSToast({
         message: o(
           "WAWebBizBroadcastsCreationStrings",
         ).getAudienceCreatedToastLabel(),
       });
     }
-    function v(e, t, n, a) {
+    function S(t, n, a, i) {
       o("WDSToastImperativeHost").showWDSToast({
         action: {
           label: r("WAWebFbtCommon")("Undo"),
           onPress: function () {
             o("WAWebBroadcastListAction")
-              .editBroadcastListAction(e, n, t)
+              .editBroadcastListAction(t, a, n)
               .then(function () {
-                return a();
+                return i();
+              })
+              .catch(function (t) {
+                o("WALogger").WARN(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "[broadcast:audience] Audience update undo failed: ",
+                      "",
+                    ])),
+                  o(
+                    "WAWebBizBroadcastAudienceFailureKind",
+                  ).getAudienceFailureKindForLogging(t),
+                );
               });
           },
         },
@@ -281,7 +296,7 @@ __d(
         ).getAudienceUpdatedToastLabel(),
       });
     }
-    function S(e, t) {
+    function R(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -289,7 +304,7 @@ __d(
         ).getEditErrorSuccessToastLabel(e),
       });
     }
-    function R(e, t) {
+    function L(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -297,7 +312,7 @@ __d(
         ).getDeleteAllErrorsSuccessToastLabel(e),
       });
     }
-    function L(e, t) {
+    function E(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -305,7 +320,7 @@ __d(
         ).getDeleteErrorSuccessToastLabel(e),
       });
     }
-    function E(e, t) {
+    function k(e, t) {
       if (e == null) return "";
       var n = o("WAWebBizBroadcastsAudienceStrings").getDurationLabelForDays(t);
       return e === "inactive_chats"
@@ -318,7 +333,7 @@ __d(
               .toString()
           : "";
     }
-    function k(e) {
+    function I(e) {
       if (e == null || e.length === 0) return "";
       var t = [];
       for (var n of e) {
@@ -342,43 +357,43 @@ __d(
             .toString()
         : t.join(", ");
     }
-    async function I(t, n) {
-      var a = [],
-        i = [],
-        l = o(
+    async function T(e, t) {
+      var n = [],
+        a = [],
+        i = o(
           "WAWebBizBroadcastAudienceDuplicateCheck",
         ).createImportAudienceDuplicateCheck(),
-        s = l.countSavedAudience,
-        u = l.markSaveFailed;
+        l = i.countSavedAudience,
+        s = i.markSaveFailed;
       return (
-        await t.reduce(async function (t, l) {
+        await e.reduce(async function (e, i) {
           return (
-            await t,
-            T(l, s, n)
+            await e,
+            D(i, l, t)
               .then(function (e) {
-                i.push(e);
+                a.push(e);
               })
-              .catch(function (t) {
-                (u(),
-                  a.push(l),
+              .catch(function (e) {
+                (s(),
+                  n.push(i),
                   o("WALogger")
                     .ERROR(
-                      e ||
-                        (e = babelHelpers.taggedTemplateLiteralLoose([
+                      u ||
+                        (u = babelHelpers.taggedTemplateLiteralLoose([
                           "Failed to save smart-import audience",
                         ])),
                     )
-                    .catching(r("getErrorSafe")(t))
+                    .catching(r("getErrorSafe")(e))
                     .sendLogs(
                       "business-broadcast-smart-import-segment-save-failed",
                     ));
               })
           );
         }, Promise.resolve()),
-        { failedAudiences: a, savedAudiences: i }
+        { failedAudiences: n, savedAudiences: a }
       );
     }
-    async function T(e, t, n) {
+    async function D(e, t, n) {
       var r = e.contacts.map(function (e) {
           return { lid: e.lid, phone: e.phone };
         }),
@@ -397,19 +412,70 @@ __d(
         recipientCount: r.length,
       };
     }
-    ((l.MAX_AUDIENCE_NAME_LENGTH = u),
-      (l.getBroadcastChatsAsAudiences = c),
-      (l.getBroadcastChatsAsAudiencesExcept = d),
-      (l.resolveCoreInboxListPick = m),
-      (l.showCreateAudienceSuccessToast = C),
-      (l.showAudienceCreatedWithoutChatToast = b),
-      (l.showUpdateAudienceSuccessToast = v),
-      (l.showImportAudienceEditContactSuccessToast = S),
-      (l.showImportAudienceDeleteAllContactsSuccessToast = R),
-      (l.showImportAudienceDeleteErrorSuccessToast = L),
-      (l.buildAudienceNameForCard = E),
-      (l.buildAudienceNameFromRecipients = k),
-      (l.persistAudienceDraftsSequentially = I));
+    function x(e, t, n) {
+      var r = (function (e) {
+          if (e === null)
+            return {
+              audienceId: "",
+              errorType: "save_rejected",
+              saveResult: "failure",
+            };
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.status === "reviewChanged"
+          )
+            return {
+              audienceId: "",
+              errorType: "roster_changed",
+              saveResult: "failure",
+            };
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            "broadcastJid" in e &&
+            "isNewAudience" in e &&
+            e.status === "saved"
+          ) {
+            var t = e.broadcastJid,
+              n = e.isNewAudience;
+            return {
+              audienceId: t,
+              errorType: void 0,
+              saveResult: n ? "success" : "reused",
+            };
+          }
+          throw Error(
+            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+              e,
+          );
+        })(e),
+        a = r.audienceId,
+        i = r.errorType,
+        l = r.saveResult;
+      o(
+        "WAWebBusinessBroadcastUserJourneyLogger",
+      ).BusinessBroadcastUserJourneyLogger.createAudienceSaveResult(
+        a,
+        t,
+        !1,
+        l,
+        i,
+        n,
+      );
+    }
+    ((l.MAX_AUDIENCE_NAME_LENGTH = c),
+      (l.getBroadcastChatsAsAudiences = d),
+      (l.getBroadcastChatsAsAudiencesExcept = m),
+      (l.resolveCoreInboxListPick = p),
+      (l.showCreateAudienceSuccessToast = b),
+      (l.showAudienceCreatedWithoutChatToast = v),
+      (l.showUpdateAudienceSuccessToast = S),
+      (l.showImportAudienceEditContactSuccessToast = R),
+      (l.showImportAudienceDeleteAllContactsSuccessToast = L),
+      (l.showImportAudienceDeleteErrorSuccessToast = E),
+      (l.buildAudienceNameForCard = k),
+      (l.buildAudienceNameFromRecipients = I),
+      (l.persistAudienceDraftsSequentially = T),
+      (l.logCoreInboxListAudienceSaveResult = x));
   },
   226,
 );

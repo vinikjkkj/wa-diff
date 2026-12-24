@@ -59,7 +59,7 @@ __d(
       var o = t.presentation,
         a =
           o != null
-            ? N(
+            ? M(
                 o,
                 t.displayText,
                 t.fileMetadata,
@@ -71,8 +71,8 @@ __d(
             : [],
         i = [].concat(
           a.length > 0 ? a : v(t, r),
-          t.inlineWidgets.flatMap(P),
-          te(t.citations),
+          t.inlineWidgets.flatMap(N),
+          ne(t.citations),
         ),
         l = new Map(),
         s = [];
@@ -160,7 +160,7 @@ __d(
           (e !== "" && n.push({ text: e, type: "markdown" }), (r = []));
         },
         s = function () {
-          (n.push.apply(n, H(a)), (a = []));
+          (n.push.apply(n, G(a)), (a = []));
         };
       for (var u of e.trim().split("\n")) {
         o("WAWebHatchJarvisText").isHatchJarvisCodeFence(u) && (i = !i);
@@ -370,7 +370,12 @@ __d(
                 o = t.list;
               return {
                 fileMetadata: r,
-                list: babelHelpers.extends({}, o, { rows: o.rows.map($) }),
+                list: babelHelpers.extends({}, o, {
+                  moreRows: o.moreRows.map(P),
+                  rows: o.rows.map(function (e) {
+                    return P($(e));
+                  }),
+                }),
                 type: "list",
               };
             }
@@ -393,16 +398,24 @@ __d(
             flight: babelHelpers.extends({}, t, {
               bookingMessage: null,
               bookingTitle: null,
+              fareOptions: t.fareOptions.map(function (e) {
+                return babelHelpers.extends({}, e, { bookingMessage: null });
+              }),
             }),
           })
         : e;
     }
     function P(e) {
+      return e.replyText != null
+        ? babelHelpers.extends({}, e, { replyText: null })
+        : e;
+    }
+    function N(e) {
       if (e.kind !== "option") return [];
-      var t = q(e.data, e.id);
+      var t = U(e.data, e.id);
       return t != null ? [{ item: t, type: "item" }] : [];
     }
-    function N(e, t, n, r, a, i, l) {
+    function M(e, t, n, r, a, i, l) {
       var s = e.data;
       e: {
         if (e.kind === "shopping_results" || e.kind === "shopping_results_v2") {
@@ -431,13 +444,13 @@ __d(
               ]
             : [];
         }
-        if (e.kind === "shopping_cart") return V(s, a, i);
+        if (e.kind === "shopping_cart") return H(s, a, i);
         if (e.kind === "generic_list") {
           var m = o("WAWebHatchJarvisWidgets").list(s);
           return m != null
-            ? ee(m, e.id, n)
-            : G(
-                z(
+            ? te(m, e.id, n)
+            : z(
+                j(
                   o("WAWebHatchJsonReaders").readString(s, "title"),
                   o("WAWebHatchJsonReaders").readString(s, "subtitle"),
                 ),
@@ -448,7 +461,7 @@ __d(
           return p != null ? [{ primitive: p, type: "primitive" }] : [];
         }
         if (e.kind === "option") {
-          var _ = q(s, e.id);
+          var _ = U(s, e.id);
           return _ != null ? [{ item: _, type: "item" }] : [];
         }
         if (e.kind === "image_options") {
@@ -471,18 +484,18 @@ __d(
                 kind: "image",
                 label: b != null ? b : "",
               });
-            var S = b != null ? b : C != null ? Z(C) : null;
+            var S = b != null ? b : C != null ? ee(C) : null;
             S != null && h.push(S);
           }
-          return [].concat(H(g), G(K(h)));
+          return [].concat(G(g), z(Q(h)));
         }
-        if (e.kind === "podcast") return A(s, n);
+        if (e.kind === "podcast") return F(s, n);
         if (e.kind === "voice_options") {
-          var L = U(s, e.id);
+          var L = V(s, e.id);
           return L != null
             ? [{ item: L, type: "item" }]
-            : G(
-                K(
+            : z(
+                Q(
                   o("WAWebHatchJsonReaders")
                     .readObjects(s, "options")
                     .map(function (e) {
@@ -494,25 +507,25 @@ __d(
                 ),
               );
         }
-        if (e.kind === "avatar_share") return w(s, l);
+        if (e.kind === "avatar_share") return A(s, l);
         if (e.kind === "navigation")
-          return G(
-            z(
+          return z(
+            j(
               o("WAWebHatchJsonReaders").readString(s, "title"),
               o("WAWebHatchJsonReaders").readString(s, "summary"),
             ),
           );
         if (e.kind === "idea_group") {
           var E = o("WAWebHatchJsonReaders").readObject(s, "navigation");
-          return G(
-            z(
+          return z(
+            j(
               o("WAWebHatchJsonReaders").readString(E, "title"),
               o("WAWebHatchJsonReaders").readString(E, "summary"),
             ),
           );
         }
-        if (e.kind === "local_map") return Q(s, n, !a);
-        if (e.kind === "marketplace_map") return Q(s, n, !1);
+        if (e.kind === "local_map") return X(s, n, !a);
+        if (e.kind === "marketplace_map") return X(s, n, !1);
         if (e.kind === "html") {
           var k,
             I = o("WAWebHatchJarvisWidgets").text(
@@ -521,7 +534,7 @@ __d(
             T = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(s, "html_file"),
             ),
-            D = G(I != null ? [I] : []);
+            D = z(I != null ? [I] : []);
           if (
             T == null ||
             !T.startsWith(o("WAWebHatchJarvisText").HATCH_JARVIS_SANDBOX_PREFIX)
@@ -536,14 +549,14 @@ __d(
           var $ = o("WAWebHatchJarvisWidgets").spaceCard(s);
           return $ != null
             ? [{ primitive: $, type: "primitive" }]
-            : G(
-                z(
+            : z(
+                j(
                   o("WAWebHatchJsonReaders").readString(s, "display_name"),
                   o("WAWebHatchJsonReaders").readString(s, "summary"),
                 ),
               );
         }
-        if (e.kind === "letter") return j(s, a);
+        if (e.kind === "letter") return K(s, a);
         if (e.kind === "external_link") {
           var P = o("WAWebHatchJarvisWidgets").linkCard(s, t);
           return P != null
@@ -556,7 +569,7 @@ __d(
             : [];
         }
         if (e.kind === "idea" || e.kind === "discovery_pool_idea_id")
-          return ne(s, a);
+          return re(s, a);
         if (
           e.kind === "text_with_button" ||
           e.kind === "complimentary_subscription"
@@ -564,15 +577,15 @@ __d(
           var N = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(s, "text"),
             ),
-            O = o("WAWebHatchJarvisWidgets").actionButtons(J(s));
+            M = o("WAWebHatchJarvisWidgets").actionButtons(Z(s));
           return [].concat(
-            G(N != null ? [N] : []),
-            O.length > 0
-              ? [{ item: { buttons: O, type: "buttons" }, type: "item" }]
+            z(N != null ? [N] : []),
+            M.length > 0
+              ? [{ item: { buttons: M, type: "buttons" }, type: "item" }]
               : [],
           );
         }
-        if (e.kind === "pairing_launcher") return F(s, t);
+        if (e.kind === "pairing_launcher") return O(s, t);
         if (e.kind === "internal_link_action_card") {
           var B,
             W =
@@ -583,13 +596,13 @@ __d(
                     r != null ? r : e.id,
                   );
           if (W != null) return [{ primitive: W, type: "primitive" }];
-          var X = o("WAWebHatchJarvisWidgets").text(
+          var q = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(s, "title"),
             ),
             Y = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(s, "subtitle"),
             ),
-            te =
+            J =
               o("WAWebHatchJsonReaders").readString(s, "type") === c
                 ? null
                 : o("WAWebHatchUrl").toWebUrl(
@@ -598,27 +611,27 @@ __d(
                       "url",
                     ),
                   );
-          return G(
-            [X != null && te != null ? "[" + X + "](" + te + ")" : X, Y].filter(
+          return z(
+            [q != null && J != null ? "[" + q + "](" + J + ")" : q, Y].filter(
               Boolean,
             ),
           );
         }
         if (e.kind === "node_card") {
-          var re = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(s);
-          return re != null
+          var ne = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(s);
+          return ne != null
             ? [
                 {
-                  item: { fileMetadata: n, list: re, type: "list" },
+                  item: { fileMetadata: n, list: ne, type: "list" },
                   type: "item",
                 },
               ]
             : [];
         }
-        return e.kind === "payment_handoff" ? M(e, t, a) : [];
+        return e.kind === "payment_handoff" ? w(e, t, a) : [];
       }
     }
-    function M(e, t, n) {
+    function w(e, t, n) {
       var r =
         !n && o("WAWebHatchFrontendGating").isHatchUpiPaymentCardEnabled()
           ? o("WAWebHatchPaymentHandoff").parseHatchPaymentHandoff(e)
@@ -632,12 +645,12 @@ __d(
           ]
         : [];
     }
-    function w(e, t) {
-      var n = z(
+    function A(e, t) {
+      var n = j(
         o("WAWebHatchJsonReaders").readString(e, "title"),
         o("WAWebHatchJsonReaders").readString(e, "subtitle"),
       );
-      if (n.length === 0) return G(n);
+      if (n.length === 0) return z(n);
       var r = o("WAWebHatchFrontendGating").isHatchSpaceEnabled()
           ? [{ isDisabled: !1, label: s._(/*BTDS*/ "").toString(), url: m }]
           : [],
@@ -656,15 +669,15 @@ __d(
           type: "avatar_share",
           videoVariant: a,
         };
-        return [{ item: i, type: "item" }].concat(G(n));
+        return [{ item: i, type: "item" }].concat(z(n));
       }
       return r.length === 0
-        ? G(n)
-        : [].concat(G(n), [
+        ? z(n)
+        : [].concat(z(n), [
             { item: { buttons: r, type: "buttons" }, type: "item" },
           ]);
     }
-    function A(e, t) {
+    function F(e, t) {
       var n,
         r,
         a,
@@ -713,10 +726,10 @@ __d(
         },
       ];
     }
-    function F(e, t) {
+    function O(e, t) {
       var n = o("WAWebHatchPeerInvite").parseHatchPairingLauncherAccept(e);
       return n == null
-        ? O(e, t)
+        ? B(e, t)
         : o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled()
           ? [
               {
@@ -726,11 +739,11 @@ __d(
             ]
           : [];
     }
-    function O(e, t) {
+    function B(e, t) {
       var n = o("WAWebHatchJarvisWidgets").pairingLauncher(e);
       return n == null
         ? o("WAWebHatchJsonReaders").readString(e, "action") === d
-          ? B(e, t)
+          ? W(e, t)
           : []
         : o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled()
           ? o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
@@ -738,15 +751,15 @@ __d(
             : [{ text: s._(/*BTDS*/ "").toString(), type: "markdown" }]
           : [];
     }
-    function B(e, t) {
-      var n = z(
+    function W(e, t) {
+      var n = j(
           o("WAWebHatchJsonReaders").readString(e, "title"),
           o("WAWebHatchJsonReaders").readString(e, "body"),
         ),
         r = n.length > 0 ? n : [t];
-      return W(r.join("\n"));
+      return q(r.join("\n"));
     }
-    function W(e) {
+    function q(e) {
       var t = o(
         "WAWebHatchPeerInvitationLinkText",
       ).withoutHatchPeerInvitationLinks(e);
@@ -754,7 +767,7 @@ __d(
         { text: t !== "" ? t : s._(/*BTDS*/ "").toString(), type: "markdown" },
       ];
     }
-    function q(e, t) {
+    function U(e, t) {
       var n,
         r = (
           (n = o("WAWebHatchJsonReaders").readArray(e, "options")) != null
@@ -783,7 +796,7 @@ __d(
             widgetId: t,
           };
     }
-    function U(e, t) {
+    function V(e, t) {
       if (o("WAWebHatchJsonReaders").readBool(e, "switch_voice") === !1)
         return null;
       var n = o("WAWebHatchJsonReaders")
@@ -809,7 +822,7 @@ __d(
             widgetId: t,
           };
     }
-    function V(e, t, n) {
+    function H(e, t, n) {
       var r = t ? null : o("WAWebHatchShoppingCart").decodeHatchShoppingCart(e);
       return r == null ||
         !(n != null
@@ -818,7 +831,7 @@ __d(
         ? []
         : [{ item: { cart: r, type: "shopping_cart" }, type: "item" }];
     }
-    function H(e) {
+    function G(e) {
       if (
         e.length > 0 &&
         e.every(function (e) {
@@ -833,10 +846,10 @@ __d(
         });
       return t;
     }
-    function G(e) {
+    function z(e) {
       return e.length > 0 ? [{ text: e.join("\n"), type: "markdown" }] : [];
     }
-    function z(e, t) {
+    function j(e, t) {
       var n = o("WAWebHatchJarvisWidgets").text(e),
         r = o("WAWebHatchJarvisWidgets").text(t);
       return [].concat(
@@ -844,23 +857,23 @@ __d(
         r != null ? [r] : [],
       );
     }
-    function j(e, t) {
+    function K(e, t) {
       var n = o("WAWebHatchJarvisWidgets").letter(e);
       if (n == null) return [];
       if (!t) return [{ item: { letter: n, type: "letter" }, type: "item" }];
       var r = "**" + n.title + "**";
-      return G(
+      return z(
         [n.emoji != null ? n.emoji + " " + r : r].concat(
           n.byline != null ? [n.byline] : [],
         ),
       );
     }
-    function K(e) {
+    function Q(e) {
       return e.map(function (e, t) {
         return t + 1 + ". " + e;
       });
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       var r = o("WAWebHatchJsonReaders").readObject(e, "typed_data"),
         a = o("WAWebHatchJarvisWidgets").text(
           o("WAWebHatchJsonReaders").readString(r, "motivation"),
@@ -868,7 +881,7 @@ __d(
         i = a != null ? [a] : [],
         l = o("WAWebHatchJsonReaders")
           .readObjects(r, "elements")
-          .map(X)
+          .map(Y)
           .filter(Boolean),
         s = n ? o("WAWebHatchJarvisWidgets").localMap(e, t) : null,
         u =
@@ -878,7 +891,7 @@ __d(
             null
             ? s
             : null;
-      if (u == null) return G([].concat(i, l));
+      if (u == null) return z([].concat(i, l));
       var c = o("WAWebHatchJarvisText").toHatchJarvisWhatsAppEmphasis(
         l.join("\n"),
       );
@@ -887,9 +900,9 @@ __d(
           item: { fileMetadata: t, map: u, placesMarkdown: c, type: "map" },
           type: "item",
         },
-      ].concat(G(i));
+      ].concat(z(i));
     }
-    function X(e) {
+    function Y(e) {
       e: {
         var t = o("WAWebHatchJsonReaders").readString(e, "kind");
         if (t === "rich_place") {
@@ -897,7 +910,7 @@ __d(
             o("WAWebHatchJsonReaders").readString(e, "name"),
           );
           return n != null
-            ? Y("**" + n + "**", [
+            ? J("**" + n + "**", [
                 o("WAWebHatchJsonReaders").readString(e, "category"),
                 o("WAWebHatchJsonReaders").readString(e, "description"),
               ])
@@ -908,7 +921,7 @@ __d(
             o("WAWebHatchJsonReaders").readString(e, "title"),
           );
           return r != null
-            ? Y(r, [o("WAWebHatchJsonReaders").readString(e, "subtitle")])
+            ? J(r, [o("WAWebHatchJsonReaders").readString(e, "subtitle")])
             : null;
         }
         if (t === "marketplace_listing") {
@@ -920,7 +933,7 @@ __d(
           var l = o("WAWebHatchUrl").toWebUrl(
             o("WAWebHatchJsonReaders").readString(e, "url"),
           );
-          return Y(l != null ? "[" + i + "](" + l + ")" : i, [
+          return J(l != null ? "[" + i + "](" + l + ")" : i, [
             (a = o("WAWebHatchJsonReaders").readString(e, "sale_price")) != null
               ? a
               : o("WAWebHatchJsonReaders").readString(e, "price"),
@@ -929,22 +942,22 @@ __d(
         return null;
       }
     }
-    function Y(e, t) {
+    function J(e, t) {
       var n = t.map(o("WAWebHatchJarvisWidgets").text).filter(Boolean);
       return n.length > 0 ? "- " + e + ": " + n.join(" \xB7 ") : "- " + e;
     }
-    function J(e) {
+    function Z(e) {
       var t = o("WAWebHatchJsonReaders").readObject(e, "button");
       return [].concat(
         t != null ? [t] : [],
         o("WAWebHatchJsonReaders").readObjects(e, "secondary_buttons"),
       );
     }
-    function Z(e) {
+    function ee(e) {
       var t;
       return (t = e.split("/").pop()) != null ? t : e;
     }
-    function ee(e, t, n) {
+    function te(e, t, n) {
       var r = [],
         a = e.rows.filter(function (e) {
           var n = o("WAWebHatchJarvisWidgets").connectorCardForRow(e, t);
@@ -956,14 +969,19 @@ __d(
       return r.length === 0
         ? [{ item: { fileMetadata: n, list: e, type: "list" }, type: "item" }]
         : [].concat(
-            G(z(e.title, e.subtitle)),
+            z(j(e.title, e.subtitle)),
             r,
             a.length > 0
               ? [
                   {
                     item: {
                       fileMetadata: n,
-                      list: { rows: a, subtitle: null, title: null },
+                      list: {
+                        moreRows: e.moreRows,
+                        rows: a,
+                        subtitle: null,
+                        title: null,
+                      },
                       type: "list",
                     },
                     type: "item",
@@ -972,7 +990,7 @@ __d(
               : [],
           );
     }
-    function te(e) {
+    function ne(e) {
       var t = e.map(function (e) {
         var t,
           n = o("WAWebHatchUrl").toWebUrl(e.uri);
@@ -1005,7 +1023,7 @@ __d(
           ]
         : [];
     }
-    function ne(e, t) {
+    function re(e, t) {
       var n = o("WAWebHatchJarvisIdeaCardData").parseHatchJarvisIdeaCard(e);
       return n != null
         ? [

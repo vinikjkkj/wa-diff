@@ -1,6 +1,8 @@
 __d(
   "WAWebBroadcastListStorageUtils",
   [
+    "JSResourceForInteraction",
+    "WAWebABProps",
     "WAWebAudienceExpressionTypes",
     "WAWebAudienceResolver",
     "WAWebBackendApi",
@@ -13,7 +15,10 @@ __d(
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
-    async function e(e, t) {
+    var e = r("JSResourceForInteraction")(
+      "WAWebAudienceResolutionBridge",
+    ).__setRef("WAWebBroadcastListStorageUtils");
+    async function s(e, t) {
       var n = t ? [] : await r("WAWebInitialSystemMsg")(e, null, null),
         a = t
           ? o("WAWebBroadcastSystemMsg").genBroadcastProCreateSystemMsg(e)
@@ -32,7 +37,7 @@ __d(
         }),
       );
     }
-    function s(e) {
+    function u(e) {
       if (
         e.type ===
           o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_PREDICATE &&
@@ -46,96 +51,145 @@ __d(
       }
       return [];
     }
-    async function u(t, n) {
+    async function c(t, n) {
       var r,
-        a = t.audienceExpression,
-        i = t.customAudienceFbid,
-        l = t.id,
-        u = t.inboxListWrite,
-        c = t.isBizBroadcastPro,
-        d = t.listName,
-        m = t.shouldInsertInitialSystemMessages,
-        p = t.timestamp,
-        _ = o("WAWebWidFactory").createWid(l),
-        f =
-          u != null
-            ? Array.from(u.recipientJids)
-            : await o("WAWebAudienceResolver").resolveAudienceExpression(a),
-        g = s(a),
-        h = { id: _, name: d },
-        y = !1,
-        C = !1,
-        b = i;
-      return (
-        await o("WAWebSyncdCoreApi").lockForSync(
+        a,
+        i,
+        l,
+        c = t.audienceExpression,
+        d = t.customAudienceFbid,
+        m = t.id,
+        p = t.inboxListWrite,
+        _ = t.isBizBroadcastPro,
+        f = t.listName,
+        g = t.shouldInsertInitialSystemMessages,
+        h = t.syncedInboxListId,
+        y = t.timestamp,
+        C = t.validateEdit,
+        b = o("WAWebWidFactory").createWid(m),
+        v =
+          (r = p == null ? void 0 : p.recipientJids) != null
+            ? r
+            : h == null
+              ? await o("WAWebAudienceResolver").resolveAudienceExpression(c)
+              : [],
+        S = u(c),
+        R = { id: b, name: f },
+        L = !1,
+        E = !1,
+        k = d,
+        I = h == null ? null : await e.load();
+      if (
+        (await o("WAWebSyncdCoreApi").lockForSync(
           ["chat", "broadcast-metadata", "contact"].concat(
-            (r = u == null ? void 0 : u.additionalStores) != null ? r : [],
+            (a =
+              (i = p == null ? void 0 : p.additionalStores) != null
+                ? i
+                : I == null
+                  ? void 0
+                  : I.CORE_INBOX_LIST_SOURCE_STORES) != null
+              ? a
+              : [],
           ),
           n != null ? n : [],
           async function (e) {
             var n,
               r,
-              s,
-              u,
-              c,
-              m = e[0],
-              _ = e[1],
-              v = e[2],
-              S = await m.get(l);
-            (S == null && ((y = !0), (h.t = p)),
-              await m.createOrMerge(l, babelHelpers.extends({}, h, { id: l })),
-              await v.createOrMerge(l, { id: l, name: d }));
-            var R = await o("WAWebSchemaBroadcastMetadata")
+              a,
+              i,
+              l,
+              s = e[0],
+              u = e[1],
+              p = e[2],
+              _ = await s.get(m);
+            (_ == null && ((L = !0), (R.t = y)),
+              await s.createOrMerge(m, babelHelpers.extends({}, R, { id: m })),
+              await p.createOrMerge(m, { id: m, name: f }));
+            var g = await o("WAWebSchemaBroadcastMetadata")
               .getBroadcastMetadataTable()
-              .get(l);
-            ((b =
-              (n = R == null ? void 0 : R.customAudienceFbid) != null ? n : i),
-              await _.createOrReplace({
-                audienceExpression: a,
-                customAudienceFbid: b,
-                id: l,
+              .get(m);
+            k = (n = g == null ? void 0 : g.customAudienceFbid) != null ? n : d;
+            var C = null;
+            (h != null &&
+              I != null &&
+              ((C =
+                k == null
+                  ? await I.readEligibleCoreInboxListRecipientJidsInTransaction(
+                      h,
+                    )
+                  : null),
+              (v =
+                C != null &&
+                o("WAWebABProps").getABPropConfigValue(
+                  "smbw_bb_audience_picker_inbox_lists_enabled",
+                )
+                  ? C
+                  : await o("WAWebAudienceResolver").resolveAudienceExpression(
+                      c,
+                    ))),
+              await u.createOrReplace({
+                audienceExpression: c,
+                customAudienceFbid: k,
+                id: m,
                 isWebCreatedList:
                   (r =
-                    (s = t.isWebCreatedList) != null
-                      ? s
-                      : R == null
+                    (a = t.isWebCreatedList) != null
+                      ? a
+                      : g == null
                         ? void 0
-                        : R.isWebCreatedList) != null
+                        : g.isWebCreatedList) != null
                     ? r
                     : !1,
-                labels: g,
-                recipients: f,
+                labels: S,
+                recipients: C != null ? C : v,
                 senderKeyDevices:
-                  (u = R == null ? void 0 : R.senderKeyDevices) != null
-                    ? u
+                  (i = g == null ? void 0 : g.senderKeyDevices) != null
+                    ? i
                     : [],
                 senderKeyRotate:
-                  (c = R == null ? void 0 : R.senderKeyRotate) != null ? c : !1,
+                  (l = g == null ? void 0 : g.senderKeyRotate) != null ? l : !1,
               }),
-              (C = !0));
+              (E = !0));
           },
           "updateBroadcastList",
-          u == null ? void 0 : u.shouldWrite,
+          (l = p == null ? void 0 : p.shouldWrite) != null
+            ? l
+            : C == null
+              ? void 0
+              : async function () {
+                  return (await C(), !0);
+                },
         ),
-        u != null && !C
-          ? !1
-          : (y && m && (await e(_, c)),
-            o("WAWebBackendApi").frontendFireAndForget("updateBroadcastList", {
-              broadcastMetadata: {
-                audienceExpression: a,
-                customAudienceFbid: b,
-                id: _,
-                recipients: f.map(function (e) {
-                  return { id: o("WAWebWidFactory").createWid(e) };
-                }),
-              },
-              chat: h,
-              contact: { id: _, name: d },
-            }),
-            y)
+        p != null && !E)
+      )
+        return !1;
+      L && g && (await s(b, _));
+      var T = {
+        broadcastMetadata: {
+          audienceExpression: c,
+          customAudienceFbid: k,
+          id: b,
+          recipients: v.map(function (e) {
+            return { id: o("WAWebWidFactory").createWid(e) };
+          }),
+        },
+        chat: R,
+        contact: { id: b, name: f },
+      };
+      return (
+        p != null
+          ? await o("WAWebBackendApi").frontendSendAndReceive(
+              "updateBroadcastList",
+              T,
+            )
+          : o("WAWebBackendApi").frontendFireAndForget(
+              "updateBroadcastList",
+              T,
+            ),
+        L
       );
     }
-    async function c(e, t) {
+    async function d(e, t) {
       var n = typeof e == "string" ? e : e.toString(),
         r = typeof e == "string" ? o("WAWebWidFactory").createWid(e) : e;
       (await o("WAWebSyncdCoreApi").lockForSync(
@@ -152,7 +206,7 @@ __d(
           id: r,
         }));
     }
-    ((l.updateBroadcastListStorage = u), (l.removeBroadcastListStorage = c));
+    ((l.updateBroadcastListStorage = c), (l.removeBroadcastListStorage = d));
   },
   98,
 );

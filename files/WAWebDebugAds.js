@@ -22,14 +22,9 @@ __d(
     var e,
       s = e || (e = o("react"));
     function u() {
-      return (
-        r("vulture")("W0lOodSIf9ds63Wd2QfcQU77a4E="),
-        o("WAWebCTWABizAccessTokenNonceManager")
-          .fetchNonce(!0)
-          .then(function (e) {
-            r("vulture")("ZoboKNoMjkKtVpE5hlOnrxgcEYI=");
-          })
-      );
+      return o("WAWebCTWABizAccessTokenNonceManager")
+        .fetchNonce(!0)
+        .then(function (e) {});
     }
     ((u.doc = "Fetch ad account nonce"), (u.paramsToExecute = []));
     function c() {

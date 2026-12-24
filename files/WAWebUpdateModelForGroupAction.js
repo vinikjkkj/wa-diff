@@ -35,6 +35,7 @@ __d(
     "WAWebUserUtils",
     "WAWebWidFactory",
     "compactMap",
+    "getErrorSafe",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -46,34 +47,38 @@ __d(
       m,
       p,
       _,
-      f = r("JSResourceForInteraction")(
+      f,
+      g = r("JSResourceForInteraction")(
         "WAWebGroupMembershipFormMemberTagAction",
+      ).__setRef("WAWebUpdateModelForGroupAction"),
+      h = r("JSResourceForInteraction")(
+        "WAWebGroupMembershipFormRefreshAction",
       ).__setRef("WAWebUpdateModelForGroupAction");
-    function g(t, a, i) {
+    function y(t, a, i) {
       i === void 0 && (i = !1);
       var l = t.chatId,
         p = o("WAWebChatCollection").ChatCollection.get(l);
-      if (!p) return (_ || (_ = n("Promise"))).resolve();
-      var g = r("nullthrows")(p.groupMetadata),
-        C = t.author,
-        b = t.ts;
+      if (!p) return (f || (f = n("Promise"))).resolve();
+      var _ = r("nullthrows")(p.groupMetadata),
+        h = t.author,
+        y = t.ts;
       switch (a.actionType) {
         case o("WAWebGroupType").GROUP_ACTIONS.SUBJECT: {
-          var v = { name: a.subject };
-          (p.contact.set(v), g.set("subject", a.subject));
+          var S = { name: a.subject };
+          (p.contact.set(S), _.set("subject", a.subject));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_DEMOTE: {
           if (!a.jid) break;
-          var S = r("WAWebGroupMetadataCollection").assertGet(a.jid);
-          if (S.participants.iAmAdmin()) {
-            var R = a.participants.map(function (e) {
+          var R = r("WAWebGroupMetadataCollection").assertGet(a.jid);
+          if (R.participants.iAmAdmin()) {
+            var L = a.participants.map(function (e) {
               var t = e.id;
               return { id: t, isAdmin: !1 };
             });
-            S.participants.add(R, { merge: !0 });
+            R.participants.add(L, { merge: !0 });
           } else
-            S.participants.remove(
+            R.participants.remove(
               a.participants.map(function (e) {
                 return e.id;
               }),
@@ -83,61 +88,61 @@ __d(
               return o("WAWebUserUtils").isMeAccount(e.id);
             })
           ) {
-            var L = S.participants
+            var E = R.participants
               .filter(function (e) {
                 return !e.isAdmin;
               })
               .map(function (e) {
                 return e.id;
               });
-            S.participants.remove(L);
+            R.participants.remove(E);
           }
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_PROMOTE: {
           if (!a.jid) break;
-          var E = r("WAWebGroupMetadataCollection").assertGet(a.jid),
-            k = a.participants.map(function (e) {
+          var k = r("WAWebGroupMetadataCollection").assertGet(a.jid),
+            I = a.participants.map(function (e) {
               var t = e.id;
               return { id: t, isAdmin: !0 };
             });
-          E.participants.add(k, { merge: !0 });
+          k.participants.add(I, { merge: !0 });
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.ADD:
         case o("WAWebGroupType").GROUP_ACTIONS.PROMOTE:
         case o("WAWebGroupType").GROUP_ACTIONS.DEMOTE: {
           if (a.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD) {
-            g.groupAdder == null && g.set("groupAdder", t.author);
-            var I = a.participants.some(function (e) {
+            _.groupAdder == null && _.set("groupAdder", t.author);
+            var T = a.participants.some(function (e) {
                 return e.id.isLid();
               }),
-              T = o("WAWebGroupMetadataGetters").getIsCag(g),
-              D = !!g.isLidAddressingMode;
+              D = o("WAWebGroupMetadataGetters").getIsCag(_),
+              x = !!_.isLidAddressingMode;
             if (
               o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() ||
               o("WAWebBotGroupGatingUtils").isTEEGroupBotParticipantAddEnabled()
             ) {
-              var x = o(
+              var $ = o(
                 "WAWebBotUtils",
               ).participantListIncludeOpenOrTeeGroupBotWid(a.participants);
               (o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() &&
-                x.includeOpenMetabot &&
-                (g.isOpenBotGroup = !0),
+                $.includeOpenMetabot &&
+                (_.isOpenBotGroup = !0),
                 o(
                   "WAWebBotGroupGatingUtils",
                 ).isTEEGroupBotParticipantAddEnabled() &&
-                  x.includeTeeMetabot &&
-                  (g.isTeeBotGroup = !0));
+                  $.includeTeeMetabot &&
+                  (_.isTeeBotGroup = !0));
             }
-            if (I && !T && !D) break;
+            if (T && !D && !x) break;
           }
-          var $ = [],
-            P = new Set();
-          g.participants.iAmAdmin() ||
+          var P = [],
+            N = new Set();
+          _.participants.iAmAdmin() ||
           a.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD ||
           a.actionType === o("WAWebGroupType").GROUP_ACTIONS.PROMOTE
-            ? (($ = a.participants.map(function (e) {
+            ? ((P = a.participants.map(function (e) {
                 var t = e.id;
                 return t;
               })),
@@ -145,11 +150,11 @@ __d(
                 var t = e.id,
                   n = e.isAdmin,
                   r = e.lid;
-                (n && P.add(t.toString()),
-                  !(r == null || t.isLid()) && g.participants.remove(r));
+                (n && N.add(t.toString()),
+                  !(r == null || t.isLid()) && _.participants.remove(r));
               }))
             : a.actionType === o("WAWebGroupType").GROUP_ACTIONS.DEMOTE &&
-              (($ = a.participants.map(function (e) {
+              ((P = a.participants.map(function (e) {
                 var t = e.id,
                   n = e.lid;
                 return n == null || t.isLid() ? t : n;
@@ -157,21 +162,21 @@ __d(
               a.participants.forEach(function (e) {
                 var t = e.id,
                   n = e.lid;
-                n == null || t.isLid() || g.participants.remove(t);
+                n == null || t.isLid() || _.participants.remove(t);
               }));
-          var N = new Map(
+          var M = new Map(
               a.participants.map(function (e) {
                 return [e.id.toString(), e.groupHistorySentState];
               }),
             ),
-            M = new Map(
+            w = new Map(
               a.participants.map(function (e) {
                 return [e.id.toString(), e.joinTime];
               }),
             ),
-            w = $.map(function (e) {
-              var t = N.get(e.toString()),
-                n = M.get(e.toString()),
+            A = P.map(function (e) {
+              var t = M.get(e.toString()),
+                n = w.get(e.toString()),
                 r = {};
               return (
                 t != null && (r.groupHistorySentState = t),
@@ -183,24 +188,24 @@ __d(
                       a.actionType ===
                         o("WAWebGroupType").GROUP_ACTIONS.PROMOTE ||
                       (a.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD &&
-                        P.has(e.toString())),
+                        N.has(e.toString())),
                   },
                   r,
                 )
               );
             });
-          (g.participants.add(w, { merge: !0 }),
+          (_.participants.add(A, { merge: !0 }),
             a.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD &&
-              ($.forEach(function (e) {
-                (g.pastParticipants.remove(e),
+              (P.forEach(function (e) {
+                (_.pastParticipants.remove(e),
                   o("WAWebUserUtils").isMeAccount(e) &&
-                    g.pastParticipants.reset());
+                    _.pastParticipants.reset());
               }),
-              g.membershipApprovalMode &&
-                $.forEach(function (e) {
-                  g.membershipApprovalRequests.remove(e);
+              _.membershipApprovalMode &&
+                P.forEach(function (e) {
+                  _.membershipApprovalRequests.remove(e);
                 }),
-              $.forEach(function (e) {
+              P.forEach(function (e) {
                 r("WAWebGroupMetadataCollection").trigger(
                   "group_participant_change_" + e.toString(),
                   { gid: p.id, collectionIsStale: !0 },
@@ -212,43 +217,45 @@ __d(
                   communityId: l,
                   type: o("WAWebCommunityActivityModel").ActivityTypeType
                     .NEW_COMMUNITY,
-                  timestamp: b != null ? b : o("WATimeUtils").unixTime(),
+                  timestamp: y != null ? y : o("WATimeUtils").unixTime(),
                 })),
-            $.find(function (e) {
+            P.find(function (e) {
               return o("WAWebUserUtils").isMeAccount(e);
             }) &&
               (a.actionType === o("WAWebGroupType").GROUP_ACTIONS.PROMOTE
-                ? (h(g, i),
-                  g.membershipApprovalMode &&
+                ? (C(_, i),
+                  _.membershipApprovalMode &&
                     (o("WAWebBackendRuntime").isWebDiBackendEnabled()
                       ? o("WAWebBackendRuntime").runtime(
                           o("WAWebGroupMembershipRequestsService")
                             .GroupMembershipRequestsService,
                         ).queryAndUpdateGroupMembershipApprovalRequests
                       : o("WAWebGroupGetMembershipApprovalRequestsJob")
-                          .queryAndUpdateGroupMembershipApprovalRequests)(
-                      p.id,
-                    ).catch(function (t) {
-                      o("WALogger")
-                        .ERROR(
-                          e ||
-                            (e = babelHelpers.taggedTemplateLiteralLoose([
-                              "[groups] queryAndUpdateGroupMembershipApprovalRequests failed on group action promote: ",
-                              "",
-                            ])),
-                          t,
-                        )
-                        .sendLogs(
-                          "group-action-promote-query-membership-approval-requests-failed",
-                        );
-                    }))
+                          .queryAndUpdateGroupMembershipApprovalRequests)(p.id)
+                      .catch(function (t) {
+                        o("WALogger")
+                          .ERROR(
+                            e ||
+                              (e = babelHelpers.taggedTemplateLiteralLoose([
+                                "[groups] queryAndUpdateGroupMembershipApprovalRequests failed on group action promote: ",
+                                "",
+                              ])),
+                            t,
+                          )
+                          .sendLogs(
+                            "group-action-promote-query-membership-approval-requests-failed",
+                          );
+                      })
+                      .then(function () {
+                        return b(p.id, _);
+                      }))
                 : a.actionType === o("WAWebGroupType").GROUP_ACTIONS.DEMOTE
-                  ? (g.invalidateGroupInfoMetadataRequest(),
-                    g.membershipApprovalRequests.reset(),
-                    (g.membershipForm = null),
-                    (g.membershipFormKeyId = null))
-                  : y(a) &&
-                    f
+                  ? (_.invalidateGroupInfoMetadataRequest(),
+                    _.membershipApprovalRequests.reset(),
+                    (_.membershipForm = null),
+                    (_.membershipFormKeyId = null))
+                  : v(a) &&
+                    g
                       .load()
                       .then(function (e) {
                         var t = e.applyStoredGroupMembershipFormMemberTag;
@@ -269,38 +276,38 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.REMOVE: {
-          var A,
-            F = !1,
-            O = [],
-            B = [];
+          var F,
+            O = !1,
+            B = [],
+            W = [];
           if (
             (a.participants.forEach(function (e) {
               var n = e.id,
                 r = e.isAdmin,
                 a = e.lid,
                 i = o("WAWebUserUtils").isMeAccount(n);
-              (a != null && i && r === !0 && O.push(a),
-                O.push(n),
-                B.push({
+              (a != null && i && r === !0 && B.push(a),
+                B.push(n),
+                W.push({
                   id: n,
-                  leaveTs: b,
+                  leaveTs: y,
                   leaveReason: n.equals(t.author)
                     ? o("WAWebLeaveReasonType").LeaveReason.Left
                     : o("WAWebLeaveReasonType").LeaveReason.Removed,
                 }),
-                i && (F = !0));
+                i && (O = !0));
             }),
-            g.participants.remove(O),
-            g.pastParticipants.add(B),
+            _.participants.remove(B),
+            _.pastParticipants.add(W),
             a.reason !==
               o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE)
           )
             try {
-              g.membershipApprovalRequests.remove(
+              _.membershipApprovalRequests.remove(
                 o(
                   "WAWebGroupAgentMembershipRequests",
                 ).selectMuseAgentRequestsOfRemovedMembers(
-                  g.membershipApprovalRequests.toArray(),
+                  _.membershipApprovalRequests.toArray(),
                   a.participants.flatMap(function (e) {
                     var t = e.id,
                       n = e.lid;
@@ -334,31 +341,31 @@ __d(
             o("WAWebBotGroupGatingUtils").isTEEGroupBotParticipantAddEnabled()
           )
             try {
-              var W = o(
+              var q = o(
                 "WAWebBotUtils",
               ).participantListIncludeOpenOrTeeGroupBotWid(a.participants);
               if (
                 (o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() &&
-                  W.includeOpenMetabot &&
-                  !g.participants.some(function (e) {
+                  q.includeOpenMetabot &&
+                  !_.participants.some(function (e) {
                     return (
                       (e == null ? void 0 : e.id) != null &&
                       o("WAWebBotUtils").isWidOpenGroupMetaBotFbidWid(e.id)
                     );
                   }) &&
-                  (g.isOpenBotGroup = !1),
+                  (_.isOpenBotGroup = !1),
                 o(
                   "WAWebBotGroupGatingUtils",
-                ).isTEEGroupBotParticipantAddEnabled() && W.includeTeeMetabot)
+                ).isTEEGroupBotParticipantAddEnabled() && q.includeTeeMetabot)
               ) {
-                var q = g.participants.some(function (e) {
+                var U = _.participants.some(function (e) {
                   var t;
                   return (
                     (e == null || (t = e.id) == null ? void 0 : t.isBot()) ===
                     !0
                   );
                 });
-                q || (g.isTeeBotGroup = !1);
+                U || (_.isTeeBotGroup = !1);
               }
             } catch (e) {
               o("WALogger")
@@ -374,7 +381,7 @@ __d(
             }
           (a.reason ===
             o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE &&
-            g.participants.add(
+            _.participants.add(
               a.participants.map(function (e) {
                 var t = e.id,
                   n = e.lid;
@@ -388,8 +395,8 @@ __d(
                 { gid: p.id },
               );
             }),
-            F &&
-              (g.invalidateGroupInfoMetadataRequest(),
+            O &&
+              (_.invalidateGroupInfoMetadataRequest(),
               o(
                 "WAWebPollsInvalidateChatPollMsgsAction",
               ).invalidateChatPollMsgs(p),
@@ -398,34 +405,34 @@ __d(
                 p.id,
                 { suppressToast: !0 },
               )));
-          var U =
-            (A = g.getParentGroupChat()) == null ? void 0 : A.groupMetadata;
-          (o("WAWebGroupMetadataGetters").getIsCag(g) &&
-            (U == null || U.participants.remove(O),
-            U == null || U.pastParticipants.add(B)),
-            !g.isParentGroupParticipant() &&
-              g.parentGroup &&
-              (U == null || U.trigger("exitParentGroup"),
+          var V =
+            (F = _.getParentGroupChat()) == null ? void 0 : F.groupMetadata;
+          (o("WAWebGroupMetadataGetters").getIsCag(_) &&
+            (V == null || V.participants.remove(B),
+            V == null || V.pastParticipants.add(W)),
+            !_.isParentGroupParticipant() &&
+              _.parentGroup &&
+              (V == null || V.trigger("exitParentGroup"),
               o(
                 "WAWebUpdateModelsForCommunityAction",
-              ).updateModelsForExitedCommunity(g.parentGroup)));
+              ).updateModelsForExitedCommunity(_.parentGroup)));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MODIFY:
-          if (C && a.participants && a.participants.length > 0) {
-            var V = C,
-              H = a.participants[0].id,
-              G = g.participants.remove(V),
-              z = !1,
-              j = !1;
-            G.length && G[0] && ((z = G[0].isAdmin), (j = G[0].isSuperAdmin));
-            var K = { id: H, isAdmin: z, isSuperAdmin: j };
-            g.participants.add(K);
+          if (h && a.participants && a.participants.length > 0) {
+            var H = h,
+              G = a.participants[0].id,
+              z = _.participants.remove(H),
+              j = !1,
+              K = !1;
+            z.length && z[0] && ((j = z[0].isAdmin), (K = z[0].isSuperAdmin));
+            var Q = { id: G, isAdmin: j, isSuperAdmin: K };
+            _.participants.add(Q);
           }
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.INVITE_CODE:
           a.code
-            ? (g.inviteCode = a.code)
+            ? (_.inviteCode = a.code)
             : o("WALogger").WARN(
                 d ||
                   (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -438,16 +445,16 @@ __d(
               );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.DESC_ADD:
-          g.set({
+          _.set({
             desc: a.desc,
             descId: a.descId,
             descTime: a.descTime,
-            descOwner: C == null ? void 0 : C.toString(),
+            descOwner: h == null ? void 0 : h.toString(),
           });
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.DESC_REMOVE:
-          if (g.descId === a.descId) {
-            g.set({
+          if (_.descId === a.descId) {
+            _.set({
               desc: void 0,
               descId: void 0,
               descTime: void 0,
@@ -457,15 +464,15 @@ __d(
           }
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.RESTRICT:
-          g.restrict = !!a.value;
+          _.restrict = !!a.value;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUSPEND: {
-          var Q = !!a.value;
-          (Q &&
-            !g.suspended &&
-            o("WAWebGroupMetadataGetters").getGroupType(g) ===
+          var X = !!a.value;
+          (X &&
+            !_.suspended &&
+            o("WAWebGroupMetadataGetters").getGroupType(_) ===
               o("WAWebGroupType").GroupType.DEFAULT &&
-            g.participants.iAmAdmin() &&
+            _.participants.iAmAdmin() &&
             o(
               "WAWebGroupGatingUtils",
             ).isGroupSuspensionAppealsRedesignEnabled() &&
@@ -475,48 +482,48 @@ __d(
                   o("WAWebChatReadService").ChatReadService,
                 ).markConversationUnseen
               : o("WAWebChatSeenBridge").markConversationUnseen)(l)),
-            (g.suspended = Q),
-            Q && (g.suspendAppealApprovedSeen = !1),
+            (_.suspended = X),
+            X && (_.suspendAppealApprovedSeen = !1),
             o(
               "WAWebUpdateModelsForCommunityAction",
-            ).maybeUpdateModelsForCommunitySuspendedStatus(l, Q));
+            ).maybeUpdateModelsForCommunitySuspendedStatus(l, X));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.SUSPEND_APPEAL: {
-          ((g.suspendAppealStatus = a.appealStatus),
-            (g.suspendAppealUpdateTime = a.appealUpdateTime));
+          ((_.suspendAppealStatus = a.appealStatus),
+            (_.suspendAppealUpdateTime = a.appealUpdateTime));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.ANNOUNCE:
-          g.announce = !!a.value;
+          _.announce = !!a.value;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.NO_FORWARD:
-          g.noFrequentlyForwarded = !!a.value;
+          _.noFrequentlyForwarded = !!a.value;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.EPHEMERAL: {
-          var X =
+          var Y =
             o("WAWebAfterReadUtils").isAfterReadEnabled() &&
             o("WAWebAfterReadUtils").isAfterReadDuration(a.duration);
-          (X
-            ? ((g.ephemeralDuration = o(
+          (Y
+            ? ((_.ephemeralDuration = o(
                 "WAWebAfterReadUtils",
               ).getAfterReadFallbackDuration()),
-              (g.afterReadDuration = a.duration))
-            : ((g.ephemeralDuration = a.duration),
-              (g.afterReadDuration = null)),
-            (g.disappearingModeTrigger = o(
+              (_.afterReadDuration = a.duration))
+            : ((_.ephemeralDuration = a.duration),
+              (_.afterReadDuration = null)),
+            (_.disappearingModeTrigger = o(
               "WAWebEphemeralityUtils",
             ).getDisappearingModeTrigger(a.trigger)),
-            (g.disappearingModeInitiatedByMe = a.initiatedByMe));
+            (_.disappearingModeInitiatedByMe = a.initiatedByMe));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKE_INVITE: {
-          var Y = [];
+          var J = [];
           (a.participants.forEach(function (e) {
             var t = e.id;
-            g.pendingParticipants.get(t) && Y.push(t);
+            _.pendingParticipants.get(t) && J.push(t);
           }),
-            g.pendingParticipants.remove(Y));
+            _.pendingParticipants.remove(J));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.DELETE:
@@ -528,40 +535,40 @@ __d(
               ? o(
                   "WAWebUpdateModelsForCommunityAction",
                 ).updateModelsForDeactivateCommunity(l)
-              : (g.terminated = !0);
+              : (_.terminated = !0);
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.GROWTH_UNLOCKED:
-          ((g.growthLockExpiration = void 0), (g.growthLockType = void 0));
+          ((_.growthLockExpiration = void 0), (_.growthLockType = void 0));
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.GROWTH_LOCKED:
           a.type === "invite" &&
-            ((g.growthLockExpiration = a.expiration),
-            (g.growthLockType = a.type));
+            ((_.growthLockExpiration = a.expiration),
+            (_.growthLockType = a.type));
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.PARENT_GROUP_LINK:
-          g.parentGroup = a.groupDatas[0].id;
+          _.parentGroup = a.groupDatas[0].id;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUB_GROUP_LINK:
           o("WAWebUpdateModelsForCommunityAction").updateModelsForSubgroupLink({
             parentGroupId: p.id,
             subgroups: a.groupDatas,
-            timestamp: b,
+            timestamp: y,
             author: t.author,
           });
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SIBLING_GROUP_LINK:
-          g.parentGroup &&
+          _.parentGroup &&
             o(
               "WAWebUpdateModelsForCommunityAction",
             ).updateModelsForSubgroupLink({
-              parentGroupId: g.parentGroup,
+              parentGroupId: _.parentGroup,
               subgroups: a.groupDatas,
-              timestamp: b,
+              timestamp: y,
               author: t.author,
             });
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.PARENT_GROUP_UNLINK:
-          g.parentGroup = void 0;
+          _.parentGroup = void 0;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUB_GROUP_UNLINK:
           o(
@@ -569,50 +576,50 @@ __d(
           ).updateModelsForSubgroupUnlink(p.id, a.groupDatas);
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SIBLING_GROUP_UNLINK:
-          g.parentGroup &&
+          _.parentGroup &&
             o(
               "WAWebUpdateModelsForCommunityAction",
-            ).updateModelsForSubgroupUnlink(g.parentGroup, a.groupDatas);
+            ).updateModelsForSubgroupUnlink(_.parentGroup, a.groupDatas);
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_APPROVAL_MODE:
-          ((g.membershipApprovalMode = !!a.value),
-            a.value || g.membershipApprovalRequests.reset());
+          ((_.membershipApprovalMode = !!a.value),
+            a.value || _.membershipApprovalRequests.reset());
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.ALLOW_ADMIN_REPORTS: {
-          (g.set("reportToAdminMode", a.value),
-            a.value || g.set("lastReportToAdminTimestamp", null));
+          (_.set("reportToAdminMode", a.value),
+            a.value || _.set("lastReportToAdminTimestamp", null));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.ADMIN_REPORT_RECEIVED: {
-          g.set("lastReportToAdminTimestamp", a.value);
+          _.set("lastReportToAdminTimestamp", a.value);
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_APPROVAL_REQUEST:
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.CREATED_MEMBERSHIP_REQUESTS: {
-          var J = a.requests.map(function (e) {
+          var Z = a.requests.map(function (e) {
             return {
               id: e.wid,
-              t: b,
-              addedBy: r("nullthrows")(C),
+              t: y,
+              addedBy: r("nullthrows")(h),
               requestMethod: a.requestMethod,
               parentGroupId: a.parentGroupId,
             };
           });
-          g.membershipApprovalRequests.add(J);
+          _.membershipApprovalRequests.add(Z);
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKED_MEMBERSHIP_REQUESTS:
           a.requests.forEach(function (e) {
-            g.membershipApprovalRequests.remove(e);
+            _.membershipApprovalRequests.remove(e);
           });
           break;
         case o("WAWebGroupType").GROUP_ACTIONS
           .ALLOW_NON_ADMIN_SUB_GROUP_CREATION:
-          g.allowNonAdminSubGroupCreation = !!a.value;
+          _.allowNonAdminSubGroupCreation = !!a.value;
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.CREATED_SUBGROUP_SUGGESTION:
-          g.subgroupSuggestions.add(
+          _.subgroupSuggestions.add(
             {
               id: o(
                 "WAWebCommunitySubgroupSuggestionsUtils",
@@ -630,7 +637,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKED_SUB_GROUP_SUGGESTIONS:
-          g.subgroupSuggestions.remove(
+          _.subgroupSuggestions.remove(
             a.subgroupSuggestions.map(function (e) {
               var t = e.id,
                 n = e.owner;
@@ -642,16 +649,16 @@ __d(
           break;
         case o("WAWebGroupType").GROUP_ACTIONS
           .SUBGROUP_SUGGESTIONS_CHANGE_NUMBER: {
-          var Z = r("compactMap")(a.subgroupSuggestions, function (e) {
-            return g.subgroupSuggestions.get(
+          var ee = r("compactMap")(a.subgroupSuggestions, function (e) {
+            return _.subgroupSuggestions.get(
               o(
                 "WAWebCommunitySubgroupSuggestionsUtils",
               ).getSubgroupSuggestionId(e, a.oldOwner),
             );
           });
-          (g.subgroupSuggestions.remove(Z),
-            g.subgroupSuggestions.add(
-              Z.map(function (e) {
+          (_.subgroupSuggestions.remove(ee),
+            _.subgroupSuggestions.add(
+              ee.map(function (e) {
                 return {
                   id: o(
                     "WAWebCommunitySubgroupSuggestionsUtils",
@@ -671,73 +678,73 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBER_ADD_MODE: {
-          g.memberAddMode = a.memberAddMode;
+          _.memberAddMode = a.memberAddMode;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBER_LINK_MODE: {
-          g.memberLinkMode = a.value;
+          _.memberLinkMode = a.value;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GENERAL_CHAT_AUTO_ADD_DISABLED: {
-          g.generalChatAutoAddDisabled = !0;
+          _.generalChatAutoAddDisabled = !0;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.COMMUNITY_OWNER_UPDATE: {
-          var ee = a.newOwner,
-            te = a.oldOwner,
-            ne = new Set([ee.toString()]),
-            re = o("WAWebApiContact").getAlternateUserWid(
-              o("WAWebWidFactory").asUserWidOrThrow(ee),
-            );
-          re != null && ne.add(re.toString());
-          var oe = new Set();
-          if (te) {
-            oe.add(te.toString());
-            var ae = o("WAWebApiContact").getAlternateUserWid(
+          var te = a.newOwner,
+            ne = a.oldOwner,
+            re = new Set([te.toString()]),
+            oe = o("WAWebApiContact").getAlternateUserWid(
               o("WAWebWidFactory").asUserWidOrThrow(te),
             );
+          oe != null && re.add(oe.toString());
+          var ae = new Set();
+          if (ne) {
+            ae.add(ne.toString());
+            var ie = o("WAWebApiContact").getAlternateUserWid(
+              o("WAWebWidFactory").asUserWidOrThrow(ne),
+            );
             if (
-              (ae && oe.add(ae.toString()), o("WAWebUserUtils").isMeAccount(te))
+              (ie && ae.add(ie.toString()), o("WAWebUserUtils").isMeAccount(ne))
             ) {
-              var ie = o("WAWebNux").getCommunityAdminPromotionNuxKey(
-                g.id.toString(),
+              var le = o("WAWebNux").getCommunityAdminPromotionNuxKey(
+                _.id.toString(),
               );
-              o("WAWebNuxAction").dismissNux(ie);
+              o("WAWebNuxAction").dismissNux(le);
             }
           }
-          var le = [];
-          (g.participants.forEach(function (e) {
+          var se = [];
+          (_.participants.forEach(function (e) {
             var t = e.id.toString();
-            oe.has(t)
-              ? le.push({ id: e.id, isAdmin: !0, isSuperAdmin: !1 })
-              : ne.has(t) &&
-                le.push({ id: e.id, isAdmin: !0, isSuperAdmin: !0 });
+            ae.has(t)
+              ? se.push({ id: e.id, isAdmin: !0, isSuperAdmin: !1 })
+              : re.has(t) &&
+                se.push({ id: e.id, isAdmin: !0, isSuperAdmin: !0 });
           }),
-            (g.owner = ee),
-            g.participants.add(le, { merge: !0 }));
+            (_.owner = te),
+            _.participants.add(se, { merge: !0 }));
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.HIDDEN_GROUP: {
-          g.hiddenSubgroup = !!a.value;
+          _.hiddenSubgroup = !!a.value;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GROUP_SAFETY_CHECK: {
-          g.groupSafetyCheck = !!a.value;
+          _.groupSafetyCheck = !!a.value;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GROUP_REACTION_SETTINGS: {
-          g.groupReactionSettings = a.value;
+          _.groupReactionSettings = a.value;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS
           .MEMBER_SHARE_GROUP_HISTORY_MODE: {
-          g.memberShareGroupHistoryMode = a.value;
+          _.memberShareGroupHistoryMode = a.value;
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_FORM: {
-          ((g.membershipForm = a.membershipForm),
+          ((_.membershipForm = a.membershipForm),
             a.membershipFormKeyId !== void 0 &&
-              (g.membershipFormKeyId = a.membershipFormKeyId));
+              (_.membershipFormKeyId = a.membershipFormKeyId));
           break;
         }
         default:
@@ -751,9 +758,9 @@ __d(
             .tags("groups");
           break;
       }
-      return (_ || (_ = n("Promise"))).resolve();
+      return (f || (f = n("Promise"))).resolve();
     }
-    function h(e, t) {
+    function C(e, t) {
       if (
         (t && e.trigger("own_participant_promoted"),
         o("WAWebGroupMetadataGetters").getGroupType(e) ===
@@ -776,11 +783,32 @@ __d(
           });
       }
     }
-    function y(e) {
+    function b(e, t) {
+      !t.membershipApprovalMode ||
+        !t.participants.iAmAdmin() ||
+        h
+          .load()
+          .then(function (t) {
+            var n = t.refreshGroupMembershipFormAfterPromotion;
+            return n(o("WAWebWidFactory").asGroupWidOrThrow(e));
+          })
+          .catch(function (e) {
+            o("WALogger")
+              .ERROR(
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    "[groups] membership form refresh failed on group action promote",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("group-action-promote-refresh-membership-form-failed");
+          });
+    }
+    function v(e) {
       var t = e.actionType;
       return t === o("WAWebGroupType").GROUP_ACTIONS.ADD;
     }
-    l.updateModelForGroupAction = g;
+    l.updateModelForGroupAction = y;
   },
   98,
 );

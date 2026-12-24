@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebChatEntryPoint",
     "WAWebCmd",
+    "WAWebDragHoverChatSwitch",
     "WAWebGetConversationPanelKey",
     "WAWebGetMaybeActiveChat",
     "getErrorSafe",
@@ -22,12 +23,14 @@ __d(
         o("WAWebCmd").Cmd.on("open_chat", function (e) {
           var t = e.chat,
             n = e.chatEntryPoint,
-            r = e.threadId;
+            r = e.isSuperseded,
+            a = e.threadId;
           return C(
             t,
-            r != null ? r : null,
+            a != null ? a : null,
             !0,
-            n === o("WAWebChatEntryPoint").ChatEntryPoint.DragAndDrop,
+            n === o("WAWebChatEntryPoint").ChatEntryPoint.DragAndDrop &&
+              o("WAWebDragHoverChatSwitch").isCurrentDragHoverOpen(r),
           );
         }),
         o("WAWebCmd").Cmd.on("close_chat", function (e) {

@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebBotProduct",
+    "WAWebGroupMuseMemberEligibility",
     "WAWebHatchBackendGating",
     "WAWebProtobufsAICommon.pb",
     "WAWebSchemaBotProfile",
@@ -41,7 +42,9 @@ __d(
     async function c(e) {
       return o(
         "WAWebHatchBackendGating",
-      ).isGroupMuseMemberAccessEnabledOnBackend() && (await d(e))
+      ).isGroupMuseMemberAccessEnabledOnBackend() &&
+        o("WAWebGroupMuseMemberEligibility").isParentManagedAccount() === !1 &&
+        (await d(e))
         ? s
         : [];
     }

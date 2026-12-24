@@ -13,6 +13,7 @@ __d(
     "WAWebModalManager",
     "WAWebNoop",
     "WAWebNullFunc",
+    "WAWebPDFNMetaModalLoadable",
     "err",
     "getErrorSafe",
     "react",
@@ -87,53 +88,59 @@ __d(
     }
     async function S(e, t) {
       var n = await o("WAPromiseTimeout").promiseTimeout(
-          b(),
+          Promise.all([
+            b(),
+            o(
+              "WAWebPDFNMetaModalLoadable",
+            ).WAWebPDFNMetaModalLoadable.preload(),
+          ]),
           p,
           "Muse approval NUX load timed out",
         ),
-        a = await o("WAWebModalManager").ModalManager.existsAsync();
+        a = n[0],
+        i = await o("WAWebModalManager").ModalManager.existsAsync();
       if (t()) return "cancelled";
       if (!o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled())
         return "not_owed";
-      var i = !1,
-        l = null,
-        s = function () {
-          i || ((i = !0), k(l));
-        },
-        u = function (t) {
-          return i || l != null ? !1 : ((l = t), !0);
+      var l = !1,
+        s = null,
+        u = function () {
+          l || ((l = !0), k(s));
         },
         c = function (t) {
-          u(t) &&
-            (a
+          return l || s != null ? !1 : ((s = t), !0);
+        },
+        d = function (t) {
+          c(t) &&
+            (i
               ? o("WAWebModalManager").ModalManager.closeSupportModal()
               : o("WAWebModalManager").closeModalManager(),
-            s());
+            u());
         },
-        d = function () {
-          u(r("err")("Muse approval NUX notice failed to load")) &&
-            !a &&
+        f = function () {
+          c(r("err")("Muse approval NUX notice failed to load")) &&
+            !i &&
             o("WAWebModalManager").closeModalManager();
         },
-        f = m.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
+        g = m.jsx(o("WAWebErrorBoundary.react").ErrorBoundary, {
           fallback: o("WAWebNullFunc").returnNull,
           name: "muse-approval-nux",
-          onError: c,
+          onError: d,
           children: m.jsx(R, {
-            onUnmount: s,
-            children: m.jsx(n, {
+            onUnmount: u,
+            children: m.jsx(a, {
               minDisplayMsForDismissAcceptance: _,
-              modalManagerType: a ? "support" : "modal",
+              modalManagerType: i ? "support" : "modal",
               noticeId: e,
               onClosed: r("WAWebNoop"),
-              onLoadError: d,
+              onLoadError: f,
             }),
           }),
         });
       return (
-        a
-          ? o("WAWebModalManager").ModalManager.openSupportModal(f)
-          : o("WAWebModalManager").ModalManager.open(f),
+        i
+          ? o("WAWebModalManager").ModalManager.openSupportModal(g)
+          : o("WAWebModalManager").ModalManager.open(g),
         "opened"
       );
     }

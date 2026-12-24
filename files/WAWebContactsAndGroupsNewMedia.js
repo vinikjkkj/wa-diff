@@ -58,7 +58,8 @@ __d(
       ) {
         var l = { lastSeen: i, pending: new Map(), removed: new Set() };
         _.set(l);
-        var s = t - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS;
+        var s =
+          t - o("WAWebContactsAndGroupsThisWeek").getActivityWindowInSeconds();
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
           B(s, t, function () {
             return _.get() === l;

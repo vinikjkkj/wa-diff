@@ -26,13 +26,21 @@ __d(
     function _() {
       return s._(/*BTDS*/ "");
     }
+    function f() {
+      return s._(/*BTDS*/ "");
+    }
+    function g() {
+      return s._(/*BTDS*/ "");
+    }
     ((l.getInboxListsHeading = e),
       (l.getInboxListsLoadingMessage = u),
       (l.getInboxListsLoadFailedMessage = c),
       (l.getInboxListsToggleLabel = d),
       (l.getInboxListLastSentLabel = m),
       (l.getInboxListUnavailableReason = p),
-      (l.getInboxListMinimumRecipientsReason = _));
+      (l.getInboxListMinimumRecipientsReason = _),
+      (l.getInboxListAudienceRosterChangedNotice = f),
+      (l.getInboxListAudienceSaveError = g));
   },
   226,
 );

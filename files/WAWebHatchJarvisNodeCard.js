@@ -191,7 +191,9 @@ __d(
     }
     function D(e, t) {
       var n = e.filter(Boolean);
-      return n.length > 0 ? { rows: n, subtitle: null, title: t } : null;
+      return n.length > 0
+        ? { moreRows: [], rows: n, subtitle: null, title: t }
+        : null;
     }
     function x(e, t, n) {
       var r = e != null ? e : t;

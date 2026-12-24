@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebBackendRuntime",
+    "WAWebGroupMembershipFormGating",
     "WAWebGroupMetadataCollection",
     "WAWebGroupQueryJob",
     "WAWebGroupQueryService",
@@ -20,7 +21,7 @@ __d(
       s.has(e) ||
         u.has(e) ||
         (u.add(e),
-        m(e).then(function (t) {
+        p(e).then(function (t) {
           var n;
           u.delete(e);
           var a =
@@ -42,7 +43,12 @@ __d(
           }
         }));
     }
-    async function m(t) {
+    function m(e) {
+      o(
+        "WAWebGroupMembershipFormGating",
+      ).isGroupMembershipFormSettingEnabled() && d(e);
+    }
+    async function p(t) {
       try {
         return await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -66,7 +72,8 @@ __d(
       }
     }
     ((l.isGroupMembershipFormRefreshed = c),
-      (l.refreshGroupMembershipForm = d));
+      (l.refreshGroupMembershipForm = d),
+      (l.refreshGroupMembershipFormAfterPromotion = m));
   },
   98,
 );

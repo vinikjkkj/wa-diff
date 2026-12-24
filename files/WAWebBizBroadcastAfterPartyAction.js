@@ -51,7 +51,7 @@ __d(
       var i = !0,
         l = !1,
         u = function () {
-          ((i = !1), d.close());
+          ((i = l), d.close());
         },
         d = o("WDSDialogBridge").openWDSDialogWithLifetime(
           c.jsx(

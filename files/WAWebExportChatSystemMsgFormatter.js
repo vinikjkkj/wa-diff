@@ -75,7 +75,13 @@ __d(
           return s._(/*BTDS*/ "", [s._plural(n, "number")]).toString();
       }
     }
-    function p(e) {
+    function p(e, t) {
+      return t === "" ? "[" + e + "]" : "[" + e + ": " + t + "]";
+    }
+    function _(e) {
+      return e || p(s._(/*BTDS*/ "").toString(), "");
+    }
+    function f(e) {
       var t = o("WAWebMsgGetters").getSubtype(e),
         n = o("WAWebMsgGetters").getBody(e),
         r = d(e),
@@ -145,10 +151,9 @@ __d(
                                   ? s
                                       ._(/*BTDS*/ "", [s._param("author", r)])
                                       .toString()
-                                  : n ||
-                                    "[" + s._(/*BTDS*/ "").toString() + "]";
+                                  : _(n);
     }
-    function _(e) {
+    function g(e) {
       var t = o("WAWebMsgGetters").getSubtype(e),
         n = o("WAWebMsgGetters").getBody(e);
       return t === "identity"
@@ -157,21 +162,19 @@ __d(
           : s._(/*BTDS*/ "").toString()
         : t === "encrypt" || t === "encrypt_now"
           ? s._(/*BTDS*/ "").toString()
-          : n || "[" + s._(/*BTDS*/ "").toString() + "]";
+          : _(n);
     }
-    function f(e) {
+    function h(e) {
       var t = o("WAWebMsgGetters").getType(e),
         n = o("WAWebMsgGetters").getBody(e);
       try {
         var a;
         return t === o("WAWebMsgType").MSG_TYPE.GP2
-          ? p(e)
+          ? f(e)
           : t === o("WAWebMsgType").MSG_TYPE.E2E_NOTIFICATION
-            ? _(e)
+            ? g(e)
             : t === o("WAWebMsgType").MSG_TYPE.CALL_LOG
-              ? n !== ""
-                ? "[" + s._(/*BTDS*/ "").toString() + ": " + n + "]"
-                : "[" + s._(/*BTDS*/ "").toString() + "]"
+              ? p(s._(/*BTDS*/ "").toString(), n)
               : t === o("WAWebMsgType").MSG_TYPE.NOTIFICATION_TEMPLATE
                 ? ((a = o(
                     "WAWebSystemMessagePluginFormatMsgText",
@@ -180,12 +183,12 @@ __d(
                     ? a
                     : r("WAWebFormatNotificationTemplateText")(e).text
                   ).toString()
-                : n || "[" + s._(/*BTDS*/ "").toString() + "]";
+                : _(n);
       } catch (e) {
-        return n || "[" + s._(/*BTDS*/ "").toString() + "]";
+        return _(n);
       }
     }
-    ((l.getPlainTextName = e), (l.formatSystemMsgForExport = f));
+    ((l.getPlainTextName = e), (l.formatSystemMsgForExport = h));
   },
   226,
 );

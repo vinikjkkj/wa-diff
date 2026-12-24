@@ -1,23 +1,21 @@
 __d(
   "WAWebContactsAndGroupsForYou",
   [
-    "WATimeUtils",
     "WAWebChatCollection",
     "WAWebChatGetters",
+    "WAWebContactsAndGroupsThisWeek",
     "WAWebFrontendChatGetters",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 20,
-      s = 3,
-      u = s * o("WATimeUtils").DAY_SECONDS,
-      c = 1e11,
-      d = 1e3;
-    function m() {
-      return o("WAWebChatCollection").ChatCollection.filter(p);
+      s = 1e11,
+      u = 1e3;
+    function c() {
+      return o("WAWebChatCollection").ChatCollection.filter(d);
     }
-    function p(e) {
+    function d(e) {
       return (
         e.hasUnreadMention &&
         !e.archive &&
@@ -27,24 +25,27 @@ __d(
         !o("WAWebFrontendChatGetters").getIsCommunity(e)
       );
     }
-    function _(e, t) {
+    function m(e, t) {
       return e
         .flatMap(function (e) {
           return e.unreadMentionMetadata.unreadMentionCollection.map(
             function (t) {
-              return { chat: e, msgKey: t.id, t: v(t.timestamp) };
+              return { chat: e, msgKey: t.id, t: C(t.timestamp) };
             },
           );
         })
         .filter(function (e) {
           var n = e.t;
-          return t - n <= u;
+          return (
+            t - n <=
+            o("WAWebContactsAndGroupsThisWeek").ACTIVITY_WINDOW_IN_SECONDS
+          );
         })
         .sort(function (e, t) {
           return t.t - e.t;
         });
     }
-    function f(t, n, r) {
+    function p(t, n, r) {
       var a = [],
         i = [],
         l = [],
@@ -58,53 +59,55 @@ __d(
           (l.push(d), n.has(d) || s.push(d));
           continue;
         }
-        if (!y(m, r)) {
-          var p = b(m);
+        if (!g(m, r)) {
+          var p = y(m);
           p != null ? a.push({ chat: c, kind: p, msg: m, t: m.t }) : i.push(d);
         }
       }
       return { items: a, leftOutKeys: i, missingKeys: l, unloadedKeys: s };
     }
-    function g(e) {
+    function _(e) {
       var t = null;
       return (
         e.forEach(function (e) {
           var n = e.msg,
-            r = h(n);
+            r = f(n);
           r != null && (t == null || r < t) && (t = r);
         }),
         t
       );
     }
-    function h(e) {
+    function f(e) {
       return o("WAWebMsgGetters").getIsKept(e)
         ? null
         : o("WAWebMsgGetters").getEphemeralExpirationTimestamp(e);
     }
-    function y(e, t) {
-      var n = h(e);
+    function g(e, t) {
+      var n = f(e);
       return n != null && n <= t;
     }
-    function C(e) {
-      return b(e) != null;
+    function h(e) {
+      return y(e) != null;
     }
-    function b(e) {
+    function y(e) {
       return o("WAWebMsgGetters").getRepliedToMyMessage(e)
         ? "reply"
         : o("WAWebMsgGetters").getHasMentionOfMe(e)
           ? "mention"
           : null;
     }
-    function v(e) {
-      return e == null ? 0 : e > c ? Math.floor(e / d) : e;
+    function C(e) {
+      return e == null ? 0 : e > s ? Math.floor(e / u) : e;
     }
     ((l.FOR_YOU_MAX_ITEMS = e),
-      (l.FOR_YOU_MAX_AGE_SECONDS = u),
-      (l.getForYouChats = m),
-      (l.getForYouRefs = _),
-      (l.readForYou = f),
-      (l.getNextForYouExpiry = g),
-      (l.isForYouMessage = C));
+      (l.FOR_YOU_MAX_AGE_SECONDS = o(
+        "WAWebContactsAndGroupsThisWeek",
+      ).ACTIVITY_WINDOW_IN_SECONDS),
+      (l.getForYouChats = c),
+      (l.getForYouRefs = m),
+      (l.readForYou = p),
+      (l.getNextForYouExpiry = _),
+      (l.isForYouMessage = h));
   },
   98,
 );

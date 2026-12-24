@@ -87,14 +87,14 @@ __d(
         case "sub_group_unlink":
           break;
         case "community_create":
-          return B(s, a, r, c, u);
+          return U(s, a, r, c, u);
         case "linked_group_join":
-          return W(i, d);
+          return V(i, d);
         case "auto_add":
         case "default_sub_group_admin_add":
-          return q(s, a, c, u);
+          return H(s, a, c, u);
         case "invite_auto_add":
-          return U(s, a, i, d, u);
+          return G(s, a, i, d, u);
         default:
           o("WALogger").LOG(
             e ||
@@ -340,12 +340,14 @@ __d(
     A.displayName = A.name + " [from " + i.id + "]";
     function F(e, t, n, r, a, i) {
       var l = babelHelpers.arrayLikeToArray(e).slice(0),
-        u = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
-          asString: i,
-          clickable: t,
-          groups: l,
-          subtype: a,
-        }),
+        u = W(l)
+          ? null
+          : o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
+              asString: i,
+              clickable: t,
+              groups: l,
+              subtype: a,
+            }),
         c = o("WAWebPairList").unFlattenPairList(l).length;
       return n != null && !R(n)
         ? u == null
@@ -370,11 +372,13 @@ __d(
     }
     function O(e, t, n, r, a) {
       var i = babelHelpers.arrayLikeToArray(e).slice(0),
-        l = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
-          asString: a,
-          clickable: t,
-          groups: i,
-        }),
+        l = W(i)
+          ? null
+          : o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
+              asString: a,
+              clickable: t,
+              groups: i,
+            }),
         u = o("WAWebPairList").unFlattenPairList(i).length;
       return n != null && !R(n)
         ? l == null
@@ -397,7 +401,21 @@ __d(
                 u,
               );
     }
-    function B(e, t, n, r, a) {
+    function B(e, t) {
+      return t == null ||
+        (e !== "sibling_group_link" && e !== "sibling_group_unlink")
+        ? null
+        : q(t);
+    }
+    function W(e) {
+      return q(e).some(o("WAWebChatLockState").isChatHiddenByLock);
+    }
+    function q(e) {
+      return e.filter(function (e, t) {
+        return t % 2 === 0;
+      });
+    }
+    function U(e, t, n, r, a) {
       var i = o(
         "WAWebFormatParticipantNames",
       ).getFormattedCommunityNameWithAlternative({
@@ -418,13 +436,13 @@ __d(
             ? D(r, i)
             : $(i);
     }
-    function W(e, t) {
+    function V(e, t) {
       return R(e)
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "", [s._param("author", t)]);
     }
-    W.displayName = W.name + " [from " + i.id + "]";
-    function q(e, t, n, r) {
+    V.displayName = V.name + " [from " + i.id + "]";
+    function H(e, t, n, r) {
       if (e && e.length >= 2) {
         var a = o(
           "WAWebFormatParticipantNames",
@@ -454,8 +472,8 @@ __d(
       }
       return s._(/*BTDS*/ "", [s._param("author", n)]);
     }
-    q.displayName = q.name + " [from " + i.id + "]";
-    function U(e, t, n, r, a) {
+    H.displayName = H.name + " [from " + i.id + "]";
+    function G(e, t, n, r, a) {
       var i,
         l = !1;
       return (
@@ -513,9 +531,10 @@ __d(
             : s._(/*BTDS*/ "", [s._param("user_name", r)])
       );
     }
-    ((U.displayName = U.name + " [from " + i.id + "]"),
+    ((G.displayName = G.name + " [from " + i.id + "]"),
       (l.formatLinkNotifAsFbt = E),
-      (l.formatLinkNotification = k));
+      (l.formatLinkNotification = k),
+      (l.getGroupIdsNamedBySiblingNotice = B));
   },
   226,
 );

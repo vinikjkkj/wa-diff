@@ -462,7 +462,7 @@ __d(
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "contact" &&
+          (e.kind === "contact" || e.kind === "group") &&
           e.tab === "chat"
         )
           return null;

@@ -54,10 +54,10 @@ __d(
       return r("qpl")._(324746643, "3506");
     }
     function h() {
-      return O(p());
+      return B(p());
     }
     function y() {
-      return O("maiba.workspace.load");
+      return B("maiba.workspace.load");
     }
     function C(e) {
       r("AdsPerfInteractionsController").startInteraction(
@@ -179,7 +179,7 @@ __d(
     function N() {
       var e, t, n;
       return (e =
-        (t = O("maiba.chat.open")) != null
+        (t = B("maiba.chat.open")) != null
           ? t
           : (n = c) == null
             ? void 0
@@ -191,11 +191,33 @@ __d(
       var n = N();
       n != null && r("InteractionTracingMetrics").addAnnotation(n, e, t);
     }
-    function w(e, t) {
+    function w(e) {
+      var t, n;
+      if (B("maiba.chat.open") === e) {
+        var o = r("InteractionTracingMetrics").get(e);
+        o == null ||
+          o.completed != null ||
+          o.qplAction != null ||
+          ((t = o.annotations.string) == null ? void 0 : t.start_callsite) !==
+            "START_CHAT_FROM_FAB_FOOTER" ||
+          ((n = o.annotations.bool) == null ? void 0 : n.is_sending_message) !==
+            !1 ||
+          o.markerPoints.null_state_mounted == null ||
+          o.markerPoints.null_state_primary_content_loaded != null ||
+          o.markerPoints.null_state_primary_content_visible != null ||
+          o.markerPoints.visuallyComplete != null ||
+          r("InteractionTracingMetrics").addAnnotation(
+            e,
+            "open_chat_close_reason",
+            "panel_closed_before_content_visible",
+          );
+      }
+    }
+    function A(e, t) {
       var n = N();
       n != null && r("InteractionTracingMetrics").addAnnotationBoolean(n, e, t);
     }
-    function A(e) {
+    function F(e) {
       var t,
         n = N();
       (n != null &&
@@ -205,7 +227,7 @@ __d(
         r("InteractionTracingMetrics").addMarkerPoint(n, e, "AppTiming"),
         e === "first_token_displayed" && d());
     }
-    function F(e) {
+    function O(e) {
       var t,
         n = N(),
         o = "null_state_primary_content_visible";
@@ -220,7 +242,7 @@ __d(
         ),
         r("InteractionTracingMetrics").addMarkerPoint(n, o, "AppTiming"));
     }
-    function O(e) {
+    function B(e) {
       var t = r("AdsPerfInteractionsController").getAllOngoingInteraction();
       if (t.size > 0 && t.get(e)) {
         var n;
@@ -249,9 +271,10 @@ __d(
       (l.addMAIBASendMessageBooleanAnnotation = P),
       (l.getActiveHeroTracingOpenMaibaChatInteractionID = N),
       (l.addMAIBAOpenChatAnnotation = M),
-      (l.addMAIBAOpenChatBooleanAnnotation = w),
-      (l.addMAIBAOpenChatMarkerPoint = A),
-      (l.addMAIBANullStatePrimaryContentVisible = F));
+      (l.annotateMAIBAOpenChatEarlyClose = w),
+      (l.addMAIBAOpenChatBooleanAnnotation = A),
+      (l.addMAIBAOpenChatMarkerPoint = F),
+      (l.addMAIBANullStatePrimaryContentVisible = O));
   },
   98,
 );

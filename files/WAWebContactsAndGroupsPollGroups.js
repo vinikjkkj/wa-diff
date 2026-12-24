@@ -90,11 +90,15 @@ __d(
       ) {
         var l = { lastSeen: i };
         _.set(l);
-        var s = t - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS,
+        var s =
+            t -
+            o("WAWebContactsAndGroupsThisWeek").getActivityWindowInSeconds(),
           u = o("WAWebChatCollection").ChatCollection.filter(function (e) {
             return (
-              o("WAWebContactsAndGroupsThisWeek").happenedThisWeek(e.t, t) &&
-              N(e)
+              o("WAWebContactsAndGroupsThisWeek").happenedInActivityWindow(
+                e.t,
+                t,
+              ) && N(e)
             );
           });
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {

@@ -229,7 +229,8 @@ __d(
           "list" in e
         ) {
           var n = e.list;
-          return n.rows
+          return []
+            .concat(n.rows, n.moreRows)
             .map(function (e) {
               return e.imageUrl;
             })

@@ -1,109 +1,153 @@
 __d(
   "WAWebFileDropRecipientLatch",
-  ["WAWebFileDropDrawerFreeze", "WAWebFileDropShownChat"],
+  [
+    "WAWebDataTransfer",
+    "WAWebDragHoverChatSwitch",
+    "WAWebFileDropDrawerResource",
+    "WAWebFileDropShownChat",
+    "WAWebForwardDrag",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = 600,
-      s = !1,
-      u = 0,
+      s = "application/x-whatsapp-panel-drag",
+      u = !1,
       c = "none",
-      d = 0,
+      d = !1,
       m = !1,
       p = !1,
       _ = 0,
       f = null,
-      g = null;
-    function h(e) {
-      s ||
-        ((s = !0),
+      g = null,
+      h = null,
+      y = !1;
+    function C(e) {
+      u ||
+        ((u = !0),
         (c = e),
-        R(),
-        o("WAWebFileDropDrawerFreeze").startDrawerFreeze());
+        I(),
+        o("WAWebFileDropDrawerResource").preloadFileDropDrawer());
     }
-    function y(e) {
-      return c !== "certain"
-        ? "legacy"
-        : m ||
-            d !== u ||
-            !e.equals(o("WAWebFileDropShownChat").getShownChatId())
-          ? "discard"
-          : o("WAWebFileDropShownChat").getShownThreadId() != null ||
-              o("WAWebFileDropDrawerFreeze").isAnyMidDrawerOnScreen()
-            ? "legacy"
-            : "bind";
+    function b(e, t) {
+      return c === "none" ||
+        m ||
+        !e.equals(o("WAWebFileDropShownChat").getShownChatId()) ||
+        !S(t)
+        ? (f != null || (f = "claimed"), "discard")
+        : o("WAWebFileDropDrawerResource").isFileDropDrawerOnScreen()
+          ? (f != null || (f = "claimed"), "drawerOpen")
+          : v();
     }
-    function C(e, t) {
-      return e === "bind" && t != null ? "legacy" : e;
-    }
-    function b() {
-      return _;
-    }
-    function v(e) {
-      g = new WeakRef(e);
+    function v() {
+      return (
+        f === "claimed" &&
+          (o("WAWebFileDropDrawerResource").preloadFileDropDrawer(),
+          (f = "overlay")),
+        f != null ||
+          (f = o("WAWebFileDropDrawerResource").prepareFileDropDrawerForDrag()
+            ? "overlay"
+            : "legacy"),
+        f === "legacy"
+          ? null
+          : o("WAWebFileDropDrawerResource").isFileDropDrawerUnavailable()
+            ? "drawerUnavailable"
+            : "bind"
+      );
     }
     function S(e) {
-      var t;
-      return e != null && ((t = g) == null ? void 0 : t.deref()) === e;
+      if (o("WAWebFileDropShownChat").getShownChatChanges() === 0) return !0;
+      var t = o("WAWebFileDropShownChat").getShownThreadId();
+      return t == null ? e == null : t.equals(e);
     }
     function R() {
-      (o("WAWebFileDropShownChat").onShownChatChange(L),
-        window.addEventListener("dragenter", E, !0),
-        window.addEventListener("dragover", I, !0),
-        window.addEventListener("dragleave", k, !0),
-        window.addEventListener("drop", x, !0),
-        window.addEventListener("dragend", P, !0),
-        window.addEventListener("mousemove", T, !0),
-        window.addEventListener("blur", T));
+      return _;
     }
-    function L(e) {
-      var t = e.isOpenedByTheDrag;
-      ((u += 1), c === "certain" && (t && !m ? (c = "uncertain") : (m = !0)));
+    function L(e, t) {
+      u &&
+        ((h = new WeakRef(e)),
+        t != null && !E(t) && (t.setData == null || t.setData(s, "1")),
+        (y = t != null && E(t)));
     }
-    function E() {
-      if ((I(), c === "none")) ((c = "certain"), (d = u), (m = !1));
-      else if (p) c = "uncertain";
-      else return;
-      ((p = !1), (_ += 1));
+    function E(e) {
+      return (
+        e.types.includes(s) ||
+        e.types.includes(o("WAWebForwardDrag").FORWARD_DRAG_TYPE) ||
+        e.types.includes("text/uri-list")
+      );
     }
-    function k(t) {
-      t.relatedTarget != null ||
-        c === "none" ||
-        (w(t)
-          ? D()
-          : f == null &&
-            (f = self.setTimeout(function () {
-              ((f = null), D());
-            }, e)));
+    function k(e, t) {
+      var n;
+      return e == null ||
+        !new (r("WAWebDataTransfer"))(e).hasType("Files") ||
+        o("WAWebForwardDrag").isForwardDrag(e)
+        ? !1
+        : t == null || ((n = h) == null ? void 0 : n.deref()) !== t
+          ? !0
+          : y && !E(e);
     }
     function I() {
-      (M(), c === "possible" && (c = "uncertain"));
+      (o("WAWebFileDropShownChat").onShownChatChange(T),
+        window.addEventListener("pointerdown", M, !0),
+        window.addEventListener("dragenter", D, !0),
+        window.addEventListener("dragover", F, !0),
+        window.addEventListener("dragleave", x, !0),
+        window.addEventListener("drop", P, !0),
+        window.addEventListener("dragend", w, !0),
+        window.addEventListener("mousemove", $, !0),
+        window.addEventListener("blur", $));
     }
-    function T() {
-      c === "possible" ? N() : D();
+    function T(e) {
+      var t = e.isOpenedByTheDrag;
+      c === "dragging" && !t && (m = !0);
     }
     function D() {
-      c !== "none" && (p = !0);
+      if ((F(), c === "none" || d))
+        ((c = "dragging"), (f = null), (d = !1), (m = !1));
+      else if (!p) return;
+      (o("WAWebDragHoverChatSwitch").forgetDragHoverOpen(), (p = !1), (_ += 1));
     }
-    function x() {
-      M();
-      var e = _,
-        t = g;
-      self.setTimeout(function () {
-        (_ === e && N(), $(t));
-      }, 0);
+    function x(t) {
+      t.relatedTarget != null ||
+        c === "none" ||
+        (O(t)
+          ? $()
+          : g == null &&
+            (g = self.setTimeout(function () {
+              ((g = null), $());
+            }, e)));
     }
-    function $(e) {
-      g === e && (g = null);
+    function $() {
+      (o("WAWebDragHoverChatSwitch").forgetDragHoverOpen(),
+        c !== "none" && (p = !0));
     }
     function P() {
-      ((g = null), N());
+      (o("WAWebDragHoverChatSwitch").forgetDragHoverOpen(), (d = !0), F());
+      var e = _,
+        t = h;
+      self.setTimeout(function () {
+        (_ === e && A(), N(t));
+      }, 0);
     }
-    function N() {
-      (M(), (c = "none"), (m = !1), (p = !1));
+    function N(e) {
+      h === e && (h = null);
     }
-    function M() {
-      f != null && (self.clearTimeout(f), (f = null));
+    function M(e) {
+      e.pointerType === "mouse" && e.button === 0 && w();
     }
-    function w(e) {
+    function w() {
+      ((h = null), A());
+    }
+    function A() {
+      (o("WAWebDragHoverChatSwitch").forgetDragHoverOpen(),
+        (d = !1),
+        F(),
+        (c = "none"),
+        (m = !1),
+        (p = !1));
+    }
+    function F() {
+      g != null && (self.clearTimeout(g), (g = null));
+    }
+    function O(e) {
       return (
         e.clientX <= 0 ||
         e.clientY <= 0 ||
@@ -111,12 +155,11 @@ __d(
         e.clientY >= window.innerHeight
       );
     }
-    ((l.startFileDropLatchAndDrawerFreeze = h),
-      (l.decideFileDropForPanelChat = y),
-      (l.sendThreadPanelBindsToLegacyPath = C),
-      (l.getCurrentDragNumber = b),
-      (l.noteDragStartedInPanel = v),
-      (l.didDragStartInPanel = S));
+    ((l.startFileDropLatchAndDrawerFreeze = C),
+      (l.decideFileDropForPanelChat = b),
+      (l.getCurrentDragNumber = R),
+      (l.noteDragStartedInPanel = L),
+      (l.isExternalFileDrag = k));
   },
   98,
 );

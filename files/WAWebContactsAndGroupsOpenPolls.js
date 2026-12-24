@@ -55,7 +55,13 @@ __d(
         var s = { lastSeen: l };
         (m.set(s),
           o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-            R(t, n - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS)
+            R(
+              t,
+              n -
+                o(
+                  "WAWebContactsAndGroupsThisWeek",
+                ).getActivityWindowInSeconds(),
+            )
               .then(function (e) {
                 m.get() === s &&
                   (m.set(null),
@@ -115,7 +121,7 @@ __d(
     }
     function v(e, t) {
       return (
-        o("WAWebContactsAndGroupsThisWeek").happenedThisWeek(e.t, t) &&
+        o("WAWebContactsAndGroupsThisWeek").happenedInActivityWindow(e.t, t) &&
         (e.endTime == null || e.endTime > t)
       );
     }

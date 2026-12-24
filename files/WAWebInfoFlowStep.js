@@ -32,6 +32,7 @@ __d(
       "HatchConnectors",
       "HatchDataControls",
       "GroupMuseAgentChat",
+      "GroupMuseConnectors",
       "HatchIdeas",
       "HatchIdentity",
       "HatchPermissions",

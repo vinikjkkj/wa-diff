@@ -1,10 +1,13 @@
 __d(
   "WAWebBroadcastDatabaseJob",
   [
+    "JSResourceForInteraction",
     "WAJobOrchestratorTypes",
     "WALogger",
+    "WAWebABProps",
     "WAWebAudienceExpressionTypes",
     "WAWebAudienceResolver",
+    "WAWebModelStorageUtils",
     "WAWebOrchestratorNonPersistedJob",
     "WAWebProtobufSyncAction.pb",
     "WAWebSchemaBroadcastMetadata",
@@ -24,30 +27,77 @@ __d(
             var t,
               n,
               r,
-              a = await o("WAWebSchemaBroadcastMetadata")
+              a = String(e.broadcastWid),
+              i = await o("WAWebSchemaBroadcastMetadata")
                 .getBroadcastMetadataTable()
-                .get(String(e.broadcastWid));
-            if (!a) return null;
-            var i = await u(a),
-              l = await o("WAWebAudienceResolver").resolveAudienceExpression(i);
-            return {
-              audienceExpression: i,
-              customAudienceFbid: a.customAudienceFbid,
-              id: a.id,
-              isWebCreatedList: (t = a.isWebCreatedList) != null ? t : !1,
-              labels: Array.from(
-                o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(i),
-              ),
-              recipients: l,
-              senderKeyDevices: (n = a.senderKeyDevices) != null ? n : [],
-              senderKeyRotate: (r = a.senderKeyRotate) != null ? r : !1,
-            };
+                .get(a),
+              l = null;
+            if (
+              i != null &&
+              o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(
+                i.audienceExpression,
+              ).length === 1 &&
+              o("WAWebABProps").getABPropConfigValue(
+                "smbw_bb_audience_picker_inbox_lists_enabled",
+              )
+            ) {
+              var s = await u(a);
+              ((l = s.inboxListRecipients), (i = s.record));
+            }
+            if (!i) return null;
+            var d = await c(i),
+              m =
+                l != null
+                  ? l
+                  : await o("WAWebAudienceResolver").resolveAudienceExpression(
+                      d,
+                    );
+            return babelHelpers.extends(
+              {
+                audienceExpression: d,
+                customAudienceFbid: i.customAudienceFbid,
+                id: i.id,
+              },
+              l != null ? { isLinkedCoreInboxList: !0 } : {},
+              {
+                isWebCreatedList: (t = i.isWebCreatedList) != null ? t : !1,
+                labels: Array.from(
+                  o("WAWebAudienceExpressionTypes").getLabelIdsFromExpression(
+                    d,
+                  ),
+                ),
+                recipients: m,
+                senderKeyDevices: (n = i.senderKeyDevices) != null ? n : [],
+                senderKeyRotate: (r = i.senderKeyRotate) != null ? r : !1,
+              },
+            );
           },
           { priority: o("WAJobOrchestratorTypes").JobPriority.SKIP },
         )
         .waitUntilCompleted({ broadcastWid: e });
     }
-    async function u(t) {
+    async function u(e) {
+      var t = await r("JSResourceForInteraction")(
+          "WAWebAudienceResolutionBridge",
+        )
+          .__setRef("WAWebBroadcastDatabaseJob")
+          .load(),
+        n = t.CORE_INBOX_LIST_SOURCE_STORES,
+        a = t.readLinkedCoreInboxListRecipientJidsInTransaction;
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          [].concat(n, ["broadcast-metadata", "sync-actions"]),
+          async function () {
+            var t = await o("WAWebSchemaBroadcastMetadata")
+              .getBroadcastMetadataTable()
+              .get(e);
+            return { record: t, inboxListRecipients: await a(t) };
+          },
+          "readBroadcastMetadataForResolution",
+        );
+    }
+    async function c(t) {
       var n = t.audienceExpression;
       if (
         n.type !== o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT ||

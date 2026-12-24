@@ -539,6 +539,12 @@ __d(
       PEERS_INVITES_ACCEPT: "/api/peers/invites/accept",
       PEERS_INVITES_OPEN: "/api/peers/invites/open",
       PEERS_INVITES_OPENED: "/api/peers/invites/opened",
+      PEERS_INVITES_OPENED_DECLINE: function (t) {
+        return G([t], function (e) {
+          var t = e[0];
+          return "/api/peers/invites/opened/" + t + "/decline";
+        });
+      },
       PEERS_INVITES_PAGE: function (t, n) {
         return l("/api/peers/invites", { cursor: n, limit: String(t) });
       },

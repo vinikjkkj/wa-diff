@@ -19,6 +19,7 @@ __d(
         }) ||
         u(e) ||
         !o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled() ||
+        !o("WAWebBotGroupGatingUtils").isGroupAgentSenderTimezoneEnabled() ||
         !(await c(t))
       )
         return e;

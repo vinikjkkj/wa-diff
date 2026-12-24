@@ -56,7 +56,10 @@ __d(
           "list" in e
         ) {
           var i = e.list;
-          return o("WAWebHatchJarvisWidgets").hatchJarvisSoleFlight(i) != null;
+          return (
+            o("WAWebHatchJarvisWidgets").hatchJarvisSoleFlight(i) != null ||
+            i.moreRows.length > 0
+          );
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&

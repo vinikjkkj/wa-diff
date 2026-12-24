@@ -58,11 +58,7 @@ __d(
             window.CSS.supports("content-visibility", "hidden");
     }
     function M() {
-      if (
-        _ &&
-        r("justknobx")._("3483") &&
-        !o("CometSSRContentRevealer").getIsSplashRemoved()
-      ) {
+      if (_ && !o("CometSSRContentRevealer").getIsSplashRemoved()) {
         var e;
         o("CometSSRContentRevealer").unhideElement(
           (e = _) == null ? void 0 : e.eid,

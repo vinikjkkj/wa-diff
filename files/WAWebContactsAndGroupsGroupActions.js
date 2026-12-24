@@ -10,8 +10,10 @@ __d(
     "WAWebFrontendChatGetters",
     "WAWebKeyboardTabUtils",
     "WAWebLeaveCommunityModalUtilsLoadable",
+    "WAWebOpenLastActiveChatAction",
     "WAWebOpenLeaveAndReportGroupModalLoadable",
     "WAWebSetArchiveChatAction",
+    "WAWebSideNavButtonsActivityModel",
     "WAWebSpamConstants",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
     "react",
@@ -71,7 +73,7 @@ __d(
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
           chat: e,
           onTransferOwnership: function () {
-            return f(e);
+            return void f(e);
           },
         });
         return;
@@ -81,7 +83,7 @@ __d(
       ) {
         o(
           "WAWebOpenLeaveAndReportGroupModalLoadable",
-        ).openLeaveAndReportGroupModal(e.id, g(t));
+        ).openLeaveAndReportGroupModal(e.id, h(t));
         return;
       }
       var r = (n = e.groupMetadata) == null ? void 0 : n.getParentGroupChat();
@@ -92,27 +94,50 @@ __d(
         o("WAWebLeaveCommunityModalUtilsLoadable").openLeaveCommunityModal({
           chat: r,
           onTransferOwnership: function () {
-            return f(r);
+            return void f(r);
           },
         });
         return;
       }
       o("WAWebCmd").Cmd.deleteOrExitChat(e);
     }
-    function f(e) {
-      (o("WAWebContactsAndGroupsNavigationAction").closeContactsAndGroups(),
-        o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-          s.jsx(r("WAWebCommunityTransferOwnershipFlowLoadable.react"), {
-            onEnd: o("WAWebDrawerManager").closeDrawerRight,
-            parentGroupChatId: e.id,
-          }),
-          {
-            focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-            transition: "flow-transition-drawer-push",
-          },
-        ));
+    async function f(e) {
+      var t = o("WAWebSideNavButtonsActivityModel").getLastActiveChat();
+      (o("WAWebSideNavButtonsActivityModel").setLastActiveChat(null),
+        o("WAWebContactsAndGroupsNavigationAction").closeContactsAndGroups(),
+        o("WAWebSideNavButtonsActivityModel").setLastActiveChat(t),
+        !(await g()) &&
+          o("WAWebDrawerManager").DrawerManager.openDrawerRight(
+            s.jsx(r("WAWebCommunityTransferOwnershipFlowLoadable.react"), {
+              onEnd: o("WAWebDrawerManager").closeDrawerRight,
+              parentGroupChatId: e.id,
+            }),
+            {
+              focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+              transition: "flow-transition-drawer-push",
+            },
+          ));
     }
-    function g(e) {
+    async function g() {
+      var e,
+        t = !1,
+        n = function () {
+          t = !0;
+        };
+      return (
+        (e = o("WAWebCmd")).Cmd.on("close_active_chat", n),
+        e.Cmd.on("set_active_nav_bar", n),
+        await o("WAWebOpenLastActiveChatAction")
+          .openLastActiveChatIfNotLocked()
+          .catch(function () {
+            return !1;
+          }),
+        e.Cmd.off("close_active_chat", n),
+        e.Cmd.off("set_active_nav_bar", n),
+        t
+      );
+    }
+    function h(e) {
       return e === "row"
         ? o("WAWebSpamConstants").SpamFlow.GroupChatlistLeaveReportUpsell
         : e === "groupInfo"

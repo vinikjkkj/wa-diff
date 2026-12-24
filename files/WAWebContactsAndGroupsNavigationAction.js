@@ -14,6 +14,7 @@ __d(
     "WAWebContactsAndGroupsLogging",
     "WAWebContactsAndGroupsPageEvents",
     "WAWebDrawerManager",
+    "WAWebDrawerManagerGlobalContext",
     "WAWebKeyboardTabUtils",
     "WAWebSideNavButtonsActivityModel",
     "getErrorSafe",
@@ -27,43 +28,120 @@ __d(
       c,
       d,
       m,
-      p = m || (m = o("react"));
-    function _() {
-      o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(p.jsx(f, {}), {
-        allowRotateFocusEscape: !0,
-        focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-        focusOnUnMount: !0,
-        transition: "pop-drawer-fast",
-      });
+      p = m || (m = o("react")),
+      _ = m.useEffect,
+      f = !1,
+      g = 0,
+      h = null,
+      y = null;
+    function C() {
+      return f;
     }
-    function f() {
+    function b() {
+      ((f = !1),
+        (g += 1),
+        (h = null),
+        (y = null),
+        o("WAWebCmd").Cmd.off("open_chat", v),
+        o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(
+          p.jsx(L, {}, g),
+          {
+            allowRotateFocusEscape: !0,
+            focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+            focusOnUnMount: !0,
+            onDrawerIdAssigned: function (t) {
+              ((h = t),
+                o("WAWebCmd").Cmd.off("open_chat", v),
+                o("WAWebCmd").Cmd.on("open_chat", v));
+            },
+            transition: "pop-drawer-fast",
+          },
+        ));
+    }
+    function v(e) {
+      var t,
+        n = e.chat,
+        r = h;
+      if (r != null) {
+        if (
+          ((t = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
+            "fullscreen",
+          )) == null
+            ? void 0
+            : t.isCurrentDrawer(r)) === !1
+        ) {
+          o("WAWebCmd").Cmd.off("open_chat", v);
+          return;
+        }
+        ((f = !0), (y = n));
+      }
+    }
+    function S(e) {
+      ((f = !0), R() && D(e));
+    }
+    function R() {
+      var e,
+        t = h;
+      return (
+        t == null ||
+        ((e = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
+          "fullscreen",
+        )) == null
+          ? void 0
+          : e.isCurrentDrawer(t)) !== !1
+      );
+    }
+    function L() {
       return (
         o("useWAWebListener").useListener(
           o("WAWebCmd").Cmd,
           "open_chat",
           function (e) {
             var t = e.chat;
-            return h(t);
+            return E(t);
           },
         ),
+        _(function () {
+          return k();
+        }, []),
         p.jsx(
           o("WAWebContactsAndGroupsLoadable").WAWebContactsAndGroupsLoadable,
           {},
         )
       );
     }
-    f.displayName = f.name + " [from " + i.id + "]";
-    function g() {
+    L.displayName = L.name + " [from " + i.id + "]";
+    function E(e) {
+      if (y != null) {
+        y = e;
+        return;
+      }
+      S(e);
+    }
+    function k() {
+      if ((o("WAWebCmd").Cmd.off("open_chat", v), y != null)) {
+        var e = window.setTimeout(I, 0);
+        return function () {
+          return window.clearTimeout(e);
+        };
+      }
+    }
+    function I() {
+      var e = y;
+      ((y = null), e != null && D(e));
+    }
+    function T() {
       o("WAWebDrawerManager").DrawerManager.closeDrawerFullscreen();
     }
-    function h(e) {
-      (o("WAWebSideNavButtonsActivityModel").setLastActiveChat(null),
-        g(),
+    function D(e) {
+      ((f = !0),
+        o("WAWebSideNavButtonsActivityModel").setLastActiveChat(null),
+        T(),
         o("WAWebSideNavButtonsActivityModel").setLastActiveChat(
           e.id.toString(),
         ));
     }
-    function y(e, t, n) {
+    function x(e, t, n) {
       o("WAWebContactsAndGroupsPageEvents").contactsAndGroupsPageEvents.trigger(
         "open_group_chat",
         e,
@@ -71,21 +149,21 @@ __d(
         n,
       );
     }
-    function C(e, t) {
+    function $(e, t) {
       o("WAWebContactsAndGroupsPageEvents").contactsAndGroupsPageEvents.trigger(
         "open_group_info",
         e,
         t,
       );
     }
-    function b(e, t) {
+    function P(e, t) {
       o("WAWebContactsAndGroupsPageEvents").contactsAndGroupsPageEvents.trigger(
         "open_contact_chat",
         e,
         t,
       );
     }
-    async function v(t) {
+    async function N(t) {
       var n = await o("WAWebCmd")
         .Cmd.openChatFromUnread({
           chat: t,
@@ -105,11 +183,11 @@ __d(
           );
         });
       return (
-        n && (h(t), o("WAWebComposeBoxActions").ComposeBoxActions.focus(t)),
+        n && (D(t), o("WAWebComposeBoxActions").ComposeBoxActions.focus(t)),
         n
       );
     }
-    async function S(e) {
+    async function M(e) {
       var t,
         n = e.chat,
         a = e.onComplete,
@@ -144,11 +222,11 @@ __d(
           a == null || a(!1));
         return;
       }
-      if (!R(n, l)) {
+      if (!w(n, l)) {
         a == null || a(!1);
         return;
       }
-      h(n);
+      D(n);
       var d = (t = e.initCaption) == null ? void 0 : t.text;
       o("WAWebCmd").Cmd.trigger(
         "attach_media_drawer",
@@ -167,7 +245,7 @@ __d(
         }),
       );
     }
-    function R(e, t) {
+    function w(e, t) {
       var n = o("WAWebContactsAndGroupsLogging").getPeopleVisitContext()
         .visitId;
       return (
@@ -177,7 +255,7 @@ __d(
         !o("WAWebChatGetters").getIsReadOnly(e)
       );
     }
-    async function L(e, t) {
+    async function A(e, t) {
       if (
         o("WAWebContactsAndGroupsInlineChat").opensChatsInContactsAndGroups()
       ) {
@@ -190,7 +268,7 @@ __d(
           l = n.key,
           s = n.msg;
         return (
-          y(e, "activity_open_in_chat", {
+          x(e, "activity_open_in_chat", {
             collection: a,
             highlightMsg: i,
             key: l != null ? l : void 0,
@@ -221,9 +299,9 @@ __d(
             !1
           );
         });
-      return (u && h(e), u);
+      return (u && D(e), u);
     }
-    async function E(e, t) {
+    async function F(e, t) {
       var n = await e.catch(function (e) {
         return (
           o("WALogger")
@@ -240,18 +318,19 @@ __d(
       n != null &&
         (t(n),
         o("WAWebSideNavButtonsActivityModel").setLastActiveChat(n.toString()),
-        g());
+        T());
     }
-    ((l.openContactsAndGroups = _),
-      (l.closeContactsAndGroups = g),
-      (l.closeContactsAndGroupsOnOpenedChat = h),
-      (l.openGroupChatInContactsAndGroups = y),
-      (l.openGroupInfoInContactsAndGroups = C),
-      (l.openContactChatInContactsAndGroups = b),
-      (l.openChatFromContactsAndGroups = v),
-      (l.attachFilesFromContactsAndGroups = S),
-      (l.openChatAtMsgFromContactsAndGroups = L),
-      (l.closeAfterNewGroupFromContactsAndGroups = E));
+    ((l.isContactsAndGroupsLeavingForChat = C),
+      (l.openContactsAndGroups = b),
+      (l.closeContactsAndGroups = T),
+      (l.closeContactsAndGroupsOnOpenedChat = D),
+      (l.openGroupChatInContactsAndGroups = x),
+      (l.openGroupInfoInContactsAndGroups = $),
+      (l.openContactChatInContactsAndGroups = P),
+      (l.openChatFromContactsAndGroups = N),
+      (l.attachFilesFromContactsAndGroups = M),
+      (l.openChatAtMsgFromContactsAndGroups = A),
+      (l.closeAfterNewGroupFromContactsAndGroups = F));
   },
   98,
 );

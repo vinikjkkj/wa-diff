@@ -157,26 +157,34 @@ __d(
     }
     function v(t, a) {
       var i = t.filter(function (e) {
-          return o("WAWebChatGetters").getHasUnread(e) === a;
-        }),
-        l = (e || (e = n("Promise")))
-          .allSettled(
-            i.map(function (e) {
-              return o("WAWebUpdateUnreadChatAction")
-                .markUnread(e, { allowAction: !1, showToast: !1, unread: !a })
-                .then(function () {
-                  a && e.unreadMentionMetadata.reset();
-                });
-            }),
-          )
-          .then(function (e) {
-            var t = e.filter(function (e) {
-              return e.status === "rejected";
-            }).length;
-            return new (o("WAWebActionToast.react").ActionType)(
-              t === 0 ? k(a, i.length) : I(a, t),
-            );
+        return o("WAWebChatGetters").getHasUnread(e) === a;
+      });
+      a &&
+        t
+          .filter(function (e) {
+            return !o("WAWebChatGetters").getHasUnread(e);
+          })
+          .forEach(function (e) {
+            return e.unreadMentionMetadata.reset();
           });
+      var l = (e || (e = n("Promise")))
+        .allSettled(
+          i.map(function (e) {
+            return o("WAWebUpdateUnreadChatAction")
+              .markUnread(e, { allowAction: !1, showToast: !1, unread: !a })
+              .then(function () {
+                a && e.unreadMentionMetadata.reset();
+              });
+          }),
+        )
+        .then(function (e) {
+          var t = e.filter(function (e) {
+            return e.status === "rejected";
+          }).length;
+          return new (o("WAWebActionToast.react").ActionType)(
+            t === 0 ? k(a, i.length) : I(a, t),
+          );
+        });
       return (
         o("WAWebToastManager").ToastManager.open(
           c.jsx(o("WAWebActionToast.react").ActionToast, {

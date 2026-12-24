@@ -15,31 +15,43 @@ __d(
       return { items: o, layout: h(e.length, t) };
     }
     function s(e, t) {
-      var n = e.label,
-        r = e.onClick,
-        a = e.showEndDropdownIcon,
-        i = e.testid;
-      if (!o("WAWebL10NFbtTypeUtils").isStringOrFbt(n) || !u(e)) return null;
-      var l = d(e);
-      return babelHelpers.extends(
-        {},
-        l != null ? { accessibilityLabel: l } : null,
-        {
-          label: n,
-          onPress: r != null ? f(r) : void 0,
-          ref: t != null ? t : void 0,
-          showEndDropdownIcon: a === !0,
-          testid: i != null ? i : void 0,
-        },
-      );
+      var n = e.disabled,
+        r = e.disabledReason,
+        a = e.label,
+        i = e.onClick,
+        l = e.showEndDropdownIcon,
+        s = e.testid;
+      if (!o("WAWebL10NFbtTypeUtils").isStringOrFbt(a) || !u(e)) return null;
+      var c = d(e),
+        m = babelHelpers.extends(
+          {},
+          c != null ? { accessibilityLabel: c } : null,
+          {
+            label: a,
+            ref: t != null ? t : void 0,
+            showEndDropdownIcon: l === !0,
+            testid: s != null ? s : void 0,
+          },
+        );
+      return n === !0 && r != null
+        ? babelHelpers.extends({}, m, { disabledReason: r, isDisabled: !0 })
+        : babelHelpers.extends({}, m, { onPress: i != null ? f(i) : void 0 });
     }
     function u(e) {
       var t = e.Icon,
         n = e.disabled,
-        r = e.nativeFlowName,
-        o = e.onClick,
-        a = e.onImpression;
-      return n !== !0 && t == null && a == null && r == null && m(o) && !c(e);
+        r = e.disabledReason,
+        o = e.nativeFlowName,
+        a = e.onClick,
+        i = e.onImpression;
+      return (
+        (n !== !0 || r != null) &&
+        t == null &&
+        i == null &&
+        o == null &&
+        m(a) &&
+        !c(e)
+      );
     }
     function c(e) {
       var t = e.ariaLabel,

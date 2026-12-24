@@ -22,7 +22,9 @@ __d(
           return a <= 1
             ? n
             : n -
-                (o("WAWebContactsAndGroupsBirthdays").UPCOMING_BIRTHDAY_DAYS -
+                (o(
+                  "WAWebContactsAndGroupsBirthdays",
+                ).getUpcomingBirthdayDays() -
                   a) *
                   e;
         }

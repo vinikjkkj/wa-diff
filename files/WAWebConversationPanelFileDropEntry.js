@@ -1,10 +1,6 @@
 __d(
   "WAWebConversationPanelFileDropEntry",
-  [
-    "WAWebConversationPanelFileDrop.react",
-    "WAWebFileDropRecipientLatch",
-    "react",
-  ],
+  ["WAWebConversationPanelFileDrop.react", "react"],
   function (t, n, r, o, a, i, l) {
     var e,
       s = e || (e = o("react"));
@@ -14,18 +10,8 @@ __d(
         babelHelpers.extends({}, e),
       );
     }
-    u.displayName = u.name + " [from " + i.id + "]";
-    function c(e, t) {
-      return o("WAWebFileDropRecipientLatch").sendThreadPanelBindsToLegacyPath(
-        o("WAWebFileDropRecipientLatch").decideFileDropForPanelChat(e),
-        t,
-      );
-    }
-    ((l.startFileDropLatchAndDrawerFreeze = o(
-      "WAWebFileDropRecipientLatch",
-    ).startFileDropLatchAndDrawerFreeze),
-      (l.renderConversationPanelFileDropTarget = u),
-      (l.decideConversationFileDrop = c));
+    ((u.displayName = u.name + " [from " + i.id + "]"),
+      (l.renderConversationPanelFileDropTarget = u));
   },
   98,
 );

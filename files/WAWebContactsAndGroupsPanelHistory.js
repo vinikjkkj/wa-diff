@@ -11,15 +11,15 @@ __d(
       var t = [];
       return (
         e.forEach(function (e) {
-          var n = g(e),
+          var n = h(e),
             r = t.at(-1);
-          n != null && (r == null || !m(r.target, n)) && t.push(u(f(n)));
+          n != null && (r == null || !m(r.target, n)) && t.push(u(g(n)));
         }),
         t
       );
     }
     function d(e) {
-      for (var t = e.length; t > 0 && g(e[t - 1].target) == null; ) t -= 1;
+      for (var t = e.length; t > 0 && h(e[t - 1].target) == null; ) t -= 1;
       return e.slice(0, t);
     }
     function m(e, t) {
@@ -29,29 +29,48 @@ __d(
             t.tab !== "chat"
         : e.kind === "contact" || t.kind === "contact"
           ? !1
-          : e.kind === "groupChat" && t.kind === "groupChat"
+          : e.kind === "group" && t.kind === "group"
             ? e.chat.id.equals(t.chat.id) &&
-              e.position == null &&
-              t.position == null
-            : e.kind === t.kind && e.chat.id.equals(t.chat.id);
+              (e.tab === "chat") == (t.tab === "chat")
+            : e.kind === "groupChat" && t.kind === "groupChat"
+              ? e.chat.id.equals(t.chat.id) &&
+                e.position == null &&
+                t.position == null
+              : e.kind === t.kind && e.chat.id.equals(t.chat.id);
     }
     function p(e) {
-      return (
-        e.kind === "groupChat" || (e.kind === "contact" && e.tab === "chat")
-      );
+      var t = e.shownTab,
+        n = e.target;
+      return t != null && n.kind === "group"
+        ? babelHelpers.extends({}, n, { tab: t })
+        : n;
     }
     function _(e) {
-      return g(e) == null;
+      return (
+        e.kind === "groupChat" ||
+        ((e.kind === "contact" || e.kind === "group") && e.tab === "chat")
+      );
     }
-    function f(t) {
-      if (t.kind === "group") return { chat: t.chat, kind: "group" };
+    function f(e) {
+      return h(e) == null;
+    }
+    function g(t) {
+      if (t.kind === "group")
+        return t.tab === "chat"
+          ? {
+              chat: t.chat,
+              chatEntryPoint: "restored",
+              kind: "group",
+              tab: "chat",
+            }
+          : { chat: t.chat, kind: "group" };
       if (t.kind === "groupChat")
         return babelHelpers.extends({}, t, { chatEntryPoint: "restored" });
       var n = t.detailsEntryPoint,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e);
       return babelHelpers.extends({}, r, { chatEntryPoint: "restored" });
     }
-    function g(e) {
+    function h(e) {
       if (e.kind === "contact") {
         var t = o("WAWebContactCollection").ContactCollection.get(e.contact.id);
         return t == null ? null : babelHelpers.extends({}, e, { contact: t });
@@ -61,11 +80,24 @@ __d(
         ? null
         : e.kind === "groupChat"
           ? { chat: n, kind: "groupChat" }
-          : h(n)
-            ? { chat: n, kind: "group" }
+          : b(n) && !n.isLocked
+            ? babelHelpers.extends({}, e, { chat: n })
             : null;
     }
-    function h(e) {
+    function y(e, t, n) {
+      return n == null && C(e)
+        ? { chat: e, chatEntryPoint: t, kind: "group", tab: "chat" }
+        : { chat: e, chatEntryPoint: t, kind: "groupChat", position: n };
+    }
+    function C(e) {
+      return (
+        e.id.isGroup() &&
+        !o("WAWebFrontendChatGetters").getIsCommunity(e) &&
+        b(e) &&
+        !e.isLocked
+      );
+    }
+    function b(e) {
       var t;
       return (
         o("WAWebFrontendChatGetters").getIsCommunity(e) ||
@@ -78,8 +110,10 @@ __d(
       (l.restorePanelEntries = c),
       (l.dropGonePanelEntries = d),
       (l.isSamePanelTarget = m),
-      (l.isChatPanelTarget = p),
-      (l.isPanelTargetGone = _));
+      (l.getShownPanelTarget = p),
+      (l.isChatPanelTarget = _),
+      (l.isPanelTargetGone = f),
+      (l.getGroupChatPanelTarget = y));
   },
   98,
 );

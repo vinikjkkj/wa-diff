@@ -13,6 +13,7 @@ __d(
     "WAWebCoreActionsODSSyncd",
     "WAWebEditMessageSendWamEvent",
     "WAWebEphemeralityResolver",
+    "WAWebMainThreadAnrStats",
     "WAWebMessageSendWamEvent",
     "WAWebMsgGetters",
     "WAWebMsgType",
@@ -48,7 +49,8 @@ __d(
     var e,
       s,
       u,
-      c = {
+      c,
+      d = {
         createPostODSCountersFn: o("WAWebCoreActionsODSMsgGetters")
           .createPostODSCountersFn,
         createPostODSErrorCountersFn: o("WAWebCoreActionsODSMsgGetters")
@@ -58,7 +60,7 @@ __d(
         logMCMigrationRegression: o("WAWebCoreActionsODSSyncd")
           .logMCMigrationRegression,
       },
-      d = (function () {
+      m = (function () {
         function t(e, t) {
           var n, a, i, l;
           ((this.$3 = !1),
@@ -69,30 +71,30 @@ __d(
             (this.$11 = null),
             (this.$12 = null),
             (this.$1 = e.to),
-            h(e.type) &&
+            C(e.type) &&
               (t == null ? void 0 : t.isResend) !== !0 &&
               (t == null ? void 0 : t.retrySource) == null &&
               (this.$9 = o("WAStartSendToSentQplFlow").startSendToSentQplFlow({
-                chatType: f(e.to),
+                chatType: h(e.to),
                 event: r("qpl")._(891433801, "3599"),
-                messageType: g(e.type, e.isGif),
+                messageType: y(e.type, e.isGif),
               })));
           var s = !!e.caption;
           e.type === o("WAWebMsgType").MSG_TYPE.DOCUMENT &&
             (s = o("WAWebMsgGetters").getIsCaptionByUser(e));
-          var u = (n = t == null ? void 0 : t.odsDeps) != null ? n : c,
-            d = t == null ? void 0 : t.frontendDeps;
+          var u = (n = t == null ? void 0 : t.odsDeps) != null ? n : d,
+            c = t == null ? void 0 : t.frontendDeps;
           this.$12 = t == null ? void 0 : t.retrySource;
           var m = t == null ? void 0 : t.messageKeyHash;
-          (m != null ? (this.$11 = m) : this.$13(e, d),
+          (m != null ? (this.$11 = m) : this.$13(e, c),
             (this.$7 = u.createPostODSCountersFn(e)),
             (this.$8 = u.createPostODSErrorCountersFn(e)));
-          var y = r("MetaConfig")._("434"),
-            C = 0;
-          (y === 2
-            ? (u.logMCMigrationTest(), (C = 75e-7))
-            : y === 1 && (u.logMCMigrationControl(), (C = 15e-7)),
-            u.logMCMigrationRegression(y, C));
+          var p = r("MetaConfig")._("434"),
+            g = 0;
+          (p === 2
+            ? (u.logMCMigrationTest(), (g = 75e-7))
+            : p === 1 && (u.logMCMigrationControl(), (g = 15e-7)),
+            u.logMCMigrationRegression(p, g));
           var b = this.$1,
             v = o("WAWebWamMsgUtils").getWamBotTypeWid(b, e.invokedBotWid);
           ((this.$2 = new (o("WAWebMessageSendWamEvent").MessageSendWamEvent)(
@@ -102,7 +104,7 @@ __d(
                 messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(e),
                 pairedMediaType: o(
                   "WAWebPairedMediaTypeWamUtils",
-                ).pairedMediaTypeToWam(_(e)),
+                ).pairedMediaTypeToWam(f(e)),
                 mediaCaptionPresent: s,
                 fastForwardEnabled: !0,
                 messageIsFanout: !0,
@@ -134,14 +136,14 @@ __d(
                 messageSendRetrySource:
                   (i = t == null ? void 0 : t.retrySource) != null ? i : void 0,
               },
-              p(e, t),
+              _(e, t),
             ),
           )),
             this.$14());
           var S = o("WAWebMsgGetters").getIsGroupMsg(e),
             R = o("WAWebMsgGetters").getIsNewsletterMsg(e),
             L = e.to.isStatus(),
-            E = d != null ? d : {},
+            E = c != null ? c : {},
             k = E.ChatCollection,
             I = E.ContactCollection,
             T = I == null ? void 0 : I.getMeContact(),
@@ -154,7 +156,7 @@ __d(
               (T == null ? void 0 : T.usernameKey) != null),
             D)
           ) {
-            var x = d == null ? void 0 : d.getFormattedUserAndType(D).type;
+            var x = c == null ? void 0 : c.getFormattedUserAndType(D).type;
             (x && (this.$2.oppositeVisibleIdentification = x),
               D.isHosted === !0 &&
                 (this.$2.encryptionType = o(
@@ -317,7 +319,7 @@ __d(
               l = i == null ? void 0 : i.getMessageKeyHash;
             if (l != null) {
               var s = a.id.toString();
-              (u || (u = n("Promise")))
+              (c || (c = n("Promise")))
                 .resolve()
                 .then(function () {
                   return l(s);
@@ -402,6 +404,7 @@ __d(
             e == null ||
               this.$10 ||
               ((this.$10 = !0),
+              g(e),
               e.addPoint(
                 o(
                   "WAStartSendToSentQplFlow",
@@ -414,6 +417,7 @@ __d(
             e == null ||
               this.$10 ||
               ((this.$10 = !0),
+              g(e),
               e.endFail(n != null ? n : "", {
                 string: babelHelpers.extends(
                   { messageSendResult: String(t) },
@@ -440,12 +444,12 @@ __d(
                   this.$2.messageSendT,
                 ),
               this.$2.commit(),
-              m(this.$2, this.$5, this.$6));
+              p(this.$2, this.$5, this.$6));
           }),
           t
         );
       })();
-    function m(e, t, n) {
+    function p(e, t, n) {
       (n === void 0 && (n = o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE),
         e.messageIsRevoke &&
           e.messageType !== o("WAWebWamEnumMessageType").MESSAGE_TYPE.STATUS &&
@@ -469,7 +473,7 @@ __d(
             mediaType: n,
           }).commit());
     }
-    function p(e, t) {
+    function _(e, t) {
       return (t == null ? void 0 : t.isResend) !== !0 ||
         o("WAWebMsgGetters").getSubtype(e) !==
           o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ScheduledMessageUnschedule
@@ -481,7 +485,7 @@ __d(
             editType: o("WAWebWamEnumEditType").EDIT_TYPE.SENDER_REVOKE,
           };
     }
-    function _(e) {
+    function f(e) {
       return e.type === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? o("WAWebPairedMediaTypeUtils").getPairedMediaTypeForMsgType({
             msgType: e.type,
@@ -489,7 +493,23 @@ __d(
           })
         : void 0;
     }
-    function f(e) {
+    function g(e) {
+      try {
+        e.addAnnotations(
+          o("WAWebMainThreadAnrStats").getMainThreadAnrAnnotations(),
+        );
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[MessageSendReporter] main-thread ANR annotations failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e));
+      }
+    }
+    function h(e) {
       return r("WAWebWid").isStatus(e)
         ? o("WAStartSendToSentQplFlow").SendToSentChatType.Status
         : r("WAWebWid").isNewsletter(e)
@@ -500,7 +520,7 @@ __d(
               ? o("WAStartSendToSentQplFlow").SendToSentChatType.Broadcast
               : o("WAStartSendToSentQplFlow").SendToSentChatType.Individual;
     }
-    function g(e, t) {
+    function y(e, t) {
       return e === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? o("WAStartSendToSentQplFlow").SendToSentMessageType.Image
         : e === o("WAWebMsgType").MSG_TYPE.VIDEO
@@ -520,7 +540,7 @@ __d(
                     : o("WAStartSendToSentQplFlow").SendToSentMessageType
                         .Unknown;
     }
-    function h(e) {
+    function C(e) {
       return (
         e === o("WAWebMsgType").MSG_TYPE.IMAGE ||
         e === o("WAWebMsgType").MSG_TYPE.VIDEO ||
@@ -530,7 +550,7 @@ __d(
         e === o("WAWebMsgType").MSG_TYPE.STICKER
       );
     }
-    ((l.MessageSendReporter = d), (l.postRelatedMessageSendEvents = m));
+    ((l.MessageSendReporter = m), (l.postRelatedMessageSendEvents = p));
   },
   98,
 );

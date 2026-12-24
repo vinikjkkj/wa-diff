@@ -15,9 +15,19 @@ __d(
       var t = o("WAWebChatCollection").ChatCollection.get(e);
       return t != null && !t.isLocked;
     }
+    function d(e) {
+      var t;
+      return (
+        !s() &&
+        ((t = o("WAWebChatCollection").ChatCollection.get(e)) == null
+          ? void 0
+          : t.isLocked) === !0
+      );
+    }
     ((l.lockedChatsAreAccessible = s),
       (l.updateLockedChatsAccess = u),
-      (l.canShowChatName = c));
+      (l.canShowChatName = c),
+      (l.isChatHiddenByLock = d));
   },
   98,
 );

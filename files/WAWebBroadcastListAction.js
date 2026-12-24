@@ -99,113 +99,60 @@ __d(
         );
       }
     }
-    async function b(e, t, n, a, i) {
-      if (
-        o("WAWebABProps").getABPropConfigValue(
-          "smbw_bb_audience_picker_inbox_lists_enabled",
-        )
-      ) {
-        var l;
+    async function b(e, t, n, r, a) {
+      var i = o("WAWebABProps").getABPropConfigValue(
+        "smbw_bb_audience_picker_inbox_lists_enabled",
+      );
+      if (i && t.length === 0) {
         try {
-          if (
-            ((l = await o(
+          await v(function () {
+            return o(
               "WAWebAudienceResolutionBridge",
-            ).readLinkedCoreInboxListId(e)),
-            l != null)
-          ) {
-            await v(e, l, t, n);
-            return;
-          }
+            ).isCoreInboxListAudienceReadOnly(e);
+          });
         } catch (e) {
-          var s = l == null ? "read_link" : "rename",
-            c = o(
-              "WAWebBizBroadcastAudienceFailureKind",
-            ).getAudienceFailureKindForLogging(e);
-          throw (
-            o("WALogger").WARN(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
-                  "[broadcast:list-action] Inbox List audience update failed at ",
-                  ": ",
-                  "",
-                ])),
-              s,
-              c,
-            ),
-            S(),
-            r("err")("Could not update Inbox List audience")
-          );
+          throw (S(), e);
         }
+        return;
       }
       return R({
-        audienceExpression: a,
+        audienceExpression: r,
         contacts: t,
         id: e,
-        isWebCreatedList: i,
+        isWebCreatedList: a,
         listName: n,
+        validateEdit: i
+          ? function () {
+              return v(function () {
+                return o(
+                  "WAWebAudienceResolutionBridge",
+                ).isCoreInboxListAudienceReadOnlyInTransaction(e);
+              });
+            }
+          : void 0,
       });
     }
-    async function v(e, t, n, a) {
-      var i = (await C(n)).map(function (e) {
-          return e.lid;
-        }),
-        l = await o("WAWebAudienceResolutionBridge").readCoreInboxListOwner(t);
-      if (
-        l == null ||
-        l.broadcastJid !== e ||
-        !P(i.filter(Boolean), l.savedRecipientLids) ||
-        i.length !== l.savedRecipientLids.length
-      )
-        throw r("err")("Could not update Inbox List audience");
-      var s = l.savedRecipientLids.map(function (e) {
-          return e.toString();
-        }),
-        u = o("WAWebAudienceExpressionTypes").createLabelPredicateExpression([
-          t,
-        ]),
-        c = !1;
-      if (
-        (await o("WAWebBroadcastListStorageUtils").updateBroadcastListStorage(
-          {
-            audienceExpression: u,
-            id: e,
-            inboxListWrite: {
-              additionalStores: o("WAWebBizBroadcastInboxListRecipients")
-                .CORE_INBOX_LIST_SOURCE_STORES,
-              recipientJids: s,
-              shouldWrite: async function () {
-                var n = await o(
-                  "WAWebAudienceResolutionBridge",
-                ).readCoreInboxListOwnerInTransaction(t);
-                return (
-                  (c =
-                    n != null &&
-                    n.broadcastJid === e &&
-                    n.name === l.name &&
-                    P(s, n.savedRecipientLids)),
-                  c
-                );
-              },
-            },
-            isBizBroadcastPro: !1,
-            listName: a,
-            shouldInsertInitialSystemMessages: !1,
-          },
-          [
-            r("WAWebBroadcastListSync").getBroadcastListMutation({
-              expression: u,
-              id: e,
-              listName: a,
-              participants: s.map(function (e) {
-                return { lidJid: e };
-              }),
-              timestamp: o("WATimeUtils").unixTimeMs(),
-            }),
-          ],
-        ),
-        !c)
-      )
-        throw r("err")("Could not update Inbox List audience");
+    async function v(e) {
+      var t;
+      try {
+        t = await e();
+      } catch (e) {
+        var n = o(
+          "WAWebBizBroadcastAudienceFailureKind",
+        ).getAudienceFailureKindForLogging(e);
+        throw (
+          o("WALogger").WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[broadcast:list-action] Inbox List audience editability check failed: ",
+                "",
+              ])),
+            n,
+          ),
+          r("err")("Could not update Inbox List audience")
+        );
+      }
+      if (t) throw r("err")("Inbox List audiences cannot be edited");
     }
     function S() {
       o("WDSToastImperativeHost").showWDSToast({
@@ -221,14 +168,15 @@ __d(
         l = e.id,
         s = e.isWebCreatedList,
         u = e.listName,
-        m = i == null ? void 0 : i.trim(),
-        p = m != null && m.length > 0 ? m : void 0,
-        _ = p != null ? { customAudienceFbid: p } : {},
-        f = o("WAWebBizBroadcastProListUtils").isBizBroadcastProList(p);
-      if (!(n.length === 0 && !f)) {
-        var h = await C(n),
-          y = o("WATimeUtils").unixTimeMs(),
-          b = h.flatMap(function (e) {
+        m = e.validateEdit,
+        p = i == null ? void 0 : i.trim(),
+        _ = p != null && p.length > 0 ? p : void 0,
+        f = _ != null ? { customAudienceFbid: _ } : {},
+        h = o("WAWebBizBroadcastProListUtils").isBizBroadcastProList(_);
+      if (!(n.length === 0 && !h)) {
+        var y = await C(n),
+          b = o("WATimeUtils").unixTimeMs(),
+          v = y.flatMap(function (e) {
             var t = o("WAWebContactImportFileProcessor").normalizePhoneNumber(
                 e.phone,
               ),
@@ -240,7 +188,7 @@ __d(
             };
             return [r];
           });
-        b.length === 0 &&
+        v.length === 0 &&
           n.length > 0 &&
           o("WALogger")
             .ERROR(
@@ -253,53 +201,54 @@ __d(
             )
             .sendLogs("business-broadcast-no-participants");
         try {
-          var v =
+          var R =
               t != null
                 ? t
                 : o("WAWebAudienceExpressionTypes").createExplicitExpression(
-                    b.flatMap(function (e) {
+                    v.flatMap(function (e) {
                       return e.lidJid != null ? [e.lidJid] : [];
                     }),
                   ),
-            R = r("WAWebBroadcastListSync").getBroadcastListMutation(
-              babelHelpers.extends({}, _, {
-                expression: v,
+            L = r("WAWebBroadcastListSync").getBroadcastListMutation(
+              babelHelpers.extends({}, f, {
+                expression: R,
                 id: l,
                 listName: u,
-                participants: b,
-                timestamp: y,
+                participants: v,
+                timestamp: b,
               }),
             ),
-            L = await o(
+            E = await o(
               "WAWebBroadcastListStorageUtils",
             ).updateBroadcastListStorage(
-              babelHelpers.extends({ audienceExpression: v }, _, {
+              babelHelpers.extends({ audienceExpression: R }, f, {
                 id: l,
-                isBizBroadcastPro: f,
+                isBizBroadcastPro: h,
                 isWebCreatedList: s,
                 listName: u,
                 shouldInsertInitialSystemMessages: !0,
-                timestamp: o("WATimeUtils").castMilliSecondsToUnixTime(y),
+                timestamp: o("WATimeUtils").castMilliSecondsToUnixTime(b),
+                validateEdit: m,
               }),
-              [R],
+              [L],
             );
           if (
-            L &&
+            E &&
             a != null &&
-            !f &&
-            v.type ===
+            !h &&
+            R.type ===
               o("WAWebAudienceExpressionTypes").EXPRESSION_TYPE_EXPLICIT
           ) {
-            var E;
+            var k;
             o(
               "WAWebLogBizBroadcastAudienceDuplicateCheck",
             ).logCoreAudienceDuplicateCheck(
               "creation",
-              (E =
+              (k =
                 a.countSavedAudience == null
                   ? void 0
-                  : a.countSavedAudience(l, v.userJids)) != null
-                ? E
+                  : a.countSavedAudience(l, R.userJids)) != null
+                ? k
                 : o(
                     "WAWebBizBroadcastAudienceDuplicateCheck",
                   ).countMatchingCoreAudiences(new Set([l])),
@@ -318,7 +267,7 @@ __d(
               g,
               e,
             ),
-            f || S(),
+            h || S(),
             e
           );
         }

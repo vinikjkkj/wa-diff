@@ -5,7 +5,7 @@ __d(
     var e = new Map();
     function u(e, t) {
       var n = Math.max(0, t - e);
-      if (n < o("WATimeUtils").MINUTE_SECONDS) return g();
+      if (n < o("WATimeUtils").MINUTE_SECONDS) return h();
       if (n < o("WATimeUtils").HOUR_SECONDS) {
         var r = Math.floor(n / o("WATimeUtils").MINUTE_SECONDS);
         return s._(/*BTDS*/ "", [s._plural(r, "number")]);
@@ -20,7 +20,7 @@ __d(
     function c(e, t) {
       var n,
         r = Math.max(0, t - e);
-      if (r < o("WATimeUtils").MINUTE_SECONDS) return g();
+      if (r < o("WATimeUtils").MINUTE_SECONDS) return h();
       var a = m(r),
         i = a[0],
         l = a[1];
@@ -47,20 +47,23 @@ __d(
     function _(t) {
       var n = r("WAWebL10N").getNormalizedLocale().replace("_", "-"),
         o = n + " " + t;
-      return (e.has(o) || e.set(o, f(n, t)), e.get(o));
+      return (e.has(o) || e.set(o, g(n, t)), e.get(o));
     }
-    function f(e, t) {
+    var f = new Set(["fa", "ja"]);
+    function g(e, t) {
       try {
-        return new Intl.NumberFormat(e, {
-          style: "unit",
-          unit: t,
-          unitDisplay: "narrow",
-        });
+        return Intl.NumberFormat.supportedLocalesOf([e]).length === 0
+          ? null
+          : new Intl.NumberFormat(e, {
+              style: "unit",
+              unit: t,
+              unitDisplay: f.has(e.split("-")[0]) ? "short" : "narrow",
+            });
       } catch (e) {
         return null;
       }
     }
-    function g() {
+    function h() {
       return s._(/*BTDS*/ "");
     }
     ((l.getTodoTimeAgo = u),

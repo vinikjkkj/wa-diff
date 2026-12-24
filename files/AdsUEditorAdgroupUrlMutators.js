@@ -16,6 +16,7 @@ __d(
     "adsDestinationAssetMutationCallToActionLinkSyncMutator",
     "immutable",
     "isAccountEligibleForThreeCOL2AdEx",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -79,7 +80,7 @@ __d(
           v = C((_ = a.website_url) != null ? _ : "");
         (y !== v &&
           !o("AdsChildAttachmentsUtils").isCarouselAd(e) &&
-          (c = b(c, v)),
+          (c = b(c, v, s, d)),
           (c = L(c, d, t, n, s, i)));
       }
       return (
@@ -387,29 +388,33 @@ __d(
       var t = e.indexOf("?");
       return t == -1 ? "" : e.substr(t);
     }
-    function b(e, t) {
-      var n,
-        o =
-          (n = e.creative) == null || (n = n.asset_feed_spec) == null
+    function b(e, t, n, o) {
+      var a,
+        i =
+          (a = e.creative) == null || (a = a.asset_feed_spec) == null
             ? void 0
-            : n.link_urls;
-      if (!o) return e;
-      var a = o.reduce(function (e, n) {
-        var o = n.get("website_url");
-        if (typeof o != "string")
-          return (
-            r("FBLogger")("am_feature_pac").mustfix(
-              "website_url should be a string",
-            ),
-            e
-          );
-        var a = y(o),
-          i = n.set("website_url", a + t);
-        return e.push(i);
-      }, r("immutable").List());
+            : a.link_urls;
+      if (!i) return e;
+      var l = r("justknobx")._("3175"),
+        s = i.reduce(function (e, a, i) {
+          var s = a.get("website_url");
+          if (typeof s != "string")
+            return (
+              r("FBLogger")("am_feature_pac").mustfix(
+                "website_url should be a string",
+              ),
+              e
+            );
+          var u = y(s),
+            c = u !== "",
+            d = i === n,
+            m = l && !c && !d ? o : u + t,
+            p = a.set("website_url", m);
+          return e.push(p);
+        }, r("immutable").List());
       return r(
         "AdsAdgroupRecordAccessors",
-      ).creative.asset_feed_spec.link_urls.set(a, e);
+      ).creative.asset_feed_spec.link_urls.set(s, e);
     }
     function v(e, t, n) {
       var r = h(e);

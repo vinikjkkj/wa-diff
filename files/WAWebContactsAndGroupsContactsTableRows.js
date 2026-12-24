@@ -5,6 +5,7 @@ __d(
     "WAWebContactsAndGroupsAllListSelection.react",
     "WAWebContactsAndGroupsGridRows",
     "WAWebContactsAndGroupsNameLetter",
+    "WAWebContactsAndGroupsNotSavedApart",
     "WAWebUserUtils",
   ],
   function (t, n, r, o, a, i, l) {
@@ -19,6 +20,11 @@ __d(
           var t = e.letter;
           return t;
         }
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "heading"
+        )
+          return null;
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.kind === "contact" &&
@@ -145,24 +151,41 @@ __d(
         );
       })(e);
     }
-    function m(e, t) {
-      if (!t) return e;
-      var n = [],
-        r = null;
+    function m(e, t, n) {
+      if (!t && n == null) return e;
+      var r = [],
+        o = null,
+        a = !1;
       return (
         e.forEach(function (e) {
-          var t = s(e);
-          (t != null &&
-            t !== r &&
-            (n.push({
+          n != null &&
+            !a &&
+            p(e) &&
+            (r.push({
+              itemKey: "heading-not-saved",
+              kind: "heading",
+              label: n,
+            }),
+            (a = !0),
+            (o = null));
+          var i = t ? s(e) : null;
+          (i != null &&
+            i !== o &&
+            (r.push({
               itemKey: "letter-" + e.itemKey,
               kind: "letter",
-              letter: t,
+              letter: i,
             }),
-            (r = t)),
-            n.push(e));
+            (o = i)),
+            r.push(e));
         }),
-        n
+        r
+      );
+    }
+    function p(e) {
+      return (
+        e.kind === "contact" &&
+        o("WAWebContactsAndGroupsNotSavedApart").isNotSavedContact(e.contact)
       );
     }
     ((l.FIRST_BODY_ROW_INDEX = e),
