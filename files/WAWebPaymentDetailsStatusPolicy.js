@@ -49,30 +49,34 @@ __d(
         e === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.FAILED
       );
     }
-    function p(e, t) {
+    function p(e, t, n) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.REQUESTER &&
-        (t ===
+        (n ===
           o("WAWebPaymentDetailsModels").PaymentDetailsStatus.NOT_CONFIRMED ||
-          t ===
-            o("WAWebPaymentDetailsModels").PaymentDetailsStatus.NOT_PAID_YET)
+          n ===
+            o("WAWebPaymentDetailsModels").PaymentDetailsStatus.NOT_PAID_YET ||
+          (c(t) && _(n)))
       );
     }
-    function _(e, t) {
+    function _(e) {
+      return (
+        e === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PENDING ||
+        e === o("WAWebPaymentDetailsModels").PaymentDetailsStatus.FAILED
+      );
+    }
+    function f(e, t) {
       return (
         e === o("WAWebPaymentDetailsModels").PaymentDetailsPov.PAYER &&
         t == null
       );
     }
-    function f(e, t, n) {
-      return _(e, n) && !c(t);
-    }
     function g(e, t, n, r) {
       return (
-        _(e, r) &&
+        f(e, r) &&
         (!c(t) ||
-          n ===
-            o("WAWebPaymentDetailsModels").PaymentDetailsStatus.MARKED_AS_PAID)
+          n !==
+            o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PAYMENT_SENT)
       );
     }
     function h(e, t) {
@@ -135,7 +139,8 @@ __d(
         a = n.transactionE2eId;
       return (
         c(e) &&
-        (d(t) ||
+        (t ===
+          o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PAYMENT_SENT ||
           (e === o("WAWebPaymentDetailsModels").PaymentDetailsFlow.APP_SWITCH &&
             (t ===
               o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PENDING ||
@@ -151,9 +156,8 @@ __d(
       (l.isTerminalPaymentStatus = d),
       (l.isSetByTheBank = m),
       (l.canMarkAsPaid = p),
-      (l.canAttachReceipt = _),
-      (l.canAttachReceiptFromDetails = f),
-      (l.canAttachReceiptFromBubble = g),
+      (l.canAttachReceipt = f),
+      (l.canAttachReceiptInStatus = g),
       (l.canDeleteReceipt = h),
       (l.showsCopyCta = y),
       (l.showsGroupCopyAction = C),

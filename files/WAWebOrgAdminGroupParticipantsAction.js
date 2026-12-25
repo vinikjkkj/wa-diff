@@ -90,12 +90,12 @@ __d(
         return !1;
       }
     }
-    async function b(t, n) {
-      var r = await L(t),
-        a = r.groupWid,
-        i = r.isLidAddressingMode,
-        l = r.requestNeededAdds,
-        s = v(n, function (e) {
+    async function b(t, n, r) {
+      var a = await L(t),
+        i = a.groupWid,
+        l = a.isLidAddressingMode,
+        s = a.requestNeededAdds,
+        u = v(n, function (e) {
           return (function (e) {
             if (
               ((typeof e == "object" && e !== null) ||
@@ -104,7 +104,7 @@ __d(
               "directoryMember" in e
             ) {
               var t = e.directoryMember;
-              return T(t, i);
+              return T(t, l);
             }
             if (
               ((typeof e == "object" && e !== null) ||
@@ -114,15 +114,15 @@ __d(
               "memberLID" in e.rosterEntry
             ) {
               var n = e.rosterEntry.memberLID;
-              if (n != null) return T({ lid: n, username: null }, i);
+              if (n != null) return T({ lid: n, username: null }, l);
             }
             return null;
           })(e);
         }),
-        u = s.duplicateMemberCount,
-        c = s.participants,
-        d = s.skippedMemberCount;
-      d > 0 &&
+        c = u.duplicateMemberCount,
+        d = u.participants,
+        m = u.skippedMemberCount;
+      (m > 0 &&
         o("WALogger")
           .ERROR(
             e ||
@@ -131,12 +131,13 @@ __d(
                 " of ",
                 " entries without a usable group identity",
               ])),
-            d,
+            m,
             n.length,
           )
-          .sendLogs("org-admin-group-candidates-skipped");
-      var m =
-        c.length === 0
+          .sendLogs("org-admin-group-candidates-skipped"),
+        d.length > 0 && (await (r == null ? void 0 : r())));
+      var p =
+        d.length === 0
           ? { status: g, participants: [] }
           : await (
               o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -144,20 +145,20 @@ __d(
                     o("WAWebGroupParticipantsService").GroupParticipantsService,
                   ).addGroupParticipants
                 : o("WAWebGroupModifyParticipantsJob").addGroupParticipants
-            )(a, c);
+            )(i, d);
       return (
         o(
           "WAWebGroupRootKeyEntryPoints",
         ).distributeCurrentRootKeyToChangedParticipants(
-          a,
-          c.map(D),
-          m.participants,
+          i,
+          d.map(D),
+          p.participants,
           "group_join",
         ),
-        babelHelpers.extends({}, m, {
-          duplicateMemberCount: u,
-          runParticipantFollowUp: E(m, l),
-          skippedMemberCount: d,
+        babelHelpers.extends({}, p, {
+          duplicateMemberCount: c,
+          runParticipantFollowUp: E(p, s),
+          skippedMemberCount: m,
         })
       );
     }
@@ -257,12 +258,12 @@ __d(
         );
       }
     }
-    async function R(e, t, n) {
-      var r = await L(e),
-        a = r.groupWid,
-        i = r.isLidAddressingMode,
-        l = t.lid;
-      if (l == null)
+    async function R(e, t, n, r) {
+      var a = await L(e),
+        i = a.groupWid,
+        l = a.isLidAddressingMode,
+        s = t.lid;
+      if (s == null)
         throw (
           o("WALogger")
             .ERROR(
@@ -274,7 +275,7 @@ __d(
             .sendLogs("org-admin-set-participant-admin-missing-lid"),
           new (o("WAWebMiscErrors").ActionError)()
         );
-      var s = o("WAWebBackendRuntime").isWebDiBackendEnabled()
+      var u = o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
               o("WAWebGroupParticipantsService").GroupParticipantsService,
             )
@@ -284,17 +285,18 @@ __d(
               demoteGroupParticipants: o("WAWebGroupModifyParticipantsJob")
                 .demoteGroupParticipants,
             },
-        u = n ? s.promoteGroupParticipants : s.demoteGroupParticipants,
-        c = await u(
-          a,
-          [o("WAWebWidFactory").createUserLidOrThrow(l, "lid")],
+        c = n ? u.promoteGroupParticipants : u.demoteGroupParticipants;
+      await (r == null ? void 0 : r());
+      var p = await c(
           i,
+          [o("WAWebWidFactory").createUserLidOrThrow(s, "lid")],
+          l,
         ),
-        p = c.participants.find(function (e) {
+        _ = p.participants.find(function (e) {
           return e.code !== "200";
         });
-      if (c.status !== g || p != null) {
-        var _;
+      if (p.status !== g || _ != null) {
+        var f;
         throw (
           o("WALogger")
             .ERROR(
@@ -304,8 +306,8 @@ __d(
                   " and code ",
                   "",
                 ])),
-              c.status,
-              (_ = p == null ? void 0 : p.code) != null ? _ : "missing",
+              p.status,
+              (f = _ == null ? void 0 : _.code) != null ? f : "missing",
             )
             .sendLogs("org-admin-set-participant-admin-failed"),
           new (o("WAWebMiscErrors").ActionError)()
@@ -315,9 +317,9 @@ __d(
         o(
           "WAWebGroupRootKeyEntryPoints",
         ).distributeCurrentRootKeyToChangedParticipants(
-          a,
-          [o("WAWebWidFactory").createUserLidOrThrow(l, "lid")],
-          c.participants,
+          i,
+          [o("WAWebWidFactory").createUserLidOrThrow(s, "lid")],
+          p.participants,
           null,
         );
     }

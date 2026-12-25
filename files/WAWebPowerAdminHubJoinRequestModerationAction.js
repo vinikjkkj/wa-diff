@@ -3,13 +3,12 @@ __d(
   [
     "WAConcurrentIterate",
     "WALogger",
-    "WAWebABProps",
     "WAWebFrontendContactGetters",
     "WAWebGroupAdminApproveAllAction",
     "WAWebGroupAdminChats",
     "WAWebGroupAdminRequestPacer",
     "WAWebMembershipApprovalRequestAction",
-    "WAWebWorkFeature",
+    "WAWebPowerAdminHubEnabled",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -79,16 +78,15 @@ __d(
     }
     function y(e) {
       var t;
-      return o("WAWebWorkFeature").isWork() ||
-        !o("WAWebABProps").getABPropConfigValue("web_admin_hub")
-        ? "gate_lost"
-        : o("WAWebGroupAdminChats").isAdminGroupChat(e)
+      return o("WAWebPowerAdminHubEnabled").isPersonalOrOrgAdminHubEnabled()
+        ? o("WAWebGroupAdminChats").isAdminGroupChat(e)
           ? ((t = e.groupMetadata) == null
               ? void 0
               : t.isSuspendedOrTerminated()) === !0
             ? "group_unavailable"
             : null
-          : "not_admin";
+          : "not_admin"
+        : "gate_lost";
     }
     function C(e, t, n) {
       var r,

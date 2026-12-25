@@ -15,19 +15,22 @@ __d(
       d =
         /(?:[\0-\x1F\x7F-\x9F\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F])/;
     function m(e, t) {
-      var n = new Set();
-      return e.map(function (e) {
-        var r,
-          a = o(
-            "WAWebOrgAdminRosterCSVParser",
-          ).isOrgAdminRosterCSVWholeNameHeader(e)
-            ? null
-            : (r = o(
-                  "WAWebOrgAdminRosterCSVParser",
-                ).getOrgAdminRosterCSVHeaderField(e)) != null
-              ? r
-              : w(e, t);
-        return a == null || n.has(a) ? "skip" : (n.add(a), a);
+      var n = new Set(),
+        r = e.map(function (e) {
+          return w(e, t);
+        }),
+        a = r.includes("member_tag");
+      return e.map(function (e, t) {
+        var i,
+          l =
+            (i = r[t]) != null
+              ? i
+              : a
+                ? null
+                : o(
+                    "WAWebOrgAdminRosterCSVParser",
+                  ).getOrgAdminRosterCSVHeaderField(e);
+        return l == null || n.has(l) ? "skip" : (n.add(l), l);
       });
     }
     function p(e, t, n) {
@@ -392,16 +395,26 @@ __d(
       };
     }
     function w(e, t) {
+      if (
+        o("WAWebOrgAdminRosterCSVParser").isOrgAdminRosterCSVWholeNameHeader(e)
+      )
+        return null;
+      var n = o("WAWebOrgAdminRosterCSVParser").getOrgAdminRosterCSVHeaderField(
+        e,
+      );
+      return n == null || n === "member_tag" ? A(e, t) : n;
+    }
+    function A(e, t) {
       var n = o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e);
       return n === ""
         ? null
-        : A(t == null ? void 0 : t.memberTagName, n)
+        : F(t == null ? void 0 : t.memberTagName, n)
           ? "member_tag"
-          : A(t == null ? void 0 : t.secondaryMemberTagName, n)
+          : F(t == null ? void 0 : t.secondaryMemberTagName, n)
             ? "secondary_member_tag"
             : null;
     }
-    function A(e, t) {
+    function F(e, t) {
       return (
         e != null &&
         o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e) === t

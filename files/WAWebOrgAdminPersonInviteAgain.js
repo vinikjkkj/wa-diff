@@ -76,31 +76,31 @@ __d(
           ),
           E(l)
         );
-      var c = o("WAWebOrgAdminPersonEdit").findOrgAdminRosterEntryByEmail(
-        u,
-        r.emailAddress,
-      );
-      if (c != null)
+      var c = o(
+          "WAWebOrgAdminManagedRosterUtils",
+        ).getSavedOrgAdminRosterEntries(u, [r.entry]),
+        d = c[0];
+      if (d != null)
         return _(
           e,
-          c.memberTag,
+          d.memberTag,
           o("WAWebOrgAdminManagedRosterUtils").getOrgAdminRosterInviteStatus(
-            c,
+            d,
           ) === "invited"
             ? 1
             : 0,
         );
       if (a > 1 && f(s)) {
-        var d = await y(i);
+        var p = await y(i);
         return await m(
           e,
           u,
-          d != null ? d : n,
+          p != null ? p : n,
           o("WAWebOrgAdminPersonAddBack").getOrgAdminPersonAddBackAgain(
             e.entry,
             r,
             n,
-            d,
+            p,
             g(s),
           ),
           a - 1,

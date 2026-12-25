@@ -132,7 +132,8 @@ __d(
     }
     ((l.shouldHandOffAddResults = d),
       (l.hasNeededGroupInvites = m),
-      (l.sendNeededGroupInvitesInTurn = p));
+      (l.sendNeededGroupInvitesInTurn = p),
+      (l.attachModalCloseAdvance = g));
   },
   226,
 );

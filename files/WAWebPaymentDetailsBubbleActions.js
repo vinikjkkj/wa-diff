@@ -29,31 +29,29 @@ __d(
           .load();
       }, "WAWebPaymentDetailsDialogs");
     function m(e, t) {
-      var n,
-        a = e.interactivePayload,
-        i = e.msgKey,
-        l = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(i.fromMe),
-        s = o("WAWebBrazilPaymentState").getBrazilPaymentState(a),
+      var n = e.interactivePayload,
+        a = e.msgKey,
+        i = o("WAWebPaymentDetailsModels").getPaymentDetailsPov(a.fromMe),
+        l = o("WAWebBrazilPaymentState").getBrazilPaymentState(n),
+        s = o("WAWebBrazilGroupPaymentRequest").getGroupPaymentDetailsFlow(
+          a,
+          n,
+        ),
         u =
-          (n = o("WAWebBrazilGroupPaymentRequest").getGroupPaymentDetailsFlow(
-            i,
-            a,
-          )) != null
-            ? n
-            : o("WAWebBrazilPaymentState").getPaymentDetailsFlow(a),
+          s != null ? s : o("WAWebBrazilPaymentState").getPaymentDetailsFlow(n),
         c = o("WAWebPaymentDetailsStatusPolicy").getShownPaymentStatus(
-          l,
+          i,
           u,
-          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(s, u),
+          o("WAWebBrazilPaymentState").getPaymentDetailsStatus(l, u),
         ),
         d = [];
       return (
-        o("WAWebPaymentDetailsStatusPolicy").canMarkAsPaid(l, c) &&
+        o("WAWebPaymentDetailsStatusPolicy").canMarkAsPaid(i, u, c) &&
           d.push({
             label: o("WAWebPaymentDetailsStrings").getMarkAsPaidLabel(),
             onClick: function () {
               p(
-                i,
+                a,
                 function (e, t, n) {
                   var r = e.confirmMarkAsPaidFromBubble;
                   return r(t, n);
@@ -64,21 +62,22 @@ __d(
             testid: "payment-details-bubble-mark-as-paid",
           }),
         t != null &&
-          o("WAWebPaymentDetailsStatusPolicy").showsCopyCta(l, c) &&
+          o("WAWebPaymentDetailsStatusPolicy").showsCopyCta(i, c) &&
           d.push(t),
-        o("WAWebPaymentDetailsStatusPolicy").canAttachReceiptFromBubble(
-          l,
-          u,
-          c,
-          s.receiptMsgId,
-        ) &&
-          o("WAWebBrazilPaymentState").hasBubbleAddReceipt(a) &&
+        s == null &&
+          o("WAWebPaymentDetailsStatusPolicy").canAttachReceiptInStatus(
+            i,
+            u,
+            c,
+            l.receiptMsgId,
+          ) &&
+          o("WAWebBrazilPaymentState").hasBubbleAddReceipt(n) &&
           d.push({
             label: o("WAWebPaymentDetailsStrings").getAddReceiptLabel(),
             Icon: r("WDSIconIcAdd.react"),
             onClick: function () {
               p(
-                i,
+                a,
                 function (e, t, n) {
                   var r = e.openAddReceiptDialogFromBubble;
                   return r(t, n);

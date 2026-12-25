@@ -10,7 +10,7 @@ __d(
       m = new Map(),
       p = 0,
       _ = new Map(),
-      f = L();
+      f = E();
     function g() {
       return f;
     }
@@ -25,7 +25,7 @@ __d(
     function y(e) {
       var t = m.get(e);
       if (t != null) return t;
-      var n = C(e);
+      var n = b(e);
       return (
         m.set(e, n),
         n.finally(function () {
@@ -34,9 +34,12 @@ __d(
         n
       );
     }
-    async function C(t) {
-      var n = v(t);
-      S(t, {
+    async function C(e) {
+      (await m.get(e), await y(e));
+    }
+    async function b(t) {
+      var n = S(t);
+      R(t, {
         events: n.events,
         status:
           n.status === "ready" || n.events.length > 0
@@ -58,12 +61,12 @@ __d(
           )
           .catching(r("getErrorSafe")(n))
           .sendLogs("org-admin-managed-events-load-failed"),
-          S(t, { events: v(t).events, status: "error" }));
+          R(t, { events: S(t).events, status: "error" }));
         return;
       }
-      (S(t, { events: a, status: "ready" }), b(t, a));
+      (R(t, { events: a, status: "ready" }), v(t, a));
     }
-    async function b(e, t) {
+    async function v(e, t) {
       var n = ++p;
       _.set(e, n);
       var r = 0,
@@ -114,32 +117,33 @@ __d(
           ),
         ),
           (f = babelHelpers.extends({}, f, { rsvpCountsByOrgID: l })),
-          R());
+          L());
       }
     }
-    function v(e) {
+    function S(e) {
       var t;
       return (t = f.listStateByOrgID.get(e)) != null
         ? t
         : { events: u, status: "idle" };
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = new Map(f.listStateByOrgID);
       (n.set(e, t),
         (f = babelHelpers.extends({}, f, { listStateByOrgID: n })),
-        R());
+        L());
     }
-    function R() {
+    function L() {
       d.forEach(function (e) {
         return e();
       });
     }
-    function L() {
+    function E() {
       return { listStateByOrgID: new Map(), rsvpCountsByOrgID: new Map() };
     }
     ((l.getOrgManagedEventsRepositorySnapshot = g),
       (l.subscribeToOrgManagedEventsRepository = h),
-      (l.refreshOrgManagedEvents = y));
+      (l.refreshOrgManagedEvents = y),
+      (l.refreshOrgManagedEventsAfterPendingRead = C));
   },
   98,
 );

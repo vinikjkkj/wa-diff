@@ -1,16 +1,18 @@
 __d(
   "WAWebPowerAdminHubSidebarDrawerLoadable",
   [
+    "fbt",
     "JSResourceForInteraction",
+    "WAWebDrawerHeader.react",
     "WAWebLazyLoadedRetriable",
     "WAWebLoadable",
     "WAWebLoadingDrawer.react",
     "react",
   ],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     var e,
-      s = e || (e = o("react")),
-      u = r("WAWebLazyLoadedRetriable")(async function () {
+      u = e || (e = o("react")),
+      c = r("WAWebLazyLoadedRetriable")(async function () {
         var e = await r("JSResourceForInteraction")(
           "WAWebPowerAdminHubSidebarDrawer.react",
         )
@@ -18,14 +20,19 @@ __d(
           .load();
         return e;
       }, "PowerAdminHubSidebarDrawer"),
-      c = r("WAWebLoadable")({
-        loader: u,
+      d = r("WAWebLoadable")({
+        loader: c,
         loading: function (t) {
-          return s.jsx(r("WAWebLoadingDrawer.react"), { error: !!t.error });
+          return u.jsx(r("WAWebLoadingDrawer.react"), {
+            cancellable: !1,
+            error: !!t.error,
+            headerType: o("WAWebDrawerHeader.react").DRAWER_HEADER_TYPE.TAB,
+            title: s._(/*BTDS*/ ""),
+          });
         },
       }),
-      d = c;
-    l.default = d;
+      m = d;
+    l.default = m;
   },
-  98,
+  226,
 );
