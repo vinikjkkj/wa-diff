@@ -19,7 +19,14 @@ __d(
               Icon: r("WDSIconIcMail.react"),
               actionLabel: s._(/*BTDS*/ ""),
               body: s._(/*BTDS*/ "", [s._plural(a, "invite count")]),
-              id: e + ":invites_not_sent:" + a,
+              ids: t.flatMap(function (t) {
+                var n = t.group,
+                  r = t.people;
+                return r.map(function (t) {
+                  var r = t.key;
+                  return e + ":invites_not_sent:" + n.gid + ":" + r;
+                });
+              }),
               kind: "invites_not_sent",
               onPress: n,
               title: s._(/*BTDS*/ ""),
@@ -38,7 +45,16 @@ __d(
               Icon: r("WDSIconWdsIcPersonPending.react"),
               actionLabel: s._(/*BTDS*/ ""),
               body: s._(/*BTDS*/ "", [s._plural(o)]),
-              id: e + ":join_requests:" + o,
+              ids: t.flatMap(function (t) {
+                var n = t.chat,
+                  r = t.requests;
+                return r.map(function (t) {
+                  var r = t.id;
+                  return (
+                    e + ":join_requests:" + n.id.toString() + ":" + r.toString()
+                  );
+                });
+              }),
               kind: "join_requests",
               onPress: n,
               title: s._(/*BTDS*/ "", [s._plural(o, "request count")]),
@@ -46,10 +62,9 @@ __d(
           ];
     }
     function c(e, t, n) {
-      var a = t.filter(
-        o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit,
-      ).length;
-      return a === 0
+      var a = t.filter(o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit),
+        i = a.length;
+      return i === 0
         ? []
         : [
             {
@@ -61,10 +76,13 @@ __d(
                   "member limit",
                 ),
               ]),
-              id: e + ":near_member_limit:" + a,
+              ids: a.map(function (t) {
+                var n = t.gid;
+                return e + ":near_member_limit:" + n;
+              }),
               kind: "near_member_limit",
               onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(a, "group count")]),
+              title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
             },
           ];
     }

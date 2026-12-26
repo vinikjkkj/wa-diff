@@ -4,22 +4,23 @@ __d(
     "WATimeUtils",
     "WAWebOrgAdminDirectoryMemberDisplay",
     "WAWebOrgAdminInviteMembersUtils",
+    "WAWebOrgAdminPersonName",
     "WAWebOrgMemberDisplayName",
     "WAWebPhoneUtils",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 30 * o("WATimeUtils").DAY_SECONDS;
     function s(e, t, n, r, o, a) {
-      if ((a === void 0 && (a = null), !e || D(r, o, a))) return t;
-      var i = L(n);
+      if ((a === void 0 && (a = null), !e || P(r, o, a))) return t;
+      var i = I(n);
       return t.filter(function (e) {
         var t;
-        return E(e, (t = i.get(e.lid)) != null ? t : [], r, o, a);
+        return T(e, (t = i.get(e.lid)) != null ? t : [], r, o, a);
       });
     }
     function u(e, t, n, r, o, a) {
       if (!t || (o === "" && (a == null || a.size === 0))) return [];
-      var i = L(n),
+      var i = I(n),
         l = new Set(
           e.map(function (e) {
             return e.lid;
@@ -29,10 +30,19 @@ __d(
         var t;
         if (l.has(e.lid)) return !1;
         var n = (t = i.get(e.lid)) != null ? t : [];
-        return E(e, n, o, a, null);
+        return T(e, n, o, a, null);
       });
     }
-    function c(e, t, n, r, o, a) {
+    function c(e, t) {
+      return (
+        t.length === 0 &&
+        e.every(function (e) {
+          var t = e.lid;
+          return o("WAWebOrgAdminPersonName").isOrgAdminViewer(t);
+        })
+      );
+    }
+    function d(e, t, n, r, o, a) {
       if ((a === void 0 && (a = null), !e)) return [];
       var i = new Set(
         n.map(function (e) {
@@ -41,11 +51,11 @@ __d(
       );
       return t.filter(function (e) {
         return (
-          (e.memberLID == null || !i.has(e.memberLID)) && T(e, o, a) && $(e, r)
+          (e.memberLID == null || !i.has(e.memberLID)) && $(e, o, a) && M(e, r)
         );
       });
     }
-    function d(e, t) {
+    function m(e, t) {
       return t === "all" || t === "member"
         ? !0
         : t === "not_joined" ||
@@ -54,7 +64,7 @@ __d(
             t === "not_invited"
           ? !1
           : t === "owner" || t === "admin"
-            ? m(e.role) === t
+            ? p(e.role) === t
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -62,10 +72,10 @@ __d(
                 );
               })();
     }
-    function m(e) {
+    function p(e) {
       return e === "CREATOR" ? "owner" : e === "ADMIN" ? "admin" : "member";
     }
-    function p(e) {
+    function _(e) {
       var t;
       return e.memberLID != null
         ? null
@@ -75,10 +85,10 @@ __d(
             : "invite_expired"
           : "not_invited";
     }
-    function _(e) {
-      return p(e) === "not_invited";
+    function f(e) {
+      return _(e) === "not_invited";
     }
-    function f(e, t) {
+    function g(e, t) {
       return e === "all" || e === "member" || e === "owner" || e === "admin"
         ? !0
         : e === "not_joined"
@@ -92,15 +102,15 @@ __d(
                 );
               })();
     }
-    function g(e, t) {
+    function h(e, t) {
       return t === "all" || t === "not_joined"
         ? !0
         : t === "member" || t === "owner" || t === "admin"
           ? !1
           : t === "not_invited"
-            ? _(e)
+            ? f(e)
             : t === "invited" || t === "invite_expired"
-              ? p(e) === t
+              ? _(e) === t
               : (function () {
                   throw Error(
                     "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -108,65 +118,67 @@ __d(
                   );
                 })();
     }
-    function h(e, t, n, r, o, a, i, l) {
+    function y(e, t, n, r, o, a, i, l) {
       (r === void 0 && (r = ""),
         o === void 0 && (o = null),
         a === void 0 && (a = "all"),
         i === void 0 && (i = []),
         l === void 0 && (l = null));
-      var u = function (o, i) {
-          return s(!0, e, t, r, o, i).filter(function (e) {
-            return d(e, a);
+      var u = s(!0, e, t, r, null),
+        c = d(!0, t, e, r, null),
+        p = function (n, r) {
+          return s(!0, u, t, "", n, r).filter(function (e) {
+            return m(e, a);
           }).length;
         },
-        m = function (o, i) {
-          return c(!0, t, e, r, o, i).filter(function (e) {
-            return g(e, a);
+        _ = function (t, n) {
+          return d(!0, c, [], "", t, n).filter(function (e) {
+            return h(e, a);
           }).length;
         },
-        p = function (t, n) {
-          return u(t, n) + m(t, n);
+        f = function (t, n) {
+          return p(t, n) + _(t, n);
         },
-        _ = x(n, function (e) {
-          return p(new Set([e]), l);
+        g = N(n, function (e) {
+          return f(new Set([e]), l);
         }),
-        f = x(i, function (e) {
-          return p(o, new Set([e]));
+        y = N(i, function (e) {
+          return f(o, new Set([e]));
         }),
-        h = s(!0, e, t, r, o, l),
-        y = c(!0, t, e, r, o, l),
-        C = y.length,
-        b = function (t) {
+        C = s(!0, u, t, "", o, l),
+        b = d(!0, c, [], "", o, l),
+        v = b.length,
+        S = function (t) {
           return (
-            h.filter(function (e) {
-              return d(e, t);
+            C.filter(function (e) {
+              return m(e, t);
             }).length +
-            y.filter(function (e) {
-              return g(e, t);
+            b.filter(function (e) {
+              return h(e, t);
             }).length
           );
         };
       return {
-        memberCount: h.length,
-        memberTagCounts: _,
-        notJoinedCount: C,
-        secondaryMemberTagCounts: f,
+        memberCount: C.length,
+        memberTagCounts: g,
+        notJoinedCount: v,
+        secondaryMemberTagCounts: y,
         statusCounts: {
-          admin: b("admin"),
-          all: h.length + C,
-          invite_expired: b("invite_expired"),
-          invited: b("invited"),
-          member: b("member"),
-          not_invited: b("not_invited"),
-          not_joined: C,
-          owner: b("owner"),
+          admin: S("admin"),
+          all: C.length + v,
+          invite_expired: S("invite_expired"),
+          invited: S("invited"),
+          member: S("member"),
+          not_invited: S("not_invited"),
+          not_joined: v,
+          owner: S("owner"),
         },
       };
     }
-    function y(e) {
+    function C(e) {
       return e.filter(function (e) {
         return (
-          _(e) &&
+          f(e) &&
           e.status !== "JOINED" &&
           e.emailAddress != null &&
           o("WAWebOrgAdminInviteMembersUtils").isWellFormedOrgEmail(
@@ -175,8 +187,8 @@ __d(
         );
       });
     }
-    function C(e) {
-      var t = p(e);
+    function b(e) {
+      var t = _(e);
       return (
         (t === "invite_expired" || t === "invited") &&
         e.emailAddress != null &&
@@ -185,17 +197,29 @@ __d(
         )
       );
     }
-    function b(t) {
+    function v(e) {
+      return _(e) === "invite_expired" && b(e);
+    }
+    function S(t) {
       var n,
         r = ((n = t.inviteExpiry) != null ? n : 0) - e;
       return (
         t.status === "EMAIL_SENT" &&
-        p(t) === "invited" &&
-        C(t) &&
+        _(t) === "invited" &&
+        b(t) &&
         o("WATimeUtils").unixTime() - r >= o("WATimeUtils").WEEK_SECONDS
       );
     }
-    function v(e) {
+    function R(t, n) {
+      var r = new Set(n),
+        a = o("WATimeUtils").unixTime() + e;
+      return t.map(function (e) {
+        return r.has(e.id)
+          ? babelHelpers.extends({}, e, { inviteExpiry: a, status: "INVITED" })
+          : e;
+      });
+    }
+    function L(e) {
       var t = new Map();
       for (var n of e) {
         var r,
@@ -237,7 +261,7 @@ __d(
       }
       return t;
     }
-    function S(e, t) {
+    function E(e, t) {
       var n = new Map(
         t.map(function (e) {
           var t;
@@ -248,17 +272,17 @@ __d(
         var t,
           r = (t = e.emailAddress) == null ? void 0 : t.toLowerCase(),
           o = r == null ? null : n.get(r);
-        return o != null && R(o) === R(e);
+        return o != null && k(o) === k(e);
       });
     }
-    function R(e) {
+    function k(e) {
       var t = e.lastName,
         n = e.name;
       return o("WAWebOrgMemberDisplayName")
         .getOrgMemberFullName(n, t)
         .normalize("NFC");
     }
-    function L(e) {
+    function I(e) {
       var t = new Map();
       for (var n of e) {
         var r,
@@ -270,7 +294,7 @@ __d(
       }
       return t;
     }
-    function E(e, t, n, r, a) {
+    function T(e, t, n, r, a) {
       var i,
         l =
           o(
@@ -280,11 +304,11 @@ __d(
             ? void 0
             : i.toLocaleLowerCase().includes(n)) === !0 ||
           t.some(function (e) {
-            return $(e, n);
+            return M(e, n);
           });
-      return l && k(e, t, r) && I(t, a);
+      return l && D(e, t, r) && x(t, a);
     }
-    function k(e, t, n) {
+    function D(e, t, n) {
       return (
         n == null ||
         n.size === 0 ||
@@ -294,7 +318,7 @@ __d(
         })
       );
     }
-    function I(e, t) {
+    function x(e, t) {
       return (
         t == null ||
         t.size === 0 ||
@@ -303,7 +327,7 @@ __d(
         })
       );
     }
-    function T(e, t, n) {
+    function $(e, t, n) {
       return (
         (t == null ||
           t.size === 0 ||
@@ -313,19 +337,19 @@ __d(
           (e.secondaryMemberTag != null && n.has(e.secondaryMemberTag)))
       );
     }
-    function D(e, t, n) {
+    function P(e, t, n) {
       return (
         e === "" && (t == null || t.size === 0) && (n == null || n.size === 0)
       );
     }
-    function x(e, t) {
+    function N(e, t) {
       return new Map(
         e.map(function (e) {
           return [e, t(e)];
         }),
       );
     }
-    function $(e, t) {
+    function M(e, t) {
       return t === ""
         ? !0
         : [
@@ -334,6 +358,7 @@ __d(
               e.lastName,
             ),
             e.memberTag,
+            e.secondaryMemberTag,
             e.emailAddress,
             e.phoneNumber,
             e.phoneNumber == null
@@ -345,21 +370,25 @@ __d(
             );
           });
     }
-    ((l.getWAWebOrgAdminManagedFilteredMembers = s),
+    ((l.INVITE_LIFETIME_SECONDS = e),
+      (l.getWAWebOrgAdminManagedFilteredMembers = s),
       (l.getWAWebOrgAdminManagedSearchFallbackMembers = u),
-      (l.getWAWebOrgAdminRosterOnlyEntries = c),
-      (l.orgAdminMemberMatchesStatus = d),
-      (l.getOrgAdminMemberStatus = m),
-      (l.getOrgAdminRosterInviteStatus = p),
-      (l.isOrgAdminRosterEntryNotInvited = _),
-      (l.isOrgAdminPeopleStatusOffered = f),
-      (l.orgAdminRosterOnlyEntryMatchesStatus = g),
-      (l.getWAWebOrgAdminPeopleCounts = h),
-      (l.getWAWebOrgAdminRosterInvitees = y),
-      (l.canResendOrgAdminRosterInvite = C),
-      (l.isOrgAdminRosterInviteUnanswered = b),
-      (l.getWAWebOrgAdminRosterDetailsByMemberLID = v),
-      (l.getSavedOrgAdminRosterEntries = S));
+      (l.isOrgAdminViewerAlone = c),
+      (l.getWAWebOrgAdminRosterOnlyEntries = d),
+      (l.orgAdminMemberMatchesStatus = m),
+      (l.getOrgAdminMemberStatus = p),
+      (l.getOrgAdminRosterInviteStatus = _),
+      (l.isOrgAdminRosterEntryNotInvited = f),
+      (l.isOrgAdminPeopleStatusOffered = g),
+      (l.orgAdminRosterOnlyEntryMatchesStatus = h),
+      (l.getWAWebOrgAdminPeopleCounts = y),
+      (l.getWAWebOrgAdminRosterInvitees = C),
+      (l.canResendOrgAdminRosterInvite = b),
+      (l.isOrgAdminRosterInviteExpired = v),
+      (l.isOrgAdminRosterInviteUnanswered = S),
+      (l.withOrgAdminRosterEntriesInvited = R),
+      (l.getWAWebOrgAdminRosterDetailsByMemberLID = L),
+      (l.getSavedOrgAdminRosterEntries = E));
   },
   98,
 );

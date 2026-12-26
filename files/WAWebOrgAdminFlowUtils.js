@@ -17,6 +17,10 @@ __d(
               : null;
     }
     function m(e, t, n, r) {
+      var o = e === "groups" && t !== "join_requests";
+      return r != null && n == null && !o;
+    }
+    function p(e, t, n, r) {
       return e || n
         ? null
         : t
@@ -25,7 +29,7 @@ __d(
             ? s._(/*BTDS*/ "")
             : null;
     }
-    async function p(t, n) {
+    async function _(t, n) {
       if (!n)
         return { entries: [], failed: !1, isTruncated: !1, totalCount: null };
       try {
@@ -49,7 +53,7 @@ __d(
         );
       }
     }
-    async function _(e) {
+    async function f(e) {
       try {
         var t = await o("WAWebOrgAdminGraphQL").loadOrgAdminDirectory(e, null);
         return t.status === "roster_too_large"
@@ -70,21 +74,21 @@ __d(
         );
       }
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       return babelHelpers.extends({}, e, {
         members: e.members.map(function (e) {
           return e.lid === t ? babelHelpers.extends({}, e, { role: n }) : e;
         }),
       });
     }
-    function g(e, t) {
+    function h(e, t) {
       return babelHelpers.extends({}, e, {
         members: e.members.filter(function (e) {
           return e.lid !== t;
         }),
       });
     }
-    function h(e, t) {
+    function y(e, t) {
       return e.status === "failed"
         ? t
           ? "not_loaded"
@@ -100,17 +104,17 @@ __d(
                 );
               })();
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       return !e && !t && n !== "";
     }
-    function C(e, t) {
+    function b(e, t) {
       return e ? (t ? "truncated" : "loaded") : "unavailable";
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       var r = new Map(e);
       return (n == null ? r.delete(t) : r.set(t, n), r);
     }
-    function v(e, t) {
+    function S(e, t) {
       var n = new Set(
         e.map(function (e) {
           return e.lid;
@@ -125,16 +129,17 @@ __d(
     }
     ((l.EMPTY_PRIVATE_DIRECTORY = c),
       (l.getHomeLoadErrorMessage = d),
-      (l.getOrganizationStatusMessage = m),
-      (l.loadAdminRosterForHome = p),
-      (l.loadPrivateDirectoryForHome = _),
-      (l.withPrivateMemberRole = f),
-      (l.withoutPrivateMember = g),
-      (l.getPrivateDirectoryLoadStatus = h),
-      (l.canStartRosterAppend = y),
-      (l.getRosterUploadStatus = C),
-      (l.withRosterMemberCount = b),
-      (l.getManagedMemberCount = v));
+      (l.canRetryReadsFromMessage = m),
+      (l.getOrganizationStatusMessage = p),
+      (l.loadAdminRosterForHome = _),
+      (l.loadPrivateDirectoryForHome = f),
+      (l.withPrivateMemberRole = g),
+      (l.withoutPrivateMember = h),
+      (l.getPrivateDirectoryLoadStatus = y),
+      (l.canStartRosterAppend = C),
+      (l.getRosterUploadStatus = b),
+      (l.withRosterMemberCount = v),
+      (l.getManagedMemberCount = S));
   },
   226,
 );

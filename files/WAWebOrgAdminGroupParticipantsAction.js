@@ -382,11 +382,11 @@ __d(
       var n = e.participants.some(function (e) {
         return e.code === "403";
       });
-      if (!n) return null;
-      var r = !1;
-      return function () {
-        r || ((r = !0), t(e));
-      };
+      return n
+        ? function () {
+            return t(e);
+          }
+        : null;
     }
     function k(e) {
       return e.includes("@") ? e : e + "@g.us";

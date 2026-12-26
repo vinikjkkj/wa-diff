@@ -1,8 +1,23 @@
 __d(
   "WAWebOrgAdminPeopleMessages",
-  ["fbt", "WAWebOrgAdminPeople", "intlNumUtils"],
+  [
+    "fbt",
+    "WATimeUtils",
+    "WAWebClock",
+    "WAWebOrgAdminManagedRosterUtils",
+    "WAWebOrgAdminPeople",
+    "intlNumUtils",
+  ],
   function (t, n, r, o, a, i, l, s) {
-    function e(e) {
+    function e() {
+      return s._(/*BTDS*/ "");
+    }
+    function u(e) {
+      return o("WAWebOrgAdminPeople").keepsOrgAdminMembers(e)
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
+    }
+    function c(e) {
       if (
         e.every(function (e) {
           return e.rosterEntryIDs.length === 0;
@@ -28,68 +43,105 @@ __d(
             ? s._(/*BTDS*/ "")
             : s._(/*BTDS*/ "");
     }
-    function u(e, t) {
+    function d(e, t) {
       return t
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function c(e) {
+    function m(e) {
+      return e === 1 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    }
+    function p(e) {
+      return s._(/*BTDS*/ "", [s._param("person name", e)]);
+    }
+    function _(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
-    function d(e, t, n) {
+    function f(e) {
+      return s._(/*BTDS*/ "", [
+        s._plural(e, "number"),
+        s._plural(e),
+        s._param(
+          "expiry date",
+          o("WAWebClock").Clock.monthDayStr(
+            o("WATimeUtils").futureUnixTime(
+              o("WAWebOrgAdminManagedRosterUtils").INVITE_LIFETIME_SECONDS,
+            ),
+          ),
+        ),
+      ]);
+    }
+    function g(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    function h(e, t, n) {
       return e === "skipped"
         ? null
-        : e === "removed" && t
-          ? {
-              message: s._(/*BTDS*/ "", [s._param("member name", n)]),
-              success: !0,
-            }
-          : e === "removed"
+        : (e === "removed" || e === "removed_unreconciled") && n === ""
+          ? y([e], t, !t)
+          : e === "removed" && t
             ? {
-                message: s._(/*BTDS*/ "", [s._param("person name", n)]),
+                message: s._(/*BTDS*/ "", [s._param("member name", n)]),
                 success: !0,
               }
-            : e === "removed_unreconciled"
-              ? { message: s._(/*BTDS*/ ""), success: !1 }
-              : e === "row_failed"
+            : e === "removed"
+              ? {
+                  message: s._(/*BTDS*/ "", [s._param("person name", n)]),
+                  success: !0,
+                }
+              : e === "removed_unreconciled"
                 ? {
-                    message: s._(/*BTDS*/ "", [s._param("person name", n)]),
+                    message: s._(/*BTDS*/ "", [s._param("member name", n)]),
+                    staysOnPage: !0,
                     success: !1,
                   }
-                : e === "failed" && t
-                  ? { message: s._(/*BTDS*/ ""), success: !1 }
-                  : e === "failed"
+                : e === "row_failed"
+                  ? {
+                      message: s._(/*BTDS*/ "", [s._param("person name", n)]),
+                      success: !1,
+                    }
+                  : e === "failed" && t
                     ? { message: s._(/*BTDS*/ ""), success: !1 }
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            e,
-                        );
-                      })();
+                    : e === "failed"
+                      ? { message: s._(/*BTDS*/ ""), success: !1 }
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              e,
+                          );
+                        })();
     }
-    function m(e, t, n) {
+    function y(e, t, n) {
       if (e.includes("row_failed"))
         return { message: s._(/*BTDS*/ ""), success: !1 };
       var r = e.filter(function (e) {
         return e === "removed" || e === "removed_unreconciled";
       }).length;
-      return r !== e.length || !n
-        ? p(r, e.length)
-        : t
-          ? {
-              message: s._(/*BTDS*/ "", [
-                s._plural(r, "number of people removed"),
-              ]),
-              success: !0,
-            }
-          : {
-              message: s._(/*BTDS*/ "", [
-                s._plural(r, "number of people removed"),
-              ]),
-              success: !0,
-            };
+      return r === e.length && e.includes("removed_unreconciled")
+        ? {
+            message: n
+              ? s._(/*BTDS*/ "", [s._plural(r, "number of people removed")])
+              : s._(/*BTDS*/ "", [s._plural(r, "number of people removed")]),
+            staysOnPage: !0,
+            success: !1,
+          }
+        : r !== e.length || !n
+          ? C(r, e.length)
+          : t
+            ? {
+                message: s._(/*BTDS*/ "", [
+                  s._plural(r, "number of people removed"),
+                ]),
+                success: !0,
+              }
+            : {
+                message: s._(/*BTDS*/ "", [
+                  s._plural(r, "number of people removed"),
+                ]),
+                success: !0,
+              };
     }
-    function p(e, t) {
+    function C(e, t) {
       return e === t
         ? {
             message: s._(/*BTDS*/ "", [
@@ -105,16 +157,19 @@ __d(
                     s._plural(t, "number of people ticked"),
                     s._param(
                       "number of people removed",
-                      r("intlNumUtils").formatNumber(e),
+                      r("intlNumUtils").formatNumberWithThousandDelimiters(
+                        e,
+                        0,
+                      ),
                     ),
                   ]),
             success: !1,
           };
     }
-    function _(e, t, n, r) {
+    function b(e, t, n, r) {
       var o,
         a = n - r;
-      if (r === 0) return f(e, t, a);
+      if (r === 0) return v(e, t, a);
       if (
         a === ((o = t == null ? void 0 : t.alreadyMemberCount) != null ? o : 0)
       )
@@ -134,7 +189,7 @@ __d(
           ]),
           success: !0,
         };
-      var i = f(e, t, a),
+      var i = v(e, t, a),
         l = i.message,
         u = i.success;
       return {
@@ -145,30 +200,44 @@ __d(
         success: u,
       };
     }
-    function f(e, t, n) {
+    function v(e, t, n) {
       var o,
         a =
           n - ((o = t == null ? void 0 : t.alreadyMemberCount) != null ? o : 0);
-      return t == null || (t.failedMemberCount > 0 && t.addedMemberCount === 0)
-        ? {
-            message: s._(/*BTDS*/ "", [s._param("group name", e)]),
-            success: !1,
-          }
-        : t.failedMemberCount > 0
+      return (t == null ? void 0 : t.needsGroupAdmin) === !0
+        ? { message: S(e, t.addedMemberCount, a), success: !1 }
+        : t == null || (t.failedMemberCount > 0 && t.addedMemberCount === 0)
           ? {
-              message: s._(/*BTDS*/ "", [
-                s._plural(a, "number of people ticked"),
-                s._param(
-                  "number of people added",
-                  r("intlNumUtils").formatNumber(t.addedMemberCount),
-                ),
-                s._param("group name", e),
-              ]),
+              message: s._(/*BTDS*/ "", [s._param("group name", e)]),
               success: !1,
             }
-          : { message: g(e, t, a), success: !0 };
+          : t.failedMemberCount > 0
+            ? {
+                message: s._(/*BTDS*/ "", [
+                  s._plural(a, "number of people ticked"),
+                  s._param(
+                    "number of people added",
+                    r("intlNumUtils").formatNumberWithThousandDelimiters(
+                      t.addedMemberCount,
+                      0,
+                    ),
+                  ),
+                  s._param("group name", e),
+                ]),
+                success: !1,
+              }
+            : { message: R(e, t, a), success: !0 };
     }
-    function g(e, t, n) {
+    function S(e, t, n) {
+      return t === 0
+        ? s._(/*BTDS*/ "", [s._param("group name", e)])
+        : s._(/*BTDS*/ "", [
+            s._param("number of people added", t, [0]),
+            s._plural(n, "number of people the admin wanted to add"),
+            s._param("group name", e),
+          ]);
+    }
+    function R(e, t, n) {
       return n === 0
         ? s._(/*BTDS*/ "", [s._param("group name", e)])
         : t.invitedMemberCount === 0
@@ -193,14 +262,20 @@ __d(
                 s._param("group name", e),
               ]);
     }
-    ((l.getOrgAdminRemovePeopleDescription = e),
-      (l.getOrgAdminPersonInviteSentMessage = u),
-      (l.getOrgAdminInvitesResentMessage = c),
-      (l.getOrgAdminRemovedPersonMessage = d),
-      (l.getOrgAdminRemovedPeopleMessage = m),
-      (l.getOrgAdminRemovedMembersMessage = p),
-      (l.getOrgAdminAddPeopleToGroupMessage = _),
-      (l.getOrgAdminAddMembersToGroupMessage = f));
+    ((l.getOrgAdminTakeOffListLabel = e),
+      (l.getOrgAdminRemovePeopleConfirmLabel = u),
+      (l.getOrgAdminRemovePeopleDescription = c),
+      (l.getOrgAdminPersonInviteSentMessage = d),
+      (l.getOrgAdminInvalidInviteEmailsMessage = m),
+      (l.getOrgAdminPersonInviteFailedMessage = p),
+      (l.getOrgAdminInvitesSentMessage = _),
+      (l.getOrgAdminInvitesResentMessage = f),
+      (l.getOrgAdminRemindersSentMessage = g),
+      (l.getOrgAdminRemovedPersonMessage = h),
+      (l.getOrgAdminRemovedPeopleMessage = y),
+      (l.getOrgAdminRemovedMembersMessage = C),
+      (l.getOrgAdminAddPeopleToGroupMessage = b),
+      (l.getOrgAdminAddMembersToGroupMessage = v));
   },
   226,
 );

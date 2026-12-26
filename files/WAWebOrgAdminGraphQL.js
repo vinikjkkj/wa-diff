@@ -52,101 +52,102 @@ __d(
       T,
       D,
       x,
-      $ = e !== void 0 ? e : (e = n("WAWebOrgAdminGraphQLOrgsQuery.graphql")),
-      P =
+      $,
+      P = e !== void 0 ? e : (e = n("WAWebOrgAdminGraphQLOrgsQuery.graphql")),
+      N =
         s !== void 0
           ? s
           : (s = n("WAWebOrgAdminGraphQLUpdateOrgMutation.graphql")),
-      N =
+      M =
         u !== void 0
           ? u
           : (u = n("WAWebOrgAdminGraphQLSetMemberRoleMutation.graphql")),
-      M =
-        c !== void 0 ? c : (c = n("WAWebOrgAdminGraphQLLeaveMutation.graphql")),
       w =
+        c !== void 0 ? c : (c = n("WAWebOrgAdminGraphQLLeaveMutation.graphql")),
+      A =
         d !== void 0
           ? d
           : (d = n("WAWebOrgAdminGraphQLRemoveMemberMutation.graphql")),
-      A =
+      F =
         m !== void 0
           ? m
           : (m = n("WAWebOrgAdminGraphQLAdminRosterQuery.graphql")),
-      F =
+      O =
         p !== void 0
           ? p
           : (p = n(
               "WAWebOrgAdminGraphQLApplyAdminRosterChangesMutation.graphql",
             )),
-      O =
+      B =
         _ !== void 0
           ? _
           : (_ = n("WAWebOrgAdminGraphQLManagedGroupsQuery.graphql")),
-      B =
+      W =
         f !== void 0
           ? f
           : (f = n("WAWebOrgAdminGraphQLManagedChannelsQuery.graphql")),
-      W =
+      q =
         g !== void 0
           ? g
           : (g = n("WAWebOrgAdminGraphQLManagedChannelAdminsQuery.graphql")),
-      q =
+      U =
         h !== void 0
           ? h
           : (h = n("WAWebOrgAdminGraphQLManagedEventsQuery.graphql")),
-      U =
+      V =
         y !== void 0
           ? y
           : (y = n("WAWebOrgAdminGraphQLEventRsvpCountsQuery.graphql")),
-      V =
+      H =
         C !== void 0
           ? C
           : (C = n("WAWebOrgAdminGraphQLDirectoryPageQuery.graphql")),
-      H =
+      G =
         b !== void 0
           ? b
           : (b = n("WAWebOrgAdminGraphQLMemberSearchQuery.graphql")),
-      G = v !== void 0 ? v : (v = n("WAWebOrgAdminGraphQLGroupQuery.graphql")),
-      z =
+      z = v !== void 0 ? v : (v = n("WAWebOrgAdminGraphQLGroupQuery.graphql")),
+      j =
         S !== void 0
           ? S
           : (S = n("WAWebOrgAdminGraphQLAddGroupMutation.graphql")),
-      j =
+      K =
         R !== void 0
           ? R
           : (R = n("WAWebOrgAdminGraphQLAddChannelMutation.graphql")),
-      K =
+      Q =
         L !== void 0
           ? L
           : (L = n("WAWebOrgAdminGraphQLInviteMembersMutation.graphql")),
-      Q =
+      X =
         E !== void 0
           ? E
           : (E = n(
               "WAWebOrgAdminGraphQLSendManagedGroupEmailInvitesMutation.graphql",
             )),
-      X =
+      Y =
         k !== void 0
           ? k
           : (k = n(
               "WAWebOrgAdminGraphQLSubmitBulkGroupRequestMutation.graphql",
             )),
-      Y = { environmentType: "whatsapp_web" },
-      J = "web_org_group_email_invite",
-      Z = 5e3,
-      ee = 25;
-    async function te() {
+      J = { environmentType: "whatsapp_web" },
+      Z = "web_org_group_email_invite",
+      ee = 5e3,
+      te = 25;
+    async function ne() {
       var e = await o("WAWebRelayClient").fetchQuery(
-          $,
+          P,
           {},
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         t = e == null ? void 0 : e.xwa_org_list;
-      if (t == null) throw xe(null);
-      var n = t.orgs.flatMap(Ne);
-      if (n.length !== t.orgs.length) throw De("xwa_org_list", Le);
-      return (Ie("xwa_org_list", "orgs=" + n.length), n);
+      if (t == null) throw $e(null);
+      var n = t.orgs.flatMap(Me);
+      if (n.length !== t.orgs.length) throw xe("xwa_org_list", Ee);
+      return (Te("xwa_org_list", "orgs=" + n.length), n);
     }
-    async function ne(e, t) {
+    async function re(e, t) {
       var n = {
           cover_photo_blob: t.coverPhotoBlob,
           description: t.description,
@@ -157,21 +158,21 @@ __d(
           org_id: e,
           secondary_member_tag_name: t.secondaryMemberTagName,
         },
-        r = await o("WAWebRelayClient").commitMutation(P, { input: n }, Y),
+        r = await o("WAWebRelayClient").commitMutation(N, { input: n }, J),
         a = r == null ? void 0 : r.xwa_org_update,
         i = a == null ? void 0 : a.org;
       if (a == null || a.status !== "SUCCESS" || i == null)
-        throw xe(a == null ? void 0 : a.error_reason);
-      var l = Me(i);
-      if (l == null || l.id !== e) throw xe(Le);
-      return (Ie("xwa_org_update", "", "id=" + l.id), l);
+        throw $e(a == null ? void 0 : a.error_reason);
+      var l = we(i);
+      if (l == null || l.id !== e) throw $e(Ee);
+      return (Te("xwa_org_update", "", "id=" + l.id), l);
     }
-    async function re(e) {
+    async function oe(e) {
       var t,
         n = await o("WAWebRelayClient").fetchQuery(
-          A,
+          F,
           { orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         a = n == null ? void 0 : n.xwa_org_get,
         i = a == null || (t = a.org_info) == null ? void 0 : t.admin_roster;
@@ -183,24 +184,24 @@ __d(
             : "NOT_FOUND_OR_UNAVAILABLE",
         );
       }
-      var s = we(i, a.org_info),
+      var s = Ae(i, a.org_info),
         u = i.version;
-      if (s == null || !Oe(u)) throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
+      if (s == null || !Be(u)) throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
       return babelHelpers.extends({}, s, { version: u });
     }
-    async function oe(e, t, n, a) {
+    async function ae(e, t, n, a) {
       var i,
         l = await o("WAWebRelayClient").commitMutation(
-          F,
+          O,
           {
             input: {
-              adds: n.map(We),
-              changes: a.map(qe),
+              adds: n.map(qe),
+              changes: a.map(Ue),
               expected_version: t,
               org_id: e,
             },
           },
-          Y,
+          J,
         ),
         s = l == null ? void 0 : l.xwa_org_admin_roster_apply_changes;
       if (s == null) throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
@@ -212,23 +213,23 @@ __d(
         };
       var u = (i = s.error_reason) != null ? i : "NOT_FOUND_OR_UNAVAILABLE";
       if (u === "STALE_ROSTER_VERSION") return { status: "stale" };
-      if (!Be(u)) throw r("err")(u);
+      if (!We(u)) throw r("err")(u);
       return {
         errorReason: u,
-        invalidChange: Ue(s.invalid_change),
+        invalidChange: Ve(s.invalid_change),
         status: "validation_error",
       };
     }
-    async function ae(e, t) {
-      var n = await ie(e, t),
-        o = (n == null ? void 0 : n.status) === "stale" ? await ie(e, t) : n;
+    async function ie(e, t) {
+      var n = await le(e, t),
+        o = (n == null ? void 0 : n.status) === "stale" ? await le(e, t) : n;
       if (o != null && o.status !== "success")
         throw r("err")(
           o.status === "stale" ? "STALE_ROSTER_VERSION" : o.errorReason,
         );
     }
-    async function ie(e, t) {
-      var n = await re(e),
+    async function le(e, t) {
+      var n = await oe(e),
         o = n.version;
       if (n.isTruncated || o == null)
         throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
@@ -236,14 +237,14 @@ __d(
         i = n.entries.flatMap(function (e) {
           return a.has(e.id) ? [{ entry: e, type: "remove" }] : [];
         });
-      return i.length === 0 ? null : await oe(e, o, [], i);
+      return i.length === 0 ? null : await ae(e, o, [], i);
     }
-    async function le(e, t, n) {
+    async function se(e, t, n) {
       var a,
         i = await o("WAWebRelayClient").commitMutation(
-          N,
+          M,
           { input: { member_lid: t, org_id: e, role: n } },
-          Y,
+          J,
         ),
         l = i == null ? void 0 : i.xwa_org_member_set_role;
       if (l == null || l.status !== "SUCCESS") {
@@ -265,12 +266,12 @@ __d(
         ? { memberCount: c, status: "success" }
         : { status: "success_needs_refresh" };
     }
-    async function se(e, t) {
+    async function ue(e, t) {
       var n,
         a = await o("WAWebRelayClient").commitMutation(
-          w,
+          A,
           { input: { member_lid: t, org_id: e } },
-          Y,
+          J,
         ),
         i = a == null ? void 0 : a.xwa_org_member_remove;
       if (i == null || i.status !== "SUCCESS") {
@@ -292,28 +293,28 @@ __d(
         ? { memberCount: u, status: "success" }
         : { status: "success_needs_refresh" };
     }
-    async function ue(e) {
-      var t = await o("WAWebRelayClient").commitMutation(M, { orgID: e }, Y),
+    async function ce(e) {
+      var t = await o("WAWebRelayClient").commitMutation(w, { orgID: e }, J),
         n = t == null ? void 0 : t.xwa_org_leave;
       if (n == null || n.status !== "SUCCESS")
-        throw De("xwa_org_leave", n == null ? void 0 : n.error_reason);
-      Ie("xwa_org_leave", "", "id=" + e);
+        throw xe("xwa_org_leave", n == null ? void 0 : n.error_reason);
+      Te("xwa_org_leave", "", "id=" + e);
     }
-    async function ce(e, t, n, r) {
+    async function de(e, t, n, r) {
       var a,
         i,
         l,
         s,
         u = await o("WAWebRelayClient").fetchQuery(
-          H,
-          { after: r, first: ee, memberTag: n, orgID: e, query: t.trim() },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          G,
+          { after: r, first: te, memberTag: n, orgID: e, query: t.trim() },
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         c = u == null ? void 0 : u.xwa_org_member_search;
-      if (c == null) throw De("xwa_org_member_search", null);
+      if (c == null) throw xe("xwa_org_member_search", null);
       var d = c.page_info;
       return (
-        Ie("xwa_org_member_search", "count=" + ((a = c.count) != null ? a : 0)),
+        Te("xwa_org_member_search", "count=" + ((a = c.count) != null ? a : 0)),
         {
           count: (i = c.count) != null ? i : 0,
           endCursor: (l = d == null ? void 0 : d.end_cursor) != null ? l : null,
@@ -323,7 +324,7 @@ __d(
             var t = e.member;
             return t == null
               ? []
-              : je(
+              : Ke(
                   t.lid,
                   t.display_name,
                   t.display_last_name,
@@ -336,12 +337,12 @@ __d(
         }
       );
     }
-    async function de(e) {
+    async function me(e) {
       var t,
         n = await o("WAWebRelayClient").fetchQuery(
-          B,
+          W,
           { orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         r = n == null ? void 0 : n.xwa_org_get,
         a =
@@ -350,12 +351,12 @@ __d(
           (t = t.managed_channels) == null
             ? void 0
             : t.nodes;
-      if (a == null) throw xe(r == null ? void 0 : r.error_reason);
+      if (a == null) throw $e(r == null ? void 0 : r.error_reason);
       return (
-        Ie("xwa_org_get.managed_channels", "channels=" + a.length),
+        Te("xwa_org_get.managed_channels", "channels=" + a.length),
         a.flatMap(function (e) {
           var t;
-          return Ve(
+          return He(
             e.id,
             e.name,
             e.description,
@@ -367,18 +368,18 @@ __d(
         })
       );
     }
-    async function me(e, t) {
+    async function pe(e, t) {
       var n,
         r,
         a = await o("WAWebRelayClient").fetchQuery(
-          W,
+          q,
           { channelID: t, orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         i = a == null ? void 0 : a.xwa_org_get,
         l = i == null || (n = i.org_info) == null ? void 0 : n.managed_channel;
-      if (l == null) throw xe(i == null ? void 0 : i.error_reason);
-      Ie("xwa_org_get.managed_channel", "", "id=" + t);
+      if (l == null) throw $e(i == null ? void 0 : i.error_reason);
+      Te("xwa_org_get.managed_channel", "", "id=" + t);
       var s = l.admins;
       return s == null
         ? null
@@ -392,12 +393,12 @@ __d(
               (r = s.outside_organization_count) != null ? r : 0,
           };
     }
-    async function pe(e) {
+    async function _e(e) {
       var t,
         n = await o("WAWebRelayClient").fetchQuery(
-          q,
+          U,
           { orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         r = n == null ? void 0 : n.xwa_org_get,
         a =
@@ -406,9 +407,9 @@ __d(
           (t = t.managed_events) == null
             ? void 0
             : t.nodes;
-      if (a == null) throw xe(r == null ? void 0 : r.error_reason);
+      if (a == null) throw $e(r == null ? void 0 : r.error_reason);
       return (
-        Ie("xwa_org_get.managed_events", "events=" + a.length),
+        Te("xwa_org_get.managed_events", "events=" + a.length),
         a.flatMap(function (e) {
           var t = e.end_timestamp_s,
             n = e.id,
@@ -429,15 +430,15 @@ __d(
         })
       );
     }
-    async function _e(e) {
+    async function fe(e) {
       var t,
         n,
         r,
         a,
         i = await o("WAWebRelayClient").fetchQuery(
-          U,
+          V,
           { eventID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         l =
           i == null ||
@@ -453,27 +454,28 @@ __d(
             noResponse: (a = l.no_response) != null ? a : 0,
           };
     }
-    async function fe(e, t) {
+    async function ge(e, t) {
       var n, r, a;
-      if (t != null && t > Z)
+      if (t != null && t > ee)
         return { memberCount: t, status: "roster_too_large" };
       var i = await o("WAWebRelayClient").fetchQuery(
-          V,
-          { first: Z, orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          H,
+          { first: ee, orgID: e },
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         l = i == null ? void 0 : i.xwa_org_get;
       if (l == null || l.status !== "SUCCESS")
-        throw xe(l == null ? void 0 : l.error_reason);
+        throw $e(l == null ? void 0 : l.error_reason);
       var s = (n = l.org_info) == null ? void 0 : n.members;
-      if (s == null) throw xe(Ee);
+      if (s == null) throw $e(ke);
       var u = s.page_info;
-      if (u == null || u.has_next_page == null) throw De("xwa_org_get", Le);
+      if (u == null || u.has_next_page == null) throw xe("xwa_org_get", Ee);
       var c = s.count;
-      if (c == null || (u.has_next_page && c <= Z)) throw De("xwa_org_get", Le);
-      if (c > Z) return { memberCount: c, status: "roster_too_large" };
+      if (c == null || (u.has_next_page && c <= ee))
+        throw xe("xwa_org_get", Ee);
+      if (c > ee) return { memberCount: c, status: "roster_too_large" };
       var d = s.nodes.flatMap(function (e) {
-          return je(
+          return Ke(
             e.lid,
             e.display_name,
             e.display_last_name,
@@ -489,7 +491,7 @@ __d(
           }),
         ).size;
       if (d.length !== s.nodes.length || m !== d.length || d.length !== c)
-        throw De("xwa_org_get", Le);
+        throw xe("xwa_org_get", Ee);
       return {
         memberCount: c,
         memberUpdatedTsUsec:
@@ -502,12 +504,12 @@ __d(
         status: "success",
       };
     }
-    async function ge(e) {
+    async function he(e) {
       var t,
         n = await o("WAWebRelayClient").fetchQuery(
-          O,
+          B,
           { orgID: e },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         r = n == null ? void 0 : n.xwa_org_get,
         a =
@@ -516,50 +518,50 @@ __d(
           (t = t.managed_groups) == null
             ? void 0
             : t.nodes;
-      if (a == null) throw xe(r == null ? void 0 : r.error_reason);
+      if (a == null) throw $e(r == null ? void 0 : r.error_reason);
       var i = a.flatMap(function (e) {
         var t, n, r;
-        return Ge(
+        return ze(
           e.gid,
           e.subject,
           e.creation_timestamp_s,
           e.participant_count,
           ((t = e.participants) != null ? t : []).flatMap(function (e) {
-            return Ke(e.lid, e.role);
+            return Qe(e.lid, e.role);
           }),
           e.roster_partial,
           (n = (r = e.picture) == null ? void 0 : r.uri) != null ? n : null,
         );
       });
-      return (Ie("xwa_org_get.managed_groups", "groups=" + i.length), i);
+      return (Te("xwa_org_get.managed_groups", "groups=" + i.length), i);
     }
-    async function he(e, t) {
+    async function ye(e, t) {
       var n,
         r,
         a,
         i,
         l,
         s = await o("WAWebRelayClient").fetchQuery(
-          G,
+          z,
           { orgID: e, gid: t },
-          babelHelpers.extends({}, Y, { fetchPolicy: "network-only" }),
+          babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
         ),
         u = s == null ? void 0 : s.xwa_org_get,
         c = u == null || (n = u.org_info) == null ? void 0 : n.managed_group;
-      if (c == null) throw xe(u == null ? void 0 : u.error_reason);
-      var d = ze(
+      if (c == null) throw $e(u == null ? void 0 : u.error_reason);
+      var d = je(
         c.gid,
         c.subject,
         c.creation_timestamp_s,
         c.participant_count,
         ((r = c.participants) != null ? r : []).flatMap(function (e) {
-          return Ke(e.lid, e.role);
+          return Qe(e.lid, e.role);
         }),
         c.roster_partial,
       );
-      if (d == null) throw xe(null);
+      if (d == null) throw $e(null);
       return (
-        Ie("xwa_org_get.managed_group", "", "gid=" + d.gid),
+        Te("xwa_org_get.managed_group", "", "gid=" + d.gid),
         babelHelpers.extends({}, d, {
           description: (a = c.description) != null ? a : null,
           pictureURI:
@@ -567,34 +569,34 @@ __d(
         })
       );
     }
-    async function ye(e, t) {
+    async function Ce(e, t) {
       var n = await o("WAWebRelayClient").commitMutation(
-          z,
+          j,
           { orgID: e, gid: t },
-          Y,
+          J,
         ),
         r = n == null ? void 0 : n.xwa_org_managed_group_add;
       if (r == null || r.status !== "SUCCESS")
-        throw xe(r == null ? void 0 : r.error_reason);
+        throw $e(r == null ? void 0 : r.error_reason);
       var a = r.group;
-      if (a == null) throw xe(null);
-      var i = ze(a.gid, a.subject, a.creation_timestamp_s, a.participant_count);
-      if (i == null) throw xe(null);
-      return (Ie("xwa_org_managed_group_add", "", "gid=" + i.gid), i);
+      if (a == null) throw $e(null);
+      var i = je(a.gid, a.subject, a.creation_timestamp_s, a.participant_count);
+      if (i == null) throw $e(null);
+      return (Te("xwa_org_managed_group_add", "", "gid=" + i.gid), i);
     }
-    async function Ce(e, t) {
+    async function be(e, t) {
       var n,
         r = await o("WAWebRelayClient").commitMutation(
-          j,
+          K,
           { channelID: t, orgID: e },
-          Y,
+          J,
         ),
         a = r == null ? void 0 : r.xwa_org_managed_channel_add;
       if (a == null || a.status !== "SUCCESS")
-        throw xe(a == null ? void 0 : a.error_reason);
+        throw $e(a == null ? void 0 : a.error_reason);
       var i = a.channel;
-      if (i == null) throw xe(null);
-      var l = He(
+      if (i == null) throw $e(null);
+      var l = Ge(
         i.id,
         i.name,
         i.description,
@@ -603,19 +605,19 @@ __d(
         i.follower_count,
         i.creation_timestamp_s,
       );
-      if (l == null) throw xe(null);
-      return (Ie("xwa_org_managed_channel_add", "", "id=" + l.id), l);
+      if (l == null) throw $e(null);
+      return (Te("xwa_org_managed_channel_add", "", "id=" + l.id), l);
     }
-    async function be(e, t, n) {
+    async function ve(e, t, n) {
       n === void 0 && (n = !1);
       var r = await o("WAWebRelayClient").commitMutation(
-          K,
+          Q,
           { orgID: e, resend: n, rosterEntryIDs: t },
-          Y,
+          J,
         ),
         a = r == null ? void 0 : r.xwa_org_invite_members;
       if ((a == null ? void 0 : a.status) === "SUCCESS")
-        return (Ie("xwa_org_invite_members", "entries=" + t.length), "success");
+        return (Te("xwa_org_invite_members", "entries=" + t.length), "success");
       if ((a == null ? void 0 : a.error_reason) === "INVALID_EMAIL_BATCH")
         return (
           o("WALogger").WARN(
@@ -636,31 +638,41 @@ __d(
           ),
           "stale_roster"
         );
-      throw xe(a == null ? void 0 : a.error_reason);
+      if ((a == null ? void 0 : a.error_reason) === "INVALID_ROSTER_ENTRY")
+        return (
+          o("WALogger").WARN(
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose([
+                "[org-admin] xwa_org_invite_members refused a roster entry",
+              ])),
+          ),
+          "stale_roster"
+        );
+      throw $e(a == null ? void 0 : a.error_reason);
     }
-    async function ve(e, t, n) {
+    async function Se(e, t, n) {
       var r = await o("WAWebRelayClient").commitMutation(
-          Q,
-          { gid: t, orgID: e, rosterEntryIDs: n, utmCampaign: J },
-          Y,
+          X,
+          { gid: t, orgID: e, rosterEntryIDs: n, utmCampaign: Z },
+          J,
         ),
         a = r == null ? void 0 : r.xwa_org_managed_group_send_email_invites;
       if ((a == null ? void 0 : a.status) !== "SUCCESS")
-        throw De(
+        throw xe(
           "xwa_org_managed_group_send_email_invites",
           a == null ? void 0 : a.error_reason,
         );
       return (
-        Ie("xwa_org_managed_group_send_email_invites", "emails=" + n.length),
+        Te("xwa_org_managed_group_send_email_invites", "emails=" + n.length),
         n.filter(function (e, t) {
           var n;
           return ((n = a.results[t]) == null ? void 0 : n.status) !== "SENT";
         })
       );
     }
-    async function Se(e, t) {
+    async function Re(e, t) {
       var n = await o("WAWebRelayClient").commitMutation(
-          X,
+          Y,
           {
             createGroupsPlan: t.groups.map(function (e) {
               return {
@@ -675,15 +687,15 @@ __d(
             operation: t.operation,
             orgID: e,
           },
-          Y,
+          J,
         ),
         r = n == null ? void 0 : n.xwa_org_bulk_group_request_submit,
         a = r == null ? void 0 : r.request_id,
         i = r == null ? void 0 : r.error_reason;
       if ((r == null ? void 0 : r.status) === "SUCCESS") {
-        if (a == null) throw xe(Le);
+        if (a == null) throw $e(Ee);
         return (
-          Ie("xwa_org_bulk_group_request_submit", "id=" + a),
+          Te("xwa_org_bulk_group_request_submit", "id=" + a),
           { requestID: a, status: "accepted" }
         );
       }
@@ -698,16 +710,16 @@ __d(
           status: "validation_error",
         };
       }
-      throw xe(i);
+      throw $e(i);
     }
-    var Re = "NOT_FOUND_OR_UNAVAILABLE",
-      Le = "MALFORMED_SUCCESS_RESPONSE",
-      Ee = "MISSING_MEMBERS_CONNECTION",
-      ke = new WeakSet();
-    function Ie(e, t, n) {
+    var Le = "NOT_FOUND_OR_UNAVAILABLE",
+      Ee = "MALFORMED_SUCCESS_RESPONSE",
+      ke = "MISSING_MEMBERS_CONNECTION",
+      Ie = new WeakSet();
+    function Te(e, t, n) {
       (o("WALogger").LOG(
-        D ||
-          (D = babelHelpers.taggedTemplateLiteralLoose([
+        x ||
+          (x = babelHelpers.taggedTemplateLiteralLoose([
             "[org-admin] ",
             " ok ",
             "",
@@ -717,13 +729,13 @@ __d(
       ),
         n != null);
     }
-    function Te(e, t) {
-      var n = t != null ? t : Re;
+    function De(e, t) {
+      var n = t != null ? t : Le;
       return (
         o("WALogger")
           .ERROR(
-            x ||
-              (x = babelHelpers.taggedTemplateLiteralLoose([
+            $ ||
+              ($ = babelHelpers.taggedTemplateLiteralLoose([
                 "[org-admin] ",
                 " failed: ",
                 "",
@@ -735,28 +747,28 @@ __d(
         n
       );
     }
-    function De(e, t) {
-      return $e(Te(e, t));
-    }
-    function xe(e) {
-      return $e(e != null ? e : Re);
+    function xe(e, t) {
+      return Pe(De(e, t));
     }
     function $e(e) {
-      var t = r("err")(e);
-      return (ke.add(t), t);
+      return Pe(e != null ? e : Le);
     }
     function Pe(e) {
+      var t = r("err")(e);
+      return (Ie.add(t), t);
+    }
+    function Ne(e) {
       return e instanceof o("WAWebGraphQLServerError").GraphQLServerError
         ? o("WAWebGraphQLServerError").formatGraphQLServerError(e)
-        : e instanceof Error && ke.has(e)
+        : e instanceof Error && Ie.has(e)
           ? e.message
           : "non_server_error";
     }
-    function Ne(e) {
-      var t = Me(e);
+    function Me(e) {
+      var t = we(e);
       return t == null ? [] : [t];
     }
-    function Me(e) {
+    function we(e) {
       var t,
         n,
         r,
@@ -802,13 +814,13 @@ __d(
             viewerRole: (_ = e.viewer_role) != null ? _ : null,
           };
     }
-    function we(e, t) {
+    function Ae(e, t) {
       var n = e.entries;
       if (!Array.isArray(n)) return null;
       var r = [];
       for (var o of n) {
         if (o == null) return null;
-        var a = Fe(
+        var a = Oe(
           o.id,
           o.name,
           o.last_name,
@@ -827,13 +839,13 @@ __d(
         l = e.total_count;
       return typeof i != "boolean" || (l != null && typeof l != "number")
         ? null
-        : babelHelpers.extends({}, Ae(t), {
+        : babelHelpers.extends({}, Fe(t), {
             entries: r,
             isTruncated: i,
             totalCount: l != null ? l : i ? null : r.length,
           });
     }
-    function Ae(e) {
+    function Fe(e) {
       var t, n;
       return {
         memberTagName:
@@ -844,10 +856,10 @@ __d(
             : null,
       };
     }
-    function Fe(e, t, n, r, o, a, i, l, s, u) {
+    function Oe(e, t, n, r, o, a, i, l, s, u) {
       return typeof e != "string" ||
         typeof t != "string" ||
-        ![n, r, o, a, i, l].every(Oe) ||
+        ![n, r, o, a, i, l].every(Be) ||
         (u != null && typeof u != "number")
         ? null
         : {
@@ -863,10 +875,10 @@ __d(
             status: s,
           };
     }
-    function Oe(e) {
+    function Be(e) {
       return e == null || typeof e == "string";
     }
-    function Be(e) {
+    function We(e) {
       return (
         e === "INVALID_ROSTER_ENTRY" ||
         e === "DUPLICATE_ROSTER_CONTACT" ||
@@ -875,7 +887,7 @@ __d(
         e === "DUPLICATE_EMAIL"
       );
     }
-    function We(e) {
+    function qe(e) {
       var t;
       return {
         email_address: (t = e.emailAddress) != null ? t : "",
@@ -886,7 +898,7 @@ __d(
         secondary_member_tag: e.secondaryMemberTag,
       };
     }
-    function qe(e) {
+    function Ue(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -923,16 +935,16 @@ __d(
         );
       })(e);
     }
-    function Ue(e) {
+    function Ve(e) {
       var t = e == null ? void 0 : e.index,
         n = e == null ? void 0 : e.kind;
       return t == null || n == null ? null : { index: t, kind: n };
     }
-    function Ve(e, t, n, r, o, a, i) {
-      var l = He(e, t, n, r, o, a, i);
+    function He(e, t, n, r, o, a, i) {
+      var l = Ge(e, t, n, r, o, a, i);
       return l == null ? [] : [l];
     }
-    function He(e, t, n, r, o, a, i) {
+    function Ge(e, t, n, r, o, a, i) {
       return e == null || t == null
         ? null
         : {
@@ -945,11 +957,11 @@ __d(
             pictureURI: o != null ? o : null,
           };
     }
-    function Ge(e, t, n, r, o, a, i) {
-      var l = ze(e, t, n, r, o, a, i);
+    function ze(e, t, n, r, o, a, i) {
+      var l = je(e, t, n, r, o, a, i);
       return l == null ? [] : [l];
     }
-    function ze(e, t, n, r, o, a, i) {
+    function je(e, t, n, r, o, a, i) {
       if (e == null || t == null || n == null || r == null) return null;
       var l = {
         gid: e,
@@ -964,7 +976,7 @@ __d(
         l
       );
     }
-    function je(e, t, n, r, a, i, l) {
+    function Ke(e, t, n, r, a, i, l) {
       if (e == null || e === "" || t == null || r == null) return [];
       var s = t === e ? "" : t;
       return [
@@ -983,32 +995,32 @@ __d(
         },
       ];
     }
-    function Ke(e, t) {
+    function Qe(e, t) {
       return e == null || t == null ? [] : [{ lid: e, role: t }];
     }
-    ((l.MAX_ORG_DIRECTORY_MEMBERS = Z),
-      (l.loadOrgAdminOrgs = te),
-      (l.updateOrgAdminSettings = ne),
-      (l.loadOrgAdminRoster = re),
-      (l.applyOrgAdminRosterChanges = oe),
-      (l.removeOrgAdminRosterEntries = ae),
-      (l.setOrgAdminMemberRole = le),
-      (l.removeOrgAdminMember = se),
-      (l.leaveOrg = ue),
-      (l.loadOrgAdminMemberSearchPage = ce),
-      (l.loadOrgAdminChannels = de),
-      (l.loadOrgAdminChannelAdmins = me),
-      (l.loadOrgAdminEvents = pe),
-      (l.loadOrgAdminEventRsvpCounts = _e),
-      (l.loadOrgAdminDirectory = fe),
-      (l.loadOrgAdminManagedGroups = ge),
-      (l.loadOrgAdminGroup = he),
-      (l.addOrgManagedGroup = ye),
-      (l.addOrgManagedChannel = Ce),
-      (l.inviteOrgMembers = be),
-      (l.sendOrgManagedGroupEmailInvites = ve),
-      (l.submitOrgBulkGroupRequest = Se),
-      (l.getOrgAdminServerFailureReason = Pe));
+    ((l.MAX_ORG_DIRECTORY_MEMBERS = ee),
+      (l.loadOrgAdminOrgs = ne),
+      (l.updateOrgAdminSettings = re),
+      (l.loadOrgAdminRoster = oe),
+      (l.applyOrgAdminRosterChanges = ae),
+      (l.removeOrgAdminRosterEntries = ie),
+      (l.setOrgAdminMemberRole = se),
+      (l.removeOrgAdminMember = ue),
+      (l.leaveOrg = ce),
+      (l.loadOrgAdminMemberSearchPage = de),
+      (l.loadOrgAdminChannels = me),
+      (l.loadOrgAdminChannelAdmins = pe),
+      (l.loadOrgAdminEvents = _e),
+      (l.loadOrgAdminEventRsvpCounts = fe),
+      (l.loadOrgAdminDirectory = ge),
+      (l.loadOrgAdminManagedGroups = he),
+      (l.loadOrgAdminGroup = ye),
+      (l.addOrgManagedGroup = Ce),
+      (l.addOrgManagedChannel = be),
+      (l.inviteOrgMembers = ve),
+      (l.sendOrgManagedGroupEmailInvites = Se),
+      (l.submitOrgBulkGroupRequest = Re),
+      (l.getOrgAdminServerFailureReason = Ne));
   },
   98,
 );

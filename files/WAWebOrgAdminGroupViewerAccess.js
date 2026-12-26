@@ -1,6 +1,12 @@
 __d(
   "WAWebOrgAdminGroupViewerAccess",
-  ["WAWebNoop", "WAWebOrgAdminGroupMembers", "WAWebSchemaGroupMetadata"],
+  [
+    "WAWebGroupMetadataCollection",
+    "WAWebNoop",
+    "WAWebOrgAdminGroupMembers",
+    "WAWebOrgAdminGroupParticipantsAction",
+    "WAWebSchemaGroupMetadata",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = ["change:memberAddMode", "change:stale"],
       s = ["bulk_add", "bulk_remove", "change:isAdmin", "reset"];
@@ -21,7 +27,7 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(m(e, t, n));
+      })(p(e, t, n));
     }
     function c(e, t, n) {
       return (function (e) {
@@ -31,9 +37,23 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(m(e, t, n));
+      })(p(e, t, n));
     }
-    function d(t, n) {
+    function d(e, t) {
+      var n;
+      return (
+        ((n = e.participants) == null
+          ? void 0
+          : n.some(function (e) {
+              var n = e.lid;
+              return n === t;
+            })) === !0 ||
+        r("WAWebGroupMetadataCollection").get(
+          o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(e.gid),
+        ) != null
+      );
+    }
+    function m(t, n) {
       var o = t == null ? void 0 : t.groupMetadata;
       if (o == null) return r("WAWebNoop");
       var a = o.participants;
@@ -45,7 +65,7 @@ __d(
         }
       );
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       var r;
       if (e == null || t == null) return "unknown";
       var a =
@@ -55,18 +75,18 @@ __d(
               var n = e.lid;
               return n === t;
             });
-      if (a != null) return a.role === "MEMBER" && !p(n) ? "member" : "admin";
-      var i = _(n, e.participantCount);
+      if (a != null) return a.role === "MEMBER" && !_(n) ? "member" : "admin";
+      var i = f(n, e.participantCount);
       return i === "unknown" &&
         o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e)
         ? "none"
         : i;
     }
-    function p(e) {
+    function _(e) {
       var t = e == null ? void 0 : e.groupMetadata;
       return t != null && !t.stale && t.participants.iAmAdmin();
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = e == null ? void 0 : e.groupMetadata;
       if (n == null) return "unknown";
       var r = n.participants,
@@ -81,7 +101,8 @@ __d(
     }
     ((l.canAddOrgAdminGroupMembers = u),
       (l.canManageOrgAdminGroupMembers = c),
-      (l.subscribeToOrgAdminGroupViewerAccess = d));
+      (l.canViewerBeInOrgAdminGroup = d),
+      (l.subscribeToOrgAdminGroupViewerAccess = m));
   },
   98,
 );

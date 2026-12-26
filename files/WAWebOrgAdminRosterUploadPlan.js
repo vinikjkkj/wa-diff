@@ -17,7 +17,7 @@ __d(
     function m(e, t) {
       var n = new Set(),
         r = e.map(function (e) {
-          return w(e, t);
+          return A(e, t);
         }),
         a = r.includes("member_tag");
       return e.map(function (e, t) {
@@ -53,7 +53,7 @@ __d(
         o = e.getSecondaryMemberTag,
         a = e.roster,
         i = e.table,
-        l = T(a),
+        l = D(a),
         s = new Set(),
         u = {
           memberTag: t.includes("member_tag"),
@@ -63,20 +63,23 @@ __d(
         d = i.rows.map(function (e) {
           var a,
             i = n.get(e.rowNumber),
-            d = R(e, t, i, { getMemberTag: r, getSecondaryMemberTag: o }),
-            m = v(d),
-            p = d.email == null ? null : D(d.email),
-            _ = p == null ? null : (a = l.get(p)) != null ? a : null,
-            f = p != null && s.has(p);
+            d = C(i),
+            m = d == null ? i : null,
+            p = L(e, t, m, { getMemberTag: r, getSecondaryMemberTag: o }),
+            _ = S(p),
+            f = p.email == null ? null : x(p.email),
+            g = f == null ? null : (a = l.get(f)) != null ? a : null,
+            h = f != null && s.has(f);
           return (
-            m.length === 0 && p != null && !f && s.add(p),
-            b({
-              cells: d,
-              fixed: i != null,
+            _.length === 0 && f != null && !h && s.add(f),
+            v({
+              cells: p,
+              fixed: m != null,
               lastNameMapped: c,
-              match: _,
-              missing: m,
-              repeated: f,
+              match: g,
+              missing: _,
+              rejectedFix: d,
+              repeated: h,
               row: e,
               tagColumnsMapped: u,
             })
@@ -116,7 +119,7 @@ __d(
             ? [{ entry: t.entry, rowNumber: t.rowNumber }]
             : a.has(e)
               ? []
-              : [{ entry: M(e), rowNumber: null }];
+              : [{ entry: w(e), rowNumber: null }];
         }),
         e.added.map(function (e) {
           var t = e.entry,
@@ -132,22 +135,23 @@ __d(
             return t == null ? [] : [t.id];
           }),
         ),
-        r =
-          n.size === 0
-            ? []
-            : t.filter(function (e) {
-                return !n.has(e.id);
-              }),
-        o = r.filter(function (e) {
+        r = t.length > 0 && n.size === 0,
+        o = r
+          ? []
+          : t.filter(function (e) {
+              return !n.has(e.id);
+            }),
+        a = o.filter(function (e) {
           return e.memberLID == null;
         });
       return {
-        joined: r.filter(function (e) {
+        joined: o.filter(function (e) {
           return e.memberLID != null;
         }),
-        removed: o.filter(C),
-        withoutEmail: o.filter(function (e) {
-          return !C(e);
+        nobodyMatched: r,
+        removed: a.filter(b),
+        withoutEmail: a.filter(function (e) {
+          return !b(e);
         }),
       };
     }
@@ -157,9 +161,9 @@ __d(
         r = (t = (n = e.phone) == null ? void 0 : n.trim()) != null ? t : "";
       return s.filter(function (t) {
         return t === "name"
-          ? e.name != null && !x(e.name.trim())
+          ? e.name != null && !$(e.name.trim())
           : t === "last_name"
-            ? e.lastName != null && !$(e.lastName.trim())
+            ? e.last_name != null && !P(e.last_name.trim())
             : t === "email"
               ? e.email != null &&
                 !o("WAWebOrgAdminInviteMembersUtils").isWellFormedOrgEmail(
@@ -179,49 +183,54 @@ __d(
       });
     }
     function C(e) {
+      return e != null && y(e).length > 0 ? e : null;
+    }
+    function b(e) {
       var t = e.emailAddress;
       return (
         t != null &&
         o("WAWebOrgAdminInviteMembersUtils").isWellFormedOrgEmail(t.trim())
       );
     }
-    function b(e) {
+    function v(e) {
       var t = e.cells,
         n = e.fixed,
         r = e.lastNameMapped,
         a = e.match,
         i = e.missing,
-        l = e.repeated,
-        s = e.row,
-        u = e.tagColumnsMapped,
-        c = a == null ? N(t) : L(a, t, u, r),
-        d = a == null ? [] : E(a, c);
+        l = e.rejectedFix,
+        s = e.repeated,
+        u = e.row,
+        c = e.tagColumnsMapped,
+        d = a == null ? M(t) : E(a, t, c, r),
+        m = a == null ? [] : k(a, d);
       return {
-        cells: s.cells,
-        changes: d,
+        cells: u.cells,
+        changes: m,
         emailText: t.emailText,
-        entry: c,
+        entry: d,
         fixed: n,
         match: a,
         memberTag: t.memberTag,
         missing: i,
         name: o("WAWebOrgMemberDisplayName").getOrgMemberFullName(
-          c.name,
-          c.lastName,
+          d.name,
+          d.lastName,
         ),
         phoneText: t.phoneText,
-        rowNumber: s.rowNumber,
+        rejectedFix: l,
+        rowNumber: u.rowNumber,
         secondaryMemberTag: t.secondaryMemberTag,
-        status: S(i, l, a, d),
+        status: R(i, s, a, m),
       };
     }
-    function v(e) {
+    function S(e) {
       return s.filter(function (t) {
         var n;
         return t === "name"
-          ? !x(e.name)
+          ? !$(e.name)
           : t === "last_name"
-            ? !$((n = e.lastName) != null ? n : "")
+            ? !P((n = e.lastName) != null ? n : "")
             : t === "email"
               ? e.email == null
               : t === "phone"
@@ -234,7 +243,7 @@ __d(
                   })();
       });
     }
-    function S(e, t, n, r) {
+    function R(e, t, n, r) {
       return e.includes("email")
         ? "incomplete"
         : e.length > 0
@@ -247,7 +256,7 @@ __d(
                 ? "updated"
                 : "unchanged";
     }
-    function R(e, t, n, r) {
+    function L(e, t, n, r) {
       var a,
         i,
         l,
@@ -268,7 +277,7 @@ __d(
         _ = d("member_tag"),
         f = d("secondary_member_tag"),
         g = (
-          (l = n == null ? void 0 : n.lastName) != null ? l : d("last_name")
+          (l = n == null ? void 0 : n.last_name) != null ? l : d("last_name")
         ).trim();
       return {
         email: o("WAWebOrgAdminInviteMembersUtils").isWellFormedOrgEmail(m)
@@ -288,7 +297,7 @@ __d(
         secondaryMemberTag: f === "" ? null : c(f),
       };
     }
-    function L(e, t, n, r) {
+    function E(e, t, n, r) {
       var o, a;
       return {
         emailAddress: e.emailAddress,
@@ -303,7 +312,7 @@ __d(
           : e.secondaryMemberTag,
       };
     }
-    function E(e, t) {
+    function k(e, t) {
       var n,
         r,
         a,
@@ -321,9 +330,9 @@ __d(
             : null) && u.push("last_name"),
         ((l = t.memberTag) != null ? l : null) !==
           ((s = e.memberTag) != null ? s : null) && u.push("member_tag"),
-        k(t.secondaryMemberTag) !== k(e.secondaryMemberTag) &&
+        I(t.secondaryMemberTag) !== I(e.secondaryMemberTag) &&
           u.push("secondary_member_tag"),
-        I(
+        T(
           t.phoneNumber,
           e.phoneNumber,
           o("WAWebOrgAdminGroupCandidate").normalizeOrgAdminRosterPhoneNumber,
@@ -331,31 +340,31 @@ __d(
         u
       );
     }
-    function k(e) {
+    function I(e) {
       return e === "" ? null : e != null ? e : null;
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       return (e == null ? null : n(e)) === (t == null ? null : n(t));
     }
-    function T(e) {
+    function D(e) {
       var t = new Map();
       for (var n of e) {
         var r = n.emailAddress;
-        r != null && !t.has(D(r)) && t.set(D(r), n);
+        r != null && !t.has(x(r)) && t.set(x(r), n);
       }
       return t;
     }
-    function D(e) {
+    function x(e) {
       return e.trim().toLowerCase();
     }
-    function x(e) {
-      var t = e.normalize("NFC");
-      return t !== "" && P(t) <= u && !d.test(t.replace(c, ""));
-    }
     function $(e) {
-      return e === "" || x(e);
+      var t = e.normalize("NFC");
+      return t !== "" && N(t) <= u && !d.test(t.replace(c, ""));
     }
     function P(e) {
+      return e === "" || $(e);
+    }
+    function N(e) {
       var t = 0;
       for (var n of Array.from(e)) {
         var r,
@@ -370,7 +379,7 @@ __d(
       }
       return t;
     }
-    function N(e) {
+    function M(e) {
       var t = {
         emailAddress: e.email,
         lastName: e.lastName,
@@ -384,7 +393,7 @@ __d(
             secondaryMemberTag: e.secondaryMemberTag,
           });
     }
-    function M(e) {
+    function w(e) {
       return {
         emailAddress: e.emailAddress,
         lastName: e.lastName,
@@ -394,7 +403,7 @@ __d(
         secondaryMemberTag: e.secondaryMemberTag,
       };
     }
-    function w(e, t) {
+    function A(e, t) {
       if (
         o("WAWebOrgAdminRosterCSVParser").isOrgAdminRosterCSVWholeNameHeader(e)
       )
@@ -402,19 +411,19 @@ __d(
       var n = o("WAWebOrgAdminRosterCSVParser").getOrgAdminRosterCSVHeaderField(
         e,
       );
-      return n == null || n === "member_tag" ? A(e, t) : n;
+      return n == null || n === "member_tag" ? F(e, t) : n;
     }
-    function A(e, t) {
+    function F(e, t) {
       var n = o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e);
       return n === ""
         ? null
-        : F(t == null ? void 0 : t.memberTagName, n)
+        : O(t == null ? void 0 : t.memberTagName, n)
           ? "member_tag"
-          : F(t == null ? void 0 : t.secondaryMemberTagName, n)
+          : O(t == null ? void 0 : t.secondaryMemberTagName, n)
             ? "secondary_member_tag"
             : null;
     }
-    function F(e, t) {
+    function O(e, t) {
       return (
         e != null &&
         o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e) === t
@@ -427,9 +436,9 @@ __d(
       (l.getOrgAdminRosterUploadReplacement = g),
       (l.getOrgAdminRosterUploadPeopleNotInFile = h),
       (l.getOrgAdminRosterUploadFixErrors = y),
-      (l.isValidName = x),
-      (l.isValidLastName = $),
-      (l.toEntryInput = M));
+      (l.isValidName = $),
+      (l.isValidLastName = P),
+      (l.toEntryInput = w));
   },
   98,
 );
