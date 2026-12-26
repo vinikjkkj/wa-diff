@@ -6,8 +6,7 @@ __d(
     "AdsPromoAdsStickySettingStoreSourceLoadedQuery.graphql",
     "AdsPromoAdsStickySettingStoreSourceServerQuery.graphql",
     "AdsPromoAdsStickySettingStoreSource_clearDraftProductCatalogsMutation.graphql",
-    "IncentivesAdsManagerUtils",
-    "PromoAdsAdsManagerCouponCodeUtils",
+    "FBLogger",
     "RelayHooks",
     "RelayModern",
     "ReverseInteropStoreSourceBase",
@@ -135,37 +134,43 @@ __d(
                 updater: function (t, n) {
                   return _(t);
                 },
-                onError: function (r) {
-                  o("IncentivesAdsManagerUtils").logEvent(
-                    o("PromoAdsAdsManagerCouponCodeUtils")
-                      .PromoAdsAdsManagerEvent
-                      .PROMO_ADS_CLEAR_DRAFT_CATALOGS_FAILED,
-                    n,
-                    t,
-                    "clearPromo=" + String(s) + ",clearEmail=" + String(u),
-                    r.message,
-                  );
+                onError: function (t) {
+                  r("FBLogger")("ads")
+                    .catching(t)
+                    .warn(
+                      "clearDraftProductCatalogs mutation failed in sticky setting store",
+                    );
                 },
               });
             }
           }),
           (n.updateAlwaysOnFlags = function (t, n) {
             var e = n.email,
-              a = n.promo,
-              i = p(t),
-              l = o("AdsPromoAdsStickySettingBatchStoreRelayId").getRelayId(t);
+              a = n.productCatalogEmailId,
+              i = n.productCatalogPromoId,
+              l = n.promo,
+              s = p(t),
+              u = o("AdsPromoAdsStickySettingBatchStoreRelayId").getRelayId(t);
             r("relay-runtime/mutations/commitLocalUpdate")(
               this.__environment,
               function (t) {
-                var n = t.get(i);
+                var n = t.get(s);
                 if (
-                  (n == null || n.setValue(a, "is_always_on_enabled_promo"),
+                  (n == null || n.setValue(l, "is_always_on_enabled_promo"),
                   n == null || n.setValue(e, "is_always_on_enabled_email"),
+                  i !== void 0 &&
+                    (n == null || n.setValue(i, "product_catalog_promo_id")),
+                  a !== void 0 &&
+                    (n == null || n.setValue(a, "product_catalog_email_id")),
                   r("gkx")("3731"))
                 ) {
-                  var o = t.get(l);
-                  (o == null || o.setValue(a, "is_always_on_enabled_promo"),
-                    o == null || o.setValue(e, "is_always_on_enabled_email"));
+                  var o = t.get(u);
+                  (o == null || o.setValue(l, "is_always_on_enabled_promo"),
+                    o == null || o.setValue(e, "is_always_on_enabled_email"),
+                    i !== void 0 &&
+                      (o == null || o.setValue(i, "product_catalog_promo_id")),
+                    a !== void 0 &&
+                      (o == null || o.setValue(a, "product_catalog_email_id")));
                 }
               },
             );

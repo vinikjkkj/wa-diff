@@ -1,6 +1,11 @@
 __d(
   "AdsArDataContainerUtils",
-  ["AdsAPIObjectives", "AdsCallToActionTypes", "vulture"],
+  [
+    "AdsAPIObjectives",
+    "AdsCallToActionTypes",
+    "AdsReadonlyRecordUtils",
+    "vulture",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -19,7 +24,11 @@ __d(
     function c(e, t) {
       r("vulture")("LnifuTjvGZDXY6B1ayDUPBaiOuY=");
       var n = e.getEffectAttachment();
-      return n != null ? e.setEffectAttachment(n.set("ctaUri", t)) : e;
+      return n != null
+        ? e.setEffectAttachment(
+            o("AdsReadonlyRecordUtils").updateReadonly(n, { ctaUri: t }),
+          )
+        : e;
     }
     function d(e) {
       var t = e != null ? e.ctaType : null;

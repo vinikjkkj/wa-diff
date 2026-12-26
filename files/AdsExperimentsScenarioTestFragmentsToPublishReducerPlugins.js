@@ -9,11 +9,12 @@ __d(
     "AdsCampaignLiveListDataManager",
     "AdsDataAtom",
     "AdsDismissToastCardAction",
-    "AdsExperimentsFunnelLogger",
+    "AdsExperimentsLogCreationDataAction",
     "AdsTALRoutingReportICERoute",
     "AdsTALStudyType",
     "JSResource",
     "Laminar",
+    "Promise",
     "URI",
     "adsExperimentsGetStudyPublishFailedToastCard",
     "immutable",
@@ -23,7 +24,8 @@ __d(
     "use strict";
     var e,
       s,
-      u = {
+      u,
+      c = {
         reduce: function (t, n) {
           var e,
             o,
@@ -40,27 +42,43 @@ __d(
           });
         },
       },
-      c = {
-        reduce: function (n, a) {
-          var t = a.fragmentIDs,
-            l = n.studyIDToFragmentsData;
-          if (l.size > 0 && t != null && t.length > 0) {
-            var s = new Set();
-            (l.forEach(function (e, n) {
+      d = {
+        reduce: function (a, l) {
+          var t = l.fragmentIDs,
+            s = a.studyIDToFragmentsData;
+          if (s.size > 0 && t != null && t.length > 0) {
+            var c = new Set();
+            (s.forEach(function (e, n) {
               for (var r = 0; r < t.length; r++) {
                 var o = t[r],
                   a = e.fragmentIDs.get(o);
-                a != null && s.add(n);
+                a != null && c.add(n);
               }
             }),
-              s.forEach(function (t) {
-                (r("AdsExperimentsFunnelLogger").logCreationAction({
-                  name: "DEBUG",
-                  debugActionName: "study_cancel_by_fragment_fail_to_publish",
-                  actionPayloadValues: new Map([["study_id", t]]),
-                }),
+              c.forEach(function (t) {
+                (r("promiseDone")(
+                  (u || (u = n("Promise"))).resolve({}),
+                  function () {
+                    r("AdsExperimentsLogCreationDataAction").dispatch(
+                      {
+                        creationAction: {
+                          actionPayloadValues: new Map([["study_id", t]]),
+                          debugActionName:
+                            "study_cancel_by_fragment_fail_to_publish",
+                          name: "DEBUG",
+                        },
+                      },
+                      {
+                        line: "101",
+                        module:
+                          "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins.js",
+                        moduleID: i.id,
+                      },
+                    );
+                  },
+                ),
                   r("promiseDone")(o("AdStudyGraphAPIUtils").deleteAdStudy(t)),
-                  (l = l.remove(t)),
+                  (s = s.remove(t)),
                   (e || (e = r("AdsDataAtom"))).addPostDispatchCallback(
                     function () {
                       r("AdsAddToastCardAction").dispatch(
@@ -73,7 +91,7 @@ __d(
                               r("AdsDismissToastCardAction").dispatch(
                                 { id: t },
                                 {
-                                  line: "112",
+                                  line: "118",
                                   module:
                                     "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins.js",
                                   moduleID: i.id,
@@ -83,7 +101,7 @@ __d(
                           }),
                         },
                         {
-                          line: "108",
+                          line: "114",
                           module:
                             "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins.js",
                           moduleID: i.id,
@@ -93,10 +111,10 @@ __d(
                   ));
               }));
           }
-          return babelHelpers.extends({}, n, { studyIDToFragmentsData: l });
+          return babelHelpers.extends({}, a, { studyIDToFragmentsData: s });
         },
       },
-      d = {
+      m = {
         reduce: o("Laminar").withFluxSelectors(
           { accountLoader: r("AdsAccountStore").getSelectedAccount },
           function (t, n, a) {
@@ -164,7 +182,7 @@ __d(
                                       r("AdsDismissToastCardAction").dispatch(
                                         { id: t },
                                         {
-                                          line: "187",
+                                          line: "193",
                                           module:
                                             "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins.js",
                                           moduleID: i.id,
@@ -174,7 +192,7 @@ __d(
                                   }),
                                 },
                                 {
-                                  line: "170",
+                                  line: "176",
                                   module:
                                     "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins.js",
                                   moduleID: i.id,
@@ -205,9 +223,9 @@ __d(
           },
         ),
       };
-    ((l.AdsExperimentsScenarioTestAddFragmentsToPublishReducerPlugin = u),
-      (l.AdsExperimentsScenarioTestFragmentsPublishFailedReducerPlugin = c),
-      (l.AdsExperimentsScenarioTestFragmentsPublishCompletedReducerPlugin = d));
+    ((l.AdsExperimentsScenarioTestAddFragmentsToPublishReducerPlugin = c),
+      (l.AdsExperimentsScenarioTestFragmentsPublishFailedReducerPlugin = d),
+      (l.AdsExperimentsScenarioTestFragmentsPublishCompletedReducerPlugin = m));
   },
   98,
 );

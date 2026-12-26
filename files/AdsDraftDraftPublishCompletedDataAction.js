@@ -3,6 +3,7 @@ __d(
   [
     "AdStudiesImpactingAdStudiesProvider",
     "AdStudiesImpactingReloadStudyReducerPlugins",
+    "AdsAPFShowFlowOnPublishBlockReducerPlugin",
     "AdsAdObjectVersionCacheBreakDataProvider",
     "AdsArDataContainerProvider",
     "AdsAudioSwapPublishedMediaIdsDataProvider",
@@ -19,7 +20,6 @@ __d(
     "AdsDraftDraftPublishCompletedCampaignGroupReducerPlugin",
     "AdsDraftDraftPublishCompletedCampaignReducerPlugin",
     "AdsDraftDraftPublishCompletedDataReducerPlugin",
-    "AdsDraftDraftPublishCompletedRecommendationsTimestampReducerPlugin",
     "AdsDraftDraftPublishCompletedSignalLossLimitsReducerPlugin",
     "AdsDraftPublishAdsDraftDraftPublishCompletedDataReducerPlugin",
     "AdsDraftPublishDataProvider",
@@ -39,26 +39,23 @@ __d(
     "AdsExperimentsOptedInCampaignGroupPublishedLoggerPlugin",
     "AdsExperimentsScenarioTestFragmentsDataToPublishProvider",
     "AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins",
-    "AdsExperimentsTestRecommendationEligibilityFetchKeyProvider",
-    "AdsExperimentsTestRecommendationEligibilityFetchKeyReducerPlugin",
     "AdsExperimentsToolbarTestButtonModalProvider",
     "AdsInformedCampaignCreationPublishCompletedLoggerPlugin",
     "AdsInstreamVideosDefaultOptInDuplicationProvider",
-    "AdsMgmtAdgroupDataFieldGranularProvider",
+    "AdsIntegrityChallengeFlowProvider",
     "AdsMgmtAdgroupDynamicFieldGranularProvider",
-    "AdsMgmtAdgroupOnDraftPublishCompleteReducerPlugin",
     "AdsMgmtCampaignDynamicFieldGranularProvider",
     "AdsMgmtCampaignGroupDynamicFieldGranularProvider",
     "AdsMgmtDynamicAdgroupOnDraftPublishCompleteReducerPlugin",
     "AdsMgmtDynamicCampaignGroupOnDraftPublishCompleteReducerPlugin",
     "AdsMgmtDynamicCampaignOnDraftPublishCompleteReducerPlugin",
-    "AdsMgmtGuidanceEngineRecommendationsTimestampProvider",
     "AdsPEDeletionPreviewModalProvider",
     "AdsPEFetchDeletionPreviewModalReducerPlugin",
     "AdsPEGroupProvider",
     "AdsPEGroupReducerPlugins",
     "AdsPromoAdsStickySettingOnPublishCompletedLoggerPlugin",
     "AdsRelayFetchKeyUpdateReducerPlugin",
+    "AdsSABRCTACreationSessionLifecycleLoggerPlugins",
     "AdsSignalLossLimitsDataProvider",
     "AdsTypeaheadCampaignGroupProvider",
     "AdsTypeaheadCampaignProvider",
@@ -76,6 +73,12 @@ __d(
             n("AdStudiesImpactingReloadStudyReducerPlugins")
               .AdStudiesImpactingAdStudiesDraftPublishCompleteReducerPlugin,
             n("AdStudiesImpactingAdStudiesProvider"),
+            {},
+            "",
+          ),
+          n("Laminar").__createReducer(
+            n("AdsAPFShowFlowOnPublishBlockReducerPlugin"),
+            n("AdsIntegrityChallengeFlowProvider"),
             {},
             "",
           ),
@@ -124,14 +127,6 @@ __d(
           n("Laminar").__createReducer(
             n("AdsDraftDraftPublishCompletedDataReducerPlugin"),
             n("AdsInstreamVideosDefaultOptInDuplicationProvider"),
-            {},
-            "",
-          ),
-          n("Laminar").__createReducer(
-            n(
-              "AdsDraftDraftPublishCompletedRecommendationsTimestampReducerPlugin",
-            ),
-            n("AdsMgmtGuidanceEngineRecommendationsTimestampProvider"),
             {},
             "",
           ),
@@ -198,20 +193,6 @@ __d(
             n("AdsExperimentsScenarioTestFragmentsToPublishReducerPlugins")
               .AdsExperimentsScenarioTestFragmentsPublishCompletedReducerPlugin,
             n("AdsExperimentsScenarioTestFragmentsDataToPublishProvider"),
-            {},
-            "",
-          ),
-          n("Laminar").__createReducer(
-            n(
-              "AdsExperimentsTestRecommendationEligibilityFetchKeyReducerPlugin",
-            ),
-            n("AdsExperimentsTestRecommendationEligibilityFetchKeyProvider"),
-            {},
-            "",
-          ),
-          n("Laminar").__createReducer(
-            n("AdsMgmtAdgroupOnDraftPublishCompleteReducerPlugin"),
-            n("AdsMgmtAdgroupDataFieldGranularProvider"),
             {},
             "",
           ),
@@ -295,6 +276,17 @@ __d(
       function () {
         var e;
         return [
+          n("ifRequired_FOR_LAMINAR_CODEGEN")(
+            "AdsCPASCouponPublishLoggerPlugin",
+            function (e) {
+              return n("Laminar").__createLogger(
+                "AdsCPASCouponPublishLoggerPlugin",
+                e,
+                {},
+                ["AdsMgmtRegistry"],
+              );
+            },
+          ),
           (e = n("Laminar")).__createLogger(
             "AdsCPASCreationDefaultingPublishLoggerPlugin",
             n("AdsCPASCreationDefaultingPublishLoggerPlugin"),
@@ -342,9 +334,22 @@ __d(
             n("AdsPromoAdsStickySettingOnPublishCompletedLoggerPlugin"),
             {},
           ),
+          e.__createLogger(
+            "AdsSABRCTACreationSessionLifecycleLoggerPlugins.onPublishComplete",
+            n("AdsSABRCTACreationSessionLifecycleLoggerPlugins")
+              .onPublishComplete,
+            {},
+          ),
         ];
       },
       "AdsDraft.DRAFT.PUBLISH_COMPLETED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

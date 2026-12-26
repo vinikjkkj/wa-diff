@@ -1,6 +1,6 @@
 __d(
   "VideoAdsCreationTypedLogger",
-  ["GeneratedLoggerUtils"],
+  ["GeneratedLoggerUtils_DO_NOT_USE"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "VideoAdsCreationLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "VideoAdsCreationLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "VideoAdsCreationLoggerConfig",
               this.$1,
               t,
@@ -69,7 +69,7 @@ __d(
           (t.setCopyConversionOptions = function (t) {
             return (
               (this.$1.copy_conversion_options = n(
-                "GeneratedLoggerUtils",
+                "GeneratedLoggerUtils_DO_NOT_USE",
               ).serializeVector(t)),
               this
             );
@@ -152,7 +152,7 @@ __d(
           (t.setPassedDuplicationGks = function (t) {
             return (
               (this.$1.passed_duplication_gks = n(
-                "GeneratedLoggerUtils",
+                "GeneratedLoggerUtils_DO_NOT_USE",
               ).serializeVector(t)),
               this
             );

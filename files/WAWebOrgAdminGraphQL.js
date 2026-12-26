@@ -835,15 +835,10 @@ __d(
         if (a == null) return null;
         r.push(a);
       }
-      var i = e.is_truncated,
-        l = e.total_count;
-      return typeof i != "boolean" || (l != null && typeof l != "number")
+      var i = e.is_truncated;
+      return typeof i != "boolean"
         ? null
-        : babelHelpers.extends({}, Fe(t), {
-            entries: r,
-            isTruncated: i,
-            totalCount: l != null ? l : i ? null : r.length,
-          });
+        : babelHelpers.extends({}, Fe(t), { entries: r, isTruncated: i });
     }
     function Fe(e) {
       var t, n;

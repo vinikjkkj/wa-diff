@@ -24,6 +24,7 @@ __d(
         WHATSAPP_BUSINESS_ACCOUNT: 19,
         OFFLINE_DATASET: 20,
         NON_AD_OBJECT: 24,
+        CRM_CONTACT: 25,
         AD_L2_L3: 21,
         MESSAGES: 23,
         SAVED_AUDIENCE: 22,

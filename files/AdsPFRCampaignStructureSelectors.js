@@ -24,24 +24,38 @@ __d(
           e.parentCampaignGroupIDsSelector.ad.getStores("ad_set"),
         ),
         function () {
-          return c();
+          return c(r("AdsEditorCampaignStructureStore"));
         },
         { name: i.id + ".campaignStructurePFRCampaignGroupIDsSelector" },
       ),
-      c = function () {
-        var e = r("AdsEditorCampaignStructureStore")
-            .getState()
-            .campaignGroupIDs.toArray(),
-          t = r("AdsEditorCampaignStructureStore").getState().selectedIDs;
+      c = function (t) {
+        var e = t.getState().campaignGroupIDs.toArray(),
+          n = t.getState().selectedIDs;
         if (
-          t.length !== 0 &&
+          n.length !== 0 &&
           !o("AdsCrepePerformanceUtils").isCreationPackage()
         ) {
-          var n = r("AdsEditorCampaignStructureStore").getState().currentLevel,
-            a = o("AdsCampaignStructureSelectors")
-              .parentCampaignGroupIDsSelector[n];
-          if (a == null) return s;
-          var i = a("campaign");
+          var a = t.getState().currentLevel,
+            i;
+          switch (a) {
+            case "campaign":
+              i = o(
+                "AdsCampaignStructureSelectors",
+              ).parentCampaignGroupIDsSelector.campaign("campaign");
+              break;
+            case "ad_set":
+              i = o(
+                "AdsCampaignStructureSelectors",
+              ).parentCampaignGroupIDsSelector.ad_set("campaign");
+              break;
+            case "ad":
+              i = o(
+                "AdsCampaignStructureSelectors",
+              ).parentCampaignGroupIDsSelector.ad("campaign");
+              break;
+            default:
+              return s;
+          }
           return i.hasValue() ? i.getValueEnforcing() : s;
         }
         if (e.length === 0 && r("isAdsSimpleCreateSurface")()) {

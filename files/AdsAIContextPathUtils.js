@@ -29,18 +29,19 @@ __d(
       x = "/manage/adsets",
       $ = "/manage/ads",
       P = "/manage/creation_package",
-      N = "/insights",
-      M = "/edit",
-      w = "/edit/standalone",
-      A = "/history",
-      F = "/reporting",
-      O = "/audiences",
-      B = "/manage/advertising_settings",
-      W = "/manage/ad_account_settings";
-    function q() {
+      N = "/manage/simple_create",
+      M = "/insights",
+      w = "/edit",
+      A = "/edit/standalone",
+      F = "/history",
+      O = "/reporting",
+      B = "/audiences",
+      W = "/manage/advertising_settings",
+      q = "/manage/ad_account_settings";
+    function U() {
       return new URL(window.location.href);
     }
-    function U() {
+    function V() {
       var e = window.location.pathname;
       return I.some(function (t) {
         return e === t;
@@ -57,16 +58,17 @@ __d(
       (i.L2_PATHNAME = x),
       (i.L1_PATHNAME = $),
       (i.CREATION_PACKAGE_PATHNAME = P),
-      (i.INSIGHTS_TERMINAL_PATHNAME = N),
-      (i.EDIT_TERMINAL_PATHNAME = M),
-      (i.STANDALONE_EDIT_TERMINAL_PATHNAME = w),
-      (i.HISTORY_TERMINAL_PATHNAME = A),
-      (i.ADS_REPORTING_PATHNAME = F),
-      (i.AUDIENCES_PATHNAME = O),
-      (i.ADVERTISING_SETTINGS_PATHNAME = B),
-      (i.AD_ACCOUNT_SETTINGS_PATHNAME = W),
-      (i.getURLParams = q),
-      (i.getShouldHideL4SelectorOnMBS = U));
+      (i.SIMPLE_CREATE_PATHNAME = N),
+      (i.INSIGHTS_TERMINAL_PATHNAME = M),
+      (i.EDIT_TERMINAL_PATHNAME = w),
+      (i.STANDALONE_EDIT_TERMINAL_PATHNAME = A),
+      (i.HISTORY_TERMINAL_PATHNAME = F),
+      (i.ADS_REPORTING_PATHNAME = O),
+      (i.AUDIENCES_PATHNAME = B),
+      (i.ADVERTISING_SETTINGS_PATHNAME = W),
+      (i.AD_ACCOUNT_SETTINGS_PATHNAME = q),
+      (i.getURLParams = U),
+      (i.getShouldHideL4SelectorOnMBS = V));
   },
   66,
 );

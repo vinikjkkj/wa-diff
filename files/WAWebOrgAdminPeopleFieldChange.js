@@ -2,27 +2,25 @@ __d(
   "WAWebOrgAdminPeopleFieldChange",
   [
     "fbt",
-    "WAWebOrgAdminManagedRosterUtils",
-    "WAWebOrgAdminPeople",
+    "WAWebOrgAdminMemberTagOptions",
     "WAWebOrgAdminPersonEdit",
     "WAWebOrgAdminRosterUploadMessages",
     "WAWebOrgAdminRosterUploadPlan",
   ],
   function (t, n, r, o, a, i, l, s) {
-    function e(e, t) {
-      var n = [
+    function e(e) {
+      var t = [
         {
           field: "member_tag",
           values: o("WAWebOrgAdminPersonEdit").getOrgAdminPersonEditMemberTags(
             e,
-            t,
           ),
         },
         {
           field: "secondary_member_tag",
           values: Array.from(
             new Set(
-              t.flatMap(function (e) {
+              e.roster.flatMap(function (e) {
                 var t = e.secondaryMemberTag;
                 return t == null || t === "" ? [] : [t];
               }),
@@ -30,7 +28,7 @@ __d(
           ),
         },
       ];
-      return n
+      return t
         .filter(function (e) {
           var t = e.values;
           return t.length > 0;
@@ -75,43 +73,77 @@ __d(
             }),
           ).values(),
         ),
-        peopleCount: e.length - i + t.length,
+        peopleCount: e.length - i + c(t),
         skippedCount: i,
       };
     }
-    function c(e, t, n) {
+    function c(e) {
+      return new Set(
+        e.map(function (e) {
+          var t = e.id,
+            n = e.memberLID;
+          return n != null ? n : t;
+        }),
+      ).size;
+    }
+    function d(e, t, n) {
       var r = e.field,
         a = e.values,
-        i = o(
-          "WAWebOrgAdminManagedRosterUtils",
-        ).getWAWebOrgAdminRosterDetailsByMemberLID(n),
-        l = new Map(
+        i = new Map(
+          t.map(function (e) {
+            var t = e.lid,
+              n = e.memberTag;
+            return [t, r === "member_tag" ? n : null];
+          }),
+        );
+      for (var l of n) {
+        var s,
+          u = l.memberLID,
+          c = u != null && i.has(u) ? u : l;
+        i.set(c, (s = m(l, r)) != null ? s : i.get(c));
+      }
+      var d = new Map();
+      for (var p of i.values())
+        if (p != null) {
+          var _;
+          d.set(p, ((_ = d.get(p)) != null ? _ : 0) + 1);
+        }
+      var f = new Map(
+          a.map(function (e) {
+            return [
+              o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e),
+              e,
+            ];
+          }),
+        ),
+        g = new Map(
           a.map(function (e) {
             return [e, 0];
           }),
-        ),
-        s = [].concat(
-          t.map(function (e) {
-            return o("WAWebOrgAdminPeople").getOrgAdminMemberPerson(
-              e,
-              i.get(e.lid),
-            );
-          }),
-          o(
-            "WAWebOrgAdminManagedRosterUtils",
-          ).getWAWebOrgAdminRosterOnlyEntries(!0, n, t, "", null),
         );
-      for (var u of s) {
-        var c = d(u, r),
-          m = c == null ? null : l.get(c);
-        c != null && m != null && l.set(c, m + 1);
+      for (var h of d) {
+        var y = h[0],
+          C = h[1];
+        {
+          var b = g.has(y)
+            ? y
+            : f.get(
+                o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(
+                  y,
+                ),
+              );
+          if (b != null) {
+            var v;
+            g.set(b, ((v = g.get(b)) != null ? v : 0) + C);
+          }
+        }
       }
-      return l;
+      return g;
     }
-    function d(e, t) {
+    function m(e, t) {
       return t === "member_tag" ? e.memberTag : e.secondaryMemberTag;
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       var r = e.memberDirectoryEnabled,
         a = e.memberTagOptions,
         i = e.roster,
@@ -135,11 +167,11 @@ __d(
         roster: i,
         updates: l.map(function (e) {
           var r = e.id;
-          return h(r, t, n.get(r));
+          return C(r, t, n.get(r));
         }),
       };
     }
-    function p(e, t) {
+    function _(e, t) {
       var n =
         e === "member_tag"
           ? t == null
@@ -154,7 +186,7 @@ __d(
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
-    function _(e, t) {
+    function f(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -185,17 +217,25 @@ __d(
         );
       })(e);
     }
-    function f() {
+    function g() {
       return s._(/*BTDS*/ "");
     }
-    function g(e, t, n) {
+    function h(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._plural(n, "number"),
         s._param("field name", e),
         s._param("value", t),
       ]);
     }
-    function h(e, t, n) {
+    function y(e, t, n, r) {
+      return s._(/*BTDS*/ "", [
+        s._param("number of people changed", n, [0]),
+        s._plural(r, "number of people to change"),
+        s._param("field name", e),
+        s._param("value", t),
+      ]);
+    }
+    function C(e, t, n) {
       return {
         id: e,
         lastName: null,
@@ -208,13 +248,15 @@ __d(
     }
     ((l.getOrgAdminPeopleFieldChoices = e),
       (l.getOrgAdminPeopleFieldTarget = u),
-      (l.getOrgAdminPeopleFieldCounts = c),
-      (l.getOrgAdminPeopleFieldValue = d),
-      (l.getOrgAdminPeopleFieldRequest = m),
-      (l.getOrgAdminPeopleFieldChangeTitle = p),
-      (l.getOrgAdminPeopleFieldSaveError = _),
-      (l.getOrgAdminPeopleFieldSaveFailedMessage = f),
-      (l.getOrgAdminPeopleFieldChangedMessage = g));
+      (l.countOrgAdminRosterPeople = c),
+      (l.getOrgAdminPeopleFieldCounts = d),
+      (l.getOrgAdminPeopleFieldValue = m),
+      (l.getOrgAdminPeopleFieldRequest = p),
+      (l.getOrgAdminPeopleFieldChangeTitle = _),
+      (l.getOrgAdminPeopleFieldSaveError = f),
+      (l.getOrgAdminPeopleFieldSaveFailedMessage = g),
+      (l.getOrgAdminPeopleFieldChangedMessage = h),
+      (l.getOrgAdminPeopleFieldPartlyChangedMessage = y));
   },
   226,
 );

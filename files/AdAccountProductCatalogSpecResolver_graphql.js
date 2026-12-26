@@ -25,11 +25,6 @@ __d(
             kind: "LocalArgument",
             name: "legacy_account_id",
           },
-          {
-            defaultValue: !1,
-            kind: "LocalArgument",
-            name: "skip_unused_catalog_fields",
-          },
           { defaultValue: !1, kind: "LocalArgument", name: "skip_user_tasks" },
         ],
         t = {
@@ -64,17 +59,8 @@ __d(
           name: "state",
           storageKey: null,
         },
-        i = [
-          {
-            alias: null,
-            args: null,
-            kind: "ScalarField",
-            name: "count",
-            storageKey: null,
-          },
-        ],
-        l = [t],
-        s = [
+        i = [t],
+        l = [
           {
             kind: "Variable",
             name: "ad_account_id",
@@ -84,7 +70,7 @@ __d(
       return {
         argumentDefinitions: e,
         kind: "Fragment",
-        metadata: { vultureHash: "HPgiiTZOfV05oJOU1_UBxUxi7wE=" },
+        metadata: null,
         name: "AdAccountProductCatalogSpecResolver",
         selections: [
           {
@@ -126,37 +112,6 @@ __d(
                 storageKey: null,
               },
               {
-                condition: "skip_unused_catalog_fields",
-                kind: "Condition",
-                passingValue: !1,
-                selections: [
-                  {
-                    alias: null,
-                    args: null,
-                    kind: "ScalarField",
-                    name: "catalog_segment_filter",
-                    storageKey: null,
-                  },
-                  {
-                    alias: null,
-                    args: null,
-                    concreteType: "ProductCatalogFeedsConnection",
-                    kind: "LinkedField",
-                    name: "feeds",
-                    plural: !1,
-                    selections: i,
-                    storageKey: null,
-                  },
-                  {
-                    alias: null,
-                    args: null,
-                    kind: "ScalarField",
-                    name: "has_connected_event_sources",
-                    storageKey: null,
-                  },
-                ],
-              },
-              {
                 alias: null,
                 args: null,
                 kind: "ScalarField",
@@ -180,18 +135,11 @@ __d(
                     storageKey: null,
                   },
                   {
-                    condition: "skip_unused_catalog_fields",
-                    kind: "Condition",
-                    passingValue: !1,
-                    selections: [
-                      {
-                        alias: null,
-                        args: null,
-                        kind: "ScalarField",
-                        name: "payment_provider",
-                        storageKey: null,
-                      },
-                    ],
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "payment_provider",
+                    storageKey: null,
                   },
                   {
                     alias: null,
@@ -200,7 +148,7 @@ __d(
                     kind: "LinkedField",
                     name: "application",
                     plural: !1,
-                    selections: l,
+                    selections: i,
                     storageKey: null,
                   },
                   {
@@ -272,7 +220,7 @@ __d(
               n,
               {
                 alias: null,
-                args: s,
+                args: l,
                 kind: "ScalarField",
                 name: "has_issues_for_da",
                 storageKey: null,
@@ -284,7 +232,7 @@ __d(
                 selections: [
                   {
                     alias: null,
-                    args: s,
+                    args: l,
                     concreteType: "XFBCatalogSetupIssue",
                     kind: "LinkedField",
                     name: "catalog_issues_for_da",
@@ -304,14 +252,14 @@ __d(
               },
               {
                 alias: null,
-                args: s,
+                args: l,
                 kind: "ScalarField",
                 name: "cpas_ad_account_relationship",
                 storageKey: null,
               },
               {
                 alias: null,
-                args: s,
+                args: l,
                 kind: "ScalarField",
                 name: "catalog_to_ad_account_relationship",
                 storageKey: null,
@@ -356,7 +304,15 @@ __d(
                     kind: "LinkedField",
                     name: "connected_external_event_sources",
                     plural: !1,
-                    selections: i,
+                    selections: [
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "count",
+                        storageKey: null,
+                      },
+                    ],
                     storageKey: null,
                   },
                 ],
@@ -395,7 +351,7 @@ __d(
                 kind: "LinkedField",
                 name: "parent_catalog",
                 plural: !1,
-                selections: l,
+                selections: i,
                 storageKey: null,
               },
               {
@@ -492,11 +448,6 @@ __d(
                 kind: "Variable",
                 name: "legacy_account_id",
                 variableName: "legacy_account_id",
-              },
-              {
-                kind: "Variable",
-                name: "skip_unused_catalog_fields",
-                variableName: "skip_unused_catalog_fields",
               },
               {
                 kind: "Variable",

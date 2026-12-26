@@ -1,20 +1,20 @@
 __d(
   "AdsMgmt2025H2AttributionSettingBreakdownExpUtils",
-  ["gkx", "justknobx"],
-  function (t, n, r, o, a, i, l) {
+  [],
+  function (t, n, r, o, a, i) {
     "use strict";
     function e() {
-      return r("gkx")("2688") ? !0 : r("justknobx")._("2553");
+      return !0;
+    }
+    function l() {
+      return !0;
     }
     function s() {
-      return (r("gkx")("2688"), !0);
+      return !0;
     }
-    function u() {
-      return (r("gkx")("12712"), !0);
-    }
-    ((l.shouldEnableMCOSupportForAttributionBreakdown = e),
-      (l.shouldAccountSeeAttributionSettingBreakdown = s),
-      (l.shouldAccountSeeAttributionSettingBreakdownWithoutExposure = u));
+    ((i.shouldEnableMCOSupportForAttributionBreakdown = e),
+      (i.shouldAccountSeeAttributionSettingBreakdown = l),
+      (i.shouldAccountSeeAttributionSettingBreakdownWithoutExposure = s));
   },
-  98,
+  66,
 );

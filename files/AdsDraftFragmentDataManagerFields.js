@@ -14,6 +14,7 @@ __d(
         "ad_object_type",
         "ancestor_ad_object_ids",
         "business_folder",
+        "creator_id",
         "draft_version",
         "fragment_type",
         "fragment_version",

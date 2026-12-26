@@ -14,7 +14,7 @@ __d(
       ((e = r("ge")("blueBarDOMInspector") || document), (u = {}));
     }
     function p() {
-      var e = g();
+      var e = f();
       return e
         ? o("CSS").matchesSelector(e, "._5rmj") || r("Style").isFixed(e)
         : !1;
@@ -23,24 +23,9 @@ __d(
       return d("bar", "div._1s4v");
     }
     function f() {
-      return d("navRoot", "div._cx4") || _();
-    }
-    function g() {
       return d("maybeFixedRoot", "div._26aw");
     }
-    function h() {
-      return d("maybeFixedRootLoggedOut", "div._1pmx");
-    }
-    function y() {
-      return d("maybeFixedRootLogin", "div._53jh");
-    }
-    (m(),
-      (l.hasFixedBlueBar = p),
-      (l.getBar = _),
-      (l.getNavRoot = f),
-      (l.getMaybeFixedRoot = g),
-      (l.getLoggedOutRoot = h),
-      (l.getNewLoggedOutRoot = y));
+    (m(), (l.hasFixedBlueBar = p), (l.getBar = _), (l.getMaybeFixedRoot = f));
   },
   98,
 );

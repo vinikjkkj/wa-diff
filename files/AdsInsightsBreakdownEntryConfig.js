@@ -7,6 +7,7 @@ __d(
     "AdsInsightsDmaDeprecationUtils",
     "AdsInsightsGKByAccountDeprecated",
     "AdsInsightsMetricNames",
+    "AdsInsightsRelatedMediaBreakdownGating",
     "AdsManagerCSABreakdownUtils",
     "AdsMgmt2025H2AttributionSettingBreakdownExpUtils",
     "AdsMgmt2025H2ExperimentUtils",
@@ -106,7 +107,7 @@ __d(
       E = {
         entryType: "composite",
         breakdowns: ["age", "gender"],
-        name: s._(/*BTDS*/ "Age and gender"),
+        name: s._(/*BTDS*/ ""),
         unsupported: [
           "action_canvas_component_name",
           "action_device",
@@ -129,9 +130,7 @@ __d(
           "hourly_stats_aggregated_by_advertiser_time_zone",
           "hourly_stats_aggregated_by_audience_time_zone",
         ].concat(b),
-        tooltip: s._(
-          /*BTDS*/ "View your data by age range and gender. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       k = {
         entryType: "single",
@@ -143,9 +142,7 @@ __d(
       },
       I = { entryType: "single", breakdowns: ["place_page_id"] },
       T = { entryType: "single", breakdowns: ["country"] },
-      D = s._(
-        /*BTDS*/ "View your data by the audiences where you applied value rules. These values are estimated.",
-      ),
+      D = s._(/*BTDS*/ ""),
       x = {
         entryType: "composite",
         breakdowns: ["user_persona_id", "user_persona_name"],
@@ -161,16 +158,14 @@ __d(
           b,
         ),
         tooltip: D,
-        description: s._(/*BTDS*/ "Ads and ad sets only"),
+        description: s._(/*BTDS*/ ""),
         breakdownType: "demographics",
         hiddenFor: [r("AdsObjectTypes").CAMPAIGN_GROUP],
       },
       $ = {
         entryType: "composite",
         breakdowns: ["region_id", "region"],
-        tooltip: s._(
-          /*BTDS*/ "View your data by the region (such as state or province) where people live or were located when they saw your ads, depending on how you set your location targeting. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         name: u.region,
         unsupported: [
           "action_canvas_component_name",
@@ -231,10 +226,8 @@ __d(
         entryType: "composite",
         breakdowns: ["publisher_platform", "impression_device"],
         canSee: !0,
-        tooltip: s._(
-          /*BTDS*/ "View your data by platform (ex: Facebook, Instagram) where your ad was shown and devices people were using when they saw your ads. These values are estimated.",
-        ),
-        name: s._(/*BTDS*/ "Platform and device"),
+        tooltip: s._(/*BTDS*/ ""),
+        name: s._(/*BTDS*/ ""),
         unsupported: [
           "action_canvas_component_name",
           "action_reaction",
@@ -255,10 +248,8 @@ __d(
       B = {
         entryType: "composite",
         breakdowns: ["user_segment_key", "country"],
-        tooltip: s._(
-          /*BTDS*/ "View your data by new audiences, engaged audiences and existing customers. You can manage audience segments in Advertising settings.",
-        ),
-        name: s._(/*BTDS*/ "Country and audience segments"),
+        tooltip: s._(/*BTDS*/ ""),
+        name: s._(/*BTDS*/ ""),
         unsupported: [
           "action_brand",
           "action_brand_name",
@@ -311,9 +302,7 @@ __d(
           "platform_position",
           "device_platform",
         ],
-        tooltip: s._(
-          /*BTDS*/ "View your data by placement where your ad was shown (ex: Facebook desktop Feed, Instagram mobile feed). These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         name: u.placement,
         unsupported: [
           "action_canvas_component_name",
@@ -355,10 +344,8 @@ __d(
           "device_platform",
           "impression_device",
         ],
-        tooltip: s._(
-          /*BTDS*/ "View your data by placement where your ad was shown and devices people were using when they saw your ads (ex: Facebook desktop Feed, Instagram mobile feed). These values are estimated.",
-        ),
-        name: s._(/*BTDS*/ "Placement and device"),
+        tooltip: s._(/*BTDS*/ ""),
+        name: s._(/*BTDS*/ ""),
         unsupported: [
           "action_canvas_component_name",
           "action_reaction",
@@ -432,7 +419,7 @@ __d(
           "msa_seller_name",
           "hourly_stats_aggregated_by_advertiser_time_zone",
         ],
-        name: s._(/*BTDS*/ "Budget splits ID and time of day"),
+        name: s._(/*BTDS*/ ""),
         gkResult: r("gkx")("15494"),
         hiddenFor: [
           r("AdsObjectTypes").ACCOUNT,
@@ -536,10 +523,8 @@ __d(
           "platform_position",
           "device_platform",
         ],
-        tooltip: s._(
-          /*BTDS*/ "View your data by the media used in the ad and the placement where your ad was shown (ex: Facebook desktop Feed, Instagram mobile feed). These values are estimated.",
-        ),
-        name: s._(/*BTDS*/ "Media and placement"),
+        tooltip: s._(/*BTDS*/ ""),
+        name: s._(/*BTDS*/ ""),
         canSee: o(
           "AdsMgmt2026H1BreakdownExperimentUtils",
         ).getIsAccountInMultiMediaPlacementBreakdownWithoutExposure(),
@@ -551,6 +536,38 @@ __d(
           r("AdsObjectTypes").CAMPAIGN_GROUP,
         ],
         unsupported: [].concat(_, p, f, h, b),
+      },
+      ve = o(
+        "AdsInsightsRelatedMediaBreakdownGating",
+      ).getIsRelatedMediaAssetBreakdownOfferedWithoutExposure(),
+      Se = o(
+        "AdsMgmt2025H2ExperimentUtils",
+      ).getIsAccountInAssetLevelBreakdownWithoutExposure(),
+      Re = {
+        entryType: "composite",
+        breakdowns: [
+          "creative_relaxation_asset_type",
+          "creative_automation_asset_id",
+        ],
+        tooltip: s._(/*BTDS*/ ""),
+        name: r("AdsInsightsMetricNames").creative_relaxation_asset_type,
+        canSee: ve,
+        shouldRenderAsLink: !0,
+        hasThumbnail: !0,
+        hiddenFor: o("AdsInsightsRelatedMediaBreakdownGating")
+          .RELATED_MEDIA_ASSETS_HIDDEN_LEVELS,
+        unsupported: [].concat(
+          y,
+          _,
+          p,
+          f,
+          h,
+          C,
+          g.filter(function (e) {
+            return e !== "creative_automation_asset_id";
+          }),
+          b,
+        ),
       };
     ((m.geography = [v, T, B, $, I]
       .concat(o("AdsInsightsDmaDeprecationUtils").shouldHideDma() ? [] : [P])
@@ -615,25 +632,37 @@ __d(
           breakdowns: ["flexible_format_asset_type"],
           canSee: !0,
         },
-        {
-          entryType: "single",
-          breakdowns: ["creative_relaxation_asset_type"],
-          canSee: !0,
-        },
+        babelHelpers.extends(
+          {
+            entryType: "single",
+            breakdowns: ["creative_relaxation_asset_type"],
+            canSee: !0,
+          },
+          ve
+            ? {
+                hiddenFor: r("filterValues")(
+                  r("objectValues")(r("AdsObjectTypes")),
+                  o("AdsInsightsRelatedMediaBreakdownGating")
+                    .RELATED_MEDIA_ASSETS_HIDDEN_LEVELS,
+                ),
+              }
+            : {},
+        ),
+        Re,
         babelHelpers.extends(
           {
             entryType: "single",
             breakdowns: ["creative_automation_asset_id"],
-            canSee: o(
-              "AdsMgmt2025H2ExperimentUtils",
-            ).getIsAccountInAssetLevelBreakdownWithoutExposure(),
+            canSee: Se || ve,
             isAsset: !0,
             shouldRenderAsLink: !0,
             hasThumbnail: !0,
-            hiddenFor: [
-              r("AdsObjectTypes").ACCOUNT,
-              r("AdsObjectTypes").CAMPAIGN_GROUP,
-            ],
+            hiddenFor: Se
+              ? [
+                  r("AdsObjectTypes").ACCOUNT,
+                  r("AdsObjectTypes").CAMPAIGN_GROUP,
+                ]
+              : r("objectValues")(r("AdsObjectTypes")),
           },
           o(
             "AdsMgmt2026H1BreakdownExperimentUtils",
@@ -680,21 +709,21 @@ __d(
           ).shouldAccountSeeAttributionSettingBreakdownWithoutExposure(),
         },
       ]));
-    var ve = d(x.entryType, ["user_persona_id", "user_persona_name"]),
-      Se = o("AdsManagerCSABreakdownUtils").isCSAVARBreakdownEnabled()
-        ? [ve]
+    var Le = d(x.entryType, ["user_persona_id", "user_persona_name"]),
+      Ee = o("AdsManagerCSABreakdownUtils").isCSAVARBreakdownEnabled()
+        ? [Le]
         : [];
     m.popular_breakdowns = [];
-    var Re = [S, R, W, T, A].map(function (e) {
+    var ke = [S, R, W, T, A].map(function (e) {
         return d(e.entryType, e.breakdowns);
       }),
-      Le = function (n, o) {
+      Ie = function (n, o) {
         var t = o.unsupported,
           a = o.unsupportedTypes;
         return (e || (e = r("distinctArray")))(
-          (t || []).concat(
+          (t != null ? t : []).concat(
             r("flattenArray")(
-              (a || []).map(function (e) {
+              (a != null ? a : []).map(function (e) {
                 return n[e].map(function (e) {
                   var t = e.breakdowns;
                   return t;
@@ -704,7 +733,7 @@ __d(
           ),
         );
       },
-      Ee = function (t) {
+      Te = function (t) {
         var e = o("AdsInsightsBreakdownBaseConfig").getConfigsByID(),
           n = {},
           a = {};
@@ -713,9 +742,10 @@ __d(
             var i = t[o]
               .map(function (t) {
                 var n = t.breakdowns.length === 1 ? t.breakdowns[0] : null;
-                return n
-                  ? babelHelpers.extends({}, e[n], t)
-                  : (t.entryType === "composite", t);
+                if (n) {
+                  var r = e[n];
+                  return babelHelpers.extends({}, r, t);
+                } else return (t.entryType === "composite", t);
               })
               .filter(function (e) {
                 return typeof e.canSee == "boolean"
@@ -731,7 +761,7 @@ __d(
                 return babelHelpers.extends({}, e, {
                   displayNewBadge: e.isUserBadgeEligible,
                   id: d(o, e.breakdowns),
-                  unsupported: Le(t, e),
+                  unsupported: Ie(t, e),
                   type: (n = e.breakdownType) != null ? n : o,
                 });
               });
@@ -745,16 +775,16 @@ __d(
           { configsByID: n, entriesByType: a }
         );
       },
-      ke = function () {
-        return Ee(m);
+      De = function () {
+        return Te(m);
       },
-      Ie = r("memoize")(ke);
+      xe = r("memoize")(De);
     ((l.makeID = d),
-      (l.PERSONA_BREAKDOWN_ID = ve),
-      (l.conversionValueRulesBreakdowns = Se),
-      (l.popularBreakdowns = Re),
-      (l.__buildInternal = Ee),
-      (l.build = Ie));
+      (l.PERSONA_BREAKDOWN_ID = Le),
+      (l.conversionValueRulesBreakdowns = Ee),
+      (l.popularBreakdowns = ke),
+      (l.__buildInternal = Te),
+      (l.build = xe));
   },
   226,
 );

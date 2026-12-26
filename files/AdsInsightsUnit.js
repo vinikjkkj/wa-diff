@@ -111,6 +111,7 @@ __d(
       MOBILE_APP_EVENT_CONVERSION: "offsite_mobile_app_conversion",
       MOBILE_APP_INSTALL_CONVERSION: "mobile_app_install_conversion",
       MOBILE_APP_AD_IMPRESSION: "ad_impression_mobile_app",
+      MMP_CREDITED_INSTALL: "mmp_credited_install",
       NEW_MOBILE: "new_mobile",
       CONVERSION_LEAD: "conversion_lead",
       LEADGEN_QUALIFYING_QUESTION_ANSWER: "leadgen_qualifying_question_answer",
@@ -140,6 +141,7 @@ __d(
       OFFLINE_CONVERSION_SEARCH: "offline_conversion.search",
       OFFLINE_CONVERSION_VIEW_CONTENT: "offline_conversion.view_content",
       OFFLINE_CONVERSION_SUBSCRIBE: "offline_conversion.subscribe",
+      OFFLINE_CONVERSION_MARGIN: "offline_conversion.margin",
       OFFSITE_CONVERSION: "offsite_conversion",
       OFFSITE_CONVERSION_ADD_TO_CART: "offsite_conversion.add_to_cart",
       OFFSITE_CONVERSION_CHECKOUT: "offsite_conversion.checkout",
@@ -224,6 +226,30 @@ __d(
       OFFSITE_ADD_TO_CART_ADD_20S_CALLS: "offsite_add_to_cart_add_20_s_calls",
       OFFSITE_ADD_TO_CART_ADD_20S_CALLS_MULTI_LABEL:
         "offsite_add_to_cart_add_20_s_calls_multi_label",
+      OFFSITE_CONTACT_WEBSITE_ADD_20S_CALLS:
+        "offsite_contact_website_add_20_s_calls",
+      OFFSITE_CONTACT_WEBSITE_ADD_20S_CALLS_MULTI_LABEL:
+        "offsite_contact_website_add_20_s_calls_multi_label",
+      OFFSITE_SCHEDULE_ADD_20S_CALLS: "offsite_schedule_add_20_s_calls",
+      OFFSITE_SCHEDULE_ADD_20S_CALLS_MULTI_LABEL:
+        "offsite_schedule_add_20_s_calls_multi_label",
+      OFFSITE_SUBMIT_APPLICATION_ADD_20S_CALLS:
+        "offsite_submit_application_add_20_s_calls",
+      OFFSITE_SUBMIT_APPLICATION_ADD_20S_CALLS_MULTI_LABEL:
+        "offsite_submit_application_add_20_s_calls_multi_label",
+      OFFSITE_START_TRIAL_ADD_20S_CALLS: "offsite_start_trial_add_20_s_calls",
+      OFFSITE_START_TRIAL_ADD_20S_CALLS_MULTI_LABEL:
+        "offsite_start_trial_add_20_s_calls_multi_label",
+      OFFSITE_SEARCH_ADD_20S_CALLS: "offsite_search_add_20_s_calls",
+      OFFSITE_SEARCH_ADD_20S_CALLS_MULTI_LABEL:
+        "offsite_search_add_20_s_calls_multi_label",
+      CUSTOM_EVENT_ACTIONS_ADD_20S_CALLS: "custom_event_actions_add_20_s_calls",
+      CUSTOM_EVENT_ACTIONS_ADD_20S_CALLS_MULTI_LABEL:
+        "custom_event_actions_add_20_s_calls_multi_label",
+      GROUPED_PIXEL_CUSTOM_CONVERSIONS_ADD_20S_CALLS:
+        "grouped_pixel_custom_conversions_add_20_s_calls",
+      GROUPED_PIXEL_CUSTOM_CONVERSIONS_ADD_20S_CALLS_MULTI_LABEL:
+        "grouped_pixel_custom_conversions_add_20_s_calls_multi_label",
       OFFSITE_ENGAGEMENT: "offsite_engagement",
       ONSITE_CONVERSION: "onsite_conversion",
       ONSITE_CONVERSION_MESSAGING_ACCEPT: "onsite_conversion.messaging_accept",
@@ -467,6 +493,7 @@ __d(
       POST_LIKE: "post_like",
       POST_REACTION: "post_reaction",
       POST_SAVE: "post_save",
+      POST_SAVE_CLICK: "post_save_click",
       POST_STORY: "post_story",
       RSVP: "rsvp",
       STORE_VISIT: "store_visit",

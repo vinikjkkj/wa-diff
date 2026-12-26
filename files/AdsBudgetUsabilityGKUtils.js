@@ -29,34 +29,46 @@ __d(
       return r("gkx")("4531");
     }
     function m() {
-      return r("gkx")("20316") ? r("gkx")("19114") || r("gkx")("23238") : !1;
+      return r("gkx")("20316") ? r("gkx")("19114") : !1;
     }
     function p() {
       return r("qex")._("3781") === !0;
     }
-    function _() {
-      return r("qex")._("3782") === !0;
+    function _(e) {
+      return (
+        e === void 0 && (e = !0),
+        e ? r("qex")._("3782") === !0 : r("qex")._("2285") === !0
+      );
     }
     function f() {
       return r("qex")._("3784") === !0;
     }
     function g() {
-      return r("qex")._("3791") === !0;
+      return r("gkx")("30264") || r("qex")._("3791") === !0;
     }
     function h() {
       return o(
         "ARXUsabilityHoldoutUtils",
       ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("4311")
-        ? (y(),
+        ? (C(),
           o(
             "AMUsabilityHBTCatchAllUtils",
           ).isAccountInUsabilityH1HBTCatchAllTest())
         : r("gkx")("10287");
     }
     function y() {
-      r("gkx")("3551");
+      return o(
+        "ARXUsabilityHoldoutUtils",
+      ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("4311")
+        ? o(
+            "AMUsabilityHBTCatchAllUtils",
+          ).isAccountInUsabilityH1HBTCatchAllTestWithoutExposure()
+        : r("gkx")("26675");
     }
     function C() {
+      r("gkx")("3551");
+    }
+    function b() {
       return !1;
     }
     ((l.isEligibleForH12025UsabilityMissingTogglePreTest = s),
@@ -69,7 +81,8 @@ __d(
       (l.isEligibleForAppStoreBudgetConsistency = f),
       (l.isEligibleForCBOToggleBudgetConsistency = g),
       (l.isEligibleForBudgetFlexUsabilityFlow = h),
-      (l.isStopDateFixEnabled = C));
+      (l.isEligibleForBudgetFlexUsabilityFlowWithoutExposure = y),
+      (l.isStopDateFixEnabled = b));
   },
   98,
 );

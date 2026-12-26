@@ -16,8 +16,10 @@ __d(
         r("AdsAPIOptimizationGoals").LINK_CLICKS,
       ],
       s = new WeakMap(),
-      u = new WeakMap();
-    function c(e, t, n) {
+      u = new WeakMap(),
+      c = new WeakMap(),
+      d = new WeakMap();
+    function m(e, t, n) {
       return {
         decision: o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
           e,
@@ -32,7 +34,7 @@ __d(
         stage: "blocked_before_mutation",
       };
     }
-    function d(t) {
+    function p(t) {
       return t.defaultOnType === "BING_API"
         ? (t.optimizationGoal ===
             r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS &&
@@ -55,7 +57,7 @@ __d(
                 "AdsMetadataConnectedSourcesUtils",
               ).isDynamicSEDefaultOptInEnabled();
     }
-    function m(e) {
+    function _(e) {
       return o("AdsSiteLinksSharedCooldownGK").isSEDisableDefaultOn()
         ? "GK_BLOCKED"
         : o("PEDefaultOnExclusions").isExcludedBySaefSensitiveVerticals()
@@ -64,23 +66,21 @@ __d(
             ? "PE_DEFAULTING"
             : null;
     }
-    function p(e, t, n, r) {
+    function f(e, t, n, r) {
       var a,
         i,
         l = o(
           "AdsMetadataSiteExtensionDecisionTypes",
         ).getSEPEDefaultingInputStatus(r),
-        s = m(r);
-      if (s != null) return c(s, [s], l);
+        s = _(r);
+      if (s != null) return m(s, [s], l);
       var u =
           ((a = (i = e.siteLinksSpec) == null ? void 0 : i.size) != null
             ? a
             : 0) > 0,
-        p =
-          e.defaultOnType === "LLM_JUDGE_DEFAULTING" ||
-          o("AdsMetadataSiteExtensionUtils").shouldDefaultOn(e.siteLinksSpec),
-        _ = u ? "NOT_DEFAULTING_ELIGIBLE" : "NO_SITE_LINKS";
-      if (!p) return c(_, [_], l);
+        c = o("AdsMetadataSiteExtensionUtils").shouldDefaultOn(e.siteLinksSpec),
+        d = u ? "NOT_DEFAULTING_ELIGIBLE" : "NO_SITE_LINKS";
+      if (!c) return m(d, [d], l);
       var f = t != null && n != null,
         g = o(
           "AdsMetadataSiteExtensionDecisionTypes",
@@ -115,7 +115,7 @@ __d(
             shouldLog: !0,
             stage: "blocked_before_mutation",
           }
-        : e.isUnseenCreativeSetupDefault === !0 || d(e)
+        : e.isUnseenCreativeSetupDefault === !0 || p(e)
           ? {
               decision: o(
                 "AdsMetadataSiteExtensionDecisionTypes",
@@ -142,24 +142,24 @@ __d(
               stage: "evaluate_after_mutation",
             };
     }
-    function _(e, t, n, r) {
+    function g(e, t, n, r) {
       var o = s.get(e);
       if (o != null) return o;
-      var a = p(e, t, n == null ? void 0 : n.getValue(), r());
+      var a = f(e, t, n == null ? void 0 : n.getValue(), r());
       return (s.set(e, a), a);
     }
-    function f(e) {
+    function h(e) {
       var t,
         n = (t = e.first()) == null ? void 0 : t.site_link_recommendation_type;
       return n === "LLM_JUDGE_DEFAULTING"
         ? n
         : o("AdsMetadataConnectedSourcesUtils").getSiteLinksDefaultOnType(e);
     }
-    function g(e, t, n, r, o) {
-      return p(
+    function y(e, t, n, r, o) {
+      return f(
         {
           adgroupIDs: [],
-          defaultOnType: f(e),
+          defaultOnType: h(e),
           optimizationGoal: o,
           siteLinksSpec: e,
         },
@@ -168,21 +168,45 @@ __d(
         r,
       ).decision;
     }
-    function h(e, t) {
+    function C(e, t) {
       var n,
         r = (n = u.get(e)) != null ? n : new Set();
       (r.add(t), u.set(e, r));
     }
-    function y(e) {
+    function b(e) {
       var t;
       return Array.from((t = u.get(e)) != null ? t : []);
     }
-    ((l.getSiteLinksDefaultingPolicyBlock = m),
-      (l.getSiteLinksSpecDefaultingEvaluation = _),
-      (l.getDefaultOnTypeForSiteLinks = f),
-      (l.evaluateSiteLinksDefaulting = g),
-      (l.recordSiteLinksSpecDefaultingAdgroup = h),
-      (l.getProcessedSiteLinksSpecDefaultingAdgroupIDs = y));
+    function v(e, t, n) {
+      var r,
+        o = (r = c.get(e)) != null ? r : new Map();
+      (o.set(t, n), c.set(e, o));
+    }
+    function S(e, t) {
+      var n;
+      return (n = c.get(e)) == null ? void 0 : n.get(t);
+    }
+    function R(e, t, n) {
+      var r;
+      if (e.siteLinksRequestID != null) {
+        var o = (r = d.get(e)) != null ? r : new Map();
+        (o.set(t, n), d.set(e, o));
+      }
+    }
+    function L(e, t) {
+      var n;
+      return (n = d.get(e)) == null ? void 0 : n.get(t);
+    }
+    ((l.getSiteLinksDefaultingPolicyBlock = _),
+      (l.getSiteLinksSpecDefaultingEvaluation = g),
+      (l.getDefaultOnTypeForSiteLinks = h),
+      (l.evaluateSiteLinksDefaulting = y),
+      (l.recordSiteLinksSpecDefaultingAdgroup = C),
+      (l.getProcessedSiteLinksSpecDefaultingAdgroupIDs = b),
+      (l.recordSiteLinksSpecDefaultingFormatOffDecision = v),
+      (l.getSiteLinksSpecDefaultingFormatOffDecision = S),
+      (l.recordSiteLinksSpecDefaultingSkippedAdgroup = R),
+      (l.getSiteLinksSpecDefaultingSkipReason = L));
   },
   98,
 );

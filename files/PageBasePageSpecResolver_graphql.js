@@ -207,6 +207,10 @@ __d(
         argumentDefinitions: [
           {
             kind: "RootArgument",
+            name: "__relay_internal__pv__GraphQLIncludeCTWAFlowsCategoryDefaultTestrelayprovider",
+          },
+          {
+            kind: "RootArgument",
             name: "__relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider",
           },
           {
@@ -752,6 +756,21 @@ __d(
             ],
           },
           {
+            condition:
+              "__relay_internal__pv__GraphQLIncludeCTWAFlowsCategoryDefaultTestrelayprovider",
+            kind: "Condition",
+            passingValue: !0,
+            selections: [
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "ctwa_flows_category_default_family",
+                storageKey: null,
+              },
+            ],
+          },
+          {
             alias: null,
             args: null,
             kind: "ScalarField",
@@ -1110,6 +1129,17 @@ __d(
               },
             ],
             storageKey: null,
+          },
+          {
+            kind: "CatchField",
+            field: {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "ctwa_po_everywhere_defaulting_population",
+              storageKey: null,
+            },
+            to: "NULL",
           },
           {
             alias: null,
@@ -1769,6 +1799,20 @@ __d(
                 storageKey: null,
               },
             ],
+          },
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "is_page_service_vertical",
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "is_ctwa_po_everywhere_zero_outcome_eligible",
+            storageKey: null,
           },
           {
             alias: null,

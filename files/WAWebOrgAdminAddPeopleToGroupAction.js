@@ -6,6 +6,7 @@ __d(
     "WAWebOrgAdminGroupChatAction",
     "WAWebOrgAdminGroupMembers",
     "WAWebOrgAdminGroupParticipantsAction",
+    "WAWebOrgAdminGroupStatus",
     "WAWebOrgAdminGroupViewerAccess",
     "WAWebOrgManagedGroupEmailInvites",
     "WAWebOrgManagedGroupsRepository",
@@ -59,65 +60,88 @@ __d(
             ).canAddOrgGroupCandidateDirectly(t) || u(t)
           );
         },
-        m = r.filter(u).length,
-        p = r.filter(c),
-        _ = r
+        p = r.filter(u).length,
+        _ = r.filter(c),
+        f = r
           .filter(function (e) {
             return !c(e);
           })
           .flatMap(
             o("WAWebOrgManagedGroupEmailInvites").getEmailInviteRosterEntryIDs,
           ),
-        f = await o(
+        g = _.length - p,
+        h = f.length;
+      if (d(n, g, h)) {
+        var y = r.length - p;
+        return {
+          emailedRosterEntryIDs: [],
+          result: babelHelpers.extends({}, e, {
+            alreadyMemberCount: p,
+            failedMemberCount: y,
+            needsGroupAdmin:
+              !o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(n) &&
+              g + h === y,
+          }),
+        };
+      }
+      var C = await o(
           "WAWebOrgAdminAddMembersToGroupAction",
-        ).addOrgAdminMembersToGroup(t, n, p),
-        g = new Set(
+        ).addOrgAdminMembersToGroup(t, n, _),
+        b = new Set(
           await o("WAWebOrgManagedGroupEmailInvites").sendEmailInvites(
             t,
             n.gid,
-            _,
+            f,
           ),
         );
       o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
         t,
         n.gid,
         r,
-        g,
+        b,
       );
-      var h =
-          (i = f == null ? void 0 : f.failedMemberCount) != null
+      var v =
+          (i = C == null ? void 0 : C.failedMemberCount) != null
             ? i
-            : p.length - m,
-        y = await d(t, n.gid, { notAdded: h, notEmailed: g.size });
-      y.notEmailed > 0 &&
+            : _.length - p,
+        S = await m(t, n.gid, { notAdded: v, notEmailed: b.size });
+      S.notEmailed > 0 &&
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           t,
           n.gid,
           r,
           new Set(),
         );
-      var C = _.filter(function (e) {
-          return !g.has(e);
+      var R = f.filter(function (e) {
+          return !b.has(e);
         }),
-        b = r.length - p.length - C.length,
-        v = h + b,
-        S =
-          v > 0 &&
-          y.notAdded + y.notEmailed === v &&
-          ((l = f == null ? void 0 : f.invitedMemberCount) != null ? l : 0) ===
+        L = r.length - _.length - R.length,
+        E = v + L,
+        k =
+          E > 0 &&
+          S.notAdded + S.notEmailed === E &&
+          ((l = C == null ? void 0 : C.invitedMemberCount) != null ? l : 0) ===
             0;
       return {
-        emailedRosterEntryIDs: C,
+        emailedRosterEntryIDs: R,
         result:
-          f == null && !S
+          C == null && !k
             ? null
-            : babelHelpers.extends({}, e, { alreadyMemberCount: m }, f, {
-                failedMemberCount: v,
-                needsGroupAdmin: S,
+            : babelHelpers.extends({}, e, { alreadyMemberCount: p }, C, {
+                failedMemberCount: E,
+                needsGroupAdmin: k,
               }),
       };
     }
-    async function d(e, t, n) {
+    function d(e, t, n) {
+      return t + n === 0 ||
+        o("WAWebOrgAdminGroupViewerAccess").canInviteToOrgAdminGroup(e, t === 0)
+        ? !1
+        : t === 0 ||
+            !o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(e) ||
+            o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e);
+    }
+    async function m(e, t, n) {
       var r, a;
       if (n.notAdded + n.notEmailed === 0) return s;
       await o("WAWebOrgManagedGroupsRepository").refreshOrgManagedGroup(e, t);

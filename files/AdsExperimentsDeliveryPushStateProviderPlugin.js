@@ -2,7 +2,7 @@ __d(
   "AdsExperimentsDeliveryPushStateProviderPlugin",
   [
     "AdsAdgroupDraftFragmentStore",
-    "AdsExperiments2026CreativeTestQEUtils",
+    "AdsExperiments2026QEUtils",
     "AdsLoadObjectUtils",
     "AdsPEAdgroupSelectors",
     "adsUEditorAccountIDSelector",
@@ -16,27 +16,37 @@ __d(
         a = new Map();
       if (
         !o(
-          "AdsExperiments2026CreativeTestQEUtils",
-        ).getIsDeliveryPushedEnabledWithoutLogging()
+          "AdsExperiments2026QEUtils",
+        ).getIsPushDeliveryEnhancementsEnabledWithoutLogging()
       )
         return {
           adgroupIDToCreativeDeliveryPush: new Map(),
           adgroupIDToEntrySource: new Map(),
           adgroupIDToPublishedStudyData: new Map(),
+          authoritativelyManagedAdgroupIDs: new Set(),
           campaignGroupIDsWithMutatedAdgroupIDs: e,
           campaignGroupIDsWithPublishedAdgroupIDs: new Map(),
           campaignIDsWithMutatedAdgroupIDs: t,
           canceledAdgroupIDs: new Set(),
         };
-      var i = r("AdsAdgroupDraftFragmentStore").getFragmentsInDraftFor(
+      var l = r("AdsAdgroupDraftFragmentStore").getFragmentsInDraftFor(
           r("adsUEditorAccountIDSelector")(),
         ),
-        l = i.keySeq().toOrderedSet();
-      if (l.size > 0) {
-        var s = o("AdsLoadObjectUtils").getLoadedValuesFromMap(
-          o("AdsPEAdgroupSelectors").getAllSelector_LEGACY()(l),
+        s = l.keySeq().toOrderedSet();
+      if (s.size > 0) {
+        var u = o("AdsLoadObjectUtils").getLoadedValuesFromMap(
+          o("AdsPEAdgroupSelectors").getAllByFieldsSelector()(
+            s,
+            {
+              adset_id: null,
+              campaign_id: null,
+              creative_delivery_push: null,
+              id: null,
+            },
+            i.id,
+          ),
         );
-        s.forEach(function (r) {
+        u.forEach(function (r) {
           if (r.creative_delivery_push !== null) {
             var o,
               a,
@@ -53,6 +63,7 @@ __d(
         adgroupIDToCreativeDeliveryPush: new Map(),
         adgroupIDToEntrySource: n,
         adgroupIDToPublishedStudyData: a,
+        authoritativelyManagedAdgroupIDs: new Set(),
         campaignGroupIDsWithMutatedAdgroupIDs: e,
         campaignGroupIDsWithPublishedAdgroupIDs: new Map(),
         campaignIDsWithMutatedAdgroupIDs: t,

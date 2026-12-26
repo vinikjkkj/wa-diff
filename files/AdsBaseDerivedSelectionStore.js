@@ -2,11 +2,12 @@ __d(
   "AdsBaseDerivedSelectionStore",
   [
     "invariant",
+    "AdsAdObjectIDUtils",
     "AdsLoadObjectUtils",
     "AdsObjectTypeUtils",
     "AdsSelectionUtils",
     "FluxDerivedStore",
-    "abstractMethod",
+    "gkx",
     "immutable",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -19,58 +20,47 @@ __d(
         babelHelpers.inheritsLoose(n, t);
         var a = n.prototype;
         return (
-          (a.__getStores = function () {
-            return r("abstractMethod")(
-              "AdsBaseDerivedSelectionStore",
-              "__getStores",
-            );
-          }),
-          (a.__getCurrentSection = function () {
-            return r("abstractMethod")(
-              "AdsBaseDerivedSelectionStore",
-              "__getCurrentSection",
-            );
-          }),
-          (a.__getCurrentAdObjectLevel = function () {
-            return r("abstractMethod")(
-              "AdsBaseDerivedSelectionStore",
-              "__getCurrentAdObjectLevel",
-            );
-          }),
-          (a.__getSelectedIDs = function (t) {
-            return r("abstractMethod")(
-              "AdsBaseDerivedSelectionStore",
-              "__getSelectedIDs",
-            );
-          }),
-          (a.__getSelectedObjects = function (t, n) {
-            return r("abstractMethod")(
-              "AdsBaseDerivedSelectionStore",
-              "__getSelectedObjects",
-            );
-          }),
           (a.__getData = function (t) {
             var e = this.__getCurrentSection(),
               n = o("AdsObjectTypeUtils").getObjectLevelFromAdLevel(t);
             if (!e || !c.has(e) || n == null) return null;
-            var r = this.__getCurrentAdObjectLevel(),
-              a = o("AdsSelectionUtils").currentLevelToAncestorIDFields.get(r);
-            a || s(0, 164080);
-            var i = a.ancestorIDFields,
-              l = this.__getSelectedIDs(e),
-              u = i.get(n),
-              d = null,
-              m;
+            var a = this.__getCurrentAdObjectLevel(),
+              i = o("AdsSelectionUtils").currentLevelToAncestorIDFields.get(a);
+            i || s(0, 164080);
+            var l = i.ancestorIDFields,
+              u = null,
+              d;
+            if (r("gkx")("24808")) {
+              if (
+                ((u = this.__getSelectedStrongIDs(e)),
+                u.some(function (e) {
+                  return !o("AdsAdObjectIDUtils").isStrongAdObjectIDAtLevel(
+                    e,
+                    a,
+                  );
+                }))
+              )
+                return null;
+              d = u.map(function (e) {
+                var t = e.fbid;
+                return t;
+              });
+            } else d = this.__getSelectedIDs(e);
+            var m = l.get(n),
+              p = null,
+              _;
             return (
-              u &&
-                ((m = this.__getSelectedObjects(e, l)),
-                (d = !o("AdsLoadObjectUtils").anyLoadingOrEmpty(m.values()))),
+              m != null &&
+                m !== "" &&
+                ((_ = this.__getSelectedObjects(e, d)),
+                (p = !o("AdsLoadObjectUtils").anyLoadingOrEmpty(_.values()))),
               {
-                allLoaded: d,
-                currentAdObjectLevel: r,
-                selectedObjectLoaderByID: m,
-                currentLevelSelectedIDs: l,
-                ancestorIDField: u,
+                allLoaded: p,
+                currentAdObjectLevel: a,
+                selectedObjectLoaderByID: _,
+                currentLevelSelectedIDs: d,
+                currentLevelSelectedStrongIDs: u,
+                ancestorIDField: m,
               }
             );
           }),
@@ -82,7 +72,7 @@ __d(
               l = r.selectedObjectLoaderByID,
               u = o("AdsObjectTypeUtils").getObjectLevelFromAdLevel(n);
             if (a === u) return i;
-            if (t) {
+            if (t != null && t !== "") {
               if (l && l.isEmpty()) return e;
               l || s(0, 3590);
               var c = new Set();
@@ -97,10 +87,13 @@ __d(
             return e;
           }),
           (a.__areEqual = function (t, n) {
-            return !t || !n
-              ? t == n
-              : t.allLoaded === n.allLoaded &&
-                  t.currentLevelSelectedIDs === n.currentLevelSelectedIDs;
+            if (!t || !n) return t == n;
+            var e =
+              t.currentLevelSelectedIDs === n.currentLevelSelectedIDs ||
+              (t.currentLevelSelectedStrongIDs != null &&
+                t.currentLevelSelectedStrongIDs ===
+                  n.currentLevelSelectedStrongIDs);
+            return t.allLoaded === n.allLoaded && e;
           }),
           n
         );

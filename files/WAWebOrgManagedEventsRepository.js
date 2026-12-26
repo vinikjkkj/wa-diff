@@ -1,149 +1,247 @@
 __d(
   "WAWebOrgManagedEventsRepository",
-  ["WAConcurrentIterate", "WALogger", "WAWebOrgAdminGraphQL", "getErrorSafe"],
+  [
+    "WAConcurrentIterate",
+    "WALogger",
+    "WATimeUtils",
+    "WAWebNetworkStatus",
+    "WAWebOrgAdminGraphQL",
+    "WAWebOrgManagedRows",
+    "getErrorSafe",
+    "shallowEqual",
+  ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = [],
-      c = 4,
-      d = new Set(),
-      m = new Map(),
-      p = 0,
+      u,
+      c = [],
+      d = 4,
+      m = 15 * 1e3,
+      p = new Map(),
       _ = new Map(),
-      f = E();
-    function g() {
-      return f;
+      f = 0,
+      g = new Map(),
+      h = new Map(),
+      y = w();
+    function C() {
+      return y;
     }
-    function h(e) {
+    function b(e, t) {
       return (
-        d.add(e),
+        p.set(t, e),
         function () {
-          d.delete(e);
+          (p.delete(t), e != null && !x(e) && g.delete(e));
         }
       );
     }
-    function y(e) {
-      var t = m.get(e);
+    function v(e) {
+      var t = _.get(e);
       if (t != null) return t;
-      var n = b(e);
+      var n = k(e);
       return (
-        m.set(e, n),
+        _.set(e, n),
         n.finally(function () {
-          m.get(e) === n && m.delete(e);
+          _.get(e) === n && _.delete(e);
         }),
         n
       );
     }
-    async function C(e) {
-      (await m.get(e), await y(e));
+    async function S(e) {
+      var t = _.get(e);
+      (t != null && (await t, !x(e))) || (await v(e));
     }
-    async function b(t) {
-      var n = S(t);
-      R(t, {
-        events: n.events,
+    async function R(t, n, r) {
+      var a = n[0],
+        i = babelHelpers.arrayLikeToArray(n).slice(1),
+        l = null;
+      try {
+        l = await D(a);
+      } catch (t) {
+        o("WALogger").LOG(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "[org-admin] guest counts unavailable for an event that starts soon: ",
+              "",
+            ])),
+          o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(t),
+        );
+      }
+      if (r()) {
+        N(t, a, l);
+        var s = l != null && l.noResponse > 0;
+        !s && i.length > 0 && (await R(t, i, r));
+      }
+    }
+    function L(e) {
+      h.delete(e);
+    }
+    function E() {
+      (g.clear(), h.clear());
+    }
+    async function k(e) {
+      var t = $(e);
+      P(e, {
+        events: t.events,
         status:
-          n.status === "ready" || n.events.length > 0
+          t.status === "ready" || t.events.length > 0
             ? "refreshing"
             : "loading",
       });
-      var a;
+      var n;
       try {
-        a = await o("WAWebOrgAdminGraphQL").loadOrgAdminEvents(t);
-      } catch (n) {
-        (o("WALogger")
-          .ERROR(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "[org-admin] managed events request failed: ",
-                "",
-              ])),
-            o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(n),
-          )
-          .catching(r("getErrorSafe")(n))
-          .sendLogs("org-admin-managed-events-load-failed"),
-          R(t, { events: S(t).events, status: "error" }));
+        n = await o("WAWebOrgAdminGraphQL").loadOrgAdminEvents(e);
+      } catch (t) {
+        var a = o("WALogger").ERROR(
+          s ||
+            (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[org-admin] managed events request failed: ",
+              "",
+            ])),
+          o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(t),
+        );
+        (r("WAWebNetworkStatus").online &&
+          a
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("org-admin-managed-events-load-failed"),
+          P(e, { events: $(e).events, status: "error" }));
         return;
       }
-      (R(t, { events: a, status: "ready" }), v(t, a));
+      (I(e, n), P(e, { events: n, status: "ready" }), T(e, n));
     }
-    async function v(e, t) {
-      var n = ++p;
-      _.set(e, n);
-      var r = 0,
-        a = null,
-        i = await o("WAConcurrentIterate").concurrentIterate(
-          t.length,
-          async function (i) {
-            if (_.get(e) !== n) return null;
-            try {
-              return await o(
-                "WAWebOrgAdminGraphQL",
-              ).loadOrgAdminEventRsvpCounts(t[i].id);
-            } catch (e) {
-              return (
-                r++,
-                a != null ||
-                  (a = o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(
-                    e,
-                  )),
-                null
-              );
-            }
-          },
-          c,
-        );
-      if (_.get(e) === n) {
-        r > 0 &&
-          o("WALogger").LOG(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
-                "[org-admin] guest counts unavailable for ",
-                " of ",
-                " events, first reason: ",
-                "",
-              ])),
-            r,
-            t.length,
-            a != null ? a : "",
-          );
-        var l = new Map(f.rsvpCountsByOrgID);
-        (l.set(
-          e,
-          new Map(
-            t.map(function (e, t) {
-              var n = e.id;
-              return [n, i[t]];
-            }),
-          ),
+    function I(e, t) {
+      var n = new Set(
+          t.map(function (e) {
+            var t = e.id;
+            return t;
+          }),
         ),
-          (f = babelHelpers.extends({}, f, { rsvpCountsByOrgID: l })),
-          L());
+        r = $(e).events.filter(function (e) {
+          var t = e.id;
+          return !n.has(t);
+        });
+      if (r.length !== 0) {
+        var o = new Map(y.rsvpCountsByOrgID.get(e));
+        (r.forEach(function (e) {
+          var t = e.id;
+          (o.delete(t), h.delete(t));
+        }),
+          (y = babelHelpers.extends({}, y, {
+            rsvpCountsByOrgID: new Map(y.rsvpCountsByOrgID).set(e, o),
+          })));
       }
     }
-    function S(e) {
+    async function T(e, t) {
+      if (x(e)) {
+        var n = ++f;
+        g.set(e, n);
+        var r = function () {
+            return g.get(e) === n;
+          },
+          a = 0,
+          i = null;
+        (await o("WAConcurrentIterate").concurrentIterate(
+          t.length,
+          async function (n) {
+            if (r()) {
+              var l = t[n].id,
+                s = null;
+              try {
+                s = await D(l);
+              } catch (e) {
+                (a++,
+                  i != null ||
+                    (i = o(
+                      "WAWebOrgAdminGraphQL",
+                    ).getOrgAdminServerFailureReason(e)));
+              }
+              r() && N(e, l, s);
+            }
+          },
+          d,
+        ),
+          r() &&
+            a > 0 &&
+            o("WALogger").LOG(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[org-admin] guest counts unavailable for ",
+                  " of ",
+                  " events, first reason: ",
+                  "",
+                ])),
+              a,
+              t.length,
+              i != null ? i : "",
+            ));
+      }
+    }
+    async function D(e) {
+      var t = h.get(e);
+      if (
+        t != null &&
+        Math.abs(o("WATimeUtils").unixTimeMs() - t.askedAtMs) < m
+      )
+        return t.answer;
+      var n = {
+        answer: o("WAWebOrgAdminGraphQL").loadOrgAdminEventRsvpCounts(e),
+        askedAtMs: o("WATimeUtils").unixTimeMs(),
+      };
+      h.set(e, n);
+      var r = null;
+      try {
+        r = await n.answer;
+      } finally {
+        r == null && h.get(e) === n && h.delete(e);
+      }
+      return r;
+    }
+    function x(e) {
+      return Array.from(p.values()).includes(e);
+    }
+    function $(e) {
       var t;
-      return (t = f.listStateByOrgID.get(e)) != null
+      return (t = y.listStateByOrgID.get(e)) != null
         ? t
-        : { events: u, status: "idle" };
+        : { events: c, status: "idle" };
     }
-    function R(e, t) {
-      var n = new Map(f.listStateByOrgID);
-      (n.set(e, t),
-        (f = babelHelpers.extends({}, f, { listStateByOrgID: n })),
-        L());
+    function P(e, t) {
+      var n = new Map(y.listStateByOrgID);
+      (n.set(
+        e,
+        babelHelpers.extends({}, t, {
+          events: o("WAWebOrgManagedRows").keepRowsIfEqual(
+            $(e).events,
+            t.events,
+          ),
+        }),
+      ),
+        (y = babelHelpers.extends({}, y, { listStateByOrgID: n })),
+        M());
     }
-    function L() {
-      d.forEach(function (e) {
-        return e();
+    function N(e, t, n) {
+      var o = y.rsvpCountsByOrgID.get(e);
+      if (!r("shallowEqual")(o == null ? void 0 : o.get(t), n)) {
+        var a = new Map(y.rsvpCountsByOrgID);
+        (a.set(e, new Map(o).set(t, n)),
+          (y = babelHelpers.extends({}, y, { rsvpCountsByOrgID: a })),
+          M());
+      }
+    }
+    function M() {
+      p.forEach(function (e, t) {
+        return t();
       });
     }
-    function E() {
+    function w() {
       return { listStateByOrgID: new Map(), rsvpCountsByOrgID: new Map() };
     }
-    ((l.getOrgManagedEventsRepositorySnapshot = g),
-      (l.subscribeToOrgManagedEventsRepository = h),
-      (l.refreshOrgManagedEvents = y),
-      (l.refreshOrgManagedEventsAfterPendingRead = C));
+    ((l.getOrgManagedEventsRepositorySnapshot = C),
+      (l.subscribeToOrgManagedEventsRepository = b),
+      (l.refreshOrgManagedEvents = v),
+      (l.refreshOrgManagedEventsAfterPendingRead = S),
+      (l.refreshOrgManagedEventRsvpCountsUntilNoResponse = R),
+      (l.forgetOrgManagedEventRsvpCounts = L),
+      (l.resetOrgManagedEventRsvpCounts = E));
   },
   98,
 );

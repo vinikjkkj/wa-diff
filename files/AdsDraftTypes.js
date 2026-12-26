@@ -7,6 +7,7 @@ __d(
       ACTIVE: "ACTIVE",
       LOGIN_AS_ACTIVE: "LOGIN_AS_ACTIVE",
       LOGIN_AS_CREATE_NEW: "LOGIN_AS_CREATE_NEW",
+      AD_ACCOUNT_ACTIVE: "AD_ACCOUNT_ACTIVE",
     });
     i.default = e;
   },

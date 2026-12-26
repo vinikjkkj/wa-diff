@@ -153,22 +153,6 @@ __d(
         new (r("AdsGenericFilterSet"))(n)
       );
     }
-    function I(e) {
-      var t = [];
-      return (
-        t.push(
-          new (r("AdsGenericFilter"))(
-            new (r("AdsGenericFilterField"))(
-              r("BrandsAppConfigStaticFields").NAME_OR_ID_FILTER,
-              r("AdsGenericFilterFieldType").STRING,
-            ),
-            "CONTAIN",
-            e,
-          ),
-        ),
-        new (r("AdsGenericFilterSet"))(t)
-      );
-    }
     ((l.createToplineFilter = C),
       (l.createCampaignByIDFilter = b),
       (l.createCampaignFilter = v),
@@ -176,8 +160,7 @@ __d(
       (l.createCampaignGroupByIDFilter = R),
       (l.createCampaignGroupFilter = L),
       (l.createAccountFilter = E),
-      (l.createAccountByIDFilter = k),
-      (l.createBusinessFilter = I));
+      (l.createAccountByIDFilter = k));
   },
   98,
 );

@@ -1,6 +1,7 @@
 __d(
   "WAWebOrgAdminPeopleTableSort",
   [
+    "WAWebOrgAdminGroupName",
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPeople",
     "WAWebOrgAdminPersonName",
@@ -83,28 +84,21 @@ __d(
       );
     }
     function h(e, t, n) {
-      var r,
-        o = y(e, n);
+      var r = C(e, n);
       return t === "name"
         ? g(e, n)
         : t === "phone"
-          ? o.phoneNumber
+          ? r.phoneNumber
           : t === "email"
-            ? o.email
+            ? r.email
             : t === "member_tag"
-              ? o.memberTag
+              ? r.memberTag
               : t === "secondary_member_tag"
-                ? o.secondaryMemberTag
+                ? r.secondaryMemberTag
                 : t === "status"
-                  ? o.status
+                  ? r.status
                   : t === "groups"
-                    ? o.lid == null
-                      ? null
-                      : (r = n.groupsByMemberLID) == null ||
-                          (r = r.get(o.lid)) == null ||
-                          (r = r[0]) == null
-                        ? void 0
-                        : r.subject
+                    ? y(r.lid, n.groupsByMemberLID)
                     : (function () {
                         throw Error(
                           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -113,6 +107,18 @@ __d(
                       })();
     }
     function y(e, t) {
+      var n,
+        r =
+          e == null
+            ? null
+            : t == null || (n = t.get(e)) == null
+              ? void 0
+              : n[0];
+      return r == null
+        ? null
+        : o("WAWebOrgAdminGroupName").getOrgAdminGroupName(r.subject);
+    }
+    function C(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -120,7 +126,7 @@ __d(
           "member" in e
         ) {
           var n = e.member;
-          return C(n, t.rosterDetailsByMemberLID.get(n.lid));
+          return b(n, t.rosterDetailsByMemberLID.get(n.lid));
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -134,7 +140,7 @@ __d(
             memberTag: r.memberTag,
             phoneNumber: r.phoneNumber,
             secondaryMemberTag: r.secondaryMemberTag,
-            status: b(r, t.showInviteStatus),
+            status: v(r, t.showInviteStatus),
           };
         }
         throw Error(
@@ -143,7 +149,7 @@ __d(
         );
       })(e);
     }
-    function C(e, t) {
+    function b(e, t) {
       var n = o("WAWebOrgAdminPeople").getOrgAdminMemberPerson(e, t);
       return {
         email: n.emailAddress,
@@ -151,10 +157,10 @@ __d(
         memberTag: n.memberTag,
         phoneNumber: n.phoneNumber,
         secondaryMemberTag: n.secondaryMemberTag,
-        status: v(e.role),
+        status: S(e.role),
       };
     }
-    function b(t, n) {
+    function v(t, n) {
       return t.memberLID != null
         ? null
         : (function (t) {
@@ -167,7 +173,7 @@ __d(
               : null,
           );
     }
-    function v(e) {
+    function S(e) {
       return e === "CREATOR" ? m : e === "ADMIN" ? d : c;
     }
     ((l.sortOrgAdminPeopleRows = p),

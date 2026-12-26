@@ -1,14 +1,13 @@
 __d(
   "meta-brand-checkmark-folder-filled-16",
-  ["ix", "cr:23159", "cr:24841", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandCheckmarkFolderFilled16Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:24841") != null ? n("cr:24841") : n("cr:23159"),
-      u = e != null ? [e, 16] : null,
-      c = u != null ? u : o("fbicon")._(s("531274"), 16),
-      d = u != null ? u : o("fbicon")._(s("531274"), 16);
-    ((l.metaBrandCheckmarkFolderFilled16 = c),
-      (l.metaBrandCheckmarkFolderFolderCheckmarkFilled16 = d));
+    var e = [r("MetaBrandCheckmarkFolderFilled16Icon.react"), 16],
+      s = e,
+      u = e;
+    ((l.metaBrandCheckmarkFolderFilled16 = s),
+      (l.metaBrandCheckmarkFolderFolderCheckmarkFilled16 = u));
   },
   98,
 );

@@ -7,7 +7,6 @@ __d(
     "AdsCurrencyFormatter",
     "AdsExperimentsMulticellCreativeTestConstants",
     "gkx",
-    "qex",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -17,7 +16,7 @@ __d(
         "delivery_limited",
         "learning_exit_unsuccessful",
       ],
-      u = s._(/*BTDS*/ "Low budget used");
+      u = s._(/*BTDS*/ "");
     function c(t) {
       return t.some(function (t) {
         return e.includes(t);
@@ -44,36 +43,16 @@ __d(
       return r("gkx")("18973");
     }
     function _(e) {
-      var t,
-        n,
-        o = e.shouldLog;
-      return p()
-        ? !0
-        : o
-          ? (t = r("qex")._("2112")) != null
-            ? t
-            : !1
-          : (n = r("qex")._("2113")) != null
-            ? n
-            : !1;
-    }
-    function f() {
-      return _({ shouldLog: !0 });
-    }
-    function g() {
-      return _({ shouldLog: !1 });
-    }
-    function h(e) {
       return e == null || e <= 0;
     }
-    function y(e) {
+    function f(e) {
       var t = e.additiveBudget,
         n = e.budgetPercentage,
         r = e.isAdditive,
         a = e.isDailyBudget,
         i = e.previousValidDailyBudget;
       return r
-        ? h(t)
+        ? _(t)
         : n == null ||
             n <= 0 ||
             n >
@@ -84,7 +63,7 @@ __d(
             ? i == null || i <= 0
             : !1;
     }
-    function C(e) {
+    function g(e) {
       var t = e.accountAvgDailyCampaignBudget,
         n = e.accountAvgDailyCampaignGroupBudget,
         a = e.additiveBudget,
@@ -106,28 +85,17 @@ __d(
         c,
       );
       return u
-        ? s._(
-            /*BTDS*/ "This raises your daily campaign budget to {new daily campaign budget}, which looks higher than usual. If it's correct, you can ignore this warning.",
-            [s._param("new daily campaign budget", m)],
-          )
-        : s._(
-            /*BTDS*/ "This raises your daily ad set budget to {new daily ad set budget}, which looks higher than usual. If it's correct, you can ignore this warning.",
-            [s._param("new daily ad set budget", m)],
-          );
-    }
-    function b() {
-      return r("gkx")("21401") || !0;
+        ? s._(/*BTDS*/ "", [s._param("new daily campaign budget", m)])
+        : s._(/*BTDS*/ "", [s._param("new daily ad set budget", m)]);
     }
     ((l.DELIVERY_PUSH_PILL_TEXT = u),
       (l.isDeliverySubstatusSupported = c),
       (l.getBatchedBrainInsightsInput = d),
       (l.DeliveryPushBudgetSource = m),
-      (l.getIsAdditiveBudgetExperimentEnabled = f),
-      (l.getIsAdditiveBudgetExperimentEnabledWithoutLogging = g),
-      (l.getIsAdditiveBudgetInvalid = h),
-      (l.getIsBudgetInvalid = y),
-      (l.getAdditiveBudgetOverspendWarning = C),
-      (l.isDeliveryPushPillFeatureGateOpen = b));
+      (l.getIsAdditiveBudgetEnabled = p),
+      (l.getIsAdditiveBudgetInvalid = _),
+      (l.getIsBudgetInvalid = f),
+      (l.getAdditiveBudgetOverspendWarning = g));
   },
   226,
 );

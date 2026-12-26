@@ -4,7 +4,9 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = (function (e) {
       function t(t, n, r) {
-        return e.call(this, parseFloat(t), parseFloat(n), r) || this;
+        return (
+          e.call(this, parseFloat(String(t)), parseFloat(String(n)), r) || this
+        );
       }
       babelHelpers.inheritsLoose(t, e);
       var n = t.prototype;
@@ -15,8 +17,8 @@ __d(
         (n.setElementPosition = function (t) {
           var e = this.convertTo("document");
           return (
-            (t.style.left = parseInt(e.x, 10) + "px"),
-            (t.style.top = parseInt(e.y, 10) + "px"),
+            (t.style.left = parseInt(String(e.x), 10) + "px"),
+            (t.style.top = parseInt(String(e.y), 10) + "px"),
             this
           );
         }),
@@ -24,10 +26,10 @@ __d(
           return this.setElementWidth(t).setElementHeight(t);
         }),
         (n.setElementWidth = function (t) {
-          return ((t.style.width = parseInt(this.x, 10) + "px"), this);
+          return ((t.style.width = parseInt(String(this.x), 10) + "px"), this);
         }),
         (n.setElementHeight = function (t) {
-          return ((t.style.height = parseInt(this.y, 10) + "px"), this);
+          return ((t.style.height = parseInt(String(this.y), 10) + "px"), this);
         }),
         (n.scrollElementBy = function (t) {
           if (t == document.body) window.scrollBy(this.x, this.y);

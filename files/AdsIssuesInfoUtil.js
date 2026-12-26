@@ -3,6 +3,7 @@ __d(
   [
     "AdsAPIActiveIssuesInfoLevel",
     "AdsAPIActiveIssuesInfoType",
+    "AdsIssueErrorCategoryUtils.facebook",
     "TypeCoercionUtils",
     "enumUtils",
     "getJSEnumSafe",
@@ -12,26 +13,31 @@ __d(
     function e(e) {
       var t;
       return {
-        additional_info: (t =
-          o("TypeCoercionUtils")).coerceEmptyStringToUndefined(
+        additional_info: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
           e.additional_info,
         ),
-        error_code: t.coerceNonMaybeValue(
+        error_category:
+          (t = o("AdsIssueErrorCategoryUtils.facebook").toJSEnum(
+            e.error_category,
+          )) != null
+            ? t
+            : void 0,
+        error_code: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.error_code,
           "issue_info.error_code",
           i.id,
         ),
-        error_message: t.coerceNonMaybeValue(
+        error_message: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.error_message,
           "issue_info.error_message",
           i.id,
         ),
-        error_summary: t.coerceNonMaybeValue(
+        error_summary: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.error_summary,
           "issue_info.error_summary",
           i.id,
         ),
-        error_type: t.coerceNonMaybeValue(
+        error_type: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.error_type != null
             ? o("enumUtils").coerce(
                 e.error_type,

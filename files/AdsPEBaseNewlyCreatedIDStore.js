@@ -10,6 +10,7 @@ __d(
     "immutable",
     "isFalsey",
     "isTruthy",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -29,6 +30,10 @@ __d(
         function n(n) {
           var a;
           return (
+            r("observeRuntimeType")(
+              n,
+              "AdsPEBaseNewlyCreatedIDStore.constructor.config",
+            ),
             (a = t.call(this, e || (e = r("AdsDataAtom"))) || this),
             (a.$AdsPEBaseNewlyCreatedIDStore$p_1 = n.level),
             (a.$AdsPEBaseNewlyCreatedIDStore$p_2 = n.draftFragmentStore),
@@ -58,7 +63,13 @@ __d(
           }),
           (a.reduce = function (n, a) {
             var t = this;
-            (e || (e = r("AdsDataAtom"))).waitFor(this.__getDispatchTokens());
+            (r("observeRuntimeType")(
+              n,
+              "AdsPEBaseNewlyCreatedIDStore.reduce.state",
+            ),
+              (e || (e = r("AdsDataAtom"))).waitFor(
+                this.__getDispatchTokens(),
+              ));
             var i = r("AdsAccountStore").getSelectedAccountID();
             return r("isFalsey")(i)
               ? n
@@ -92,29 +103,37 @@ __d(
                   : n;
           }),
           (a.__getDispatchTokens = function () {
-            return this.$AdsPEBaseNewlyCreatedIDStore$p_4.map(function (e) {
-              return e && e.getDispatchToken();
-            });
+            return r("observeRuntimeType")(
+              this.$AdsPEBaseNewlyCreatedIDStore$p_4.map(function (e) {
+                return e && e.getDispatchToken();
+              }),
+              "AdsPEBaseNewlyCreatedIDStore.__getDispatchTokens.return",
+            );
           }),
           (a.__shouldUpdateNewlyCreatedIDs = function (t) {
-            return (
+            return r("observeRuntimeType")(
               r("AdsAccountStore").hasChanged() ||
-              this.$AdsPEBaseNewlyCreatedIDStore$p_2.hasChanged()
+                this.$AdsPEBaseNewlyCreatedIDStore$p_2.hasChanged(),
+              "AdsPEBaseNewlyCreatedIDStore.__shouldUpdateNewlyCreatedIDs.return",
             );
           }),
           (a.__shouldClearNewlyCreatedIDs = function () {
             var e = [].concat(
               o("AdsPEFilterUIStateSelectors").getFilterSet.getStores(),
             );
-            return (
+            return r("observeRuntimeType")(
               this.$AdsPEBaseNewlyCreatedIDStore$p_3.hasChanged() ||
-              e.filter(function (e) {
-                return e && e.hasChanged();
-              }).length > 0
+                e.filter(function (e) {
+                  return e && e.hasChanged();
+                }).length > 0,
+              "AdsPEBaseNewlyCreatedIDStore.__shouldClearNewlyCreatedIDs.return",
             );
           }),
           (a.getNewlyCreatedIDs = function () {
-            return this.getState().newlyCreatedIDs;
+            return r("observeRuntimeType")(
+              this.getState().newlyCreatedIDs,
+              "AdsPEBaseNewlyCreatedIDStore.getNewlyCreatedIDs.return",
+            );
           }),
           n
         );

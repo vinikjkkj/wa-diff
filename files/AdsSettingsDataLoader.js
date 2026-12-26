@@ -3,7 +3,6 @@ __d(
   [
     "AdsBudgetPoolGatingUtils",
     "AdsGraphAPI",
-    "AdsMgmt2025H1ExperimentUtils",
     "AdsMgmtPreloadingUtils",
     "AdsMgmtValueOptimizationQuickViewExperimentUtils",
     "AdsSettingsDataLoaderFields",
@@ -59,27 +58,24 @@ __d(
     }
     function c() {
       var e = o(
-          "AdsMgmt2025H1ExperimentUtils",
-        ).getIsAccountInQuickViewsBEImprovementsWithoutExposure(),
-        t = o(
           "AdsMgmtValueOptimizationQuickViewExperimentUtils",
         ).getIsAccountInQuickViewsValueOptimizedWithoutExposure(),
-        n = o(
+        t = o(
           "AdsBudgetPoolGatingUtils",
         ).getIsAccountInBudgetPoolsCreationWithoutExposure(),
-        a = r("AdsSettingsDataLoaderFields").reporting_fields,
-        i = d(
-          a,
+        n = r("AdsSettingsDataLoaderFields").reporting_fields,
+        a = d(
+          n,
           new Map([
-            ["recently_used_quick_views", e],
-            ["has_used_quick_views_panel", e],
-            ["value_optimized_qv_created", t],
-            ["budget_pool_qv_created", n],
-            ["value_qv_nux_impressions", t],
-            ["value_suggested_column_status", t],
+            ["recently_used_quick_views", !1],
+            ["has_used_quick_views_panel", !1],
+            ["value_optimized_qv_created", e],
+            ["budget_pool_qv_created", t],
+            ["value_qv_nux_impressions", e],
+            ["value_suggested_column_status", e],
           ]),
         );
-      return i;
+      return a;
     }
     function d(e, t) {
       if (t.size === 0) return e;

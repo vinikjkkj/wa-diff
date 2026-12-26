@@ -1,9 +1,10 @@
 __d(
   "AdStudiesImpactingAdStudiesProviderPlugin",
   [
-    "AdStudiesLoadedAction",
+    "AdStudiesLoadedHelper",
     "AdStudiesLoader",
     "AdsLiftStudyCreationSourceDataType",
+    "AdsReduceImmutableCPUExperiment",
     "LoadObjectMap",
     "cr:956",
     "gkx",
@@ -22,20 +23,20 @@ __d(
       s = function (t) {
         var e,
           a = t.adAccountID,
-          l = t.cursorAfter,
-          s = t.filter,
-          u = t.maxCooldownStartTime,
-          c = t.maxCreationTime,
-          d = t.minCooldownStartTime,
-          m = t.minObservationEndTime,
-          p = t.shouldLoadAllAtOnce,
-          _,
-          f =
+          i = t.cursorAfter,
+          l = t.filter,
+          s = t.maxCooldownStartTime,
+          u = t.maxCreationTime,
+          c = t.minCooldownStartTime,
+          d = t.minObservationEndTime,
+          m = t.shouldLoadAllAtOnce,
+          p,
+          _ =
             (e = n("cr:956").getImpactingStudiesPreloader()) != null
               ? e
               : void 0,
-          g =
-            s === "Draft"
+          f =
+            l === "Draft"
               ? {
                   creationSources: [
                     r("AdsLiftStudyCreationSourceDataType").LIFT_SELF_SERVE,
@@ -46,100 +47,121 @@ __d(
                   ].filter(Boolean),
                 }
               : {};
-        if (p === !0)
-          _ = o("AdStudiesLoader")
+        if (m === !0)
+          p = o("AdStudiesLoader")
             .loadAllAdStudies(
               a,
               babelHelpers.extends(
                 {
-                  maxCooldownStartTime: u,
-                  maxCreationTime: c,
-                  minCooldownStartTime: d,
-                  minObservationEndTime: m,
-                  status: s,
-                  preloader: f,
+                  maxCooldownStartTime: s,
+                  maxCreationTime: u,
+                  minCooldownStartTime: c,
+                  minObservationEndTime: d,
+                  status: l,
+                  preloader: _,
                 },
-                g,
+                f,
               ),
             )
             .then(function (e) {
               return (
-                r("AdStudiesLoadedAction").dispatch(
-                  { adAccountID: a, studies: e },
-                  {
-                    line: "100",
-                    module: "AdStudiesImpactingAdStudiesProviderPlugin.js",
-                    moduleID: i.id,
-                  },
-                ),
+                r("AdStudiesLoadedHelper")(a, e),
                 { before: null, current: null, after: null }
               );
             });
         else {
-          var h =
-            l == null
+          var g =
+            i == null
               ? babelHelpers.extends(
                   {
-                    maxCooldownStartTime: u,
-                    maxCreationTime: c,
-                    minCooldownStartTime: d,
-                    minObservationEndTime: m,
-                    status: s,
-                    preloader: f,
+                    maxCooldownStartTime: s,
+                    maxCreationTime: u,
+                    minCooldownStartTime: c,
+                    minObservationEndTime: d,
+                    status: l,
+                    preloader: _,
                   },
-                  g,
+                  f,
                 )
               : babelHelpers.extends(
                   {
-                    maxCooldownStartTime: u,
-                    maxCreationTime: c,
-                    minCooldownStartTime: d,
-                    minObservationEndTime: m,
-                    status: s,
-                    preloader: f,
-                    cursor: { after: l },
+                    maxCooldownStartTime: s,
+                    maxCreationTime: u,
+                    minCooldownStartTime: c,
+                    minObservationEndTime: d,
+                    status: l,
+                    preloader: _,
+                    cursor: { after: i },
                   },
-                  g,
+                  f,
                 );
-          _ = o("AdStudiesLoader")
-            .loadAdStudies(a, h)
+          p = o("AdStudiesLoader")
+            .loadAdStudies(a, g)
             .then(function (e) {
               var t = e.cursors,
                 n = e.studies;
-              return (
-                r("AdStudiesLoadedAction").dispatch(
-                  { adAccountID: a, studies: n },
-                  {
-                    line: "126",
-                    module: "AdStudiesImpactingAdStudiesProviderPlugin.js",
-                    moduleID: i.id,
-                  },
-                ),
-                t
-              );
+              return (r("AdStudiesLoadedHelper")(a, n), t);
             });
         }
-        return _;
+        return p;
       },
-      u = function (n) {
+      u = null,
+      c = !1,
+      d = function (n) {
         var t = n.adAccountID,
-          r = n.filter,
-          o = n.maxCooldownStartTime,
-          a = n.minObservationEndTime;
-        return e({
-          adAccountID: t,
-          filter: r,
-          maxCooldownStartTime: o,
-          minObservationEndTime: a,
-        });
+          a = n.filter,
+          i = n.maxCooldownStartTime,
+          l = n.minObservationEndTime,
+          s = {
+            adAccountID: t,
+            filter: a,
+            maxCooldownStartTime: i,
+            minObservationEndTime: l,
+          };
+        if (
+          typeof t != "string" ||
+          typeof a != "string" ||
+          (i != null && typeof i != "number") ||
+          (l != null && typeof l != "number")
+        ) {
+          var d = e(s);
+          return ((c = !0), (u = null), d);
+        }
+        if (
+          !o("AdsReduceImmutableCPUExperiment").isReduceImmutableCPUEnabled()
+        ) {
+          u = null;
+          var m = e(s);
+          return ((c = !0), m);
+        }
+        var p = u;
+        if (
+          p != null &&
+          Object.is(p.values.adAccountID, t) &&
+          Object.is(p.values.filter, a) &&
+          Object.is(p.values.maxCooldownStartTime, i) &&
+          Object.is(p.values.minObservationEndTime, l)
+        ) {
+          var _,
+            f = (_ = p.map) != null ? _ : r("immutable").Map(s),
+            g = e(f);
+          return ((u = { values: s, map: f }), g);
+        }
+        if (!c) {
+          var h = e(s);
+          return ((c = !0), (u = { values: s, map: null }), h);
+        }
+        var y = r("immutable").Map(s),
+          C = e(y);
+        return ((u = { values: s, map: y }), C);
       },
-      c = function (t, n) {
+      m = function (t, n) {
         return (
           !t.isLoading() &&
           (t.isEmpty() || n.cursorAfter != null || n.shouldReload === !0)
         );
       },
-      d = {
+      p = {
         initialState: function (t) {
           return r("LoadObjectMap").createKeyed(
             function (e) {
@@ -155,13 +177,13 @@ __d(
                   },
                 ));
             },
-            u,
-            c,
+            d,
+            m,
           );
         },
       },
-      m = d;
-    l.default = m;
+      _ = p;
+    l.default = _;
   },
   98,
 );

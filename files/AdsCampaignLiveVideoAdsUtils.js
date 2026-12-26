@@ -42,22 +42,19 @@ __d(
     function d() {
       return r("gkx")("12599");
     }
-    function m() {
-      return r("gkx")("6144") && r("gkx")("7977");
-    }
-    function p(e) {
+    function m(e) {
       return e === !0 ? !0 : r("gkx")("6144");
     }
-    function _(e) {
+    function p(e) {
       return e && r("qex")._("1362") === !0;
     }
-    function f(e, t, n, o) {
+    function _(e, t, n, o) {
       return (n && t === !0 && r("qex")._("1702") === !0) || o;
     }
-    function g(e) {
+    function f(e) {
       var t, n;
       return (
-        f(
+        _(
           e == null || (t = e.live_video_advertiser_details) == null
             ? void 0
             : t.is_lva_toggle_on,
@@ -69,25 +66,25 @@ __d(
         ) && s()
       );
     }
-    function h(e) {
+    function g(e) {
       var t;
       return (
-        g(e) &&
+        f(e) &&
         (e == null || (t = e.live_video_advertiser_details) == null
           ? void 0
           : t.should_default_current_live) === !0
       );
     }
-    function y(e) {
+    function h(e) {
       var t;
       return (
-        g(e) &&
+        f(e) &&
         (e == null || (t = e.live_video_advertiser_details) == null
           ? void 0
           : t.should_default_scheduled_live) === !0
       );
     }
-    function C(e, t, n, a, i, l) {
+    function y(e, t, n, a, i, l) {
       if ((l === void 0 && (l = !1), !r("isTruthy")(t) || !r("isTruthy")(n)))
         return !1;
       var u = r("isTruthy")(a) || (r("isTruthy")(l) && s()),
@@ -103,61 +100,58 @@ __d(
             o("AdsUEditorLiveVideoAdsConstants").MS_PER_HOUR;
       return u && m <= p;
     }
-    function b() {
+    function C() {
       return r("gkx")("19316");
     }
-    function v() {
-      return r("gkx")("20002");
-    }
-    function S() {
+    function b() {
       return r("gkx")("894");
     }
+    function v() {
+      return b();
+    }
+    function S() {
+      return b() === !1 ? !1 : r("gkx")("20535");
+    }
     function R() {
-      return S();
+      return b() === !1 ? !1 : r("gkx")("20545");
     }
     function L() {
-      return S() === !1 ? !1 : r("gkx")("20535");
+      return b() === !1 ? !1 : r("gkx")("19085");
     }
     function E() {
-      return S() === !1 ? !1 : r("gkx")("20545");
+      return b() === !1 ? !1 : r("gkx")("20556");
     }
-    function k() {
-      return S() === !1 ? !1 : r("gkx")("19085");
+    function k(e) {
+      return b() === !1 ? !1 : e ? r("gkx")("15443") : r("gkx")("15656");
     }
     function I() {
-      return S() === !1 ? !1 : r("gkx")("20556");
-    }
-    function T(e) {
-      return S() === !1 ? !1 : e ? r("gkx")("15443") : r("gkx")("15656");
-    }
-    function D() {
       return r("gkx")("12215");
     }
-    function x() {
+    function T() {
       return r("gkx")("15480");
     }
-    function $() {
+    function D() {
+      return r("gkx")("30864");
+    }
+    function x() {
       return r("gkx")("6144");
     }
-    var P = new Set([
+    var $ = new Set([
       (e = r("AdsAPIObjectives")).LINK_CLICKS,
       e.OUTCOME_ENGAGEMENT,
       e.OUTCOME_LEADS,
       e.OUTCOME_SALES,
     ]);
-    function N(e) {
-      return e != null && P.has(e);
+    function P(e) {
+      return e != null && $.has(e);
     }
-    function M(e, t) {
-      return e === r("AdCampaignDestination").INSTAGRAM_LIVE && N(t);
-    }
-    function w(e, t, n) {
+    function N(e, t, n) {
       var o, a;
       if (
         (n === void 0 && (n = []),
         t != null ||
           n.some(function (e) {
-            return B(e.destination_type);
+            return A(e.destination_type);
           }))
       )
         return !0;
@@ -170,7 +164,7 @@ __d(
           : 0;
       return i === 0 ? !1 : r("gkx")("19966");
     }
-    function A(e) {
+    function M(e) {
       var t,
         n,
         r =
@@ -194,7 +188,7 @@ __d(
         );
       } else return r;
     }
-    function F(e, t) {
+    function w(e, t) {
       var n;
       return t == null
         ? r("AdsCampaignRecordAccessors").live_video_ad_campaign_config.delete(
@@ -220,55 +214,49 @@ __d(
                 "AdsCampaignRecordAccessors",
               ).live_video_ad_campaign_config.delete(e);
     }
-    function O() {
-      return r("qex")._("5308") === !0;
-    }
-    function B(e) {
+    function A(e) {
       return e === r("AdCampaignDestination").INSTAGRAM_LIVE;
     }
-    function W(e, t) {
+    function F(e, t) {
       return (
-        B(e) ||
+        A(e) ||
         (e === r("AdCampaignDestination").FACEBOOK_AND_INSTAGRAM_LIVE &&
           t === "INSTAGRAM_LIVE_VIDEO")
       );
     }
-    function q(e) {
+    function O(e) {
       return e ? r("qex")._("4451") === !0 : r("qex")._("5600") === !0;
     }
     ((l.isSLVAEligible = s),
       (l.isSLVACTWAEnabled = u),
       (l.getScheduledLiveVideoAppCallToActionType = c),
       (l.isIGLvaMaxScheduleDurationEnabled = d),
-      (l.shouldSilenceDurationTooShortForDailyBudgetErrorForLvaAA = m),
-      (l.isLiveVideoGuidanceEnabled = p),
-      (l.shouldEnableLVAOptimizedSettings = _),
-      (l.shouldApplyLVAOptimizedSettings = f),
-      (l.shouldDefaultLVAToggleOnForSLVA = g),
-      (l.shouldDefaultCurrentLiveToggleOnForSLVA = h),
-      (l.shouldDefaultScheduledLiveToggleOnForSLVA = y),
-      (l.isSettingOptimizedForLVA = C),
-      (l.getIsInLiveVideoAdSuggestedPostExperiment = b),
-      (l.getIsInLiveVideoAdPostDefaultingExperiment = v),
-      (l.getIsInstagramLiveVideoEnabled = S),
-      (l.getIsRepliesOptimizationIgLvaEnabled = R),
-      (l.getIsPostEngagementGoalIgLvaEnabled = L),
-      (l.getIsRoasGoalIgLvaEnabled = E),
-      (l.getIsCustomizableCTAIgLvaEnabled = k),
-      (l.getIsCtdPoGoalIgLvaEnabled = I),
-      (l.getShouldDefaultOcPurchaseOptimizationGoalIgLva = T),
-      (l.getIsInstagramLiveVideoEnabledWithExposureLogging = D),
-      (l.getIsInstagramLiveVideoPartnershipAdsEnabled = x),
-      (l.getIsLVAAdAccountL28d = $),
-      (l.isSupportedIGLVAObjective = N),
-      (l.isInstagramLiveDestinationForObjective = M),
-      (l.getShouldDefaultBudgetInL3 = w),
-      (l.getLVADefaultBudget = A),
-      (l.maybeSetLiveVideoAdType = F),
-      (l.isWasLiveAndLiveClipPillEnabled = O),
-      (l.isInstagramLiveVideoAd = B),
-      (l.isInstagramLiveVideoAdForCreative = W),
-      (l.shouldDefaultLiveVideoConversionLocation = q));
+      (l.isLiveVideoGuidanceEnabled = m),
+      (l.shouldEnableLVAOptimizedSettings = p),
+      (l.shouldApplyLVAOptimizedSettings = _),
+      (l.shouldDefaultLVAToggleOnForSLVA = f),
+      (l.shouldDefaultCurrentLiveToggleOnForSLVA = g),
+      (l.shouldDefaultScheduledLiveToggleOnForSLVA = h),
+      (l.isSettingOptimizedForLVA = y),
+      (l.getIsInLiveVideoAdSuggestedPostExperiment = C),
+      (l.getIsInstagramLiveVideoEnabled = b),
+      (l.getIsRepliesOptimizationIgLvaEnabled = v),
+      (l.getIsPostEngagementGoalIgLvaEnabled = S),
+      (l.getIsRoasGoalIgLvaEnabled = R),
+      (l.getIsCustomizableCTAIgLvaEnabled = L),
+      (l.getIsCtdPoGoalIgLvaEnabled = E),
+      (l.getShouldDefaultOcPurchaseOptimizationGoalIgLva = k),
+      (l.getIsInstagramLiveVideoEnabledWithExposureLogging = I),
+      (l.getIsInstagramLiveVideoPartnershipAdsEnabled = T),
+      (l.getIsInstagramLiveVideoPartnershipCreatorInL2SpecEnabled = D),
+      (l.getIsLVAAdAccountL28d = x),
+      (l.isSupportedIGLVAObjective = P),
+      (l.getShouldDefaultBudgetInL3 = N),
+      (l.getLVADefaultBudget = M),
+      (l.maybeSetLiveVideoAdType = w),
+      (l.isInstagramLiveVideoAd = A),
+      (l.isInstagramLiveVideoAdForCreative = F),
+      (l.shouldDefaultLiveVideoConversionLocation = O));
   },
   98,
 );

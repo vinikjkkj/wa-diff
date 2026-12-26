@@ -3,6 +3,7 @@ __d(
   [
     "cssVar",
     "AdsAdgroupFieldSetMap",
+    "AdsManager2026H2ExperimentUtils",
     "AdsManagerLiveDataAdgroupQueryPreloadingConfig",
     "FBLogger",
     "L1LiveThreeTiersReverseInteropStoreSourceLoadedQuery.graphql",
@@ -351,7 +352,14 @@ __d(
             this.__createLoadingRecordsInRelayStore(i);
             var s = this.$L1LiveThreeTiersReverseInteropStoreSource$p_1(n),
               u = this.$L1LiveThreeTiersReverseInteropStoreSource$p_2(n),
-              c = this.$L1LiveThreeTiersReverseInteropStoreSource$p_3(n);
+              c = this.$L1LiveThreeTiersReverseInteropStoreSource$p_3(n),
+              d =
+                (s || u) &&
+                o(
+                  "AdsManager2026H2ExperimentUtils",
+                ).getShouldUseLargeL1Tier12Chunks()
+                  ? k
+                  : E;
             (s &&
               r("amFetchPreloadedQuery")(
                 this.__environment,
@@ -364,7 +372,7 @@ __d(
                       preloadingConfig: o(
                         "AdsManagerLiveDataAdgroupQueryPreloadingConfig",
                       ).Tier1FieldsConfig,
-                      fetchConfig: I(E),
+                      fetchConfig: I(d),
                     },
                   },
                 },
@@ -398,7 +406,7 @@ __d(
                         preloadingConfig: o(
                           "AdsManagerLiveDataAdgroupQueryPreloadingConfig",
                         ).DefaultConfig,
-                        fetchConfig: I(E),
+                        fetchConfig: I(d),
                       },
                     },
                   },

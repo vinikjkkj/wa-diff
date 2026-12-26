@@ -5,121 +5,98 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c() {
-      return u.jsx("b", { children: s._(/*BTDS*/ "related media") });
+      return u.jsx("b", { children: s._(/*BTDS*/ "") });
     }
     c.displayName = c.name + " [from " + i.id + "]";
     function d() {
-      return u.jsx("b", { children: s._(/*BTDS*/ "Ad Creative") });
+      return u.jsx("b", { children: s._(/*BTDS*/ "") });
     }
     d.displayName = d.name + " [from " + i.id + "]";
     var m = function () {
-      return s._(/*BTDS*/ "Use your new upload as {related media string}", [
-        s._param("related media string", c()),
-      ]);
+      return s._(/*BTDS*/ "", [s._param("related media string", c())]);
     };
     function p(e, t) {
-      return s._(
-        /*BTDS*/ "{number of opt in push ads} of {number of total push ads} ads selected",
-        [
-          s._param("number of opt in push ads", e),
-          s._param("number of total push ads", t),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("number of opt in push ads", e),
+        s._param("number of total push ads", t),
+      ]);
     }
     p.displayName = p.name + " [from " + i.id + "]";
     function _() {
-      return s._(/*BTDS*/ "Select all");
+      return s._(/*BTDS*/ "");
     }
     _.displayName = _.name + " [from " + i.id + "]";
     function f() {
-      return s._(/*BTDS*/ "Ad name");
+      return s._(/*BTDS*/ "");
     }
     f.displayName = f.name + " [from " + i.id + "]";
     function g() {
-      return s._(/*BTDS*/ "Ad set name");
+      return s._(/*BTDS*/ "");
     }
     g.displayName = g.name + " [from " + i.id + "]";
     function h() {
-      return s._(/*BTDS*/ "Campaign");
+      return s._(/*BTDS*/ "");
     }
     h.displayName = h.name + " [from " + i.id + "]";
     function y() {
-      return s._(/*BTDS*/ "Destination");
+      return s._(/*BTDS*/ "");
     }
     y.displayName = y.name + " [from " + i.id + "]";
     function C() {
-      return s._(/*BTDS*/ "Primary");
+      return s._(/*BTDS*/ "");
     }
     C.displayName = C.name + " [from " + i.id + "]";
     function b() {
-      return s._(/*BTDS*/ "Headline");
+      return s._(/*BTDS*/ "");
     }
     b.displayName = b.name + " [from " + i.id + "]";
     function v() {
-      return s._(/*BTDS*/ "View this ad");
+      return s._(/*BTDS*/ "");
     }
     v.displayName = v.name + " [from " + i.id + "]";
     function S() {
-      return s._(
-        /*BTDS*/ "Your media will be displayed under {related media string} within the {ad creative string} card and will also be visible in the preview. If you need to make any changes, you can do so by returning to this ad after it has been published.",
-        [
-          s._param("related media string", c()),
-          s._param("ad creative string", d()),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("related media string", c()),
+        s._param("ad creative string", d()),
+      ]);
     }
     S.displayName = S.name + " [from " + i.id + "]";
     function R() {
-      return s._(/*BTDS*/ "original ad");
+      return s._(/*BTDS*/ "");
     }
     R.displayName = R.name + " [from " + i.id + "]";
     function L(e, t) {
-      return s._(
-        /*BTDS*/ "Related media was added to this ad from {source_ad_name} and can be edited in the {original_ad_link}.",
-        [
-          s._param("source_ad_name", u.jsx("b", { children: e })),
-          s._param("original_ad_link", t),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("source_ad_name", u.jsx("b", { children: e })),
+        s._param("original_ad_link", t),
+      ]);
     }
     L.displayName = L.name + " [from " + i.id + "]";
     function E(e, t) {
-      return s._(
-        /*BTDS*/ '_j{"*":"{Published items description} {Push ads count} ads are now using your new upload.","_1":"{Published items description} {Push ads count} ad is now using your new upload."}',
-        [
-          s._plural(t),
-          s._param("Published items description", e),
-          s._param("Push ads count", t),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._plural(t),
+        s._param("Published items description", e),
+        s._param("Push ads count", t),
+      ]);
     }
     E.displayName = E.name + " [from " + i.id + "]";
     function k(e) {
-      return e
-        ? s._(/*BTDS*/ "PUBLISHING CHANGES...")
-        : s._(/*BTDS*/ "Publishing changes...");
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     function I() {
-      return s._(
-        /*BTDS*/ "Use your uploaded media in other ads with the same messaging",
-      );
+      return s._(/*BTDS*/ "");
     }
     I.displayName = I.name + " [from " + i.id + "]";
     function T() {
-      return s._(/*BTDS*/ "12.9\u0025 higher conversion rate");
+      return s._(/*BTDS*/ "");
     }
     T.displayName = T.name + " [from " + i.id + "]";
     function D(e) {
-      return s._(
-        /*BTDS*/ "You could get a {conversion rate highlight} by using uploaded media from this ad in other ads:",
-        [s._param("conversion rate highlight", e)],
-      );
+      return s._(/*BTDS*/ "", [s._param("conversion rate highlight", e)]);
     }
     D.displayName = D.name + " [from " + i.id + "]";
     function x(e) {
-      return s._(/*BTDS*/ "Apply to {recommended ads count} ads", [
-        s._param("recommended ads count", e),
-      ]);
+      return s._(/*BTDS*/ "", [s._param("recommended ads count", e)]);
     }
     ((x.displayName = x.name + " [from " + i.id + "]"),
       (l.getPushModelEntryTitle = m),

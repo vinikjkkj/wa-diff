@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return d(function (t) {
+      return m(function (t) {
         var n;
         return (
           ((n =
@@ -17,7 +17,7 @@ __d(
     }
     function s(e) {
       return o("AdsGovernedCreativeFeaturesMutators").isFDOGovernanceEnabled()
-        ? d(function (t) {
+        ? m(function (t) {
             var n;
             return (
               ((n =
@@ -84,15 +84,34 @@ __d(
         t
       );
     }
-    function d(e) {
+    function d(e, t) {
+      return p(e, function (e) {
+        var n;
+        return (
+          ((n =
+            e.features_eligibility_map
+              .creative_enrollment_default_on_eligibility) == null
+            ? void 0
+            : n.get(t)) === !1
+        );
+      });
+    }
+    function m(e) {
+      return (
+        o(
+          "AdsGovernedCreativeFeaturesMutators",
+        ).isCreativeEnrollmentGovernanceEnabled() &&
+        p(r("AdsAccountStore").getSelectedAccountID(), e)
+      );
+    }
+    function p(e, t) {
       if (
         !o(
           "AdsGovernedCreativeFeaturesMutators",
-        ).isCreativeEnrollmentGovernanceEnabled()
+        ).isCreativeEnrollmentGovernanceEnabled() ||
+        e == null
       )
         return !1;
-      var t = r("AdsAccountStore").getSelectedAccountID();
-      if (t == null) return !1;
       var n = !1;
       return (
         r("ifRequired")(
@@ -101,7 +120,7 @@ __d(
             n = r()
               .getLoadedMap()
               .some(function (n) {
-                return n.account_id === t && e(n);
+                return n.account_id === e && t(n);
               });
           },
         ),
@@ -111,7 +130,8 @@ __d(
     ((l.isCreativeEnrollmentDefaultOnVetoedForSelectedAccount = e),
       (l.isFormatEnrollmentDefaultOnVetoedForSelectedAccount = s),
       (l.isEditorDefaultOnSkippedForDuplicationForSelectedAccount = u),
-      (l.getLogOnlyDefaultFeatures = c));
+      (l.getLogOnlyDefaultFeatures = c),
+      (l.isCreativeEnrollmentDefaultOnVetoedForAccount = d));
   },
   98,
 );

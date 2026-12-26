@@ -29,7 +29,12 @@ __d(
             return;
           }
           var o = document.createElement("div");
-          ((o.className = r.map(t).join(" ")), n.appendChild(o));
+          ((o.className = r
+            .map(function (e) {
+              return window.atob(e);
+            })
+            .join(" ")),
+            n.appendChild(o));
           var a = p(o);
           if (a && a.MozBinding && a.MozBinding.startsWith("url")) {
             setTimeout(function () {

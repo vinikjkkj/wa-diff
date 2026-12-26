@@ -676,6 +676,7 @@ __d(
       IS_ORGANIC_AD_JOINT_OPTIMIZED: "is_organic_ad_joint_optimized",
       IS_PV_FOLLOW_OPTIMIZED: "is_pv_follow_optimized",
       IS_SEQUENCED_CONVERSION_CREATION: "is_sequenced_conversion_creation",
+      IS_SOCIAL_ENGAGEMENT_OPTIMIZED: "is_social_engagement_optimized",
       IS_UNIFIED_ATTRIBUTION_WINDOW: "is_unified_attribution_window",
       ISSUES_INFO: "issues_info",
       LEARNING_STAGE_INFO: "learning_stage_info",

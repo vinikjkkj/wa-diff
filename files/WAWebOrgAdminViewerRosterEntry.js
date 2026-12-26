@@ -32,7 +32,27 @@ __d(
               : e;
           });
     }
-    l.linkOrgAdminViewerRosterEntry = e;
+    function s(t, n) {
+      var r;
+      if (
+        t == null ||
+        t !==
+          ((r = o("WAWebUserPrefsMeUser").getMaybeMePnUser()) == null
+            ? void 0
+            : r.user)
+      )
+        return !1;
+      var a = {
+        emailAddress: null,
+        id: "",
+        memberTag: null,
+        name: "",
+        phoneNumber: t,
+      };
+      return e([a].concat(n))[0].memberLID != null;
+    }
+    ((l.linkOrgAdminViewerRosterEntry = e),
+      (l.isNewOrgAdminViewerPhoneNumber = s));
   },
   98,
 );

@@ -1,10 +1,15 @@
 __d(
   "WAWebOrgAdminBulkGroupPlan",
-  ["fbt", "WAWebOrgAdminBulkGroupNaming", "WAWebOrgAdminGroupCandidate"],
+  [
+    "fbt",
+    "WAWebOrgAdminBulkGroupNaming",
+    "WAWebOrgAdminGroupCandidate",
+    "WAWebOrgAdminTableSort",
+  ],
   function (t, n, r, o, a, i, l, s) {
     var e = "",
       u = "",
-      c = { excludedKeys: new Set(), names: new Map() };
+      c = { includedByKey: new Map(), names: new Map() };
     function d(t) {
       var n = t.candidates,
         r = t.edits,
@@ -64,47 +69,62 @@ __d(
       var v = Array.from(m.entries())
           .map(function (e) {
             var t,
-              n = e[0],
-              r = e[1],
-              s = r.membersByKey,
-              u = r.tagValues,
-              c = Array.from(s.values()),
-              m =
-                u == null
+              n,
+              r = e[0],
+              s = e[1],
+              u = s.membersByKey,
+              c = s.tagValues,
+              m = Array.from(u.values()),
+              p =
+                c == null
                   ? L(d)
                   : o(
                       "WAWebOrgAdminBulkGroupNaming",
-                    ).formatOrgAdminBulkGroupName(d, u),
-              p = ((t = a.names.get(n)) != null ? t : "").trim(),
-              _ = p === "" ? m : p,
-              f = [];
+                    ).formatOrgAdminBulkGroupName(d, c),
+              _ = ((t = a.names.get(r)) != null ? t : "").trim(),
+              f = _ === "" ? p : _,
+              g = [];
             return (
-              _.length > i && f.push("name_too_long"),
-              c.length > l && f.push("too_many_members"),
+              f.length > i && g.push("name_too_long"),
+              m.length > l && g.push("too_many_members"),
               {
-                autoName: m,
-                included: !a.excludedKeys.has(n),
-                key: n,
-                members: c,
-                name: _,
-                tagValues: u != null ? u : h,
-                validationErrors: f,
+                autoName: p,
+                included: (n = a.includedByKey.get(r)) != null ? n : !0,
+                key: r,
+                members: m,
+                name: f,
+                tagValues: c != null ? c : h,
+                validationErrors: g,
               }
             );
           })
           .sort(I),
-        S = v.filter(function (e) {
+        S = o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
+          v,
+          o("WAWebOrgAdminTableSort").ORG_ADMIN_TABLE_NAME_SORT,
+          function (t) {
+            var n = t.key,
+              r = t.tagValues;
+            return n === e ? null : r[0].value;
+          },
+          function (e) {
+            var t,
+              n,
+              r = e.tagValues;
+            return (t = (n = r[1]) == null ? void 0 : n.value) != null ? t : "";
+          },
+        ),
+        R = S.filter(function (e) {
           return e.included;
         });
       return {
         collapsedMemberCount: p,
         excludedMemberCount: _,
-        groups: v,
-        includedGroups: S,
-        invalidGroupCount: S.filter(function (e) {
+        groups: S,
+        includedGroups: R,
+        invalidGroupCount: R.filter(function (e) {
           return e.validationErrors.length > 0;
         }).length,
-        sourceMemberCount: C.length,
       };
     }
     function m() {
@@ -166,12 +186,23 @@ __d(
             });
           }
         }),
-        Array.from(n.keys())
-          .sort()
-          .flatMap(function (e) {
-            var t;
-            return (t = n.get(e)) != null ? t : [];
-          })
+        o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
+          Array.from(n.keys())
+            .sort()
+            .flatMap(function (e) {
+              var t;
+              return (t = n.get(e)) != null ? t : [];
+            }),
+          o("WAWebOrgAdminTableSort").ORG_ADMIN_TABLE_NAME_SORT,
+          function (e) {
+            var t = e.value;
+            return t;
+          },
+          function (e) {
+            var t = e.value;
+            return t;
+          },
+        )
       );
     }
     function C(e) {
@@ -196,7 +227,11 @@ __d(
           var t = e.key,
             n = e.members;
           return n.map(function (e) {
-            return [t, e.key].join(u);
+            return [
+              t,
+              e.key,
+              o("WAWebOrgAdminGroupCandidate").getOrgAdminGroupCandidateLID(e),
+            ].join(u);
           });
         }),
       );

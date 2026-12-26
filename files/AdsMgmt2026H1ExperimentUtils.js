@@ -1,14 +1,11 @@
 __d(
   "AdsMgmt2026H1ExperimentUtils",
   [
-    "AMUsabilityHBTCatchAllUtils",
-    "ARXUsabilityHoldoutUtils",
     "AdsAIEntrypointAvailabilityUtils",
     "AdsBudgetPoolGatingUtils",
     "AdsScopeUtils",
     "QE2Logger",
     "gkx",
-    "justknobx",
     "qex",
   ],
   function (t, n, r, o, a, i, l) {
@@ -33,53 +30,20 @@ __d(
       return r("gkx")("22081");
     }
     function m() {
-      return r("gkx")("16919");
+      return !0;
     }
     function p() {
-      return o(
-        "ARXUsabilityHoldoutUtils",
-      ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("3747")
-        ? (_(),
-          o(
-            "AMUsabilityHBTCatchAllUtils",
-          ).isAccountInUsabilityH1HBTCatchAllTest())
-        : !0;
-    }
-    function _() {
-      r("gkx")("19423");
-    }
-    function f() {
-      var e;
-      return r("gkx")("4753")
-        ? !0
-        : u()
-          ? !1
-          : (e = r("qex")._("95")) != null
-            ? e
-            : !1;
-    }
-    function g() {
-      var e;
-      return r("gkx")("25603")
-        ? !0
-        : u()
-          ? !1
-          : (e = r("qex")._("2150")) != null
-            ? e
-            : !1;
-    }
-    function h() {
       return (
         o(
           "AdsAIEntrypointAvailabilityUtils",
         ).getIsGoldenPathEntrypointAvailable("AD_PREVIEW_CARD") && !0
       );
     }
-    function y() {
+    function _() {
       var e;
       return u() ? !1 : (e = r("qex")._("2755")) != null ? e : !0;
     }
-    function C() {
+    function f() {
       var e = r("gkx")("21020");
       if (!e) return !1;
       var t = o("AdsScopeUtils").getSelectedAccountID();
@@ -91,52 +55,16 @@ __d(
           ),
           r("qex")._("750") === !0);
     }
-    function b() {
-      var e, t;
-      if (r("gkx")("11102")) return !1;
-      var n = (e = r("qex")._("3367")) != null ? e : !1;
-      if (n) {
-        var o;
-        return (o = r("qex")._("4127")) != null ? o : !1;
-      }
-      var a = (t = r("qex")._("5505")) != null ? t : "variant_a";
-      return a === "variant_a";
-    }
-    function v() {
-      var e, t;
-      if (r("gkx")("8288")) return !1;
-      var n = (e = r("qex")._("3368")) != null ? e : !1;
-      if (n) {
-        var o;
-        return (o = r("qex")._("4142")) != null ? o : !1;
-      }
-      var a = (t = r("qex")._("5506")) != null ? t : "variant_a";
-      return a === "variant_a";
-    }
-    function S() {
-      return r("gkx")("10480");
-    }
-    function R() {
-      var e;
-      return S() ? !0 : u() ? !1 : (e = r("qex")._("1608")) != null ? e : !1;
-    }
-    function L() {
-      var e;
-      return S() ? !0 : c() ? !1 : (e = r("qex")._("1611")) != null ? e : !1;
-    }
-    function E() {
+    function g() {
       var e;
       return u() ? !1 : (e = r("qex")._("494")) != null ? e : !0;
     }
-    function k() {
-      return (
-        v() &&
-        o(
-          "AdsBudgetPoolGatingUtils",
-        ).getIsAccountInBudgetPoolsCreationWithoutExposure()
-      );
+    function h() {
+      return o(
+        "AdsBudgetPoolGatingUtils",
+      ).getIsAccountInBudgetPoolsCreationWithoutExposure();
     }
-    function I() {
+    function y() {
       var e;
       return r("gkx")("17967")
         ? !0
@@ -146,17 +74,7 @@ __d(
             ? e
             : !1;
     }
-    function T() {
-      var e;
-      return r("gkx")("18004")
-        ? !0
-        : !r("gkx")("8288") && c()
-          ? !1
-          : (e = r("qex")._("3410")) != null
-            ? e
-            : !1;
-    }
-    function D() {
+    function C() {
       var e;
       return r("gkx")("696")
         ? !0
@@ -166,7 +84,7 @@ __d(
             ? e
             : !0;
     }
-    function x() {
+    function b() {
       var e;
       return r("gkx")("702")
         ? !0
@@ -176,93 +94,49 @@ __d(
             ? e
             : !0;
     }
-    function $() {
+    function v() {
       return r("gkx")("22887");
     }
-    function P() {
-      var e;
-      return r("gkx")("17819")
-        ? !0
-        : u()
-          ? !1
-          : (e = r("qex")._("3408")) != null
-            ? e
-            : !1;
-    }
-    function N() {
-      var e;
-      return r("gkx")("17820")
-        ? !0
-        : c()
-          ? !1
-          : (e = r("qex")._("3652")) != null
-            ? e
-            : !1;
-    }
-    function M() {
-      return r("gkx")("7390");
-    }
-    function w() {
+    function S() {
       return r("gkx")("24886");
     }
-    function A() {
+    function R() {
       return r("gkx")("24887");
     }
-    function F() {
+    function L() {
       var e;
       return (e = r("qex")._("5700")) != null ? e : !0;
     }
-    function O() {
+    function E() {
       var e;
       return (e = r("qex")._("5701")) != null ? e : !0;
     }
-    function B() {
-      var e;
-      return r("gkx")("19585")
-        ? !0
-        : u()
-          ? !1
-          : (e = r("qex")._("1060")) != null
-            ? e
-            : !1;
-    }
-    function W() {
-      return r("gkx")("24790");
-    }
-    function q() {
+    function k() {
       return r("gkx")("11102") ? !1 : r("gkx")("12295");
+    }
+    function I() {
+      return r("gkx")("8288") ? !1 : r("gkx")("30961");
     }
     ((l.getIsAccountInCAI2026H1LongTermHoldoutWithHVBCheck = e),
       (l.getIsAccountInCAI2026H1LongTermHoldoutWithHVBCheckWithoutExposure = s),
+      (l.getIsAccountIn2026H1LongTermHoldout = u),
       (l.getIsAccountInPPSRBreakdown = d),
-      (l.getIsAccountInAMInvalidSessionCookieRefresh = m),
-      (l.getIsAccountInFullNameTypeahead = p),
-      (l.getIsAccountInNORBITSpendViz = f),
-      (l.getIsAccountInNORBITSpendSLAWithCreativeTestingOrAnomalyDetection = g),
-      (l.getIsAccountInCreativePerformanceInsightsEP = h),
-      (l.getIsAccountInNORBITBudgetStrategyFilters = y),
-      (l.getIsAccountInEmptyStateEnhancement = C),
-      (l.getIsAccountInCAI2026H1Grouping = b),
-      (l.getIsAccountInCAI2026H1GroupingWithoutExposure = v),
-      (l.getIsAccountInGroupingFastFollow = R),
-      (l.getIsAccountInGroupingFastFollowWithoutExposure = L),
-      (l.getIsAccountInBudgetUsability = E),
-      (l.getIsAccountInBudgetPoolGrouping = k),
-      (l.getIsAccountInNORBITCreationReportingParity = I),
-      (l.getIsAccountInNORBITCreationReportingParityWithoutExposure = T),
-      (l.getIsAccountInBudgetReportingPerfSummary = D),
-      (l.getIsAccountInBudgetReportingPerfSummaryWithoutExposure = x),
-      (l.getIsAccountInARRemoveSummaryCount = $),
-      (l.getIsAccountInNORBITMinMaxAdoption = P),
-      (l.getIsAccountInNORBITMinMaxAdoptionWithoutExposure = N),
-      (l.getIsAccountInNORBITMinMaxEligibilityBypass = M),
-      (l.getIsAccountInReachFrequencyPersonalization = w),
-      (l.getIsAccountInReachFrequencyPersonalizationWithoutExposure = A),
-      (l.getIsAccountInBreakdownOptInH12026 = F),
-      (l.getIsAccountInBreakdownOptInH12026WithoutExposure = O),
-      (l.getIsAnalyzeBudgetInsightsEnabled = B),
-      (l.getIsAccountInAdsReportingOnComet = W),
-      (l.getIsGeoToVegaDataVizGKEnabled = q));
+      (l.getIsAccountInFullNameTypeahead = m),
+      (l.getIsAccountInCreativePerformanceInsightsEP = p),
+      (l.getIsAccountInNORBITBudgetStrategyFilters = _),
+      (l.getIsAccountInEmptyStateEnhancement = f),
+      (l.getIsAccountInBudgetUsability = g),
+      (l.getIsAccountInBudgetPoolGrouping = h),
+      (l.getIsAccountInNORBITCreationReportingParity = y),
+      (l.getIsAccountInBudgetReportingPerfSummary = C),
+      (l.getIsAccountInBudgetReportingPerfSummaryWithoutExposure = b),
+      (l.getIsAccountInARRemoveSummaryCount = v),
+      (l.getIsAccountInReachFrequencyPersonalization = S),
+      (l.getIsAccountInReachFrequencyPersonalizationWithoutExposure = R),
+      (l.getIsAccountInBreakdownOptInH12026 = L),
+      (l.getIsAccountInBreakdownOptInH12026WithoutExposure = E),
+      (l.getIsGeoToVegaDataVizGKEnabled = k),
+      (l.getIsGeoToVegaDataVizGKEnabledWithoutExposure = I));
   },
   98,
 );

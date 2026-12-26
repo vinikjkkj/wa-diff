@@ -7,6 +7,7 @@ __d(
     "AdCreativeFeatureCustomizationsTextStyle",
     "AdCreativeFeatureCustomizationsVideoCropStyle",
     "AdCreativeFeatureEnrollStatus",
+    "AdsAMLeanFixesExperiment",
     "AdsAPICreativeFeatureName",
     "DynamicCreativeOptimiationDoFImageTransformationType",
     "DynamicCreativeOptimiationDoFStoriesTransformationType",
@@ -18,6 +19,7 @@ __d(
     "VideoTransformationType",
     "enumUtils",
     "getJSEnumSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -33,7 +35,7 @@ __d(
             ? t
             : void 0,
         creative_features_spec:
-          (n = h(e.creative_features_spec)) != null ? n : void 0,
+          (n = b(e.creative_features_spec)) != null ? n : void 0,
         degrees_of_freedom_type:
           e != null && e.degrees_of_freedom_type
             ? r("getJSEnumSafe")(
@@ -127,12 +129,147 @@ __d(
         : null;
     }
     function c(e) {
+      var t, n, a, l, s, c, d, m, p;
+      if (e != null) {
+        var _ = u(
+            (t = e.horizontal) == null || (t = t.action_metadata) == null
+              ? void 0
+              : t.type,
+          ),
+          f = u(
+            (n = e.square) == null || (n = n.action_metadata) == null
+              ? void 0
+              : n.type,
+          ),
+          g = u(
+            (a = e.vertical) == null || (a = a.action_metadata) == null
+              ? void 0
+              : a.type,
+          );
+        return {
+          horizontal:
+            (l = e.horizontal) != null && l.enroll_status
+              ? {
+                  action_metadata: _ ? { type: _ } : void 0,
+                  enroll_status:
+                    e.horizontal.enroll_status &&
+                    (s = r("getJSEnumSafe")(
+                      r("AdCreativeFeatureEnrollStatus"),
+                      o("TypeCoercionUtils").coerceNonMaybeValue(
+                        e.horizontal.enroll_status,
+                        "feature.customizations.placement_groups.horizontal.enroll_status",
+                        i.id,
+                      ),
+                    )) != null
+                      ? s
+                      : void 0,
+                }
+              : void 0,
+          square:
+            (c = e.square) != null && c.enroll_status
+              ? {
+                  action_metadata: f ? { type: f } : void 0,
+                  enroll_status:
+                    e.square.enroll_status &&
+                    (d = r("getJSEnumSafe")(
+                      r("AdCreativeFeatureEnrollStatus"),
+                      o("TypeCoercionUtils").coerceNonMaybeValue(
+                        e.square.enroll_status,
+                        "feature.customizations.placement_groups.square.enroll_status",
+                        i.id,
+                      ),
+                    )) != null
+                      ? d
+                      : void 0,
+                }
+              : void 0,
+          vertical:
+            (m = e.vertical) != null && m.enroll_status
+              ? {
+                  action_metadata: g ? { type: g } : void 0,
+                  enroll_status:
+                    e.vertical.enroll_status &&
+                    (p = r("getJSEnumSafe")(
+                      r("AdCreativeFeatureEnrollStatus"),
+                      o("TypeCoercionUtils").coerceNonMaybeValue(
+                        e.vertical.enroll_status,
+                        "feature.customizations.placement_groups.vertical.enroll_status",
+                        i.id,
+                      ),
+                    )) != null
+                      ? p
+                      : void 0,
+                }
+              : void 0,
+        };
+      }
+    }
+    function d(e) {
+      var t, n, a, l, s, c;
+      if (e != null) {
+        var d = u(
+            (t = e.ar_4_5) == null ||
+              (t = t.adapt) == null ||
+              (t = t.action_metadata) == null
+              ? void 0
+              : t.type,
+          ),
+          m = u(
+            (n = e.ar_9_16) == null ||
+              (n = n.adapt) == null ||
+              (n = n.action_metadata) == null
+              ? void 0
+              : n.type,
+          );
+        return {
+          ar_4_5:
+            (a = e.ar_4_5) != null && (a = a.adapt) != null && a.enroll_status
+              ? {
+                  adapt: {
+                    action_metadata: d ? { type: d } : void 0,
+                    enroll_status:
+                      e.ar_4_5.adapt.enroll_status &&
+                      (l = r("getJSEnumSafe")(
+                        r("AdCreativeFeatureEnrollStatus"),
+                        o("TypeCoercionUtils").coerceNonMaybeValue(
+                          e.ar_4_5.adapt.enroll_status,
+                          "feature.customizations.aspect_ratio_config.ar_4_5.adapt.enroll_status",
+                          i.id,
+                        ),
+                      )) != null
+                        ? l
+                        : void 0,
+                  },
+                }
+              : void 0,
+          ar_9_16:
+            (s = e.ar_9_16) != null && (s = s.adapt) != null && s.enroll_status
+              ? {
+                  adapt: {
+                    action_metadata: m ? { type: m } : void 0,
+                    enroll_status:
+                      e.ar_9_16.adapt.enroll_status &&
+                      (c = r("getJSEnumSafe")(
+                        r("AdCreativeFeatureEnrollStatus"),
+                        o("TypeCoercionUtils").coerceNonMaybeValue(
+                          e.ar_9_16.adapt.enroll_status,
+                          "feature.customizations.aspect_ratio_config.ar_9_16.adapt.enroll_status",
+                          i.id,
+                        ),
+                      )) != null
+                        ? c
+                        : void 0,
+                  },
+                }
+              : void 0,
+        };
+      }
+    }
+    function m(e) {
       var t,
         n,
         a,
         l,
-        c,
-        d,
         m,
         p,
         _,
@@ -174,228 +311,145 @@ __d(
         X,
         Y,
         J,
-        Z,
-        ee,
-        te,
-        ne,
-        re,
-        oe,
-        ae,
-        ie,
-        le,
-        se,
-        ue;
+        Z;
       if (e == null) return null;
-      var ce = u((t = e.action_metadata) == null ? void 0 : t.type),
-        de = u(
+      var ee = u((t = e.action_metadata) == null ? void 0 : t.type),
+        te = u(
           (n = e.customizations) == null ||
             (n = n.text_extraction) == null ||
             (n = n.action_metadata) == null
             ? void 0
             : n.type,
         ),
-        me = u(
+        ne = u(
           (a = e.customizations) == null ||
             (a = a.pe_carousel) == null ||
             (a = a.action_metadata) == null
             ? void 0
             : a.type,
         ),
-        pe = u(
-          (l = e.customizations) == null ||
-            (l = l.placement_groups) == null ||
-            (l = l.vertical) == null ||
-            (l = l.action_metadata) == null
-            ? void 0
-            : l.type,
-        ),
-        _e = u(
-          (c = e.customizations) == null ||
-            (c = c.placement_groups) == null ||
-            (c = c.square) == null ||
-            (c = c.action_metadata) == null
-            ? void 0
-            : c.type,
-        ),
-        fe = u(
-          (d = e.customizations) == null ||
-            (d = d.placement_groups) == null ||
-            (d = d.horizontal) == null ||
-            (d = d.action_metadata) == null
-            ? void 0
-            : d.type,
-        ),
-        ge = u(
-          (m = e.customizations) == null ||
-            (m = m.aspect_ratio_config) == null ||
-            (m = m.ar_4_5) == null ||
-            (m = m.adapt) == null ||
-            (m = m.action_metadata) == null
-            ? void 0
-            : m.type,
-        ),
-        he = u(
-          (p = e.customizations) == null ||
-            (p = p.aspect_ratio_config) == null ||
-            (p = p.ar_9_16) == null ||
-            (p = p.adapt) == null ||
-            (p = p.action_metadata) == null
-            ? void 0
-            : p.type,
-        ),
-        ye = (_ = e.customizations) == null ? void 0 : _.recomposition_type;
+        re = (l = e.customizations) == null ? void 0 : l.recomposition_type;
       return {
-        action_metadata: ce ? { type: ce } : void 0,
+        action_metadata: ee ? { type: ee } : void 0,
         customizations: e.customizations
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
-              aspect_ratio_config:
-                (f = e.customizations) != null && f.aspect_ratio_config
-                  ? {
-                      ar_4_5:
-                        (g = e.customizations) != null &&
-                        (g = g.aspect_ratio_config) != null &&
-                        (g = g.ar_4_5) != null &&
-                        (g = g.adapt) != null &&
-                        g.enroll_status
-                          ? {
-                              adapt: {
-                                action_metadata: ge ? { type: ge } : void 0,
-                                enroll_status:
-                                  e.customizations.aspect_ratio_config.ar_4_5
-                                    .adapt.enroll_status &&
-                                  (h = r("getJSEnumSafe")(
-                                    r("AdCreativeFeatureEnrollStatus"),
-                                    o("TypeCoercionUtils").coerceNonMaybeValue(
-                                      e.customizations.aspect_ratio_config
-                                        .ar_4_5.adapt.enroll_status,
-                                      "feature.customizations.aspect_ratio_config.ar_4_5.adapt.enroll_status",
-                                      i.id,
-                                    ),
-                                  )) != null
-                                    ? h
-                                    : void 0,
-                              },
-                            }
-                          : void 0,
-                      ar_9_16:
-                        (y = e.customizations) != null &&
-                        (y = y.aspect_ratio_config) != null &&
-                        (y = y.ar_9_16) != null &&
-                        (y = y.adapt) != null &&
-                        y.enroll_status
-                          ? {
-                              adapt: {
-                                action_metadata: he ? { type: he } : void 0,
-                                enroll_status:
-                                  e.customizations.aspect_ratio_config.ar_9_16
-                                    .adapt.enroll_status &&
-                                  (C = r("getJSEnumSafe")(
-                                    r("AdCreativeFeatureEnrollStatus"),
-                                    o("TypeCoercionUtils").coerceNonMaybeValue(
-                                      e.customizations.aspect_ratio_config
-                                        .ar_9_16.adapt.enroll_status,
-                                      "feature.customizations.aspect_ratio_config.ar_9_16.adapt.enroll_status",
-                                      i.id,
-                                    ),
-                                  )) != null
-                                    ? C
-                                    : void 0,
-                              },
-                            }
-                          : void 0,
-                    }
-                  : void 0,
+              aspect_ratio_config: d(
+                (m = e.customizations) == null ? void 0 : m.aspect_ratio_config,
+              ),
               background_color:
-                (b =
-                  (v = e.customizations) == null
+                (p =
+                  (_ = e.customizations) == null
                     ? void 0
-                    : v.background_color) != null
-                  ? b
+                    : _.background_color) != null
+                  ? p
                   : void 0,
               catalog_feed_tag_name:
-                (S =
-                  (R = e.customizations) == null
+                (f =
+                  (g = e.customizations) == null
                     ? void 0
-                    : R.catalog_feed_tag_name) != null
-                  ? S
+                    : g.catalog_feed_tag_name) != null
+                  ? f
                   : void 0,
               creative_stickers:
                 e != null &&
-                (L = e.customizations) != null &&
-                L.creative_stickers
+                (h = e.customizations) != null &&
+                h.creative_stickers
                   ? {
                       generated_sticker_ids:
-                        (E = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+                        (y = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
                           e == null ||
-                            (k = e.customizations) == null ||
-                            (k = k.creative_stickers) == null
+                            (C = e.customizations) == null ||
+                            (C = C.creative_stickers) == null
                             ? void 0
-                            : k.generated_sticker_ids,
+                            : C.generated_sticker_ids,
                         )) != null
-                          ? E
+                          ? y
                           : [],
                       uploaded_sticker_ids:
-                        (I = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+                        (b = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
                           e == null ||
-                            (T = e.customizations) == null ||
-                            (T = T.creative_stickers) == null
+                            (v = e.customizations) == null ||
+                            (v = v.creative_stickers) == null
                             ? void 0
-                            : T.uploaded_sticker_ids,
+                            : v.uploaded_sticker_ids,
                         )) != null
-                          ? I
+                          ? b
                           : [],
                     }
                   : void 0,
               font_name:
-                (D = (x = e.customizations) == null ? void 0 : x.font_name) !=
+                (S = (R = e.customizations) == null ? void 0 : R.font_name) !=
                 null
-                  ? D
+                  ? S
                   : void 0,
               hero_asset:
-                (($ =
+                ((L =
                   e == null ||
-                  (P = e.customizations) == null ||
-                  (P = P.hero_asset) == null ||
-                  (P = P.selected_adgroup_ids) == null
+                  (E = e.customizations) == null ||
+                  (E = E.hero_asset) == null ||
+                  (E = E.selected_adgroup_ids) == null
                     ? void 0
-                    : P.length) != null
-                  ? $
+                    : E.length) != null
+                  ? L
                   : 0) > 0
                   ? {
                       selected_adgroup_ids: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
                         e == null ||
-                          (N = e.customizations) == null ||
-                          (N = N.hero_asset) == null
+                          (k = e.customizations) == null ||
+                          (k = k.hero_asset) == null
                           ? void 0
-                          : N.selected_adgroup_ids,
+                          : k.selected_adgroup_ids,
                       ),
                     }
                   : void 0,
               image_crop_style:
-                (M = r("getJSEnumSafe")(
+                (I = r("getJSEnumSafe")(
                   r("AdCreativeFeatureCustomizationsImageCropStyle"),
-                  (w = e.customizations) == null ? void 0 : w.image_crop_style,
+                  (T = e.customizations) == null ? void 0 : T.image_crop_style,
                 )) != null
-                  ? M
+                  ? I
                   : void 0,
               is_shopping_links:
-                (A =
-                  (F = e.customizations) == null
+                (D =
+                  (x = e.customizations) == null
                     ? void 0
-                    : F.is_shopping_links) != null
-                  ? A
+                    : x.is_shopping_links) != null
+                  ? D
+                  : void 0,
+              overlay_translation_opt_out_languages:
+                !r("justknobx")._("4313") &&
+                (($ =
+                  e == null ||
+                  (P = e.customizations) == null ||
+                  (P = P.overlay_translation_opt_out_languages) == null ||
+                  (P = P.opt_out_languages) == null
+                    ? void 0
+                    : P.length) != null
+                  ? $
+                  : 0) > 0
+                  ? {
+                      opt_out_languages: o(
+                        "TypeCoercionUtils",
+                      ).coerceEmptyArrayToUndefined(
+                        e == null ||
+                          (N = e.customizations) == null ||
+                          (N = N.overlay_translation_opt_out_languages) == null
+                          ? void 0
+                          : N.opt_out_languages,
+                      ),
+                    }
                   : void 0,
               pe_carousel:
-                (O = e.customizations) != null &&
-                (O = O.pe_carousel) != null &&
-                O.enroll_status
+                (M = e.customizations) != null &&
+                (M = M.pe_carousel) != null &&
+                M.enroll_status
                   ? {
-                      action_metadata: me ? { type: me } : void 0,
+                      action_metadata: ne ? { type: ne } : void 0,
                       enroll_status:
                         e.customizations.pe_carousel.enroll_status &&
-                        (B = r("getJSEnumSafe")(
+                        (w = r("getJSEnumSafe")(
                           r("AdCreativeFeatureEnrollStatus"),
                           o("TypeCoercionUtils").coerceNonMaybeValue(
                             e.customizations.pe_carousel.enroll_status,
@@ -403,116 +457,45 @@ __d(
                             i.id,
                           ),
                         )) != null
-                          ? B
+                          ? w
                           : void 0,
                     }
                   : void 0,
-              placement_groups:
-                (W = e.customizations) != null && W.placement_groups
-                  ? {
-                      horizontal:
-                        (q = e.customizations) != null &&
-                        (q = q.placement_groups) != null &&
-                        (q = q.horizontal) != null &&
-                        q.enroll_status
-                          ? {
-                              action_metadata: fe ? { type: fe } : void 0,
-                              enroll_status:
-                                e.customizations.placement_groups.horizontal
-                                  .enroll_status &&
-                                (U = r("getJSEnumSafe")(
-                                  r("AdCreativeFeatureEnrollStatus"),
-                                  o("TypeCoercionUtils").coerceNonMaybeValue(
-                                    e.customizations.placement_groups.horizontal
-                                      .enroll_status,
-                                    "feature.customizations.placement_groups.horizontal.enroll_status",
-                                    i.id,
-                                  ),
-                                )) != null
-                                  ? U
-                                  : void 0,
-                            }
-                          : void 0,
-                      square:
-                        (V = e.customizations) != null &&
-                        (V = V.placement_groups) != null &&
-                        (V = V.square) != null &&
-                        V.enroll_status
-                          ? {
-                              action_metadata: _e ? { type: _e } : void 0,
-                              enroll_status:
-                                e.customizations.placement_groups.square
-                                  .enroll_status &&
-                                (H = r("getJSEnumSafe")(
-                                  r("AdCreativeFeatureEnrollStatus"),
-                                  o("TypeCoercionUtils").coerceNonMaybeValue(
-                                    e.customizations.placement_groups.square
-                                      .enroll_status,
-                                    "feature.customizations.placement_groups.square.enroll_status",
-                                    i.id,
-                                  ),
-                                )) != null
-                                  ? H
-                                  : void 0,
-                            }
-                          : void 0,
-                      vertical:
-                        (G = e.customizations) != null &&
-                        (G = G.placement_groups) != null &&
-                        (G = G.vertical) != null &&
-                        G.enroll_status
-                          ? {
-                              action_metadata: pe ? { type: pe } : void 0,
-                              enroll_status:
-                                e.customizations.placement_groups.vertical
-                                  .enroll_status &&
-                                (z = r("getJSEnumSafe")(
-                                  r("AdCreativeFeatureEnrollStatus"),
-                                  o("TypeCoercionUtils").coerceNonMaybeValue(
-                                    e.customizations.placement_groups.vertical
-                                      .enroll_status,
-                                    "feature.customizations.placement_groups.vertical.enroll_status",
-                                    i.id,
-                                  ),
-                                )) != null
-                                  ? z
-                                  : void 0,
-                            }
-                          : void 0,
-                    }
-                  : void 0,
-              recomposition_type: ye
+              placement_groups: c(
+                (A = e.customizations) == null ? void 0 : A.placement_groups,
+              ),
+              recomposition_type: re
                 ? {
-                    horizontal: s(ye.horizontal),
-                    square: s(ye.square),
-                    vertical: s(ye.vertical),
+                    horizontal: s(re.horizontal),
+                    square: s(re.square),
+                    vertical: s(re.vertical),
                   }
                 : void 0,
               shopping_links_randomized_order:
-                (j =
-                  (K = e.customizations) == null
+                (F =
+                  (O = e.customizations) == null
                     ? void 0
-                    : K.shopping_links_randomized_order) != null
-                  ? j
+                    : O.shopping_links_randomized_order) != null
+                  ? F
                   : void 0,
               showcase_card_display:
-                (Q = r("getJSEnumSafe")(
+                (B = r("getJSEnumSafe")(
                   r("AdCreativeFeatureCustomizationsShowcaseCardDisplay"),
-                  (X = e.customizations) == null
+                  (W = e.customizations) == null
                     ? void 0
-                    : X.showcase_card_display,
+                    : W.showcase_card_display,
                 )) != null
-                  ? Q
+                  ? B
                   : void 0,
               text_extraction:
-                (Y = e.customizations) != null &&
-                (Y = Y.text_extraction) != null &&
-                Y.enroll_status
+                (q = e.customizations) != null &&
+                (q = q.text_extraction) != null &&
+                q.enroll_status
                   ? {
-                      action_metadata: de ? { type: de } : void 0,
+                      action_metadata: te ? { type: te } : void 0,
                       enroll_status:
                         e.customizations.text_extraction.enroll_status &&
-                        (J = r("getJSEnumSafe")(
+                        (U = r("getJSEnumSafe")(
                           r("AdCreativeFeatureEnrollStatus"),
                           o("TypeCoercionUtils").coerceNonMaybeValue(
                             e.customizations.text_extraction.enroll_status,
@@ -520,78 +503,75 @@ __d(
                             i.id,
                           ),
                         )) != null
-                          ? J
+                          ? U
                           : void 0,
                     }
                   : void 0,
               text_style:
-                (Z = e.customizations) != null &&
-                Z.text_style &&
-                (ee = r("getJSEnumSafe")(
+                (V = e.customizations) != null &&
+                V.text_style &&
+                (H = r("getJSEnumSafe")(
                   r("AdCreativeFeatureCustomizationsTextStyle"),
                   e.customizations.text_style,
                 )) != null
-                  ? ee
+                  ? H
                   : void 0,
               text_translation_opt_out_languages:
-                ((te =
+                ((G =
                   e == null ||
-                  (ne = e.customizations) == null ||
-                  (ne = ne.text_translation_opt_out_languages) == null ||
-                  (ne = ne.opt_out_languages) == null
+                  (z = e.customizations) == null ||
+                  (z = z.text_translation_opt_out_languages) == null ||
+                  (z = z.opt_out_languages) == null
                     ? void 0
-                    : ne.length) != null
-                  ? te
+                    : z.length) != null
+                  ? G
                   : 0) > 0
                   ? {
                       opt_out_languages: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
                         e == null ||
-                          (re = e.customizations) == null ||
-                          (re = re.text_translation_opt_out_languages) == null
+                          (j = e.customizations) == null ||
+                          (j = j.text_translation_opt_out_languages) == null
                           ? void 0
-                          : re.opt_out_languages,
+                          : j.opt_out_languages,
                       ),
                     }
                   : void 0,
               translate_voiceover_opt_out_languages:
-                ((oe =
+                ((K =
                   e == null ||
-                  (ae = e.customizations) == null ||
-                  (ae = ae.translate_voiceover_opt_out_languages) == null ||
-                  (ae = ae.opt_out_languages) == null
+                  (Q = e.customizations) == null ||
+                  (Q = Q.translate_voiceover_opt_out_languages) == null ||
+                  (Q = Q.opt_out_languages) == null
                     ? void 0
-                    : ae.length) != null
-                  ? oe
+                    : Q.length) != null
+                  ? K
                   : 0) > 0
                   ? {
                       opt_out_languages: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
                         e == null ||
-                          (ie = e.customizations) == null ||
-                          (ie = ie.translate_voiceover_opt_out_languages) ==
-                            null
+                          (X = e.customizations) == null ||
+                          (X = X.translate_voiceover_opt_out_languages) == null
                           ? void 0
-                          : ie.opt_out_languages,
+                          : X.opt_out_languages,
                       ),
                     }
                   : void 0,
               video_crop_style:
-                (le = r("getJSEnumSafe")(
+                (Y = r("getJSEnumSafe")(
                   r("AdCreativeFeatureCustomizationsVideoCropStyle"),
-                  (se = e.customizations) == null
-                    ? void 0
-                    : se.video_crop_style,
+                  (J = e.customizations) == null ? void 0 : J.video_crop_style,
                 )) != null
-                  ? le
+                  ? Y
                   : void 0,
             })
           : void 0,
         enroll_status:
           e.enroll_status &&
-          (ue = r("getJSEnumSafe")(
+          (Z = r("getJSEnumSafe")(
             r("AdCreativeFeatureEnrollStatus"),
             o("TypeCoercionUtils").coerceNonMaybeValue(
               e.enroll_status,
@@ -599,93 +579,106 @@ __d(
               i.id,
             ),
           )) != null
-            ? ue
+            ? Z
             : void 0,
       };
     }
-    var d = new Set([
+    var p = new Set([
       "image_auto_crop",
       "image_uncrop",
       "video_auto_crop",
       "video_uncrop",
     ]);
-    function m(e, t, n) {
-      e == null || !d.has(e) || (n[e] = c(t));
-    }
-    function p(e, t, n) {
-      switch (e) {
-        case "image_animation":
-          n.image_animation = c(t);
-          break;
-        case "image_background_gen":
-          n.image_background_gen = c(t);
-          break;
-        case "image_brightness_and_contrast":
-          n.image_brightness_and_contrast = c(t);
-          break;
-        case "image_enhancement":
-          n.image_enhancement = c(t);
-          break;
-        case "image_templates":
-          n.image_templates = c(t);
-          break;
-        case "image_touchups":
-          n.image_touchups = c(t);
-          break;
-      }
-    }
     function _(e, t, n) {
-      switch (e) {
-        case "video_filtering":
-          n.video_filtering = c(t);
-          break;
-        case "video_highlight":
-          n.video_highlight = c(t);
-          break;
-        case "video_highlights":
-          n.video_highlights = c(t);
-          break;
-        case "video_to_image":
-          n.video_to_image = c(t);
-          break;
-        case "video_voiceover":
-          n.video_voiceover = c(t);
-          break;
-      }
+      e == null || !p.has(e) || (n[e] = m(t));
     }
     function f(e, t, n) {
       switch (e) {
-        case "text_optimizations":
-          n.text_optimizations = c(t);
+        case "image_animation":
+          n.image_animation = m(t);
           break;
-        case "text_translation":
-          n.text_translation = c(t);
+        case "image_background_gen":
+          n.image_background_gen = m(t);
           break;
-        case "image_text_translation":
-          n.image_text_translation = c(t);
+        case "image_brightness_and_contrast":
+          n.image_brightness_and_contrast = m(t);
+          break;
+        case "image_enhancement":
+          n.image_enhancement = m(t);
+          break;
+        case "image_templates":
+          n.image_templates = m(t);
+          break;
+        case "image_touchups":
+          n.image_touchups = m(t);
           break;
       }
     }
     function g(e, t, n) {
       switch (e) {
-        case "media_order":
-          n.media_order = c(t);
+        case "video_filtering":
+          n.video_filtering = m(t);
           break;
-        case "media_liquidity_animated_image":
-          n.media_liquidity_animated_image = c(t);
+        case "video_highlight":
+          n.video_highlight = m(t);
           break;
-        case "media_type_automation":
-          n.media_type_automation = c(t);
+        case "video_highlights":
+          n.video_highlights = m(t);
           break;
-        case "carousel_to_video":
-          n.carousel_to_video = c(t);
+        case "video_to_image":
+          n.video_to_image = m(t);
           break;
-        case "multi_photo_to_video":
-          n.multi_photo_to_video = c(t);
+        case "video_voiceover":
+          n.video_voiceover = m(t);
           break;
       }
     }
-    function h(e) {
+    function h(e, t, n) {
+      switch (e) {
+        case "text_optimizations":
+          n.text_optimizations = m(t);
+          break;
+        case "text_translation":
+          n.text_translation = m(t);
+          break;
+        case "image_text_translation":
+          n.image_text_translation = m(t);
+          break;
+      }
+    }
+    function y(e, t, n) {
+      switch (e) {
+        case "media_order":
+          n.media_order = m(t);
+          break;
+        case "media_liquidity_animated_image":
+          n.media_liquidity_animated_image = m(t);
+          break;
+        case "media_type_automation":
+          n.media_type_automation = m(t);
+          break;
+        case "carousel_to_video":
+          n.carousel_to_video = m(t);
+          break;
+        case "multi_photo_to_video":
+          n.multi_photo_to_video = m(t);
+          break;
+      }
+    }
+    function C(e, t, n) {
+      switch (e) {
+        case "local_store_extension":
+          n.local_store_extension = m(t);
+          break;
+        case "product_extensions":
+          n.product_extensions = m(t);
+          break;
+        case "site_extensions":
+          n.site_extensions = m(t);
+          break;
+      }
+    }
+    function b(e) {
       var t,
         n,
         a,
@@ -693,10 +686,9 @@ __d(
         l,
         s,
         u,
+        c,
         d,
-        h,
-        y,
-        C,
+        p,
         b,
         v,
         S,
@@ -709,13 +701,13 @@ __d(
         D,
         x,
         $,
-        P = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(e);
-      if (P == null) return null;
-      var N = null,
-        M = null,
-        w = null,
-        A = null,
-        F = null,
+        P,
+        N,
+        M,
+        w,
+        A = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(e);
+      if (A == null) return null;
+      var F = null,
         O = null,
         B = null,
         W = null,
@@ -748,8 +740,25 @@ __d(
         pe = null,
         _e = null,
         fe = null,
-        ge = {},
-        he = {
+        ge = null,
+        he = {},
+        ye = r("justknobx")._("2785"),
+        Ce = null,
+        be = function (t) {
+          if (ye) {
+            var e = m(t);
+            if (!(e == null || e.enroll_status === "OPT_IN"))
+              return (
+                Ce == null &&
+                  (Ce = o("AdsAMLeanFixesExperiment").isAMLeanFixesTestArm(
+                    "cfs_converter_keep_all",
+                  )),
+                Ce ? e : void 0
+              );
+          }
+        },
+        ve = {},
+        Se = {
           image_animation: null,
           image_background_gen: null,
           image_brightness_and_contrast: null,
@@ -757,220 +766,290 @@ __d(
           image_templates: null,
           image_touchups: null,
         },
-        ye = {
+        Re = {
           video_filtering: null,
           video_highlight: null,
           video_highlights: null,
           video_to_image: null,
           video_voiceover: null,
         },
-        Ce = {
+        Le = {
           image_text_translation: null,
           text_optimizations: null,
           text_translation: null,
         },
-        be = {
+        Ee = {
           carousel_to_video: null,
           media_liquidity_animated_image: null,
           media_order: null,
           media_type_automation: null,
           multi_photo_to_video: null,
+        },
+        ke = {
+          local_store_extension: null,
+          product_extensions: null,
+          site_extensions: null,
         };
       return (
-        P.forEach(function (e) {
+        A.forEach(function (e) {
           var t = o("enumUtils").coerceFromKey(
             e.name,
             r("AdsAPICreativeFeatureName"),
           );
           switch (
-            (m(t, e.spec, ge),
-            p(t, e.spec, he),
-            _(t, e.spec, ye),
-            f(t, e.spec, Ce),
-            g(t, e.spec, be),
+            (_(t, e.spec, ve),
+            f(t, e.spec, Se),
+            g(t, e.spec, Re),
+            h(t, e.spec, Le),
+            y(t, e.spec, Ee),
+            C(t, e.spec, ke),
             t)
           ) {
             case "translate_voiceover":
-              K = c(e.spec);
+              Y = m(e.spec);
               break;
             case "inline_comment":
-              M = c(e.spec);
+              O = m(e.spec);
               break;
             case "cv_transformation":
-              w = c(e.spec);
+              B = m(e.spec);
               break;
             case "ig_glados_feed":
-              A = c(e.spec);
+              W = m(e.spec);
               break;
             case "ig_video_native_subtitle":
-              F = c(e.spec);
+              q = m(e.spec);
               break;
             case "standard_enhancements":
-              O = c(e.spec);
+              U = m(e.spec);
               break;
             case "audio":
-              B = c(e.spec);
+              V = m(e.spec);
               break;
             case "dha_optimization":
-              W = c(e.spec);
+              H = m(e.spec);
               break;
             case "description_automation":
-              q = c(e.spec);
+              G = m(e.spec);
               break;
             case "hide_price":
-              U = c(e.spec);
+              z = m(e.spec);
               break;
             case "profile_card":
-              V = c(e.spec);
-              break;
-            case "product_extensions":
-              H = c(e.spec);
+              j = m(e.spec);
               break;
             case "standard_enhancements_catalog":
-              G = c(e.spec);
+              K = m(e.spec);
               break;
             case "advantage_plus_creative":
-              z = c(e.spec);
+              Q = m(e.spec);
               break;
             case "show_destination_blurbs":
-              j = c(e.spec);
+              X = m(e.spec);
               break;
             case "replace_media_text":
-              Q = c(e.spec);
+              J = m(e.spec);
               break;
             case "reveal_details_over_time":
-              X = c(e.spec);
+              Z = m(e.spec);
               break;
             case "product_browsing":
-              fe = c(e.spec);
+              ge = m(e.spec);
               break;
             case "show_summary":
-              Y = c(e.spec);
+              ee = m(e.spec);
               break;
             case "product_metadata_automation":
-              J = c(e.spec);
+              te = m(e.spec);
               break;
             case "app_highlights":
-              Z = c(e.spec);
-              break;
-            case "site_extensions":
-              ee = c(e.spec);
+              ne = m(e.spec);
               break;
             case "feed_caption_optimization":
-              te = c(e.spec);
+              re = m(e.spec);
               break;
             case "ads_with_benefits":
-              ne = c(e.spec);
+              oe = m(e.spec);
               break;
             case "adapt_to_placement":
-              re = c(e.spec);
+              ae = m(e.spec);
               break;
             case "add_text_overlay":
-              N = c(e.spec);
-              break;
-            case "local_store_extension":
-              oe = c(e.spec);
+              F = m(e.spec);
               break;
             case "enable_ncs_testimonials":
-              _e = c(e.spec);
+              fe = m(e.spec);
               break;
             case "enhance_cta":
-              ae = c(e.spec);
+              ie = m(e.spec);
               break;
             case "dynamic_partner_content":
-              ie = c(e.spec);
+              le = m(e.spec);
               break;
             case "catalog_feed_tag":
-              le = c(e.spec);
+              se = m(e.spec);
               break;
             case "pac_recomposition":
-              se = c(e.spec);
+              ue = m(e.spec);
               break;
             case "pac_relaxation":
-              ue = c(e.spec);
+              ce = m(e.spec);
               break;
             case "wa_mm_image_filtering":
-              ce = c(e.spec);
+              de = m(e.spec);
               break;
             case "biz_ai":
-              de = c(e.spec);
+              me = m(e.spec);
               break;
             case "creative_stickers":
-              me = c(e.spec);
+              pe = m(e.spec);
               break;
             case "generate_cta":
-              pe = c(e.spec);
+              _e = m(e.spec);
+              break;
+            case "auto_promotion_tag":
+              he.auto_promotion_tag = be(e.spec);
+              break;
+            case "customize_product_recommendation":
+              he.customize_product_recommendation = be(e.spec);
+              break;
+            case "dynamic_cta_text":
+              he.dynamic_cta_text = be(e.spec);
+              break;
+            case "fb_feed_tag":
+              he.fb_feed_tag = be(e.spec);
+              break;
+            case "fb_reels_tag":
+              he.fb_reels_tag = be(e.spec);
+              break;
+            case "fb_story_tag":
+              he.fb_story_tag = be(e.spec);
+              break;
+            case "hyperlink_formatting":
+              he.hyperlink_formatting = be(e.spec);
+              break;
+            case "ig_feed_tag":
+              he.ig_feed_tag = be(e.spec);
+              break;
+            case "ig_reels_tag":
+              he.ig_reels_tag = be(e.spec);
+              break;
+            case "ig_stream_tag":
+              he.ig_stream_tag = be(e.spec);
+              break;
+            case "image_banner":
+              he.image_banner = be(e.spec);
+              break;
+            case "image_end_card":
+              he.image_end_card = be(e.spec);
+              break;
+            case "multi_creative_post_carousel":
+              he.multi_creative_post_carousel = be(e.spec);
+              break;
+            case "music_generation":
+              he.music_generation = be(e.spec);
+              break;
+            case "pac_genai_recomposition":
+              he.pac_genai_recomposition = be(e.spec);
+              break;
+            case "product_tags":
+              he.product_tags = be(e.spec);
+              break;
+            case "profile_extension":
+              he.profile_extension = be(e.spec);
+              break;
+            case "text_extraction_for_headline":
+              he.text_extraction_for_headline = be(e.spec);
+              break;
+            case "text_extraction_for_tap_target":
+              he.text_extraction_for_tap_target = be(e.spec);
+              break;
+            case "text_formatting_optimization":
+              he.text_formatting_optimization = be(e.spec);
+              break;
+            case "text_generation":
+              he.text_generation = be(e.spec);
+              break;
+            case "text_overlay_translation":
+              he.text_overlay_translation = be(e.spec);
+              break;
+            case "video_uncrop_9x16_to_9x18":
+              he.video_uncrop_9x16_to_9x18 = be(e.spec);
+              break;
+            case "wa_mm_text_truncation_length":
+              he.wa_mm_text_truncation_length = be(e.spec);
               break;
           }
         }),
-        {
-          adapt_to_placement: re != null ? re : void 0,
-          add_text_overlay: N != null ? N : void 0,
-          ads_with_benefits: ne != null ? ne : void 0,
-          advantage_plus_creative: z != null ? z : void 0,
-          app_highlights: Z != null ? Z : void 0,
-          audio: B != null ? B : void 0,
-          biz_ai: de != null ? de : void 0,
-          carousel_to_video: (t = be.carousel_to_video) != null ? t : void 0,
-          catalog_feed_tag: le != null ? le : void 0,
-          creative_stickers: me != null ? me : void 0,
-          cv_transformation: w != null ? w : void 0,
-          description_automation: q != null ? q : void 0,
-          dha_optimization: W != null ? W : void 0,
-          dynamic_partner_content: ie != null ? ie : void 0,
-          enable_ncs_testimonials: _e != null ? _e : void 0,
-          enhance_cta: ae != null ? ae : void 0,
-          feed_caption_optimization: te != null ? te : void 0,
-          generate_cta: pe != null ? pe : void 0,
-          hide_price: U != null ? U : void 0,
-          ig_glados_feed: A != null ? A : void 0,
-          ig_video_native_subtitle: F != null ? F : void 0,
-          image_animation: (n = he.image_animation) != null ? n : void 0,
-          image_auto_crop: (a = ge.image_auto_crop) != null ? a : void 0,
+        babelHelpers.extends({}, Ce === !0 ? he : {}, {
+          adapt_to_placement: ae != null ? ae : void 0,
+          add_text_overlay: F != null ? F : void 0,
+          ads_with_benefits: oe != null ? oe : void 0,
+          advantage_plus_creative: Q != null ? Q : void 0,
+          app_highlights: ne != null ? ne : void 0,
+          audio: V != null ? V : void 0,
+          biz_ai: me != null ? me : void 0,
+          carousel_to_video: (t = Ee.carousel_to_video) != null ? t : void 0,
+          catalog_feed_tag: se != null ? se : void 0,
+          creative_stickers: pe != null ? pe : void 0,
+          cv_transformation: B != null ? B : void 0,
+          description_automation: G != null ? G : void 0,
+          dha_optimization: H != null ? H : void 0,
+          dynamic_partner_content: le != null ? le : void 0,
+          enable_ncs_testimonials: fe != null ? fe : void 0,
+          enhance_cta: ie != null ? ie : void 0,
+          feed_caption_optimization: re != null ? re : void 0,
+          generate_cta: _e != null ? _e : void 0,
+          hide_price: z != null ? z : void 0,
+          ig_glados_feed: W != null ? W : void 0,
+          ig_video_native_subtitle: q != null ? q : void 0,
+          image_animation: (n = Se.image_animation) != null ? n : void 0,
+          image_auto_crop: (a = ve.image_auto_crop) != null ? a : void 0,
           image_background_gen:
-            (i = he.image_background_gen) != null ? i : void 0,
+            (i = Se.image_background_gen) != null ? i : void 0,
           image_brightness_and_contrast:
-            (l = he.image_brightness_and_contrast) != null ? l : void 0,
-          image_enhancement: (s = he.image_enhancement) != null ? s : void 0,
-          image_templates: (u = he.image_templates) != null ? u : void 0,
+            (l = Se.image_brightness_and_contrast) != null ? l : void 0,
+          image_enhancement: (s = Se.image_enhancement) != null ? s : void 0,
+          image_templates: (u = Se.image_templates) != null ? u : void 0,
           image_text_translation:
-            (d = Ce.image_text_translation) != null ? d : void 0,
-          image_touchups: (h = he.image_touchups) != null ? h : void 0,
-          image_uncrop: (y = ge.image_uncrop) != null ? y : void 0,
-          inline_comment: M != null ? M : void 0,
-          local_store_extension: oe != null ? oe : void 0,
+            (c = Le.image_text_translation) != null ? c : void 0,
+          image_touchups: (d = Se.image_touchups) != null ? d : void 0,
+          image_uncrop: (p = ve.image_uncrop) != null ? p : void 0,
+          inline_comment: O != null ? O : void 0,
+          local_store_extension:
+            (b = ke.local_store_extension) != null ? b : void 0,
           media_liquidity_animated_image:
-            (C = be.media_liquidity_animated_image) != null ? C : void 0,
-          media_order: (b = be.media_order) != null ? b : void 0,
+            (v = Ee.media_liquidity_animated_image) != null ? v : void 0,
+          media_order: (S = Ee.media_order) != null ? S : void 0,
           media_type_automation:
-            (v = be.media_type_automation) != null ? v : void 0,
+            (R = Ee.media_type_automation) != null ? R : void 0,
           multi_photo_to_video:
-            (S = be.multi_photo_to_video) != null ? S : void 0,
-          pac_recomposition: se != null ? se : void 0,
-          pac_relaxation: ue != null ? ue : void 0,
-          product_browsing: fe != null ? fe : void 0,
-          product_extensions: H != null ? H : void 0,
-          product_metadata_automation: J != null ? J : void 0,
-          profile_card: V != null ? V : void 0,
-          replace_media_text: Q != null ? Q : void 0,
-          reveal_details_over_time: X != null ? X : void 0,
-          show_destination_blurbs: j != null ? j : void 0,
-          show_summary: Y != null ? Y : void 0,
-          site_extensions: ee != null ? ee : void 0,
-          standard_enhancements: O != null ? O : void 0,
-          standard_enhancements_catalog: G != null ? G : void 0,
-          text_optimizations: (R = Ce.text_optimizations) != null ? R : void 0,
-          text_translation: (L = Ce.text_translation) != null ? L : void 0,
-          translate_voiceover: K != null ? K : void 0,
-          video_auto_crop: (E = ge.video_auto_crop) != null ? E : void 0,
-          video_filtering: (k = ye.video_filtering) != null ? k : void 0,
-          video_highlight: (I = ye.video_highlight) != null ? I : void 0,
-          video_highlights: (T = ye.video_highlights) != null ? T : void 0,
-          video_to_image: (D = ye.video_to_image) != null ? D : void 0,
-          video_uncrop: (x = ge.video_uncrop) != null ? x : void 0,
-          video_voiceover: ($ = ye.video_voiceover) != null ? $ : void 0,
-          wa_mm_image_filtering: ce != null ? ce : void 0,
-        }
+            (L = Ee.multi_photo_to_video) != null ? L : void 0,
+          pac_recomposition: ue != null ? ue : void 0,
+          pac_relaxation: ce != null ? ce : void 0,
+          product_browsing: ge != null ? ge : void 0,
+          product_extensions: (E = ke.product_extensions) != null ? E : void 0,
+          product_metadata_automation: te != null ? te : void 0,
+          profile_card: j != null ? j : void 0,
+          replace_media_text: J != null ? J : void 0,
+          reveal_details_over_time: Z != null ? Z : void 0,
+          show_destination_blurbs: X != null ? X : void 0,
+          show_summary: ee != null ? ee : void 0,
+          site_extensions: (k = ke.site_extensions) != null ? k : void 0,
+          standard_enhancements: U != null ? U : void 0,
+          standard_enhancements_catalog: K != null ? K : void 0,
+          text_optimizations: (I = Le.text_optimizations) != null ? I : void 0,
+          text_translation: (T = Le.text_translation) != null ? T : void 0,
+          translate_voiceover: Y != null ? Y : void 0,
+          video_auto_crop: (D = ve.video_auto_crop) != null ? D : void 0,
+          video_filtering: (x = Re.video_filtering) != null ? x : void 0,
+          video_highlight: ($ = Re.video_highlight) != null ? $ : void 0,
+          video_highlights: (P = Re.video_highlights) != null ? P : void 0,
+          video_to_image: (N = Re.video_to_image) != null ? N : void 0,
+          video_uncrop: (M = ve.video_uncrop) != null ? M : void 0,
+          video_voiceover: (w = Re.video_voiceover) != null ? w : void 0,
+          wa_mm_image_filtering: de != null ? de : void 0,
+        })
       );
     }
     l.coerceGraphQLSpecToGraphAPI = e;

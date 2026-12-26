@@ -18,6 +18,13 @@ __d(
         return [];
       },
       "AdsDraft.DRAFT.BATCH_LOADED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

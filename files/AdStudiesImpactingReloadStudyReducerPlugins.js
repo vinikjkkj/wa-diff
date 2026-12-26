@@ -5,6 +5,7 @@ __d(
     "adsMgmtCampaignGroupSelectedIdsByLevelSelector",
     "adsMgmtCampaignSelectedIdsByLevelSelector",
     "adsTALGetDraftVariantAdObjectIDsInFreeformTestSelector",
+    "isValidID",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -12,30 +13,28 @@ __d(
       s = 2 * e,
       u = function (t) {
         var e = t.adObjectIDsToCheck,
-          n = t.forceReload,
-          a = t.state,
-          i = r("AdsAccountStore").getSelectedAccountID();
-        if (i != null) {
-          var l = o(
+          n = t.state,
+          a = r("AdsAccountStore").getSelectedAccountID();
+        if (a != null && r("isValidID")(a)) {
+          var i = o(
             "adsTALGetDraftVariantAdObjectIDsInFreeformTestSelector",
           ).adsTALGetDraftVariantAdObjectIDsInFreeformTestSelector();
-          if (l.size > 0 && (e.length > 0 || n === !0)) {
-            var u,
-              c =
-                n === !0 ||
-                ((u = e.filter(function (e) {
-                  return l.has(e);
+          if (i.size > 0 && e.length > 0) {
+            var l,
+              u =
+                ((l = e.filter(function (e) {
+                  return i.has(e);
                 })) != null
-                  ? u
+                  ? l
                   : []
                 ).length > 0;
-            c &&
+            u &&
               window.setTimeout(function () {
-                a.get({
-                  adAccountID: i,
+                n.get({
+                  adAccountID: a,
                   filter: "All",
                   shouldLoadAllAtOnce: !0,
-                  shouldReload: c,
+                  shouldReload: u,
                 });
               }, s);
           }

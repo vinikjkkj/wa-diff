@@ -1,19 +1,44 @@
 __d(
   "adsObserveRuntimeType",
-  ["gkx", "justknobx", "requireDeferred"],
+  ["JSResource", "gkx", "justknobx", "runtimeTypeRecorderLoadTiming"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("requireDeferred")("runtimeTypeRecorder").__setRef(
+    var e = r("JSResource")("runtimeTypeRecorder").__setRef(
         "adsObserveRuntimeType",
       ),
-      s = function () {
-        return e.getModuleIfRequired();
-      },
-      u = null;
-    function c() {
-      return (u != null || (u = s()), u);
+      s = null,
+      u = null,
+      c = 0;
+    function d() {
+      return (s != null || (s = e.getModuleIfRequired()), s);
     }
-    var d = new Map([
+    function m() {
+      return o("runtimeTypeRecorderLoadTiming")
+        .whenRecorderMayLoad()
+        .then(function () {
+          return e.load();
+        });
+    }
+    function p(e) {
+      var t = d();
+      if (t != null) {
+        e(t);
+        return;
+      }
+      c >= o("runtimeTypeRecorderLoadTiming").MAX_RECORDS_BEFORE_LOAD ||
+        (c++,
+        u != null ||
+          (u = m().then(
+            function (e) {
+              return ((s = e), e);
+            },
+            function (e) {
+              throw ((u = null), (c = 0), e);
+            },
+          )),
+        u.then(e).catch(function () {}));
+    }
+    var _ = new Map([
       [
         "page_post_response",
         function () {
@@ -135,18 +160,6 @@ __d(
         },
       ],
       [
-        "multi_media_placement_customizations",
-        function () {
-          return r("justknobx")._("6746");
-        },
-      ],
-      [
-        "video_truncation_placement_customizations",
-        function () {
-          return r("justknobx")._("6747");
-        },
-      ],
-      [
         "ads_abstract_slider_values",
         function () {
           return r("justknobx")._("6748");
@@ -195,10 +208,10 @@ __d(
         },
       ],
     ]);
-    function m(e) {
+    function f(e) {
       try {
         var t,
-          n = (t = d.get(e)) != null ? t : d.get(e.split(":")[0]);
+          n = (t = _.get(e)) != null ? t : _.get(e.split(":")[0]);
         if (n == null) return 0;
         var r = n();
         return Number.isFinite(r) ? r : 0;
@@ -206,64 +219,64 @@ __d(
         return 0;
       }
     }
-    function p(e, t, n) {
-      _(e, function () {
+    function g(e, t, n) {
+      h(e, function () {
         return [[t, n]];
       });
     }
-    function _(t, n) {
+    function h(e, t) {
       try {
-        var r = h(t);
-        if (r === 0) return;
-        var o = Array.from(n());
-        e.onReadyImmediately(function (e) {
-          var n = e.recordRuntimeTypes;
-          return n(t, r, o);
+        var n = b(e);
+        if (n === 0) return;
+        var r = Array.from(t());
+        p(function (t) {
+          var o = t.recordRuntimeTypes;
+          return o(e, n, r);
         });
       } catch (e) {}
     }
-    function f(t, n, r, o) {
+    function y(e, t, n, r) {
       try {
-        var a = h(t);
-        if (a === 0) return;
-        var i =
-          (o == null && n.startsWith("?")) || Object.values(r).includes(o);
-        e.onReadyImmediately(function (e) {
-          var r = e.recordEnumValue;
-          return r(t, a, n, i, o);
+        var o = b(e);
+        if (o === 0) return;
+        var a =
+          (r == null && t.startsWith("?")) || Object.values(n).includes(r);
+        p(function (n) {
+          var i = n.recordEnumValue;
+          return i(e, o, t, a, r);
         });
       } catch (e) {}
     }
-    function g(t, n) {
+    function C(e, t) {
       try {
-        var r = h(t);
-        if (r === 0) return;
-        var o = Array.from(n);
-        e.onReadyImmediately(function (e) {
-          var n = e.recordIDKinds;
-          return n(t, r, o);
+        var n = b(e);
+        if (n === 0) return;
+        var r = Array.from(t);
+        p(function (t) {
+          var o = t.recordIDKinds;
+          return o(e, n, r);
         });
       } catch (e) {}
     }
-    function h(e) {
+    function b(e) {
       var t;
       if (!r("gkx")("26833")) return 0;
-      var n = c();
+      var n = d();
       if (n != null && n.runtimeTypeRecorderIsFull(e)) return 0;
-      var o = m(e),
+      var o = f(e),
         a = (t = n == null ? void 0 : n.siteSampleRate(e, o)) != null ? t : o;
       return a <= 0 || Math.random() * a >= 1 ? 0 : a;
     }
-    function y() {
+    function v() {
       var t;
       (t = e.getModuleIfRequired()) == null ||
         t.resetRuntimeTypeRecorderForTest();
     }
-    ((l.adsObserveRuntimeType = p),
-      (l.adsObserveRuntimeTypes = _),
-      (l.adsObserveEnumValue = f),
-      (l.adsObserveIDKinds = g),
-      (l.adsResetRuntimeTypeObserverForTest = y));
+    ((l.adsObserveRuntimeType = g),
+      (l.adsObserveRuntimeTypes = h),
+      (l.adsObserveEnumValue = y),
+      (l.adsObserveIDKinds = C),
+      (l.adsResetRuntimeTypeObserverForTest = v));
   },
   98,
 );

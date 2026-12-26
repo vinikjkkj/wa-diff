@@ -3,6 +3,7 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     var e = Object.freeze({
+      BOOLEAN: "BOOLEAN",
       CURRENCY: "CURRENCY",
       CURRENCY_MINOR_UNITS: "CURRENCY_MINOR_UNITS",
       DATE: "DATE",

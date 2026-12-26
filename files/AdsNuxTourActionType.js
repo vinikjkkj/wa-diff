@@ -2,7 +2,6 @@ __d(
   "AdsNuxTourActionType",
   [
     "AdsCMBackForwardPressedActionFlux",
-    "AdsCMHistoryJumpActionFlux",
     "AdsCMPageChangeActionFlux",
     "AdsNuxTourAbandonedDataActionFlux",
     "AdsNuxTourJumpToStepDataActionFlux",
@@ -27,7 +26,6 @@ __d(
         AdsCMBackForwardPressedActionType: o(
           "AdsCMBackForwardPressedActionFlux",
         ).actionType,
-        AdsCMHistoryJumpActionType: o("AdsCMHistoryJumpActionFlux").actionType,
         AdsCMPageChangeActionType: o("AdsCMPageChangeActionFlux").actionType,
         AdsNuxTourShowOrHideDataActionType: o(
           "AdsNuxTourShowOrHideDataActionFlux",

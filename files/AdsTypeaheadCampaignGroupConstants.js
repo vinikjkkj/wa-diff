@@ -22,6 +22,7 @@ __d(
       "stop_time",
       "smart_promotion_type",
       "is_odax_campaign_group",
+      "is_pca_unified",
       "updated_time",
     ];
     i.CAMPAIGN_GROUP_FIELDS = e;

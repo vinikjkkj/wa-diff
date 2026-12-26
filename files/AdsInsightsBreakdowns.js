@@ -299,13 +299,10 @@ __d(
                 a.unsupported &&
                   a.unsupported.forEach(function (t) {
                     var n = o("AdsInsightsBreakdownEntries").getConfig(t);
-                    e[t] = s._(
-                      /*BTDS*/ "{breakdown_name} cannot be combined with {conflict_breakdown}.",
-                      [
-                        s._param("breakdown_name", a.name),
-                        s._param("conflict_breakdown", n.name),
-                      ],
-                    );
+                    e[t] = s._(/*BTDS*/ "", [
+                      s._param("breakdown_name", a.name),
+                      s._param("conflict_breakdown", n.name),
+                    ]);
                   });
               }),
             e
@@ -383,7 +380,14 @@ __d(
           );
         },
         inPeriodsOf: function (t) {
-          return "days_" + t;
+          switch (t) {
+            case 1:
+              return "days_1";
+            case 7:
+              return "days_7";
+            case 14:
+              return "days_14";
+          }
         },
         isSupportedDayIncrement: function (t) {
           return y.indexOf(t) !== -1;

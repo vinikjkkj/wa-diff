@@ -14,6 +14,7 @@ __d(
         action_converted_product_id: "action_converted_product_id",
         action_device: "action_device",
         activity_recency: "activity_recency",
+        ad_extension_domain: "ad_extension_domain",
         ad_format_asset: "ad_format_asset",
         ad_impression_value: "ad_impression_value",
         adgroup_bid_type: "adgroup_bid_type",
@@ -30,6 +31,7 @@ __d(
         age: "age",
         agency_fee_amount: "agency_fee_amount",
         agency_fee_markup: "agency_fee_markup",
+        aggregated_play_time_per_reach: "aggregated_play_time_per_reach",
         anchor_event_attribution_setting: "anchor_event_attribution_setting",
         anchor_events: "anchor_events",
         anchor_events_performance_indicator:
@@ -40,6 +42,15 @@ __d(
         attribution_setting: "attribution_setting",
         average_purchases_conversion_value:
           "average_purchases_conversion_value",
+        benchmark_clickthrough_rate: "benchmark_clickthrough_rate",
+        benchmark_cost_per_click: "benchmark_cost_per_click",
+        benchmark_cost_per_link_click: "benchmark_cost_per_link_click",
+        benchmark_cost_per_mille: "benchmark_cost_per_mille",
+        benchmark_cost_per_result: "benchmark_cost_per_result",
+        benchmark_inline_link_click_ctr: "benchmark_inline_link_click_ctr",
+        benchmark_video_hold_rate: "benchmark_video_hold_rate",
+        benchmark_video_hook_rate: "benchmark_video_hook_rate",
+        benchmark_website_purchase_roas: "benchmark_website_purchase_roas",
         billable_amount_spent: "billable_amount_spent",
         body_asset: "body_asset",
         body_asset_value: "body_asset_value",
@@ -82,10 +93,40 @@ __d(
           "configurable_attribution_actionvalue",
         configurable_audience_overlap_reach:
           "configurable_audience_overlap_reach",
+        configurable_audience_overlap_with_conv_action:
+          "configurable_audience_overlap_with_conv_action",
+        configurable_audience_overlap_with_conv_converters:
+          "configurable_audience_overlap_with_conv_converters",
+        configurable_audience_overlap_with_conv_exposure_cost:
+          "configurable_audience_overlap_with_conv_exposure_cost",
+        configurable_audience_overlap_with_conv_exposure_impressions:
+          "configurable_audience_overlap_with_conv_exposure_impressions",
+        configurable_audience_overlap_with_conv_exposure_reach:
+          "configurable_audience_overlap_with_conv_exposure_reach",
+        configurable_creative_format_performance_adset_count:
+          "configurable_creative_format_performance_adset_count",
+        configurable_creative_format_performance_clicks:
+          "configurable_creative_format_performance_clicks",
+        configurable_creative_format_performance_conversions:
+          "configurable_creative_format_performance_conversions",
+        configurable_creative_format_performance_converters:
+          "configurable_creative_format_performance_converters",
+        configurable_creative_format_performance_impressions:
+          "configurable_creative_format_performance_impressions",
+        configurable_creative_format_performance_spend:
+          "configurable_creative_format_performance_spend",
+        configurable_net_new_reach: "configurable_net_new_reach",
+        configurable_net_new_reach_fraction:
+          "configurable_net_new_reach_fraction",
+        configurable_net_new_reach_returning:
+          "configurable_net_new_reach_returning",
+        configurable_placement_ptc_conversions:
+          "configurable_placement_ptc_conversions",
+        configurable_placement_ptc_converters:
+          "configurable_placement_ptc_converters",
+        configurable_placement_ptc_reach: "configurable_placement_ptc_reach",
         configurable_reachbyfrequency_action:
           "configurable_reachbyfrequency_action",
-        configurable_reachbyfrequency_converters_count:
-          "configurable_reachbyfrequency_converters_count",
         configurable_reachbyfrequency_impressions_cost:
           "configurable_reachbyfrequency_impressions_cost",
         configurable_reachbyfrequency_impressions_count:
@@ -146,10 +187,17 @@ __d(
         cost_per_donate: "cost_per_donate",
         cost_per_find_location: "cost_per_find_location",
         cost_per_message_delivered: "cost_per_message_delivered",
+        cost_per_mmp_credited_install: "cost_per_mmp_credited_install",
         cost_per_one_thousand_ad_impression:
           "cost_per_one_thousand_ad_impression",
         cost_per_outbound_click: "cost_per_outbound_click",
         cost_per_post_conversion_signal: "cost_per_post_conversion_signal",
+        cost_per_result_temporal_delta_ratio:
+          "cost_per_result_temporal_delta_ratio",
+        cost_per_result_temporal_recent_value:
+          "cost_per_result_temporal_recent_value",
+        cost_per_result_temporal_reference_value:
+          "cost_per_result_temporal_reference_value",
         cost_per_schedule: "cost_per_schedule",
         cost_per_start_trial: "cost_per_start_trial",
         cost_per_store_visit: "cost_per_store_visit",
@@ -162,7 +210,6 @@ __d(
         cpc: "cpc",
         cpm: "cpm",
         cpp: "cpp",
-        cpr_benchmark: "cpr_benchmark",
         creative_ad_ids: "creative_ad_ids",
         creative_automation_asset_id: "creative_automation_asset_id",
         creative_delivery_info: "creative_delivery_info",
@@ -174,6 +221,7 @@ __d(
         creative_fingerprint: "creative_fingerprint",
         creative_name: "creative_name",
         creative_opportunity: "creative_opportunity",
+        creative_relaxation_asset_type: "creative_relaxation_asset_type",
         creative_similarity_score: "creative_similarity_score",
         ctr: "ctr",
         customize_product_actions: "customize_product_actions",
@@ -189,14 +237,17 @@ __d(
         direct_website_purchases: "direct_website_purchases",
         direct_website_purchases_conversion_value:
           "direct_website_purchases_conversion_value",
+        dma_code: "dma_code",
         donate_actions: "donate_actions",
         donate_value: "donate_value",
         earned_impression: "earned_impression",
         fidelity_type: "fidelity_type",
         find_location_actions: "find_location_actions",
         find_location_value: "find_location_value",
+        flexible_format_asset_type: "flexible_format_asset_type",
+        gen_ai_asset_type: "gen_ai_asset_type",
         gender: "gender",
-        historical_benchmark: "historical_benchmark",
+        gross_video_plays: "gross_video_plays",
         hsid: "hsid",
         image_asset: "image_asset",
         image_asset_value: "image_asset_value",
@@ -206,6 +257,7 @@ __d(
         impression_view_time_user_hour: "impression_view_time_user_hour",
         impressions: "impressions",
         industry_creative_themes: "industry_creative_themes",
+        insights_context: "insights_context",
         instagram_upcoming_event_reminder_toggle_off:
           "instagram_upcoming_event_reminder_toggle_off",
         instagram_upcoming_event_reminder_toggle_on:
@@ -294,13 +346,17 @@ __d(
         media_creator: "media_creator",
         media_destination_url: "media_destination_url",
         media_format: "media_format",
+        media_id: "media_id",
         media_origin_url: "media_origin_url",
         media_text_content: "media_text_content",
         media_type: "media_type",
+        media_url: "media_url",
         media_views: "media_views",
         messages_delivered: "messages_delivered",
         messages_delivered_ctr: "messages_delivered_ctr",
         messages_sent: "messages_sent",
+        mmp_attribution_setting: "mmp_attribution_setting",
+        mmp_credited_install: "mmp_credited_install",
         mobile_app_purchase_roas: "mobile_app_purchase_roas",
         msa_seller_budget: "msa_seller_budget",
         msa_seller_id: "msa_seller_id",
@@ -312,6 +368,8 @@ __d(
         num_campaigns: "num_campaigns",
         num_creative_ad_ids: "num_creative_ad_ids",
         objective: "objective",
+        onsite_conversion_lead_source_breakdown:
+          "onsite_conversion_lead_source_breakdown",
         onsite_conversion_messaging_detected_purchase_deduped:
           "onsite_conversion_messaging_detected_purchase_deduped",
         onsite_conversion_messaging_order_created_v2:
@@ -323,6 +381,7 @@ __d(
         outbound_clicks: "outbound_clicks",
         outbound_clicks_ctr: "outbound_clicks_ctr",
         pa_creator_ig_handle: "pa_creator_ig_handle",
+        perf_intel_trigger: "perf_intel_trigger",
         playable_average_game_length: "playable_average_game_length",
         playable_cta_click: "playable_cta_click",
         playable_dismissed: "playable_dismissed",
@@ -395,10 +454,12 @@ __d(
         rule_asset_value: "rule_asset_value",
         schedule_actions: "schedule_actions",
         schedule_value: "schedule_value",
+        share_of_audience: "share_of_audience",
         shop_clicks: "shop_clicks",
         shops_assisted_purchases: "shops_assisted_purchases",
         shops_assisted_purchases_conversion_value:
           "shops_assisted_purchases_conversion_value",
+        signal_source: "signal_source",
         signal_source_bucket: "signal_source_bucket",
         skan_campaign_id: "skan_campaign_id",
         skan_conversion_id: "skan_conversion_id",
@@ -427,6 +488,7 @@ __d(
           "unique_video_continuous_2_sec_watched_actions",
         unique_video_view_10_sec: "unique_video_view_10_sec",
         unique_video_view_15_sec: "unique_video_view_15_sec",
+        user_persona_id: "user_persona_id",
         user_segment_key: "user_segment_key",
         video_15_sec_watched_actions: "video_15_sec_watched_actions",
         video_30_sec_watched_actions: "video_30_sec_watched_actions",
@@ -489,10 +551,8 @@ __d(
         auction_max_competitor_bid: "auction_max_competitor_bid",
         wish_bid: "wish_bid",
         auction_competitiveness: "auction_competitiveness",
-        user_persona_id: "user_persona_id",
         user_persona_name: "user_persona_name",
         ad_extension_url: "ad_extension_url",
-        ad_extension_domain: "ad_extension_domain",
         budget_goal: "budget_goal",
         call_to_action_clicks: "call_to_action_clicks",
         card_views: "card_views",
@@ -500,6 +560,9 @@ __d(
         action_carousel_card_name: "action_carousel_card_name",
         clicks: "clicks",
         conversion_window: "conversion_window",
+        ctv_cpcv: "ctv_cpcv",
+        ctv_vcr: "ctv_vcr",
+        ctv_video_completion: "ctv_video_completion",
         cost_per_dwell_3_sec: "cost_per_dwell_3_sec",
         cost_per_dwell_5_sec: "cost_per_dwell_5_sec",
         cost_per_dwell_7_sec: "cost_per_dwell_7_sec",
@@ -528,7 +591,6 @@ __d(
         deduping_3rd_source_ad: "deduping_3rd_source_ad",
         deduping_3rd_source_ratio: "deduping_3rd_source_ratio",
         dma: "dma",
-        dma_code: "dma_code",
         dwell_3_sec: "dwell_3_sec",
         dwell_5_sec: "dwell_5_sec",
         dwell_7_sec: "dwell_7_sec",
@@ -717,9 +779,6 @@ __d(
         sot_results: "sot_results",
         link_click_results: "link_click_results",
         cost_per_link_click_result: "cost_per_link_click_result",
-        flexible_format_asset_type: "flexible_format_asset_type",
-        gen_ai_asset_type: "gen_ai_asset_type",
-        creative_relaxation_asset_type: "creative_relaxation_asset_type",
         instagram_profile_visits: "instagram_profile_visits",
         existing_post_id: "existing_post_id",
         instagram_profile_follow: "instagram_profile_follow",
@@ -1616,6 +1675,8 @@ __d(
           "cost_per_15_sec_video_view:video_view",
         "cost_per_2_sec_continuous_video_view:video_view":
           "cost_per_2_sec_continuous_video_view:video_view",
+        "cost_per_6_sec_video_view:video_view":
+          "cost_per_6_sec_video_view:video_view",
         "cost_per_action_type:add_payment_info":
           "cost_per_action_type:add_payment_info",
         "cost_per_action_type:add_to_cart": "cost_per_action_type:add_to_cart",
@@ -1655,6 +1716,8 @@ __d(
           "cost_per_action_type:app_custom_event.fb_mobile_tutorial_completion",
         "cost_per_action_type:app_custom_event.other":
           "cost_per_action_type:app_custom_event.other",
+        "cost_per_action_type:app_custom_event.subscribe":
+          "cost_per_action_type:app_custom_event.subscribe",
         "cost_per_action_type:app_custom_event":
           "cost_per_action_type:app_custom_event",
         "cost_per_action_type:app_engagement":
@@ -1727,6 +1790,8 @@ __d(
           "cost_per_action_type:offline_conversion.complete_registration",
         "cost_per_action_type:offline_conversion.initiate_checkout":
           "cost_per_action_type:offline_conversion.initiate_checkout",
+        "cost_per_action_type:offline_conversion.subscribe":
+          "cost_per_action_type:offline_conversion.subscribe",
         "cost_per_action_type:offline_conversion.lead":
           "cost_per_action_type:offline_conversion.lead",
         "cost_per_action_type:offline_conversion.other":
@@ -1907,8 +1972,6 @@ __d(
           "cost_per_submit_application:submit_application",
         "cost_per_subscribe:subscribe": "cost_per_subscribe:subscribe",
         "cost_per_thruplay:video_view": "cost_per_thruplay:video_view",
-        "cost_per_6_sec_video_view:video_view":
-          "cost_per_6_sec_video_view:video_view",
         "cost_per_unique_action_type:add_payment_info":
           "cost_per_unique_action_type:add_payment_info",
         "cost_per_unique_action_type:add_to_wishlist":
@@ -2008,6 +2071,12 @@ __d(
           "find_location_value:find_location",
         "mobile_app_purchase_roas:app_custom_event.fb_mobile_purchase":
           "mobile_app_purchase_roas:app_custom_event.fb_mobile_purchase",
+        "onsite_conversion_lead_source_breakdown:whatsapp_conversions_api":
+          "onsite_conversion_lead_source_breakdown:whatsapp_conversions_api",
+        "onsite_conversion_lead_source_breakdown:whatsapp_flow":
+          "onsite_conversion_lead_source_breakdown:whatsapp_flow",
+        "onsite_conversion_lead_source_breakdown:whatsapp_labels":
+          "onsite_conversion_lead_source_breakdown:whatsapp_labels",
         "outbound_clicks:outbound_click": "outbound_clicks:outbound_click",
         "outbound_clicks_ctr:outbound_click":
           "outbound_clicks_ctr:outbound_click",
@@ -2287,6 +2356,8 @@ __d(
           "action_values:app_custom_event.fb_mobile_tutorial_completion",
         "action_values:app_custom_event.other":
           "action_values:app_custom_event.other",
+        "action_values:app_custom_event.subscribe":
+          "action_values:app_custom_event.subscribe",
         "action_values:app_custom_event": "action_values:app_custom_event",
         "action_values:app_engagement": "action_values:app_engagement",
         "action_values:app_install": "action_values:app_install",
@@ -2344,6 +2415,8 @@ __d(
           "action_values:offline_conversion.complete_registration",
         "action_values:offline_conversion.initiate_checkout":
           "action_values:offline_conversion.initiate_checkout",
+        "action_values:offline_conversion.subscribe":
+          "action_values:offline_conversion.subscribe",
         "action_values:offline_conversion.lead":
           "action_values:offline_conversion.lead",
         "action_values:offline_conversion.other":
@@ -2391,6 +2464,8 @@ __d(
         "action_values:omni_achievement_unlocked":
           "action_values:omni_achievement_unlocked",
         "action_values:omni_activate_app": "action_values:omni_activate_app",
+        "action_values:omni_add_payment_info_pltv":
+          "action_values:omni_add_payment_info_pltv",
         "action_values:omni_add_to_cart": "action_values:omni_add_to_cart",
         "action_values:omni_add_to_wishlist":
           "action_values:omni_add_to_wishlist",
@@ -2498,6 +2573,8 @@ __d(
         "actions:app_custom_event.fb_mobile_tutorial_completion":
           "actions:app_custom_event.fb_mobile_tutorial_completion",
         "actions:app_custom_event.other": "actions:app_custom_event.other",
+        "actions:app_custom_event.subscribe":
+          "actions:app_custom_event.subscribe",
         "actions:app_custom_event": "actions:app_custom_event",
         "actions:app_engagement": "actions:app_engagement",
         "actions:app_install": "actions:app_install",
@@ -2564,6 +2641,8 @@ __d(
           "actions:offline_conversion.complete_registration",
         "actions:offline_conversion.initiate_checkout":
           "actions:offline_conversion.initiate_checkout",
+        "actions:offline_conversion.subscribe":
+          "actions:offline_conversion.subscribe",
         "actions:offline_conversion.lead": "actions:offline_conversion.lead",
         "actions:offline_conversion.other": "actions:offline_conversion.other",
         "actions:offline_conversion.purchase":
@@ -2851,6 +2930,10 @@ __d(
           "video_6_sec_watched_actions:video_view",
         "video_hook_rate:video_view": "video_hook_rate:video_view",
         "video_hold_rate:video_view": "video_hold_rate:video_view",
+        "average_aggregated_view_time:video_view":
+          "average_aggregated_view_time:video_view",
+        "aggregated_play_time_per_reach:video_view":
+          "aggregated_play_time_per_reach:video_view",
         "video_completed_view_or_15s_passed_actions:video_view":
           "video_completed_view_or_15s_passed_actions:video_view",
         "conditional_time_spent_ms_over_2s_actions:video_view":
@@ -3352,6 +3435,10 @@ __d(
         "instant_experience_element_reach:instant_experience_element_impression":
           "instant_experience_element_reach:instant_experience_element_impression",
         "conversion_leads:conversion_lead": "conversion_leads:conversion_lead",
+        "mmp_credited_install:mmp_credited_install":
+          "mmp_credited_install:mmp_credited_install",
+        "cost_per_mmp_credited_install:mmp_credited_install":
+          "cost_per_mmp_credited_install:mmp_credited_install",
         "plr_actions:omni_add_to_cart": "plr_actions:omni_add_to_cart",
         "plr_actions:app_custom_event.fb_mobile_add_to_cart":
           "plr_actions:app_custom_event.fb_mobile_add_to_cart",
@@ -3663,6 +3750,7 @@ __d(
         CAMPAIGN_ID: "campaign_id",
         CONVERSION_TRACKING_PIXEL: "conversion_tracking_pixel",
         CUSTOM_AUDIENCES: "custom_audiences",
+        CUSTOM_LABELS: "custom_labels",
         DATE_CREATED: "created_time",
         DATE_LAST_EDITED: "updated_time",
         DESTINATION: "destination",

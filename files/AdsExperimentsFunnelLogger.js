@@ -1,13 +1,6 @@
 __d(
   "AdsExperimentsFunnelLogger",
-  [
-    "Bootloader",
-    "FBLogger",
-    "Promise",
-    "Random",
-    "asyncToGeneratorRuntime",
-    "promiseDone",
-  ],
+  ["Bootloader", "FBLogger", "Random", "performanceAbsoluteNow", "promiseDone"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = ["event_name"],
@@ -17,7 +10,7 @@ __d(
       d = (function () {
         function t() {
           ((this.$1 = new Map()),
-            (this.$2 = (s || (s = n("Promise"))).resolve(null)),
+            (this.$2 = Promise.resolve(null)),
             (this.$3 = new Map()),
             (this.$4 = { event_name: null }),
             (this.$5 = new Map()),
@@ -30,30 +23,32 @@ __d(
           (t.withAccountID = function (n) {
             return new t().setAdAccountID(n);
           }),
-          (t.logCreationAction = function (t, o) {
-            var e = o === void 0 ? {} : o,
-              a = e.isDeprecated,
-              i = a === void 0 ? !1 : a,
-              l = e.logOnce,
-              u = l === void 0 ? !1 : l,
-              c = Date.now();
+          (t.logCreationAction = function (t, n) {
+            var e = n === void 0 ? {} : n,
+              o = e.isDeprecated,
+              a = o === void 0 ? !1 : o,
+              i = e.logOnce,
+              l = i === void 0 ? !1 : i,
+              u = e.unlessAttemptOpen,
+              c = u === void 0 ? !1 : u,
+              d = Math.floor((s || (s = r("performanceAbsoluteNow")))());
             r("promiseDone")(
-              new (s || (s = n("Promise")))(function (e) {
+              new Promise(function (e) {
                 return r("Bootloader").loadModules(
                   ["AdsExperimentsCreationFunnelLogger"],
                   function (n) {
-                    e(n.log(t, c, i, u));
+                    e(n.log(t, d, a, l, c));
                   },
                   "AdsExperimentsFunnelLogger",
                 );
               }),
             );
           }));
-        var a = t.prototype;
+        var n = t.prototype;
         return (
-          (a.$8 = function () {
+          (n.$8 = function () {
             return (
-              (this.$2 = new (s || (s = n("Promise")))(function (e) {
+              (this.$2 = new Promise(function (e) {
                 return r("Bootloader").loadModules(
                   ["AdsAccountStore"],
                   function (t) {
@@ -65,168 +60,154 @@ __d(
               this
             );
           }),
-          (a.log = function () {
+          (n.log = function () {
             r("promiseDone")(this.$9(!1));
           }),
-          (a.logOnce = function () {
+          (n.logOnce = function () {
             r("promiseDone")(this.$9(!0));
           }),
-          (a.logOnceWithDownsampling = function () {
+          (n.logOnceWithDownsampling = function () {
             o("Random").random() < u && r("promiseDone")(this.$9(!0));
           }),
-          (a.$9 = (function () {
-            var t = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (t) {
-                var o = String(Date.now()),
-                  a = this.$4,
-                  i = a.event_name,
-                  l = babelHelpers.objectWithoutPropertiesLoose(a, e),
-                  u = i;
-                u == null &&
-                  (r("FBLogger")("ads_experiments").mustfix(
-                    "AdsExperimentsFunnelLogger event being logged without event name",
-                  ),
-                  (u = "UNKNOWN"));
-                var c = yield this.$2;
-                if (
-                  (yield (s || (s = n("Promise"))).all(this.$6),
-                  !!(yield m({
-                    adAccountID: c,
-                    actionParams: this.$1,
-                    eventName: u,
-                    funnelParams: this.$5,
-                    logOnce: t,
-                  })))
-                ) {
-                  var d = babelHelpers.extends(
-                      { ad_account_id: c, client_event_time_ms: o },
-                      l,
-                      {
-                        event_name: u,
-                        action_params: Object.fromEntries(this.$1),
-                        additive_funnel_params: Object.fromEntries(this.$3),
-                        funnel_params: Object.fromEntries(this.$5),
-                      },
-                    ),
-                    p = this.$7;
-                  yield new s(function (e) {
-                    return r("Bootloader").loadModules(
-                      ["adsExperimentsLogEvent"],
-                      function (t) {
-                        e(t(d, p));
-                      },
-                      "AdsExperimentsFunnelLogger",
-                    );
-                  });
-                }
-              },
-            );
-            function o(e) {
-              return t.apply(this, arguments);
+          (n.$9 = async function (n) {
+            var t = String(
+                Math.floor((s || (s = r("performanceAbsoluteNow")))()),
+              ),
+              o = this.$4,
+              a = o.event_name,
+              i = babelHelpers.objectWithoutPropertiesLoose(o, e),
+              l = a;
+            l == null &&
+              (r("FBLogger")("ads_experiments").mustfix(
+                "AdsExperimentsFunnelLogger event being logged without event name",
+              ),
+              (l = "UNKNOWN"));
+            var u = await this.$2;
+            if (
+              (await Promise.all(this.$6),
+              !!(await m({
+                adAccountID: u,
+                actionParams: this.$1,
+                eventName: l,
+                funnelParams: this.$5,
+                logOnce: n,
+              })))
+            ) {
+              var c = babelHelpers.extends(
+                  { ad_account_id: u, client_event_time_ms: t },
+                  i,
+                  {
+                    event_name: l,
+                    action_params: Object.fromEntries(this.$1),
+                    additive_funnel_params: Object.fromEntries(this.$3),
+                    funnel_params: Object.fromEntries(this.$5),
+                  },
+                ),
+                d = this.$7;
+              await new Promise(function (e) {
+                return r("Bootloader").loadModules(
+                  ["adsExperimentsLogEvent"],
+                  function (t) {
+                    e(t(c, d));
+                  },
+                  "AdsExperimentsFunnelLogger",
+                );
+              });
             }
-            return o;
-          })()),
-          (a.addActionParam = function (t, n) {
-            return (this.$6.push(_({ key: t, map: this.$1, value: n })), this);
           }),
-          (a.addFunnelParams = function (t, n) {
-            return (this.$6.push(_({ key: t, map: this.$5, value: n })), this);
+          (n.addActionParam = function (t, n) {
+            return (this.$6.push(p({ key: t, map: this.$1, value: n })), this);
           }),
-          (a.markEnd = function () {
+          (n.addFunnelParams = function (t, n) {
+            return (this.$6.push(p({ key: t, map: this.$5, value: n })), this);
+          }),
+          (n.markEnd = function () {
             return ((this.$4.session_marker = "end"), this);
           }),
-          (a.markStart = function () {
+          (n.markStart = function () {
             return ((this.$4.session_marker = "start"), this);
           }),
-          (a.setEventName = function (t) {
+          (n.setEventName = function (t) {
             return ((this.$4.event_name = t), this);
           }),
-          (a.setClientEventTimeMS = function (t) {
+          (n.setClientEventTimeMS = function (t) {
             return ((this.$4.client_event_time_ms = String(t)), this);
           }),
-          (a.setSecondaryOrder = function (t) {
+          (n.setSecondaryOrder = function (t) {
             var e = typeof t == "number" ? String(t) : t;
             return ((this.$4.secondary_order = e), this);
           }),
-          (a.addAdditiveFunnelParam = function (t, n) {
+          (n.addAdditiveFunnelParam = function (t, n) {
             return (this.$3.set(t, n), this);
           }),
-          (a.setAdAccountID = function (t) {
+          (n.setAdAccountID = function (t) {
             return ((this.$4.ad_account_id = t), this);
           }),
-          (a.setFunnels = function (t) {
+          (n.setFunnels = function (t) {
             var e = Array.isArray(t) ? t : [t];
             return ((this.$4.funnels = e), this);
           }),
-          (a.setHideFromFunnelUI = function (t) {
+          (n.setHideFromFunnelUI = function (t) {
             return ((this.$4.hide_from_funnel_ui = t), this);
           }),
-          (a.setIsLegacy = function (t) {
+          (n.setIsLegacy = function (t) {
             return ((this.$4.is_legacy = t), this);
           }),
-          (a.setStackTrace = function (t) {
+          (n.setStackTrace = function (t) {
             return ((this.$4.stack_trace = t), this);
           }),
-          (a.setAction = function (t) {
+          (n.setAction = function (t) {
             return this.setEventName(t);
           }),
-          (a.addActionPayload = function (t, n) {
+          (n.addActionPayload = function (t, n) {
             return this.addActionParam(t, n);
           }),
-          (a.addFunnelPayload = function (t, n) {
+          (n.addFunnelPayload = function (t, n) {
             return this.addFunnelParams(t, n);
           }),
-          (a.setIsDeprecated = function (t) {
+          (n.setIsDeprecated = function (t) {
             return ((this.$4.is_deprecated = t), this);
           }),
-          (a.setDebugEventSubTitle = function (t) {
+          (n.setDebugEventSubTitle = function (t) {
             return ((this.$7 = t), this);
           }),
           t
         );
       })();
-    function m(e) {
-      return p.apply(this, arguments);
+    async function m(e) {
+      var t = e.actionParams,
+        n = e.adAccountID,
+        o = e.eventName,
+        a = e.funnelParams,
+        i = e.logOnce;
+      if (i !== !0) return Promise.resolve(!0);
+      var l = await new Promise(function (e) {
+        return r("Bootloader").loadModules(
+          ["jsObjectHash"],
+          function (r) {
+            var i = r({
+                adAccountID: n,
+                eventName: o,
+                action_params: Object.fromEntries(t),
+                funnel_params: Object.fromEntries(a),
+              }),
+              l = c.has(i);
+            (c.add(i), e(l));
+          },
+          "AdsExperimentsFunnelLogger",
+        );
+      });
+      return !l;
     }
-    function p() {
-      return (
-        (p = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          var t = e.actionParams,
-            o = e.adAccountID,
-            a = e.eventName,
-            i = e.funnelParams,
-            l = e.logOnce;
-          if (l !== !0) return (s || (s = n("Promise"))).resolve(!0);
-          var u = yield new (s || (s = n("Promise")))(function (e) {
-            return r("Bootloader").loadModules(
-              ["jsObjectHash"],
-              function (n) {
-                var r = n({
-                    adAccountID: o,
-                    eventName: a,
-                    action_params: Object.fromEntries(t),
-                    funnel_params: Object.fromEntries(i),
-                  }),
-                  l = c.has(r);
-                (c.add(r), e(l));
-              },
-              "AdsExperimentsFunnelLogger",
-            );
-          });
-          return !u;
-        })),
-        p.apply(this, arguments)
-      );
-    }
-    function _(e) {
+    function p(e) {
       var t = e.key,
-        o = e.map,
-        a = e.value;
-      return new (s || (s = n("Promise")))(function (e) {
+        n = e.map,
+        o = e.value;
+      return new Promise(function (e) {
         return r("Bootloader").loadModules(
           ["adsExperimentsLoggerUnmixValue"],
-          function (n) {
-            (o.set(t, n(a)), e());
+          function (r) {
+            (n.set(t, r(o)), e());
           },
           "AdsExperimentsFunnelLogger",
         );

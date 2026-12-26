@@ -1,6 +1,6 @@
 __d(
   "createLevelFiltersFromFilterSet",
-  ["AdsPELevelFilters", "createFilterFn"],
+  ["AdsPELevelFilters", "adsPECustomLabelFilterUtils", "createFilterFn"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -8,8 +8,17 @@ __d(
         n = e.toAPI();
       return (
         n.forEach(function (e) {
-          var n = r("createFilterFn")(e);
-          t.addFilter(n, e);
+          var n,
+            a = e.operator,
+            i = e.value,
+            l =
+              (n = o(
+                "adsPECustomLabelFilterUtils",
+              ).getCustomLabelFilterBaseType(e.field)) != null
+                ? n
+                : e.field,
+            s = r("createFilterFn")({ field: l, operator: a, value: i });
+          t.addFilter(s, babelHelpers.extends({}, e, { field: l }));
         }),
         t
       );

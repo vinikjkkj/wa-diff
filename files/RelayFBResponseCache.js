@@ -1,12 +1,12 @@
 __d(
   "RelayFBResponseCache",
   ["RelayRuntime"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("RelayRuntime").QueryResponseCache,
-      l = 10,
-      s = 300 * 1e3;
-    a.exports = new e({ size: l, ttl: s });
+    var e = 10,
+      s = 300 * 1e3,
+      u = new (o("RelayRuntime").QueryResponseCache)({ size: e, ttl: s });
+    l.default = u;
   },
-  null,
+  98,
 );

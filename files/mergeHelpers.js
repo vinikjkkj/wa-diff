@@ -1,41 +1,41 @@
 __d(
   "mergeHelpers",
-  ["invariant", "FbtResultBase"],
-  function (t, n, r, o, a, i, l, s) {
+  ["fbt", "invariant"],
+  function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     var e = 36,
-      u = function (t) {
+      c = function (t) {
         return (
           typeof t != "object" ||
           t instanceof Date ||
           t === null ||
-          t instanceof r("FbtResultBase")
+          s.isFbtInstance(t)
         );
       },
-      c = {
+      d = {
         MAX_MERGE_DEPTH: e,
-        isTerminal: u,
+        isTerminal: c,
         normalizeMergeArg: function (t) {
           return t == null ? {} : t;
         },
         checkMergeArrayArgs: function (t, n) {
-          (Array.isArray(t) && Array.isArray(n)) || s(0, 3714, t, n);
+          (Array.isArray(t) && Array.isArray(n)) || u(0, 3714, t, n);
         },
         checkMergeObjectArgs: function (t, n) {
-          (c.checkMergeObjectArg(t), c.checkMergeObjectArg(n));
+          (d.checkMergeObjectArg(t), d.checkMergeObjectArg(n));
         },
         checkMergeObjectArg: function (t) {
-          (!u(t) && !Array.isArray(t)) || s(0, 3715, t);
+          (!c(t) && !Array.isArray(t)) || u(0, 3715, t);
         },
         checkMergeIntoObjectArg: function (t) {
-          ((!u(t) || typeof t == "function") && !Array.isArray(t)) ||
-            s(0, 3716, t);
+          ((!c(t) || typeof t == "function") && !Array.isArray(t)) ||
+            u(0, 3716, t);
         },
         checkMergeLevel: function (n) {
-          n < e || s(0, 3717);
+          n < e || u(0, 3717);
         },
         checkArrayStrategy: function (t) {
-          t == null || t in c.ArrayStrategies || s(0, 3718);
+          t == null || t in d.ArrayStrategies || u(0, 3718);
         },
         ArrayStrategies: {
           Clobber: "Clobber",
@@ -43,8 +43,8 @@ __d(
           IndexByIndex: "IndexByIndex",
         },
       },
-      d = c;
-    l.default = d;
+      m = d;
+    l.default = m;
   },
   98,
 );

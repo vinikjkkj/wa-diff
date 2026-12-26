@@ -4,71 +4,86 @@ __d(
     "AdsAbstractDataManager",
     "AdsDraftDraftFragmentValidateErrorDataAction",
     "AdsDraftDraftFragmentValidatedDataAction",
+    "AdsDraftFragmentValidationProvider",
     "AdsGraphAPI",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = (function (e) {
-        function t() {
-          return e.apply(this, arguments) || this;
+    function e(e) {
+      var t,
+        n =
+          (t = r("AdsDraftFragmentValidationProvider")().get(e.id)) == null
+            ? void 0
+            : t.fragment_version;
+      return n != null && Number(n) > Number(e.fragment_version);
+    }
+    var s = (function (t) {
+        function n() {
+          return t.apply(this, arguments) || this;
         }
-        babelHelpers.inheritsLoose(t, e);
-        var n = t.prototype;
+        babelHelpers.inheritsLoose(n, t);
+        var a = n.prototype;
         return (
-          (n.forceValidationFor = function (t) {
-            var e = this;
-            return o("AdsGraphAPI")
-              .get(i.id)
-              .object("addraft_fragment", t.id)
-              .edge("validate")
-              .batched()
-              .post()
-              .then(
-                function (n) {
-                  e.__handleSuccess(
-                    ["update"],
-                    t.id,
-                    null,
-                    babelHelpers.extends({}, t, n),
-                  );
-                },
-                function (n) {
-                  e.__handleError(
-                    ["update"],
-                    t.id,
-                    null,
-                    babelHelpers.extends({}, t, {
-                      validation_request_error: n,
-                    }),
-                  );
-                },
-              );
+          (a.forceValidationFor = function (n, r) {
+            var t = this;
+            return (
+              r === void 0 && (r = 1),
+              o("AdsGraphAPI")
+                .get(i.id)
+                .object("addraft_fragment", n.id)
+                .edge("validate")
+                .batched()
+                .post()
+                .then(
+                  function (r) {
+                    e(n) ||
+                      t.__handleSuccess(
+                        ["update"],
+                        n.id,
+                        null,
+                        babelHelpers.extends({}, n, r),
+                      );
+                  },
+                  function (o) {
+                    if (r > 0) return t.forceValidationFor(n, r - 1);
+                    e(n) ||
+                      t.__handleError(
+                        ["update"],
+                        n.id,
+                        null,
+                        babelHelpers.extends({}, n, {
+                          validation_request_error: o,
+                        }),
+                      );
+                  },
+                )
+            );
           }),
-          (n.__onBatchUpdated = function (t) {
+          (a.__onBatchUpdated = function (t) {
             r("AdsDraftDraftFragmentValidatedDataAction").dispatch(
               { fragments: t },
               {
-                line: "45",
+                line: "75",
                 module: "AdsDraftFragmentValidateDataManager.js",
                 moduleID: i.id,
               },
             );
           }),
-          (n.__onBatchUpdateError = function (t) {
+          (a.__onBatchUpdateError = function (t) {
             r("AdsDraftDraftFragmentValidateErrorDataAction").dispatch(
               { fragments: t },
               {
-                line: "52",
+                line: "84",
                 module: "AdsDraftFragmentValidateDataManager.js",
                 moduleID: i.id,
               },
             );
           }),
-          t
+          n
         );
       })(r("AdsAbstractDataManager")),
-      s = new e();
-    l.default = s;
+      u = new s();
+    l.default = u;
   },
   98,
 );

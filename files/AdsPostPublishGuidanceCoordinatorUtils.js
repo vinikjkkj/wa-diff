@@ -1,6 +1,13 @@
 __d(
   "AdsPostPublishGuidanceCoordinatorUtils",
-  ["AdsRecommendationsUtils", "ClickToWhatsAppFeatureGating", "justknobx"],
+  [
+    "AdsBroadGeoIntentSurveyQEUtils",
+    "AdsFBConnectUpsellPostPublishGating",
+    "AdsRecommendationsUtils",
+    "ClickToWhatsAppCBOPPPGating",
+    "ClickToWhatsAppFeatureGating",
+    "justknobx",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
@@ -13,7 +20,7 @@ __d(
           "AdsRecommendationsUtils",
         ).getIsCTXZeroOutcomeBudgetPostPublishModalEnabled() &&
           e.push("CTXZeroOutcomeBudget"),
-        o("ClickToWhatsAppFeatureGating").isInCTXCBOPostPublishExperiment() &&
+        o("ClickToWhatsAppCBOPPPGating").isInCTXCBOPostPublishExperiment() &&
           e.push("CTXCBOZeroOutcomeBudget"),
         o(
           "AdsRecommendationsUtils",
@@ -37,6 +44,13 @@ __d(
           e.push("NarrowWebsiteAudience"),
         o("AdsRecommendationsUtils").getIsIGConnectUpsellPostPublishEnabled() &&
           e.push("IGConnectUpsell"),
+        o(
+          "AdsBroadGeoIntentSurveyQEUtils",
+        ).isInAnyBroadGeoIntentSurveyExperiment() &&
+          e.push("BroadGeoIntentSurvey"),
+        o(
+          "AdsFBConnectUpsellPostPublishGating",
+        ).getIsFBConnectUpsellPostPublishEnabled() && e.push("FBConnectUpsell"),
         e
       );
     }
@@ -48,6 +62,10 @@ __d(
           (e.push("CTXZeroOutcomeEditFlow"),
           e.push("CTXCBOZeroOutcomeEditFlow"),
           e.push("CTXNonCBOGroupZeroOutcomeEditFlow")),
+        o(
+          "AdsBroadGeoIntentSurveyQEUtils",
+        ).isInAnyBroadGeoIntentSurveyExperiment() &&
+          e.push("BroadGeoIntentSurvey"),
         e
       );
     }

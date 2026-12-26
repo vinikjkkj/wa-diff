@@ -99,8 +99,9 @@ __d(
     function E() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
-      var r = t.map(k);
-      return [].concat.apply([], r);
+      var r = t.map(k),
+        o = [];
+      return o.concat.apply(o, r);
     }
     function k(e) {
       var t = [];
@@ -116,8 +117,9 @@ __d(
     function I() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
-      var r = t.map(T);
-      return [].concat.apply([], r);
+      var r = t.map(T),
+        o = [];
+      return o.concat.apply(o, r);
     }
     function T(e) {
       var t = [];

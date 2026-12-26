@@ -4,9 +4,7 @@ __d(
     "invariant",
     "AdsApplicationUtils",
     "AdsDataAtom",
-    "AdsInsightsChartsMetricsChangeDataActionFlux",
     "AdsInsightsChartsSectionChangeDataActionFlux",
-    "AdsInsightsChartsSubsectionChangeDataActionFlux",
     "AdsInsightsPerformanceMetricsUtils",
     "AdsInsightsPerformanceSummariesUtils",
     "AdsInsightsSectionUtil",
@@ -17,7 +15,7 @@ __d(
     "adsInsightsPerformanceGetBreakdownsFromSectionSpec",
     "adsInsightsPerformanceGetMetricsFromSectionSpec",
     "adsInsightsPerformanceGetSummaryFieldsFromSectionSpec",
-    "vulture",
+    "nullthrows",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -103,48 +101,23 @@ __d(
                 return [].concat(a, l);
               }
               case "placement":
-                return (e || s(0, 37291), [].concat(e, n.baseMetrics));
+                return (
+                  e || s(0, 37291),
+                  [].concat(e, r("nullthrows")(n.baseMetrics))
+                );
               default:
                 return [];
             }
           }),
           (a.__getActionTypes = function () {
             return [
-              o("AdsInsightsChartsMetricsChangeDataActionFlux").actionType,
               o("AdsInsightsChartsSectionChangeDataActionFlux").actionType,
-              o("AdsInsightsChartsSubsectionChangeDataActionFlux").actionType,
               o("AdsInterfacesRouteUpdateParamsDataActionFlux").actionType,
             ];
           }),
           (a.__onDispatch = function (t) {
             var e = t.action;
             switch (e.actionType) {
-              case o("AdsInsightsChartsMetricsChangeDataActionFlux").actionType:
-                (r("vulture")("XzzYMkJm8A63IN3Fd91g5kuYD-c="),
-                  o("AdsApplicationUtils").isPowerEditor() ||
-                    ((this.$AdsInsightsSettingsStoreClass$p_1 =
-                      babelHelpers.extends(
-                        {},
-                        this.$AdsInsightsSettingsStoreClass$p_1,
-                        { metrics: e.metrics },
-                      )),
-                    this.__emitChange()));
-                break;
-              case o("AdsInsightsChartsSubsectionChangeDataActionFlux")
-                .actionType:
-                (r("vulture")("4-lVbq4LuxBXQxZQLnwW563UByE="),
-                  o("AdsApplicationUtils").isPowerEditor() ||
-                    ((this.$AdsInsightsSettingsStoreClass$p_1 = o(
-                      "AdsInsightsSections",
-                    ).withDefaultState(
-                      babelHelpers.extends(
-                        {},
-                        this.$AdsInsightsSettingsStoreClass$p_1,
-                        { subsection: e.subsection },
-                      ),
-                    )),
-                    this.__emitChange()));
-                break;
               case o("AdsInsightsChartsSectionChangeDataActionFlux").actionType:
                 o("AdsApplicationUtils").isPowerEditor() ||
                   ((this.$AdsInsightsSettingsStoreClass$p_1 = o(
@@ -157,37 +130,37 @@ __d(
               case o("AdsInterfacesRouteUpdateParamsDataActionFlux")
                 .actionType: {
                 var n = e.data.params,
-                  a = e.data.changedParamKeys,
-                  i = n.insights_section;
-                a.insights_section &&
+                  r = e.data.changedParamKeys,
+                  a = n.insights_section;
+                r.insights_section &&
+                  a != null &&
+                  ((this.$AdsInsightsSettingsStoreClass$p_1 = o(
+                    "AdsInsightsSections",
+                  ).withDefaultState(
+                    o("AdsInsightsSections").getDefaultForSection(a),
+                  )),
+                  this.__emitChange());
+                var i = n.insights_subsection;
+                r.insights_subsection &&
                   i != null &&
                   ((this.$AdsInsightsSettingsStoreClass$p_1 = o(
                     "AdsInsightsSections",
                   ).withDefaultState(
-                    o("AdsInsightsSections").getDefaultForSection(i),
-                  )),
-                  this.__emitChange());
-                var l = n.insights_subsection;
-                a.insights_subsection &&
-                  l != null &&
-                  ((this.$AdsInsightsSettingsStoreClass$p_1 = o(
-                    "AdsInsightsSections",
-                  ).withDefaultState(
                     babelHelpers.extends(
                       {},
                       this.$AdsInsightsSettingsStoreClass$p_1,
-                      { subsection: l },
+                      { subsection: i },
                     ),
                   )),
                   this.__emitChange());
-                var s = n.insights_metrics;
-                if (a.insights_metrics && s != null) {
-                  var u = s.split(",");
+                var l = n.insights_metrics;
+                if (r.insights_metrics && l != null) {
+                  var s = l.split(",");
                   ((this.$AdsInsightsSettingsStoreClass$p_1 =
                     babelHelpers.extends(
                       {},
                       this.$AdsInsightsSettingsStoreClass$p_1,
-                      { metrics: u },
+                      { metrics: s },
                     )),
                     this.__emitChange());
                 }

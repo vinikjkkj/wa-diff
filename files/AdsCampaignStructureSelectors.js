@@ -11,6 +11,7 @@ __d(
     "AdsCampaignGroupDraftFragmentStore",
     "AdsCampaignStructureCollapseNodeProvider",
     "AdsCampaignStructureSearchAndFilterDataProvider",
+    "AdsCampaignStructureTreeExperiments",
     "AdsCampaignStructureUtils",
     "AdsDynamicAdObjectsSelectors",
     "AdsEditorCampaignStructureStore",
@@ -35,26 +36,32 @@ __d(
     "adsPEManageAdsSectionSelector",
     "adsUEditorCrepeCurrentLevelIDsSelector",
     "adsUEditorInjectEditingCampaignGroupContext",
+    "cr:13012",
+    "cr:16723",
     "createMapBy",
     "err",
+    "filterNulls",
     "gkx",
     "immutable",
     "isFalsey",
     "isTruthy",
-    "react-compiler-runtime",
+    "only",
+    "react",
+    "useAdsGatedMemo",
+    "useIsCreativeTestingCampaignGroupSelection",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
-      u,
-      c,
+      u = (s || (s = o("react"))).useCallback,
+      c = (e = n("cr:16723")) != null ? e : n("cr:13012"),
       d = [],
-      m = (e = r("adsCreateSelector"))(
+      m = r("adsCreateSelector")(
         [
           r("AdsAdgroupDraftFragmentStore").getFragmentsInDraftForSelector,
           r("AdsCampaignDraftFragmentStore").getFragmentsInDraftForSelector,
-          (s = r("AdsCampaignGroupDraftFragmentStore"))
+          r("AdsCampaignGroupDraftFragmentStore")
             .getFragmentsInDraftForSelector,
         ],
         function (t, n, o) {
@@ -70,7 +77,10 @@ __d(
       p = r("adsCreateSelectorsByLevel")(function (e) {
         return r("adsCreateSelector")(
           [
-            o("AdsAdObjectLevelToPESelectors").getAllByFieldsSelectorMap.get(e),
+            o("AdsAdObjectLevelToPESelectors").getAllByFieldsSelectorMap.get(
+              e,
+              o("AdsPECampaignGroupSelectors").getAllByFieldsSelector,
+            ),
             r("adsCreateBranchSelector")(
               r("adsPECrepeIsPackageSelector"),
               r("adsUEditorInjectEditingCampaignGroupContext")(
@@ -103,7 +113,10 @@ __d(
       _ = r("adsCreateSelectorsByLevel")(function (e) {
         return r("adsCreateSelector")(
           [
-            o("AdsAdObjectLevelToPESelectors").getAllByFieldsSelectorMap.get(e),
+            o("AdsAdObjectLevelToPESelectors").getAllByFieldsSelectorMap.get(
+              e,
+              o("AdsPECampaignGroupSelectors").getAllByFieldsSelector,
+            ),
             r("adsCreateBranchSelector")(
               r("adsPECrepeIsPackageSelector"),
               r("adsUEditorInjectEditingCampaignGroupContext")(
@@ -155,40 +168,45 @@ __d(
             ),
             function () {
               var e = r("AdsEditorCampaignStructureStore").getState()
-                  .currentLevel,
-                t = _[e];
-              if (t == null)
-                return r("LoadObject").withValue(d, { creatorModuleID: i.id });
-              var n = t("campaign");
-              return n;
+                .currentLevel;
+              switch (e) {
+                case "campaign":
+                  return _.campaign("campaign");
+                case "ad_set":
+                  return _.ad_set("campaign");
+                case "ad":
+                  return _.ad("campaign");
+                default:
+                  return r("LoadObject").withValue(d, {
+                    creatorModuleID: i.id,
+                  });
+              }
             },
             { name: i.id },
           ),
         );
       }),
-      g = (u = r("adsCreateStoreSelector"))(
+      g = r("adsCreateStoreSelector")(
         [r("AdsEditorCampaignStructureStore")].concat(
           _.campaign.getStores("campaign"),
           _.ad_set.getStores("ad_set"),
           _.ad.getStores("ad_set"),
         ),
         function () {
-          return h();
+          return h(r("AdsEditorCampaignStructureStore"));
         },
         { name: i.id + ".campaignStructureSelectedCampaignGroupIDsSelector" },
       ),
-      h = function () {
-        var e = r("AdsEditorCampaignStructureStore")
-            .getState()
-            .campaignGroupIDs.toArray(),
-          t = r("AdsEditorCampaignStructureStore").getState().selectedIDs,
-          n = r("gkx")("11126");
-        if (t.length !== 0 && (n || e.length === 0)) {
-          var o = r("AdsEditorCampaignStructureStore").getState().currentLevel,
-            a = _[o];
-          if (a == null) return d;
-          var i = a("campaign");
-          return i.hasValue() ? i.getValueEnforcing() : d;
+      h = function (t) {
+        var e = t.getState().campaignGroupIDs.toArray(),
+          n = t.getState().selectedIDs,
+          o = r("gkx")("11126");
+        if (n.length !== 0 && (o || e.length === 0)) {
+          var a = t.getState().currentLevel,
+            i = _[a];
+          if (i == null) return d;
+          var l = i("campaign");
+          return l.hasValue() ? l.getValueEnforcing() : d;
         }
         return e;
       },
@@ -209,8 +227,8 @@ __d(
             ? -1
             : 1;
     }
-    var b = e(
-        [g, s.getIsNewSelector],
+    var b = r("adsCreateSelector")(
+        [g, r("AdsCampaignGroupDraftFragmentStore").getIsNewSelector],
         function (t, n) {
           var e = Array.from(new Set(t)),
             r = e.reduce(function (e, t, n) {
@@ -222,31 +240,52 @@ __d(
         },
         { name: i.id + ".getCampaignGroupsIDsSelector" },
       ),
-      v = o("AdsDynamicAdObjectsSelectors").getAdsDynamicCampaignGroupSelector(
+      v =
+        c == null
+          ? r("adsCreateSelector")(
+              [],
+              function () {
+                return !1;
+              },
+              { name: i.id },
+            )
+          : r("adsCreateSelector")(
+              [
+                b,
+                r("AdsCampaignGroupDraftFragmentStore").getIsNewSelector,
+                c.fluxGetIsCreativeTestingSelector(),
+              ],
+              function (t, n, o) {
+                var e = r("only")(t);
+                return e != null && !n(e) && o(e).getValue() === !0;
+              },
+              { name: i.id },
+            ),
+      S = o("AdsDynamicAdObjectsSelectors").getAdsDynamicCampaignGroupSelector(
         "campaign_structure_tree",
       ),
-      S = e(
-        [b, r("adsCreateDynamicSelector")(v)],
+      R = r("adsCreateSelector")(
+        [b, r("adsCreateDynamicSelector")(S)],
         function (t, n) {
           return t.map(n);
         },
         { name: i.id + ".getCampaignStructureTreeSelector" },
       ),
-      R = function (t) {
+      L = function (t) {
         return r("adsCreateSelector")(
-          [r("adsCreateDynamicSelector")(v)],
+          [r("adsCreateDynamicSelector")(S)],
           function (n) {
-            return t
-              ? n(t)
-              : r("LoadObject").withError(
+            return t == null || t === ""
+              ? r("LoadObject").withError(
                   r("err")("No campaign group ID provided"),
                   { creatorModuleID: i.id },
-                );
+                )
+              : n(t);
           },
           { name: i.id },
         );
       },
-      L = u(
+      E = r("adsCreateStoreSelector")(
         [r("AdsCampaignCombinedListStore")].concat(
           r("AdsAccountStore").getSelectedAccount.getStores(),
           g.getStores(),
@@ -262,7 +301,7 @@ __d(
         },
         { name: i.id + ".campaignListStoreSelector" },
       ),
-      E = u(
+      k = r("adsCreateStoreSelector")(
         [r("AdsCampaignCombinedIDNameStore")].concat(
           r("AdsAccountStore").getSelectedAccount.getStores(),
         ),
@@ -277,24 +316,24 @@ __d(
         },
         { name: i.id + ".campaignIDNameListStoreSelector" },
       ),
-      k = e(
-        [g, E],
+      I = r("adsCreateSelector")(
+        [g, k],
         function (t) {
-          return I(t);
+          return T(t);
         },
         { name: i.id + ".campaignIDNameListLoadedSelector" },
       ),
-      I = function (t) {
-        return r("immutable").Map(E(t));
+      T = function (t) {
+        return r("immutable").Map(k(t));
       },
-      T = e(
-        [k],
+      D = r("adsCreateSelector")(
+        [I],
         function (t) {
-          return D(t);
+          return x(t);
         },
         { name: i.id + ".flattenedCampaignListSelector" },
       ),
-      D = function (t) {
+      x = function (t) {
         var e = [];
         return (
           t.forEach(function (t) {
@@ -309,7 +348,7 @@ __d(
           e
         );
       },
-      x = u(
+      $ = r("adsCreateStoreSelector")(
         [r("AdsAdgroupCombinedIDNameStore")].concat(
           r("AdsAccountStore").getSelectedAccount.getStores(),
         ),
@@ -324,37 +363,37 @@ __d(
         },
         { name: i.id + ".adgroupIDNameListStoreSelector" },
       ),
-      $ = e(
-        [T, x],
+      P = r("adsCreateSelector")(
+        [D, $],
         function (t) {
-          var e = x(t);
+          var e = $(t);
           return r("immutable").Map(e);
         },
         { name: i.id },
       ),
-      P = e(
+      N = r("adsCreateSelector")(
         [
           o("AdsPECampaignGroupSelectors").getAllByFieldsSelector,
           g,
-          s.getIsNewSelector,
+          r("AdsCampaignGroupDraftFragmentStore").getIsNewSelector,
         ],
         function (t, n, r) {
-          return M(t, n, r);
+          return w(t, n, r);
         },
         { name: i.id + ".campaignGroupIDAndNamesSelector" },
       ),
-      N = e(
+      M = r("adsCreateSelector")(
         [
           o("AdsPECampaignGroupSelectors").getAllByFieldsSelector,
           g,
-          s.getIsNewSelector,
+          r("AdsCampaignGroupDraftFragmentStore").getIsNewSelector,
         ],
         function (t, n, r) {
-          return o("AdsLoadObjectUtils").getLoadedValues(M(t, n, r));
+          return o("AdsLoadObjectUtils").getLoadedValues(w(t, n, r));
         },
         { name: i.id + ".campaignGroupIDAndNamesLoadedSelector" },
       ),
-      M = function (t, n, r) {
+      w = function (t, n, r) {
         var e = n.reduce(function (e, t, n) {
             return e.set(t, n);
           }, new Map()),
@@ -370,8 +409,8 @@ __d(
           });
         return o("AdsLoadObjectUtils").getValuesFromMap(i);
       },
-      w = e(
-        [L, o("AdsPECampaignSelectors").getAllByFieldsSelector],
+      A = r("adsCreateSelector")(
+        [E, o("AdsPECampaignSelectors").getAllByFieldsSelector],
         function (t, n) {
           var e = o("AdsLoadStateUtils_LEGACY")
               .getLoadedValues(t)
@@ -383,8 +422,8 @@ __d(
         },
         { name: i.id },
       ),
-      A = e(
-        [$],
+      F = r("adsCreateSelector")(
+        [P],
         function (t) {
           return o("AdsLoadObjectUtils")
             .getLoadedValuesFromMap(t)
@@ -394,8 +433,8 @@ __d(
         },
         { name: i.id },
       ),
-      F = e(
-        [N, k, $],
+      O = r("adsCreateSelector")(
+        [M, I, P],
         function (t, n, r) {
           var e = 0;
           n.map(function (t) {
@@ -415,14 +454,14 @@ __d(
         },
         { name: i.id },
       ),
-      O = e(
-        [N, k, $],
+      B = r("adsCreateSelector")(
+        [M, I, P],
         function (t, n, r) {
-          return B(t, n, r);
+          return W(t, n, r);
         },
         { name: i.id },
       ),
-      B = function (t, n, a) {
+      W = function (t, n, a) {
         var e = o("AdsLoadObjectUtils").getLoadedValuesByKey(n),
           i = o("AdsLoadObjectUtils").getLoadedValuesByKey(a),
           l = o("AdsCampaignStructureUtils").getFlatNodeProcessor(e, i);
@@ -433,50 +472,55 @@ __d(
           });
         });
       };
-    function W(e) {
+    function q(e) {
       return e === r("AdsObjectTypes").CAMPAIGN_GROUP
         ? r("AdsObjectTypes").CAMPAIGN
         : r("AdsObjectTypes").ADGROUP;
     }
-    function q(e, t, n, o) {
+    function U(e, t, n, o) {
       var a,
         i = e.children
           ? e.children.map(function (r) {
-              return q(r, W(t), n, e.id);
+              return U(r, q(t), n, e.id);
             })
           : [];
       if (n.has(e.id)) {
         var l = n.get(e.id);
-        l && (i = U(i, l));
+        l && (i = V(i, l));
       }
       var s = e.name,
         u = !1,
-        c = e.status,
-        d =
+        c = !1,
+        d = e.status,
+        m =
           (a = n.get(r("AdsAccountStore").getSelectedAccountIDX())) == null
             ? void 0
             : a.find(function (t) {
                 return t.id === e.id;
               });
       return (
-        d != null &&
-          ((s = d.hasFragmentName ? d.name : e.name), (u = !0), (c = d.status)),
+        m != null &&
+          ((s = m.hasFragmentName === !0 ? m.name : e.name),
+          (u = !0),
+          (c = m.isNew === !0),
+          (d = m.status)),
         {
           id: e.id,
           isCollapsed: !1,
           fragmentID: e.fragmentID,
           packageConfigID: e.packageConfigID,
           isDraft: u,
+          isNew: c,
           name: s,
           objectType: t,
           parentID: o != null ? o : void 0,
           hasChildren: i.length > 0,
-          status: c,
+          status: d,
           children: i,
         }
       );
     }
-    function U(e, t) {
+    function V(e, t) {
       var n = r("createMapBy")(t, function (e) {
           return e.id;
         }),
@@ -487,15 +531,15 @@ __d(
         o.forEach(function (e, t) {
           var r = n.get(t);
           r != null
-            ? ((r.children = U(e.children, r.children)),
+            ? ((r.children = V(e.children, r.children)),
               (r.hasChildren = r.children.length > 0),
-              r.hasFragmentName || (r.name = e.name))
+              r.hasFragmentName !== !0 && (r.name = e.name))
             : n.set(t, e);
         }),
         Array.from(n.values())
       );
     }
-    var V = e(
+    var H = r("adsCreateSelector")(
         [o("AdsPECampaignGroupSelectors").getByFieldsSelector, g],
         function (t, n) {
           var e;
@@ -511,68 +555,78 @@ __d(
         },
         { name: i.id + ".canUseFastTreeSelector" },
       ),
-      H = function (t) {
+      G = function (t) {
         return r("adsCreateSelector")(
-          [m, R(t)],
+          [m, L(t)],
           function (n, r) {
-            return ee(n, [t], [r]);
+            return te(n, [t], [r]);
           },
           { name: i.id },
         );
       },
-      G = function (t) {
+      z = function (t) {
         return r("adsCreateSelector")(
-          [H(t)],
+          [G(t)],
           function (t) {
             return t.hasValue() ? t.getValueEnforcing() : [];
           },
           { name: i.id },
         );
       },
-      z = e(
-        [m, b, S],
+      j = r("adsCreateSelector")(
+        [m, b, R],
         function (t, n, r) {
-          return ee(t, n, r);
+          return te(t, n, r);
         },
         { name: i.id },
       ),
-      j = e(
-        [z],
+      K = r("adsCreateSelector")(
+        [j],
         function (t) {
           return t.hasValue() ? t.getValueEnforcing() : [];
         },
         { name: i.id },
       ),
-      K = (c = r("adsCreateBranchSelector"))(
-        V,
-        j,
-        O,
+      Q = r("adsCreateBranchSelector")(
+        H,
+        K,
+        B,
         !0,
         i.id + ".getFlatTreeItemsSelector",
       ),
-      Q = e(
-        [K, r("AdsCampaignStructureCollapseNodeProvider").toFluxSelector()],
+      X = r("adsCreateSelector")(
+        [Q, r("AdsCampaignStructureCollapseNodeProvider").toFluxSelector()],
         function (t, n) {
           return o("AdsCampaignStructureUtils").flattenNodeTreeMutable(
             t,
             n,
             !1,
+            o(
+              "AdsCampaignStructureTreeExperiments",
+            ).shouldUseEfficientCSTRendering(),
           );
         },
         { name: i.id + ".getFlatTreeItemsRawSelector" },
       ),
-      X = function (t, n) {
-        return o("AdsCampaignStructureUtils").flattenNodeTreeMutable(t, n, !0);
+      Y = function (t, n) {
+        return o("AdsCampaignStructureUtils").flattenNodeTreeMutable(
+          t,
+          n,
+          !0,
+          o(
+            "AdsCampaignStructureTreeExperiments",
+          ).shouldUseEfficientCSTRendering(),
+        );
       },
-      Y = e(
-        [K, r("AdsCampaignStructureCollapseNodeProvider").toFluxSelector()],
+      J = r("adsCreateSelector")(
+        [Q, r("AdsCampaignStructureCollapseNodeProvider").toFluxSelector()],
         function (t, n) {
-          return X(t, n);
+          return Y(t, n);
         },
         { name: i.id },
       ),
-      J = e(
-        [K],
+      Z = r("adsCreateSelector")(
+        [Q],
         function (t) {
           var e = t.length,
             n = 0,
@@ -589,74 +643,80 @@ __d(
         },
         { name: i.id },
       ),
-      Z = c(V, J, F, !0, i.id + ".getTreeItemsV3CountSelector"),
-      ee = function (t, n, a) {
+      ee = r("adsCreateBranchSelector")(
+        H,
+        Z,
+        O,
+        !0,
+        i.id + ".getTreeItemsV3CountSelector",
+      ),
+      te = function (t, n, a) {
         var e,
-          l,
-          s = o("AdsLoadObjectUtils").allForceWithValues(a),
-          u = new Map(),
-          c = [];
-        for (var d of t) {
-          var m = d.fragments,
-            p = d.objectType;
-          for (var _ of m.entries()) {
-            var f = _[0],
-              g = _[1];
-            if (g.hasValueWithoutError()) {
-              var h,
-                y = g.getValueEnforcing(),
-                C = (h = y.values.get("name")) == null ? void 0 : h.newValue,
-                b = y.fragmentID;
-              p === "CAMPAIGN_GROUP" && c.push(y);
-              var v = y.parentAdObjectID;
-              if (v == null && p === "CAMPAIGN_GROUP")
-                v = r("AdsAccountStore").getSelectedAccountIDX();
-              else if (v == null && p === "CAMPAIGN") {
-                var S,
-                  R =
-                    (S = y.values.get("campaign_id")) == null
+          l = o("AdsLoadObjectUtils").allForceWithValues(a),
+          s = new Map(),
+          u = [];
+        for (var c of t) {
+          var d = c.fragments,
+            m = c.objectType;
+          for (var p of d.entries()) {
+            var _ = p[0],
+              f = p[1];
+            if (f.hasValueWithoutError()) {
+              var g,
+                h = f.getValueEnforcing(),
+                y = (g = h.values.get("name")) == null ? void 0 : g.newValue,
+                C = h.fragmentID;
+              m === "CAMPAIGN_GROUP" && u.push(h);
+              var b = h.parentAdObjectID;
+              if (b == null && m === "CAMPAIGN_GROUP")
+                b = r("AdsAccountStore").getSelectedAccountIDX();
+              else if (b == null && m === "CAMPAIGN") {
+                var v,
+                  S =
+                    (v = h.values.get("campaign_id")) == null
                       ? void 0
-                      : S.newValue;
-                R != null && (v = R);
+                      : v.newValue;
+                S != null && (b = S);
               }
-              if (o("AdsCampaignStructureUtils").isFBID(b)) {
-                var L,
+              if (o("AdsCampaignStructureUtils").isFBID(C)) {
+                var R,
+                  L,
                   E,
-                  k,
-                  I = (L = u.get(v)) != null ? L : [],
-                  T = (E = u.get(f)) != null ? E : [];
-                (I.push({
-                  children: T,
-                  hasChildren: T.length > 0,
-                  hasFragmentName: C != null,
-                  fragmentID: b,
-                  id: f,
+                  k = (R = s.get(b)) != null ? R : [],
+                  I = (L = s.get(_)) != null ? L : [];
+                (k.push({
+                  children: I,
+                  hasChildren: I.length > 0,
+                  hasFragmentName: y != null,
+                  fragmentID: C,
+                  id: _,
                   isCollapsed: !1,
                   isDraft: !0,
-                  name: C != null ? C : "",
-                  objectType: p,
-                  parentID: v,
+                  isNew: h.action === "add",
+                  name: y != null ? y : "",
+                  objectType: m,
+                  parentID: b,
                   status:
-                    (k = y.values.get("status")) == null ? void 0 : k.newValue,
+                    (E = h.values.get("status")) == null ? void 0 : E.newValue,
                 }),
-                  u.set(v, I));
+                  s.set(b, k));
               }
             }
           }
         }
-        if (s.hasError())
-          return r("LoadObject").withError(s.getErrorEnforcing(), {
+        if (l.hasError())
+          return r("LoadObject").withError(l.getErrorEnforcing(), {
             creatorModuleID: i.id,
           });
-        if (s.hasValue() && s.getValueEnforcing() == null) {
-          var D,
-            x =
-              (D = u.get(r("AdsAccountStore").getSelectedAccountIDX())) == null
+        if (l.hasValue() && l.getValueEnforcing() == null) {
+          var T,
+            D =
+              (T = s.get(r("AdsAccountStore").getSelectedAccountIDX())) == null
                 ? void 0
-                : D.find(function (e) {
+                : T.find(function (e) {
                     return e.id === n[0];
                   });
-          if (x == null)
+          if (D == null)
             return r("LoadObject").withError(
               r("err")(
                 "Campaign structure tree missing draft, non-draft top-level campaign group",
@@ -664,123 +724,157 @@ __d(
               { creatorModuleID: i.id },
             );
         }
-        var $ = c.find(function (e) {
-          return e.objectID === n[0];
-        });
         return r("LoadObject").withValue(
-          (e =
-            (l = s.getValue()) == null
-              ? void 0
-              : l.map(function (e, t) {
-                  var o, a;
-                  return q(
+          r("filterNulls")(
+            ((e = l.getValue()) != null ? e : []).map(function (e, t) {
+              var o,
+                a,
+                i = u.find(function (e) {
+                  return e.objectID === n[t];
+                });
+              return e == null && i == null
+                ? null
+                : U(
                     e != null
                       ? e
                       : {
                           id: n[t],
-                          fragmentID: $ == null ? void 0 : $.fragmentID,
+                          fragmentID: i == null ? void 0 : i.fragmentID,
                           packageConfigID:
-                            $ == null || (o = $.adCreationPackageConfig) == null
+                            i == null || (o = i.adCreationPackageConfig) == null
                               ? void 0
                               : o.id,
                           children: [],
                           name: "",
                           status:
-                            $ == null || (a = $.values.get("status")) == null
+                            i == null || (a = i.values.get("status")) == null
                               ? void 0
                               : a.newValue,
                         },
                     r("AdsObjectTypes").CAMPAIGN_GROUP,
-                    u,
+                    s,
                     null,
                   );
-                })) != null
-            ? e
-            : [],
+            }),
+          ),
           { creatorModuleID: i.id },
         );
       };
-    function te() {
-      var e = o("react-compiler-runtime").c(3),
-        t = o("AdsFluxHooks").useAdsSelector(K),
-        n = o("Laminar").useProvider(
+    function ne() {
+      var e = o("AdsFluxHooks").useAdsSelector(Q),
+        t = o("Laminar").useProvider(
           r("AdsCampaignStructureCollapseNodeProvider"),
         ),
-        a;
-      return (
-        e[0] !== n || e[1] !== t
-          ? ((a = X(t, n)), (e[0] = n), (e[1] = t), (e[2] = a))
-          : (a = e[2]),
-        a
+        n = o("AdsFluxHooks").useAdsSelector(b),
+        a = r("useIsCreativeTestingCampaignGroupSelection")(n),
+        i = u(
+          function () {
+            var n = Y(e, t);
+            return a
+              ? n.filter(function (e) {
+                  return e.objectType !== r("AdsObjectTypes").CAMPAIGN;
+                })
+              : n;
+          },
+          [e, t, a],
+        );
+      return r("useAdsGatedMemo")(
+        o(
+          "AdsCampaignStructureTreeExperiments",
+        ).shouldUseEfficientCSTRendering(),
+        i,
       );
     }
-    var ne = e(
-        [Q, r("adsCampaignStructureSelectedIDsSelector")],
+    function re(e, t) {
+      var n = new Map();
+      return (
+        e.forEach(function (e, t) {
+          n.has(e.id) || n.set(e.id, t);
+        }),
+        r("filterNulls")(
+          t.map(function (e) {
+            return n.get(e);
+          }),
+        )
+          .sort(function (e, t) {
+            return e - t;
+          })
+          .map(function (t) {
+            return e[t];
+          })
+      );
+    }
+    var oe = r("adsCreateSelector")(
+        [X, r("adsCampaignStructureSelectedIDsSelector")],
         function (t, n) {
-          return n
-            .map(function (e) {
-              return t.find(function (t) {
-                return t.id === e;
-              });
-            })
-            .filter(Boolean)
-            .sort(function (e, n) {
-              return t.indexOf(e) - t.indexOf(n);
-            });
+          return o(
+            "AdsCampaignStructureTreeExperiments",
+          ).shouldUseEfficientCSTRendering()
+            ? re(t, n)
+            : n
+                .map(function (e) {
+                  return t.find(function (t) {
+                    return t.id === e;
+                  });
+                })
+                .filter(Boolean)
+                .sort(function (e, n) {
+                  return t.indexOf(e) - t.indexOf(n);
+                });
         },
         { name: i.id },
       ),
-      re = function (t, n) {
+      ae = function (t, n) {
         return t.filter(function (e) {
           return o("AdsObjectTypeUtils").toObjectLevel(e.objectType) === n;
         });
       },
-      oe = e(
-        [Q, r("adsCampaignStructureCurrentLevelSelector")],
+      ie = r("adsCreateSelector")(
+        [X, r("adsCampaignStructureCurrentLevelSelector")],
         function (t, n) {
-          return re(t, n);
+          return ae(t, n);
         },
         { name: i.id + ".getFlattenedCurrentLevel" },
       ),
-      ae = e(
-        [K],
+      le = r("adsCreateSelector")(
+        [Q],
         function (t) {
-          return re(t, "campaign");
+          return ae(t, "campaign");
         },
         { name: i.id + ".getFlattenedCampaignGroups" },
       ),
-      ie = e(
-        [K],
-        function (t) {
-          return re(t, "campaign").map(function (e) {
-            var t = e.id;
-            return t;
-          });
-        },
-        { name: i.id },
-      ),
-      le = e(
+      se = r("adsCreateSelector")(
         [Q],
         function (t) {
-          return re(t, "ad_set").map(function (e) {
+          return ae(t, "campaign").map(function (e) {
             var t = e.id;
             return t;
           });
         },
         { name: i.id },
       ),
-      se = e(
-        [Q],
+      ue = r("adsCreateSelector")(
+        [X],
         function (t) {
-          return re(t, "ad").map(function (e) {
+          return ae(t, "ad_set").map(function (e) {
             var t = e.id;
             return t;
           });
         },
         { name: i.id },
       ),
-      ue = e(
-        [oe],
+      ce = r("adsCreateSelector")(
+        [X],
+        function (t) {
+          return ae(t, "ad").map(function (e) {
+            var t = e.id;
+            return t;
+          });
+        },
+        { name: i.id },
+      ),
+      de = r("adsCreateSelector")(
+        [ie],
         function (t) {
           return t.map(function (e) {
             var t = e.id;
@@ -789,8 +883,8 @@ __d(
         },
         { name: i.id },
       ),
-      ce = e(
-        [P, k, $],
+      me = r("adsCreateSelector")(
+        [N, I, P],
         function (t, n, r) {
           var e = o("AdsLoadObjectUtils").anyLoadingOrEmpty(t.values()),
             a = n.toArray().some(function (e) {
@@ -801,17 +895,23 @@ __d(
             });
           return t.length === 0 || e || a || i;
         },
-        { name: i.id },
+        { name: i.id + ".getTreeItemsIsLoadingSelector_SLOW" },
       ),
-      de = e(
-        [S],
+      pe = r("adsCreateSelector")(
+        [R],
         function (t) {
           return o("AdsLoadObjectUtils").anyLoadingOrEmpty(t);
         },
         { name: i.id },
       ),
-      me = c(V, de, ce, !0, i.id + ".getTreeItemsIsLoadingSelector"),
-      pe = u(
+      _e = r("adsCreateBranchSelector")(
+        H,
+        pe,
+        me,
+        !0,
+        i.id + ".getTreeItemsIsLoadingSelector",
+      ),
+      fe = r("adsCreateStoreSelector")(
         [r("AdsCampaignStructureSearchAndFilterDataProvider").toFluxStore()],
         function () {
           return r("AdsCampaignStructureSearchAndFilterDataProvider")
@@ -820,8 +920,8 @@ __d(
         },
         { name: i.id + ".queryStringStoreSelector" },
       ),
-      _e = e(
-        [pe, N, w, A],
+      ge = r("adsCreateSelector")(
+        [fe, M, A, F],
         function (t, n, r, a) {
           return o(
             "AdsCampaignStructureUtils",
@@ -829,27 +929,33 @@ __d(
         },
         { name: i.id },
       );
-    function fe(e) {
+    function he(e) {
       return e.map(function (e) {
         return { id: e.id, name: e.name };
       });
     }
-    var ge = e(
-        [pe, Y],
+    var ye = r("adsCreateSelector")(
+        [fe, J],
         function (t, n) {
           return o(
             "AdsCampaignStructureUtils",
           ).formatAdObjectsForDisplayInSearchAndFilterMutableResult(
             t,
-            fe(re(n, "campaign")),
-            fe(re(n, "ad_set")),
-            fe(re(n, "ad")),
+            he(ae(n, "campaign")),
+            he(ae(n, "ad_set")),
+            he(ae(n, "ad")),
           );
         },
         { name: i.id },
       ),
-      he = c(V, ge, _e, !0, i.id + ".getSearchAndFilterResultSelector"),
-      ye = e(
+      Ce = r("adsCreateBranchSelector")(
+        H,
+        ye,
+        ge,
+        !0,
+        i.id + ".getSearchAndFilterResultSelector",
+      ),
+      be = r("adsCreateSelector")(
         [r("adsPEManageAdsSectionSelector")],
         function (t) {
           return t ? r("AdsObjectUtils").getObjectTypeFromNavSection(t) : null;
@@ -861,23 +967,25 @@ __d(
       (l.parentCampaignGroupIDsSelector = _),
       (l.parentCampaignGroupIDsSelectorNew = f),
       (l.getCampaignGroupsIDsSelector = b),
-      (l.getDynamicCampaignStructureTreeSelector = v),
-      (l.campaignIDNameListStoreSelector = E),
-      (l.getFlatTreeItemsFastPreloadSelector = G),
-      (l.getFlatTreeItemsSelector = K),
-      (l.getFlatTreeItemsWithCollapsedSelector = Y),
-      (l.getTreeItemsV3CountSelector = Z),
-      (l.getFlatTreeItemsFastLoadSelectorLogic = ee),
-      (l.useGetFlatTreeItemsWithCollapsedSelector = te),
-      (l.getSelectedFlatTreeItemsSelector = ne),
-      (l.getFlattenedCampaignGroups = ae),
-      (l.getFlattenedCampaignGroupIDs = ie),
-      (l.getFlattenedCampaignIDs = le),
-      (l.getFlattenedAdgroupIDs = se),
-      (l.getFlattenedCurrentLevelIDs = ue),
-      (l.getTreeItemsIsLoadingSelector = me),
-      (l.getSearchAndFilterResultSelector = he),
-      (l.getSelectedObjectTypeSelector = ye));
+      (l.isPublishedCreativeTestingSelector = v),
+      (l.getDynamicCampaignStructureTreeSelector = S),
+      (l.campaignIDNameListStoreSelector = k),
+      (l.getFlatTreeItemsFastPreloadSelector = z),
+      (l.getFlatTreeItemsSelector = Q),
+      (l.getFlatTreeItemsWithCollapsedSelector = J),
+      (l.getTreeItemsV3CountSelector = ee),
+      (l.getFlatTreeItemsFastLoadSelectorLogic = te),
+      (l.useGetFlatTreeItemsWithCollapsedSelector = ne),
+      (l.getSelectedFlatTreeItemsSelectorLogic = re),
+      (l.getSelectedFlatTreeItemsSelector = oe),
+      (l.getFlattenedCampaignGroups = le),
+      (l.getFlattenedCampaignGroupIDs = se),
+      (l.getFlattenedCampaignIDs = ue),
+      (l.getFlattenedAdgroupIDs = ce),
+      (l.getFlattenedCurrentLevelIDs = de),
+      (l.getTreeItemsIsLoadingSelector = _e),
+      (l.getSearchAndFilterResultSelector = Ce),
+      (l.getSelectedObjectTypeSelector = be));
   },
   98,
 );

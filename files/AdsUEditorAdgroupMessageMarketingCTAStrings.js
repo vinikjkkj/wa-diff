@@ -3,14 +3,12 @@ __d(
   ["fbt", "gkx"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = s._(/*BTDS*/ "Edit marketing message"),
-      u = r("gkx")("362")
-        ? s._(/*BTDS*/ "Edit auto reply and suggested questions")
-        : s._(/*BTDS*/ "Edit auto reply and quick reply"),
-      c = s._(/*BTDS*/ "Unsubscribe people"),
-      d = s._(/*BTDS*/ "Go to Creative"),
-      m = s._(/*BTDS*/ "Request review"),
-      p = s._(/*BTDS*/ "See update");
+    var e = s._(/*BTDS*/ ""),
+      u = r("gkx")("362") ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ "");
     ((l.MARKETING_MESSAGE_SETUP_SECTION_EDIT_MARKETING_MESSAGE_BUTTON_LABEL =
       e),
       (l.MARKETING_MESSAGES_ONLY_SETUP_SECTION_EDIT_MARKETING_MESSAGE_BUTTON_LABEL =

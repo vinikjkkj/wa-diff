@@ -5,7 +5,7 @@ __d(
     "use strict";
     var e = (function () {
       function e(e) {
-        ((this.$1 = e || "AdsRealtime"),
+        ((this.$1 = e != null && e !== "" ? e : "AdsRealtime"),
           (this.$2 = window.location.search.indexOf("showpush") > -1));
       }
       var t = e.prototype;

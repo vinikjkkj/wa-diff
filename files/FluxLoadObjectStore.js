@@ -5,7 +5,6 @@ __d(
     "FluxLoadObjectStorePrefix",
     "FluxMapStore",
     "LoadObject",
-    "abstractMethod",
     "clearImmediate",
     "immutable",
     "setImmediate",
@@ -18,7 +17,10 @@ __d(
       for (var n = t; u.has(n); ) n = "" + t + e++;
       return (u.add(n), n);
     }
-    var d = (function (e) {
+    function d(e, t, n) {
+      return e != null && e !== "" ? e : t != null && t !== "" ? t : n;
+    }
+    var m = (function (e) {
       function t(t, n) {
         var o;
         ((o = e.call(this, t) || this),
@@ -31,7 +33,7 @@ __d(
               o.$FluxLoadObjectStore$p_9(e));
           }),
           (o.$FluxLoadObjectStore$p_6 = c(
-            n || o.__moduleID || o.getDispatchToken(),
+            d(n, o.__moduleID, o.getDispatchToken()),
           )),
           (o.$FluxLoadObjectStore$p_1 = o.getActionTypeStartLoad(n)),
           (o.$FluxLoadObjectStore$p_2 = r("immutable").OrderedSet()),
@@ -49,11 +51,12 @@ __d(
         var a = o.reduce.bind(o);
         return (
           (o.reduce = function (e, t) {
+            var n = e;
             return (
               t.action &&
                 t.action.type === o.$FluxLoadObjectStore$p_1 &&
-                (e = o.__setLoading(e, t.action.keys)),
-              a(e, t)
+                (n = o.__setLoading(n, t.action.keys)),
+              a(n, t)
             );
           }),
           (o.$FluxLoadObjectStore$p_4 = o.__getChunkSize()),
@@ -71,12 +74,17 @@ __d(
             this.$FluxLoadObjectStore$p_1 ||
               (this.$FluxLoadObjectStore$p_1 =
                 r("FluxLoadObjectStorePrefix") +
-                c(t || this.__moduleID || this.getDispatchToken())),
+                c(d(t, this.__moduleID, this.getDispatchToken()))),
             this.$FluxLoadObjectStore$p_1
           );
         }),
         (n.reduce = function (t, n) {
-          return r("abstractMethod")("FluxLoadObjectStore", "reduce");
+          return s(
+            !1,
+            "Subclasses of %s must override %s() with their own implementation.",
+            "FluxLoadObjectStore",
+            "reduce",
+          );
         }),
         (n.__handleMap = function (t, n) {
           var e = this;
@@ -205,7 +213,7 @@ __d(
           return (this.$FluxLoadObjectStore$p_5.set(a, l), l);
         }),
         (n.__queueLoadAll = function (t) {
-          (this.$FluxLoadObjectStore$p_3 ||
+          (this.$FluxLoadObjectStore$p_3 == null &&
             (this.$FluxLoadObjectStore$p_3 = r("setImmediate")(
               this.$FluxLoadObjectStore$p_8,
             )),
@@ -239,7 +247,7 @@ __d(
         t
       );
     })(r("FluxMapStore"));
-    ((d.__moduleID = i.id), (l.default = d));
+    ((m.__moduleID = i.id), (l.default = m));
   },
   98,
 );

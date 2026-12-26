@@ -3,16 +3,33 @@ __d(
   ["ProductLevelReportingEventsLoggerFalcoEvent", "hyperionUtil"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e;
-    function s(t) {
+    var e,
+      s = {};
+    function u(e) {
+      e == null ? delete s.ui_version : (s.ui_version = e);
+    }
+    function c(e) {
+      s.visible_tab = e;
+    }
+    function d() {
+      (delete s.ui_version, delete s.visible_tab);
+    }
+    function m(t) {
+      var n = babelHelpers.extends({}, s);
       r("ProductLevelReportingEventsLoggerFalcoEvent").log(function () {
-        return babelHelpers.extends({}, t(), {
-          browser_session_id: (e || (e = o("hyperionUtil"))).ClientSessionID,
-        });
+        var r = t(),
+          a = babelHelpers.extends({}, r, {
+            browser_session_id: (e || (e = o("hyperionUtil"))).ClientSessionID,
+          });
+        return Object.keys(n).length === 0
+          ? a
+          : babelHelpers.extends({}, a, {
+              action_data: babelHelpers.extends({}, n, r.action_data),
+            });
       });
     }
-    function u(e) {
-      s(function () {
+    function p(e) {
+      m(function () {
         var t;
         return {
           ad_account_id: e.adAccountID,
@@ -30,7 +47,11 @@ __d(
         };
       });
     }
-    ((l.logPLREvent = s), (l.logPLRTablePaginationError = u));
+    ((l.updatePLRPageLoggingUIVersion = u),
+      (l.updatePLRPageLoggingVisibleTab = c),
+      (l.clearPLRPageLoggingContext = d),
+      (l.logPLREvent = m),
+      (l.logPLRTablePaginationError = p));
   },
   98,
 );

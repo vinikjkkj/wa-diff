@@ -2,8 +2,6 @@ __d(
   "AdsInsightsBreakdownBaseConfig",
   [
     "fbt",
-    "AdsBreakdownPluginShadowValidator",
-    "AdsBreakdownPluginToBaseConfigAdapter",
     "AdsInsightsActionGroups",
     "AdsInsightsBreakdown",
     "AdsInsightsBreakdownContentUtils",
@@ -72,9 +70,7 @@ __d(
           "reels_trending_topic",
           "is_auto_advance",
         ],
-        tooltip: s._(
-          /*BTDS*/ "View your data by age range. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "gender",
@@ -107,9 +103,7 @@ __d(
           "reels_trending_topic",
           "is_auto_advance",
         ],
-        tooltip: s._(
-          /*BTDS*/ "View your data by gender. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "user_segment_key",
@@ -169,20 +163,16 @@ __d(
           "is_auto_advance",
         ],
         unsupportedWithComparison: !0,
-        tooltip: s._(
-          /*BTDS*/ "View your data by new audiences, engaged audiences and existing customers. You can manage audience segments in Advertising settings.",
-        ),
-        helpCenterLinkLabel: s._(/*BTDS*/ "About audience segments"),
+        tooltip: s._(/*BTDS*/ ""),
+        helpCenterLinkLabel: s._(/*BTDS*/ ""),
         helpCenterLink:
-          "https://www.intern.facebook.com/business/help/424052537147870",
+          "https://www.facebook.com/business/help/424052537147870",
       },
       {
         breakdown: "user_persona_id",
         fields: ["user_persona_id"],
         name: r("AdsInsightsMetricNames").user_persona_name,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on brands from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         unsupported: [
           "region",
           "region_id",
@@ -218,9 +208,7 @@ __d(
         breakdown: "user_persona_name",
         fields: ["user_persona_name"],
         name: r("AdsInsightsMetricNames").user_persona_name,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on categories from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         unsupported: [
           "region",
           "region_id",
@@ -305,12 +293,10 @@ __d(
             "is_auto_advance",
           ],
           unsupportedWithComparison: !0,
-          tooltip: s._(
-            /*BTDS*/ "View your data by new audiences, engaged audiences and existing customers. You can manage audience segments in Advertising settings.",
-          ),
-          helpCenterLinkLabel: s._(/*BTDS*/ "About audience segments"),
+          tooltip: s._(/*BTDS*/ ""),
+          helpCenterLinkLabel: s._(/*BTDS*/ ""),
           helpCenterLink:
-            "https://www.intern.facebook.com/business/help/424052537147870",
+            "https://www.facebook.com/business/help/424052537147870",
         },
         {
           breakdown: "place_page_id",
@@ -343,13 +329,9 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the impressions for each of your business locations. Business location breakdowns are only available for ads using dynamic Page location targeting. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
           maxEntries: 30,
-          maxEntriesWarning: s._(
-            /*BTDS*/ "We can only show location name for the top 30 locations.",
-          ),
+          maxEntriesWarning: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "country",
@@ -378,9 +360,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the country where people live or were located when they saw your ads, depending on how you set your location targeting. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "region_id",
@@ -410,9 +390,7 @@ __d(
             "reels_trending_topic",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the region (such as state or province) where people live or were located when they saw your ads, depending on how you set your location targeting. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "region",
@@ -442,9 +420,7 @@ __d(
             "reels_trending_topic",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the region (such as state or province) where people live or were located when they saw your ads, depending on how you set your location targeting. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]
         .concat(
@@ -479,9 +455,7 @@ __d(
                   "user_segment_key",
                   "is_auto_advance",
                 ].concat(d),
-                tooltip: s._(
-                  /*BTDS*/ "View your data by the designated marketing area (DMA) region where people live or were located when they saw your ads, depending on how you set your location targeting. The DMA region represents a U.S. media market, or an area reached by TV, radio, newspaper or other media. If ads were delivered outside the United States, data will appear in the Unknown category. These values are estimated.",
-                ),
+                tooltip: s._(/*BTDS*/ ""),
               },
         )
         .concat({
@@ -513,9 +487,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the Comscore Market region where people live or were located when they saw your ads, depending on how you set your location targeting. The Comscore Market represents a U.S. media market, or an area reached by TV, radio, newspaper or other media. If ads were delivered outside the United States, data will appear in the Unknown category. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         })),
       (c.impression = [
         {
@@ -546,9 +518,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by viewer's recent offsite activity. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "impression_device",
@@ -572,9 +542,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by the devices people were using when they saw your ads. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "creative_media_type",
@@ -593,9 +561,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ],
-          tooltip: s._(
-            /*BTDS*/ 'View your data by the type of media in your ad. Media can include image, video or both image and video. In some cases, such as when an asset type has changed during an ad\'s delivery or when an ad format uses a combination of image and video assets, impressions will be reported under the "Image and Video" grouping. These values are estimated.',
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "publisher_platform",
@@ -630,14 +596,12 @@ __d(
                 ]
               : [],
           ),
-          tooltip: s._(
-            /*BTDS*/ "View your data by platform where your ad was shown (ex: Facebook, Instagram). These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "ad_extension_domain",
           cutoffTime: r("PenguinConfig").CUTOFF_TIME_PLACEMENT,
-          gk_by_act: "ocmr",
+          gk_by_act: "ad_extension_breakdown_reporting",
           fields: [r("AdsInsightsField").AD_EXTENSION_DOMAIN],
           name: r("AdsInsightsMetricNames").ad_extension_domain,
           unsupported: [
@@ -657,9 +621,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View the performance of your different retailer links. Manage your retailer links in the Site Links extension under Ad creative settings.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "ad_extension_url",
@@ -684,9 +646,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View the performance of each product added to your retailer links. Edit or remove products in the Site Links extension under Ad creative settings.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "platform_position",
@@ -709,9 +669,7 @@ __d(
             "comscore_market",
             "user_segment_key",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by placement where your ad was shown (ex: Facebook desktop Feed, Instagram mobile feed). These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "device_platform",
@@ -735,9 +693,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by placement where your ad was shown and devices people were using when they saw your ads (ex: Facebook desktop Feed, Instagram mobile feed). These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "product_id",
@@ -765,13 +721,9 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your data by product ID. Product ID data is only available for ads connected to a catalog. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
           maxEntries: 1e3,
-          maxEntriesWarning: s._(
-            /*BTDS*/ "We can only show product ID for the top 1,000 products.",
-          ),
+          maxEntriesWarning: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "frequency_value",
@@ -800,9 +752,7 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ 'View your data by the average number of times people saw your ad. This breakdown is only available for ad sets created with the "reservation" buying option. These values are estimated.',
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "hourly_stats_aggregated_by_advertiser_time_zone",
@@ -838,9 +788,7 @@ __d(
             "is_auto_advance",
           ].concat(d),
           unsupportedWithComparison: !0,
-          tooltip: s._(
-            /*BTDS*/ "View your data based on time of day in the ad account's time zone. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "hourly_stats_aggregated_by_audience_time_zone",
@@ -874,9 +822,7 @@ __d(
             "is_auto_advance",
           ].concat(d),
           unsupportedWithComparison: !0,
-          tooltip: s._(
-            /*BTDS*/ "View your data based on time of day in the time zone where the ad was viewed. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "reels_trending_topic",
@@ -907,10 +853,8 @@ __d(
             "user_segment_key",
             "is_auto_advance",
           ].concat(d),
-          tooltip: s._(
-            /*BTDS*/ "View your Reels trending ads data by selected trending topic. These values are estimated.",
-          ),
-          helpCenterLinkLabel: s._(/*BTDS*/ "About Reels trending ads"),
+          tooltip: s._(/*BTDS*/ ""),
+          helpCenterLinkLabel: s._(/*BTDS*/ ""),
           helpCenterLink:
             "https://www.facebook.com/business/help/705518531802910",
         },
@@ -918,7 +862,6 @@ __d(
           breakdown: "pa_creator_ig_handle",
           cutoffTime: r("PenguinConfig").CUTOFF_TIME_HOURLY,
           fields: [r("AdsInsightsField").PA_CREATOR_IG_HANDLE],
-          gkResult: r("gkx")("17061"),
           name: r("AdsInsightsMetricNames")[
             r("AdsInsightsField").PA_CREATOR_IG_HANDLE
           ],
@@ -945,9 +888,7 @@ __d(
             "is_auto_advance",
           ].concat(d),
           unsupportedWithComparison: !0,
-          tooltip: s._(
-            /*BTDS*/ "View your data by the Instagram handle of your Creator partners. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "msa_seller_name",
@@ -970,9 +911,7 @@ __d(
               );
             }),
           unsupportedWithComparison: !0,
-          tooltip: s._(
-            /*BTDS*/ "View your data by the catalog attributes used for assigning budget splits in your campaigns.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]));
     var m = c.impression
@@ -1005,9 +944,7 @@ __d(
           "reels_trending_topic",
           "is_auto_advance",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by the devices people were using when they took any actions as a result of your ads. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_reaction",
@@ -1015,9 +952,7 @@ __d(
         fields: [r("AdsInsightsField").ACTION_REACTION],
         name: r("AdsInsightsMetricNames").action_reaction,
         unsupported: ["activity_recency", "is_auto_advance"].concat(m, d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by the reactions on your ads or boosted posts. The reactions button on an ad allows people to share different reactions on its content: Like, Love, Haha, Wow, Sad or Angry. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_destination",
@@ -1032,17 +967,13 @@ __d(
           "place_page_id",
           "is_auto_advance",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by the URL people went to after clicking on your ad. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_event_channel",
         fields: [r("AdsInsightsField").ACTION_EVENT_CHANNEL],
         name: r("AdsInsightsMetricNames").action_event_channel,
-        tooltip: s._(
-          /*BTDS*/ "View the channels where customers interacted with your business, either on or off Facebook.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         gk_by_act: "unified_standard_events_metrics_ui",
         unsupported: ["place_page_id", "product_id", "is_auto_advance"].concat(
           d,
@@ -1061,9 +992,7 @@ __d(
           "place_page_id",
           "is_auto_advance",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by whether a video view was auto-play or click-to-play. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "is_auto_advance",
@@ -1112,9 +1041,7 @@ __d(
           "is_business_ai_assisted",
           "signal_source_bucket",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View the video plays metric by whether it was manually advanced through a click, tap or swipe, or if it was automatically advanced and started to play without an interaction. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_video_sound",
@@ -1122,9 +1049,7 @@ __d(
         fields: [r("AdsInsightsField").VIDEO_SOUND],
         name: r("AdsInsightsMetricNames").action_video_sound,
         unsupported: ["activity_recency", "is_auto_advance"].concat(m, d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by whether sound was on or off for a video view. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_carousel_card_id",
@@ -1188,9 +1113,7 @@ __d(
         fields: [r("AdsInsightsField").ACTION_CANVAS_COMPONENT_ID],
         name: r("AdsInsightsMetricNames").action_canvas_component_id,
         unsupported: ["activity_recency"].concat(m, ["is_auto_advance"], d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by each component in a Canvas experience. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_canvas_component_name",
@@ -1200,17 +1123,13 @@ __d(
         fields: [r("AdsInsightsField").ACTION_CANVAS_COMPONENT_NAME],
         name: r("AdsInsightsMetricNames").action_canvas_component_name,
         unsupported: ["activity_recency"].concat(m, ["is_auto_advance"], d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by each component in an Instant Experience. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "action_category",
         fields: [r("AdsInsightsField").ACTION_CATEGORY],
         name: r("AdsInsightsMetricNames").action_category,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on categories from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         gk_by_act: "ads_insights_da_category_brand_reporting",
         unsupported: ["product_id", "is_auto_advance"].concat(d),
       },
@@ -1218,9 +1137,7 @@ __d(
         breakdown: "action_brand",
         fields: [r("AdsInsightsField").ACTION_BRAND],
         name: r("AdsInsightsMetricNames").action_brand,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on brands from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         gk_by_act: "ads_insights_da_category_brand_reporting",
         unsupported: ["product_id", "is_auto_advance"].concat(d),
       },
@@ -1228,18 +1145,14 @@ __d(
         breakdown: "action_brand_name",
         fields: [r("AdsInsightsField").ACTION_BRAND_NAME],
         name: r("AdsInsightsMetricNames").action_brand_name,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on brands from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         unsupported: ["product_id", "is_auto_advance"].concat(d),
       },
       {
         breakdown: "action_category_name",
         fields: [r("AdsInsightsField").ACTION_CATEGORY_NAME],
         name: r("AdsInsightsMetricNames").action_category_name,
-        tooltip: s._(
-          /*BTDS*/ "View your data by actions taken on categories from your catalog. These values are estimated.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
         unsupported: ["product_id", "is_auto_advance"].concat(d),
       },
       {
@@ -1300,9 +1213,7 @@ __d(
           "reels_trending_topic",
           "is_auto_advance",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by which messaging app the outcome (such as a purchase or lead) occurred on after people clicked on your messaging ad.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "is_business_ai_assisted",
@@ -1318,12 +1229,8 @@ __d(
           .filter(function (e) {
             return e !== "is_business_ai_assisted";
           }),
-        tooltip: s._(
-          /*BTDS*/ "View your data by whether or not your Business AI assisted with conversions in an ad. This breakdown applies to purchase, purchase value, checkouts initiated, checkouts initiated value, adds to cart and adds to cart value.",
-        ),
-        helpCenterLinkLabel: s._(
-          /*BTDS*/ "These values are estimated and in-development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
+        helpCenterLinkLabel: s._(/*BTDS*/ ""),
         helpCenterLink:
           "https://www.facebook.com/business/help/181058782494426",
       },
@@ -1385,9 +1292,7 @@ __d(
           "reels_trending_topic",
           "is_auto_advance",
         ].concat(d),
-        tooltip: s._(
-          /*BTDS*/ "View your data by the source of the purchase activity in messaging conversations (such as manually-created purchases on Meta or third-party apps, or auto-detected purchases).",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "promoted_product_set_result",
@@ -1405,9 +1310,7 @@ __d(
             return e !== "promoted_product_set_result";
           }),
         tooltip: h(),
-        helpCenterLinkLabel: s._(
-          /*BTDS*/ "These values are estimated and in-development.",
-        ),
+        helpCenterLinkLabel: s._(/*BTDS*/ ""),
         helpCenterLink:
           "https://www.facebook.com/business/help/metrics-labeling#estimated",
       },
@@ -1421,9 +1324,7 @@ __d(
           ],
           name: r("AdsInsightsMetricNames").days_1,
           unsupportedWithComparison: !1,
-          tooltip: s._(
-            /*BTDS*/ "View your data by each day that your ads were active. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "days_7",
@@ -1433,9 +1334,7 @@ __d(
           ],
           name: r("AdsInsightsMetricNames").days_7,
           unsupportedWithComparison: !1,
-          tooltip: s._(
-            /*BTDS*/ "View your data by each week that your ads were active. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "days_14",
@@ -1445,9 +1344,7 @@ __d(
           ],
           name: r("AdsInsightsMetricNames").days_14,
           unsupportedWithComparison: !1,
-          tooltip: s._(
-            /*BTDS*/ "View your data by each 2-week period that your ads were active. This breakdown is estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "monthly",
@@ -1457,9 +1354,7 @@ __d(
           ],
           name: r("AdsInsightsMetricNames").monthly,
           unsupportedWithComparison: !1,
-          tooltip: s._(
-            /*BTDS*/ "View your data by each month that your ads were active. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]),
       (c.object = [
@@ -1467,51 +1362,45 @@ __d(
           breakdown: o("AdsInsightsBreakdownsSpec").ObjectBreakdowns.AD,
           fields: [],
           disableSummaryBreakdown: !0,
-          name: s._(/*BTDS*/ "Ad"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").OBJECT],
           ),
-          tooltip: s._(/*BTDS*/ "This shows the breakdown of results by ad."),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: o("AdsInsightsBreakdownsSpec").ObjectBreakdowns.ADSET_ID,
           fields: [],
           disableSummaryBreakdown: !0,
-          name: s._(/*BTDS*/ "Ad Set"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").OBJECT],
           ),
-          tooltip: s._(
-            /*BTDS*/ "This shows the breakdown of results by ad set.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: o("AdsInsightsBreakdownsSpec").ObjectBreakdowns.AD_NAME,
           fields: [],
           disableSummaryBreakdown: !0,
-          name: s._(/*BTDS*/ "Ad Name"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").OBJECT],
           ),
-          tooltip: s._(
-            /*BTDS*/ "This shows the breakdown of results by ad name.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: o("AdsInsightsBreakdownsSpec").ObjectBreakdowns.ADSET_NAME,
           fields: [],
           disableSummaryBreakdown: !0,
-          name: s._(/*BTDS*/ "Ad Set Name"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").OBJECT],
           ),
-          tooltip: s._(
-            /*BTDS*/ "This shows the breakdown of results by ad set name.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]));
     var p = c.impression
@@ -1533,9 +1422,7 @@ __d(
         fields: [r("AdsInsightsField").IMAGE_ASSET],
         name: r("AdsInsightsMetricNames").image_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by image. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "video_asset",
@@ -1543,9 +1430,7 @@ __d(
         fields: [r("AdsInsightsField").VIDEO_ASSET],
         name: r("AdsInsightsMetricNames").video_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by video. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "media_asset",
@@ -1553,9 +1438,7 @@ __d(
         fields: [r("AdsInsightsField").MEDIA_ASSET],
         name: r("AdsInsightsMetricNames").media_asset,
         unsupported: ["age", "gender"].concat(p),
-        tooltip: s._(
-          /*BTDS*/ "View your data by image, media and slideshow. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "link_url_asset",
@@ -1563,9 +1446,7 @@ __d(
         fields: [r("AdsInsightsField").LINK_URL_ASSET],
         name: r("AdsInsightsMetricNames").link_url_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by website URL. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "body_asset",
@@ -1573,9 +1454,7 @@ __d(
         fields: [r("AdsInsightsField").BODY_ASSET],
         name: r("AdsInsightsMetricNames").body_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by text. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "title_asset",
@@ -1583,9 +1462,7 @@ __d(
         fields: [r("AdsInsightsField").TITLE_ASSET],
         name: r("AdsInsightsMetricNames").title_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by headline. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "description_asset",
@@ -1593,9 +1470,7 @@ __d(
         fields: [r("AdsInsightsField").DESCRIPTION_ASSET],
         name: r("AdsInsightsMetricNames").description_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by link description. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
       {
         breakdown: "call_to_action_asset",
@@ -1603,9 +1478,7 @@ __d(
         fields: [r("AdsInsightsField").CALL_TO_ACTION_ASSET],
         name: r("AdsInsightsMetricNames").call_to_action_asset,
         unsupported: p,
-        tooltip: s._(
-          /*BTDS*/ "View your data by call to action. These values are estimated. For offsite conversion metrics, this breakdown is in development.",
-        ),
+        tooltip: s._(/*BTDS*/ ""),
       },
     ]),
       (c.settings = [
@@ -1614,9 +1487,7 @@ __d(
           fields: [r("AdsInsightsField").OBJECTIVE],
           name: r("AdsInsightsMetricNames").objective,
           unsupported: [],
-          tooltip: s._(
-            /*BTDS*/ "The objective you selected for your campaign. Your objective reflects the goal you want to achieve with your advertising.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]),
       (c.attribution_setting_breakdowns = [
@@ -1624,7 +1495,7 @@ __d(
           breakdown: o("AdsInsightsBreakdownsSpec").AttributionSettingBreakdowns
             .ATTRIBUTION_SETTING,
           fields: [r("AdsInsightsField").ATTRIBUTION_SETTING],
-          name: s._(/*BTDS*/ "Attribution settings"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [
@@ -1638,7 +1509,7 @@ __d(
           breakdown: o("AdsInsightsBreakdownsSpec").AttributionSettingBreakdowns
             .CONVERSION_COUNT,
           fields: [r("AdsInsightsField").ATTRIBUTION_SETTING],
-          name: s._(/*BTDS*/ "Conversion count"),
+          name: s._(/*BTDS*/ ""),
           unsupportedTypes: r("filterValues")(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [
@@ -1646,7 +1517,7 @@ __d(
                 .ATTRIBUTION_SETTING_BREAKDOWNS,
             ],
           ),
-          label: s._(/*BTDS*/ "Conversion count"),
+          label: s._(/*BTDS*/ ""),
           tooltip: C(),
         },
       ]),
@@ -1659,9 +1530,7 @@ __d(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").CREATIVE],
           ),
-          tooltip: s._(
-            /*BTDS*/ "View your data by flexible format. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "gen_ai_asset_type",
@@ -1671,9 +1540,7 @@ __d(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").CREATIVE],
           ),
-          tooltip: s._(
-            /*BTDS*/ "View your data by generated images. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "creative_relaxation_asset_type",
@@ -1683,9 +1550,7 @@ __d(
             r("objectValues")(r("AdsInsightsBreakdownEntryGroups")),
             [r("AdsInsightsBreakdownEntryGroups").CREATIVE],
           ),
-          tooltip: s._(
-            /*BTDS*/ "View reporting for related media added to your ad. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
         {
           breakdown: "creative_automation_asset_id",
@@ -1704,9 +1569,7 @@ __d(
                 : [],
             ),
           ),
-          tooltip: s._(
-            /*BTDS*/ "View your data by media used in the ad. These values are estimated.",
-          ),
+          tooltip: s._(/*BTDS*/ ""),
         },
       ]));
     var _ = r("memoize")(function () {
@@ -1715,17 +1578,8 @@ __d(
       return (
         Object.keys(c).forEach(function (n) {
           (c[n].forEach(function (t) {
-            t.fields.length === 1 &&
-              (t.label = o("AdsInsightsFields").getConfig(t.fields[0]).label);
-            var n = o("AdsBreakdownPluginToBaseConfigAdapter").getBaseConfig(
-                t.breakdown,
-              ),
-              r = o("AdsBreakdownPluginShadowValidator").validateBaseConfig(
-                t.breakdown,
-                t,
-                n,
-              );
-            (o("AdsBreakdownPluginShadowValidator").logMismatches(r),
+            (t.fields.length === 1 &&
+              (t.label = o("AdsInsightsFields").getConfig(t.fields[0]).label),
               (e[t.breakdown] = t));
           }),
             (t[n] = c[n].map(function (e) {
@@ -1742,47 +1596,38 @@ __d(
       return _().idsByType;
     }
     function h() {
-      return s._(
-        /*BTDS*/ "The number of purchase events (also known as orders) that were driven by your ads that included at least one product that prioritized conversions within a product set. {newline}{newline2} This metric counts the number of purchases that occurred after someone clicked or viewed a product in your ad that is set to prioritize conversions within its promoted product set. It only includes purchase events from eligible campaigns depending on your ads attribution settings.",
-        [
-          s._param("newline", u.jsx("br", {})),
-          s._param("newline2", u.jsx("br", {})),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("newline", u.jsx("br", {})),
+        s._param("newline2", u.jsx("br", {})),
+      ]);
     }
     h.displayName = h.name + " [from " + i.id + "]";
     function y() {
-      return s._(
-        /*BTDS*/ "View your data by attribution setting to see your conversions for various time windows and engagement types. {newline}{newline2}{learn more}",
-        [
-          s._param("newline", u.jsx("br", {})),
-          s._param("newline2", u.jsx("br", {})),
-          s._param(
-            "learn more",
-            u.jsx(r("AdsLearnMore.react"), {
-              cmsID: "460276478298895",
-              label: s._(/*BTDS*/ "About attribution settings"),
-            }),
-          ),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("newline", u.jsx("br", {})),
+        s._param("newline2", u.jsx("br", {})),
+        s._param(
+          "learn more",
+          u.jsx(r("AdsLearnMore.react"), {
+            cmsID: "460276478298895",
+            label: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     y.displayName = y.name + " [from " + i.id + "]";
     function C() {
-      return s._(
-        /*BTDS*/ "View your data by conversion count to see the first conversion or all other conversions that happened after someone clicked or viewed your ad. {newline}{newline2}{learn more}",
-        [
-          s._param("newline", u.jsx("br", {})),
-          s._param("newline2", u.jsx("br", {})),
-          s._param(
-            "learn more",
-            u.jsx(r("AdsLearnMore.react"), {
-              cmsID: "1237668294871467",
-              label: s._(/*BTDS*/ "About conversion count"),
-            }),
-          ),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("newline", u.jsx("br", {})),
+        s._param("newline2", u.jsx("br", {})),
+        s._param(
+          "learn more",
+          u.jsx(r("AdsLearnMore.react"), {
+            cmsID: "1237668294871467",
+            label: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     ((C.displayName = C.name + " [from " + i.id + "]"),
       (l.getConfigsByID = f),

@@ -1,12 +1,16 @@
 __d(
   "AdsDraftGroupByUtils",
-  ["mapObject"],
+  ["mapObject", "observeRuntimeType"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s = ["campaign", "ad_set", "ad"];
     function u(t) {
-      Array.isArray(t) || (t = Array.from(t.values()));
+      (r("observeRuntimeType")(
+        t,
+        "AdsDraftGroupByUtils.groupAdObjectIDsByLevel.fragments",
+      ),
+        Array.isArray(t) || (t = Array.from(t.values())));
       var n = c(t);
       return (e || (e = r("mapObject")))(n, function (e) {
         return e.map(function (e) {
@@ -15,7 +19,11 @@ __d(
       });
     }
     function c(e) {
-      Array.isArray(e) || (e = Array.from(e.values()));
+      (r("observeRuntimeType")(
+        e,
+        "AdsDraftGroupByUtils.groupFragmentsByLevel.fragments",
+      ),
+        Array.isArray(e) || (e = Array.from(e.values())));
       var t = {};
       return (
         s.forEach(function (e) {

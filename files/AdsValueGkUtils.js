@@ -21,43 +21,34 @@ __d(
     function s() {
       return r("gkx")("7824");
     }
-    function u() {
-      return r("gkx")("29248");
-    }
-    function c() {
-      return r("gkx")("1457");
-    }
-    function d(e) {
+    function u(e) {
       return (
         e === void 0 && (e = !1),
-        e || c()
+        e || r("gkx")("1457")
           ? r("AdsValueAdjustmentRulePersonaAPIConstants")
               .MAX_VAR_COLLECTION_PER_ACCOUNT_FOR_API
           : r("AdsValueAdjustmentRulePersonaAPIConstants")
               .MAX_VAR_COLLECTION_PER_ACCOUNT
       );
     }
-    function m() {
-      return r("gkx")("14761");
-    }
-    function p(e) {
+    function c(e) {
       return (
         e === void 0 && (e = !0),
         e ? r("gkx")("16289") : r("gkx")("8908")
       );
     }
-    function _() {
+    function d() {
       try {
         return r("justknobx")._("6803");
       } catch (e) {
         return !1;
       }
     }
-    function f(e) {
+    function m(e) {
       e === void 0 && (e = !0);
       var t = e ? r("gkx")("28387") : r("gkx")("2299");
       if (t) return !0;
-      if (_()) return !1;
+      if (d()) return !1;
       var n = e ? r("gkx")("28388") : r("gkx")("2484");
       if (!n) return !1;
       try {
@@ -67,27 +58,27 @@ __d(
         return !1;
       }
     }
-    function g() {
+    function p() {
       try {
         return r("justknobx")._("6077");
       } catch (e) {
         return !1;
       }
     }
-    function h() {
+    function _() {
       return r("gkx")("19004");
     }
-    function y() {
+    function f() {
       return r("gkx")("26266");
     }
-    var C = !1;
-    function b() {
+    var g = !1;
+    function h() {
       try {
         return r("justknobx")._("8960");
       } catch (e) {
         return (
-          C ||
-            ((C = !0),
+          g ||
+            ((g = !0),
             r("FBLogger")("ads_value_adjustment_rules")
               .catching(r("getErrorSafe")(e))
               .warn("VAR audience label picker kill switch read failed")),
@@ -95,25 +86,19 @@ __d(
         );
       }
     }
-    function v() {
-      return r("gkx")("23756");
-    }
-    function S() {
-      return r("gkx")("8381");
-    }
-    function R() {
+    function y() {
       return r("gkx")("13551");
     }
-    function L() {
+    function C() {
       return r("gkx")("23126");
     }
-    function E(e, t) {
+    function b(e, t) {
       return (e ===
         o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint.L2_NCA_GOAL ||
         e ===
           o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint
             .L2_BROAD_GOAL) &&
-        (L() ||
+        (C() ||
           (t != null
             ? t
             : o(
@@ -130,42 +115,38 @@ __d(
               o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint
                 .L2_AUDIENCE;
     }
-    function k() {
+    function v() {
       return r("gkx")("3250");
     }
-    function I() {
+    function S() {
       return r("gkx")("4804");
     }
-    function T() {
+    function R() {
       return r("gkx")("22029");
     }
-    function D() {
+    function L() {
       return r("gkx")("10808");
     }
-    function x() {
-      return T() || D();
+    function E() {
+      return R() || L();
     }
     ((l.isAdsValueRulesUsabilityH2Enabled = e),
       (l.isOmniVAREligible = s),
-      (l.isOmniCLVREditAfterPublishEnabled = u),
-      (l.getMaxNumRuleSets = d),
-      (l.isHeuristicDefaultWeightsEnabled = m),
-      (l.isPVARPersonalizedWeightsEnabled = p),
-      (l.isPVARFloorTestKillswitchEnabled = _),
-      (l.isPVARBidAdjustmentRangeRolloutEnabled = f),
-      (l.isPVARAutofilledTemplateButtonEnabled = g),
-      (l.isAudienceLabelEnabledForBeta = h),
-      (l.isAudienceLabelEnabledForGA = y),
-      (l.isAudienceLabelTieredSelectorEnabled = b),
-      (l.isVAREligibleForVOAutobid = v),
-      (l.isBidMultipliersGuidedMigrationToolEnabled = S),
-      (l.isAdsValueRulesWithMinRoasEnabled = R),
-      (l.isFederatedVAREntryPoint = E),
-      (l.isAdsValueRulesBidPresetTiersEnabled = k),
-      (l.isAdsValueRulesAudienceModalEnabled = I),
-      (l.isPVARExpansionFlatListEnabled = T),
-      (l.isPVARExpansionAccordionEnabled = D),
-      (l.isPVARExpansionEnabled = x));
+      (l.getMaxNumRuleSets = u),
+      (l.isPVARPersonalizedWeightsEnabled = c),
+      (l.isPVARFloorTestKillswitchEnabled = d),
+      (l.isPVARBidAdjustmentRangeRolloutEnabled = m),
+      (l.isPVARAutofilledTemplateButtonEnabled = p),
+      (l.isAudienceLabelEnabledForBeta = _),
+      (l.isAudienceLabelEnabledForGA = f),
+      (l.isAudienceLabelTieredSelectorEnabled = h),
+      (l.isAdsValueRulesWithMinRoasEnabled = y),
+      (l.isFederatedVAREntryPoint = b),
+      (l.isAdsValueRulesBidPresetTiersEnabled = v),
+      (l.isAdsValueRulesAudienceModalEnabled = S),
+      (l.isPVARExpansionFlatListEnabled = R),
+      (l.isPVARExpansionAccordionEnabled = L),
+      (l.isPVARExpansionEnabled = E));
   },
   98,
 );

@@ -1,25 +1,25 @@
 __d(
   "getUnboundedScrollPosition",
   ["Scroll"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
       if (e === window) {
-        var t, r;
+        var t, n;
         return {
           x:
             (t = window.pageXOffset) != null
               ? t
-              : n("Scroll").getLeft(document.documentElement),
+              : o("Scroll").getLeft(document.documentElement),
           y:
-            (r = window.pageYOffset) != null
-              ? r
-              : n("Scroll").getTop(document.documentElement),
+            (n = window.pageYOffset) != null
+              ? n
+              : o("Scroll").getTop(document.documentElement),
         };
       }
-      return { x: n("Scroll").getLeft(e), y: n("Scroll").getTop(e) };
+      return { x: o("Scroll").getLeft(e), y: o("Scroll").getTop(e) };
     }
-    a.exports = e;
+    l.default = e;
   },
-  null,
+  98,
 );

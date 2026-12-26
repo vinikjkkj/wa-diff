@@ -1,6 +1,10 @@
 __d(
   "WAWebOrgAdminPeople",
-  ["WAWebOrgAdminManagedRosterUtils", "WAWebOrgAdminPersonName"],
+  [
+    "WAWebOrgAdminManagedRosterUtils",
+    "WAWebOrgAdminPersonName",
+    "WAWebUserPrefsMeUser",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = 5e3,
       s = "member:",
@@ -12,53 +16,61 @@ __d(
       return "" + u + e;
     }
     function m(e, t, n) {
-      if (e.startsWith(s)) {
-        var r = e.slice(s.length),
-          a = t.find(function (e) {
-            return e.lid === r;
+      if (e.startsWith(s)) return p(e.slice(s.length), t, n);
+      if (e.startsWith(u)) {
+        var r,
+          o = e.slice(u.length),
+          a = n.find(function (e) {
+            return e.id === o;
           });
         return a == null
           ? null
-          : g(
-              a,
-              o("WAWebOrgAdminManagedRosterUtils")
-                .getWAWebOrgAdminRosterDetailsByMemberLID(
-                  n.filter(function (e) {
-                    return e.memberLID === a.lid;
-                  }),
-                )
-                .get(a.lid),
-            );
-      }
-      if (e.startsWith(u)) {
-        var i = e.slice(u.length),
-          l = n.find(function (e) {
-            return e.id === i;
-          });
-        return l == null ? null : h(l);
+          : (r = p(a.memberLID, t, [a])) != null
+            ? r
+            : y(a);
       }
       return null;
     }
-    function p(e, t) {
-      var n = _(e, t);
+    function p(e, t, n) {
+      var r =
+        e == null
+          ? null
+          : t.find(function (t) {
+              return t.lid === e;
+            });
+      return r == null
+        ? null
+        : h(
+            r,
+            o("WAWebOrgAdminManagedRosterUtils")
+              .getWAWebOrgAdminRosterDetailsByMemberLID(
+                n.filter(function (e) {
+                  return e.memberLID === r.lid;
+                }),
+              )
+              .get(r.lid),
+          );
+    }
+    function _(e, t) {
+      var n = f(e, t);
       return {
         members: e.member == null ? [] : [e.member],
         rosterEntries: n == null ? [] : [n],
       };
     }
-    function _(e, t) {
+    function f(e, t) {
       return e.member == null
         ? t.find(function (t) {
             return d(t.id) === e.key;
           })
         : null;
     }
-    function f(e, t) {
+    function g(e, t) {
       return t.filter(function (t) {
         return e.lid == null ? d(t.id) === e.key : t.memberLID === e.lid;
       });
     }
-    function g(e, t) {
+    function h(e, t) {
       var n, r;
       return {
         emailAddress: t == null ? void 0 : t.emailAddress,
@@ -78,7 +90,7 @@ __d(
         username: e.username,
       };
     }
-    function h(e) {
+    function y(e) {
       var t;
       return {
         emailAddress: e.emailAddress,
@@ -99,59 +111,64 @@ __d(
         username: null,
       };
     }
-    function y(e, t) {
+    function C(e, t) {
       var n = e.member;
       if (n != null) return { member: n, type: "member" };
-      var r = _(e, t);
+      var r = f(e, t);
       return r == null ? null : { entry: r, type: "roster" };
     }
-    function C(e, t, n) {
-      var r = new Map();
-      for (var a of t) {
-        var i = a.memberLID;
-        if (i != null) {
-          var l;
-          r.set(i, [].concat((l = r.get(i)) != null ? l : [], [a.id]));
+    function b(e, t, n) {
+      var r,
+        a = new Map();
+      for (var i of t) {
+        var l = i.memberLID;
+        if (l != null) {
+          var s;
+          a.set(l, [].concat((s = a.get(l)) != null ? s : [], [i.id]));
         }
       }
-      var s = new Set();
+      var u =
+          (r = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
+            ? void 0
+            : r.user,
+        c = new Set();
       return e.flatMap(function (e) {
         var t,
-          a = k(e);
-        if (a != null) {
-          if (s.has(a)) return [];
-          s.add(a);
+          r = T(e);
+        if (r != null) {
+          if (c.has(r)) return [];
+          c.add(r);
         }
-        var i = a == null ? I(e) : (t = r.get(a)) != null ? t : [],
-          l =
-            (n && i.length > 0) ||
-            (e.type === "roster" &&
-              o("WAWebOrgAdminPersonName").isOrgAdminViewer(a));
-        return [{ memberLID: l ? null : a, rosterEntryIDs: i, row: e }];
+        var o = (t = r == null ? null : a.get(r)) != null ? t : D(e),
+          i = o.length > 0 && (n || r === u);
+        return [{ memberLID: i ? null : r, rosterEntryIDs: o, row: e }];
       });
     }
-    function b(e, t, n) {
-      var r = y(e, t);
-      return r == null ? [] : C([r], t, n);
+    function v(e, t, n) {
+      var r = C(e, t);
+      return r == null ? [] : b([r], t, n);
     }
-    function v(e) {
+    function S(e) {
       return (
-        e.some(S) &&
+        e.some(R) &&
         e.every(function (e) {
           var t = e.memberLID;
           return t == null;
         })
       );
     }
-    function S(e) {
-      return k(e.row) != null;
+    function R(e) {
+      return T(e.row) != null;
     }
-    function R(t) {
+    function L(e) {
+      return o("WAWebOrgAdminPersonName").isOrgAdminViewer(T(e.row));
+    }
+    function E(t) {
       return Array.from({ length: Math.ceil(t.length / e) }, function (n, r) {
         return t.slice(r * e, (r + 1) * e);
       });
     }
-    function L(t) {
+    function k(t) {
       var n = [],
         r = 0;
       for (var o of t) {
@@ -162,7 +179,7 @@ __d(
       }
       return n;
     }
-    function E(e, t) {
+    function I(e, t) {
       var n = e.member;
       return n == null
         ? e
@@ -171,28 +188,29 @@ __d(
             memberRole: t,
           });
     }
-    function k(e) {
+    function T(e) {
       return e.type === "member" ? e.member.lid : e.entry.memberLID;
     }
-    function I(e) {
+    function D(e) {
       return e.type === "roster" ? [e.entry.id] : [];
     }
     ((l.getOrgAdminMemberPersonKey = c),
       (l.getOrgAdminRosterPersonKey = d),
       (l.getOrgAdminPerson = m),
-      (l.getOrgAdminPersonGroupCandidates = p),
-      (l.getOrgAdminPersonRosterEntry = _),
-      (l.getOrgAdminPersonRosterEntries = f),
-      (l.getOrgAdminMemberPerson = g),
-      (l.getOrgAdminRosterPerson = h),
-      (l.getOrgAdminPersonRow = y),
-      (l.getOrgAdminPeopleRemovals = C),
-      (l.getOrgAdminPersonRemovals = b),
-      (l.keepsOrgAdminMembers = v),
-      (l.isOrgAdminPersonRemovalJoined = S),
-      (l.getOrgAdminRosterEntryIDChunks = R),
-      (l.getOrgAdminRosterRemovalBatches = L),
-      (l.withOrgAdminPersonRole = E));
+      (l.getOrgAdminPersonGroupCandidates = _),
+      (l.getOrgAdminPersonRosterEntry = f),
+      (l.getOrgAdminPersonRosterEntries = g),
+      (l.getOrgAdminMemberPerson = h),
+      (l.getOrgAdminRosterPerson = y),
+      (l.getOrgAdminPersonRow = C),
+      (l.getOrgAdminPeopleRemovals = b),
+      (l.getOrgAdminPersonRemovals = v),
+      (l.keepsOrgAdminMembers = S),
+      (l.isOrgAdminPersonRemovalJoined = R),
+      (l.isOrgAdminViewerRemoval = L),
+      (l.getOrgAdminRosterEntryIDChunks = E),
+      (l.getOrgAdminRosterRemovalBatches = k),
+      (l.withOrgAdminPersonRole = I));
   },
   98,
 );

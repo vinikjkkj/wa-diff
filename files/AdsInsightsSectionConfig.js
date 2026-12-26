@@ -31,7 +31,7 @@ __d(
                 icon: o("meta-brand-chart-bar-outline-16")
                   .metaBrandChartBarOutline16,
               },
-              name: s._(/*BTDS*/ "Performance"),
+              name: s._(/*BTDS*/ ""),
               selectedIconSrc: {
                 color: "blue",
                 icon: o("meta-brand-chart-bar-filled-16")
@@ -49,7 +49,7 @@ __d(
                 icon: o("meta-brand-two-people-outline-16")
                   .metaBrandTwoPeopleOutline16,
               },
-              name: s._(/*BTDS*/ "Demographics"),
+              name: s._(/*BTDS*/ ""),
               selectedIconSrc: {
                 color: "blue",
                 icon: o("meta-brand-two-people-filled-16")
@@ -67,7 +67,7 @@ __d(
                 icon: o("meta-brand-two-people-outline-16")
                   .metaBrandTwoPeopleOutline16,
               },
-              name: s._(/*BTDS*/ "Demographics"),
+              name: s._(/*BTDS*/ ""),
               selectedIconSrc: {
                 color: "blue",
                 icon: o("meta-brand-two-people-filled-16")
@@ -90,7 +90,7 @@ __d(
                 icon: o("meta-brand-two-squares-stacked-right-down-outline-16")
                   .metaBrandTwoSquaresStackedRightDownOutline16,
               },
-              name: s._(/*BTDS*/ "Platform"),
+              name: s._(/*BTDS*/ ""),
               selectedIconSrc: {
                 color: "blue",
                 icon: o("meta-brand-two-squares-stacked-right-down-filled-16")
@@ -104,7 +104,7 @@ __d(
                 icon: o("meta-brand-four-dots-three-lines-connected-outline-16")
                   .metaBrandFourDotsThreeLinesConnectedOutline16,
               },
-              name: s._(/*BTDS*/ "Delivery"),
+              name: s._(/*BTDS*/ ""),
               selectedIconSrc: {
                 color: "blue",
                 icon: o("meta-brand-four-dots-three-lines-connected-filled-16")

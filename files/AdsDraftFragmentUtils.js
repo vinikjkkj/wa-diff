@@ -9,6 +9,7 @@ __d(
     "WebApiApplication",
     "adsCastToAdsApplicationID",
     "adsDraftFragmentValuesFromObject",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -21,16 +22,16 @@ __d(
         e.PROCESS_BY_AD_ASYNC_ENGINE,
       ]),
       c = "add";
-    function d(e, t, n, a) {
+    function d(e, t, n, a, i) {
       e || s(0, 5713);
-      var i = t.adgroups,
-        l = t.campaignGroup,
-        u = t.campaigns,
-        d = o("WebApiApplication").getClientID(),
-        m = r("AdsDraftSelectionStore").getOrThrowForCurrentApp(e),
-        _ = u.map(function (e) {
+      var l = t.adgroups,
+        u = t.campaignGroup,
+        d = t.campaigns,
+        m = o("WebApiApplication").getClientID(),
+        _ = r("AdsDraftSelectionStore").getOrThrowForCurrentApp(e),
+        f = d.map(function (e) {
           var t = p({
-            draftID: m,
+            draftID: _,
             objectType: "ad_set",
             values: e,
             source: a,
@@ -38,34 +39,38 @@ __d(
           }).toAPI();
           return babelHelpers.extends({}, t, { validate: n });
         }),
-        f = { campaigns: _ };
-      if (l != null && l.id == null) {
-        var g = p({
-          draftID: m,
+        g = { campaigns: f };
+      if (u != null && u.id == null) {
+        var h = p({
+          draftID: _,
           objectType: "campaign",
-          values: l,
+          values: u,
           source: a,
           action: c,
         }).toAPI();
-        f = babelHelpers.extends({}, f, {
-          campaignGroup: babelHelpers.extends({}, g, { validate: n }),
+        g = babelHelpers.extends({}, g, {
+          campaignGroup: babelHelpers.extends({}, h, { validate: n }),
         });
-      } else f = babelHelpers.extends({}, f, { campaignGroup: null });
-      if (i != null) {
-        var h = i.map(function (e) {
-          var t = p({
-            draftID: m,
-            objectType: "ad",
-            values: e,
-            source: a,
-            action: c,
-          }).toAPI();
-          return babelHelpers.extends({}, t, { validate: n });
+      } else g = babelHelpers.extends({}, g, { campaignGroup: null });
+      if (l != null) {
+        var y = l.map(function (e) {
+          var t,
+            r = p({
+              draftID: _,
+              objectType: "ad",
+              values: e,
+              source:
+                (t = i == null ? void 0 : i.getAdgroupSource(e)) != null
+                  ? t
+                  : a,
+              action: c,
+            }).toAPI();
+          return babelHelpers.extends({}, r, { validate: n });
         });
-        f = babelHelpers.extends({}, f, { adgroups: h });
-      } else f = babelHelpers.extends({}, f, { adgroups: null });
+        g = babelHelpers.extends({}, g, { adgroups: y });
+      } else g = babelHelpers.extends({}, g, { adgroups: null });
       return r("AdsDraftFragmentDataManager")
-        .createMultiObjects(m, f, r("adsCastToAdsApplicationID")(d))
+        .createMultiObjects(_, g, r("adsCastToAdsApplicationID")(m))
         .then(function (e) {
           var t = e.campaign_group_object_id;
           t || s(0, 84651);
@@ -92,7 +97,12 @@ __d(
         });
     }
     function m(e, t, n, a, i, l) {
-      (i === void 0 && (i = "add"), t.account_id || s(0, 5713));
+      (i === void 0 && (i = "add"),
+        r("observeRuntimeType")(
+          t,
+          "AdsDraftFragmentUtils.createFragment.values",
+        ),
+        t.account_id || s(0, 5713));
       var u = o("WebApiApplication").getClientID(),
         c =
           l != null

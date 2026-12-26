@@ -40,13 +40,13 @@ __d(
             r("AdsInsightsField").IMPRESSIONS,
             r("AdsInsightsField").CPP,
           ],
-          subLabel: s._(/*BTDS*/ "{=m0} Reached", [
+          subLabel: s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m0",
               c.jsx(r("GeoLink.react"), {
                 href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
                 target: "_blank",
-                children: s._(/*BTDS*/ "People"),
+                children: s._(/*BTDS*/ ""),
               }),
             ),
           ]),
@@ -66,7 +66,7 @@ __d(
               r("AdsInsightsField").SPEND,
             ),
           ],
-          subLabel: s._(/*BTDS*/ "Amount spent"),
+          subLabel: s._(/*BTDS*/ ""),
         },
         {
           id: "frequency_value",
@@ -77,13 +77,16 @@ __d(
           sort: [
             { field: r("AdsInsightsField").FREQUENCY_VALUE, direction: 1 },
           ],
-          subLabel: s._(/*BTDS*/ "Frequency"),
+          subLabel: s._(/*BTDS*/ ""),
         },
-        { id: "custom", label: s._(/*BTDS*/ "Custom"), showSelectors: !0 },
+        { id: "custom", label: s._(/*BTDS*/ ""), showSelectors: !0 },
       ],
       m = {};
     (d.forEach(function (e) {
-      (e.primaryMetric || e.label || u(0, 1823, e), (m[e.id] = e));
+      ((e.primaryMetric != null && e.primaryMetric !== "") ||
+        (e.label != null && e.label !== "") ||
+        u(0, 1823, e),
+        (m[e.id] = e));
     }),
       (l.performanceTabs = d),
       (l.performanceTabsByID = m));

@@ -149,7 +149,6 @@ __d(
     };
     ((l.isAdsGoal = _),
       (l.customEventTypeToInsightsActionType = f),
-      (l.customEventTypeToInsightsActionFieldType = g),
       (l.mapCustomConversionPrefixToActionType = h),
       (l.getCustomConversionPrefixForEventSourceType = y),
       (l.getEventTypeFromActionType = C));

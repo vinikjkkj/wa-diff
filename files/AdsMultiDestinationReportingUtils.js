@@ -17,6 +17,13 @@ __d(
         "actions:offsite_complete_registration_add_20_s_calls",
         "actions:offsite_initiate_checkout_add_20_s_calls",
         "actions:offsite_add_to_cart_add_20_s_calls",
+        "actions:offsite_contact_website_add_20_s_calls",
+        "actions:offsite_schedule_add_20_s_calls",
+        "actions:offsite_submit_application_add_20_s_calls",
+        "actions:offsite_start_trial_add_20_s_calls",
+        "actions:offsite_search_add_20_s_calls",
+        "actions:custom_event_actions_add_20_s_calls.fb_pixel_custom",
+        "actions:grouped_pixel_custom_conversions_add_20_s_calls.custom",
       ],
       l = [
         "offsite_search_add_meta_leads",
@@ -32,6 +39,13 @@ __d(
         "offsite_complete_registration_add_20_s_calls",
         "offsite_initiate_checkout_add_20_s_calls",
         "offsite_add_to_cart_add_20_s_calls",
+        "offsite_contact_website_add_20_s_calls",
+        "offsite_schedule_add_20_s_calls",
+        "offsite_submit_application_add_20_s_calls",
+        "offsite_start_trial_add_20_s_calls",
+        "offsite_search_add_20_s_calls",
+        "custom_event_actions_add_20_s_calls",
+        "grouped_pixel_custom_conversions_add_20_s_calls",
       ];
     function s(t) {
       return e.some(function (e) {
@@ -81,6 +95,26 @@ __d(
       ],
       "actions:offsite_add_to_cart_add_20_s_calls": [
         "website adds to cart",
+        "20-second phone calls",
+      ],
+      "actions:offsite_contact_website_add_20_s_calls": [
+        "contacts",
+        "20-second phone calls",
+      ],
+      "actions:offsite_schedule_add_20_s_calls": [
+        "appointments scheduled",
+        "20-second phone calls",
+      ],
+      "actions:offsite_submit_application_add_20_s_calls": [
+        "applications submitted",
+        "20-second phone calls",
+      ],
+      "actions:offsite_start_trial_add_20_s_calls": [
+        "trials started",
+        "20-second phone calls",
+      ],
+      "actions:offsite_search_add_20_s_calls": [
+        "website searches",
         "20-second phone calls",
       ],
     };

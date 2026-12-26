@@ -10,23 +10,18 @@ __d(
     "use strict";
     var e = 65,
       u = { All: 0, Empty: -1, Men: 1, Women: 2 },
-      c = s._(/*BTDS*/ "All"),
-      d = s._(/*BTDS*/ "Men"),
-      m = s._(/*BTDS*/ "Women"),
-      p = s._(/*BTDS*/ "Gender"),
-      _ = s._(/*BTDS*/ "App exclusions"),
-      f = s._(
-        /*BTDS*/ "You can choose to exclude people who have already installed your app.",
-      ),
-      g = s._(
-        /*BTDS*/ "Don't show ads to people who've already installed your app.",
-      ),
-      h = s._(/*BTDS*/ "Excluding people who've already installed your app"),
-      y = s._(/*BTDS*/ "None"),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ ""),
+      h = s._(/*BTDS*/ ""),
+      y = 180,
       C = 180,
-      b = 180,
-      v = 730;
-    function S(e, t) {
+      b = 730;
+    function v(e, t) {
       var n = {
         geo_locations: {
           cities: [],
@@ -41,7 +36,7 @@ __d(
       };
       return n;
     }
-    var R = s._(/*BTDS*/ "About custom audiences");
+    var S = s._(/*BTDS*/ "");
     ((l.DEFAULT_MIN_SELECTABLE_AGE = r(
       "AdsPersonalSettingsBusinessConstraintsMinAgeConstants",
     ).DEFAULT_MIN_AGE_BUSINESS_CONSTRAINTS),
@@ -53,14 +48,13 @@ __d(
       (l.GENDER_LABEL = p),
       (l.TARGETING_APP_INSTALL_STATE_LABEL = _),
       (l.TARGETING_APP_INSTALL_STATE_HELP_MESSAGE = f),
-      (l.TARGETING_APP_INSTALL_STATE_CHECKBOX_TEXT = g),
-      (l.TARGETING_APP_INSTALL_STATE_NOT_INSTALLED_READ_ONLY_TEXT = h),
-      (l.TARGETING_APP_INSTALL_STATE_UNCHECKED_READ_ONLY_TEXT = y),
-      (l.DEFAULT_CUSTOM_AUDIENCE_MAXIMUM_RETENTION_DAYS = C),
-      (l.DEFAULT_CUSTOM_AUDIENCE_RETENTION_DAYS = b),
-      (l.ENGAGEMENT_CUSTOM_AUDIENCE_MAXIMUM_RETENTION_DAYS = v),
-      (l.getDefaultTargetingSpec = S),
-      (l.CUSTOM_AUDIENCE_LEARN_MORE = R));
+      (l.TARGETING_APP_INSTALL_STATE_NOT_INSTALLED_READ_ONLY_TEXT = g),
+      (l.TARGETING_APP_INSTALL_STATE_UNCHECKED_READ_ONLY_TEXT = h),
+      (l.DEFAULT_CUSTOM_AUDIENCE_MAXIMUM_RETENTION_DAYS = y),
+      (l.DEFAULT_CUSTOM_AUDIENCE_RETENTION_DAYS = C),
+      (l.ENGAGEMENT_CUSTOM_AUDIENCE_MAXIMUM_RETENTION_DAYS = b),
+      (l.getDefaultTargetingSpec = v),
+      (l.CUSTOM_AUDIENCE_LEARN_MORE = S));
   },
   226,
 );

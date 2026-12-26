@@ -1,12 +1,18 @@
 __d(
   "adsMgmtIsStartYourDaySelectors",
-  ["AdsApplicationUtils", "adsCreateSelector", "adsPEManageAdsSectionSelector"],
+  [
+    "adsCreateSelector",
+    "adsMgmtIsStartYourDaySelectorsUtils",
+    "adsPEManageAdsSectionSelector",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = r("adsCreateSelector")(
       [r("adsPEManageAdsSectionSelector")],
       function (t) {
-        return o("AdsApplicationUtils").isPowerEditor() && t === "ACCOUNT";
+        return o(
+          "adsMgmtIsStartYourDaySelectorsUtils",
+        ).adsMgmtIsStartYourDaySection(t);
       },
       { name: i.id + ".adsMgmtIsStartYourDaySectionSelector" },
     );

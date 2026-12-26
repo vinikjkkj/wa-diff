@@ -6,6 +6,7 @@ __d(
     "AdsInsightsMetricsUtils",
     "AdsInsightsPerformanceMetricsUtils",
     "AdsInsightsSections",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
@@ -13,43 +14,53 @@ __d(
       c = 12;
     function d(e, t) {
       if (
+        (r("observeRuntimeType")(
+          t,
+          "AdsInsightsSectionUtil.sanitizeSectionSpec.baseSpec",
+        ),
         e.section != null &&
-        e.section != "" &&
-        !o("AdsInsightsSections").isValid(e.section)
+          e.section != "" &&
+          !o("AdsInsightsSections").isValid(e.section))
       )
-        return {
-          sectionSpec: t,
-          errors: [{ message: "Invalid section", value: e.section }],
-        };
+        return r("observeRuntimeType")(
+          {
+            sectionSpec: t,
+            errors: [{ message: "Invalid section", value: e.section }],
+          },
+          "AdsInsightsSectionUtil.sanitizeSectionSpec.return",
+        );
       var n = [],
-        r = e.section != null && e.section != "" ? e.section : t.section,
-        a = t;
-      r != t.section && (a = o("AdsInsightsSections").getDefaultForSection(r));
-      var i;
+        a = e.section != null && e.section != "" ? e.section : t.section,
+        i = t;
+      a != t.section && (i = o("AdsInsightsSections").getDefaultForSection(a));
+      var l;
       e.subsection != null &&
       e.subsection != "" &&
-      o("AdsInsightsSections").isValidSubsection(r, e.subsection)
-        ? (i = e.subsection)
+      o("AdsInsightsSections").isValidSubsection(a, e.subsection)
+        ? (l = e.subsection)
         : (e.section != null &&
             e.section != "" &&
             n.push({ message: "Invalid subsection", value: e.subsection }),
-          (i = a.subsection));
-      var l = function (t) {
+          (l = i.subsection));
+      var s = function (t) {
           return (
             t.length === 2 &&
             t.every(function (e) {
-              return m(r, e);
+              return m(a, e);
             })
           );
         },
-        s;
-      e.metrics && l(e.metrics)
-        ? (s = e.metrics)
+        u;
+      e.metrics && s(e.metrics)
+        ? (u = e.metrics)
         : (e.metrics &&
             n.push({ message: "Invalid metrics", value: e.metrics }),
-          (s = a.metrics));
-      var u = { metrics: s, section: r, subsection: i };
-      return { sectionSpec: u, errors: n };
+          (u = i.metrics));
+      var c = { metrics: u, section: a, subsection: l };
+      return r("observeRuntimeType")(
+        { sectionSpec: c, errors: n },
+        "AdsInsightsSectionUtil.sanitizeSectionSpec.return",
+      );
     }
     function m(e, t) {
       switch (e) {
@@ -64,19 +75,38 @@ __d(
       }
     }
     function p(e, t) {
-      switch (e) {
+      switch (
+        (r("observeRuntimeType")(
+          e,
+          "AdsInsightsSectionUtil.hasMetrics.section",
+        ),
+        r("observeRuntimeType")(
+          t,
+          "AdsInsightsSectionUtil.hasMetrics.subsection",
+        ),
+        e)
+      ) {
         case "performance":
-          return t === "custom";
+          return r("observeRuntimeType")(
+            t === "custom",
+            "AdsInsightsSectionUtil.hasMetrics.return",
+          );
         case "pacing":
         case "audience":
         case "placement":
-          return !0;
+          return r("observeRuntimeType")(
+            !0,
+            "AdsInsightsSectionUtil.hasMetrics.return",
+          );
         default:
           u(0, 1356, e);
       }
     }
     function _() {
-      return e - 2 * c;
+      return r("observeRuntimeType")(
+        e - 2 * c,
+        "AdsInsightsSectionUtil.getSectionWidth.return",
+      );
     }
     ((l.sanitizeSectionSpec = d), (l.hasMetrics = p), (l.getSectionWidth = _));
   },

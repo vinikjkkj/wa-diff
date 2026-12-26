@@ -7,21 +7,25 @@ __d(
     "AdsDraftPublishProvider",
     "AdsExperimentsFunnelLogger",
     "AdsExperimentsLightweightCreationStepType",
+    "AdsExperimentsLogCreationDataAction",
     "AdsPECampaignSelectors",
     "AdsSelectorUtils",
     "JSResource",
     "Laminar",
+    "Promise",
     "immutable",
     "isAdObjectPublishedStoreThunkSelector",
     "isEmpty",
+    "promiseDone",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = ["fragmentsToPublish"],
       s,
       u,
-      c;
-    function d(t) {
+      c,
+      d;
+    function m(t) {
       return Array.from(
         t
           .map(function (t, n) {
@@ -35,7 +39,7 @@ __d(
           .values(),
       );
     }
-    var m = {
+    var p = {
       reduce: o("Laminar").withFluxSelectors(
         {
           isAdObjectPublished: r("isAdObjectPublishedStoreThunkSelector"),
@@ -51,15 +55,15 @@ __d(
                 : o.data.filter(function (t) {
                     return t.status === "SUCCESS" && e.has(t.ad_object_id);
                   }),
-            c = r("AdsAccountStore").getSelectedAccount().getValue();
-          if (c == null || s == null || s.length === 0) return e;
-          var m = e.filter(function (e, t) {
+            u = r("AdsAccountStore").getSelectedAccount().getValue();
+          if (u == null || s == null || s.length === 0) return e;
+          var d = e.filter(function (e, t) {
             return s.some(function (e) {
               return e.ad_object_id === t;
             });
           });
           return (
-            m.size === 0 ||
+            d.size === 0 ||
               r("JSResource").loadAll(
                 [
                   r("JSResource")(
@@ -80,17 +84,16 @@ __d(
                 ],
                 function (e, n, o) {
                   var s,
-                    g,
+                    p,
                     h = e.adsExperimentsCheckBestPracticeEligibility,
-                    y = e.logIneligibleReasons,
-                    C = n.adsExperimentsGetBestPracticesNextStepFromEligibility;
-                  ((m = p(
-                    c,
-                    m,
+                    y = n.adsExperimentsGetBestPracticesNextStepFromEligibility;
+                  ((d = _(
+                    u,
+                    d,
                     (s =
-                      (g = t.response.fragment_statuses) == null
+                      (p = t.response.fragment_statuses) == null
                         ? void 0
-                        : g.data) != null
+                        : p.data) != null
                       ? s
                       : [],
                     l,
@@ -98,11 +101,10 @@ __d(
                       return a(e, { id: null }).hasValue();
                     },
                     h,
-                    C,
-                    o,
                     y,
+                    o,
                   )),
-                    (m = f(c, m)),
+                    (d = g(u, d)),
                     r("JSResource").loadAll(
                       [
                         r("JSResource")(
@@ -112,19 +114,19 @@ __d(
                         ),
                       ],
                       function (e) {
-                        (u || (u = r("AdsDataAtom"))).addPostDispatchCallback(
+                        (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(
                           function () {
-                            var t = d(m);
+                            var t = m(d);
                             (e.dispatch(
                               { lightweightCreationStatus: t },
                               {
-                                line: "139",
+                                line: "141",
                                 module:
                                   "AdsExperimentsLightweightTestCreationOnPublishCompletedReducerPlugin.js",
                                 moduleID: i.id,
                               },
                             ),
-                              _(m));
+                              f(d));
                           },
                         );
                       },
@@ -136,8 +138,8 @@ __d(
         },
       ),
     };
-    function p(e, t, n, o, a, i, l, s, u) {
-      var d = t.map(function (n, o) {
+    function _(e, t, o, a, l, s, c, m) {
+      var p = t.map(function (n, o) {
         if (
           n.step ===
             r("AdsExperimentsLightweightCreationStepType")
@@ -146,22 +148,23 @@ __d(
             r("AdsExperimentsLightweightCreationStepType").CHECKING_ELIGIBILITY
         ) {
           var a,
+            i,
+            l,
             u,
-            c,
             d,
-            m,
             p,
             _ =
-              (a = (u = t.get(o)) == null ? void 0 : u.isFastStartEligible) !=
+              (a = (i = t.get(o)) == null ? void 0 : i.isFastStartEligible) !=
               null
                 ? a
                 : !1,
-            f = i({
+            f = s({
               adObjectID: o,
               adAccount: e,
               isFastStartEligible: _,
               lightweightType: n.lightweightType,
               isFromPublish: !0,
+              isPostPublishRecheck: !0,
             });
           if (f.isLoading())
             return (
@@ -174,63 +177,86 @@ __d(
               n
             );
           var g = [].concat(
-            (c =
-              (d = s({
+            (l =
+              (u = m({
                 lightweightType: n.lightweightType,
                 adObjectID: o,
               }).getValue()) != null
-                ? d
+                ? u
                 : n.dependentIDs) != null
-              ? c
+              ? l
               : [],
             [n.studyLevelAdObjectID],
           );
           return babelHelpers.extends({}, n, {
             dependentIDs: g,
             ineligibleReasons:
-              (m = (p = f.getValue()) == null ? void 0 : p.ineligibleReasons) !=
+              (d = (p = f.getValue()) == null ? void 0 : p.ineligibleReasons) !=
               null
-                ? m
+                ? d
                 : n.ineligibleReasons,
-            step: l(n.step, f),
+            step: c(n.step, f),
           });
         }
         return n;
       });
-      return d.map(function (e, t) {
-        var i,
-          l = ((i = e.dependentIDs) != null ? i : []).filter(function (e) {
+      return p.map(function (e, t) {
+        var s,
+          c = ((s = e.dependentIDs) != null ? s : []).filter(function (e) {
             return (
-              !o(e) &&
-              n.find(function (t) {
+              !a(e) &&
+              o.find(function (t) {
                 return t.ad_object_id === e && t.status === "SUCCESS";
               }) == null
             );
           });
-        if (!(c || (c = r("isEmpty")))(l)) {
-          var s,
-            d,
-            m = "not_all_published",
-            p = { adgroupIDs: new Set([]), campaignIDs: new Set([]) };
-          l.forEach(function (e) {
+        if (!(d || (d = r("isEmpty")))(c)) {
+          var m,
+            p,
+            _ = "not_all_published",
+            f = { adgroupIDs: new Set([]), campaignIDs: new Set([]) };
+          c.forEach(function (e) {
             var t;
-            if (a(e)) {
+            if (l(e)) {
               var n;
-              (n = p.campaignIDs) == null || n.add(e);
+              (n = f.campaignIDs) == null || n.add(e);
               return;
             }
-            (t = p.adgroupIDs) == null || t.add(e);
+            (t = f.adgroupIDs) == null || t.add(e);
           });
-          var _ = r("immutable").Map({ not_all_published: p }),
-            f =
-              (s = (d = e.ineligibleReasons) == null ? void 0 : d.set(m, p)) !=
+          var g = r("immutable").Map({ not_all_published: f }),
+            h =
+              (m = (p = e.ineligibleReasons) == null ? void 0 : p.set(_, f)) !=
               null
-                ? s
-                : _;
+                ? m
+                : g;
           return (
-            u(t, e.lightweightType, _, !0),
+            g.forEach(function (o, a) {
+              r("promiseDone")(
+                (u || (u = n("Promise"))).resolve({}),
+                function () {
+                  r("AdsExperimentsLogCreationDataAction").dispatch(
+                    {
+                      creationAction: {
+                        ineligibleReason: a,
+                        lightweightType: e.lightweightType,
+                        name: "LIGHTWEIGHT_INELIGIBLE_REASON_FROM_PUBLISH",
+                        sourceAdObjectID: t,
+                      },
+                      options: { logOnce: !0 },
+                    },
+                    {
+                      line: "280",
+                      module:
+                        "AdsExperimentsLightweightTestCreationOnPublishCompletedReducerPlugin.js",
+                      moduleID: i.id,
+                    },
+                  );
+                },
+              );
+            }),
             babelHelpers.extends({}, e, {
-              ineligibleReasons: f,
+              ineligibleReasons: h,
               step: r("AdsExperimentsLightweightCreationStepType").INELIGIBLE,
             })
           );
@@ -238,7 +264,7 @@ __d(
         return e;
       });
     }
-    function _(e) {
+    function f(e) {
       var t = Array.from(
           e
             .filter(function (e) {
@@ -276,12 +302,12 @@ __d(
               ),
             ],
             function (e) {
-              (u || (u = r("AdsDataAtom"))).addPostDispatchCallback(
+              (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(
                 function () {
                   e.dispatch(
                     { adObjectIDs: n },
                     {
-                      line: "320",
+                      line: "329",
                       module:
                         "AdsExperimentsLightweightTestCreationOnPublishCompletedReducerPlugin.js",
                       moduleID: i.id,
@@ -294,14 +320,14 @@ __d(
         e
       );
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = t.filter(function (e) {
         var t = e.step;
         return t === r("AdsExperimentsLightweightCreationStepType").INELIGIBLE;
       });
       if (n.size === 0) return t;
-      (u || (u = r("AdsDataAtom"))).isDispatching() &&
-        (u || (u = r("AdsDataAtom"))).waitFor(
+      (c || (c = r("AdsDataAtom"))).isDispatching() &&
+        (c || (c = r("AdsDataAtom"))).waitFor(
           [
             r("AdsDraftPublishProvider").toFluxStore().getDispatchToken(),
           ].concat(
@@ -362,8 +388,8 @@ __d(
         })
       );
     }
-    var g = m;
-    l.default = g;
+    var h = p;
+    l.default = h;
   },
   98,
 );

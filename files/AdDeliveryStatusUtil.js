@@ -15,10 +15,12 @@ __d(
     "AdsManagerDeliveryStatus",
     "AdsManagerDeliverySubstatus",
     "BusinessVerificationStatus",
+    "CTXRestrictedDataAdsManagerWarningEntityUtils.facebook",
     "FBLogger",
     "SKANReadinessStatus",
     "SignalsDataSourcesEnumUtils.facebook",
     "SignalsDiagnosticEventEnumUtils.facebook",
+    "SignalsIntegrityMandatorySelfCatState",
     "TypeCoercionUtils",
     "WhatsAppBusinessHSMRejectionReason",
     "WhatsAppBusinessHSMStatus",
@@ -28,6 +30,16 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
+      var t =
+        e == null
+          ? null
+          : o("enumUtils").coerceKey(
+              e,
+              r("SignalsIntegrityMandatorySelfCatState"),
+            );
+      return t == null ? null : r("SignalsIntegrityMandatorySelfCatState")[t];
+    }
+    function s(e) {
       switch (e) {
         case "NOT_FEATURE_LIMITED":
           return "not_feature_limited";
@@ -47,7 +59,7 @@ __d(
           );
       }
     }
-    function s(e) {
+    function u(e) {
       var t;
       return (t =
         e == null
@@ -64,7 +76,7 @@ __d(
         ? t
         : [];
     }
-    function u(e) {
+    function c(e) {
       var t, n, a, i, l, s, u, c, d, m, p, _, f;
       if (e != null)
         return {
@@ -135,7 +147,7 @@ __d(
               : void 0,
         };
     }
-    function c(e) {
+    function d(e) {
       return o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
         e == null
           ? void 0
@@ -209,7 +221,7 @@ __d(
             }),
       );
     }
-    function d(e) {
+    function m(e) {
       return e == null
         ? null
         : o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
@@ -231,14 +243,106 @@ __d(
               .filter(Boolean),
           );
     }
-    function m(t) {
+    function p(e) {
+      var t;
+      if (e != null)
+        return {
+          latest_update_time: o("TypeCoercionUtils").coerceNonMaybeValue(
+            e.latest_update_time,
+            "extra_data.pending_review_status_info.latest_update_time",
+            i.id,
+          ),
+          review_status:
+            e.review_status != null &&
+            (t = o("enumUtils").coerce(
+              e.review_status,
+              r("AdsDeliveryReviewStatus"),
+            )) != null
+              ? t
+              : void 0,
+        };
+    }
+    function _(e) {
+      return {
+        age_block_partial_delivery_info:
+          (e == null ? void 0 : e.age_block_partial_delivery_info) != null
+            ? {
+                is_appeal_eligible:
+                  e.age_block_partial_delivery_info.is_appeal_eligible,
+                is_product_vt: e.age_block_partial_delivery_info.is_product_vt,
+                policy_name: e.age_block_partial_delivery_info.policy_name,
+                rule_name: e.age_block_partial_delivery_info.rule_name,
+              }
+            : void 0,
+        alcohol_block_partial_delivery_info:
+          (e == null ? void 0 : e.alcohol_block_partial_delivery_info) != null
+            ? {
+                is_appeal_eligible:
+                  e.alcohol_block_partial_delivery_info.is_appeal_eligible,
+              }
+            : void 0,
+        fips_age_geo_block_partial_delivery_info:
+          (e == null ? void 0 : e.fips_age_geo_block_partial_delivery_info) !=
+          null
+            ? {
+                is_appeal_eligible:
+                  e.fips_age_geo_block_partial_delivery_info.is_appeal_eligible,
+                policy_name:
+                  e.fips_age_geo_block_partial_delivery_info.policy_name,
+                rule_name: e.fips_age_geo_block_partial_delivery_info.rule_name,
+              }
+            : void 0,
+      };
+    }
+    function f(e) {
+      var t, n, r, o, a, i, l, s, c, d, m, p;
+      if (e != null)
+        return {
+          affected_conversion_data_sources:
+            (t =
+              (n = e.affected_conversion_data_sources) == null
+                ? void 0
+                : n.map(function (e) {
+                    return babelHelpers.extends({}, e, {
+                      cen_restricted_events: u(e.cen_restricted_events),
+                    });
+                  })) != null
+              ? t
+              : [],
+          affected_targeting_data_sources:
+            (r =
+              (o = e.affected_targeting_data_sources) == null
+                ? void 0
+                : o.map(function (e) {
+                    return babelHelpers.extends({}, e, {
+                      cen_restricted_events: u(e.cen_restricted_events),
+                    });
+                  })) != null
+              ? r
+              : [],
+          current_eu_eligibility:
+            (a = e.current_eu_eligibility) != null ? a : void 0,
+          current_row_eligibility:
+            (i = e.current_row_eligibility) != null ? i : void 0,
+          future_eu_eligibility:
+            (l = e.future_eu_eligibility) != null ? l : void 0,
+          future_row_eligibility:
+            (s = e.future_row_eligibility) != null ? s : void 0,
+          grace_period_days_remaining:
+            (c = e.grace_period_days_remaining) != null ? c : void 0,
+          remaining_days_until_enforcement:
+            (d = e.remaining_days_until_enforcement) != null ? d : 0,
+          restricted_conversion_data_source_ids:
+            (m = e.restricted_conversion_data_source_ids) != null ? m : [],
+          restricted_targeting_data_source_ids:
+            (p = e.restricted_targeting_data_source_ids) != null ? p : [],
+        };
+    }
+    function g(t) {
       var n,
         a,
         l,
-        m,
-        p,
-        _,
-        f,
+        u,
         g,
         h,
         y,
@@ -427,19 +531,7 @@ __d(
         Wn,
         qn,
         Un,
-        Vn,
-        Hn,
-        Gn,
-        zn,
-        jn,
-        Kn,
-        Qn,
-        Xn,
-        Yn,
-        Jn,
-        Zn,
-        er,
-        tr;
+        Vn = _(t.extra_data);
       return {
         extra_data:
           t.extra_data != null
@@ -462,16 +554,16 @@ __d(
                         page_id: o(
                           "TypeCoercionUtils",
                         ).coerceMaybeStringToNumber(
-                          (m = t.extra_data) == null ||
-                            (m = m.ad_limit_reached_info) == null
+                          (u = t.extra_data) == null ||
+                            (u = u.ad_limit_reached_info) == null
                             ? void 0
-                            : m.page_id,
+                            : u.page_id,
                         ),
                         page_name: o("TypeCoercionUtils").coerceNonMaybeValue(
-                          (p = t.extra_data) == null ||
-                            (p = p.ad_limit_reached_info) == null
+                          (g = t.extra_data) == null ||
+                            (g = g.ad_limit_reached_info) == null
                             ? void 0
-                            : p.page_name,
+                            : g.page_name,
                           "extra_data.ad_limit_reached_info.page_name",
                           i.id,
                         ),
@@ -480,9 +572,9 @@ __d(
                 adgroup_issues_info: o(
                   "TypeCoercionUtils",
                 ).coerceEmptyArrayToUndefined(
-                  (_ = t.extra_data) == null
+                  (h = t.extra_data) == null
                     ? void 0
-                    : _.adgroup_issues_info.map(function (e) {
+                    : h.adgroup_issues_info.map(function (e) {
                         return o("TypeCoercionUtils").coerceNonMaybeValue(
                           e.ad_object_spec,
                           "extra_data.ad_limit_reached_info.adgroup_issues_info[].ad_object_spec",
@@ -492,96 +584,69 @@ __d(
                 ),
                 adgroup_validation_errors: void 0,
                 aem_eligibility_will_lose_below_ate_threshold:
-                  (f =
-                    (g = t.extra_data) == null
+                  (y =
+                    (C = t.extra_data) == null
                       ? void 0
-                      : g.aem_eligibility_will_lose_below_ate_threshold) != null
-                    ? f
+                      : C.aem_eligibility_will_lose_below_ate_threshold) != null
+                    ? y
                     : void 0,
                 aem_skan_discrepancy_by_channel_info:
-                  ((h = t.extra_data) == null
+                  ((b = t.extra_data) == null
                     ? void 0
-                    : h.aem_skan_discrepancy_by_channel_info) != null
+                    : b.aem_skan_discrepancy_by_channel_info) != null
                     ? {
                         aem_channel:
-                          (y = t.extra_data) == null ||
-                          (y = y.aem_skan_discrepancy_by_channel_info) == null
+                          (v = t.extra_data) == null ||
+                          (v = v.aem_skan_discrepancy_by_channel_info) == null
                             ? void 0
-                            : y.aem_channel,
+                            : v.aem_channel,
                         issue_type:
-                          (C = t.extra_data) == null ||
-                          (C = C.aem_skan_discrepancy_by_channel_info) == null
+                          (S = t.extra_data) == null ||
+                          (S = S.aem_skan_discrepancy_by_channel_info) == null
                             ? void 0
-                            : C.issue_type,
+                            : S.issue_type,
                         skan_channel:
-                          (b = t.extra_data) == null ||
-                          (b = b.aem_skan_discrepancy_by_channel_info) == null
+                          (R = t.extra_data) == null ||
+                          (R = R.aem_skan_discrepancy_by_channel_info) == null
                             ? void 0
-                            : b.skan_channel,
+                            : R.skan_channel,
                       }
                     : void 0,
                 age_block_partial_delivery_info:
-                  ((v = t.extra_data) == null
-                    ? void 0
-                    : v.age_block_partial_delivery_info) != null
-                    ? {
-                        is_appeal_eligible:
-                          t.extra_data.age_block_partial_delivery_info
-                            .is_appeal_eligible,
-                        is_product_vt:
-                          t.extra_data.age_block_partial_delivery_info
-                            .is_product_vt,
-                        policy_name:
-                          t.extra_data.age_block_partial_delivery_info
-                            .policy_name,
-                        rule_name:
-                          t.extra_data.age_block_partial_delivery_info
-                            .rule_name,
-                      }
-                    : void 0,
+                  Vn.age_block_partial_delivery_info,
                 alcohol_block_partial_delivery_info:
-                  ((S = t.extra_data) == null
-                    ? void 0
-                    : S.alcohol_block_partial_delivery_info) != null
-                    ? {
-                        is_appeal_eligible:
-                          t.extra_data.alcohol_block_partial_delivery_info
-                            .is_appeal_eligible,
-                      }
-                    : void 0,
+                  Vn.alcohol_block_partial_delivery_info,
                 app_id:
-                  (R = (L = t.extra_data) == null ? void 0 : L.app_id) != null
-                    ? R
+                  (L = (E = t.extra_data) == null ? void 0 : E.app_id) != null
+                    ? L
                     : void 0,
                 are_all_children_preparing:
-                  (E = t.extra_data) == null
+                  (k = t.extra_data) == null
                     ? void 0
-                    : E.are_all_children_preparing,
-                auction_overlap_info:
-                  ((k = t.extra_data) == null
+                    : k.are_all_children_preparing,
+                auction_overlap_info: o(
+                  "TypeCoercionUtils",
+                ).coerceEmptyArrayToUndefined(
+                  (I = t.extra_data) == null ||
+                    (I = I.auction_overlap_info) == null
                     ? void 0
-                    : k.auction_overlap_info) != null
-                    ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (I = t.extra_data) == null
-                          ? void 0
-                          : I.auction_overlap_info.map(function (e) {
-                              return {
-                                id: o("TypeCoercionUtils").coerceNonMaybeValue(
-                                  e.campaign_id,
-                                  "extra_data.auction_overlap_info[].campaign_id",
-                                  i.id,
-                                ),
-                                is_worst_performing: o(
-                                  "TypeCoercionUtils",
-                                ).coerceNonMaybeValue(
-                                  e.is_worst_performing,
-                                  "extra_data.auction_overlap_info[].is_worst_performing",
-                                  i.id,
-                                ),
-                              };
-                            }),
-                      )
-                    : void 0,
+                    : I.map(function (e) {
+                        return {
+                          id: o("TypeCoercionUtils").coerceNonMaybeValue(
+                            e.campaign_id,
+                            "extra_data.auction_overlap_info[].campaign_id",
+                            i.id,
+                          ),
+                          is_worst_performing: o(
+                            "TypeCoercionUtils",
+                          ).coerceNonMaybeValue(
+                            e.is_worst_performing,
+                            "extra_data.auction_overlap_info[].is_worst_performing",
+                            i.id,
+                          ),
+                        };
+                      }),
+                ),
                 australia_finserv_beneficiary_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
                   (T = t.extra_data) == null
@@ -639,7 +704,7 @@ __d(
                     : w.cbo_inconsistent_bid_strategy_campaign_ids,
                 ),
                 children_error_statuses:
-                  (A = c(
+                  (A = d(
                     (F = t.extra_data) == null
                       ? void 0
                       : F.children_error_statuses_v2,
@@ -647,7 +712,7 @@ __d(
                     ? A
                     : void 0,
                 children_warning_statuses:
-                  (O = c(
+                  (O = d(
                     (B = t.extra_data) == null
                       ? void 0
                       : B.children_warning_statuses_v2,
@@ -751,63 +816,74 @@ __d(
                         ),
                       })
                     : null,
-                currency: (ee = t.extra_data) == null ? void 0 : ee.currency,
+                ctx_restricted_data_entities: o(
+                  "TypeCoercionUtils",
+                ).coerceEmptyArrayToUndefined(
+                  (ee = t.extra_data) == null
+                    ? void 0
+                    : ee.ctx_restricted_data_entities.map(function (e) {
+                        return o(
+                          "CTXRestrictedDataAdsManagerWarningEntityUtils.facebook",
+                        ).toJSEnum(e);
+                      }),
+                ),
+                currency: (te = t.extra_data) == null ? void 0 : te.currency,
                 da_oe_ineligible_scenario:
-                  (te = t.extra_data) != null && te.da_oe_ineligible_scenario
+                  (ne = t.extra_data) != null && ne.da_oe_ineligible_scenario
                     ? {
                         catalog_id: o(
                           "TypeCoercionUtils",
                         ).coerceEmptyStringToUndefined(
-                          (ne = t.extra_data) == null ||
-                            (ne = ne.da_oe_ineligible_scenario) == null
+                          (re = t.extra_data) == null ||
+                            (re = re.da_oe_ineligible_scenario) == null
                             ? void 0
-                            : ne.catalog_id,
+                            : re.catalog_id,
                         ),
                         da_oe_ineligible_scenario:
-                          (re = r("getJSEnumSafe")(
+                          (oe = r("getJSEnumSafe")(
                             r("AdsAemMaeDAOEIneligibleScenario"),
-                            (oe = t.extra_data) == null ||
-                              (oe = oe.da_oe_ineligible_scenario) == null
+                            (ae = t.extra_data) == null ||
+                              (ae = ae.da_oe_ineligible_scenario) == null
                               ? void 0
-                              : oe.da_oe_ineligible_scenario,
+                              : ae.da_oe_ineligible_scenario,
                           )) != null
-                            ? re
+                            ? oe
                             : void 0,
                         ro_mae_ineligible_scenario:
-                          (ae = r("getJSEnumSafe")(
+                          (ie = r("getJSEnumSafe")(
                             r("AdsAemMaeRoMaeIneligibleScenario"),
-                            (ie = t.extra_data) == null ||
-                              (ie = ie.da_oe_ineligible_scenario) == null
+                            (le = t.extra_data) == null ||
+                              (le = le.da_oe_ineligible_scenario) == null
                               ? void 0
-                              : ie.ro_mae_ineligible_scenario,
+                              : le.ro_mae_ineligible_scenario,
                           )) != null
-                            ? ae
+                            ? ie
                             : void 0,
                         universal_link: o(
                           "TypeCoercionUtils",
                         ).coerceEmptyStringToUndefined(
-                          (le = t.extra_data) == null ||
-                            (le = le.da_oe_ineligible_scenario) == null
+                          (se = t.extra_data) == null ||
+                            (se = se.da_oe_ineligible_scenario) == null
                             ? void 0
-                            : le.universal_link,
+                            : se.universal_link,
                         ),
                       }
                     : void 0,
                 days_left_in_aem_grace_period:
-                  (se =
-                    (ue = t.extra_data) == null
+                  (ue =
+                    (ce = t.extra_data) == null
                       ? void 0
-                      : ue.days_left_in_aem_grace_period) != null
-                    ? se
+                      : ce.days_left_in_aem_grace_period) != null
+                    ? ue
                     : void 0,
                 dead_link:
-                  ((ce = t.extra_data) == null ? void 0 : ce.dead_link) != null
+                  ((de = t.extra_data) == null ? void 0 : de.dead_link) != null
                     ? o("TypeCoercionUtils").coerceObjectToUndefined({
                         adgroup_dead_link_info_dict:
-                          (de = t.extra_data) == null ||
-                          (de = de.dead_link) == null
+                          (me = t.extra_data) == null ||
+                          (me = me.dead_link) == null
                             ? void 0
-                            : de.adgroup_dead_link_info_dict.map(function (e) {
+                            : me.adgroup_dead_link_info_dict.map(function (e) {
                                 return {
                                   key: o(
                                     "TypeCoercionUtils",
@@ -828,76 +904,62 @@ __d(
                         failure_rate: o(
                           "TypeCoercionUtils",
                         ).coerceNonMaybeValue(
-                          (me = t.extra_data) == null ||
-                            (me = me.dead_link) == null
+                          (pe = t.extra_data) == null ||
+                            (pe = pe.dead_link) == null
                             ? void 0
-                            : me.failure_rate,
+                            : pe.failure_rate,
                           "extra_data.dead_link.failure_rate",
                           i.id,
                         ),
                         primary_adgroup_id: o(
                           "TypeCoercionUtils",
                         ).coerceNonMaybeValue(
-                          (pe = t.extra_data) == null ||
-                            (pe = pe.dead_link) == null
+                          (_e = t.extra_data) == null ||
+                            (_e = _e.dead_link) == null
                             ? void 0
-                            : pe.primary_ad_group_id,
+                            : _e.primary_ad_group_id,
                           "extra_data.dead_link.primary_ad_group_id",
                           i.id,
                         ),
                         status: o("TypeCoercionUtils").coerceNonMaybeValue(
-                          (_e = t.extra_data) == null ||
-                            (_e = _e.dead_link) == null
+                          (fe = t.extra_data) == null ||
+                            (fe = fe.dead_link) == null
                             ? void 0
-                            : _e.status,
+                            : fe.status,
                           "extra_data.dead_link.status",
                           i.id,
                         ),
                       })
                     : void 0,
                 default_whatsapp_phone_number:
-                  (fe =
-                    (ge = t.extra_data) == null
+                  (ge =
+                    (he = t.extra_data) == null
                       ? void 0
-                      : ge.default_whatsapp_phone_number) != null
-                    ? fe
+                      : he.default_whatsapp_phone_number) != null
+                    ? ge
                     : void 0,
                 dsa_beneficiary:
-                  (he = t.extra_data) == null ? void 0 : he.dsa_beneficiary,
-                dsa_payor: (ye = t.extra_data) == null ? void 0 : ye.dsa_payor,
+                  (ye = t.extra_data) == null ? void 0 : ye.dsa_beneficiary,
+                dsa_payor: (Ce = t.extra_data) == null ? void 0 : Ce.dsa_payor,
                 financial_service_value_blocked_limited_delivery_info:
-                  ((Ce = t.extra_data) == null
+                  ((be = t.extra_data) == null
                     ? void 0
-                    : Ce.financial_service_value_blocked_limited_delivery_info) !=
+                    : be.financial_service_value_blocked_limited_delivery_info) !=
                   null
                     ? {
                         limited_delivery_data_source_ids:
-                          (be =
-                            (ve = t.extra_data) == null
+                          (ve =
+                            (Se = t.extra_data) == null
                               ? void 0
-                              : ve
+                              : Se
                                   .financial_service_value_blocked_limited_delivery_info
                                   .limited_delivery_data_source_ids) != null
-                            ? be
+                            ? ve
                             : [],
                       }
                     : void 0,
                 fips_age_geo_block_partial_delivery_info:
-                  ((Se = t.extra_data) == null
-                    ? void 0
-                    : Se.fips_age_geo_block_partial_delivery_info) != null
-                    ? {
-                        is_appeal_eligible:
-                          t.extra_data.fips_age_geo_block_partial_delivery_info
-                            .is_appeal_eligible,
-                        policy_name:
-                          t.extra_data.fips_age_geo_block_partial_delivery_info
-                            .policy_name,
-                        rule_name:
-                          t.extra_data.fips_age_geo_block_partial_delivery_info
-                            .rule_name,
-                      }
-                    : void 0,
+                  Vn.fips_age_geo_block_partial_delivery_info,
                 has_ad_account_write_permission:
                   (Re =
                     (Le = t.extra_data) == null
@@ -929,13 +991,13 @@ __d(
                 is_live_video_ad:
                   (xe = t.extra_data) == null ? void 0 : xe.is_live_video_ad,
                 is_prepaid_funds_account:
-                  (($e = t.extra_data) == null
-                    ? void 0
-                    : $e.is_prepaid_funds_account) == null ||
-                  (Pe = t.extra_data) == null
-                    ? void 0
-                    : Pe.is_prepaid_funds_account,
-                learning_stage_info: u(
+                  ($e =
+                    (Pe = t.extra_data) == null
+                      ? void 0
+                      : Pe.is_prepaid_funds_account) != null
+                    ? $e
+                    : void 0,
+                learning_stage_info: c(
                   (Ne = t.extra_data) == null ? void 0 : Ne.learning_stage_info,
                 ),
                 live_video_no_live_delivery_status_info:
@@ -1012,7 +1074,7 @@ __d(
                               : Ve.messaging_feature_limit_duration) != null
                             ? Ue
                             : void 0,
-                        messaging_feature_limit_type: e(
+                        messaging_feature_limit_type: s(
                           (He = t.extra_data) == null ||
                             (He = He.messenger_page_messaging_feature_limit) ==
                               null
@@ -1252,45 +1314,19 @@ __d(
                         ),
                       }
                     : void 0,
-                pending_review_status_info:
-                  ((Lt = t.extra_data) == null
+                pending_review_status_info: p(
+                  (Lt = t.extra_data) == null
                     ? void 0
-                    : Lt.pending_review_status_info) != null
-                    ? {
-                        latest_update_time: o(
-                          "TypeCoercionUtils",
-                        ).coerceNonMaybeValue(
-                          (Et = t.extra_data) == null ||
-                            (Et = Et.pending_review_status_info) == null
-                            ? void 0
-                            : Et.latest_update_time,
-                          "extra_data.pending_review_status_info.latest_update_time",
-                          i.id,
-                        ),
-                        review_status:
-                          ((kt = t.extra_data) == null ||
-                          (kt = kt.pending_review_status_info) == null
-                            ? void 0
-                            : kt.review_status) != null &&
-                          (It = o("enumUtils").coerce(
-                            (Tt = t.extra_data) == null ||
-                              (Tt = Tt.pending_review_status_info) == null
-                              ? void 0
-                              : Tt.review_status,
-                            r("AdsDeliveryReviewStatus"),
-                          )) != null
-                            ? It
-                            : void 0,
-                      }
-                    : void 0,
+                    : Lt.pending_review_status_info,
+                ),
                 recommended_budget:
-                  (Dt = t.extra_data) == null ? void 0 : Dt.recommended_budget,
+                  (Et = t.extra_data) == null ? void 0 : Et.recommended_budget,
                 regional_regulated_categories:
-                  (xt =
-                    ($t = t.extra_data) == null ||
-                    ($t = $t.regional_regulated_categories) == null
+                  (kt =
+                    (It = t.extra_data) == null ||
+                    (It = It.regional_regulated_categories) == null
                       ? void 0
-                      : $t.map(function (e) {
+                      : It.map(function (e) {
                           return o("TypeCoercionUtils").coerceNonMaybeValue(
                             r("getJSEnumSafe")(
                               r("AdproRegionalRegulatedCategory"),
@@ -1300,148 +1336,142 @@ __d(
                             i.id,
                           );
                         })) != null
-                    ? xt
+                    ? kt
                     : [],
                 ro_mae_ineligible_scenario:
-                  (Pt = t.extra_data) != null &&
-                  (Pt = Pt.ro_mae_ineligible_scenario) != null &&
-                  Pt.ro_mae_ineligible_scenario
+                  (Tt = t.extra_data) != null &&
+                  (Tt = Tt.ro_mae_ineligible_scenario) != null &&
+                  Tt.ro_mae_ineligible_scenario
                     ? {
                         catalog_id: o(
                           "TypeCoercionUtils",
                         ).coerceEmptyStringToUndefined(
-                          (Nt = t.extra_data) == null ||
-                            (Nt = Nt.ro_mae_ineligible_scenario) == null
+                          (Dt = t.extra_data) == null ||
+                            (Dt = Dt.ro_mae_ineligible_scenario) == null
                             ? void 0
-                            : Nt.catalog_id,
+                            : Dt.catalog_id,
                         ),
                         da_oe_ineligible_scenario:
-                          (Mt = r("getJSEnumSafe")(
+                          (xt = r("getJSEnumSafe")(
                             r("AdsAemMaeDAOEIneligibleScenario"),
-                            (wt = t.extra_data) == null ||
-                              (wt = wt.ro_mae_ineligible_scenario) == null
+                            ($t = t.extra_data) == null ||
+                              ($t = $t.ro_mae_ineligible_scenario) == null
                               ? void 0
-                              : wt.da_oe_ineligible_scenario,
+                              : $t.da_oe_ineligible_scenario,
                           )) != null
-                            ? Mt
+                            ? xt
                             : void 0,
                         ro_mae_ineligible_scenario:
-                          (At = r("getJSEnumSafe")(
+                          (Pt = r("getJSEnumSafe")(
                             r("AdsAemMaeRoMaeIneligibleScenario"),
-                            (Ft = t.extra_data) == null ||
-                              (Ft = Ft.ro_mae_ineligible_scenario) == null
+                            (Nt = t.extra_data) == null ||
+                              (Nt = Nt.ro_mae_ineligible_scenario) == null
                               ? void 0
-                              : Ft.ro_mae_ineligible_scenario,
+                              : Nt.ro_mae_ineligible_scenario,
                           )) != null
-                            ? At
+                            ? Pt
                             : void 0,
                         universal_link: o(
                           "TypeCoercionUtils",
                         ).coerceEmptyStringToUndefined(
-                          (Ot = t.extra_data) == null ||
-                            (Ot = Ot.ro_mae_ineligible_scenario) == null
+                          (Mt = t.extra_data) == null ||
+                            (Mt = Mt.ro_mae_ineligible_scenario) == null
                             ? void 0
-                            : Ot.universal_link,
+                            : Mt.universal_link,
                         ),
                       }
                     : void 0,
                 self_report_in_review_info:
-                  ((Bt = t.extra_data) == null
+                  ((wt = t.extra_data) == null
                     ? void 0
-                    : Bt.self_report_in_review_info) != null
+                    : wt.self_report_in_review_info) != null
                     ? {
                         report_creation_time: o(
                           "TypeCoercionUtils",
                         ).coerceNonMaybeValue(
-                          (Wt = t.extra_data) == null ||
-                            (Wt = Wt.self_report_in_review_info) == null
+                          (At = t.extra_data) == null ||
+                            (At = At.self_report_in_review_info) == null
                             ? void 0
-                            : Wt.report_creation_time,
+                            : At.report_creation_time,
                           "extra_data.self_report_in_review_info.report_creation_time",
                           i.id,
                         ),
                         report_id: o("TypeCoercionUtils").coerceNonMaybeValue(
-                          (qt = t.extra_data) == null ||
-                            (qt = qt.self_report_in_review_info) == null
+                          (Ft = t.extra_data) == null ||
+                            (Ft = Ft.self_report_in_review_info) == null
                             ? void 0
-                            : qt.report_id,
+                            : Ft.report_id,
                           "extra_data.self_report_in_review_info.report_id",
                           i.id,
                         ),
                       }
                     : void 0,
-                shop_ads_disconnected_identity_info:
-                  ((Ut = t.extra_data) == null
+                shop_ads_disconnected_identity_info: o(
+                  "TypeCoercionUtils",
+                ).coerceEmptyArrayToUndefined(
+                  (Ot = t.extra_data) == null ||
+                    (Ot = Ot.shop_ads_disconnected_identity_info) == null
                     ? void 0
-                    : Ut.shop_ads_disconnected_identity_info) != null
-                    ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (Vt = t.extra_data) == null
-                          ? void 0
-                          : Vt.shop_ads_disconnected_identity_info.map(
-                              function (e) {
-                                return {
-                                  ad_object_id: o(
-                                    "TypeCoercionUtils",
-                                  ).coerceNonMaybeValue(
-                                    e.ad_object_id,
-                                    "extra_data.shop_ads_disconnected_identity_info[].info.ad_object_id",
-                                    i.id,
-                                  ),
-                                };
-                              },
-                            ),
-                      )
-                    : void 0,
-                shop_ads_invalid_product_info:
-                  ((Ht = t.extra_data) == null
+                    : Ot.map(function (e) {
+                        return {
+                          ad_object_id: o(
+                            "TypeCoercionUtils",
+                          ).coerceNonMaybeValue(
+                            e.ad_object_id,
+                            "extra_data.shop_ads_disconnected_identity_info[].info.ad_object_id",
+                            i.id,
+                          ),
+                        };
+                      }),
+                ),
+                shop_ads_invalid_product_info: o(
+                  "TypeCoercionUtils",
+                ).coerceEmptyArrayToUndefined(
+                  (Bt = t.extra_data) == null ||
+                    (Bt = Bt.shop_ads_invalid_product_info) == null
                     ? void 0
-                    : Ht.shop_ads_invalid_product_info) != null
-                    ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (Gt = t.extra_data) == null
-                          ? void 0
-                          : Gt.shop_ads_invalid_product_info.map(function (e) {
-                              return {
-                                ad_object_id: o(
-                                  "TypeCoercionUtils",
-                                ).coerceNonMaybeValue(
-                                  e.ad_object_id,
-                                  "extra_data.shop_ads_invalid_product_info[].ad_object_id",
-                                  i.id,
-                                ),
-                                invalid_reason: o(
-                                  "TypeCoercionUtils",
-                                ).coerceNonMaybeValue(
-                                  String(e.invalid_reason),
-                                  "extra_data.shop_ads_invalid_product_info[].invalid_reason",
-                                  i.id,
-                                ),
-                                product_name: o(
-                                  "TypeCoercionUtils",
-                                ).coerceNonMaybeValue(
-                                  e.product_name,
-                                  "extra_data.shop_ads_invalid_product_info[].product_name",
-                                  i.id,
-                                ),
-                              };
-                            }),
-                      )
-                    : void 0,
+                    : Bt.map(function (e) {
+                        return {
+                          ad_object_id: o(
+                            "TypeCoercionUtils",
+                          ).coerceNonMaybeValue(
+                            e.ad_object_id,
+                            "extra_data.shop_ads_invalid_product_info[].ad_object_id",
+                            i.id,
+                          ),
+                          invalid_reason: o(
+                            "TypeCoercionUtils",
+                          ).coerceNonMaybeValue(
+                            String(e.invalid_reason),
+                            "extra_data.shop_ads_invalid_product_info[].invalid_reason",
+                            i.id,
+                          ),
+                          product_name: o(
+                            "TypeCoercionUtils",
+                          ).coerceNonMaybeValue(
+                            e.product_name,
+                            "extra_data.shop_ads_invalid_product_info[].product_name",
+                            i.id,
+                          ),
+                        };
+                      }),
+                ),
                 shopify_app_installation_uri:
-                  (zt = t.extra_data) == null
+                  (Wt = t.extra_data) == null
                     ? void 0
-                    : zt.shopify_app_installation_uri,
+                    : Wt.shopify_app_installation_uri,
                 signal_diagnostic_issue_info:
-                  ((jt = t.extra_data) == null
+                  ((qt = t.extra_data) == null
                     ? void 0
-                    : jt.signal_diagnostic_issue_info) != null
+                    : qt.signal_diagnostic_issue_info) != null
                     ? {
                         data_source_id: o(
                           "TypeCoercionUtils",
                         ).coerceNonMaybeValue(
-                          (Kt = t.extra_data) == null ||
-                            (Kt = Kt.signal_diagnostic_issue_info) == null
+                          (Ut = t.extra_data) == null ||
+                            (Ut = Ut.signal_diagnostic_issue_info) == null
                             ? void 0
-                            : Kt.data_source_id,
+                            : Ut.data_source_id,
                           "extra_data.signal_diagnostic_issue_info.data_source_id",
                           i.id,
                         ),
@@ -1449,10 +1479,10 @@ __d(
                           "TypeCoercionUtils",
                         ).coerceNonMaybeValue(
                           o("SignalsDataSourcesEnumUtils.facebook").toJSEnum(
-                            (Qt = t.extra_data) == null ||
-                              (Qt = Qt.signal_diagnostic_issue_info) == null
+                            (Vt = t.extra_data) == null ||
+                              (Vt = Vt.signal_diagnostic_issue_info) == null
                               ? void 0
-                              : Qt.data_source_type,
+                              : Vt.data_source_type,
                           ),
                           "extra_data.signal_diagnostic_issue_info.data_source_type",
                           i.id,
@@ -1463,296 +1493,258 @@ __d(
                           o(
                             "SignalsDiagnosticEventEnumUtils.facebook",
                           ).toJSEnum(
-                            (Xt = t.extra_data) == null ||
-                              (Xt = Xt.signal_diagnostic_issue_info) == null
+                            (Ht = t.extra_data) == null ||
+                              (Ht = Ht.signal_diagnostic_issue_info) == null
                               ? void 0
-                              : Xt.diagnostic_type,
+                              : Ht.diagnostic_type,
                           ),
                           "extra_data.signal_diagnostic_issue_info.diagnostic_type",
                           i.id,
                         ),
                         event_name: o("TypeCoercionUtils").coerceNonMaybeValue(
-                          (Yt = t.extra_data) == null ||
-                            (Yt = Yt.signal_diagnostic_issue_info) == null
+                          (Gt = t.extra_data) == null ||
+                            (Gt = Gt.signal_diagnostic_issue_info) == null
                             ? void 0
-                            : Yt.event_name,
+                            : Gt.event_name,
                           "extra_data.signal_diagnostic_issue_info.event_name",
                           i.id,
                         ),
                         traffic_anomaly_drop_percentage:
-                          (Jt =
-                            (Zt = t.extra_data) == null ||
-                            (Zt = Zt.signal_diagnostic_issue_info) == null
+                          (zt =
+                            (jt = t.extra_data) == null ||
+                            (jt = jt.signal_diagnostic_issue_info) == null
                               ? void 0
-                              : Zt.traffic_anomaly_drop_percentage) != null
-                            ? Jt
+                              : jt.traffic_anomaly_drop_percentage) != null
+                            ? zt
                             : void 0,
                         traffic_anomaly_drop_timestamp:
-                          (en =
-                            (tn = t.extra_data) == null ||
-                            (tn = tn.signal_diagnostic_issue_info) == null
+                          (Kt =
+                            (Qt = t.extra_data) == null ||
+                            (Qt = Qt.signal_diagnostic_issue_info) == null
                               ? void 0
-                              : tn.traffic_anomaly_drop_timestamp) != null
-                            ? en
+                              : Qt.traffic_anomaly_drop_timestamp) != null
+                            ? Kt
                             : void 0,
                       }
                     : void 0,
                 signals_data_restriction_info:
-                  ((nn = t.extra_data) == null
+                  ((Xt = t.extra_data) == null
                     ? void 0
-                    : nn.signals_data_restriction_info) != null
+                    : Xt.signals_data_restriction_info) != null
                     ? {
                         restricted_entities:
-                          (rn = t.extra_data) == null ||
-                          (rn = rn.signals_data_restriction_info) == null
+                          (Yt = t.extra_data) == null ||
+                          (Yt = Yt.signals_data_restriction_info) == null
                             ? void 0
-                            : rn.restricted_entities,
+                            : Yt.restricted_entities,
                       }
                     : void 0,
-                signals_event_data_restriction_info:
-                  ((on = t.extra_data) == null
+                signals_event_data_restriction_info: f(
+                  (Jt = t.extra_data) == null
                     ? void 0
-                    : on.signals_event_data_restriction_info) != null
+                    : Jt.signals_event_data_restriction_info,
+                ),
+                signals_mandatory_self_categorization_info:
+                  ((Zt = t.extra_data) == null
+                    ? void 0
+                    : Zt.signals_mandatory_self_categorization_info) != null
                     ? {
-                        affected_conversion_data_sources:
-                          (an =
-                            (ln = t.extra_data) == null ||
-                            (ln = ln.signals_event_data_restriction_info) ==
-                              null ||
-                            (ln = ln.affected_conversion_data_sources) == null
-                              ? void 0
-                              : ln.map(function (e) {
-                                  return babelHelpers.extends({}, e, {
-                                    cen_restricted_events: s(
-                                      e.cen_restricted_events,
-                                    ),
-                                  });
-                                })) != null
-                            ? an
-                            : [],
-                        affected_targeting_data_sources:
-                          (sn =
-                            (un = t.extra_data) == null ||
-                            (un = un.signals_event_data_restriction_info) ==
-                              null ||
-                            (un = un.affected_targeting_data_sources) == null
-                              ? void 0
-                              : un.map(function (e) {
-                                  return babelHelpers.extends({}, e, {
-                                    cen_restricted_events: s(
-                                      e.cen_restricted_events,
-                                    ),
-                                  });
-                                })) != null
-                            ? sn
-                            : [],
-                        current_eu_eligibility:
-                          (cn =
-                            (dn = t.extra_data) == null ||
-                            (dn = dn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : dn.current_eu_eligibility) != null
-                            ? cn
-                            : void 0,
-                        current_row_eligibility:
-                          (mn =
-                            (pn = t.extra_data) == null ||
-                            (pn = pn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : pn.current_row_eligibility) != null
-                            ? mn
-                            : void 0,
-                        future_eu_eligibility:
-                          (_n =
-                            (fn = t.extra_data) == null ||
-                            (fn = fn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : fn.future_eu_eligibility) != null
-                            ? _n
-                            : void 0,
-                        future_row_eligibility:
-                          (gn =
-                            (hn = t.extra_data) == null ||
-                            (hn = hn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : hn.future_row_eligibility) != null
-                            ? gn
-                            : void 0,
-                        grace_period_days_remaining:
-                          (yn =
-                            (Cn = t.extra_data) == null ||
-                            (Cn = Cn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : Cn.grace_period_days_remaining) != null
-                            ? yn
-                            : void 0,
-                        remaining_days_until_enforcement:
-                          (bn =
-                            (vn = t.extra_data) == null ||
-                            (vn = vn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : vn.remaining_days_until_enforcement) != null
-                            ? bn
-                            : 0,
-                        restricted_conversion_data_source_ids:
-                          (Sn =
-                            (Rn = t.extra_data) == null ||
-                            (Rn = Rn.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : Rn.restricted_conversion_data_source_ids) !=
-                          null
-                            ? Sn
-                            : [],
-                        restricted_targeting_data_source_ids:
-                          (Ln =
-                            (En = t.extra_data) == null ||
-                            (En = En.signals_event_data_restriction_info) ==
-                              null
-                              ? void 0
-                              : En.restricted_targeting_data_source_ids) != null
-                            ? Ln
-                            : [],
+                        dataset_id:
+                          t.extra_data
+                            .signals_mandatory_self_categorization_info
+                            .dataset_id,
+                        dataset_name:
+                          t.extra_data
+                            .signals_mandatory_self_categorization_info
+                            .dataset_name,
+                        deadline_time:
+                          t.extra_data
+                            .signals_mandatory_self_categorization_info
+                            .deadline_time,
+                        has_msc_added_restrictions:
+                          t.extra_data
+                            .signals_mandatory_self_categorization_info
+                            .has_msc_added_restrictions,
+                        state: e(
+                          t.extra_data
+                            .signals_mandatory_self_categorization_info.state,
+                        ),
                       }
                     : void 0,
                 singapore_universal_beneficiary_entity_status: r(
                   "getJSEnumSafe",
                 )(
                   r("BusinessVerificationStatus"),
-                  (kn = t.extra_data) == null
+                  (en = t.extra_data) == null
                     ? void 0
-                    : kn.singapore_universal_beneficiary_entity_status,
+                    : en.singapore_universal_beneficiary_entity_status,
                 ),
                 singapore_universal_payer_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
-                  (In = t.extra_data) == null
+                  (tn = t.extra_data) == null
                     ? void 0
-                    : In.singapore_universal_payer_entity_status,
+                    : tn.singapore_universal_payer_entity_status,
                 ),
                 skan_readiness_status: r("getJSEnumSafe")(
                   r("SKANReadinessStatus"),
-                  (Tn = t.extra_data) == null
+                  (nn = t.extra_data) == null
                     ? void 0
-                    : Tn.skan_readiness_status,
+                    : nn.skan_readiness_status,
                 ),
                 taiwan_finserv_beneficiary_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
-                  (Dn = t.extra_data) == null
+                  (rn = t.extra_data) == null
                     ? void 0
-                    : Dn.taiwan_finserv_beneficiary_entity_status,
+                    : rn.taiwan_finserv_beneficiary_entity_status,
                 ),
                 taiwan_finserv_payer_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
-                  (xn = t.extra_data) == null
+                  (on = t.extra_data) == null
                     ? void 0
-                    : xn.taiwan_finserv_payer_entity_status,
+                    : on.taiwan_finserv_payer_entity_status,
                 ),
                 time_until_event_cooldown:
-                  ($n = t.extra_data) == null
+                  (an = t.extra_data) == null
                     ? void 0
-                    : $n.time_until_event_cooldown,
+                    : an.time_until_event_cooldown,
                 time_until_ios_fourteen_campaign_cooldown:
-                  (Pn = t.extra_data) == null
+                  (ln = t.extra_data) == null
                     ? void 0
-                    : Pn.time_until_ios_14_campaign_cooldown,
-                unavailable_event_info: d(
-                  (Nn = t.extra_data) == null
+                    : ln.time_until_ios_14_campaign_cooldown,
+                unavailable_event_info: m(
+                  (sn = t.extra_data) == null
                     ? void 0
-                    : Nn.unavailable_event_info,
+                    : sn.unavailable_event_info,
                 ),
                 universal_beneficiary_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
-                  (Mn = t.extra_data) == null
+                  (un = t.extra_data) == null
                     ? void 0
-                    : Mn.universal_beneficiary_entity_status,
+                    : un.universal_beneficiary_entity_status,
                 ),
                 universal_payer_entity_status: r("getJSEnumSafe")(
                   r("BusinessVerificationStatus"),
-                  (wn = t.extra_data) == null
+                  (cn = t.extra_data) == null
                     ? void 0
-                    : wn.universal_payer_entity_status,
+                    : cn.universal_payer_entity_status,
                 ),
                 validation_error: void 0,
                 web_only_deprecation_adgroup_ids:
-                  (An =
-                    (Fn = t.extra_data) == null
+                  (dn =
+                    (mn = t.extra_data) == null
                       ? void 0
-                      : Fn.web_only_deprecation_adgroup_ids) != null
-                    ? An
+                      : mn.web_only_deprecation_adgroup_ids) != null
+                    ? dn
                     : void 0,
                 whatsapp_business_account_appeal_status:
-                  (On =
-                    (Bn = t.extra_data) == null
+                  (pn =
+                    (_n = t.extra_data) == null
                       ? void 0
-                      : Bn.whatsapp_business_account_appeal_status) != null
-                    ? On
+                      : _n.whatsapp_business_account_appeal_status) != null
+                    ? pn
                     : void 0,
                 whatsapp_business_account_id:
-                  (Wn =
-                    (qn = t.extra_data) == null
+                  (fn =
+                    (gn = t.extra_data) == null
                       ? void 0
-                      : qn.whatsapp_business_account_id) != null
-                    ? Wn
+                      : gn.whatsapp_business_account_id) != null
+                    ? fn
                     : void 0,
                 whatsapp_business_account_name:
-                  (Un =
-                    (Vn = t.extra_data) == null
+                  (hn =
+                    (yn = t.extra_data) == null
                       ? void 0
-                      : Vn.whatsapp_business_account_name) != null
-                    ? Un
+                      : yn.whatsapp_business_account_name) != null
+                    ? hn
                     : void 0,
                 whatsapp_business_account_restriction_end_date:
-                  (Hn =
-                    (Gn = t.extra_data) == null
+                  (Cn =
+                    (bn = t.extra_data) == null
                       ? void 0
-                      : Gn.whatsapp_business_account_restriction_end_date) !=
+                      : bn.whatsapp_business_account_restriction_end_date) !=
                   null
-                    ? Hn
+                    ? Cn
+                    : void 0,
+                whatsapp_onboarding_request_business_name:
+                  (vn =
+                    (Sn = t.extra_data) == null
+                      ? void 0
+                      : Sn.whatsapp_onboarding_request_business_name) != null
+                    ? vn
+                    : void 0,
+                whatsapp_onboarding_request_creation_time:
+                  (Rn =
+                    (Ln = t.extra_data) == null
+                      ? void 0
+                      : Ln.whatsapp_onboarding_request_creation_time) != null
+                    ? Rn
+                    : void 0,
+                whatsapp_onboarding_request_expiration_time:
+                  (En =
+                    (kn = t.extra_data) == null
+                      ? void 0
+                      : kn.whatsapp_onboarding_request_expiration_time) != null
+                    ? En
+                    : void 0,
+                whatsapp_onboarding_requestor_name:
+                  (In =
+                    (Tn = t.extra_data) == null
+                      ? void 0
+                      : Tn.whatsapp_onboarding_requestor_name) != null
+                    ? In
                     : void 0,
                 whatsapp_phone_number:
-                  (zn =
-                    (jn = t.extra_data) == null
+                  (Dn =
+                    (xn = t.extra_data) == null
                       ? void 0
-                      : jn.whatsapp_phone_number) != null
-                    ? zn
+                      : xn.whatsapp_phone_number) != null
+                    ? Dn
+                    : void 0,
+                whatsapp_pn_fix_block_reason:
+                  ($n =
+                    (Pn = t.extra_data) == null
+                      ? void 0
+                      : Pn.whatsapp_pn_fix_block_reason) != null
+                    ? $n
                     : void 0,
                 whatsapp_template_id:
-                  (Kn =
-                    (Qn = t.extra_data) == null
+                  (Nn =
+                    (Mn = t.extra_data) == null
                       ? void 0
-                      : Qn.whatsapp_template_id) != null
-                    ? Kn
+                      : Mn.whatsapp_template_id) != null
+                    ? Nn
                     : void 0,
                 whatsapp_template_rejection_reason:
-                  (Xn = r("getJSEnumSafe")(
+                  (wn = r("getJSEnumSafe")(
                     r("WhatsAppBusinessHSMRejectionReason"),
-                    (Yn = t.extra_data) == null
+                    (An = t.extra_data) == null
                       ? void 0
-                      : Yn.whatsapp_template_rejection_reason,
+                      : An.whatsapp_template_rejection_reason,
                   )) != null
-                    ? Xn
+                    ? wn
                     : void 0,
                 whatsapp_template_status:
-                  (Jn = r("getJSEnumSafe")(
+                  (Fn = r("getJSEnumSafe")(
                     r("WhatsAppBusinessHSMStatus"),
-                    (Zn = t.extra_data) == null
+                    (On = t.extra_data) == null
                       ? void 0
-                      : Zn.whatsapp_template_status,
+                      : On.whatsapp_template_status,
                   )) != null
-                    ? Jn
+                    ? Fn
                     : void 0,
                 whatsapp_template_top_block_reason:
-                  (er =
-                    (tr = t.extra_data) == null
+                  (Bn =
+                    (Wn = t.extra_data) == null
                       ? void 0
-                      : tr.whatsapp_template_top_block_reason) != null
-                    ? er
+                      : Wn.whatsapp_template_top_block_reason) != null
+                    ? Bn
+                    : void 0,
+                youth_age_cutoff:
+                  (qn =
+                    (Un = t.extra_data) == null
+                      ? void 0
+                      : Un.youth_age_cutoff) != null
+                    ? qn
                     : void 0,
               })
             : void 0,
@@ -1770,7 +1762,7 @@ __d(
         }),
       };
     }
-    l.coerceGraphQLSpecToGraphAPI = m;
+    l.coerceGraphQLSpecToGraphAPI = g;
   },
   98,
 );

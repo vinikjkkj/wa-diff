@@ -2,18 +2,20 @@ __d(
   "AdsPagePostDataManager",
   [
     "fbt",
+    "invariant",
     "AdsBaseDataManager",
     "AdsGraphAPI",
     "AdsPagePostBatchLoadErrorDataAction",
     "AdsPagePostBatchLoadedDataAction",
     "AdsPostFields",
+    "adsObserveRuntimeType",
     "adsPagePostResponseShaper",
     "promiseDone",
   ],
-  function (t, n, r, o, a, i, l, s) {
+  function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     var e = "U",
-      u = (function (t) {
+      c = (function (t) {
         function n() {
           return t.apply(this, arguments) || this;
         }
@@ -35,12 +37,23 @@ __d(
                 .batched()
                 .get({
                   date_format: e,
-                  fields: o("AdsPostFields").getFieldsWithAdAccountId(),
+                  fields: o("AdsPostFields").getPagePostObjectFields(),
                   execution_options: ["validate_only"],
                 }),
               function (e) {
-                var o = r("adsPagePostResponseShaper")(e);
-                return t.__handleSuccess(["load"], n, null, o);
+                (o("adsObserveRuntimeType").adsObserveRuntimeType(
+                  "page_post_response",
+                  "PagePostResponseType",
+                  e,
+                ),
+                  e.sponsor_tags != null &&
+                    o("adsObserveRuntimeType").adsObserveRuntimeType(
+                      "page_post_sponsor_tags",
+                      "PagePostResponseType['sponsor_tags']",
+                      e.sponsor_tags,
+                    ));
+                var a = r("adsPagePostResponseShaper")(e);
+                return t.__handleSuccess(["load"], n, null, a);
               },
               function (e) {
                 return t.__handleError(["load"], n, null, e);
@@ -51,7 +64,7 @@ __d(
             r("AdsPagePostBatchLoadedDataAction").dispatch(
               { posts: t, versions: n },
               {
-                line: "58",
+                line: "76",
                 module: "AdsPagePostDataManager.js",
                 moduleID: i.id,
               },
@@ -66,21 +79,24 @@ __d(
               r("AdsPagePostBatchLoadErrorDataAction").dispatch(
                 { errors: o, versions: n },
                 {
-                  line: "73",
+                  line: "90",
                   module: "AdsPagePostDataManager.js",
                   moduleID: i.id,
                 },
               ));
           }),
           (a.__getObjectTypeLabel = function () {
-            return s._(/*BTDS*/ "Page post");
+            return s._(/*BTDS*/ "");
+          }),
+          (a.delete = function (t) {
+            u(0, 1537, this.constructor.name, "delete");
           }),
           n
         );
       })(r("AdsBaseDataManager")),
-      c = new u(),
-      d = c;
-    l.default = d;
+      d = new c(),
+      m = d;
+    l.default = m;
   },
   226,
 );

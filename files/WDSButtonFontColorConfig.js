@@ -40,6 +40,23 @@ __d(
           }
           break;
         }
+        case "gray": {
+          switch (t) {
+            case "default": {
+              r = "contentActionDefault";
+              break;
+            }
+            case "destructive": {
+              r = "secondaryNegativeEmphasized";
+              break;
+            }
+            case "media": {
+              r = "persistentAlwaysWhite";
+              break;
+            }
+          }
+          break;
+        }
         case "outline": {
           switch (t) {
             case "default": {

@@ -15,14 +15,14 @@ __d(
         return (
           a === void 0 && (a = r("immutable").Map()),
           (i = e.call(this, t, n, Array.from(a.keys())) || this),
-          (i.$AdsICPlacementWithCap1 = o),
-          (i.$AdsICPlacementWithCap2 = o),
-          (i.$AdsICPlacementWithCap3 = new (r("AdsICFilterIfNoLeftSpace"))(
-            i.$AdsICPlacementWithCap2,
+          (i.$AdsICPlacementWithCap$p_1 = o),
+          (i.$AdsICPlacementWithCap$p_2 = o),
+          (i.$AdsICPlacementWithCap$p_3 = new (r("AdsICFilterIfNoLeftSpace"))(
+            i.$AdsICPlacementWithCap$p_2,
           )),
-          (i.$AdsICPlacementWithCap4 = a),
-          (i.$AdsICPlacementWithCap5 = a),
-          (i.$AdsICPlacementWithCap6 = a.map(function (e) {
+          (i.$AdsICPlacementWithCap$p_4 = a),
+          (i.$AdsICPlacementWithCap$p_5 = a),
+          (i.$AdsICPlacementWithCap$p_6 = a.map(function (e) {
             return new (r("AdsICFilterIfNoLeftSpace"))(e);
           })),
           i
@@ -32,15 +32,15 @@ __d(
       var n = t.prototype;
       return (
         (n.getAvailableCap = function () {
-          return this.$AdsICPlacementWithCap2;
+          return this.$AdsICPlacementWithCap$p_2;
         }),
         (n.resetCap = function () {
           var e = this,
-            t = this.$AdsICPlacementWithCap1,
+            t = this.$AdsICPlacementWithCap$p_1,
             n = this.__visibleMessages.size;
-          ((this.$AdsICPlacementWithCap2 = t - n),
-            (this.$AdsICPlacementWithCap5 = this.$AdsICPlacementWithCap4.map(
-              function (t, n) {
+          ((this.$AdsICPlacementWithCap$p_2 = t - n),
+            (this.$AdsICPlacementWithCap$p_5 =
+              this.$AdsICPlacementWithCap$p_4.map(function (t, n) {
                 var r,
                   o,
                   a =
@@ -51,17 +51,16 @@ __d(
                       ? r
                       : 0;
                 return t - a;
-              },
-            )),
+              })),
             o("AHGLogUtils").logResetCap(
               this.getName(),
-              this.$AdsICPlacementWithCap2,
+              this.$AdsICPlacementWithCap$p_2,
             ));
         }),
         (n.__customLogicForShowingMessage = function (t, n, r) {
           var e = t.moveAllowlistedToFront();
-          (this.$AdsICPlacementWithCap7(e, n, r),
-            this.$AdsICPlacementWithCap8(e));
+          (this.$AdsICPlacementWithCap$p_7(e, n, r),
+            this.$AdsICPlacementWithCap$p_8(e));
         }),
         (n.__updateCapIfNewVisibleMessageAdded = function (t, n, r) {
           (t || r) && this.__updateCap(n);
@@ -71,47 +70,50 @@ __d(
           return (this.__updateCapIfNewVisibleMessageAdded(t, n, r), t);
         }),
         (n.__updateCap = function (t) {
-          this.$AdsICPlacementWithCap2 = Math.max(
+          this.$AdsICPlacementWithCap$p_2 = Math.max(
             0,
-            this.$AdsICPlacementWithCap2 - 1,
+            this.$AdsICPlacementWithCap$p_2 - 1,
           );
           var e = t.getMessageGroup();
           if (e != null) {
             var n;
-            this.$AdsICPlacementWithCap5 = this.$AdsICPlacementWithCap5.set(
-              e,
-              Math.max(
-                0,
-                ((n = this.$AdsICPlacementWithCap5.get(e)) != null ? n : 0) - 1,
-              ),
-            );
+            this.$AdsICPlacementWithCap$p_5 =
+              this.$AdsICPlacementWithCap$p_5.set(
+                e,
+                Math.max(
+                  0,
+                  ((n = this.$AdsICPlacementWithCap$p_5.get(e)) != null
+                    ? n
+                    : 0) - 1,
+                ),
+              );
           }
         }),
-        (n.$AdsICPlacementWithCap7 = function (t, n, o) {
+        (n.$AdsICPlacementWithCap$p_7 = function (t, n, o) {
           var e = this;
           t.getAll().forEach(function (t) {
             var a = t.getMessageGroup(),
               i = null;
             (a != null &&
-              ((i = e.$AdsICPlacementWithCap6.get(a)),
+              ((i = e.$AdsICPlacementWithCap$p_6.get(a)),
               r("observeRuntimeType")(
                 i,
                 "AdsICPlacementWithCap.messageGroupCapRule",
               ),
-              i.setAvailableCap(e.$AdsICPlacementWithCap5.get(a))),
-              e.$AdsICPlacementWithCap3.setAvailableCap(
-                e.$AdsICPlacementWithCap2,
+              i.setAvailableCap(e.$AdsICPlacementWithCap$p_5.get(a))),
+              e.$AdsICPlacementWithCap$p_3.setAvailableCap(
+                e.$AdsICPlacementWithCap$p_2,
               ));
             var l = i == null || i.filter(t, n),
-              s = e.$AdsICPlacementWithCap3.filter(t, n);
+              s = e.$AdsICPlacementWithCap$p_3.filter(t, n);
             l && s
               ? e.__checkQEAndShowMessage(t, n, o)
               : i != null && !l
                 ? e.__updateInvalidMessage(i, t)
-                : e.__updateInvalidMessage(e.$AdsICPlacementWithCap3, t);
+                : e.__updateInvalidMessage(e.$AdsICPlacementWithCap$p_3, t);
           });
         }),
-        (n.$AdsICPlacementWithCap8 = function (t) {
+        (n.$AdsICPlacementWithCap$p_8 = function (t) {
           var e = t.getAll();
           e.size == 0 ||
             this.__visibleMessages.size == 0 ||

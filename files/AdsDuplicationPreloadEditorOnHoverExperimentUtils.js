@@ -3,29 +3,33 @@ __d(
   ["AdsInterfacesLogger", "gkx", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e, t) {
-      var n;
+    function e(e) {
+      var t;
       r("AdsInterfacesLogger").log({
         data:
-          ((n = {}),
-          (n.message = "logged"),
-          (n.event_source = e),
-          (n.is_enabled = t),
-          n),
+          ((t = {}),
+          (t.message = "logged"),
+          (t.event_source = "HOVER_BUTTON"),
+          (t.is_enabled = e),
+          t),
         eventName: "ads_duplication_preload_editor_hover_exposure_point",
       });
     }
     function s() {
-      var e;
-      return (e = r("qex")._("452")) != null ? e : !1;
+      var e,
+        t = (e = r("qex")._("452")) != null ? e : !1,
+        n = r("gkx")("28357");
+      return t || n;
     }
     function u() {
-      var e;
-      return (e = r("qex")._("605")) != null ? e : !1;
+      var e,
+        t = (e = r("qex")._("605")) != null ? e : !1,
+        n = r("gkx")("28360");
+      return t || n;
     }
-    function c(t) {
-      var n = s();
-      return (e(t, n), n);
+    function c() {
+      var t = s();
+      return (e(t), t);
     }
     function d() {
       return m(!0);

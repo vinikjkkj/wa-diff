@@ -2,9 +2,9 @@ __d(
   "navigateToProductInsightsWithDefaultTab",
   [
     "AdsManagerRelayEnvironment",
+    "AdsPLRAlphaBetaCheckUtil",
     "AdsReportBuilderRoutingActions",
     "RelayHooks",
-    "isPLR26Q1BetaFeaturesEnabled",
     "navigateToProductInsightsWithDefaultTabQuery.graphql",
   ],
   function (t, n, r, o, a, i, l) {
@@ -29,7 +29,14 @@ __d(
       );
     }
     function c(e, t, n) {
-      if (!r("isPLR26Q1BetaFeaturesEnabled")() || e == null) {
+      if (
+        !o(
+          "AdsPLRAlphaBetaCheckUtil",
+        ).isAllowedForPlrWithAlphaBetaCheckNoExposure(
+          "navigateToProductInsightsWithDefaultTab",
+        ) ||
+        e == null
+      ) {
         o("AdsReportBuilderRoutingActions").navigateWithParams(
           t,
           function () {},

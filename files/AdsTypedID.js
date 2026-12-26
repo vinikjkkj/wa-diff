@@ -19,54 +19,30 @@ __d(
     function _(e) {
       return e.map(d);
     }
-    function f(e) {
-      return e.map(m);
-    }
-    function g(e) {
-      return e.map(p);
-    }
-    function h(t) {
+    function f(t) {
       return !e || r("isStringNullOrEmpty")(t) ? t : t.slice(0, -s.length);
     }
-    function y(t) {
-      return !e || r("isStringNullOrEmpty")(t) ? t : t.slice(0, -u.length);
+    function g(e) {
+      return e.map(f);
     }
-    function C(t) {
-      return !e || r("isStringNullOrEmpty")(t) ? t : t.slice(0, -c.length);
-    }
-    function b(e) {
-      return e.map(h);
-    }
-    function v(e) {
-      return e.map(y);
-    }
-    function S(e) {
-      return e.map(C);
-    }
-    function R(t) {
+    function h(t) {
       return !e || r("isStringNullOrEmpty")(t) ? !0 : t.endsWith(s);
     }
-    function L(t) {
+    function y(t) {
       return !e || r("isStringNullOrEmpty")(t) ? !0 : t.endsWith(u);
     }
-    function E(t) {
+    function C(t) {
       return !e || r("isStringNullOrEmpty")(t) ? !0 : t.endsWith(c);
     }
     ((l.fbidToAdgroupTypedID = d),
       (l.fbidToCampaignTypedID = m),
       (l.fbidToCampaignGroupTypedID = p),
       (l.fbidArrayToAdgroupTypedIDArray = _),
-      (l.fbidArrayToCampaignTypedIDArray = f),
-      (l.fbidArrayToCampaignGroupTypedIDArray = g),
-      (l.adgroupTypedIDToFBID = h),
-      (l.campaignTypedIDToFBID = y),
-      (l.campaignGroupTypedIDToFBID = C),
-      (l.adgroupTypedIDArrayToFBIDArray = b),
-      (l.campaignTypedIDArrayToFBIDArray = v),
-      (l.campaignGroupTypedIDArrayToFBIDArray = S),
-      (l.isAdgroupTypedID = R),
-      (l.isCampaignTypedID = L),
-      (l.isCampaignGroupTypedID = E));
+      (l.adgroupTypedIDToFBID = f),
+      (l.adgroupTypedIDArrayToFBIDArray = g),
+      (l.isAdgroupTypedID = h),
+      (l.isCampaignTypedID = y),
+      (l.isCampaignGroupTypedID = C));
   },
   98,
 );

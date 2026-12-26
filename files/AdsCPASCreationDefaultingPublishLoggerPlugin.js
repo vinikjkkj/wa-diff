@@ -1,18 +1,27 @@
 __d(
   "AdsCPASCreationDefaultingPublishLoggerPlugin",
-  ["AdAsyncRequestStatus", "AdsDefaultsLoggingUtils", "AdsDraftFragmentStore"],
+  [
+    "AdAsyncRequestStatus",
+    "AdsDefaultsLoggingUtils",
+    "AdsDraftFragmentStore",
+    "observeRuntimeType",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
+      r("observeRuntimeType")(
+        e,
+        "AdsCPASCreationDefaultingPublishLoggerPlugin.buildSpecFromFragment.fragment",
+      );
       var t = {};
       if ((e == null ? void 0 : e.values) == null) return t;
       for (var n of e.values)
         if (n.field != null) {
-          var r = n.new_value;
+          var o = n.new_value;
           try {
-            t[n.field] = JSON.parse(r);
+            t[n.field] = JSON.parse(o);
           } catch (e) {
-            t[n.field] = r;
+            t[n.field] = o;
           }
         }
       return t;

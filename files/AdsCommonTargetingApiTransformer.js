@@ -15,28 +15,29 @@ __d(
     "ads-app-platforms",
     "ads-mobile-operating-systems",
     "ads-mobile-platforms",
+    "adsObserveRuntimeType",
     "adsTargetingLocationGetLocationsCount",
-    "gkx",
-    "justknobx",
     "trimObject",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = new Map(),
-      s = "2.0",
-      u = "2.0",
-      c = "10.0";
-    function d(e) {
+    var e,
+      s,
+      u = new Map(),
+      c = "2.0",
+      d = "2.0",
+      m = "10.0";
+    function p(e) {
       return e;
     }
-    function m(e, t, n) {
+    function _(e, t, n) {
       var r = {};
       return ((r[t] = e[o("AdsUtils").underscoreKey(t)] || n), r);
     }
-    function p(e) {
+    function f(e) {
       return o("AdsCustomAudienceApiWhitelist").applyCustomAudienceWhitelist(e);
     }
-    var _ = {
+    var g = {
       ageMax: r("AdsValidationConsts").maxAge,
       ageMin: r("AdsValidationConsts").minAgeDefault,
       fbDealID: null,
@@ -63,30 +64,30 @@ __d(
         { type: r("AdsFlexibleTargetingConstants").ITEM_TYPE.INCLUDE_ANY },
       ],
     };
-    function f(e, t) {
+    function h(e, t) {
       var n = t.ageMinLimit || r("AdsValidationConsts").minAge;
       return Math.max(e, n);
     }
-    function g(e, t, n, r, a, i, l) {
+    function y(e, t, n, r, a, i, l) {
       if (!e) return [];
-      var d, m;
+      var s, u;
       if (e === o("ads-mobile-operating-systems").operatingSystems.IOS)
-        ((d = !t && n ? s : t), (m = n));
+        ((s = !t && n ? c : t), (u = n));
       else if (e === o("ads-mobile-operating-systems").operatingSystems.ANDROID)
-        ((d = !r && a ? u : r), (m = a));
+        ((s = !r && a ? d : r), (u = a));
       else if (
         e === o("ads-mobile-operating-systems").operatingSystems.WINDOWS
       ) {
         var p = i == null ? void 0 : i.toString();
         (p != null && p.indexOf(",") >= 0 && (p = p.split(",")[0]),
-          (d = !i && l ? c : p),
-          (m = l));
+          (s = !i && l ? m : p),
+          (u = l));
       }
-      m === "None" && (m = null);
-      var _ = d ? e + "_ver_" + d + (m ? "_to_" + m : "_and_above") : e;
+      u === "None" && (u = null);
+      var _ = s ? e + "_ver_" + s + (u ? "_to_" + u : "_and_above") : e;
       return [_];
     }
-    function h(e) {
+    function C(e) {
       var t = e.user_os || [],
         n = { userOs: t };
       return (
@@ -123,17 +124,15 @@ __d(
         n
       );
     }
-    function y(e, t) {
-      return (
-        (t = t || []),
-        e === o("ads-mobile-operating-systems").operatingSystems.IOS
-          ? t.filter(o("ads-mobile-platforms").isIosDevice)
-          : e === o("ads-mobile-operating-systems").operatingSystems.ANDROID
-            ? t.filter(o("ads-mobile-platforms").isAndroidDevice)
-            : []
-      );
+    function b(e, t) {
+      var n = t || [];
+      return e === o("ads-mobile-operating-systems").operatingSystems.IOS
+        ? n.filter(o("ads-mobile-platforms").isIosDevice)
+        : e === o("ads-mobile-operating-systems").operatingSystems.ANDROID
+          ? n.filter(o("ads-mobile-platforms").isAndroidDevice)
+          : [];
     }
-    function C(e) {
+    function v(e) {
       var t = r("AdsMobileDeviceTypes"),
         n = e.user_device || [];
       return (
@@ -141,28 +140,28 @@ __d(
         { mobileDevices: n }
       );
     }
-    function b(e, t) {
+    function S(e, t) {
       var n = {};
       return ((n[t] = e[o("AdsUtils").underscoreKey(t)]), n);
     }
-    function v(e) {
+    function R(e) {
       return { excludedUserDevice: e.excluded_user_device || [] };
     }
-    var S = { WIFI: "Wifi", "3G": "3G" };
-    function R(e) {
-      return e ? [S.WIFI] : [];
+    var L = { WIFI: "Wifi", "3G": "3G" };
+    function E(e) {
+      return e ? [L.WIFI] : [];
     }
-    function L(e) {
+    function k(e) {
       var t = e.wireless_carrier,
         n = { wifiOnly: !1 };
-      return (t && t.length && t[0] === S.WIFI && (n.wifiOnly = !0), n);
+      return (t && t.length && t[0] === L.WIFI && (n.wifiOnly = !0), n);
     }
-    function E(e, t, n) {
+    function I(e, t, n) {
       if (e !== !1) return [];
       for (var r = [], o = n; o <= t; o++) r.push(o);
       return r;
     }
-    function k(e) {
+    function T(e) {
       var t = e.college_years,
         n = { targetAllGraduationYears: !0 };
       return (
@@ -174,17 +173,27 @@ __d(
         n
       );
     }
-    function I(e) {
+    function D(e) {
+      var t = e || {};
       return (
-        (e = e || {}),
-        Array.isArray(e) && (e = {}),
-        o("AdsTargetingLocationDataTransformer").convertKeyToString(e)
+        Array.isArray(t) && (t = {}),
+        o("AdsTargetingLocationDataTransformer").convertKeyToString(t)
       );
     }
-    function T(e, t) {
+    function x(e, t) {
       var n, a, i, l, s, u, c, d, m, p, _, f, g, h, y, C;
       if (e == null) return {};
-      var b = {
+      var b = r("adsTargetingLocationGetLocationsCount")(e),
+        v = null;
+      if (b) {
+        var S,
+          R = t
+            ? r("LocationConstants").DEFAULT_EXCLUSION_LOCATION_TYPES
+            : r("LocationConstants").DEFAULT_LOCATION_TYPES;
+        v = (S = e.location_types) != null ? S : R;
+      }
+      var L = babelHelpers.extends(
+        {
           country_groups:
             (n =
               (a = e.country_groups) == null
@@ -400,59 +409,47 @@ __d(
               })
             : [],
         },
-        v = r("adsTargetingLocationGetLocationsCount")(e);
-      if (v) {
-        var S,
-          R = t
-            ? r("LocationConstants").DEFAULT_EXCLUSION_LOCATION_TYPES
-            : r("LocationConstants").DEFAULT_LOCATION_TYPES,
-          L = (S = e.location_types) != null ? S : R;
-        (!t &&
-          r("gkx")("13547") &&
-          r("justknobx")._("32") &&
-          !L.includes("frequently_in") &&
-          (L = [].concat(L, ["frequently_in"])),
-          (b.location_types = L));
-      }
-      return b;
-    }
-    function D(e) {
-      return T(e, !1);
-    }
-    function x(e) {
-      return { geoLocations: I(e.geo_locations) };
+        v != null ? { location_types: v } : null,
+      );
+      return L;
     }
     function $(e) {
-      return T(e, !0);
+      return x(e, !1);
     }
     function P(e) {
-      return { excludedGeoLocations: I(e.excluded_geo_locations) };
+      return { geoLocations: D(e.geo_locations) };
     }
     function N(e) {
-      return e || [];
+      return x(e, !0);
     }
     function M(e) {
+      return { excludedGeoLocations: D(e.excluded_geo_locations) };
+    }
+    function w(e) {
+      return e || [];
+    }
+    function A(e) {
       return {
         contextualTargetingCategories: e.contextual_targeting_categories || [],
       };
     }
-    function w(e) {
-      e = e || [];
-      var t = [];
+    function F(e) {
+      var t = e || [],
+        n = [];
       return (
-        e.forEach(function (e) {
+        t.forEach(function (e) {
           if (!(Object.keys(e).length <= 1)) {
             if (
               e.type ===
               r("AdsFlexibleTargetingConstants").ITEM_TYPE.INCLUDE_ALL
             )
-              Object.keys(e).forEach(function (n) {
-                if (n !== "type") {
+              Object.keys(e).forEach(function (t) {
+                if (t !== "type") {
                   var r,
-                    o = (r = e[n]) != null ? r : [];
+                    o = (r = e[t]) != null ? r : [];
                   o.forEach(function (e) {
                     var r = {};
-                    ((r[n] = [e]), t.push(r));
+                    ((r[t] = [e]), n.push(r));
                   });
                 }
               });
@@ -460,40 +457,40 @@ __d(
               e.type ===
               r("AdsFlexibleTargetingConstants").ITEM_TYPE.INCLUDE_ANY
             ) {
-              var n = {};
-              (Object.keys(e).forEach(function (t) {
-                t !== "type" &&
-                  (t === "custom_audiences" && e[t] != null
-                    ? (n[t] = p(e[t]))
-                    : (n[t] = e[t]));
+              var t = {};
+              (Object.keys(e).forEach(function (n) {
+                n !== "type" &&
+                  (n === "custom_audiences" && e[n] != null
+                    ? (t[n] = f(e[n]))
+                    : (t[n] = e[n]));
               }),
-                t.push(n));
+                n.push(t));
             }
           }
         }),
-        t
+        n
       );
     }
-    function A(e) {
-      e = e || [];
-      var t = {};
+    function O(e) {
+      var t = e || [],
+        n = {};
       return (
-        e.forEach(function (e) {
+        t.forEach(function (e) {
           Object.keys(e).length <= 1 ||
             (e.type ===
               r("AdsFlexibleTargetingConstants").ITEM_TYPE.EXCLUDE_ANY &&
-              Object.keys(e).forEach(function (n) {
-                n !== "type" &&
-                  ((t[n] = t[n] || []), (t[n] = t[n].concat(e[n])));
+              Object.keys(e).forEach(function (t) {
+                t !== "type" &&
+                  ((n[t] = n[t] || []), (n[t] = n[t].concat(e[t])));
               }));
         }),
-        t
+        n
       );
     }
-    function F(e) {
-      return O(e);
+    function B(e) {
+      return W(e);
     }
-    function O(e) {
+    function W(e) {
       var t = [];
       return (
         Object.keys(e).forEach(function (n) {
@@ -507,11 +504,11 @@ __d(
             ((o[n] = e[n]), t.push(o));
           }
         }),
-        t.push.apply(t, W(e.flexible_spec, e.exclusions)),
-        { flexibleSpec: H(t) }
+        t.push.apply(t, U(e.flexible_spec, e.exclusions)),
+        { flexibleSpec: oe(t) }
       );
     }
-    function B(e, t) {
+    function q(e, t) {
       var n, o, a;
       switch (t) {
         case r("LocationConstants").CITIES:
@@ -544,7 +541,7 @@ __d(
         }
       }
     }
-    function W(e, t) {
+    function U(e, t) {
       var n = [];
       return (
         e &&
@@ -578,194 +575,215 @@ __d(
         n
       );
     }
-    function q(e) {
-      return _[e];
+    function V(e) {
+      return g[e];
     }
-    var U = {
-        ageMax: { getter: d, from: m },
-        ageMin: { getter: f, from: m },
-        ageRange: { getter: d, from: m },
-        genders: { getter: d, from: m },
-        interests: { getter: d, from: m },
-        userAdclusters: { getter: d, from: m },
-        conjunctiveUserAdclusters: { getter: d, from: m },
-        customAudiences: { getter: p, from: m },
-        prospectingAudience: { getter: d, from: m },
-        excludedCustomAudiences: { getter: p, from: m },
-        dynamicAudienceIds: { getter: d, from: m },
-        excludedDynamicAudienceIds: { getter: d, from: m },
-        excludedProductAudienceSpecs: { getter: d, from: m },
-        productAudienceSpecs: { getter: d, from: m },
-        connections: { getter: d, from: m },
-        excludedConnections: { getter: d, from: m },
-        excludedPublisherCategories: { getter: d, from: m },
-        excludedPublisherListIDs: { getter: d, from: m },
-        brandSafetyContentFilterLevels: { getter: d, from: m },
-        excludedBrandSafetyContentTypes: { getter: d, from: m },
-        instreamVideoSkippableExcluded: { getter: d, from: m },
-        publisherVisibilityCategories: { getter: d, from: m },
-        friendsOfConnections: { getter: d, from: m },
-        fbDealID: { getter: d, from: m },
-        engagementSpecs: { getter: d, from: m },
-        excludedEngagementSpecs: { getter: d, from: m },
-        interestedIn: { getter: d, from: m },
-        relationshipStatuses: { getter: d, from: m },
-        familyStatuses: { getter: d, from: m },
-        industries: { getter: d, from: m },
-        lifeEvents: { getter: d, from: m },
-        politics: { getter: d, from: m },
-        income: { getter: d, from: m },
-        netWorth: { getter: d, from: m },
-        homeType: { getter: d, from: m },
-        homeOwnership: { getter: d, from: m },
-        homeValue: { getter: d, from: m },
-        ethnicAffinity: { getter: d, from: m },
-        generation: { getter: d, from: m },
-        householdComposition: { getter: d, from: m },
-        moms: { getter: d, from: m },
-        officeType: { getter: d, from: m },
-        locales: { getter: d, from: m },
-        timezones: { getter: d, from: m },
-        targetingOptimization: { getter: d, from: m },
-        targetingRelaxationTypes: { getter: d, from: m },
-        targetingAutomation: { getter: d, from: m },
-        tafeCaMitigationStrategy: { getter: d, from: m },
-        educationMajors: { getter: d, from: m },
-        educationSchools: { getter: d, from: m },
-        workEmployers: { getter: d, from: m },
-        workPositions: { getter: d, from: m },
-        behaviors: { getter: d, from: m },
-        gatekeepers: { getter: d, from: m },
-        followProfiles: { getter: d, from: m },
-        followProfilesNegative: { getter: d, from: m },
-        excludedUserAdclusters: { getter: d, from: m },
-        pageTypes: { getter: d, from: m },
-        appInstallState: { getter: d, from: m },
-        installStateApplication: { getter: d, from: m },
-        placePageSetIDs: { getter: d, from: m },
-        alternateAutoTargetingOption: { getter: d, from: m },
-        directInstallDevices: { getter: d, from: b },
-        userOs: { getter: g, from: h },
-        userDevice: { getter: y, from: C },
-        excludedUserDevice: { getter: d, from: v },
-        wirelessCarrier: { getter: R, from: L },
-        collegeYears: { getter: E, from: k },
-        educationStatuses: { getter: d, from: m },
-        geoLocations: { getter: D, from: x },
-        excludedGeoLocations: { getter: $, from: P },
-        contextualTargetingCategories: { getter: N, from: M },
-        flexibleSpec: { getter: w, from: O },
-        exclusions: { getter: A, from: F },
-        catalogBasedTargeting: { getter: d, from: m },
-        marketingMessageTargeting: { getter: d, from: m },
-        marketingMessageChannels: { getter: d, from: m },
-        subscriberUniverse: { getter: d, from: m },
-        userAgeUnknown: { getter: d, from: m },
-      },
-      V = {
-        fromApi: function (n, a, i) {
-          var t = {};
-          return (
-            o("AdsAPISpec").TARGETING_FIELDS.forEach(function (r) {
-              var a,
-                l = (a = e.get(r)) != null ? a : o("AdsUtils").underscoreKey(r);
-              if ((e.set(r, l), !(i && !n[l]))) {
-                var s = _[r],
-                  u = U[r].from;
-                if (u === m)
-                  r === "userAgeUnknown"
-                    ? (t[r] = n[l] != null ? n[l] : s)
-                    : (t[r] = n[l] || s);
-                else {
-                  var c = u(n, r, s);
-                  for (var d in c) t[d] = c[d];
-                }
-              }
-            }),
-            a && a[r("AdsFlexibleTargetingConstants").FLEXIBLE_TARGETING_API]
-              ? Object.keys(
-                  r("AdsFlexibleTargetingConstants").SUPPORT_TARGETING_TYPES,
-                ).forEach(function (e) {
-                  return delete t[o("AdsUtils").camelCaseKey(e)];
-                })
-              : delete t.flexibleSpec,
-            t
-          );
-        },
-        targetingSpecToApi: function (t) {
-          var e = {};
-          return (
-            o("AdsAPISpec").TARGETING_FIELDS.forEach(function (n) {
-              var r = t[n],
-                a = o("AdsUtils").underscoreKey(n);
-              (r === void 0 && (r = _[n]),
-                n === "userOs"
-                  ? (e[a] = U[n].getter(
-                      t.mobileOperatingSystem,
-                      t.minIosVersion,
-                      t.maxIosVersion,
-                      t.minAndroidVersion,
-                      t.maxAndroidVersion,
-                      t.minWindowsVersion,
-                      t.maxWindowsVersion,
+    var H =
+      ((e = {}),
+      (e[(s = o("AdsAPISpec")).TargetingField.AgeMax] = { getter: p, from: _ }),
+      (e[s.TargetingField.AgeMin] = { getter: h, from: _ }),
+      (e[s.TargetingField.AgeRange] = { getter: p, from: _ }),
+      (e[s.TargetingField.Genders] = { getter: p, from: _ }),
+      (e[s.TargetingField.Interests] = { getter: p, from: _ }),
+      (e[s.TargetingField.UserAdclusters] = { getter: p, from: _ }),
+      (e[s.TargetingField.ConjunctiveUserAdclusters] = { getter: p, from: _ }),
+      (e[s.TargetingField.CustomAudiences] = { getter: f, from: _ }),
+      (e[s.TargetingField.ProspectingAudience] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedCustomAudiences] = { getter: f, from: _ }),
+      (e[s.TargetingField.DynamicAudienceIds] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedDynamicAudienceIds] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedProductAudienceSpecs] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.ProductAudienceSpecs] = { getter: p, from: _ }),
+      (e[s.TargetingField.Connections] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedConnections] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedPublisherCategories] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.ExcludedPublisherListIDs] = { getter: p, from: _ }),
+      (e[s.TargetingField.BrandSafetyContentFilterLevels] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.ExcludedBrandSafetyContentTypes] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.InstreamVideoSkippableExcluded] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.PublisherVisibilityCategories] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.FriendsOfConnections] = { getter: p, from: _ }),
+      (e[s.TargetingField.FbDealID] = { getter: p, from: _ }),
+      (e[s.TargetingField.EngagementSpecs] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedEngagementSpecs] = { getter: p, from: _ }),
+      (e[s.TargetingField.InterestedIn] = { getter: p, from: _ }),
+      (e[s.TargetingField.RelationshipStatuses] = { getter: p, from: _ }),
+      (e[s.TargetingField.FamilyStatuses] = { getter: p, from: _ }),
+      (e[s.TargetingField.Industries] = { getter: p, from: _ }),
+      (e[s.TargetingField.LifeEvents] = { getter: p, from: _ }),
+      (e[s.TargetingField.Politics] = { getter: p, from: _ }),
+      (e[s.TargetingField.Income] = { getter: p, from: _ }),
+      (e[s.TargetingField.NetWorth] = { getter: p, from: _ }),
+      (e[s.TargetingField.HomeType] = { getter: p, from: _ }),
+      (e[s.TargetingField.HomeOwnership] = { getter: p, from: _ }),
+      (e[s.TargetingField.HomeValue] = { getter: p, from: _ }),
+      (e[s.TargetingField.EthnicAffinity] = { getter: p, from: _ }),
+      (e[s.TargetingField.Generation] = { getter: p, from: _ }),
+      (e[s.TargetingField.HouseholdComposition] = { getter: p, from: _ }),
+      (e[s.TargetingField.Moms] = { getter: p, from: _ }),
+      (e[s.TargetingField.OfficeType] = { getter: p, from: _ }),
+      (e[s.TargetingField.Locales] = { getter: p, from: _ }),
+      (e[s.TargetingField.Timezones] = { getter: p, from: _ }),
+      (e[s.TargetingField.TargetingOptimization] = { getter: p, from: _ }),
+      (e[s.TargetingField.TargetingRelaxationTypes] = { getter: p, from: _ }),
+      (e[s.TargetingField.TargetingAutomation] = { getter: p, from: _ }),
+      (e[s.TargetingField.TafeCaMitigationStrategy] = { getter: p, from: _ }),
+      (e[s.TargetingField.EducationMajors] = { getter: p, from: _ }),
+      (e[s.TargetingField.EducationSchools] = { getter: p, from: _ }),
+      (e[s.TargetingField.WorkEmployers] = { getter: p, from: _ }),
+      (e[s.TargetingField.WorkPositions] = { getter: p, from: _ }),
+      (e[s.TargetingField.Behaviors] = { getter: p, from: _ }),
+      (e[s.TargetingField.Gatekeepers] = { getter: p, from: _ }),
+      (e[s.TargetingField.FollowProfiles] = { getter: p, from: _ }),
+      (e[s.TargetingField.FollowProfilesNegative] = { getter: p, from: _ }),
+      (e[s.TargetingField.ExcludedUserAdclusters] = { getter: p, from: _ }),
+      (e[s.TargetingField.PageTypes] = { getter: p, from: _ }),
+      (e[s.TargetingField.AppInstallState] = { getter: p, from: _ }),
+      (e[s.TargetingField.InstallStateApplication] = { getter: p, from: _ }),
+      (e[s.TargetingField.PlacePageSetIDs] = { getter: p, from: _ }),
+      (e[s.TargetingField.AlternateAutoTargetingOption] = {
+        getter: p,
+        from: _,
+      }),
+      (e[s.TargetingField.DirectInstallDevices] = { getter: p, from: S }),
+      (e[s.TargetingField.UserOs] = { getter: y, from: C }),
+      (e[s.TargetingField.UserDevice] = { getter: b, from: v }),
+      (e[s.TargetingField.ExcludedUserDevice] = { getter: p, from: R }),
+      (e[s.TargetingField.WirelessCarrier] = { getter: E, from: k }),
+      (e[s.TargetingField.CollegeYears] = { getter: I, from: T }),
+      (e[s.TargetingField.EducationStatuses] = { getter: p, from: _ }),
+      (e[s.TargetingField.GeoLocations] = { getter: $, from: P }),
+      (e[s.TargetingField.ExcludedGeoLocations] = { getter: N, from: M }),
+      (e[s.TargetingField.ContextualTargetingCategories] = {
+        getter: w,
+        from: A,
+      }),
+      (e[s.TargetingField.FlexibleSpec] = { getter: F, from: W }),
+      (e[s.TargetingField.Exclusions] = { getter: O, from: B }),
+      (e[s.TargetingField.CatalogBasedTargeting] = { getter: p, from: _ }),
+      (e[s.TargetingField.MarketingMessageTargeting] = { getter: p, from: _ }),
+      (e[s.TargetingField.MarketingMessageChannels] = { getter: p, from: _ }),
+      (e[s.TargetingField.SubscriberUniverse] = { getter: p, from: _ }),
+      (e[s.TargetingField.UserAgeUnknown] = { getter: p, from: _ }),
+      e);
+    function G(e, t, n) {
+      o("adsObserveRuntimeType").adsObserveRuntimeType(
+        "any_type:targeting_from_api_input",
+        "PoorlyTypedAPISpec",
+        e,
+      );
+      var a = {};
+      return (
+        o("AdsAPISpec").TARGETING_FIELDS.forEach(function (t) {
+          var r,
+            i = t,
+            l = (r = u.get(i)) != null ? r : o("AdsUtils").underscoreKey(i);
+          if ((u.set(i, l), !(n && !e[l]))) {
+            var s = g[i],
+              c = H[t].from;
+            if (c === _)
+              t === o("AdsAPISpec").TargetingField.UserAgeUnknown
+                ? (a[i] = e[l] != null ? e[l] : s)
+                : (a[i] = e[l] || s);
+            else {
+              var d = c(e, i, s);
+              for (var m in d) a[m] = d[m];
+            }
+          }
+        }),
+        t && t[r("AdsFlexibleTargetingConstants").FLEXIBLE_TARGETING_API]
+          ? Object.keys(
+              r("AdsFlexibleTargetingConstants").SUPPORT_TARGETING_TYPES,
+            ).forEach(function (e) {
+              return delete a[o("AdsUtils").camelCaseKey(e)];
+            })
+          : delete a.flexibleSpec,
+        o("adsObserveRuntimeType").adsObserveRuntimeType(
+          "any_type:targeting_from_api_output",
+          "PoorlyTypedAPISpec",
+          a,
+        ),
+        a
+      );
+    }
+    function z(e) {
+      var t = {};
+      return (
+        o("AdsAPISpec").TARGETING_FIELDS.forEach(function (n) {
+          var r = n,
+            a = e[r],
+            i = o("AdsUtils").underscoreKey(r);
+          (a === void 0 && (a = g[r]),
+            n === o("AdsAPISpec").TargetingField.UserOs
+              ? (t[i] = H[n].getter(
+                  e.mobileOperatingSystem,
+                  e.minIosVersion,
+                  e.maxIosVersion,
+                  e.minAndroidVersion,
+                  e.maxAndroidVersion,
+                  e.minWindowsVersion,
+                  e.maxWindowsVersion,
+                ))
+              : n === o("AdsAPISpec").TargetingField.UserDevice
+                ? (t[i] = H[n].getter(
+                    e.mobileOperatingSystem,
+                    e.mobileDevices || g.mobileDevices,
+                  ))
+                : n === o("AdsAPISpec").TargetingField.ExcludedUserDevice
+                  ? (t[i] = H[o("AdsAPISpec").TargetingField.UserDevice].getter(
+                      e.mobileOperatingSystem,
+                      e.excludedMobileDevices || g.mobileDevices,
                     ))
-                  : n === "userDevice"
-                    ? (e[a] = U[n].getter(
-                        t.mobileOperatingSystem,
-                        t.mobileDevices || _.mobileDevices,
-                      ))
-                    : n === "excludedUserDevice"
-                      ? (e[a] = U.userDevice.getter(
-                          t.mobileOperatingSystem,
-                          t.excludedMobileDevices || _.mobileDevices,
-                        ))
-                      : n === "wirelessCarrier"
-                        ? (e[a] = U[n].getter(t.wifiOnly || _.wifiOnly))
-                        : n === "collegeYears" ||
-                          (n === "exclusions"
-                            ? (e[a] = U[n].getter(t.flexibleSpec))
-                            : n === "gatekeepers"
-                              ? (e[a] = U[n].getter(t.gatekeepers))
-                              : n === "followProfiles"
-                                ? (e[a] = U[n].getter(t.followProfiles))
-                                : n === "followProfilesNegative"
-                                  ? (e[a] = U[n].getter(
-                                      t.followProfilesNegative,
-                                    ))
-                                  : (e[a] = U[n].getter(r, t, n))));
-            }),
-            t.sex &&
-              (e.genders =
-                t.sex === o("AdsAPISpec").GENDERS.ALL ? [] : [t.sex]),
-            r("trimObject")(e)
-          );
-        },
-        fromCollegeYears: U.collegeYears.from,
-        fromContextualTargetingCategories: U.contextualTargetingCategories.from,
-        fromExclusions: F,
-        fromFlexibleSpec: O,
-        fromFollowProfiles: U.followProfiles.from,
-        fromFollowProfilesNegative: U.followProfilesNegative.from,
-        fromGatekeepers: U.gatekeepers.from,
-        fromGeoLocations: x,
-        fromExcludedGeoLocations: P,
-        fromUserOs: U.userOs.from,
-        getCollegeYears: U.collegeYears.getter,
-        getContextualTargetingCategories:
-          U.contextualTargetingCategories.getter,
-        getExclusions: A,
-        getFlexibleSpec: w,
-        getFollowProfiles: U.followProfiles.getter,
-        getFollowProfilesNegative: U.followProfilesNegative.getter,
-        getGatekeepers: U.gatekeepers.getter,
-        getGeoLocations: D,
-        getUserOs: g,
-        getGeoLocationApiSpec: T,
-        getIntlAddressMetadata: B,
-        getDefaultValue: q,
-        _keyAccessors: U,
-      };
-    function H(e) {
+                  : n === o("AdsAPISpec").TargetingField.WirelessCarrier
+                    ? (t[i] = H[n].getter(e.wifiOnly || g.wifiOnly))
+                    : n === o("AdsAPISpec").TargetingField.CollegeYears ||
+                      (n === o("AdsAPISpec").TargetingField.Exclusions
+                        ? (t[i] = H[n].getter(e.flexibleSpec))
+                        : n === o("AdsAPISpec").TargetingField.Gatekeepers
+                          ? (t[i] = H[n].getter(e.gatekeepers))
+                          : n === o("AdsAPISpec").TargetingField.FollowProfiles
+                            ? (t[i] = H[n].getter(e.followProfiles))
+                            : n ===
+                                o("AdsAPISpec").TargetingField
+                                  .FollowProfilesNegative
+                              ? (t[i] = H[n].getter(e.followProfilesNegative))
+                              : (t[i] = H[n].getter(a, e, r))));
+        }),
+        e.sex &&
+          (t.genders = e.sex === o("AdsAPISpec").GENDERS.ALL ? [] : [e.sex]),
+        r("trimObject")(t)
+      );
+    }
+    var j = H[s.TargetingField.CollegeYears].from,
+      K = H[s.TargetingField.ContextualTargetingCategories].from,
+      Q = H[s.TargetingField.FollowProfiles].from,
+      X = H[s.TargetingField.FollowProfilesNegative].from,
+      Y = H[s.TargetingField.Gatekeepers].from,
+      J = H[s.TargetingField.UserOs].from,
+      Z = H[s.TargetingField.CollegeYears].getter,
+      ee = H[s.TargetingField.ContextualTargetingCategories].getter,
+      te = H[s.TargetingField.FollowProfiles].getter,
+      ne = H[s.TargetingField.FollowProfilesNegative].getter,
+      re = H[s.TargetingField.Gatekeepers].getter;
+    function oe(e) {
       return (
         e.length ||
           e.push({
@@ -774,7 +792,31 @@ __d(
         e
       );
     }
-    i.exports = V;
+    ((l.fromApi = G),
+      (l.targetingSpecToApi = z),
+      (l.fromFollowProfiles = Q),
+      (l.fromFollowProfilesNegative = X),
+      (l.fromGatekeepers = Y),
+      (l.getFollowProfiles = te),
+      (l.getFollowProfilesNegative = ne),
+      (l.getGatekeepers = re),
+      (l.fromCollegeYears = j),
+      (l.fromContextualTargetingCategories = K),
+      (l.fromExclusions = B),
+      (l.fromFlexibleSpec = W),
+      (l.fromGeoLocations = P),
+      (l.fromExcludedGeoLocations = M),
+      (l.fromUserOs = J),
+      (l.getCollegeYears = Z),
+      (l.getContextualTargetingCategories = ee),
+      (l.getExclusions = O),
+      (l.getFlexibleSpec = F),
+      (l.getGeoLocations = $),
+      (l.getUserOs = y),
+      (l.getGeoLocationApiSpec = x),
+      (l.getIntlAddressMetadata = q),
+      (l.getDefaultValue = V),
+      (l._keyAccessors = H));
   },
-  34,
+  98,
 );

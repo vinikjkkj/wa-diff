@@ -6,31 +6,46 @@ __d(
     "AdCampaignLJORollout",
     "AdsAPIBidStrategies",
     "AdsAPICampaignRecordUtils",
+    "AdsAPICostBiddingModes",
     "AdsAPIOptimizationGoals",
     "AdsBulkValueUtils",
     "AdsCampaignRecordAccessors",
+    "AdsConversionWindowUtils",
     "AdsEventsManagerSequencedConversionsCreationEligibilityUtils",
     "AdsGVOBetaConfig.experimental",
     "AdsManagerRelayEnvironment",
     "AdsPromotedObjectTypes",
     "AdsStrings",
     "RelayModern",
+    "adsUEditorCampaignCanUseEngagedVideoViewWindowSelector",
+    "adsUEditorPcaUnificationSelectors",
     "gkx",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum").Mirrored([
-        "INELIGIBLE",
-        "INVALID_BID_STRATEGY",
-        "INVALID_PROMOTED_OBJECT_TYPE",
-        "NO_CONVERSION_OPTIMIZATION",
-        "INVALID_PROMOTED_OBJECT_SEMANTIC_TYPE",
-        "CUSTOM_ATTRIBUTION_ENABLED",
-        "LONG_CONSIDERATION_ENABLED",
-        "SEQUENCED_EVENT_ENABLED",
-      ]),
-      s = function (t) {
+      "INELIGIBLE",
+      "INVALID_BID_STRATEGY",
+      "INVALID_PROMOTED_OBJECT_TYPE",
+      "NO_CONVERSION_OPTIMIZATION",
+      "INVALID_PROMOTED_OBJECT_SEMANTIC_TYPE",
+      "CUSTOM_ATTRIBUTION_ENABLED",
+      "LONG_CONSIDERATION_ENABLED",
+      "SEQUENCED_EVENT_ENABLED",
+      "CHANNEL_SENSITIVITY_ENABLED",
+      "DISABLED_OMNI_VALUE_OPTIMIZATION",
+    ]);
+    function s(e) {
+      return (
+        (e == null
+          ? void 0
+          : e.getValues().some(function (e) {
+              return e === !0;
+            })) === !0
+      );
+    }
+    var u = function (t) {
         o("RelayModern").commitLocalUpdate(
           r("AdsManagerRelayEnvironment"),
           function (e) {
@@ -38,9 +53,6 @@ __d(
             return (n = e.get(t)) == null ? void 0 : n.invalidateRecord();
           },
         );
-      },
-      u = function () {
-        return !0;
       },
       c = function () {
         return !0;
@@ -58,8 +70,7 @@ __d(
           e.WEB_AND_APP,
         ]);
       return (
-        r("gkx")("2801") &&
-          t.add(r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE),
+        t.add(e.WEBSITE_AND_IN_STORE),
         r("gkx")("18692") &&
           t.add(r("AdsPromotedObjectTypes").WEBSITE_APP_AND_IN_STORE),
         t
@@ -79,7 +90,7 @@ __d(
         "PRODUCT_SET_AND_OMNICHANNEL",
       ]);
       return (
-        r("gkx")("2801") && e.add("PRODUCT_SET_AND_IN_STORE"),
+        e.add("PRODUCT_SET_AND_IN_STORE"),
         r("gkx")("18692") && e.add("PRODUCT_SET_WEBSITE_APP_AND_INSTORE"),
         e
       );
@@ -104,12 +115,8 @@ __d(
       )
         return !0;
       if (t != null) {
-        var n = ["VALUE"];
-        return (
-          r("gkx")("18062") && n.push("MARGIN"),
-          r("gkx")("19502") && n.push("LIFETIME_VALUE"),
-          n.includes(t)
-        );
+        var n = ["VALUE", "LIFETIME_VALUE"];
+        return (r("gkx")("18062") && n.push("MARGIN"), n.includes(t));
       }
       return !0;
     }
@@ -125,40 +132,53 @@ __d(
       ]);
       return e;
     }
-    function b(t, n, a, i, l, s, c, d, m, p, _) {
-      _ === void 0 && (_ = null);
-      var C = y(n, a),
-        b = f(t, c != null ? c : null),
-        v = g(s),
-        S = h(s, d),
-        R = u(),
-        L = r("justknobx")._("3692") && (m != null || p != null),
-        E = [];
+    function b(t, n, a, i, l, s, u, d, m, p, _, C) {
+      (_ === void 0 && (_ = null), C === void 0 && (C = !1));
+      var b = y(n, a),
+        v = f(t, u != null ? u : null),
+        S =
+          s === r("AdsAPIOptimizationGoals").VALUE &&
+          (t === r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE ||
+            (t === r("AdsPromotedObjectTypes").PRODUCT_SET &&
+              u === "PRODUCT_SET_AND_IN_STORE")),
+        R = g(s),
+        L = h(s, d),
+        E = c(),
+        k = r("justknobx")._("3692") && (m != null || p != null),
+        I = [];
       if (
-        (R || E.push(e.INELIGIBLE),
-        v || E.push(e.NO_CONVERSION_OPTIMIZATION),
-        b || E.push(e.INVALID_PROMOTED_OBJECT_TYPE),
-        S || E.push(e.INVALID_PROMOTED_OBJECT_SEMANTIC_TYPE),
-        C || E.push(e.INVALID_BID_STRATEGY),
-        L && E.push(e.CUSTOM_ATTRIBUTION_ENABLED),
+        (E || I.push(e.INELIGIBLE),
+        S && I.push(e.DISABLED_OMNI_VALUE_OPTIMIZATION),
+        R || I.push(e.NO_CONVERSION_OPTIMIZATION),
+        v || I.push(e.INVALID_PROMOTED_OBJECT_TYPE),
+        L || I.push(e.INVALID_PROMOTED_OBJECT_SEMANTIC_TYPE),
+        b || I.push(e.INVALID_BID_STRATEGY),
+        k && I.push(e.CUSTOM_ATTRIBUTION_ENABLED),
+        C && !r("gkx")("28005") && I.push(e.CHANNEL_SENSITIVITY_ENABLED),
         i ===
           r("AdCampaignConversionMultiEventProducts")
             .BANKING_AND_CREDIT_CARDS ||
           l === !0 ||
           l === o("AdsStrings").MixedValuePlaceholder.toString())
       ) {
-        var k = o(
+        var T = o(
           "AdsEventsManagerSequencedConversionsCreationEligibilityUtils",
-        ).isSetupEligibleForSequencedEventCreation(_, t, s);
-        k === r("AdCampaignLJORollout").ALPHA_TWO
-          ? E.push(e.LONG_CONSIDERATION_ENABLED)
+        ).isSetupEligibleForSequencedEventCreation({
+          campaignObjective: _,
+          conversionLocation: t,
+          performanceGoal: s,
+        });
+        T === r("AdCampaignLJORollout").ALPHA_TWO
+          ? I.push(e.LONG_CONSIDERATION_ENABLED)
           : [
               r("AdCampaignLJORollout").GA,
               r("AdCampaignLJORollout").OPEN_BETA,
               r("AdCampaignLJORollout").PRE_BETA,
-            ].includes(k) && E.push(e.SEQUENCED_EVENT_ENABLED);
+              r("AdCampaignLJORollout").COHORT_ONE,
+              r("AdCampaignLJORollout").COHORT_TWO,
+            ].includes(T) && I.push(e.SEQUENCED_EVENT_ENABLED);
       }
-      return E;
+      return I;
     }
     function v(e, t, n, a, i, l, s, u) {
       var c,
@@ -262,7 +282,58 @@ __d(
           r("AdsGVOBetaConfig.experimental").SUPPORTED_NPVO_EVENTS.includes(n));
       return a && !l ? 0 : 1;
     }
-    function k(e, t, n) {
+    function k(e) {
+      return (
+        e.is_incremental_attribution_enabled === !0 && g(e.optimization_goal)
+      );
+    }
+    function I(e, t, n) {
+      var r,
+        a,
+        i = t.objective,
+        l = e.optimization_goal,
+        s = e.promoted_object,
+        u = (r = s == null ? void 0 : s.variation) != null ? r : null,
+        c =
+          o(
+            "adsUEditorCampaignCanUseEngagedVideoViewWindowSelector",
+          ).supportedEngagedVideoViewObjective.contains(i) &&
+          o(
+            "adsUEditorCampaignCanUseEngagedVideoViewWindowSelector",
+          ).isCampaignEligibleForEngagedVideoView(
+            i,
+            s == null ? void 0 : s.pixel_id,
+            s == null ? void 0 : s.application_id,
+            l,
+            s == null ? void 0 : s.multi_event_product,
+            n,
+            u,
+            e.is_sequenced_conversion_creation,
+          ),
+        d = R(
+          o("AdsBulkValueUtils").aggregate([l]),
+          o("AdsBulkValueUtils").aggregate([n]),
+          c,
+          o(
+            "adsUEditorPcaUnificationSelectors",
+          ).isAdvantageCatalogAdsCampaignGroup(t),
+          (a = s == null ? void 0 : s.custom_event_type) != null ? a : "OTHER",
+          o("AdsBulkValueUtils").aggregate([u]),
+        ),
+        m = d.clickThroughWindowDays,
+        p = d.evcWindowDays,
+        _ = d.viewThroughWindowDays;
+      return o(
+        "AdsConversionWindowUtils",
+      ).setDefaultEngagedViewConversionWindow(
+        o("AdsConversionWindowUtils").setDefaultViewConversionWindow(
+          o("AdsConversionWindowUtils").setDefaultClickConversionWindow(e, m),
+          _,
+        ),
+        p,
+      );
+    }
+    function T(e, t, n) {
       var a,
         i,
         l,
@@ -298,15 +369,21 @@ __d(
         );
       return (
         h.length === 0 &&
-          (_ = r(
+          ((_ = r(
             "AdsCampaignRecordAccessors",
           ).is_incremental_attribution_enabled.set(!0, _)),
+          r("AdsCampaignRecordAccessors").cost_bidding_mode.get(_) ===
+            r("AdsAPICostBiddingModes").VOLUME_FOCUSED &&
+            (_ = r("AdsCampaignRecordAccessors").cost_bidding_mode.set(
+              r("AdsAPICostBiddingModes").NONE,
+              _,
+            ))),
         _
       );
     }
     ((l.IncrementalAttributionDisabledReason = e),
-      (l.refreshIncrementalAttributionStatus = s),
-      (l.isAccountInIncrementalAttributionV2 = c),
+      (l.hasAnyIncrementalAttributionEnabled = s),
+      (l.refreshIncrementalAttributionStatus = u),
       (l.isAccountInIncrementalAttributionV2WithoutLogging = d),
       (l.getIncrementalAttributionAllowedPromotedObjectTypes = m),
       (l.getIncrementalAttributionAllowedPromotedObjectVariationTypes = _),
@@ -319,7 +396,9 @@ __d(
       (l.validateForIANuxMessageOnCollapsedButton = S),
       (l.getAttributionWindowInDays = R),
       (l.getViewThroughWindowDays = E),
-      (l.maybeApplyIncrementalAttribution = k));
+      (l.usesIncrementalAttributionWindows = k),
+      (l.resetIncrementalAttributionWindows = I),
+      (l.maybeApplyIncrementalAttribution = T));
   },
   98,
 );

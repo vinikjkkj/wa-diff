@@ -13,6 +13,7 @@ __d(
     "AdsDraftDraftFragmentBatchUpdatedDataActionFlux",
     "AdsDraftDraftFragmentListPartialLoadDataActionFlux",
     "AdsDraftFragmentDataManager",
+    "AdsDraftFragmentDeletedRegistry",
     "AdsLoadState_LEGACY",
   ],
   function (t, n, r, o, a, i, l) {
@@ -84,10 +85,12 @@ __d(
             }
           }),
           (n.$AdsDraftFragmentStore$p_3 = function (t) {
-            var e = this;
+            var e = this,
+              n = [];
             (t.forEach(function (t) {
-              return e.__invalidate(t.id);
+              (t.id != null && n.push(t.id), e.__invalidate(t.id));
             }),
+              o("AdsDraftFragmentDeletedRegistry").recordDeleted(n),
               this.__emitChange());
           }),
           (n.$AdsDraftFragmentStore$p_2 = function (t) {
@@ -96,6 +99,7 @@ __d(
           (n.$AdsDraftFragmentStore$p_1 = function (t, n) {
             if (!n || !n.length) (this.__clearCache(), this.__emitChange());
             else {
+              o("AdsDraftFragmentDeletedRegistry").recordDeleted(n);
               var e = this.__invalidateAll(n);
               e && this.__emitChange();
             }

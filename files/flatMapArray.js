@@ -2,23 +2,22 @@ __d(
   "flatMapArray",
   [],
   function (t, n, r, o, a, i) {
-    var e = Array.prototype.push;
-    function l(t, n) {
-      for (var r = [], o = 0; o < t.length; o++) {
-        var a = n.call(t, t[o], o);
-        if (Array.isArray(a)) e.apply(r, a);
-        else if (a != null) {
-          var i = new TypeError(
+    function e(e, t) {
+      for (var n = [], r = 0; r < e.length; r++) {
+        var o = t.call(e, e[r], r);
+        if (Array.isArray(o)) n.push.apply(n, o);
+        else if (o != null) {
+          var a = new TypeError(
             'flatMapArray: Callback must return an array or null, received "' +
-              a.toString() +
+              o.toString() +
               '" instead',
           );
-          throw (i.stack, i);
+          throw (a.stack, a);
         }
       }
-      return r;
+      return n;
     }
-    i.default = l;
+    i.default = e;
   },
   66,
 );

@@ -10,6 +10,7 @@ __d(
     "AdsObjectIDLevelRegistry",
     "AdsObjectTypes",
     "AdsPEBaseFieldGranularCombinedTableStore",
+    "AdsStrongIDRejectionLogger",
     "L1LiveReverseInteropStore",
     "LoadObject",
     "adsCreateStoreThunkSelector",
@@ -99,18 +100,41 @@ __d(
                 "AdsAdgroupCombinedStore.getCachedByFieldsWithStrongID.fieldsMap",
               ));
             var e = t.fbid,
-              o = t.type;
-            return typeof e != "string" ||
+              a = t.type;
+            if (
+              typeof e != "string" ||
               e === "" ||
-              o !== r("AdsObjectTypes").ADGROUP
-              ? r("observeRuntimeType")(
+              a !== r("AdsObjectTypes").ADGROUP
+            ) {
+              var l = (function (e) {
+                {
+                  var t = e;
+                  if (typeof t != "string")
+                    return o("AdsStrongIDRejectionLogger")
+                      .StrongIDRejectionReason.InvalidFBIDType;
+                }
+                return e === ""
+                  ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .EmptyFBID
+                  : o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .WrongLevel;
+              })(e);
+              return (
+                o("AdsStrongIDRejectionLogger").logStrongIDRejection(
+                  o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                    .AdCachedFields,
+                  l,
+                ),
+                r("observeRuntimeType")(
                   r("LoadObject").empty({ creatorModuleID: i.id }),
                   "AdsAdgroupCombinedStore.getCachedByFieldsWithStrongID.return",
                 )
-              : r("observeRuntimeType")(
-                  this.getCachedByFields(e, n),
-                  "AdsAdgroupCombinedStore.getCachedByFieldsWithStrongID.return",
-                );
+              );
+            }
+            return r("observeRuntimeType")(
+              this.getCachedByFields(e, n),
+              "AdsAdgroupCombinedStore.getCachedByFieldsWithStrongID.return",
+            );
           }),
           (n.getSingleField = function (n, a) {
             return (

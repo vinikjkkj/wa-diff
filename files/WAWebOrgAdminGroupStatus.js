@@ -37,6 +37,11 @@ __d(
       );
     }
     function c(e) {
+      return (
+        e.participantCount >= o("WAWebMiscGatingUtils").getGroupSizeLimit()
+      );
+    }
+    function d(e) {
       var t,
         n,
         a =
@@ -63,7 +68,8 @@ __d(
     }
     ((l.groupHasStatus = s),
       (l.isGroupNearMemberLimit = u),
-      (l.isViewerOutsideOrgAdminGroup = c));
+      (l.isGroupAtMemberLimit = c),
+      (l.isViewerOutsideOrgAdminGroup = d));
   },
   98,
 );

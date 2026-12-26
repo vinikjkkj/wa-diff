@@ -15,18 +15,22 @@ __d(
           return "(" + this.x + ", " + this.y + ")";
         }),
         (t.add = function (t, n) {
-          n === void 0 && ((n = t.y), (t = t.x));
-          var e = parseFloat(t),
-            r = parseFloat(n);
-          return this.derive(this.x + e, this.y + r);
+          var e = t,
+            r = n;
+          r === void 0 && ((r = e.y), (e = e.x));
+          var o = parseFloat(String(e)),
+            a = parseFloat(String(r));
+          return this.derive(this.x + o, this.y + a);
         }),
         (t.mul = function (t, n) {
-          return (n === void 0 && (n = t), this.derive(this.x * t, this.y * n));
+          var e = n;
+          return (e === void 0 && (e = t), this.derive(this.x * t, this.y * e));
         }),
         (t.div = function (t, n) {
+          var e = n;
           return (
-            n === void 0 && (n = t),
-            this.derive((this.x * 1) / t, (this.y * 1) / n)
+            e === void 0 && (e = t),
+            this.derive((this.x * 1) / t, (this.y * 1) / e)
           );
         }),
         (t.sub = function (t, n) {

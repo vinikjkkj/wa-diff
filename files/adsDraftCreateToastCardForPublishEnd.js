@@ -2,18 +2,17 @@ __d(
   "adsDraftCreateToastCardForPublishEnd",
   [
     "AdsAddToastCardAction",
+    "AdsCVCOPublishRecovery",
     "AdsDismissToastCardAction",
     "AdsDraftConstants",
     "AdsDraftDraftShowPublishDetailsDataAction",
-    "AdsPEAccountsRouteAdapter",
-    "URI",
+    "AdsErrorsCTAStrings",
     "isTruthy",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e;
-    function s(e, t, n, a) {
-      var l = babelHelpers.extends(
+    function e(e, t, n, a, l, s) {
+      var u = babelHelpers.extends(
         {
           canDismiss: !0,
           "data-testid": "publish-toast",
@@ -22,75 +21,78 @@ __d(
         },
         e,
       );
-      return (
-        (r("isTruthy")(n) && r("isTruthy")(t) && e.cardType === "success") ||
-          (l = babelHelpers.extends(
+      if (
+        (l === !0 && (u = babelHelpers.extends({}, u, { dismissTimer: null })),
+        l === !0 && t != null)
+      )
+        u = babelHelpers.extends({}, u, {
+          callsToAction: [
             {
-              callsToAction: [
-                {
-                  label: o("AdsDraftConstants").VIEW_DETAILS_CALL_TO_ACTION,
-                  use: "default",
-                  onClick: function () {
-                    (r("AdsDismissToastCardAction").dispatch(
-                      { id: e.id },
-                      {
-                        line: "53",
-                        module: "adsDraftCreateToastCardForPublishEnd.js",
-                        moduleID: i.id,
-                      },
-                    ),
-                      r("AdsDraftDraftShowPublishDetailsDataAction").dispatch(
-                        { areAllDeleting: a },
-                        {
-                          line: "55",
-                          module: "adsDraftCreateToastCardForPublishEnd.js",
-                          moduleID: i.id,
-                        },
-                      ));
-                  },
-                  testID: "view_publish",
-                },
-              ],
+              label: r("AdsErrorsCTAStrings").VERIFY_PAYMENT_METHOD_CTA,
+              use: "default",
+              onClick: function () {
+                r("AdsCVCOPublishRecovery")(t, function () {
+                  r("AdsDismissToastCardAction").dispatch(
+                    { id: e.id },
+                    {
+                      line: "57",
+                      module: "adsDraftCreateToastCardForPublishEnd.js",
+                      moduleID: i.id,
+                    },
+                  );
+                });
+              },
+              testID: "verify_payment_method",
             },
-            l,
-          )),
-        r("AdsAddToastCardAction").dispatch(
-          {
-            dismissUseCase: o("AdsDraftConstants").BACKGROUND_PUBLISH_USE_CASE,
-            toastCard: l,
-          },
-          {
-            line: "70",
-            module: "adsDraftCreateToastCardForPublishEnd.js",
-            moduleID: i.id,
-          },
-        ),
-        l
-      );
-    }
-    function u(t, n) {
-      return [
-        {
-          label: o("AdsDraftConstants").SHOPS_ADS_LEARN_MORE_CALL_TO_ACTION,
+          ],
+        });
+      else if (
+        !(r("isTruthy")(n) && r("isTruthy")(t) && e.cardType === "success")
+      ) {
+        var c = {
+          label: o("AdsDraftConstants").VIEW_DETAILS_CALL_TO_ACTION,
           use: "default",
           onClick: function () {
             (r("AdsDismissToastCardAction").dispatch(
-              { id: t.id },
+              { id: e.id },
               {
-                line: "87",
+                line: "73",
                 module: "adsDraftCreateToastCardForPublishEnd.js",
                 moduleID: i.id,
               },
             ),
-              new (e || (e = r("URI")))(
-                r("AdsPEAccountsRouteAdapter").buildUri({ act: n }),
-              ).go());
+              r("AdsDraftDraftShowPublishDetailsDataAction").dispatch(
+                { areAllDeleting: a },
+                {
+                  line: "75",
+                  module: "adsDraftCreateToastCardForPublishEnd.js",
+                  moduleID: i.id,
+                },
+              ));
           },
-          testID: "view_shops_ads_publish_learn_more",
-        },
-      ];
+          testID: "view_publish",
+        };
+        u = babelHelpers.extends(
+          { callsToAction: s != null ? [s, c] : [c] },
+          u,
+        );
+      }
+      return (
+        r("AdsAddToastCardAction").dispatch(
+          {
+            dismissUseCase: o("AdsDraftConstants").BACKGROUND_PUBLISH_USE_CASE,
+            toastCard: u,
+          },
+          {
+            line: "94",
+            module: "adsDraftCreateToastCardForPublishEnd.js",
+            moduleID: i.id,
+          },
+        ),
+        u
+      );
     }
-    l.default = s;
+    l.default = e;
   },
   98,
 );

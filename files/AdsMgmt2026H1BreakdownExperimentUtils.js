@@ -1,15 +1,17 @@
 __d(
   "AdsMgmt2026H1BreakdownExperimentUtils",
-  ["qex"],
+  ["AdsMgmt2025H2ExperimentUtils"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      var e;
-      return (e = r("qex")._("3879")) != null ? e : !1;
+      return o(
+        "AdsMgmt2025H2ExperimentUtils",
+      ).getIsAccountInAssetLevelBreakdown();
     }
     function s() {
-      var e;
-      return (e = r("qex")._("4140")) != null ? e : !1;
+      return o(
+        "AdsMgmt2025H2ExperimentUtils",
+      ).getIsAccountInAssetLevelBreakdownWithoutExposure();
     }
     ((l.getIsAccountInMultiMediaPlacementBreakdown = e),
       (l.getIsAccountInMultiMediaPlacementBreakdownWithoutExposure = s));

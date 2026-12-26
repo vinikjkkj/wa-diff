@@ -95,7 +95,7 @@ __d(
               );
             })();
     }
-    function g(e) {
+    function g(e, t) {
       return e.blocker === "roster_unavailable"
         ? s._(/*BTDS*/ "")
         : e.blocker === "roster_truncated"
@@ -126,30 +126,48 @@ __d(
                   ),
                 ),
               ])
-            : e.blocker === "too_many_member_tags"
+            : e.blocker === "too_many_member_tags" && t != null
               ? s._(/*BTDS*/ "", [
+                  s._param("field name", u.jsx("bdi", { children: t })),
                   s._param(
-                    "maximum member tags",
+                    "maximum options",
                     r("intlNumUtils").formatNumber(
                       o("WAWebOrgAdminMemberTagOptions").MAX_MEMBER_TAG_OPTIONS,
                     ),
                   ),
                   s._param(
-                    "number of new member tags",
+                    "number of new options",
                     r("intlNumUtils").formatNumberWithThousandDelimiters(
                       e.newMemberTags.length,
                       0,
                     ),
                   ),
                 ])
-              : e.blocker === null || e.blocker === void 0
-                ? null
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        e.blocker,
-                    );
-                  })();
+              : e.blocker === "too_many_member_tags"
+                ? s._(/*BTDS*/ "", [
+                    s._param(
+                      "maximum member tags",
+                      r("intlNumUtils").formatNumber(
+                        o("WAWebOrgAdminMemberTagOptions")
+                          .MAX_MEMBER_TAG_OPTIONS,
+                      ),
+                    ),
+                    s._param(
+                      "number of new member tags",
+                      r("intlNumUtils").formatNumberWithThousandDelimiters(
+                        e.newMemberTags.length,
+                        0,
+                      ),
+                    ),
+                  ])
+                : e.blocker === null || e.blocker === void 0
+                  ? null
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e.blocker,
+                      );
+                    })();
     }
     function h(e, t, n) {
       return (

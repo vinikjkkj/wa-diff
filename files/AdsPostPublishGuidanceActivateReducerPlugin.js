@@ -10,6 +10,7 @@ __d(
           for (var o of n.enabledCards) r[o] = { status: "pending" };
           return {
             active: n.active && n.enabledCards.length > 0 && n.hasFragments,
+            activationID: t.activationID + 1,
             eligibility: r,
             fragmentSpec: (e = n.fragmentSpec) != null ? e : [],
           };

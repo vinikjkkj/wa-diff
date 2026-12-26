@@ -1,26 +1,39 @@
 __d(
   "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins",
   [
+    "errorCode",
     "AdStudiesLoader",
     "AdStudyGraphAPIUtils",
+    "AdsAMUIQualityFixes3Experiment",
     "AdsAccountStore",
     "AdsAddToastCardAction",
     "AdsDataAtom",
     "AdsDismissToastCardAction",
+    "AdsExperimentsCreativeMulticellScheduleError",
+    "AdsExperimentsFunnelLogDataAction",
     "AdsExperimentsFunnelLogger",
+    "AdsExperimentsLogCreationDataAction",
+    "AdsExperimentsStartTimePassedError",
     "AdsLoadObjectUtils",
     "AdsPEAdgroupSelectors",
     "AdsTALStudyType",
+    "DateTime",
     "FBLogger",
     "JSResource",
     "Laminar",
+    "Promise",
+    "adsExperimentsCastToGraphAPIError",
+    "adsExperimentsDeleteCreativeMulticellStudyAfterFailedActivation",
     "adsExperimentsDeleteFreeformStudy",
+    "adsExperimentsGetAdjustedStudyStartTime",
     "adsExperimentsPublishStudyForCreativeMulticellTest",
     "adsExperimentsPublishToastCardUtils",
     "adsExperimentsShouldLightweightTestUseConfirmationDialog",
+    "adsExperimentsWithPublishOutcomeLogging",
     "emptyFunction",
     "filterNulls",
     "first",
+    "gkx",
     "immutable",
     "isEmpty",
     "isFalsey",
@@ -28,18 +41,19 @@ __d(
     "nullthrows",
     "promiseDone",
   ],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
-      s,
-      u = new Set([
+      u,
+      c,
+      d = new Set([
         "ADVANTAGE_SHOPPING_CAMPAIGN",
         "CONSOLIDATED_ADVANTAGE_PLUS_AUDIENCE",
       ]);
-    function c(e) {
-      return e != null && u.has(e);
+    function m(e) {
+      return e != null && d.has(e);
     }
-    function d(e, t, n) {
+    function p(e, t, n) {
       var o = e.adObjectIDToStudyID,
         a = e.studyIDToAdObjectIDs;
       n.forEach(function (e) {
@@ -53,9 +67,9 @@ __d(
         { adObjectIDToStudyID: o, studyIDToAdObjectIDs: a }
       );
     }
-    var m = {
+    var _ = {
         reduce: function (t, n) {
-          var e = d(
+          var e = p(
               t,
               n.studyID,
               r("filterNulls")(
@@ -92,29 +106,29 @@ __d(
           });
         },
       },
-      p = {
-        reduce: function (n, a) {
-          var t,
-            l,
-            s = n.parentCampaignGroupIDToMCTID,
-            u = n.parentCampaignIDToMCTID;
-          if ((e || (e = r("isEmpty")))(a.studyID)) {
-            var c = n;
+      f = {
+        reduce: function (t, n) {
+          var e,
+            a,
+            l = t.parentCampaignGroupIDToMCTID,
+            s = t.parentCampaignIDToMCTID;
+          if ((u || (u = r("isEmpty")))(n.studyID)) {
+            var c = t;
             return (
-              a.adgroupIDs.forEach(function (e) {
-                c = b(c, e);
+              n.adgroupIDs.forEach(function (e) {
+                c = S(c, e);
               }),
               c
             );
           }
-          var m = d(
-              n,
-              r("nullthrows")(a.studyID),
-              r("filterNulls")([].concat(a.adgroupIDs)),
+          var d = p(
+              t,
+              r("nullthrows")(n.studyID),
+              r("filterNulls")([].concat(n.adgroupIDs)),
             ),
-            p = m.adObjectIDToStudyID,
-            _ = m.studyIDToAdObjectIDs,
-            f = a.adgroupIDs;
+            m = d.adObjectIDToStudyID,
+            _ = d.studyIDToAdObjectIDs,
+            f = n.adgroupIDs;
           if (f.length > 0) {
             var g = o("AdsLoadObjectUtils").getLoadedValuesFromMap(
               o("AdsPEAdgroupSelectors").getAllByFieldsSelector()(
@@ -124,39 +138,39 @@ __d(
               ),
             );
             g.forEach(function (e) {
-              ((s = s.set(e.campaign_id, r("nullthrows")(a.studyID))),
-                (u = u.set(e.adset_id, r("nullthrows")(a.studyID))));
+              ((l = l.set(e.campaign_id, r("nullthrows")(n.studyID))),
+                (s = s.set(e.adset_id, r("nullthrows")(n.studyID))));
             });
           }
-          return babelHelpers.extends({}, n, {
-            parentCampaignGroupIDToMCTID: s,
-            parentCampaignIDToMCTID: u,
+          return babelHelpers.extends({}, t, {
+            parentCampaignGroupIDToMCTID: l,
+            parentCampaignIDToMCTID: s,
             variantAdgroupIDs: r("immutable").Set(
               [].concat(
-                (t =
-                  (l = n.variantAdgroupIDs) == null ? void 0 : l.toArray()) !=
+                (e =
+                  (a = t.variantAdgroupIDs) == null ? void 0 : a.toArray()) !=
                   null
-                  ? t
+                  ? e
                   : [],
-                a.adgroupIDs,
+                n.adgroupIDs,
               ),
             ),
-            adObjectIDToStudyID: p,
+            adObjectIDToStudyID: m,
             studyIDToAdObjectIDs: _,
-            studyIDToStudyLevel: n.studyIDToStudyLevel.set(
-              r("nullthrows")(a.studyID),
+            studyIDToStudyLevel: t.studyIDToStudyLevel.set(
+              r("nullthrows")(n.studyID),
               "ad",
             ),
-            studyIDToStudyType: n.studyIDToStudyType.set(
-              r("nullthrows")(a.studyID),
+            studyIDToStudyType: t.studyIDToStudyType.set(
+              r("nullthrows")(n.studyID),
               "AB_TEST_FREEFORM",
             ),
           });
         },
       },
-      _ = {
+      g = {
         reduce: function (t, n) {
-          var e = d(
+          var e = p(
               t,
               n.studyID,
               r("filterNulls")(
@@ -192,7 +206,7 @@ __d(
           });
         },
       },
-      f = {
+      h = {
         reduce: function (t, n) {
           var e;
           return {
@@ -214,71 +228,41 @@ __d(
           };
         },
       };
-    function g(e) {
+    function y(e) {
       return e.status === "SUCCESS" ? e.ad_object_id : null;
     }
-    function h(e, t, n) {
-      r("AdsExperimentsFunnelLogger")
-        .withAccountID(e)
-        .setAction("LIGHTWEIGHT_PUBLISH_DUPLICATE_SUCCESS")
-        .addActionPayload("lightweightType", n)
-        .addActionPayload("studyID", t)
-        .log();
-    }
-    function y(e) {
-      (s || (s = r("AdsDataAtom"))).addPostDispatchCallback(function () {
-        r("promiseDone")(
-          r("JSResource")("adsExperimentsGetStudyPublishFailedToastCard")
-            .__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins")
-            .load(),
-          function (t) {
-            r("AdsAddToastCardAction").dispatch(
-              {
-                toastCard: t({
-                  id: e,
-                  onDismiss: function (t) {
-                    r("AdsDismissToastCardAction").dispatch(
-                      { id: t },
-                      {
-                        line: "327",
-                        module:
-                          "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
-                        moduleID: i.id,
-                      },
-                    );
-                  },
-                }),
-              },
-              {
-                line: "323",
-                module: "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
-                moduleID: i.id,
-              },
-            );
-          },
+    function C(e, t) {
+      for (var n = new Set(t), r = 0; r < 2; r++)
+        e.forEach(function (e) {
+          var t = e.parent_ad_object_id;
+          t != null && n.has(t) && n.add(e.ad_object_id);
+        });
+      return e.some(function (e) {
+        return (
+          n.has(e.ad_object_id) && !t.includes(e.ad_object_id) && y(e) == null
         );
       });
     }
-    function C(e) {
-      var t = e.onClick,
-        n = e.options,
+    function b(e) {
+      var t = e.error,
+        n = e.shouldShowErrorMessage,
         o = e.studyID,
-        a = e.studyType,
-        l = n.isL3Study,
-        u = n.lightweightSplitTest;
-      (s || (s = r("AdsDataAtom"))).addPostDispatchCallback(function () {
+        a = e.studyLevel;
+      (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(function () {
         r("promiseDone")(
-          r("JSResource")("adsExperimentsGetStudyPublishSuccessToastCard")
+          r("JSResource")(
+            "adsExperimentsGetCustomAttributionPublishFailedToastCard",
+          )
             .__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins")
             .load(),
           function (e) {
             r("AdsAddToastCardAction").dispatch(
               {
                 toastCard: e({
+                  error: t,
                   id: o,
-                  studyStatus: "ON",
-                  studyType: a,
-                  onClick: t,
+                  shouldShowErrorMessage: n,
+                  studyLevel: a,
                   onDismiss: function (t) {
                     r("AdsDismissToastCardAction").dispatch(
                       { id: t },
@@ -289,10 +273,6 @@ __d(
                         moduleID: i.id,
                       },
                     );
-                  },
-                  options: {
-                    studyLevel: l ? "campaign" : "ad_set",
-                    lightweightSplitTest: u,
                   },
                 }),
               },
@@ -306,7 +286,99 @@ __d(
         );
       });
     }
-    function b(e, t) {
+    function v(e) {
+      var t = e.hasUnpublishedAdObjectsInTestVersion,
+        n = e.onClick,
+        a = e.options,
+        l = e.studyID,
+        s = e.studyType,
+        u = a.isL3Study,
+        d = a.lightweightSplitTest;
+      (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(function () {
+        if (
+          t &&
+          s !== o("AdsTALStudyType").AdStudyTypeName.PORTFOLIO_OPTIMIZER &&
+          o("AdsAMUIQualityFixes3Experiment").isAMUIQualityFixes3TestArm(
+            "t301819248",
+          ) &&
+          r("justknobx")._("9052")
+        ) {
+          r("promiseDone")(
+            r("JSResource")(
+              "adsExperimentsGetStudyStartedWithUnpublishedItemsToastCard",
+            )
+              .__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins")
+              .load(),
+            function (e) {
+              r("AdsAddToastCardAction").dispatch(
+                {
+                  toastCard: e({
+                    id: l,
+                    onClick: n,
+                    onDismiss: function (t) {
+                      r("AdsDismissToastCardAction").dispatch(
+                        { id: t },
+                        {
+                          line: "394",
+                          module:
+                            "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                          moduleID: i.id,
+                        },
+                      );
+                    },
+                  }),
+                },
+                {
+                  line: "388",
+                  module:
+                    "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                  moduleID: i.id,
+                },
+              );
+            },
+          );
+          return;
+        }
+        r("promiseDone")(
+          r("JSResource")("adsExperimentsGetStudyPublishSuccessToastCard")
+            .__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins")
+            .load(),
+          function (e) {
+            r("AdsAddToastCardAction").dispatch(
+              {
+                toastCard: e({
+                  id: l,
+                  studyStatus: "ON",
+                  studyType: s,
+                  onClick: n,
+                  onDismiss: function (t) {
+                    r("AdsDismissToastCardAction").dispatch(
+                      { id: t },
+                      {
+                        line: "415",
+                        module:
+                          "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                        moduleID: i.id,
+                      },
+                    );
+                  },
+                  options: {
+                    studyLevel: u ? "campaign" : "ad_set",
+                    lightweightSplitTest: d,
+                  },
+                }),
+              },
+              {
+                line: "408",
+                module: "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                moduleID: i.id,
+              },
+            );
+          },
+        );
+      });
+    }
+    function S(e, t) {
       var n,
         o,
         a,
@@ -397,95 +469,146 @@ __d(
         publishedAdgroupIDToCreativeMulticellTestStudyID: p,
       });
     }
-    var v = {
+    var R = {
       reduce: o("Laminar").withFluxSelectors(
         { accountLoader: r("AdsAccountStore").getSelectedAccount },
-        function (e, t, n) {
-          var a,
-            i,
-            l = n.accountLoader,
-            s = e.adObjectIDToStudyID,
-            u = e.lightweightSplitTestType,
-            c = e.originalCampaignGroupIDs,
-            d = e.studyIDToAdObjectIDs,
-            m = e.studyIDToStudyLevel,
-            p = e.studyIDToStudyType,
-            _ = e.variantAdgroupIDs,
-            f = e.variantCampaignGroupIDs,
-            v = e.variantCampaignIDs,
-            R = new Set(
+        function (t, a, l) {
+          var s,
+            u,
+            c = l.accountLoader,
+            d = t.adObjectIDToStudyID,
+            m = t.lightweightSplitTestType,
+            p = t.originalCampaignGroupIDs,
+            _ = t.studyIDToAdObjectIDs,
+            f = t.studyIDToStudyLevel,
+            g = t.studyIDToStudyType,
+            h = t.variantAdgroupIDs,
+            R = t.variantCampaignGroupIDs,
+            E = t.variantCampaignIDs,
+            k = new Set(
               r("filterNulls")(
-                (a =
-                  (i = t.response.fragment_statuses) == null
+                (s =
+                  (u = a.response.fragment_statuses) == null
                     ? void 0
-                    : i.data.map(g)) != null
-                  ? a
+                    : u.data.map(y)) != null
+                  ? s
                   : [],
               ),
             ),
-            L = r("first")(c),
-            E = f.concat(v).concat(_),
-            k = E.filter(function (e) {
-              return R.has(e);
+            I = r("first")(p),
+            T = R.concat(E).concat(h),
+            D = T.filter(function (e) {
+              return k.has(e);
             }),
-            I = e;
+            x = t;
           return (
-            k.forEach(function (e) {
-              var t,
-                n,
-                a = s.get(e);
-              if (a != null) {
-                var i = (t = d.get(a)) != null ? t : r("immutable").Set([]),
-                  c = p.get(a),
-                  _ = m.get(a);
-                if (((I = b(I, e)), !I.studyIDToAdObjectIDs.has(a))) {
-                  r("AdsExperimentsFunnelLogger").logCreationAction({
-                    name: "PUBLISH_TEST_SUCCESS",
-                    adObjectIDs: i.toArray(),
-                    studyID: a,
-                    studyType: c,
-                    lightweightType: u,
-                  });
-                  var f = (n = l.getValue()) == null ? void 0 : n.account_id;
-                  (u != null && f != null && h(f, a, u),
-                    $({
-                      adAccount: l.getValue(),
-                      showSuccessToast: function (t) {
-                        C({
-                          studyID: a,
-                          studyType: t,
-                          onClick: function () {
-                            o(
-                              "adsExperimentsPublishToastCardUtils",
-                            ).handleToastCardOnclick({
-                              accountLoader: l,
-                              studyLevel: _,
-                              adObjectIDsInStudy: i,
-                              studyID: a,
-                            });
+            D.forEach(function (t) {
+              var l,
+                s,
+                u,
+                p,
+                h = d.get(t);
+              if (h != null) {
+                var y = (l = _.get(h)) != null ? l : r("immutable").Set([]),
+                  R = g.get(h),
+                  L = f.get(h);
+                if (((x = S(x, t)), !x.studyIDToAdObjectIDs.has(h))) {
+                  var E = (s = c.getValue()) == null ? void 0 : s.account_id;
+                  m != null &&
+                    E != null &&
+                    r("promiseDone")(
+                      (e || (e = n("Promise"))).resolve({}),
+                      function () {
+                        r("AdsExperimentsFunnelLogDataAction").dispatch(
+                          {
+                            accountID: E,
+                            logAction: "LIGHTWEIGHT_PUBLISH_DUPLICATE_SUCCESS",
+                            payloads: { lightweightType: m, studyID: h },
                           },
-                          options: {
-                            isL3Study: _ === "campaign",
-                            originalCampaignGroupID: L,
-                            lightweightSplitTest: u,
+                          {
+                            line: "636",
+                            module:
+                              "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                            moduleID: i.id,
                           },
-                        });
+                        );
                       },
-                      showFailedToast: function () {
-                        y(a);
-                      },
-                      studyID: a,
-                    }));
+                    );
+                  var k = C(
+                    (u =
+                      (p = a.response.fragment_statuses) == null
+                        ? void 0
+                        : p.data) != null
+                      ? u
+                      : [],
+                    D.filter(function (e) {
+                      return d.get(e) === h;
+                    }).toArray(),
+                  );
+                  N(
+                    babelHelpers.extends(
+                      { adAccount: c.getValue() },
+                      r("adsExperimentsWithPublishOutcomeLogging")({
+                        adObjectIDs: y.toArray(),
+                        lightweightType: m,
+                        studyID: h,
+                        studyType: R,
+                        showSuccessToast: function (t) {
+                          v({
+                            hasUnpublishedAdObjectsInTestVersion: k,
+                            studyID: h,
+                            studyType: t,
+                            onClick: function () {
+                              o(
+                                "adsExperimentsPublishToastCardUtils",
+                              ).handleToastCardOnclick({
+                                accountLoader: c,
+                                studyLevel: L,
+                                adObjectIDsInStudy: y,
+                                studyID: h,
+                              });
+                            },
+                            options: {
+                              isL3Study: L === "campaign",
+                              originalCampaignGroupID: I,
+                              lightweightSplitTest: m,
+                            },
+                          });
+                        },
+                        showFailedToast: function (t, n) {
+                          b({
+                            error: t,
+                            shouldShowErrorMessage:
+                              t instanceof
+                                r("AdsExperimentsStartTimePassedError") ||
+                              ((n != null ? n : m) ===
+                                "CREATIVE_MULTICELL_TESTING" &&
+                                t != null &&
+                                (t instanceof
+                                  r(
+                                    "AdsExperimentsCreativeMulticellScheduleError",
+                                  ) ||
+                                  r("adsExperimentsCastToGraphAPIError")(t)
+                                    .error_subcode === 1840010)) ||
+                              (L === "ad_set" && r("gkx")("19705")),
+                            studyID: h,
+                            studyLevel: L,
+                          });
+                        },
+                      }),
+                      { studyID: h },
+                    ),
+                  );
                 }
               }
             }),
-            S(u),
-            babelHelpers.extends({}, I)
+            L(m),
+            babelHelpers.extends({}, x)
           );
         },
       ),
     };
-    function S(e) {
+    function L(e) {
       (e === "GUIDANCE_MFR" &&
         r("JSResource").loadAll(
           [
@@ -494,11 +617,11 @@ __d(
             ).__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins"),
           ],
           function (e) {
-            (s || (s = r("AdsDataAtom"))).addPostDispatchCallback(function () {
+            (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(function () {
               e.dispatch(
                 { showModal: !1 },
                 {
-                  line: "651",
+                  line: "740",
                   module:
                     "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
                   moduleID: i.id,
@@ -515,12 +638,12 @@ __d(
               ).__setRef("AdsExperimentsAdObjectIDsInDraftTestReducerPlugins"),
             ],
             function (e) {
-              (s || (s = r("AdsDataAtom"))).addPostDispatchCallback(
+              (c || (c = r("AdsDataAtom"))).addPostDispatchCallback(
                 function () {
                   e.dispatch(
                     { isVisible: !1 },
                     {
-                      line: "670",
+                      line: "759",
                       module:
                         "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
                       moduleID: i.id,
@@ -531,7 +654,7 @@ __d(
             },
           ));
     }
-    var R = {
+    var E = {
         reduce: o("Laminar").withFluxSelectors({}, function (e, t) {
           var n,
             r,
@@ -542,7 +665,7 @@ __d(
                   ? n
                   : []
                 : t.campaignIDs,
-            i = d(e, t.studyID, a),
+            i = p(e, t.studyID, a),
             l = i.adObjectIDToStudyID,
             s = i.studyIDToAdObjectIDs,
             u =
@@ -557,13 +680,13 @@ __d(
             c = t.campaignIDs.filter(function (e) {
               return !t.originalData.campaignIDs.includes(e);
             }),
-            m = e.originalCampaignIDs.union(t.originalData.campaignIDs);
+            d = e.originalCampaignIDs.union(t.originalData.campaignIDs);
           return babelHelpers.extends({}, e, {
             originalCampaignGroupIDs: e.originalCampaignGroupIDs.union(
               t.originalData.campaignGroupIDs,
             ),
             variantCampaignGroupIDs: e.variantCampaignGroupIDs.union(u),
-            originalCampaignIDs: m,
+            originalCampaignIDs: d,
             variantCampaignIDs: e.variantCampaignIDs.union(c),
             adObjectIDToStudyID: l,
             studyIDToAdObjectIDs: s,
@@ -579,10 +702,10 @@ __d(
           });
         }),
       },
-      L = {
+      k = {
         reduce: function (t, n) {
-          var e = c(n.lightweightType),
-            o = d(t, n.studyID, r("filterNulls")([].concat(n.adObjectIDs))),
+          var e = m(n.lightweightType),
+            o = p(t, n.studyID, r("filterNulls")([].concat(n.adObjectIDs))),
             a = o.adObjectIDToStudyID,
             i = o.studyIDToAdObjectIDs;
           return babelHelpers.extends({}, t, {
@@ -612,39 +735,7 @@ __d(
           });
         },
       },
-      E = {
-        reduce: function (t, n) {
-          var e = t.variantAdgroupIDs || r("immutable").Set([]),
-            o = t.originalAdgroupIDs || r("immutable").Set([]),
-            a = t.studyIDToStudyLevel,
-            i = t.studyIDToStudyType,
-            l = t.studyIDToAdObjectIDs,
-            s = t.adObjectIDToStudyID;
-          return (
-            n.studyIDToAdgroupIDs.forEach(function (t, r) {
-              ((a = a.set(r, "ad")),
-                (i = i.set(r, "AB_TEST_CAMPAIGN_COMPARISON")),
-                (l = l.set(r, t)),
-                t.forEach(function (t) {
-                  ((s = s.set(t, r)),
-                    n.draftAdgroupIDs.includes(t)
-                      ? (e = e.add(t))
-                      : (o = o.add(t)));
-                }));
-            }),
-            babelHelpers.extends({}, t, {
-              originalAdgroupIDs: o,
-              variantAdgroupIDs: e,
-              adObjectIDToStudyID: s,
-              studyIDToAdObjectIDs: l,
-              studyIDToStudyLevel: a,
-              studyIDToStudyType: i,
-              lightweightSplitTestType: "CREATIVE_MULTICELL_TESTING",
-            })
-          );
-        },
-      },
-      k = {
+      I = {
         reduce: function (t, n) {
           var e = t.creativeMulticellstudyIDToBudget;
           return (
@@ -657,17 +748,17 @@ __d(
           );
         },
       },
-      I = function (t, n) {
+      T = function (t, n) {
         return t.filter(function (e, t) {
           return t !== n;
         });
       },
-      T = function (t, n) {
+      D = function (t, n) {
         return t.filter(function (e) {
           return e !== n;
         });
       },
-      D = {
+      x = {
         reduce: function (t, n) {
           var e = t.adObjectIDToStudyID,
             r = t.originalAdgroupIDs,
@@ -678,11 +769,11 @@ __d(
             s = t.variantAdgroupIDs,
             u = a.get(n.studyID);
           return babelHelpers.extends({}, t, {
-            publishedAdgroupIDToCreativeMulticellTestStudyID: T(o, n.studyID),
-            studyIDToAdObjectIDs: I(a, n.studyID),
-            studyIDToStudyLevel: I(i, n.studyID),
-            studyIDToStudyType: I(l, n.studyID),
-            adObjectIDToStudyID: T(e, n.studyID),
+            publishedAdgroupIDToCreativeMulticellTestStudyID: D(o, n.studyID),
+            studyIDToAdObjectIDs: T(a, n.studyID),
+            studyIDToStudyLevel: T(i, n.studyID),
+            studyIDToStudyType: T(l, n.studyID),
+            adObjectIDToStudyID: D(e, n.studyID),
             variantAdgroupIDs:
               u != null ? (s == null ? void 0 : s.subtract(u)) : s,
             originalAdgroupIDs:
@@ -690,7 +781,7 @@ __d(
           });
         },
       },
-      x = {
+      $ = {
         reduce: function (t, n) {
           var e = t.parentCampaignGroupIDToPublishedMCTID;
           return babelHelpers.extends({}, t, {
@@ -699,31 +790,41 @@ __d(
             }),
           });
         },
-      };
-    function $(e) {
+      },
+      P = 60;
+    function N(e) {
       var t = e.adAccount,
         n = e.showFailedToast,
         a = e.showSuccessToast,
-        i = e.studyID;
+        l = e.studyID;
       if (r("justknobx")._("636") || t == null)
         return a(o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2);
       r("promiseDone")(
-        o("AdStudiesLoader").loadAdStudy(i),
+        o("AdStudiesLoader").loadAdStudy(l),
         function (e) {
           if (e == null) {
-            (r("AdsExperimentsFunnelLogger").logCreationAction({
-              name: "DEBUG",
-              debugActionName: "LOAD_STUDY_EMPTY_FOR_PUBLISH_TOAST",
-              actionPayloadValues: new Map([["study_id", i]]),
-            }),
+            (r("AdsExperimentsLogCreationDataAction").dispatch(
+              {
+                creationAction: {
+                  actionPayloadValues: new Map([["study_id", l]]),
+                  debugActionName: "LOAD_STUDY_EMPTY_FOR_PUBLISH_TOAST",
+                  name: "DEBUG",
+                },
+              },
+              {
+                line: "1025",
+                module: "AdsExperimentsAdObjectIDsInDraftTestReducerPlugins.js",
+                moduleID: i.id,
+              },
+            ),
               a(o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2));
             return;
           }
           if (r("isFalsey")(e) || e.status !== "DRAFT") {
-            var l;
+            var s;
             return a(
-              (l = e == null ? void 0 : e.type) != null
-                ? l
+              (s = e == null ? void 0 : e.type) != null
+                ? s
                 : o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST,
             );
           }
@@ -732,7 +833,7 @@ __d(
             e.type === o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2 &&
             e.lightweight_type === "CREATIVE_MULTICELL_TESTING"
           ) {
-            var s;
+            var u;
             return (
               r("AdsExperimentsFunnelLogger")
                 .withAccountID(t.account_id)
@@ -741,24 +842,20 @@ __d(
                   "lightweightSplitTestType",
                   e.lightweight_type,
                 )
-                .addActionPayload("studyID", i)
+                .addActionPayload("studyID", l)
                 .addActionPayload("is_from_ui", 1)
                 .addActionPayload("invalid_cell_counts", 1)
                 .addActionPayload(
                   "mct_entry_source",
-                  e == null || (s = e.creative_multicell_test_config) == null
+                  e == null || (u = e.creative_multicell_test_config) == null
                     ? void 0
-                    : s.entry_source,
+                    : u.entry_source,
                 )
                 .log(),
-              r("promiseDone")(
-                r("adsExperimentsDeleteFreeformStudy")({
-                  studyID: i,
-                  error: null,
-                  setFreeformDuplicationTestError: r("emptyFunction"),
-                }),
-              ),
-              n()
+              r(
+                "adsExperimentsDeleteCreativeMulticellStudyAfterFailedActivation",
+              )(l),
+              n(void 0, null, "invalid_cell_count")
             );
           }
           if (e.lightweight_type === "CREATIVE_MULTICELL_TESTING") {
@@ -770,102 +867,130 @@ __d(
             });
             return;
           }
-          (r("AdsExperimentsFunnelLogger")
+          r("AdsExperimentsFunnelLogger")
             .withAccountID(t.account_id)
             .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ATTEMPT")
             .addActionPayload("lightweightSplitTestType", e.lightweight_type)
-            .addActionPayload("studyID", i)
+            .addActionPayload("studyID", l)
             .addActionPayload("is_from_ui", 1)
-            .log(),
-            r("promiseDone")(
-              o("AdStudyGraphAPIUtils").updateStudy({ id: i, status: "ON" }),
-              function (o) {
-                o.success
-                  ? (r("AdsExperimentsFunnelLogger")
-                      .withAccountID(t.account_id)
-                      .setAction("COPY_VARIANT_IN_TEST_PUBLISH_SUCCESS")
-                      .addActionPayload(
-                        "lightweightSplitTestType",
-                        e.lightweight_type,
-                      )
-                      .addActionPayload("studyID", i)
-                      .addActionPayload("is_from_ui", 1)
-                      .log(),
-                    a(e.type))
-                  : (r("AdsExperimentsFunnelLogger")
-                      .withAccountID(t.account_id)
-                      .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ERROR")
-                      .addActionPayload(
-                        "lightweightSplitTestType",
-                        e.lightweight_type,
-                      )
-                      .addActionPayload("studyID", i)
-                      .addActionPayload("is_from_ui", 1)
-                      .addActionPayload("response", o)
-                      .log(),
-                    n());
-              },
-              function (o) {
-                (r("promiseDone")(
-                  r("adsExperimentsDeleteFreeformStudy")({
-                    studyID: e.id,
-                    error: null,
-                    setFreeformDuplicationTestError: r("emptyFunction"),
-                  }),
-                ),
-                  r("AdsExperimentsFunnelLogger")
+            .log();
+          var c = function (a, i, s) {
+              (r("promiseDone")(
+                r("adsExperimentsDeleteFreeformStudy")({
+                  studyID: e.id,
+                  error: null,
+                  setFreeformDuplicationTestError: r("emptyFunction"),
+                }),
+              ),
+                r("AdsExperimentsFunnelLogger")
+                  .withAccountID(t.account_id)
+                  .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ERROR")
+                  .addActionPayload(
+                    "lightweightSplitTestType",
+                    e.lightweight_type,
+                  )
+                  .addActionPayload("studyID", l)
+                  .addActionPayload("is_from_ui", 1)
+                  .addActionPayload(a, i)
+                  .log(),
+                n(s, null, a));
+            },
+            d = t.timezone_id,
+            m = r("DateTime").now(d),
+            p = r("DateTime").createFromISOString(e.start_time, d);
+          if (p.isEqual(p.startOfDay()) && p.isBefore(m.addMinutes(-P))) {
+            c(
+              "start_time_too_late",
+              e.start_time,
+              new (r("AdsExperimentsStartTimePassedError"))(),
+            );
+            return;
+          }
+          var _ = r("adsExperimentsGetAdjustedStudyStartTime")({
+            question: "CAMPAIGN_COMPARISON",
+            studyStartTime: e.start_time,
+            studyType: o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2,
+            timezoneID: d,
+          }).getUnixTimestampSeconds();
+          r("promiseDone")(
+            o("AdStudyGraphAPIUtils").updateStudy(
+              p.isBefore(m)
+                ? { id: l, status: "ON", start_time: _, cooldown_start_time: _ }
+                : { id: l, status: "ON" },
+            ),
+            function (o) {
+              o.success
+                ? (r("AdsExperimentsFunnelLogger")
+                    .withAccountID(t.account_id)
+                    .setAction("COPY_VARIANT_IN_TEST_PUBLISH_SUCCESS")
+                    .addActionPayload(
+                      "lightweightSplitTestType",
+                      e.lightweight_type,
+                    )
+                    .addActionPayload("studyID", l)
+                    .addActionPayload("is_from_ui", 1)
+                    .log(),
+                  a(e.type))
+                : (r("AdsExperimentsFunnelLogger")
                     .withAccountID(t.account_id)
                     .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ERROR")
                     .addActionPayload(
                       "lightweightSplitTestType",
                       e.lightweight_type,
                     )
-                    .addActionPayload("studyID", i)
+                    .addActionPayload("studyID", l)
                     .addActionPayload("is_from_ui", 1)
-                    .addActionPayload("error", o)
+                    .addActionPayload("response", o)
                     .log(),
-                  n());
-              },
-            ));
+                  n(void 0, null, "update_not_successful"));
+            },
+            function (e) {
+              return c("error", e, e);
+            },
+          );
         },
         function (e) {
           (r("AdsExperimentsFunnelLogger")
             .withAccountID(t.account_id)
             .setAction("LOAD_STUDY_ERROR_FOR_PUBLISH_TOAST")
-            .addActionPayload("studyID", i)
+            .addActionPayload("studyID", l)
             .addActionPayload("error", e)
             .log(),
             a(o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2));
         },
       );
     }
-    var P = {
+    var M = {
       reduce: function (t, n) {
-        var e = d(t, n.studyID, [n.adObjectID]),
+        var e = p(t, n.studyID, [n.adObjectID]),
           r = e.adObjectIDToStudyID,
-          o = e.studyIDToAdObjectIDs;
+          o = e.studyIDToAdObjectIDs,
+          a = n.studyLevel;
         return babelHelpers.extends({}, t, {
           adObjectIDToStudyID: r,
           studyIDToAdObjectIDs: o,
+          studyIDToStudyLevel:
+            a == null || t.studyIDToStudyLevel.has(n.studyID)
+              ? t.studyIDToStudyLevel
+              : t.studyIDToStudyLevel.set(n.studyID, a),
         });
       },
     };
-    ((l.AdsExperimentsCampaignIDsInDraftTestReducerPlugins = m),
-      (l.AdsExperimentsAdgroupIDsInDraftTestReducerPlugins = p),
-      (l.AdsExperimentsCampaignGroupIDsInDraftTestReducerPlugins = _),
-      (l.AdsExperimentsRemoveAllAdObjectIDsInDraftTestReducerPlugins = f),
+    ((l.AdsExperimentsCampaignIDsInDraftTestReducerPlugins = _),
+      (l.AdsExperimentsAdgroupIDsInDraftTestReducerPlugins = f),
+      (l.AdsExperimentsCampaignGroupIDsInDraftTestReducerPlugins = g),
+      (l.AdsExperimentsRemoveAllAdObjectIDsInDraftTestReducerPlugins = h),
       (l.AdsExperimentsAdObjectIDsInDraftTestSuccessfullyPublishedReducerPlugins =
-        v),
-      (l.AdsUEditorCampaignMutationForLightweightBestPracticesReducerPlugins =
         R),
-      (l.AdsExperimentsBackendLightweightCreationCompletedReducerPlugins = L),
-      (l.AdsExperimentsCreativeMulticellTestCreationCompletedReducerPlugin = E),
+      (l.AdsUEditorCampaignMutationForLightweightBestPracticesReducerPlugins =
+        E),
+      (l.AdsExperimentsBackendLightweightCreationCompletedReducerPlugins = k),
       (l.AdsExperimentsCreativeMulticellTestUpdateBudgetForStudyReducerPlugin =
-        k),
+        I),
       (l.AdsExperimentCreativeMultiCellTestClearPublishedAdgroupReducerPlugin =
-        D),
-      (l.AdsExperimentsCreativeMulticellTestDeleteReducerPlugin = x),
-      (l.AdsExperimentsLinkAdObjectToStudyReducerPlugins = P));
+        x),
+      (l.AdsExperimentsCreativeMulticellTestDeleteReducerPlugin = $),
+      (l.AdsExperimentsLinkAdObjectToStudyReducerPlugins = M));
   },
   98,
 );

@@ -2,40 +2,63 @@ __d(
   "AdsExperimentsDeliveryPushStateReducerPlugins",
   [
     "AdsAccountStore",
-    "AdsExperiments2026CreativeTestQEUtils",
     "AdsExperimentsCreativeDeliveryPushPublishCompletedAction",
+    "AdsExperimentsDeliveryPushCancelAction",
+    "AdsExperimentsDeliveryPushCanceledStudyIDsProvider",
     "AdsExperimentsFunnelLogger",
     "AdsPEAdgroupSelectors",
     "AdsPECampaignGroupSelectors",
     "AdsPECampaignSelectors",
     "AdsPEDeliveryPushInsightUtil",
+    "FBLogger",
     "JSResource",
     "Promise",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s = new Set(),
       u = new Set(),
-      c = 0;
-    function d(e) {
-      var t,
-        n,
-        r = e.adgroup,
-        o = e.existingStudyIDForAdgroup;
-      if (r.creative_delivery_push == null) return !0;
-      var a =
-        (t = (n = r.include_in_ad_study_id) != null ? n : o) != null ? t : null;
-      return a != null ? !0 : u.has(r.id) ? !1 : (u.add(r.id), !0);
+      c = new Set(),
+      d = 0;
+    function m(e) {
+      return e == null ? !0 : s.has(e) ? !1 : (s.add(e), !0);
     }
-    function m(e, t, n, r) {
+    function p(e) {
+      var t = e.adgroup,
+        n = e.canceledStudyID,
+        r = e.existingStudyIDForAdgroup,
+        o = e.isCanceled;
+      if (o) return null;
+      var a = t.include_in_ad_study_id === n ? null : t.include_in_ad_study_id,
+        i = r === n ? null : r;
+      return a != null ? a : i;
+    }
+    function _(e) {
+      var t = e.adgroup;
+      if (t.creative_delivery_push == null) return !0;
+      var n = p(e);
+      return n != null
+        ? c.has(t.id)
+          ? !1
+          : (c.add(t.id), !0)
+        : u.has(t.id)
+          ? !1
+          : (u.add(t.id), !0);
+    }
+    function f(e, t, n, r) {
       var o = new Map(e.campaignGroupIDsWithMutatedAdgroupIDs),
         a = new Map(e.campaignGroupIDsWithPublishedAdgroupIDs),
         i = new Map(e.campaignIDsWithMutatedAdgroupIDs),
         l = new Map(e.adgroupIDToPublishedStudyData);
+      t.forEach(function (e, t) {
+        l.set(t, e);
+      });
+      var s = new Set(e.canceledAdgroupIDs);
       return (
         t.forEach(function (e, t) {
-          l.set(t, e);
+          s.delete(t);
         }),
         n.forEach(function (e, t) {
           var n,
@@ -56,54 +79,49 @@ __d(
         }),
         babelHelpers.extends({}, e, {
           adgroupIDToPublishedStudyData: l,
+          canceledAdgroupIDs: s,
           campaignGroupIDsWithMutatedAdgroupIDs: o,
           campaignGroupIDsWithPublishedAdgroupIDs: a,
           campaignIDsWithMutatedAdgroupIDs: i,
         })
       );
     }
-    function p(t, a, l, s, c, m, p) {
-      var _ = t.filter(function (e) {
-          var t = d(e);
+    function g(t, a, l, s, d, m, f) {
+      var g = t.filter(function (e) {
+          var t = _(e);
           if (!t) {
-            var n, o;
+            var n = p(e);
             r("AdsExperimentsFunnelLogger")
               .withoutAccountID()
-              .setAction("CREATIVE_DELIVERY_PUSH_CREATE_ATTEMPT")
-              .addActionPayload("adgroupID", e.adgroup.id)
-              .addActionPayload(
-                "studyID",
-                (n =
-                  (o = e.adgroup.include_in_ad_study_id) != null
-                    ? o
-                    : e.existingStudyIDForAdgroup) != null
-                  ? n
-                  : null,
+              .setAction(
+                n != null
+                  ? "CREATIVE_DELIVERY_PUSH_UPDATE_ATTEMPT"
+                  : "CREATIVE_DELIVERY_PUSH_CREATE_ATTEMPT",
               )
-              .addActionPayload("requestSetID", p)
+              .addActionPayload("adgroupID", e.adgroup.id)
+              .addActionPayload("studyID", n)
+              .addActionPayload("requestSetID", f)
               .addActionPayload("inFlightGuardHit", !0)
               .log();
           }
           return t;
         }),
-        f = _.filter(function (e) {
-          var t,
-            n,
-            r,
-            a = e.adgroup,
-            i = e.existingStudyIDForAdgroup,
-            l =
-              (t = (n = a.include_in_ad_study_id) != null ? n : i) != null
-                ? t
-                : null;
-          return (
-            l == null &&
-            o("AdsPEDeliveryPushInsightUtil").DeliveryPushBudgetSource.cast(
-              (r = a.creative_delivery_push) == null ? void 0 : r.budget_source,
-            ) ===
-              o("AdsPEDeliveryPushInsightUtil").DeliveryPushBudgetSource.AddNew
-          );
-        })
+        h = g
+          .filter(function (e) {
+            var t,
+              n = e.adgroup,
+              r = p(e);
+            return (
+              r == null &&
+              o("AdsPEDeliveryPushInsightUtil").DeliveryPushBudgetSource.cast(
+                (t = n.creative_delivery_push) == null
+                  ? void 0
+                  : t.budget_source,
+              ) ===
+                o("AdsPEDeliveryPushInsightUtil").DeliveryPushBudgetSource
+                  .AddNew
+            );
+          })
           .map(function (e) {
             var t,
               n,
@@ -125,6 +143,7 @@ __d(
                       : o.lifetime_budget) != null
                   ? t
                   : 0,
+              adgroupID: a.id,
               campaign: i,
               campaignGroup: l,
             };
@@ -133,148 +152,208 @@ __d(
             var t = e.additiveBudget;
             return t > 0;
           });
-      f.length > 0 && m(f);
-      var g = _.map(function (t) {
-        var o,
-          i,
-          d,
-          m,
-          _,
-          f,
-          g,
-          h,
-          y = t.adgroup,
-          C = t.campaign,
-          b = t.campaignGroup,
-          v = t.existingStudyIDForAdgroup;
-        if (y.creative_delivery_push == null)
-          return (e || (e = n("Promise"))).resolve({
-            success: !1,
-            adgroupID: y.id,
-            budgetPercentage: null,
-            campaignGroupID: y.campaign_id,
-            campaignID: y.adset_id,
-            durationInSeconds: null,
-            studyID: null,
-          });
-        var S =
-            (o = y.creative_delivery_push) == null
-              ? void 0
-              : o.budget_percentage,
-          R = (i = y.creative_delivery_push) == null ? void 0 : i.budget_source,
-          L = (d = y.creative_delivery_push) == null ? void 0 : d.daily_budget,
-          E =
-            (m = y.creative_delivery_push) == null ? void 0 : m.lifetime_budget,
-          k =
-            (_ = y.creative_delivery_push) == null
-              ? void 0
-              : _.duration_in_seconds,
-          I = (f = a.get(y.id)) != null ? f : "Unknown",
-          T =
-            (g = (h = y.include_in_ad_study_id) != null ? h : v) != null
-              ? g
-              : null;
-        return new (e || (e = n("Promise")))(function (e) {
-          T != null
-            ? (r("AdsExperimentsFunnelLogger")
+      h.length > 0 &&
+        m(
+          h.map(function (e) {
+            var t = e.additiveBudget,
+              n = e.campaign,
+              r = e.campaignGroup;
+            return { additiveBudget: t, campaign: n, campaignGroup: r };
+          }),
+        );
+      var y = new Set(
+          h.map(function (e) {
+            var t = e.adgroupID;
+            return t;
+          }),
+        ),
+        C = g.map(function (t) {
+          var o,
+            i,
+            m,
+            _,
+            g,
+            h,
+            C = t.adgroup,
+            b = t.campaign,
+            v = t.campaignGroup,
+            S = t.canceledStudyID,
+            R = t.existingStudyIDForAdgroup,
+            L = t.isCanceled;
+          if (C.creative_delivery_push == null)
+            return (e || (e = n("Promise"))).resolve({
+              success: !1,
+              adgroupID: C.id,
+              budgetPercentage: null,
+              campaignGroupID: C.campaign_id,
+              campaignID: C.adset_id,
+              durationInSeconds: null,
+              studyID: null,
+            });
+          var E =
+              (o = C.creative_delivery_push) == null
+                ? void 0
+                : o.budget_percentage,
+            k =
+              (i = C.creative_delivery_push) == null ? void 0 : i.budget_source,
+            I =
+              (m = C.creative_delivery_push) == null ? void 0 : m.daily_budget,
+            T =
+              (_ = C.creative_delivery_push) == null
+                ? void 0
+                : _.lifetime_budget,
+            D =
+              (g = C.creative_delivery_push) == null
+                ? void 0
+                : g.duration_in_seconds,
+            x = (h = a.get(C.id)) != null ? h : "Unknown",
+            $ = p({
+              adgroup: C,
+              campaign: b,
+              campaignGroup: v,
+              canceledStudyID: S,
+              existingStudyIDForAdgroup: R,
+              isCanceled: L,
+            });
+          return new (e || (e = n("Promise")))(function (e) {
+            var t = function (n) {
+                e({
+                  success: !0,
+                  adgroupID: C.id,
+                  budgetPercentage: E,
+                  campaignGroupID: C.campaign_id,
+                  campaignID: C.adset_id,
+                  durationInSeconds: D,
+                  studyID: n,
+                });
+              },
+              n = function () {
+                e({
+                  success: !1,
+                  adgroupID: C.id,
+                  budgetPercentage: null,
+                  campaignGroupID: C.campaign_id,
+                  campaignID: C.adset_id,
+                  durationInSeconds: null,
+                  studyID: null,
+                });
+              },
+              o = function (r, o, a) {
+                d({
+                  creativeTestConfig: {
+                    budgetPercentage: E,
+                    budgetSource: k != null ? k : null,
+                    dailyBudget: I != null ? I : null,
+                    durationInSeconds: D,
+                    lifetimeBudget: T != null ? T : null,
+                  },
+                  adgroupID: C.id,
+                  isRecoveredFromCreateConflict: a,
+                  studyID: r,
+                  timezoneId: l.timezone_id,
+                  onSuccess: function () {
+                    (o == null || o(), t(r));
+                  },
+                  onError: function () {
+                    (o == null || o(), n());
+                  },
+                });
+              };
+            if ($ != null) {
+              r("AdsExperimentsFunnelLogger")
                 .withoutAccountID()
                 .setAction("CREATIVE_DELIVERY_PUSH_UPDATE_ATTEMPT")
-                .addActionPayload("adgroupID", y.id)
-                .addActionPayload("studyID", T)
-                .addActionPayload("entrySource", I)
-                .log(),
-              c({
-                creativeTestConfig: {
-                  budgetPercentage: S,
-                  budgetSource: R != null ? R : null,
-                  dailyBudget: L != null ? L : null,
-                  durationInSeconds: k,
-                  lifetimeBudget: E != null ? E : null,
-                },
-                adgroupID: y.id,
-                studyID: T,
-                timezoneId: l.timezone_id,
-                onSuccess: function () {
-                  e({
-                    success: !0,
-                    adgroupID: y.id,
-                    budgetPercentage: S,
-                    campaignGroupID: y.campaign_id,
-                    campaignID: y.adset_id,
-                    durationInSeconds: k,
-                    studyID: T,
-                  });
-                },
-                onError: function () {
-                  e({
-                    success: !1,
-                    adgroupID: y.id,
-                    budgetPercentage: null,
-                    campaignGroupID: y.campaign_id,
-                    campaignID: y.adset_id,
-                    durationInSeconds: null,
-                    studyID: null,
-                  });
-                },
-              }))
-            : (r("AdsExperimentsFunnelLogger")
+                .addActionPayload("adgroupID", C.id)
+                .addActionPayload("studyID", $)
+                .addActionPayload("entrySource", x)
+                .addActionPayload("recoveredFromCreateConflict", !1)
+                .log();
+              try {
+                o(
+                  $,
+                  function () {
+                    c.delete(C.id);
+                  },
+                  !1,
+                );
+              } catch (e) {
+                throw (c.delete(C.id), n(), e);
+              }
+            } else
+              (r("AdsExperimentsFunnelLogger")
                 .withoutAccountID()
                 .setAction("CREATIVE_DELIVERY_PUSH_CREATE_ATTEMPT")
-                .addActionPayload("adgroupID", y.id)
-                .addActionPayload("entrySource", I)
-                .addActionPayload("studyID", T)
-                .addActionPayload("requestSetID", p)
+                .addActionPayload("adgroupID", C.id)
+                .addActionPayload("entrySource", x)
+                .addActionPayload("studyID", $)
+                .addActionPayload("requestSetID", f)
                 .addActionPayload("inFlightGuardHit", !1)
                 .log(),
-              s({
-                adAccount: l,
-                campaign: { end_time: C.end_time, start_time: C.start_time },
-                campaignGroup: {
-                  end_time: b.end_time,
-                  start_time: b.start_time,
-                },
-                creativeTestConfig: {
-                  budgetPercentage: S,
-                  budgetSource: R != null ? R : null,
-                  dailyBudget: L != null ? L : null,
-                  durationInSeconds: k,
-                  lifetimeBudget: E != null ? E : null,
-                },
-                adgroupID: y.id,
-                entrySource: I,
-                onSuccess: function (n) {
-                  (u.delete(y.id),
-                    e({
-                      success: !0,
-                      adgroupID: y.id,
-                      budgetPercentage: S,
-                      campaignGroupID: y.campaign_id,
-                      campaignID: y.adset_id,
-                      durationInSeconds: k,
-                      studyID: n,
-                    }));
-                },
-                onError: function () {
-                  (u.delete(y.id),
-                    e({
-                      success: !1,
-                      adgroupID: y.id,
-                      budgetPercentage: null,
-                      campaignGroupID: y.campaign_id,
-                      campaignID: y.adset_id,
-                      durationInSeconds: null,
-                      studyID: null,
-                    }));
-                },
-              }));
+                s({
+                  adAccount: l,
+                  campaign: { end_time: b.end_time, start_time: b.start_time },
+                  campaignGroup: {
+                    end_time: v.end_time,
+                    start_time: v.start_time,
+                  },
+                  creativeTestConfig: {
+                    budgetPercentage: E,
+                    budgetSource: k != null ? k : null,
+                    dailyBudget: I != null ? I : null,
+                    durationInSeconds: D,
+                    lifetimeBudget: T != null ? T : null,
+                  },
+                  adgroupID: C.id,
+                  entrySource: x,
+                  onExistingStudyConflict: y.has(C.id)
+                    ? void 0
+                    : function (e) {
+                        try {
+                          (r("AdsExperimentsFunnelLogger")
+                            .withoutAccountID()
+                            .setAction("CREATIVE_DELIVERY_PUSH_UPDATE_ATTEMPT")
+                            .addActionPayload("adgroupID", C.id)
+                            .addActionPayload("studyID", e)
+                            .addActionPayload("entrySource", x)
+                            .addActionPayload("recoveredFromCreateConflict", !0)
+                            .log(),
+                            o(
+                              e,
+                              function () {
+                                u.delete(C.id);
+                              },
+                              !0,
+                            ));
+                        } catch (t) {
+                          (u.delete(C.id),
+                            n(),
+                            r("FBLogger")(
+                              "ads_experiments",
+                              "delivery_push_conflict_fallback",
+                            )
+                              .catching(r("getErrorSafe")(t))
+                              .mustfix(
+                                "Delivery push conflict fallback threw for adgroup %s and study %s",
+                                C.id,
+                                e,
+                              ));
+                        }
+                      },
+                  onSuccess: function (n) {
+                    (u.delete(C.id), t(n));
+                  },
+                  onError: function () {
+                    (u.delete(C.id), n());
+                  },
+                }));
+          });
         });
-      });
-      (e || (e = n("Promise"))).allSettled(g).then(function (e) {
+      (e || (e = n("Promise"))).allSettled(C).then(function (e) {
         var t = new Map(),
           n = new Map(),
           o = new Map(),
           a = new Map(
-            _.map(function (e) {
+            g.map(function (e) {
               var t,
                 n,
                 r,
@@ -372,38 +451,49 @@ __d(
                 campaignIDsToSuccessfulAdgroupIDsMap: n,
               },
               {
-                line: "593",
+                line: "723",
                 module: "AdsExperimentsDeliveryPushStateReducerPlugins.js",
                 moduleID: i.id,
               },
-            )));
+            ),
+            g.forEach(function (e) {
+              var t = e.adgroup,
+                n = e.canceledStudyID,
+                a = e.isCanceled;
+              (a || n != null) &&
+                o.has(t.id) &&
+                r("AdsExperimentsDeliveryPushCancelAction").dispatch(
+                  { adgroupID: t.id, operation: "REMOVE" },
+                  {
+                    line: "734",
+                    module: "AdsExperimentsDeliveryPushStateReducerPlugins.js",
+                    moduleID: i.id,
+                  },
+                );
+            })));
       });
     }
-    var _ = {
+    var h = {
       reduce: function (t, n) {
-        var e, a;
-        if (
-          !o(
-            "AdsExperiments2026CreativeTestQEUtils",
-          ).getIsDeliveryPushedEnabledWithoutLogging()
-        )
-          return t;
-        var l = (
+        var e,
+          a,
+          l = n.response.async_request_set_id,
+          s = r("AdsExperimentsDeliveryPushCanceledStudyIDsProvider")(),
+          u = (
             (e =
               (a = n.response.fragment_statuses) == null ? void 0 : a.data) !=
             null
               ? e
               : []
-          )
+          ).filter(function (e) {
+            var t = e.ad_object_type,
+              n = e.status;
+            return t === "ad" && n === "SUCCESS";
+          }),
+          c = u
             .map(function (e) {
-              var n;
-              if (
-                e == null ||
-                e.ad_object_type !== "ad" ||
-                e.status !== "SUCCESS"
-              )
-                return null;
-              var r = e.ad_object_id,
+              var n,
+                r = e.ad_object_id,
                 a =
                   r != null
                     ? o("AdsPEAdgroupSelectors")
@@ -434,7 +524,7 @@ __d(
                     i.id,
                   )
                   .getValue(),
-                s = o("AdsPECampaignGroupSelectors")
+                u = o("AdsPECampaignGroupSelectors")
                   .getByFieldsSelector()(
                     a.campaign_id,
                     {
@@ -447,73 +537,73 @@ __d(
                     i.id,
                   )
                   .getValue();
-              if (l == null || s == null) return null;
-              var u =
-                r != null
-                  ? (n = t.adgroupIDToPublishedStudyData.get(r)) == null
-                    ? void 0
-                    : n.studyID
-                  : null;
+              if (l == null || u == null) return null;
+              var c =
+                  r != null
+                    ? (n = t.adgroupIDToPublishedStudyData.get(r)) == null
+                      ? void 0
+                      : n.studyID
+                    : null,
+                d = r != null && t.canceledAdgroupIDs.has(r);
               return {
                 adgroup: a,
                 campaign: l,
-                campaignGroup: s,
-                existingStudyIDForAdgroup: u,
+                campaignGroup: u,
+                canceledStudyID: s.get(a.id),
+                existingStudyIDForAdgroup: c,
+                isCanceled: d,
               };
             })
             .filter(Boolean),
-          u = r("AdsAccountStore").getSelectedAccount().getValue();
-        if (l == null || l.length === 0 || u == null) return t;
-        var d = n.response.async_request_set_id;
-        if (d != null) {
-          if (s.has(d)) return t;
-          s.add(d);
-        }
+          p = r("AdsAccountStore").getSelectedAccount().getValue();
         return (
-          (c += 1),
-          r("AdsExperimentsFunnelLogger")
-            .withoutAccountID()
-            .setAction("CREATIVE_DELIVERY_PUSH_REDUCER_TRIGGERED")
-            .addActionPayload("count", l.length)
-            .addActionPayload(
-              "adgroupIDs",
-              l
-                .map(function (e) {
-                  return e.adgroup.id;
-                })
-                .join(","),
-            )
-            .addActionPayload("triggerCount", c)
-            .addActionPayload("requestSetID", d)
-            .log(),
-          r("JSResource").loadAll(
-            [
-              r("JSResource")(
-                "adsExperimentsCreateCreativeDeliveryPush",
-              ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
-              r("JSResource")(
-                "adsExperimentsUpdateCreativeDeliveryPush",
-              ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
-              r("JSResource")(
-                "adsExperimentsIncreaseParentBudgetForAdditive",
-              ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
-            ],
-            function (e, n, r) {
-              p(l, t.adgroupIDToEntrySource, u, e, n, r, d);
-            },
-          ),
+          c.length === 0 ||
+            p == null ||
+            !m(l) ||
+            ((d += 1),
+            r("AdsExperimentsFunnelLogger")
+              .withoutAccountID()
+              .setAction("CREATIVE_DELIVERY_PUSH_REDUCER_TRIGGERED")
+              .addActionPayload("count", c.length)
+              .addActionPayload(
+                "adgroupIDs",
+                c
+                  .map(function (e) {
+                    return e.adgroup.id;
+                  })
+                  .join(","),
+              )
+              .addActionPayload("triggerCount", d)
+              .addActionPayload("requestSetID", l)
+              .log(),
+            r("JSResource").loadAll(
+              [
+                r("JSResource")(
+                  "adsExperimentsCreateCreativeDeliveryPush",
+                ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
+                r("JSResource")(
+                  "adsExperimentsUpdateCreativeDeliveryPush",
+                ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
+                r("JSResource")(
+                  "adsExperimentsIncreaseParentBudgetForAdditive",
+                ).__setRef("AdsExperimentsDeliveryPushStateReducerPlugins"),
+              ],
+              function (e, n, r) {
+                g(c, t.adgroupIDToEntrySource, p, e, n, r, l);
+              },
+            )),
           t
         );
       },
     };
-    function f(e, t, n, r) {
+    function y(e, t, n, r) {
       var o = new Map(e),
         a = new Set(e.get(t));
       if (r) for (var i of n) a.add(i);
       else for (var l of n) a.delete(l);
       return (a.size === 0 ? o.delete(t) : o.set(t, a), o);
     }
-    var g = {
+    var C = {
         reduce: function (t, n) {
           var e = n.adgroupIDs,
             o = n.campaignGroupID,
@@ -536,13 +626,13 @@ __d(
           for (var c of e) l != null ? u.set(c, l) : u.delete(c);
           return babelHelpers.extends({}, t, {
             adgroupIDToEntrySource: u,
-            campaignGroupIDsWithMutatedAdgroupIDs: f(
+            campaignGroupIDsWithMutatedAdgroupIDs: y(
               t.campaignGroupIDsWithMutatedAdgroupIDs,
               o,
               e,
               s,
             ),
-            campaignIDsWithMutatedAdgroupIDs: f(
+            campaignIDsWithMutatedAdgroupIDs: y(
               t.campaignIDsWithMutatedAdgroupIDs,
               a,
               e,
@@ -551,9 +641,9 @@ __d(
           });
         },
       },
-      h = {
+      b = {
         reduce: function (t, n) {
-          return m(
+          return f(
             t,
             n.adgroupIDToPublishedStudyData,
             n.campaignGroupIDsToSuccessfulAdgroupIDsMap,
@@ -561,7 +651,7 @@ __d(
           );
         },
       },
-      y = {
+      v = {
         reduce: function (t, n) {
           var e = new Set(t.canceledAdgroupIDs);
           return (
@@ -570,11 +660,11 @@ __d(
           );
         },
       };
-    ((l.AdsExperimentsDeliveryPushStateReducerPlugin = _),
+    ((l.AdsExperimentsDeliveryPushStateReducerPlugin = h),
       (l.AdsExperimentsCampaignGroupsWithMutatedDeliveryPushAdgroupsReducerPlugin =
-        g),
-      (l.AdsExperimentsCreativeDeliveryPushPublishCompletedReducerPlugin = h),
-      (l.AdsExperimentsDeliveryPushCancelReducerPlugin = y));
+        C),
+      (l.AdsExperimentsCreativeDeliveryPushPublishCompletedReducerPlugin = b),
+      (l.AdsExperimentsDeliveryPushCancelReducerPlugin = v));
   },
   98,
 );

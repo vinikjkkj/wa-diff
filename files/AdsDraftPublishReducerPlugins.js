@@ -10,20 +10,20 @@ __d(
     "AdsDraftPublishUIProviderActionType",
     "AdsPEFragmentSelectors",
     "AdsPEInstantDeleteActionFlux",
+    "AdsStatusActionIDUtils",
     "Laminar",
     "adsDraftGetFragmentStatusesFromPublishResponse",
     "immutable",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["campaignGroupIDs", "campaignIDs"],
-      s,
-      u = ["campaign", "ad_set", "ad"],
-      c = function (t) {
+    var e,
+      s = ["campaign", "ad_set", "ad"],
+      u = function (t) {
         var e = t.ad_object_id;
         return e;
       };
-    function d(e) {
+    function c(e) {
       var t = {};
       return (
         e.forEach(function (e) {
@@ -32,10 +32,10 @@ __d(
         t
       );
     }
-    function m(e, t, n) {
+    function d(e, t, n) {
       if (!(t != null && t.size)) return e;
       var o = e.fragments.withMutations(function (e) {
-        u.forEach(function (o) {
+        s.forEach(function (o) {
           var a,
             i = (a = t.get(o)) != null ? a : [];
           i.forEach(function (t) {
@@ -66,7 +66,7 @@ __d(
       });
       return e.merge({ fragments: o });
     }
-    function p(e, t) {
+    function m(e, t) {
       var n = e.fragments.withMutations(function (e) {
         t.forEach(function (t) {
           var n = e.get(t.ad_object_id),
@@ -90,17 +90,17 @@ __d(
       });
       return n === e.fragments ? e : e.merge({ fragments: n });
     }
-    function _(e, t, n) {
+    function p(e, t, n) {
       var a = r("adsDraftGetFragmentStatusesFromPublishResponse")(t),
-        i = p(e, a);
+        i = m(e, a);
       if (e === i) return i;
-      var l = a.map(c),
+      var l = a.map(u),
         s = i.completedAdObjectIDs.union(
           a
             .filter(function (e) {
               return !o("AdsDraftFragmentUtils").PENDING_STATUSES.has(e.status);
             })
-            .map(c),
+            .map(u),
         );
       return i.merge({
         requestedAdObjectIDs: i.requestedAdObjectIDs.subtract(l),
@@ -110,7 +110,7 @@ __d(
         draftID: n,
       });
     }
-    var f = {
+    var _ = {
         reduce: function (t, n) {
           var e = n.draft,
             o = r("AdsDraftPublishDataProvider")
@@ -119,16 +119,16 @@ __d(
             a = e.publish_status,
             i = a == null ? void 0 : a.status;
           return i != null && i === r("AdDraftPublishStatuses").IN_PROGRESS
-            ? _(o, a, e.id)
+            ? p(o, a, e.id)
             : o;
         },
       },
-      g = {
-        reduce: (s = o("Laminar")).withFluxSelectors(d(u), function (e, t, n) {
+      f = {
+        reduce: (e = o("Laminar")).withFluxSelectors(c(s), function (e, t, n) {
           var r,
             o,
             a = t.selection,
-            i = u.flatMap(function (e) {
+            i = s.flatMap(function (e) {
               var t, n;
               return (t =
                 a == null || (n = a.get(e)) == null ? void 0 : n.toArray()) !=
@@ -137,19 +137,19 @@ __d(
                 : [];
             }),
             l = (r = e.publishID) != null ? r : t.fakePublishID,
-            s = (o = e.draftID) != null ? o : t.draftID;
+            u = (o = e.draftID) != null ? o : t.draftID;
           return i.length === 0
-            ? e.merge({ publishID: l, draftID: s })
-            : m(e, a, n).merge({
+            ? e.merge({ publishID: l, draftID: u })
+            : d(e, a, n).merge({
                 requestedAdObjectIDs: e.requestedAdObjectIDs.subtract(i),
                 pendingAdObjectIDs: e.pendingAdObjectIDs.union(i),
                 completedAdObjectIDs: e.completedAdObjectIDs.subtract(i),
                 publishID: l,
-                draftID: s,
+                draftID: u,
               });
         }),
       },
-      h = {
+      g = {
         reduce: function (t, n) {
           if (!n.asyncRequestSetID || t.pendingAdObjectIDs.size === 0) return t;
           var e = t;
@@ -167,14 +167,14 @@ __d(
           );
         },
       },
-      y = {
+      h = {
         reduce: function (t, n) {
           var e = n.draftID,
             r = n.response;
-          return r ? _(t, r, e) : t;
+          return r ? p(t, r, e) : t;
         },
       };
-    function C(e) {
+    function y(e) {
       var t = r("immutable").Set(),
         n = function () {
           if (i.ad_object_type !== "ad") return 0;
@@ -206,31 +206,39 @@ __d(
       for (var i of e) a = n();
       return t;
     }
-    var b = {
+    var C = {
       reduce: function (t, n) {
         var e = n.response;
         if (!e) return t;
         var o = r("adsDraftGetFragmentStatusesFromPublishResponse")(e),
-          a = p(t, o),
-          i = o.map(c),
+          a = m(t, o),
+          i = o.map(u),
           l = a.requestedAdObjectIDs.subtract(i),
           s = a.pendingAdObjectIDs.subtract(i),
-          u = C(o);
+          c = y(o);
         return l.size + s.size
           ? a.merge({
               requestedAdObjectIDs: l,
               pendingAdObjectIDs: s,
               completedAdObjectIDs: a.completedAdObjectIDs.union(i),
               publishID: e.async_request_set_id,
-              pushMetadataIds: u,
+              pushMetadataIds: c,
             })
           : r("AdsDraftPublishDataProvider")
               .getInitialState()
-              .merge({ fragments: a.fragments, pushMetadataIds: u });
+              .merge({
+                fragments: a.fragments,
+                pushMetadataIds: c,
+                completedRequestMetadata: a.requestMetadata.filter(
+                  function (t, n) {
+                    return n === String(e.async_request_set_id);
+                  },
+                ),
+              });
       },
     };
-    function v(e, t, n, r) {
-      var o = u.flatMap(function (e) {
+    function b(e, t, n, r) {
+      var o = s.flatMap(function (e) {
         var n, r;
         return (n =
           t == null || (r = t.get(e)) == null ? void 0 : r.toArray()) != null
@@ -239,64 +247,66 @@ __d(
       });
       return o.length === 0
         ? e
-        : m(e, t, n).merge({
+        : d(e, t, n).merge({
             requestedAdObjectIDs: e.requestedAdObjectIDs.union(o),
             lastActionType: r != null ? r : e.lastActionType,
           });
     }
-    var S = {
-        reduce: s.withFluxSelectors(d(["ad"]), function (e, t, n) {
-          var o,
-            a = r("immutable").Map(
-              ((o = {}), (o.ad = r("immutable").OrderedSet(t.ids)), o),
+    var v = {
+        reduce: e.withFluxSelectors(c(["ad"]), function (e, t, n) {
+          var a,
+            i = r("immutable").Map(
+              ((a = {}),
+              (a.ad = r("immutable").OrderedSet(
+                o("AdsStatusActionIDUtils").getAdgroupStatusActionIDs(t),
+              )),
+              a),
             );
-          return v(e, a, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
+          return b(e, i, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
         }),
       },
-      R = {
-        reduce: s.withFluxSelectors(d(["ad_set"]), function (e, t, n) {
+      S = {
+        reduce: e.withFluxSelectors(c(["ad_set"]), function (e, t, n) {
           var o,
             a = t.campaignIDs,
             i = r("immutable").Map(
               ((o = {}), (o.ad_set = r("immutable").OrderedSet(a)), o),
             );
-          return v(e, i, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
+          return b(e, i, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
+        }),
+      },
+      R = {
+        reduce: e.withFluxSelectors(c(["campaign"]), function (e, t, n) {
+          var a,
+            i = r("immutable").Map(
+              ((a = {}),
+              (a.campaign = r("immutable").OrderedSet(
+                o("AdsStatusActionIDUtils").getCampaignGroupStatusActionIDs(t),
+              )),
+              a),
+            );
+          return b(e, i, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
         }),
       },
       L = {
-        reduce: s.withFluxSelectors(d(["campaign"]), function (e, t, n) {
-          var o,
-            a = r("immutable").Map(
-              ((o = {}),
-              (o.campaign = r("immutable").OrderedSet(
-                t.ids || t.campaignGroupIDs,
-              )),
-              o),
-            );
-          return v(e, a, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
-        }),
-      },
-      E = {
-        reduce: s.withFluxSelectors(
-          d(["campaign", "ad_set"]),
-          function (t, n, o) {
-            var a,
-              i = n.campaignGroupIDs,
-              l = n.campaignIDs,
-              s = babelHelpers.objectWithoutPropertiesLoose(n, e);
-            if (s.isInstantPublish === !1) return t;
-            var u = r("immutable").Map(
-              ((a = {}),
-              (a.campaign = r("immutable").OrderedSet(i)),
-              (a.ad_set = r("immutable").OrderedSet(l)),
-              a),
-            );
-            return v(t, u, o, r("AdsDraftPublishUIProviderActionType").PUBLISH);
+        reduce: e.withFluxSelectors(
+          c(["campaign", "ad_set"]),
+          function (e, t, n) {
+            var o,
+              a = t.campaignGroupIDs,
+              i = t.campaignIDs,
+              l = r("immutable").Map(
+                ((o = {}),
+                (o.campaign = r("immutable").OrderedSet(a)),
+                (o.ad_set = r("immutable").OrderedSet(i)),
+                o),
+              );
+            return b(e, l, n, r("AdsDraftPublishUIProviderActionType").PUBLISH);
           },
         ),
       },
-      k = {
-        reduce: s.withFluxSelectors(d(u), function (e, t, n) {
+      E = {
+        reduce: e.withFluxSelectors(c(s), function (e, t, n) {
           var o,
             a,
             i = t.actionType,
@@ -314,19 +324,19 @@ __d(
               i === r("AdsPEInstantDeleteActionFlux").actionType
                 ? r("AdsDraftPublishUIProviderActionType").DELETE
                 : r("AdsDraftPublishUIProviderActionType").PUBLISH;
-          return v(e, c, n, d);
+          return b(e, c, n, d);
         }),
       };
-    ((l.CurrentDraftLoadedReducerPlugin = f),
-      (l.PublishRequestedReducerPlugin = g),
-      (l.PublishResponseReducerPlugin = h),
-      (l.PublishInProgressReducerPlugin = y),
-      (l.PublishEndReducerPlugin = b),
-      (l.AdgroupInstantPublishReducerPlugin = S),
-      (l.CampaignInstantPublishReducerPlugin = R),
-      (l.CampaignGroupInstantPublishReducerPlugin = L),
-      (l.SplitTestInstantPublishReducerPlugin = E),
-      (l.BatchInstantPublishReducerPlugin = k));
+    ((l.CurrentDraftLoadedReducerPlugin = _),
+      (l.PublishRequestedReducerPlugin = f),
+      (l.PublishResponseReducerPlugin = g),
+      (l.PublishInProgressReducerPlugin = h),
+      (l.PublishEndReducerPlugin = C),
+      (l.AdgroupInstantPublishReducerPlugin = v),
+      (l.CampaignInstantPublishReducerPlugin = S),
+      (l.CampaignGroupInstantPublishReducerPlugin = R),
+      (l.SplitTestInstantPublishReducerPlugin = L),
+      (l.BatchInstantPublishReducerPlugin = E));
   },
   98,
 );

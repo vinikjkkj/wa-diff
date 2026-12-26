@@ -10,6 +10,7 @@ __d(
         requestedAdObjectIDs: e.Set(),
         pendingAdObjectIDs: e.Set(),
         completedAdObjectIDs: e.Set(),
+        completedRequestMetadata: e.Map(),
         publishID: null,
         draftID: null,
         pushMetadataIds: e.Set(),

@@ -40,8 +40,15 @@ __d(
       ATTENTION_EVENTS_PER_IMPRESSION: "attention_events_per_impression",
       ATTRIBUTION_SETTING: "attribution_setting",
       AVERAGE_PURCHASES_CONVERSION_VALUE: "average_purchases_conversion_value",
+      BENCHMARK_CLICKTHROUGH_RATE: "benchmark_clickthrough_rate",
+      BENCHMARK_COST_PER_CLICK: "benchmark_cost_per_click",
+      BENCHMARK_COST_PER_LINK_CLICK: "benchmark_cost_per_link_click",
+      BENCHMARK_COST_PER_MILLE: "benchmark_cost_per_mille",
+      BENCHMARK_COST_PER_RESULT: "benchmark_cost_per_result",
+      BENCHMARK_INLINE_LINK_CLICK_CTR: "benchmark_inline_link_click_ctr",
       BENCHMARK_VIDEO_HOLD_RATE: "benchmark_video_hold_rate",
       BENCHMARK_VIDEO_HOOK_RATE: "benchmark_video_hook_rate",
+      BENCHMARK_WEBSITE_PURCHASE_ROAS: "benchmark_website_purchase_roas",
       BILLABLE_AMOUNT_SPENT: "billable_amount_spent",
       BODY_ASSET: "body_asset",
       BODY_ASSET_VALUE: "body_asset_value",
@@ -109,6 +116,11 @@ __d(
         "configurable_creative_format_performance_impressions",
       CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_SPEND:
         "configurable_creative_format_performance_spend",
+      CONFIGURABLE_NET_NEW_REACH: "configurable_net_new_reach",
+      CONFIGURABLE_NET_NEW_REACH_FRACTION:
+        "configurable_net_new_reach_fraction",
+      CONFIGURABLE_NET_NEW_REACH_RETURNING:
+        "configurable_net_new_reach_returning",
       CONFIGURABLE_PLACEMENT_PTC_CONVERSIONS:
         "configurable_placement_ptc_conversions",
       CONFIGURABLE_PLACEMENT_PTC_CONVERTERS:
@@ -343,6 +355,7 @@ __d(
       MESSAGES_DELIVERED: "messages_delivered",
       MESSAGES_DELIVERED_CTR: "messages_delivered_ctr",
       MESSAGES_SENT: "messages_sent",
+      MMP_ATTRIBUTION_SETTING: "mmp_attribution_setting",
       MMP_CREDITED_INSTALL: "mmp_credited_install",
       MOBILE_APP_PURCHASE_ROAS: "mobile_app_purchase_roas",
       MSA_SELLER_BUDGET: "msa_seller_budget",

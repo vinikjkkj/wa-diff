@@ -59,7 +59,7 @@ __d(
         "pps_peer_benchmarks",
         "delivery_info",
         "effective_status",
-        "is_bid_constraiend",
+        "is_bid_constrained",
         "is_cost_constrained",
         "is_suboptimal_cbo_calibration",
         "learning_stage_info",

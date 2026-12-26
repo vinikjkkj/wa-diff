@@ -14,7 +14,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["derived_study_name", "name"],
+    var e = ["cells", "derived_study_name", "name"],
       s = 100,
       u = function (t) {
         var e = t.creationSources,
@@ -70,7 +70,7 @@ __d(
           f = n.studyType,
           g = o("AdsGraphAPI")
             .get(i.id)
-            .adaccount(t)
+            .adaccount(t, !0)
             .edge("impacting_ad_studies")
             .batched();
         if (m) {
@@ -99,11 +99,13 @@ __d(
       };
     function d(t) {
       var n,
-        r = t.derived_study_name,
-        o = t.name,
-        a = babelHelpers.objectWithoutPropertiesLoose(t, e);
-      return babelHelpers.extends({}, a, {
-        name: (n = r != null ? r : o) != null ? n : "",
+        r = t.cells,
+        o = t.derived_study_name,
+        a = t.name,
+        i = babelHelpers.objectWithoutPropertiesLoose(t, e);
+      return babelHelpers.extends({}, i, {
+        cells: r != null ? r : { data: [] },
+        name: (n = o != null ? o : a) != null ? n : "",
       });
     }
     var m = function (t) {
@@ -145,7 +147,7 @@ __d(
         });
       },
       _ = function (t, n) {
-        var e = o("AdsGraphAPI").get(i.id).object("ad_study", t),
+        var e = o("AdsGraphAPI").get(i.id).object("ad_study", t, !0),
           a = n == null ? void 0 : n.preloader;
         if (a) {
           var l = a.asyncData,

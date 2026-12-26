@@ -2,6 +2,7 @@ __d(
   "WAWebOrgManagedGroupsRepository",
   [
     "WALogger",
+    "WAWebNetworkStatus",
     "WAWebOrgManagedGroupDetailAdapter",
     "WAWebOrgManagedGroupListAdapter",
     "getErrorSafe",
@@ -14,7 +15,7 @@ __d(
       d = new Map(),
       m = new Map(),
       p = new Set(),
-      _ = F();
+      _ = O();
     function f() {
       return _;
     }
@@ -27,65 +28,84 @@ __d(
       );
     }
     function h(e) {
-      var t = U(e),
+      var t = V(e),
         n = m.get(t);
       return n != null
         ? n
-        : (k(e),
-          O(e, t, function () {
-            return E(e);
+        : (I(e),
+          B(e, t, function () {
+            return k(e);
           }));
     }
     function y(e, t) {
-      var n = V(e, t),
+      var n = H(e, t),
         r = m.get(n);
       return r != null
         ? r
-        : (T(e, t),
-          O(e, n, async function () {
-            (await I(e, t), x(e, t).status === "error" && h(e));
+        : (D(e, t),
+          B(e, n, async function () {
+            (await T(e, t), $(e, t).status === "error" && h(e));
           }));
     }
     async function C(e, t) {
-      (await B(e, [
+      (await W(e, [
         {
           read: function () {
-            return E(e);
+            return k(e);
           },
-          taskKey: U(e),
+          taskKey: V(e),
         },
         {
           read: function () {
-            return I(e, t);
+            return T(e, t);
           },
-          taskKey: V(e, t),
+          taskKey: H(e, t),
         },
       ]),
-        L(e, t));
+        E(e, t));
     }
     function b(e, t) {
       return (
-        q(e),
-        W(e, function () {
+        U(e),
+        q(e, function () {
           return t({
             refreshGroupAfterMutation: function (n) {
-              return R(e, n);
+              return L(e, n);
             },
             refreshGroups: function () {
-              return E(e);
+              return k(e);
             },
           });
         })
       );
     }
     function v(e, t) {
-      var n = D(e);
+      var n = x(e);
       n.groups.some(function (e) {
         var n = e.gid;
         return n === t.gid;
-      }) || $(e, babelHelpers.extends({}, n, { groups: [t].concat(n.groups) }));
+      }) || P(e, babelHelpers.extends({}, n, { groups: [t].concat(n.groups) }));
     }
-    function S(e, t, n, r) {
+    function S(e, t, n) {
+      if (!(n == null || n.trim() === "")) {
+        var r = _,
+          o = r.listStateByOrgID,
+          a = o.get(e),
+          i =
+            a == null
+              ? void 0
+              : a.groups.find(function (e) {
+                  var n = e.gid;
+                  return n === t;
+                });
+        i != null &&
+          i.subject !== n &&
+          A({
+            listStateByOrgID: w(e, babelHelpers.extends({}, i, { subject: n })),
+          });
+      }
+    }
+    function R(e, t, n, r) {
       var o,
         a = new Set(
           n.map(function (e) {
@@ -106,22 +126,22 @@ __d(
       if (l.length > 0) i.set(t, l);
       else if (!i.delete(t)) return;
       var s = new Map(_.emailInviteNotSentByOrgID);
-      (s.set(e, i), w({ emailInviteNotSentByOrgID: s }));
+      (s.set(e, i), A({ emailInviteNotSentByOrgID: s }));
     }
-    async function R(e, t) {
-      (await Promise.all([E(e), I(e, t)]), L(e, t));
+    async function L(e, t) {
+      (await Promise.all([k(e), T(e, t)]), E(e, t));
     }
-    function L(e, t) {
-      var n = x(e, t);
+    function E(e, t) {
+      var n = $(e, t);
       if (!(n.status !== "ready" || n.group == null)) {
-        var r = M(e, n.group);
-        r !== _.listStateByOrgID && w({ listStateByOrgID: r });
+        var r = w(e, n.group);
+        r !== _.listStateByOrgID && A({ listStateByOrgID: r });
       }
     }
-    async function E(t) {
-      p.delete(U(t));
-      var n = D(t);
-      $(t, {
+    async function k(t) {
+      p.delete(V(t));
+      var n = x(t);
+      P(t, {
         error: null,
         groups: n.groups,
         status: n.groups.length === 0 ? "loading" : "refreshing",
@@ -130,35 +150,34 @@ __d(
         var a = await o(
           "WAWebOrgManagedGroupListAdapter",
         ).loadOrgManagedGroupList(t);
-        $(t, { error: null, groups: a, status: "ready" });
+        P(t, { error: null, groups: a, status: "ready" });
       } catch (n) {
-        var i = D(t),
-          l = r("getErrorSafe")(n);
-        (o("WALogger")
-          .ERROR(
+        var i = x(t),
+          l = r("getErrorSafe")(n),
+          s = o("WALogger").ERROR(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
                 "[org-admin] managed-group list refresh failed",
               ])),
-          )
-          .catching(l)
-          .sendLogs("org-managed-groups-list-refresh-failed"),
-          p.add(U(t)),
-          $(t, { error: l, groups: i.groups, status: "error" }));
+          );
+        (r("WAWebNetworkStatus").online &&
+          s.catching(l).sendLogs("org-managed-groups-list-refresh-failed"),
+          p.add(V(t)),
+          P(t, { error: l, groups: i.groups, status: "error" }));
       }
     }
-    function k(e) {
-      var t = D(e);
-      $(e, {
+    function I(e) {
+      var t = x(e);
+      P(e, {
         error: null,
         groups: t.groups,
         status: t.groups.length === 0 ? "loading" : "refreshing",
       });
     }
-    async function I(e, t) {
-      p.delete(V(e, t));
-      var n = x(e, t);
-      P(e, t, {
+    async function T(e, t) {
+      p.delete(H(e, t));
+      var n = $(e, t);
+      N(e, t, {
         error: null,
         group: n.group,
         status: n.group == null ? "loading" : "refreshing",
@@ -167,66 +186,65 @@ __d(
         var a = await o(
           "WAWebOrgManagedGroupDetailAdapter",
         ).loadOrgManagedGroupDetail(e, t);
-        w({
-          detailStateByOrgID: N(e, t, {
+        A({
+          detailStateByOrgID: M(e, t, {
             error: null,
             group: a,
             status: "ready",
           }),
-          listStateByOrgID: M(e, a),
+          listStateByOrgID: w(e, a),
         });
       } catch (n) {
-        var i = x(e, t),
-          l = r("getErrorSafe")(n);
-        (o("WALogger")
-          .ERROR(
+        var i = $(e, t),
+          l = r("getErrorSafe")(n),
+          u = o("WALogger").ERROR(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
                 "[org-admin] managed-group detail refresh failed",
               ])),
-          )
-          .catching(l)
-          .sendLogs("org-managed-group-detail-refresh-failed"),
-          p.add(V(e, t)),
-          P(e, t, { error: l, group: i.group, status: "error" }));
+          );
+        (r("WAWebNetworkStatus").online &&
+          u.catching(l).sendLogs("org-managed-group-detail-refresh-failed"),
+          p.add(H(e, t)),
+          N(e, t, { error: l, group: i.group, status: "error" }));
       }
     }
-    function T(e, t) {
-      var n = x(e, t);
-      P(e, t, {
+    function D(e, t) {
+      var n = $(e, t);
+      N(e, t, {
         error: null,
         group: n.group,
         status: n.group == null ? "loading" : "refreshing",
       });
     }
-    function D(e) {
+    function x(e) {
       var t;
       return (t = _.listStateByOrgID.get(e)) != null
         ? t
         : { error: null, groups: u, status: "idle" };
     }
-    function x(e, t) {
+    function $(e, t) {
       var n, r;
       return (n =
         (r = _.detailStateByOrgID.get(e)) == null ? void 0 : r.get(t)) != null
         ? n
         : { error: null, group: null, status: "idle" };
     }
-    function $(e, t) {
+    function P(e, t) {
       var n = new Map(_.listStateByOrgID);
-      (n.set(e, t), w({ listStateByOrgID: n }));
-    }
-    function P(e, t, n) {
-      w({ detailStateByOrgID: N(e, t, n) });
+      (n.set(e, t), A({ listStateByOrgID: n }));
     }
     function N(e, t, n) {
+      A({ detailStateByOrgID: M(e, t, n) });
+    }
+    function M(e, t, n) {
       var r,
         o = new Map(_.detailStateByOrgID),
         a = new Map((r = o.get(e)) != null ? r : []);
       return (a.set(t, n), o.set(e, a), o);
     }
-    function M(e, t) {
-      var n = D(e),
+    function w(e, t) {
+      var n = x(e),
         r = n.groups.findIndex(function (e) {
           return e.gid === t.gid;
         });
@@ -246,37 +264,37 @@ __d(
             }),
           );
     }
-    function w(e) {
-      ((_ = babelHelpers.extends({}, _, e)), A());
+    function A(e) {
+      ((_ = babelHelpers.extends({}, _, e)), F());
     }
-    function A() {
+    function F() {
       c.forEach(function (e) {
         return e();
       });
     }
-    function F() {
+    function O() {
       return {
         detailStateByOrgID: new Map(),
         emailInviteNotSentByOrgID: new Map(),
         listStateByOrgID: new Map(),
       };
     }
-    function O(e, t, n) {
+    function B(e, t, n) {
       var r = m.get(t);
       if (r != null) return r;
-      var o = W(e, n).finally(function () {
+      var o = q(e, n).finally(function () {
         m.get(t) === o && m.delete(t);
       });
       return (m.set(t, o), o);
     }
-    function B(e, t) {
+    function W(e, t) {
       return (
-        q(e),
+        U(e),
         t.forEach(function (e) {
           var t = e.taskKey;
           return p.add(t);
         }),
-        W(e, async function () {
+        q(e, async function () {
           (await Promise.resolve(),
             await Promise.all(
               t
@@ -292,7 +310,7 @@ __d(
         })
       );
     }
-    function W(e, t) {
+    function q(e, t) {
       var n = d.get(e),
         r = n == null ? t() : n.then(t),
         o = r
@@ -305,17 +323,17 @@ __d(
           });
       return (d.set(e, o), r);
     }
-    function q(e) {
-      m.delete(U(e));
+    function U(e) {
+      m.delete(V(e));
       var t = "detail\0" + e + "\0";
       m.forEach(function (e, n) {
         n.startsWith(t) && m.delete(n);
       });
     }
-    function U(e) {
+    function V(e) {
       return "list\0" + e;
     }
-    function V(e, t) {
+    function H(e, t) {
       return "detail\0" + e + "\0" + t;
     }
     ((l.getOrgManagedGroupsRepositorySnapshot = f),
@@ -325,7 +343,8 @@ __d(
       (l.refreshOrgManagedGroupAndListAfterPendingReads = C),
       (l.runOrgManagedGroupsMutation = b),
       (l.addOrgManagedGroupPreview = v),
-      (l.recordOrgManagedGroupEmailInvites = S));
+      (l.renameOrgManagedGroup = S),
+      (l.recordOrgManagedGroupEmailInvites = R));
   },
   98,
 );

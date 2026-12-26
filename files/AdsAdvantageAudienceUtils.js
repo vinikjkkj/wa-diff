@@ -9,9 +9,10 @@ __d(
     "AdsTargetingAudienceEditorQESelectors",
     "AdsUEditorCampaignGroupAdObjectsUtils",
     "AdsUEditorCampaignSelectors",
+    "adsAdvantageAudienceUtilsUtils",
     "adsCreateSelector",
     "adsTargetingRelaxationRolloutSelectors",
-    "adsUEditorSelectedCampaignsSelector",
+    "adsUEditorSelectedCampaignPlainObjectsSelector",
     "cr:9692",
     "meta-brand-star-four-points-filled-12",
   ],
@@ -52,7 +53,7 @@ __d(
             : n.advantage_audience) === 1;
     }
     var m = r("adsCreateSelector")(
-        [r("adsUEditorSelectedCampaignsSelector")],
+        [r("adsUEditorSelectedCampaignPlainObjectsSelector")],
         function (t) {
           return t.some(function (e) {
             var t;
@@ -66,24 +67,23 @@ __d(
       ),
       p = r("adsCreateSelector")(
         [
-          r("adsUEditorSelectedCampaignsSelector"),
+          r("adsUEditorSelectedCampaignPlainObjectsSelector"),
           o("AdsUEditorCampaignSelectors").adObjectsList.mapTransform(
             o("AdsUEditorCampaignGroupAdObjectsUtils").getCampaignGroup,
           ),
         ],
         function (t, n) {
-          return t.some(function (e) {
-            return d(
-              e,
-              o("AdsTargetingAsSignalUtils").getSpecialCategories(n, e.id),
-            );
+          return o(
+            "adsAdvantageAudienceUtilsUtils",
+          ).containsAnyAdvantageAudienceCampaign(t, function (e) {
+            return o("AdsTargetingAsSignalUtils").getSpecialCategories(n, e);
           });
         },
         { name: i.id + ".containsAnyAdvantageAudienceCampaignSelector" },
       ),
       _ = r("adsCreateSelector")(
         [
-          r("adsUEditorSelectedCampaignsSelector"),
+          r("adsUEditorSelectedCampaignPlainObjectsSelector"),
           o(
             "AdsUEditorCampaignSelectors",
           ).adObjectsList.mapTransformPlainObject(
@@ -108,12 +108,9 @@ __d(
             .passAdvantageAudienceQESelector,
         ],
         function (t, n) {
-          return (
-            (!t ||
-              o(
-                "adsTargetingRelaxationRolloutSelectors",
-              ).passesEnableAutomationForPharmaAdvertiser()) &&
-            n
+          return o("adsAdvantageAudienceUtilsUtils").passesAdvantageAudience(
+            t,
+            n,
           );
         },
         { name: i.id + ".passesAdvantageAudienceSelector" },
@@ -127,7 +124,7 @@ __d(
       ),
       h = r("adsCreateSelector")(
         [
-          r("adsUEditorSelectedCampaignsSelector"),
+          r("adsUEditorSelectedCampaignPlainObjectsSelector"),
           o(
             "AdsUEditorCampaignSelectors",
           ).adObjectsList.mapTransformPlainObject(
@@ -157,6 +154,9 @@ __d(
         return (n == null ? void 0 : n.advantage_audience) === 1;
       };
     function C(e) {
+      return e != null && e.length > 0 && e.every(y);
+    }
+    function b(e) {
       var t;
       return (
         (e == null || (t = e.targeting_automation) == null
@@ -164,14 +164,14 @@ __d(
           : t.advantage_audience) === 1
       );
     }
-    var b = r("adsCreateSelector")(
+    var v = r("adsCreateSelector")(
         [p, f],
         function (t, n) {
           return n && t;
         },
         { name: i.id + ".isAdvantageAudienceEnabledForAnyCampaignSelector" },
       ),
-      v = [
+      S = [
         "age",
         "ageSuggestion",
         "locations",
@@ -180,7 +180,7 @@ __d(
         "experimentalLanguages",
         "detailedTargeting",
       ],
-      S = function (t) {
+      R = function (t) {
         switch (t) {
           case "active":
             return "ACTIVE";
@@ -202,7 +202,7 @@ __d(
             return null;
         }
       },
-      R = function (t) {
+      L = function (t) {
         if (t == null) return null;
         switch (t) {
           case r("AdsAPIObjectives").APP_INSTALLS:
@@ -307,7 +307,7 @@ __d(
             return null;
         }
       },
-      L = function (t) {
+      E = function (t) {
         var e,
           n,
           r,
@@ -317,7 +317,7 @@ __d(
               : t.campaignID;
         return {
           advantage_plus_audience: {
-            delivery_status: S(
+            delivery_status: R(
               (e = t.deliveryStatus) == null || (e = e.getValue()) == null
                 ? void 0
                 : e.status,
@@ -333,7 +333,7 @@ __d(
                 : 0,
             regulated_categories: t.regulatedCategories,
             smart_promotion_type: t.smartPromotionType,
-            objective: R(t.objective),
+            objective: L(t.objective),
             targeting_spec: JSON.stringify(t.targetingAPISpec),
             targeting_signal: t.targetingAsSignal,
           },
@@ -349,15 +349,16 @@ __d(
       (l.shouldRenderAdvantageAudienceSelector = g),
       (l.shouldRenderAdvantageAudienceToggleContainerSelector = h),
       (l.isAdvantageAudienceEnabledForCampaign = y),
-      (l.isAdvantageAudienceEnabledInTargetSpec = C),
-      (l.isAdvantageAudienceEnabledForAnyCampaignSelector = b),
-      (l.ADVANTAGE_AUDIENCE_ADDITIONAL_OPTIONS_FIELD = v),
+      (l.areAllCampaignsAdvantageAudienceEnabled = C),
+      (l.isAdvantageAudienceEnabledInTargetSpec = b),
+      (l.isAdvantageAudienceEnabledForAnyCampaignSelector = v),
+      (l.ADVANTAGE_AUDIENCE_ADDITIONAL_OPTIONS_FIELD = S),
       (l.ADVANTAGE_ICON = o(
         "meta-brand-star-four-points-filled-12",
       ).metaBrandStarFourPointsAdvantageFilled12),
-      (l.convertStatusForGraphQL = S),
-      (l.convertObjectiveForGraphQL = R),
-      (l.generateAAInputParams = L));
+      (l.convertStatusForGraphQL = R),
+      (l.convertObjectiveForGraphQL = L),
+      (l.generateAAInputParams = E));
   },
   98,
 );

@@ -1,6 +1,6 @@
 __d(
   "AdsAdObjectRelayIDUtils",
-  ["$InternalEnum", "AdsUEditorHostIDs", "err"],
+  ["$InternalEnum", "AdsUEditorHostIDs", "adsObserveRuntimeType", "err"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum")({
@@ -14,19 +14,7 @@ __d(
     function u(e) {
       return e;
     }
-    function c(e) {
-      return e;
-    }
-    function d(e) {
-      return e;
-    }
-    function m(e) {
-      return e;
-    }
-    function p(e) {
-      return e;
-    }
-    function _(t) {
+    function c(t) {
       var n = t.split(",");
       if (n.length !== 3) throw r("err")("Cannot parse relayID " + t);
       var o = n[0],
@@ -37,40 +25,52 @@ __d(
         throw r("err")("Cannot parse adObjectLevel " + i + " from " + t);
       return { adObjectLevel: l, hostID: a != null ? a : "", id: o };
     }
-    function f(e, t, n) {
+    function d(e, t, n) {
       if (e.includes(",")) throw r("err")("Cannot encode ID with comma " + e);
       if (t.includes(","))
         throw r("err")("Cannot encode hostID with comma " + t);
       return e + "," + t + "," + n;
     }
-    function g(e, t, n) {
+    function m(e, t, n) {
       return e.map(function (e) {
-        return f(e, t, n);
+        return d(e, t, n);
       });
     }
-    function h(e, t) {
-      return e.map(function (e) {
-        return f(e, t.hostID, t.adObjectLevel);
-      });
+    function p(e, t) {
+      o("adsObserveRuntimeType").adsObserveRuntimeType(
+        "encode_ad_object_relay_ids",
+        "ReadonlyArray<FBID>",
+        e,
+      );
+      var n = e;
+      return n
+        .filter(function (e) {
+          return typeof e == "string";
+        })
+        .map(function (e) {
+          return d(e, t.hostID, t.adObjectLevel);
+        });
     }
-    function y(e, t) {
-      return h(e, t);
+    function _(e, t) {
+      return p(e, t);
     }
-    function C(e) {
+    function f(e) {
       return e;
     }
-    function b(e) {
+    function g(e) {
       return e;
     }
-    function v(e) {
+    function h(e) {
       return e.join("|");
     }
-    function S(e) {
-      return e.split("|").map(function (e) {
-        return e;
-      });
+    function y(e) {
+      return e === ""
+        ? []
+        : e.split("|").map(function (e) {
+            return e;
+          });
     }
-    function R(t) {
+    function C(t) {
       switch (t) {
         case "ad":
           return e.ADGROUP;
@@ -84,41 +84,37 @@ __d(
           );
       }
     }
-    function L(t) {
+    function b(t) {
       return t.map(function (t) {
-        return f(t, r("AdsUEditorHostIDs").EDITING, e.ADGROUP);
+        return d(t, r("AdsUEditorHostIDs").EDITING, e.ADGROUP);
       });
     }
-    function E(t) {
+    function v(t) {
       return t.map(function (t) {
-        return f(t, r("AdsUEditorHostIDs").EDITING, e.CAMPAIGN);
+        return d(t, r("AdsUEditorHostIDs").EDITING, e.CAMPAIGN);
       });
     }
-    function k(t) {
+    function S(t) {
       return t.map(function (t) {
-        return f(t, r("AdsUEditorHostIDs").EDITING, e.CAMPAIGN_GROUP);
+        return d(t, r("AdsUEditorHostIDs").EDITING, e.CAMPAIGN_GROUP);
       });
     }
     ((l.AdsUEditorAdObjectLevels = e),
       (l.stringToAdObjectRelayID = s),
       (l.adObjectRelayIDToString = u),
-      (l.campaignGroupIDToString = c),
-      (l.campaignGroupIDToFBID = d),
-      (l.adObjectRelayIDArrayToStringArray = m),
-      (l.campaignGroupIDArrayToFBIDArray = p),
-      (l.decodeAdObjectRelayID = _),
-      (l.encodeAdObjectRelayID = f),
-      (l.encodeAdObjectRelayIDArray = g),
-      (l.encodeAdObjectRelayIDsWithContext = h),
-      (l.encodeCampaignGroupRelayIDsWithContext = y),
-      (l.stringToAdObjectRelayIDArray = C),
-      (l.adObjectRelayIDArrayToString = b),
-      (l.encodeAdObjectRelayIDArrayToString = v),
-      (l.decodeAdObjectRelayIDArrayToArray = S),
-      (l.adObjectLevelsTypeToAdsUEditorAdObjectLevels = R),
-      (l.encodeEditingAdgroupRelayIDs = L),
-      (l.encodeEditingCampaignRelayIDs = E),
-      (l.encodeEditingCampaignGroupRelayIDs = k));
+      (l.decodeAdObjectRelayID = c),
+      (l.encodeAdObjectRelayID = d),
+      (l.encodeAdObjectRelayIDArray = m),
+      (l.encodeAdObjectRelayIDsWithContext = p),
+      (l.encodeCampaignGroupRelayIDsWithContext = _),
+      (l.stringToAdObjectRelayIDArray = f),
+      (l.adObjectRelayIDArrayToString = g),
+      (l.encodeAdObjectRelayIDArrayToString = h),
+      (l.decodeAdObjectRelayIDArrayToArray = y),
+      (l.adObjectLevelsTypeToAdsUEditorAdObjectLevels = C),
+      (l.encodeEditingAdgroupRelayIDs = b),
+      (l.encodeEditingCampaignRelayIDs = v),
+      (l.encodeEditingCampaignGroupRelayIDs = S));
   },
   98,
 );

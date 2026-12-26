@@ -1,19 +1,41 @@
 __d(
   "AdsInsightsMetricsUtils",
-  ["invariant", "AdsInsightsMetricConfig", "StrSet", "memoize"],
+  [
+    "invariant",
+    "AdsInsightsMetricConfig",
+    "StrSet",
+    "memoize",
+    "observeRuntimeType",
+  ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = {},
       u = function (t) {
+        r("observeRuntimeType")(t, "AdsInsightsMetricsUtils.getConfig.metric");
         var e = c(t);
-        return (e || s(0, 559, t), e);
+        return (
+          e || s(0, 559, t),
+          r("observeRuntimeType")(e, "AdsInsightsMetricsUtils.getConfig.return")
+        );
       },
       c = function (n) {
-        return _(n)
-          ? (e[n] == null &&
-              (e[n] = o("AdsInsightsMetricConfig").buildConfig(n)),
-            e[n])
-          : null;
+        return (
+          r("observeRuntimeType")(
+            n,
+            "AdsInsightsMetricsUtils.getConfigOrNull.metric",
+          ),
+          _(n)
+            ? (e[n] == null &&
+                (e[n] = o("AdsInsightsMetricConfig").buildConfig(n)),
+              r("observeRuntimeType")(
+                e[n],
+                "AdsInsightsMetricsUtils.getConfigOrNull.return",
+              ))
+            : r("observeRuntimeType")(
+                null,
+                "AdsInsightsMetricsUtils.getConfigOrNull.return",
+              )
+        );
       },
       d = r("memoize")(function () {
         return o("AdsInsightsMetricConfig").ids;
@@ -27,12 +49,13 @@ __d(
         });
       }),
       _ = function (t) {
-        return m().contains(t);
+        return r("observeRuntimeType")(
+          m().contains(t),
+          "AdsInsightsMetricsUtils.isValid.return",
+        );
       };
     ((l.getConfig = u),
       (l.getConfigOrNull = c),
-      (l.getIDs = d),
-      (l.getIDsSet = m),
       (l.getMetricsInSelector = p),
       (l.isValid = _));
   },

@@ -15,12 +15,10 @@ __d(
           l = e + ": " + i,
           u = r("err")(l);
         return (
-          Object.assign(u, {
-            framesToPop: 1,
-            code: t,
-            description: i,
-            summary: e,
-          }),
+          (u.framesToPop = 1),
+          (u.code = t),
+          (u.description = i),
+          (u.summary = e),
           u
         );
       }));

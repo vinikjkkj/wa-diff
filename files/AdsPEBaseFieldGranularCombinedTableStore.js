@@ -4,7 +4,6 @@ __d(
     "AdsCombinedStoreUtils",
     "FieldGranularDerivedStore",
     "LoadObject",
-    "abstractMethod",
     "adsCreateStoreThunkSelector",
     "memoizeMapImmutableMap",
     "memoizeWithArgsByKey",
@@ -248,15 +247,6 @@ __d(
         (n.__invalidateCache = function () {
           (e.prototype.__invalidateCache.call(this),
             this.$AdsPEBaseFieldGranularCombinedTableStore$p_1.clear());
-        }),
-        (n.__getLiveFieldGranularStore = function () {
-          return r("observeRuntimeType")(
-            r("abstractMethod")(
-              "AdsPEBaseFieldGranularCombinedTableStore",
-              "__getLiveFieldGranularStore",
-            ),
-            "AdsPEBaseFieldGranularCombinedTableStore.__getLiveFieldGranularStore.return",
-          );
         }),
         t
       );

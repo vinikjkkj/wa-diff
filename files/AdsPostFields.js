@@ -1,6 +1,6 @@
 __d(
   "AdsPostFields",
-  ["AdsAccountStore", "GraphAPIFieldUtils"],
+  ["AdsAccountStore", "GraphAPIFieldUtils", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -127,11 +127,42 @@ __d(
       return u.concat(
         o("GraphAPIFieldUtils").getFieldWithParameterizedSubfields(
           "post_cta_defaulting",
-          { ad_account_id: r("AdsAccountStore").getSelectedAccountID() },
+          {
+            ad_account_id: r("AdsAccountStore").getSelectedAccountID(),
+            include_qualification: !0,
+          },
         ),
       );
     }
-    ((l.AdsPostFields = u), (l.getFieldsWithAdAccountId = c));
+    var d = new Set([
+      "is_popular",
+      "promotion_status",
+      "will_be_autocropped_when_deliver_to_instagram",
+    ]);
+    function m() {
+      var e = c();
+      return r("qex")._("4718") !== !0
+        ? e
+        : e.filter(function (e) {
+            return !d.has(e);
+          });
+    }
+    var p = new Set([
+      "is_popular",
+      "will_be_autocropped_when_deliver_to_instagram",
+    ]);
+    function _() {
+      var e = c();
+      return r("qex")._("6357") !== !0
+        ? e
+        : e.filter(function (e) {
+            return !p.has(e);
+          });
+    }
+    ((l.AdsPostFields = u),
+      (l.getFieldsWithAdAccountId = c),
+      (l.getPageFeedListFields = _),
+      (l.getPagePostObjectFields = m));
   },
   98,
 );

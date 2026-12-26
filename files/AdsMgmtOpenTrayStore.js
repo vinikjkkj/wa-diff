@@ -3,6 +3,7 @@ __d(
   [
     "AdsCampaignStructureConstants",
     "AdsDataAtom",
+    "AdsDeleteAdObjectsDataActionFlux",
     "AdsDraftDraftFragmentBatchDeletedDataActionFlux",
     "AdsDuplicationOpenHiddenEditorActionFlux",
     "AdsDuplicationPreloadEditorOnHoverExperimentUtils",
@@ -26,15 +27,16 @@ __d(
     "AdsSelectorUtils",
     "FBLogger",
     "FluxStore",
+    "adsCreateStoreSelector",
     "adsPEManageAdsSectionSelector",
     "gkx",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
       u = {
-        goals: "GOALS_DRAWER",
         history: "ACTIVITY_HISTORY_DRAWER",
         edit: "EDITOR_DRAWER",
         insights: "INSIGHTS_DRAWER",
@@ -44,6 +46,29 @@ __d(
           var e;
           return (
             (e = t.call(this, s || (s = r("AdsDataAtom"))) || this),
+            (e.getTrayStateSelector = r("adsCreateStoreSelector")(
+              [e],
+              function () {
+                return e.getTrayState();
+              },
+              { name: i.id },
+            )),
+            (e.getIsCampaignStructurePanelOpenSelector = r(
+              "adsCreateStoreSelector",
+            )(
+              [e],
+              function () {
+                return e.getIsCampaignStructurePanelOpen();
+              },
+              { name: i.id },
+            )),
+            (e.getLastToggleSourceSelector = r("adsCreateStoreSelector")(
+              [e],
+              function () {
+                return e.getLastToggleSource();
+              },
+              { name: i.id },
+            )),
             (e.$_AdsMgmtOpenTrayStore$p_1 = null),
             (e.$_AdsMgmtOpenTrayStore$p_2 = null),
             (e.$_AdsMgmtOpenTrayStore$p_3 = null),
@@ -174,7 +199,7 @@ __d(
             var o = [],
               a = [],
               i = [];
-            (t.fragments.forEach(function (e) {
+            t.fragments.forEach(function (e) {
               if (
                 !(
                   e.action !== "add" ||
@@ -192,11 +217,20 @@ __d(
                     i.push(e.ad_object_id);
                     break;
                 }
-            }),
-              o.length > 0 && e.removeSelectedIDs(o, "campaign"),
-              a.length > 0 && e.removeSelectedIDs(a, "ad_set"),
-              i.length > 0 && e.removeSelectedIDs(i, "ad"),
-              e.navigate(!0));
+            });
+            var l = n;
+            for (var s of [
+              [o, "campaign"],
+              [a, "ad_set"],
+              [i, "ad"],
+            ]) {
+              var u = s[0],
+                c = s[1];
+              u.length > 0 &&
+                e.hasSelectedIDs(u, c) &&
+                (e.removeSelectedIDs(u, c), (l = !0));
+            }
+            l && e.navigate(!0);
           }),
           (a.$_AdsMgmtOpenTrayStore$p_9 = function () {
             return (
@@ -276,7 +310,15 @@ __d(
           }),
           (a.$_AdsMgmtOpenTrayStore$p_14 = function (t) {
             var e = this.getTrayState();
-            if (e == null) return !1;
+            if (
+              e == null ||
+              (e === "EDITOR_DRAWER" &&
+                t.action.actionType ===
+                  o("AdsDeleteAdObjectsDataActionFlux").actionType &&
+                t.action.hasPendingDeletionNavigation === !0 &&
+                r("justknobx")._("6823"))
+            )
+              return !1;
             this.$_AdsMgmtOpenTrayStore$p_15(
               this.$_AdsMgmtOpenTrayStore$p_16(),
             );
@@ -285,23 +327,23 @@ __d(
             });
             if (n) {
               if (e && !this.$_AdsMgmtOpenTrayStore$p_8(e)) return !0;
-              var r = o("AdsPENavSectionToAvailableIDStoreMap")
+              var a = o("AdsPENavSectionToAvailableIDStoreMap")
                 .toArray()
                 .some(function (e) {
                   return e.hasChanged();
                 });
-              if (e && r && this.$_AdsMgmtOpenTrayStore$p_17(e)) return !0;
+              if (e && a && this.$_AdsMgmtOpenTrayStore$p_17(e)) return !0;
             }
-            var a = t.action,
-              i = a.actionType;
+            var i = t.action,
+              l = i.actionType;
             return (
               o("AdsMgmtDrawerUtils").drawerShouldCloseFromAction(
-                i,
+                l,
                 this.$_AdsMgmtOpenTrayStore$p_4,
               ) &&
-              a.source !== "INITIAL_PAGE_LOAD_REMINDER" &&
-              a.source !== "EDITOR_HEADER" &&
-              a.source !== "EDITOR_FOOTER_REVIEW_AND_PUBLISH"
+              i.source !== "INITIAL_PAGE_LOAD_REMINDER" &&
+              i.source !== "EDITOR_HEADER" &&
+              i.source !== "EDITOR_FOOTER_REVIEW_AND_PUBLISH"
             );
           }),
           (a.$_AdsMgmtOpenTrayStore$p_17 = function (t) {

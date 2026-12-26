@@ -1,1 +1,55 @@
-__d("LWIMAIBACopilotGating",[],(function(t,n,r,o,a,i){"use strict";var e=null,l=null,s=1,u=new Set;function c(){var e=s;return s+=1,e}function d(t,n){t==null&&e===!0||(e=t,l=n!=null?n:null,u.forEach(function(e){return e()}))}function m(t){l===t&&(e=null,l=null,u.forEach(function(e){return e()}))}function p(e){return u.add(e),function(){u.delete(e)}}function _(){return e===!0}function f(){e=null,l=null,u.forEach(function(e){return e()})}i.createCopilotGateOwner=c,i.publishCopilotEntryEnabled=d,i.clearCopilotEntryEnabledIfOwner=m,i.subscribeCopilotEntryEnabled=p,i.isCopilotEntryEnabled=_,i.clearCopilotEntryEnabled=f}),66);
+__d(
+  "LWIMAIBACopilotGating",
+  [],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = new Map(),
+      l = 1,
+      s = new Set();
+    function u() {
+      s.forEach(function (e) {
+        return e();
+      });
+    }
+    function c() {
+      var e = l;
+      return ((l += 1), e);
+    }
+    function d(t, n) {
+      if (t != null) {
+        var r = n != null ? n : null;
+        (e.delete(r), e.set(r, t), u());
+      }
+    }
+    function m(t) {
+      e.delete(t) && u();
+    }
+    function p(e) {
+      return (
+        s.add(e),
+        function () {
+          s.delete(e);
+        }
+      );
+    }
+    function _() {
+      var t = !1;
+      return (
+        e.forEach(function (e) {
+          t = e;
+        }),
+        t
+      );
+    }
+    function f() {
+      (e.clear(), u());
+    }
+    ((i.createCopilotGateOwner = c),
+      (i.publishCopilotEntryEnabled = d),
+      (i.clearCopilotEntryEnabledIfOwner = m),
+      (i.subscribeCopilotEntryEnabled = p),
+      (i.isCopilotEntryEnabled = _),
+      (i.clearCopilotEntryEnabled = f));
+  },
+  66,
+);

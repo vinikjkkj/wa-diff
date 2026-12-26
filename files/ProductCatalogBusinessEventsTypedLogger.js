@@ -1,6 +1,6 @@
 __d(
   "ProductCatalogBusinessEventsTypedLogger",
-  ["GeneratedLoggerUtils"],
+  ["GeneratedLoggerUtils_DO_NOT_USE"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "ProductCatalogBusinessEventsLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "ProductCatalogBusinessEventsLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "ProductCatalogBusinessEventsLoggerConfig",
               this.$1,
               t,
@@ -41,7 +41,9 @@ __d(
           }),
           (t.setActionData = function (t) {
             return (
-              (this.$1.action_data = n("GeneratedLoggerUtils").serializeMap(t)),
+              (this.$1.action_data = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeMap(t)),
               this
             );
           }),
@@ -86,9 +88,9 @@ __d(
           }),
           (t.setCssStack = function (t) {
             return (
-              (this.$1.css_stack = n("GeneratedLoggerUtils").serializeVector(
-                t,
-              )),
+              (this.$1.css_stack = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeVector(t)),
               this
             );
           }),
@@ -154,9 +156,9 @@ __d(
           }),
           (t.setReactStack = function (t) {
             return (
-              (this.$1.react_stack = n("GeneratedLoggerUtils").serializeVector(
-                t,
-              )),
+              (this.$1.react_stack = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeVector(t)),
               this
             );
           }),

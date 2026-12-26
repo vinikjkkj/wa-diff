@@ -31,36 +31,36 @@ __d(
       p = {
         reduce: function (t, n) {
           var e,
-            o = n.completedAdObjectIDs,
-            a = n.fragments,
-            l = n.lastActionType,
-            p = n.pendingAdObjectIDs,
-            _ = n.publishID,
-            f = n.requestedAdObjectIDs,
-            g = p.size + f.size,
-            h = o.size + g,
-            y = t.initComplete || r("isValidID")(_),
-            C = a.valueSeq(),
-            b = C.some(function (e) {
+            a = n.completedAdObjectIDs,
+            l = n.fragments,
+            p = n.lastActionType,
+            _ = n.pendingAdObjectIDs,
+            f = n.publishID,
+            g = n.requestedAdObjectIDs,
+            h = _.size + g.size,
+            y = a.size + h,
+            C = t.initComplete || r("isValidID")(f),
+            b = l.valueSeq(),
+            v = b.some(function (e) {
               return (
-                r("AdsNewIDs").isNewNegativeID(e.fragment_id) ||
+                o("AdsNewIDs").isNewNegativeID(e.fragment_id) ||
                 e.fragment_id === ""
               );
             });
           if (
-            (b &&
+            (v &&
               r("FBLogger")("ads", "draft_publish_invalid_fragments").warn(
                 "Added invalid fragments to the publish status map in AdsDraftPublishDataProvider.",
               ),
-            y === t.initComplete &&
-              h === t.totalCount &&
-              g === t.processingCount)
+            C === t.initComplete &&
+              y === t.totalCount &&
+              h === t.processingCount)
           )
             return t;
-          if (h === 0) {
-            var v;
+          if (y === 0) {
+            var S;
             return (
-              (v = d) == null || v.stop(),
+              (S = d) == null || S.stop(),
               r("clearTimeout")(m),
               (m = r("setTimeout")(function () {
                 r("AdsDraftClearRecentlyPublishedDataAction").dispatch(
@@ -82,23 +82,23 @@ __d(
               })
             );
           }
-          var S = t.recentlyPublishedIDs;
-          l !== r("AdsDraftPublishUIProviderActionType").DELETE &&
-            (S = t.recentlyPublishedIDs.union(
-              o.filter(function (e) {
+          var R = t.recentlyPublishedIDs;
+          p !== r("AdsDraftPublishUIProviderActionType").DELETE &&
+            (R = t.recentlyPublishedIDs.union(
+              a.filter(function (e) {
                 var t;
                 return (
-                  ((t = a.get(e)) == null ? void 0 : t.status) ===
+                  ((t = l.get(e)) == null ? void 0 : t.status) ===
                   r("AdAsyncRequestStatus").SUCCESS
                 );
               }),
             ));
-          var R = ((y ? 1 : 0) + o.size) / (h + 1);
+          var L = ((C ? 1 : 0) + a.size) / (y + 1);
           return (
             (e = d) == null || e.stop(),
-            (d = r("fakeProgress")((y ? u : s) / 1e3, function (e) {
+            (d = r("fakeProgress")((C ? u : s) / 1e3, function (e) {
               return r("AdsDraftDraftPublishInitProgressDataAction").dispatch(
-                { progress: R + e / (h + 1) },
+                { progress: L + e / (y + 1) },
                 {
                   line: "124",
                   module: "AdsDraftPublishUIPublishDataTriggerReducerPlugin.js",
@@ -107,12 +107,12 @@ __d(
               );
             })),
             t.merge({
-              lastActionType: l,
-              initComplete: y,
-              progress: R,
-              processingCount: g,
-              recentlyPublishedIDs: S,
-              totalCount: h,
+              lastActionType: p,
+              initComplete: C,
+              progress: L,
+              processingCount: h,
+              recentlyPublishedIDs: R,
+              totalCount: y,
             })
           );
         },

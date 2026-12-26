@@ -32,7 +32,7 @@ __d(
     }
     function _(e, t) {
       return (
-        r("immutable").List.isList(t) ||
+        (r("immutable").List.isList(t) && t instanceof r("immutable").List) ||
           s(0, 12166, typeof t, JSON.stringify(t), e),
         c(e, t.toArray())
       );

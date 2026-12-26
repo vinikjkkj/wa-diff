@@ -9,13 +9,9 @@ __d(
         "UPDATE_KEY_METRIC",
         "UPDATE_TEST_DURATION",
       ]),
-      u = s._(
-        /*BTDS*/ "Run an A\/B test to see the results of applying all selected recommendations",
-      ),
-      c = s._(
-        /*BTDS*/ "We\u2019ll make an additional copy of your campaign and apply all selected recommendations so you can compare performance.",
-      ),
-      d = s._(/*BTDS*/ "How long should the test run?");
+      u = s._(/*BTDS*/ ""),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ "");
     function m() {
       return r("gkx")("1575");
     }

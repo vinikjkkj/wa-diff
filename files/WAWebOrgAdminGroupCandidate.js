@@ -1,38 +1,36 @@
 __d(
   "WAWebOrgAdminGroupCandidate",
   [
+    "WACountriesTrunkPrefixes",
     "WAPhoneFindCC",
     "WAWebApiContact",
     "WAWebLinkDevicePhoneNumberEntryInputFormatUtils",
     "WAWebOrgAdminDirectoryMemberDisplay",
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPersonName",
+    "WAWebOrgAdminSearch",
     "WAWebPhoneUtils",
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
     var e =
         /(?:[\t-\r \(\)\x2D-\/\xA0\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u1680\u180E\u2000-\u2015\u2028-\u202F\u205F-\u2064\u2066-\u206F\u2212\u3000\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F])/g,
-      s = /^(?:\+|00|011)/,
-      u = "1",
-      c = /^\d{10}$/,
-      d = 11;
-    function m(e) {
-      return I(e, null);
+      s = /^(\d+)\.0$/,
+      u = /[\uff01-\uff5e]+/g,
+      c = /^(?:\+|00|011)/,
+      d =
+        /^(?:[\t-\r \(\xA0\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u1680\u180E\u2000-\u200F\u2028-\u202F\u205F-\u2064\u2066-\u206F\u3000\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F])*(?:\+|00)/,
+      m = "1",
+      p = /^\D*\d{3}(?:\D*\d{3}\D*\d{4}\D+\d+|\D+\d{3}\D+\d{5})\D*$/,
+      _ = 10,
+      f = 11;
+    function g(e) {
+      return A(e, null);
     }
-    function p(e) {
-      return {
-        displayName: o("WAWebOrgAdminPersonName").getOrgAdminPersonName(
-          null,
-          e,
-        ),
-        key: "roster:" + e.id,
-        memberTag: e.memberTag,
-        rosterEntry: e,
-        source: "roster",
-      };
+    function h(e) {
+      return F(e, null);
     }
-    function _(e) {
+    function y(e) {
       var t = e.adminRoster,
         n = e.adminRosterEnabled,
         r = e.directory,
@@ -46,14 +44,12 @@ __d(
           "WAWebOrgAdminManagedRosterUtils",
         ).getWAWebOrgAdminRosterDetailsByMemberLID(t);
         return l.map(function (e) {
-          return I(e, s.get(e.lid));
+          return A(e, s.get(e.lid));
         });
       }
       var u = new Map(
           l.map(function (e) {
-            var t = e.lid,
-              n = e.memberTag;
-            return [t, n];
+            return [e.lid, e];
           }),
         ),
         c = new Set(
@@ -65,19 +61,16 @@ __d(
         .concat(
           t
             .filter(function (e) {
-              return !R(e, a, i);
+              return !T(e, a, i);
             })
             .map(function (e) {
-              var t;
-              return babelHelpers.extends({}, p(e), {
-                memberTag: (t = e.memberTag) != null ? t : u.get(e.memberLID),
-              });
+              return F(e, u.get(e.memberLID));
             }),
           l
             .filter(function (e) {
               return !c.has(e.lid);
             })
-            .map(m),
+            .map(g),
         )
         .sort(function (e, t) {
           return o("WAWebOrgAdminPersonName")
@@ -89,7 +82,7 @@ __d(
             );
         });
     }
-    function f(e) {
+    function C(e) {
       if (e.source === "directory")
         return o(
           "WAWebOrgAdminDirectoryMemberDisplay",
@@ -97,7 +90,7 @@ __d(
       var t = e.rosterEntry,
         n = t.emailAddress,
         r = t.phoneNumber,
-        a = L(r);
+        a = D(r);
       return n != null && n !== ""
         ? a == null
           ? n
@@ -106,70 +99,77 @@ __d(
           ? null
           : o("WAWebPhoneUtils").formatPhone(a);
     }
-    function g(e) {
+    function b(e) {
       return e.source === "directory" ? e.directoryMember.lid : null;
     }
-    function h(e) {
+    function v(e) {
       return e.source === "directory"
         ? e.directoryMember.lid
         : e.rosterEntry.memberLID;
     }
-    function y(e) {
+    function S(e) {
       return e.source === "roster" ? e.rosterEntry.emailAddress : null;
     }
-    function C(e) {
+    function R(e) {
       return e.source === "roster"
         ? e.rosterEntry.secondaryMemberTag
         : e.secondaryMemberTag;
     }
-    function b(e) {
+    function L(e) {
       if (e.source !== "roster") return null;
       var t = e.rosterEntry,
         n = t.emailAddress,
         r = t.id;
       return n == null || n === "" ? null : r;
     }
-    function v(e, t) {
-      if (e.source === "directory")
-        return (
-          o(
-            "WAWebOrgAdminDirectoryMemberDisplay",
-          ).orgAdminDirectoryMemberMatchesQuery(e.directoryMember, t) ||
-          [e.displayName, e.memberTag, C(e)].some(function (e) {
-            return (
-              (e == null ? void 0 : e.toLocaleLowerCase().includes(t)) === !0
-            );
-          })
-        );
-      if (t === "") return !0;
-      var n = e.rosterEntry;
-      if (
-        [e.displayName, e.memberTag, n.secondaryMemberTag, n.emailAddress].some(
-          function (e) {
-            return e == null ? void 0 : e.toLocaleLowerCase().includes(t);
-          },
-        )
-      )
-        return !0;
-      var r = o(
-          "WAWebOrgAdminDirectoryMemberDisplay",
-        ).normalizeOrgAdminPhoneSearchValue(t),
-        a = L(n.phoneNumber);
+    var E = o("WAWebOrgAdminSearch").createOrgAdminSearch(
+      function (e) {
+        var t, n;
+        return [
+          e.displayName,
+          e.memberTag,
+          (t = e.directoryMember) == null ? void 0 : t.displayName,
+          o("WAWebOrgAdminDirectoryMemberDisplay").getOrgAdminShownUsername(
+            (n = e.directoryMember) == null ? void 0 : n.username,
+          ),
+        ];
+      },
+      function (e, t) {
+        var n;
+        return e.source === "directory"
+          ? o(
+              "WAWebOrgAdminDirectoryMemberDisplay",
+            ).getOrgAdminDirectoryMemberSearchedPhoneNumbers(
+              e.directoryMember,
+              t,
+            )
+          : [(n = e.directoryMember) == null ? void 0 : n.phoneNumber];
+      },
+    );
+    function k(e, t) {
+      var n,
+        r =
+          e.source === "roster"
+            ? [e.rosterEntry]
+            : (n = e.rosterEntries) != null
+              ? n
+              : [];
       return (
-        a != null &&
-        r !== "" &&
-        /^[\t-\r \(\)\+\x2D\.0-9\xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+$/.test(
-          t,
-        ) &&
-        a.includes(r)
+        t === "" ||
+        r.some(function (e) {
+          return o(
+            "WAWebOrgAdminManagedRosterUtils",
+          ).orgAdminRosterEntryMatchesQuery(e, t);
+        }) ||
+        E(e, t)
       );
     }
-    function S(e) {
-      return h(e) != null || b(e) != null;
+    function I(e) {
+      return v(e) != null || L(e) != null;
     }
-    function R(e, t, n) {
+    function T(e, t, n) {
       if (e.memberLID != null) return e.memberLID === t;
-      var r = L(e.phoneNumber);
+      var r = D(e.phoneNumber);
       if (r == null) return !1;
       if (r === n) return !0;
       try {
@@ -185,7 +185,7 @@ __d(
         return !1;
       }
     }
-    function L(e) {
+    function D(e) {
       if (e == null) return null;
       var t = e
         .trim()
@@ -201,30 +201,58 @@ __d(
         ? t
         : null;
     }
-    function E(t) {
-      var n = t.replace(e, ""),
-        r = n.replace(s, ""),
-        a =
-          r === n &&
-          c.test(n) &&
-          o("WAWebPhoneUtils").isValidMobileForRegistration(u, n)
-            ? "" + u + n
-            : L(r);
-      return a != null &&
-        (!a.startsWith(u) ||
-          (a.length === d &&
+    function x(t) {
+      var n = P(t),
+        r = n.replace(e, ""),
+        a = r.replace(c, ""),
+        i = a === r ? w(n, r) : N(n, a);
+      return i != null &&
+        (!i.startsWith(m) ||
+          (i.length === f &&
             o("WAWebPhoneUtils").isValidMobileForRegistration(
-              u,
-              a.slice(u.length),
+              m,
+              i.slice(m.length),
             )))
-        ? a
+        ? i
         : null;
     }
-    function k(t) {
-      var n = t.replace(e, "");
-      return E(t) === "" + u + n;
+    function $(t) {
+      var n = P(t).replace(e, "");
+      return x(t) === "" + m + n;
     }
-    function I(e, t) {
+    function P(e) {
+      return e
+        .replace(u, function (e) {
+          return e.normalize("NFKC");
+        })
+        .trim()
+        .replace(s, "$1");
+    }
+    function N(e, t) {
+      var n;
+      return (n = d.test(e) ? D(M(t)) : null) != null ? n : D(t);
+    }
+    function M(e) {
+      var t,
+        n = o("WAPhoneFindCC").findCC(e),
+        a = e.slice(n.length),
+        i = ((t = r("WACountriesTrunkPrefixes")[n]) != null ? t : [])
+          .filter(function (e) {
+            return e.startsWith("0") && a.startsWith(e);
+          })
+          .reduce(function (e, t) {
+            return t.length > e.length ? t : e;
+          }, "");
+      return "" + n + a.slice(i.length);
+    }
+    function w(e, t) {
+      var n = o("WAWebPhoneUtils").isValidMobileForRegistration(
+        m,
+        t.slice(0, _),
+      );
+      return n && t.length === _ ? "" + m + t : n && p.test(e) ? null : D(t);
+    }
+    function A(e, t) {
       var n;
       return {
         directoryMember: e,
@@ -232,25 +260,41 @@ __d(
         key: "directory:" + e.lid,
         memberTag:
           (n = t == null ? void 0 : t.memberTag) != null ? n : e.memberTag,
+        rosterEntries: t == null ? void 0 : t.entries,
         secondaryMemberTag: t == null ? void 0 : t.secondaryMemberTag,
         source: "directory",
       };
     }
-    ((l.directoryMemberToGroupCandidate = m),
-      (l.rosterEntryToGroupCandidate = p),
-      (l.getOrgAdminGroupCandidates = _),
-      (l.getOrgAdminGroupCandidateIdentityLabel = f),
-      (l.getOrgAdminGroupCandidateProfileLID = g),
-      (l.getOrgAdminGroupCandidateLID = h),
-      (l.getOrgAdminGroupCandidateEmailAddress = y),
-      (l.getOrgAdminGroupCandidateSecondaryMemberTag = C),
-      (l.getOrgAdminGroupCandidateEmailInviteID = b),
-      (l.orgAdminGroupCandidateMatchesQuery = v),
-      (l.canAddOrgAdminGroupCandidate = S),
-      (l.isCurrentUserOrgAdminRosterEntry = R),
-      (l.normalizeOrgAdminRosterPhoneNumber = L),
-      (l.normalizeOrgAdminRosterPhoneNumberInput = E),
-      (l.isOrgAdminRosterPhoneNumberInputWithoutCountryCode = k));
+    function F(e, t) {
+      var n;
+      return {
+        directoryMember: t,
+        displayName: o("WAWebOrgAdminPersonName").getOrgAdminPersonName(
+          null,
+          e,
+        ),
+        key: "roster:" + e.id,
+        memberTag:
+          (n = e.memberTag) != null ? n : t == null ? void 0 : t.memberTag,
+        rosterEntry: e,
+        source: "roster",
+      };
+    }
+    ((l.directoryMemberToGroupCandidate = g),
+      (l.rosterEntryToGroupCandidate = h),
+      (l.getOrgAdminGroupCandidates = y),
+      (l.getOrgAdminGroupCandidateIdentityLabel = C),
+      (l.getOrgAdminGroupCandidateProfileLID = b),
+      (l.getOrgAdminGroupCandidateLID = v),
+      (l.getOrgAdminGroupCandidateEmailAddress = S),
+      (l.getOrgAdminGroupCandidateSecondaryMemberTag = R),
+      (l.getOrgAdminGroupCandidateEmailInviteID = L),
+      (l.orgAdminGroupCandidateMatchesQuery = k),
+      (l.canAddOrgAdminGroupCandidate = I),
+      (l.isCurrentUserOrgAdminRosterEntry = T),
+      (l.normalizeOrgAdminRosterPhoneNumber = D),
+      (l.normalizeOrgAdminRosterPhoneNumberInput = x),
+      (l.isOrgAdminRosterPhoneNumberInputWithoutCountryCode = $));
   },
   98,
 );

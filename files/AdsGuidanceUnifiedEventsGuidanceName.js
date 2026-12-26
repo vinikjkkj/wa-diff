@@ -30,6 +30,15 @@ __d(
         ACCOUNT_SPEND_LIMIT: "account_spend_limit",
         ACCOUNT_SPEND_LIMIT_DUPLICATION: "account_spend_limit_duplication",
         ACO_TOGGLE: "aco_toggle",
+        ADD_10_OR_MORE_CREATIVES_TO_ADSET_V2:
+          "add_10_or_more_creatives_to_adset_v2",
+        ADD_3_OR_MORE_CREATIVES_TO_ADSET_V2:
+          "add_3_or_more_creatives_to_adset_v2",
+        ADD_5_OR_MORE_CREATIVES_TO_ADSET_V2:
+          "add_5_or_more_creatives_to_adset_v2",
+        ADOPT_ADS_SUPER_BURST: "adopt_ads_super_burst",
+        ADOPT_TARGET_FREQUENCY_FOR_BRAND_ADS:
+          "adopt_target_frequency_for_brand_ads",
         AD_ACCOUNT_PLACEMENT_CONTROLS_UPSELL:
           "ad_account_placement_controls_upsell",
         AD_LIFT_RECALL_GOAL: "ad_lift_recall_goal",
@@ -43,6 +52,8 @@ __d(
         ADD_FUNDS_TO_RUN_CAMPAIGN: "add_funds_to_run_campaign",
         ADOPT_3P_MTA_CLICKS_VIEWS_MEASUREMENT:
           "adopt_3p_mta_clicks_views_measurement",
+        ADOPT_CATALOG_PRODUCT_VIDEO_35P_PVW_CVG:
+          "adopt_catalog_product_video_35p_pvw_cvg",
         ADOPT_CATALOG_TO_RUN_PRODUCT_CENTRIC_ADS:
           "adopt_catalog_to_run_product_centric_ads",
         ADOPT_CLICK_TO_FLOWS: "adopt_click_to_flows",
@@ -51,8 +62,11 @@ __d(
           "adopt_creative_media_sourcing_bundle",
         ADOPT_CTD_CONVERSATION_OPTIMIZATION:
           "adopt_ctd_conversation_optimization",
+        ADOPT_CTM_CONVERSATION_OPTIMIZATION:
+          "adopt_ctm_conversation_optimization",
         ADOPT_CTX_RECOMMENDED_TEMPLATE_BUNDLE:
           "adopt_ctx_recommended_template_bundle",
+        ADOPT_CUSTOM_ATTRIBUTION: "adopt_custom_attribution",
         ADOPT_DAYPARTING_CTX_DEEP_CONVERSATIONS:
           "adopt_dayparting_ctx_deep_conversations",
         ADOPT_GEN_AI_MVP_CHILD: "adopt_gen_ai_mvp_child",
@@ -171,6 +185,7 @@ __d(
           "brand_advertiser_adopt_core_6_placements",
         BRAND_ADVERTISER_ADOPT_CORE_6_PLACEMENTS_WITHOUT_ACDP_LASER_V2:
           "brand_advertiser_adopt_core_6_placements_without_acdp_laser_v2",
+        CONVERT_FREQ_CAP_TO_TARGET_FREQ: "convert_freq_cap_to_target_freq",
         ZIJI_TEST_NO_ACDP_LASER_2: "ziji_test_no_acdp_laser_2",
         BRAND_ADVERTISER_ADOPT_SHORT_FORM_VIDEO:
           "brand_advertiser_adopt_short_form_video",

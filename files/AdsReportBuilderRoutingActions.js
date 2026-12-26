@@ -31,13 +31,38 @@ __d(
         r === !0 && e.clearSelectedReportID(),
         o === !0 && e.clearCheckboxColumns());
     }
-    function m(e, t, n, r, o) {
+    function m(t, n, o, a) {
+      (n != null && t.adAccountID(n),
+        o === !0 && t.clearAdAccountID(),
+        (e || (e = r("isEmpty")))(a) ||
+          t.on(function (e) {
+            return e.businessID(r("nullthrows")(a));
+          }));
+    }
+    function p(t, n, o, a) {
+      ((e || (e = r("isEmpty")))(n) ||
+        t.addSelectedComponentID(r("nullthrows")(n)),
+        (e || (e = r("isEmpty")))(o) || t.addSelectedMCRID(r("nullthrows")(o)),
+        (e || (e = r("isEmpty")))(a) ||
+          t.addSelectedReportID(r("nullthrows")(a)));
+    }
+    function _(e, t, n, r) {
+      (t != null && e.addLockedDimensions(t),
+        n && e.addMetrics(n),
+        r && e.addCheckboxMetrics(r));
+    }
+    function f(e, t, n, r) {
+      (t && (e.addReportBuilderEventSource(t), e.setEventSource(t)),
+        n && e.setCustomColumnEventSource(n),
+        r && e.navState(r));
+    }
+    function g(e, t, n, r, o) {
       (t != null && e.setProductBreakdownSetting(t),
         n != null && e.setProductGroupBreakdownSetting(n),
         r != null && e.setCategoryBreakdownSetting(r),
         o != null && e.setBrandBreakdownSetting(o));
     }
-    function p(e, t, n, r, o, a) {
+    function h(e, t, n, r, o, a) {
       (e.setShowSettingDialog(t),
         n === !0
           ? e.setShowViewTypeDialog(n)
@@ -46,132 +71,119 @@ __d(
         o === !0 ? e.setShowDataTable(o) : o === !1 && e.setShowDataTable(null),
         a === !0 && e.setShowCustomMetricDialog(a));
     }
-    var _ = n("cr:1539728");
-    function f(e, t, n) {
+    var y = n("cr:1539728");
+    function C(e, t, n) {
       (t === void 0 && (t = function () {}),
         n === void 0 && (n = {}),
-        o("AdsApplicationUtils").isAdsReportingPath() && g(e, t, n));
+        o("AdsApplicationUtils").isAdsReportingPath() && b(e, t, n));
     }
-    function g(t, n, o, a) {
-      var i, l;
-      (n === void 0 && (n = function () {}),
-        o === void 0 && (o = {}),
-        o.peRouterHelper && y(o.peRouterHelper));
-      var s = h(t).action(n);
-      a != null && s.setInteractionStartTime(a);
-      var u = _.getRouteBuilder();
-      if (t.accountID != null) {
+    function b(e, t, n, o) {
+      var a, i;
+      (t === void 0 && (t = function () {}),
+        n === void 0 && (n = {}),
+        n.peRouterHelper && S(n.peRouterHelper));
+      var l = v(e).action(t);
+      o != null && l.setInteractionStartTime(o);
+      var u = y.getRouteBuilder();
+      if (e.accountID != null) {
         var c =
           u.getCurrentParams().act != null &&
-          t.accountID !== u.getCurrentParams().act;
-        c ? r("goURI")(s.getURI()) : s.navigate();
+          e.accountID !== u.getCurrentParams().act;
+        c ? r("goURI")(l.getURI()) : l.navigate();
       } else
-        ((i = o) == null ? void 0 : i.newWindow) === !0
-          ? (e || (e = r("URI"))).goURIOnNewWindow(s.getURI())
-          : ((l = o) == null ? void 0 : l.forceReload) === !0
-            ? (e || (e = r("URI"))).go(s.getURI(), !0)
-            : s.navigate();
+        ((a = n) == null ? void 0 : a.newWindow) === !0
+          ? (s || (s = r("URI"))).goURIOnNewWindow(l.getURI())
+          : ((i = n) == null ? void 0 : i.forceReload) === !0
+            ? (s || (s = r("URI"))).go(l.getURI(), !0)
+            : l.navigate();
     }
-    function h(e) {
-      var t = e.accountID,
-        n = e.accountType,
-        o = e.attributionWindows,
-        a = e.brandBreakdownSetting,
-        i = e.breakdowns,
-        l = e.businessID,
-        f = e.categoryBreakdownSetting,
-        g = e.checkboxBreakdowns,
-        h = e.checkboxMetrics,
-        y = e.clearAdAccount,
-        C = e.clearCheckboxColumns,
-        b = e.clearLimit,
-        v = e.clearSelectedComponentID,
-        S = e.clearSelectedMCRID,
-        R = e.clearSelectedReportID,
-        L = e.clearTableParams,
-        E = e.collapsedColumns,
-        k = e.comparisonTimeRange,
-        I = e.customColumnEventSource,
-        T = e.defaultAttributionWindows,
-        D = e.eventSource,
-        x = e.filterSet,
-        $ = e.force,
-        P = e.formattingSet,
-        N = e.fromNoData,
-        M = e.limit,
-        w = e.lockedDimensions,
-        A = e.metrics,
-        F = e.navState,
-        O = e.productBreakdownSetting,
-        B = e.productGroupBreakdownSetting,
-        W = e.reportName,
-        q = e.saveReport,
-        U = e.selectedAdObjects,
-        V = e.selectedComponentID,
-        H = e.selectedMCRID,
-        G = e.selectedReportID,
-        z = e.showCustomMetricDialog,
-        j = e.showDataTable,
-        K = e.showEmptyFilterSetAsNoParam,
-        Q = e.showSettingDialog,
-        X = e.showViewTypeDialog,
-        Y = e.sortSpec,
-        J = e.targetCurrency,
-        Z = e.timeRange,
-        ee = e.viewType,
-        te = _.getRouteBuilder();
+    function v(t) {
+      var n = t.accountID,
+        o = t.accountType,
+        a = t.attributionWindows,
+        i = t.brandBreakdownSetting,
+        l = t.breakdowns,
+        s = t.businessID,
+        C = t.categoryBreakdownSetting,
+        b = t.checkboxBreakdowns,
+        v = t.checkboxMetrics,
+        S = t.clearAdAccount,
+        R = t.clearCheckboxColumns,
+        L = t.clearLimit,
+        E = t.clearSelectedComponentID,
+        k = t.clearSelectedMCRID,
+        I = t.clearSelectedReportID,
+        T = t.clearTableParams,
+        D = t.collapsedColumns,
+        x = t.comparisonTimeRange,
+        $ = t.customColumnEventSource,
+        P = t.defaultAttributionWindows,
+        N = t.eventSource,
+        M = t.filterSet,
+        w = t.force,
+        A = t.formattingSet,
+        F = t.fromNoData,
+        O = t.limit,
+        B = t.lockedDimensions,
+        W = t.metrics,
+        q = t.navState,
+        U = t.productBreakdownSetting,
+        V = t.productGroupBreakdownSetting,
+        H = t.reportName,
+        G = t.saveReport,
+        z = t.selectedAdObjects,
+        j = t.selectedComponentID,
+        K = t.selectedMCRID,
+        Q = t.selectedReportID,
+        X = t.showCustomMetricDialog,
+        Y = t.showDataTable,
+        J = t.showEmptyFilterSetAsNoParam,
+        Z = t.showSettingDialog,
+        ee = t.showViewTypeDialog,
+        te = t.sortSpec,
+        ne = t.targetCurrency,
+        re = t.timeRange,
+        oe = t.viewType,
+        ae = y.getRouteBuilder();
       return (
-        L === !0 && te.clearReportBuilderTableParams(),
-        t != null && te.adAccountID(t),
-        y === !0 && te.clearAdAccountID(),
-        (s || (s = r("isEmpty")))(l) ||
-          te.on(function (e) {
-            return e.businessID(r("nullthrows")(l));
-          }),
-        d(te, v, S, R, C),
-        o && te.addAttributionWindowsWithType(o),
-        i && te.addBreakdowns(i),
-        g && te.addCheckboxBreakdowns(g),
-        u(te, x, K),
-        P != null && te.formatting(P),
-        M != null && te.addLimit(M),
-        b === !0 && te.clearLimit(),
-        w != null && te.addLockedDimensions(w),
-        A && te.addMetrics(A),
-        h && te.addCheckboxMetrics(h),
-        D && (te.addReportBuilderEventSource(D), te.setEventSource(D)),
-        I && te.setCustomColumnEventSource(I),
-        F && te.navState(F),
-        $ === !0 && te.force(),
-        Z && te.addTimeRange(Z),
-        c(te, k),
-        E && te.addCollapsedColumns(E),
-        ee && te.setViewType(ee),
-        (s || (s = r("isEmpty")))(V) ||
-          te.addSelectedComponentID(r("nullthrows")(V)),
-        (s || (s = r("isEmpty")))(H) || te.addSelectedMCRID(r("nullthrows")(H)),
-        (s || (s = r("isEmpty")))(G) ||
-          te.addSelectedReportID(r("nullthrows")(G)),
-        Y && te.addSortSpec(Y),
-        (s || (s = r("isEmpty")))(J) ||
-          te.setTargetCurrency(r("nullthrows")(J)),
-        T && te.addDefaultAttributionWindows(r("nullthrows")(T)),
-        p(te, Q, X, n, j, z),
-        W != null && te.setReportName(W),
-        q != null && te.setSaveReport(q),
-        N != null ? te.fromNoData(N) : te.fromNoData(null),
-        (s || (s = r("isEmpty")))(U) || te.setSelectedAdObjects(U),
-        m(te, O, B, f, a),
-        te
+        T === !0 && ae.clearReportBuilderTableParams(),
+        m(ae, n, S, s),
+        d(ae, E, k, I, R),
+        a && ae.addAttributionWindowsWithType(a),
+        l && ae.addBreakdowns(l),
+        b && ae.addCheckboxBreakdowns(b),
+        u(ae, M, J),
+        A != null && ae.formatting(A),
+        O != null && ae.addLimit(O),
+        L === !0 && ae.clearLimit(),
+        _(ae, B, W, v),
+        f(ae, N, $, q),
+        w === !0 && ae.force(),
+        re && ae.addTimeRange(re),
+        c(ae, x),
+        D && ae.addCollapsedColumns(D),
+        oe && ae.setViewType(oe),
+        p(ae, j, K, Q),
+        te && ae.addSortSpec(te),
+        (e || (e = r("isEmpty")))(ne) ||
+          ae.setTargetCurrency(r("nullthrows")(ne)),
+        P && ae.addDefaultAttributionWindows(r("nullthrows")(P)),
+        h(ae, Z, ee, o, Y, X),
+        H != null && ae.setReportName(H),
+        G != null && ae.setSaveReport(G),
+        F != null ? ae.fromNoData(F) : ae.fromNoData(null),
+        (e || (e = r("isEmpty")))(z) || ae.setSelectedAdObjects(z),
+        g(ae, U, V, C, i),
+        ae
       );
     }
-    function y(e) {
-      _ = e;
+    function S(e) {
+      y = e;
     }
-    ((l.maybeNavigateWithParams = f),
-      (l.navigateWithParams = g),
-      (l.getReportBuilderRouterWithParams = h),
-      (l.setRouteHelper = y));
+    ((l.maybeNavigateWithParams = C),
+      (l.navigateWithParams = b),
+      (l.getReportBuilderRouterWithParams = v),
+      (l.setRouteHelper = S));
   },
   98,
 );

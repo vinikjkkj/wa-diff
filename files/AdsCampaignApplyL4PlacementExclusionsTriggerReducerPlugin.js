@@ -5,8 +5,10 @@ __d(
     "AdsAccountStore",
     "AdsDraftFragmentStoreStateApplyChangesMutators",
     "AdsDraftFragmentStoreStateUtils",
+    "AdsPECampaignGroupSelectors",
     "AdsPECampaignRawCombinedTableStore",
     "AdsPlacementRawSpecUtils",
+    "AdsPlacementsNSGatingUtils",
     "FBLogger",
     "Laminar",
     "gkx",
@@ -42,88 +44,105 @@ __d(
               return t != null && t.isDone() && t.hasValue();
             });
     }
-    function u(t, n, a) {
-      var i,
-        l =
-          (i = r("AdsPECampaignRawCombinedTableStore").getCachedObject(n)) ==
+    function u(t, n, a, i) {
+      var l,
+        s =
+          (l = r("AdsPECampaignRawCombinedTableStore").getCachedObject(n)) ==
           null
             ? void 0
-            : i.getValue(),
-        s = l == null ? void 0 : l.targeting;
+            : l.getValue(),
+        u = s == null ? void 0 : s.targeting;
       if (
-        s == null ||
-        o("AdsPlacementRawSpecUtils").isRawPlacementSpecAutomatic(s)
+        u == null ||
+        o("AdsPlacementRawSpecUtils").isRawPlacementSpecAutomatic(u)
       )
         return t;
-      var u = t,
-        c = [];
-      for (var d of a) {
-        var m = d[0],
-          p = d[1],
-          _ = p.excludedPositions,
-          f = p.getPositions,
-          g = p.positionsPath,
-          h = f(s);
-        if (h != null) {
-          var y = Array.isArray(h) ? h : h.toArray(),
-            C = o("AdsAccountLevelPlacementExclusionsUtils").filterPositions(
-              y,
-              _,
-            );
-          C.length !== y.length &&
-            ((u = o("AdsDraftFragmentStoreStateApplyChangesMutators").setPath(
-              u,
-              ["targeting", g],
-              [n],
+      var c = s == null ? void 0 : s.campaign_id,
+        d =
+          c != null
+            ? i(c, { buying_type: null, objective: null }).getValue()
+            : null;
+      if (d == null) return t;
+      var m = d.buying_type,
+        p = d.objective;
+      if (
+        o("AdsPlacementsNSGatingUtils").isAdAccountEligibleForNSL2Changes(p, m)
+      )
+        return t;
+      var _ = t,
+        f = [];
+      for (var g of a) {
+        var h = g[0],
+          y = g[1],
+          C = y.excludedPositions,
+          b = y.getPositions,
+          v = y.positionsPath,
+          S = b(u);
+        if (S != null) {
+          var R = Array.isArray(S) ? S : S.toArray(),
+            L = o("AdsAccountLevelPlacementExclusionsUtils").filterPositions(
+              R,
               C,
+            );
+          L.length !== R.length &&
+            ((_ = o("AdsDraftFragmentStoreStateApplyChangesMutators").setPath(
+              _,
+              ["targeting", v],
+              [n],
+              L,
             )),
-            C.length === 0 &&
-              y.length > 0 &&
-              m === "audience_network" &&
-              c.push(m));
+            L.length === 0 &&
+              R.length > 0 &&
+              h === "audience_network" &&
+              f.push(h));
         }
       }
-      return c.length === 0 ? u : e(u, n, s.publisher_platforms, c);
+      return f.length === 0 ? _ : e(_, n, u.publisher_platforms, f);
     }
     var c = {
         reduce: o("Laminar").withFluxSelectors(
-          { account: r("AdsAccountStore").getSelectedAccount },
+          {
+            account: r("AdsAccountStore").getSelectedAccount,
+            getCampaignGroupCachedByFields: o("AdsPECampaignGroupSelectors")
+              .getCachedByFieldsSelector,
+          },
           function (e, t, n) {
             var a,
-              i = n.account;
+              i = n.account,
+              l = n.getCampaignGroupCachedByFields;
             if (!r("gkx")("25345")) return e;
-            var l = i.getValue();
-            if (l == null) return e;
-            var c = l.account_id,
-              d = t.getLoadedValue(c),
-              m =
-                d == null || (a = d.placement_controls) == null
+            var c = i.getValue();
+            if (c == null) return e;
+            var d = c.account_id,
+              m = t.getLoadedValue(d),
+              p =
+                m == null || (a = m.placement_controls) == null
                   ? void 0
                   : a.placement_exclusions;
-            if (m == null || m.length === 0) return e;
-            var p = r("FBLogger")("ads", "placement_l4_exclusions"),
-              _ = o(
+            if (p == null || p.length === 0) return e;
+            var _ = r("FBLogger")("ads", "placement_l4_exclusions"),
+              f = o(
                 "AdsAccountLevelPlacementExclusionsUtils",
-              ).getAccountLevelPlacementExclusionsPerPlatform(m);
-            if (_.size === 0)
+              ).getAccountLevelPlacementExclusionsPerPlatform(p);
+            if (f.size === 0)
               return (
-                p.warn(
+                _.warn(
                   "Account-level exclusions exist for account %s but none map to FB or AN positions",
-                  c,
+                  d,
                 ),
                 e
               );
-            var f = s(e, c);
-            if (f.length === 0) return e;
-            p.info(
+            var g = s(e, d);
+            if (g.length === 0) return e;
+            _.info(
               "Applying L4 placement exclusions to %s campaigns for account %s (%s platform groups)",
-              f.length,
-              c,
-              _.size,
+              g.length,
+              d,
+              f.size,
             );
-            var g = e;
-            for (var h of f) g = u(g, h, _);
-            return g;
+            var h = e;
+            for (var y of g) h = u(h, y, f, l);
+            return h;
           },
         ),
       },

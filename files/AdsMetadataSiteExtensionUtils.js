@@ -141,6 +141,7 @@ __d(
           siteLinksDataConsented: {
             enrollStatus: i ? "OPT_IN" : "OPT_OUT",
             enrollActionType: "MANUAL",
+            hasSessionConsentWrite: !0,
           },
         })
       );
@@ -307,6 +308,7 @@ __d(
           enrollStatus: o ? "OPT_IN" : "OPT_OUT",
           enrollActionType: "MANUAL",
           scope: "DATA_CONSENT_ELIGIBLE",
+          hasSessionConsentWrite: !0,
         },
       };
     }
@@ -345,102 +347,105 @@ __d(
         d,
         m,
         p,
-        _ =
+        _,
+        f =
           (u = t == null ? void 0 : t.getValueEnforcing()) != null
             ? u
             : r("immutable").List(),
-        f = _.size > 0,
-        g = f ? "OPT_IN" : i,
-        h =
+        g = f.size > 0,
+        h = g ? "OPT_IN" : i,
+        y =
           n ===
           o("AdsMetadataWebsiteSourceItemTypes").SalesChannel.DISCOVERY_LINKS
-            ? _
+            ? f
             : a,
-        y = {
-          discoverySiteLinks: _,
-          siteLinks: h,
-          siteExtension: { enrollStatus: g, enrollActionType: "DEFAULT" },
+        C = {
+          discoverySiteLinks: f,
+          siteLinks: y,
+          siteExtension: { enrollStatus: h, enrollActionType: "DEFAULT" },
           siteLinksDataConsented: {
-            enrollStatus: g,
+            enrollStatus: h,
             enrollActionType: "DEFAULT",
             scope: "DATA_CONSENT_ELIGIBLE",
           },
         },
-        C =
+        b =
           l == null || (c = l.currentPluginState) == null
             ? void 0
             : c.siteLinksDataConsented,
-        b =
+        v =
           l == null || (d = l.currentPluginState) == null
             ? void 0
             : d.siteExtension,
-        v = f || h.size > 0,
-        S = v || i === "OPT_IN",
-        R =
-          $(
-            C == null ? void 0 : C.enrollStatus,
-            C == null ? void 0 : C.enrollActionType,
-          ) &&
-          (S || (C == null ? void 0 : C.enrollStatus) !== "OPT_IN"),
+        S = g || y.size > 0,
+        R = S || i === "OPT_IN",
         L =
-          ($(
+          $(
             b == null ? void 0 : b.enrollStatus,
             b == null ? void 0 : b.enrollActionType,
+          ) &&
+          (R || (b == null ? void 0 : b.enrollStatus) !== "OPT_IN"),
+        E =
+          ($(
+            v == null ? void 0 : v.enrollStatus,
+            v == null ? void 0 : v.enrollActionType,
           ) ||
-            ((b == null ? void 0 : b.enrollStatus) != null &&
-              b.userModifiedEnrollStatus === !0)) &&
-          (S || (b == null ? void 0 : b.enrollStatus) !== "OPT_IN"),
-        E = l == null ? void 0 : l.explicitIsOptIn,
-        k = E === !1 || (E === !0 && S),
-        I = !R && v;
-      if (l == null || (!k && !R && !L && !I))
-        return { hasSiteLinks: f, isConsentDecided: !1, pluginState: y };
-      var D = y.siteExtension,
-        x = y.siteLinksDataConsented,
-        P = babelHelpers.objectWithoutPropertiesLoose(y, e);
-      if (k) {
-        var N =
-          E === !1 && (C == null ? void 0 : C.enrollStatus) === "OPT_OUT"
+            ((v == null ? void 0 : v.enrollStatus) != null &&
+              v.userModifiedEnrollStatus === !0)) &&
+          (R || (v == null ? void 0 : v.enrollStatus) !== "OPT_IN"),
+        k = l == null ? void 0 : l.explicitIsOptIn,
+        I = k === !1 || (k === !0 && R),
+        D = !L && S;
+      if (l == null || (!I && !L && !E && !D))
+        return { hasSiteLinks: g, isConsentDecided: !1, pluginState: C };
+      var x = C.siteExtension,
+        P = C.siteLinksDataConsented,
+        N = babelHelpers.objectWithoutPropertiesLoose(C, e);
+      if (I) {
+        var M =
+          k === !1 && (b == null ? void 0 : b.enrollStatus) === "OPT_OUT"
             ? {}
-            : T(E === !0, h.size > 0 ? h : _, i);
+            : T(k === !0, y.size > 0 ? y : f, i);
         return {
-          hasSiteLinks: f,
+          hasSiteLinks: g,
           isConsentDecided: !0,
-          pluginState: babelHelpers.extends({}, P, N),
+          pluginState: babelHelpers.extends({}, N, M),
         };
       }
-      var M = I ? l.getLateDefaultState(_) : null,
-        w =
-          (m = M) == null || (m = m.siteLinksDefaultingDecision) == null
+      var w = D ? l.getLateDefaultState(f) : null,
+        A =
+          (m = w) == null || (m = m.siteLinksDefaultingDecision) == null
             ? void 0
             : m.reason;
       n !==
         o("AdsMetadataWebsiteSourceItemTypes").SalesChannel.DISCOVERY_LINKS &&
-        w !== "COOLDOWN" &&
-        w !== "PE_DEFAULTING" &&
-        (M = null);
-      var A =
-          (L &&
-            (((p = M) == null || (p = p.siteLinksDataConsented) == null
+        ((p = w) == null || (p = p.siteLinksDataConsented) == null
+          ? void 0
+          : p.enrollActionType) !== "STICKY" &&
+        A !== "PE_DEFAULTING" &&
+        (w = null);
+      var F =
+          (E &&
+            (((_ = w) == null || (_ = _.siteLinksDataConsented) == null
               ? void 0
-              : p.enrollStatus) !== "OPT_OUT" ||
-              (b == null ? void 0 : b.enrollStatus) === "OPT_OUT")) ||
-          (R && (C == null ? void 0 : C.enrollStatus) !== "OPT_IN"),
-        F;
-      if (M != null) {
-        var O = M,
-          B = O.siteExtension,
-          W = babelHelpers.objectWithoutPropertiesLoose(O, s);
-        F = A ? W : M;
+              : _.enrollStatus) !== "OPT_OUT" ||
+              (v == null ? void 0 : v.enrollStatus) === "OPT_OUT")) ||
+          (L && (b == null ? void 0 : b.enrollStatus) !== "OPT_IN"),
+        O;
+      if (w != null) {
+        var B = w,
+          W = B.siteExtension,
+          q = babelHelpers.objectWithoutPropertiesLoose(B, s);
+        O = F ? q : w;
       } else {
-        var q = A ? {} : { siteExtension: D },
-          U = R ? {} : { siteLinksDataConsented: x };
-        F = babelHelpers.extends({}, q, U);
+        var U = F ? {} : { siteExtension: x },
+          V = L ? {} : { siteLinksDataConsented: P };
+        O = babelHelpers.extends({}, U, V);
       }
       return {
-        hasSiteLinks: f,
-        isConsentDecided: R || M != null,
-        pluginState: babelHelpers.extends({}, P, F),
+        hasSiteLinks: g,
+        isConsentDecided: L || w != null,
+        pluginState: babelHelpers.extends({}, N, O),
       };
     }
     ((l.filterManualSiteLinks = u),

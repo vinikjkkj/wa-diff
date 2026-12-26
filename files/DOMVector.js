@@ -21,11 +21,12 @@ __d(
           return new t(n, r, o || this.domain);
         }),
         (n.add = function (r, o) {
+          var n = r;
           return (
-            r instanceof t &&
-              r.getDomain() !== "pure" &&
-              (r = r.convertTo(this.domain)),
-            e.prototype.add.call(this, r, o)
+            n instanceof t &&
+              n.getDomain() !== "pure" &&
+              (n = n.convertTo(this.domain)),
+            e.prototype.add.call(this, n, o)
           );
         }),
         (n.convertTo = function (n) {
@@ -64,14 +65,14 @@ __d(
           return new t(n, r, o);
         }),
         (t.getScrollPosition = function (t) {
-          t = t || "document";
-          var e = r("getUnboundedScrollPosition")(window);
-          return this.from(e.x, e.y, "document").convertTo(t);
+          var e = t || "document",
+            n = r("getUnboundedScrollPosition")(window);
+          return this.from(n.x, n.y, "document").convertTo(e);
         }),
         (t.getElementPosition = function (t, n) {
-          n = n || "document";
-          var e = r("getElementPosition")(t);
-          return this.from(e.x, e.y, "viewport").convertTo(n);
+          var e = n || "document",
+            o = r("getElementPosition")(t);
+          return this.from(o.x, o.y, "viewport").convertTo(e);
         }),
         (t.getElementDimensions = function (t) {
           return this.from(t.offsetWidth || 0, t.offsetHeight || 0);

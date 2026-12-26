@@ -39,6 +39,13 @@ __d(
         return [];
       },
       "AdsDraft.DRAFT.PUBLISH_FAILED.ERROR",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

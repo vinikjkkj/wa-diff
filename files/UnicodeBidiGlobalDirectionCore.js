@@ -17,8 +17,9 @@ __d(
         );
       return e;
     }
-    var d = { setDir: s, initDir: u, getDir: c };
-    i.exports = d;
+    var d = { setDir: s, initDir: u, getDir: c },
+      m = d;
+    l.default = m;
   },
-  34,
+  98,
 );

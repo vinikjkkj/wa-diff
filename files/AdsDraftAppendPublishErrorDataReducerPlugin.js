@@ -7,10 +7,9 @@ __d(
         reduce: function (t, n) {
           var e = r("AdsError").createError(
             "draft_append_error",
-            s._(
-              /*BTDS*/ "Unable to publish some campaigns, ad sets or ads: {error message}.",
-              [s._param("error message", r("adsFormatErrorMessage")(n.error))],
-            ),
+            s._(/*BTDS*/ "", [
+              s._param("error message", r("adsFormatErrorMessage")(n.error)),
+            ]),
           );
           return t.remove(e.key).set(e.key, e);
         },

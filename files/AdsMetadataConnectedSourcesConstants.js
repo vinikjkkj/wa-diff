@@ -77,17 +77,15 @@ __d(
       J = u._(/*BTDS*/ ""),
       Z = u._(/*BTDS*/ ""),
       ee = u._(/*BTDS*/ ""),
-      te = u._(/*BTDS*/ ""),
-      ne = u._(/*BTDS*/ ""),
-      re = function (t) {
+      te = function (t) {
         return t ===
           o("AdsMetadataWebsiteSourceItemTypes").SalesChannel.RETAILER_LINKS
           ? u._(/*BTDS*/ "")
           : u._(/*BTDS*/ "");
       },
-      oe = 300,
-      ae = 300,
-      ie = function (t) {
+      ne = 300,
+      re = 300,
+      oe = function (t) {
         return new (r("AdsError"))(
           2061006,
           r("adsErrorDesc")._(
@@ -99,16 +97,16 @@ __d(
           { level: r("AdsError").Level.WARN },
         );
       },
-      le = function (t) {
+      ae = function (t) {
         var e = E[Math.floor(r("InsecureRandom").random() * E.length)],
           n = k[Math.floor(r("InsecureRandom").random() * k.length)];
         return { description: n, metadataType: t, primaryText: e };
       },
-      se = [10, 20, 30, 40, 50, 60],
-      ue = ["PERCENTAGE_OFF", "AMOUNT_OFF"],
-      ce = function () {
-        var e = se[Math.floor(r("InsecureRandom").random() * se.length)],
-          t = ue[Math.floor(r("InsecureRandom").random() * ue.length)];
+      ie = [10, 20, 30, 40, 50, 60],
+      le = ["PERCENTAGE_OFF", "AMOUNT_OFF"],
+      se = function () {
+        var e = ie[Math.floor(r("InsecureRandom").random() * ie.length)],
+          t = le[Math.floor(r("InsecureRandom").random() * le.length)];
         return {
           promotion_value: e,
           promotion_type: t,
@@ -154,23 +152,21 @@ __d(
       (l.SALES_CHANNEL_PLACEHOLDER = V),
       (l.SALES_CHANNEL_RETAILER_LINKS = H),
       (l.SALES_CHANNEL_RETAILER_LINKS_DESCRIPTION = G),
-      (l.SALES_CHANNEL_SHOPPING_LINKS = z),
-      (l.SALES_CHANNEL_DISCOVERY_LINKS = j),
-      (l.SALES_CHANNEL_RETAILER_LINKS_DISABLED = K),
-      (l.SALES_CHANNEL_RETAILER_LINKS_TOOLTIP = Q),
-      (l.SALES_CHANNEL_SITE_LINKS = X),
-      (l.SALES_CHANNEL_SITE_LINKS_DESCRIPTION = Y),
-      (l.SALES_CHANNEL_SITE_LINKS_TOOLTIP = J),
-      (l.CATALOG_LABEL = Z),
-      (l.PRODUCT_SET_LABEL = ee),
-      (l.RANDOMIZE_ORDER_LABEL = te),
-      (l.RANDOMIZE_ORDER_LABEL_TOOLTIP = ne),
-      (l.getSalesChannelDisabledHoverText = re),
-      (l.SITE_LINK_IMAGE_THUMBNAIL_UPLOAD_MIN_HEIGHT = oe),
-      (l.SITE_LINK_IMAGE_THUMBNAIL_UPLOAD_MIN_WIDTH = ae),
-      (l.getInvalidURLError = ie),
-      (l.getMetadataItemExample = le),
-      (l.getPromotionMetadataExample = ce));
+      (l.SALES_CHANNEL_RETAILER_LINKS_DISABLED = z),
+      (l.SALES_CHANNEL_RETAILER_LINKS_TOOLTIP = j),
+      (l.SALES_CHANNEL_SITE_LINKS = K),
+      (l.SALES_CHANNEL_SITE_LINKS_DESCRIPTION = Q),
+      (l.SALES_CHANNEL_SITE_LINKS_TOOLTIP = X),
+      (l.CATALOG_LABEL = Y),
+      (l.PRODUCT_SET_LABEL = J),
+      (l.RANDOMIZE_ORDER_LABEL = Z),
+      (l.RANDOMIZE_ORDER_LABEL_TOOLTIP = ee),
+      (l.getSalesChannelDisabledHoverText = te),
+      (l.SITE_LINK_IMAGE_THUMBNAIL_UPLOAD_MIN_HEIGHT = ne),
+      (l.SITE_LINK_IMAGE_THUMBNAIL_UPLOAD_MIN_WIDTH = re),
+      (l.getInvalidURLError = oe),
+      (l.getMetadataItemExample = ae),
+      (l.getPromotionMetadataExample = se));
   },
   226,
 );

@@ -6,6 +6,13 @@ __d(
     a.exports = n("Laminar").__createProvider(
       n("AdsExperimentsPostPublishModalDisplayProviderPlugin"),
       "AdsExperimentsPostPublishModalDisplayProviderPlugin",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
   },
   null,

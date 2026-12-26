@@ -83,7 +83,11 @@ __d(
               }
             );
           case "DURATION":
-            return c.formatDuration;
+            return n === 0
+              ? function (e) {
+                  return c.formatDuration(Math.round(e));
+                }
+              : c.formatDuration;
           default:
             s(0, 42869, o);
         }

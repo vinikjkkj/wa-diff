@@ -1,1 +1,131 @@
-__d("AdsUEditorCampaignDeliveryChangeCampaignScheduleReducerPlugin",["AdsCampaignRecordAccessors","AdsFrequencyControlGKUtils","AdsMutators","AdsUEditorCampaignDeliveryChangeCampaignScheduleActionFlux","AdsUEditorCampaignReducerUtils","CTXDaypartingOnAMUtils","immutable","unixTimestampFromDate"],(function(t,n,r,o,a,i,l){"use strict";var e={reduce:o("AdsUEditorCampaignReducerUtils").createReducer({},function(e,t){return o("AdsMutators").mutateEach(e,t.campaignIDs,function(e,n){if(t.onlyForOptimizationGoal!=null&&r("AdsCampaignRecordAccessors").optimization_goal.get(e)!==t.onlyForOptimizationGoal)return e;var a=e.adset_schedule;if(t.adsetSchedule.length===0&&a!=null&&a.size>0&&!o("CTXDaypartingOnAMUtils").isFullDaySchedule(a.toJS())&&t.pacingType!=null&&t.pacingType.some(function(e){return e==="day_parting"})&&!(t.isUserInitiated===!0&&e.frequency_control_specs!=null&&e.frequency_control_specs.size>0&&o("AdsFrequencyControlGKUtils").isAccountEligibleForTargetFrequencyDaypartingFrictionMediumRock()))return e;var i=t.adsetSchedule,l=t.timezoneID;if(l!=null&&o("CTXDaypartingOnAMUtils").isScheduleTrimmingEnabled()){var s=e.start_time,u=e.end_time;if(i.length>0&&s!=null&&u!=null){var c=r("unixTimestampFromDate")(s),d=r("unixTimestampFromDate")(u),m=o("CTXDaypartingOnAMUtils").getCampaignDateRangeDays(c,d,l);if(m.size<7){var p=o("CTXDaypartingOnAMUtils").trimScheduleToCampaignDays(i,m);p!=null&&p.length>0&&(i=p)}}}return o("AdsMutators").chain(r("AdsCampaignRecordAccessors").adset_schedule.set(r("immutable").fromJS(i)),function(e){return e.lifetime_budget!=null&&e.lifetime_budget>0||e.daily_budget!=null&&e.daily_budget>0?r("AdsCampaignRecordAccessors").pacing_type.set(r("immutable").List(t.pacingType),e):e})(e)})},o("AdsUEditorCampaignDeliveryChangeCampaignScheduleActionFlux").actionType)},s=e;l.default=s}),98);
+__d(
+  "AdsUEditorCampaignDeliveryChangeCampaignScheduleReducerPlugin",
+  [
+    "AdCampaignDestination",
+    "AdsCampaignRecordAccessors",
+    "AdsFrequencyControlGKUtils",
+    "AdsMutators",
+    "AdsUEditorCampaignDeliveryChangeCampaignScheduleActionFlux",
+    "AdsUEditorCampaignReducerUtils",
+    "CTXDaypartingOnAMUtils",
+    "immutable",
+    "unixTimestampFromDate",
+  ],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e = new Set([
+      r("AdCampaignDestination").INSTAGRAM_LIVE,
+      r("AdCampaignDestination").FACEBOOK_AND_INSTAGRAM_LIVE,
+    ]);
+    function s(e) {
+      var t,
+        n = r("AdsCampaignRecordAccessors").adset_schedule.get(e),
+        a =
+          ((t = r("AdsCampaignRecordAccessors").pacing_type.get(e)) == null
+            ? void 0
+            : t.includes("day_parting")) === !0;
+      return (n == null || n.size === 0) && !a
+        ? e
+        : o("AdsMutators").chain(
+            r("AdsCampaignRecordAccessors").adset_schedule.set(
+              r("immutable").List(),
+            ),
+            function (e) {
+              return a
+                ? r("AdsCampaignRecordAccessors").pacing_type.set(
+                    r("immutable").List(["standard"]),
+                    e,
+                  )
+                : e;
+            },
+          )(e);
+    }
+    var u = {
+        reduce: o("AdsUEditorCampaignReducerUtils").createReducer(
+          {},
+          function (t, n) {
+            return o("AdsMutators").mutateEach(
+              t,
+              n.campaignIDs,
+              function (t, a) {
+                if (
+                  e.has(r("AdsCampaignRecordAccessors").destination_type.get(t))
+                )
+                  return s(t);
+                if (
+                  n.onlyForOptimizationGoal != null &&
+                  r("AdsCampaignRecordAccessors").optimization_goal.get(t) !==
+                    n.onlyForOptimizationGoal
+                )
+                  return t;
+                var i = t.adset_schedule;
+                if (
+                  n.adsetSchedule.length === 0 &&
+                  i != null &&
+                  i.size > 0 &&
+                  !o("CTXDaypartingOnAMUtils").isFullDaySchedule(i.toJS()) &&
+                  n.pacingType != null &&
+                  n.pacingType.some(function (e) {
+                    return e === "day_parting";
+                  }) &&
+                  !(
+                    n.isUserInitiated === !0 &&
+                    t.frequency_control_specs != null &&
+                    t.frequency_control_specs.size > 0 &&
+                    o(
+                      "AdsFrequencyControlGKUtils",
+                    ).isAccountEligibleForTargetFrequencyDaypartingFrictionMediumRock()
+                  )
+                )
+                  return t;
+                var l = n.adsetSchedule,
+                  u = n.timezoneID;
+                if (
+                  u != null &&
+                  o("CTXDaypartingOnAMUtils").isScheduleTrimmingEnabled()
+                ) {
+                  var c = t.start_time,
+                    d = t.end_time;
+                  if (l.length > 0 && c != null && d != null) {
+                    var m = r("unixTimestampFromDate")(c),
+                      p = r("unixTimestampFromDate")(d),
+                      _ = o("CTXDaypartingOnAMUtils").getCampaignDateRangeDays(
+                        m,
+                        p,
+                        u,
+                      );
+                    if (_.size < 7) {
+                      var f = o(
+                        "CTXDaypartingOnAMUtils",
+                      ).trimScheduleToCampaignDays(l, _);
+                      f != null && f.length > 0 && (l = f);
+                    }
+                  }
+                }
+                return o("AdsMutators").chain(
+                  r("AdsCampaignRecordAccessors").adset_schedule.set(
+                    r("immutable").fromJS(l),
+                  ),
+                  function (e) {
+                    return (e.lifetime_budget != null &&
+                      e.lifetime_budget > 0) ||
+                      (e.daily_budget != null && e.daily_budget > 0)
+                      ? r("AdsCampaignRecordAccessors").pacing_type.set(
+                          r("immutable").List(n.pacingType),
+                          e,
+                        )
+                      : e;
+                  },
+                )(t);
+              },
+            );
+          },
+          o("AdsUEditorCampaignDeliveryChangeCampaignScheduleActionFlux")
+            .actionType,
+        ),
+      },
+      c = u;
+    l.default = c;
+  },
+  98,
+);

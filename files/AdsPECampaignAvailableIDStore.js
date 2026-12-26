@@ -1,15 +1,32 @@
 __d(
   "AdsPECampaignAvailableIDStore",
   [
+    "AdsAdObjectIDUtils",
     "AdsCampaignDraftFragmentStore",
     "AdsPEBaseAvailableIDStore",
     "AdsPECampaignSortLiveSelectors",
+    "memoizeLastByArgs",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function (e) {
         function t() {
-          return e.apply(this, arguments) || this;
+          for (var t, n = arguments.length, a = new Array(n), i = 0; i < n; i++)
+            a[i] = arguments[i];
+          return (
+            (t = e.call.apply(e, [this].concat(a)) || this),
+            (t.$AdsPECampaignAvailableIDStore$p_1 = r("memoizeLastByArgs")(
+              function (e) {
+                return e.map(o("AdsAdObjectIDUtils").fromCampaignFBID);
+              },
+            )),
+            (t.getAvailableStrongIDs = function () {
+              return t.$AdsPECampaignAvailableIDStore$p_1(t.getAvailableIDs());
+            }),
+            babelHelpers.assertThisInitialized(t) ||
+              babelHelpers.assertThisInitialized(t)
+          );
         }
         babelHelpers.inheritsLoose(t, e);
         var n = t.prototype;
@@ -21,19 +38,32 @@ __d(
             return "campaignIDs";
           }),
           (n.__getObjectLevel = function () {
-            return "ad_set";
+            return r("observeRuntimeType")(
+              "ad_set",
+              "AdsPECampaignAvailableIDStore.__getObjectLevel.return",
+            );
           }),
           (n.__getDraftFragmentStore = function () {
-            return r("AdsCampaignDraftFragmentStore");
+            return r("observeRuntimeType")(
+              r("AdsCampaignDraftFragmentStore"),
+              "AdsPECampaignAvailableIDStore.__getDraftFragmentStore.return",
+            );
           }),
           (n.__getSortInfoSelector = function () {
-            return o("AdsPECampaignSortLiveSelectors").getSortInfo;
+            return r("observeRuntimeType")(
+              o("AdsPECampaignSortLiveSelectors").getSortInfo,
+              "AdsPECampaignAvailableIDStore.__getSortInfoSelector.return",
+            );
           }),
           (n.__getCombinedErrorsForAdAccountSelector = function () {
             return null;
           }),
           (n.__handleDeletionStart = function (t) {
-            t.campaignIDs && this.__updateDeletedIDList(t.campaignIDs);
+            (r("observeRuntimeType")(
+              t,
+              "AdsPECampaignAvailableIDStore.__handleDeletionStart.action",
+            ),
+              t.campaignIDs && this.__updateDeletedIDList(t.campaignIDs));
           }),
           t
         );

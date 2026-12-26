@@ -242,7 +242,113 @@ __d(
       });
       return s != null && r("gkx")("1554") && r("gkx")("7572") ? s : null;
     }
-    function _(e) {
+    function _(e, t, n) {
+      var a,
+        i = d(n, e);
+      if (i != null) return i;
+      var l = r("AdsInterfacesRouter").get(),
+        s = l.getTypedParams(),
+        c = s.conversion_location,
+        m = s.nav_source,
+        _ = r("castToEnum")(c, r("AdsPromotedObjectTypes"));
+      if (_ != null)
+        return { conversion_location: _, source: m != null ? m : "loading" };
+      var f = u(
+        t.objective,
+        o("AdsClickToCallAdsUtils").getDefaultFromCallAdsSource(n),
+        o("CallAdsMLDefaultingUtils").getCallAdsSalesDefaultMLScore(
+          e.account_id,
+        ),
+      );
+      if (f != null) {
+        if (o("AdsCallAdsPhoneCallRollbackUtils").isCurrentCallAdvertiser(n))
+          return f;
+        o("SharedSmartDefaultVariables").setEligibleSalesPhoneCallRollback(!0);
+        var g = o(
+          "AdsCallAdsPhoneCallRollbackUtils",
+        ).maybeApplySalesPhoneCallRollback();
+        return g != null ? g : f;
+      }
+      return p(e, (a = t.promoted_object) == null ? void 0 : a.page_id, n);
+    }
+    function f(e, t, a) {
+      if (
+        (o(
+          "SharedSmartDefaultVariables",
+        ).setEligibleSalesWebAndAppSpendersDefaulting(!1),
+        o("SharedSmartDefaultVariables").setEligibleSalesPhoneCallRollback(!1),
+        o("AdsPCAUnifiedFormatAdSetupUtils").shouldSetupAdGroupAsPcaUnified(t))
+      )
+        return {
+          conversion_location: r("AdsPromotedObjectTypes").PIXEL,
+          source: "default",
+        };
+      var i = o("SharedSmartDefaultVariables").getQADefault(a);
+      if (i != null) return i;
+      var l = a.find(function (e) {
+        var t = e.source;
+        return t === "ig_live_ads_source";
+      });
+      if (l != null) {
+        var s;
+        if (
+          (o(
+            "SharedSmartDefaultVariables",
+          ).setEligibleIGLiveAdsSourceDefaultSales(!0),
+          n("cr:39253") == null ||
+            n("cr:39253").logIgLiveVideoAdsEvents(
+              "ig_lva_conversion_location_defaulting_get_data",
+              e.account_id,
+              {
+                objective: "OUTCOME_SALES",
+                experiment_group: o(
+                  "AdsCampaignLiveVideoAdsUtils",
+                ).shouldDefaultLiveVideoConversionLocation(!1)
+                  ? "test"
+                  : "control",
+              },
+            ),
+          ((s = t.promoted_object) == null
+            ? void 0
+            : s.live_video_destination) === "INSTAGRAM" ||
+            o(
+              "AdsCampaignLiveVideoAdsUtils",
+            ).shouldDefaultLiveVideoConversionLocation(!1))
+        )
+          return l;
+      }
+      var u = o(
+        "CTXAdsSmartDefaultConversionLocationStoreUtils",
+      ).getCTXMTMLConversionLocationDefaultDataForSales(e);
+      if (
+        u != null &&
+        (o(
+          "SharedSmartDefaultVariables",
+        ).setEligibleMessageCTXIntentModelSourceDefaultSales(!0),
+        o(
+          "ClickToMessageCTXMDFeatureGating",
+        ).isSalesMTMLUnifiedConversionLocationDefaultingEnabled(!1))
+      ) {
+        if (
+          (o(
+            "AdsSmartDefaultConversionLocationUtils",
+          ).logDefaultConversionLocationEvent(
+            o("AdsSmartDefaultConversionLocationUtils")
+              .ConversionLocationDefaultingFactorEnum.MTMLDefaulting,
+            u == null ? void 0 : u.conversion_location,
+            r("AdsAPIObjectives").OUTCOME_SALES,
+            e.account_id,
+          ),
+          u.conversion_location === r("AdsPromotedObjectTypes").MESSENGER)
+        ) {
+          var d;
+          return c(e, (d = t.promoted_object) == null ? void 0 : d.page_id, u);
+        }
+        return u;
+      }
+      return _(e, t, a);
+    }
+    function g(e) {
       if (e == null || e.length === 0) return null;
       var t = o("SharedSmartDefaultVariables").getQADefault(e);
       if (t != null) return t;
@@ -252,19 +358,19 @@ __d(
       });
       return n != null ? n : null;
     }
-    function f(t, a, i) {
-      var l = m(a.objective);
-      if (l != null) return l;
-      var f = r("AdsSmartDefaultStore").get(t.account_id).getValue();
-      if (f == null) return null;
+    function h(t, a) {
+      var i = m(a.objective);
+      if (i != null) return i;
+      var l = r("AdsSmartDefaultStore").get(t.account_id).getValue();
+      if (l == null) return null;
       switch (a.objective) {
         case r("AdsAPIObjectives").OUTCOME_LEADS:
-          return r("getDefaultDataForOutcomeLeads")(f, i);
+          return r("getDefaultDataForOutcomeLeads")(l);
         case r("AdsAPIObjectives").OUTCOME_ENGAGEMENT: {
-          var g = o(
+          var u = o(
             "CTXAdsSmartDefaultConversionLocationStoreUtils",
           ).getCTXMTMLConversionLocationDefaultDataForEngagement(t);
-          return g != null &&
+          return u != null &&
             (o(
               "SharedSmartDefaultVariables",
             ).setEligibleMessageCTXIntentModelSourceDefaultEngagement(!0),
@@ -276,18 +382,18 @@ __d(
               ).logDefaultConversionLocationEvent(
                 o("AdsSmartDefaultConversionLocationUtils")
                   .ConversionLocationDefaultingFactorEnum.MTMLDefaulting,
-                g.conversion_location,
+                u.conversion_location,
                 a.objective,
                 t.account_id,
               ),
-              g)
-            : r("getODAXSmartDefaultDataForEngagement")(t, f, a);
+              u)
+            : r("getODAXSmartDefaultDataForEngagement")(t, l, a);
         }
         case r("AdsAPIObjectives").LINK_CLICKS: {
-          var h,
-            y,
-            C = f.traffic;
-          if (C == null || C.length === 0)
+          var c,
+            d,
+            p = l.traffic;
+          if (p == null || p.length === 0)
             return (
               o(
                 "AdsSmartDefaultConversionLocationUtils",
@@ -301,20 +407,20 @@ __d(
               null
             );
           if (r("gkx")("7630")) return null;
-          var b = null,
-            v = o("AdsSmartDefaultConversionLocationUtils")
+          var _ = null,
+            h = o("AdsSmartDefaultConversionLocationUtils")
               .ConversionLocationDefaultingFactorEnum.Null,
-            S = o("SharedSmartDefaultVariables").getQADefault(C);
-          S != null &&
-            ((b = S),
-            (v = o("AdsSmartDefaultConversionLocationUtils")
+            y = o("SharedSmartDefaultVariables").getQADefault(p);
+          y != null &&
+            ((_ = y),
+            (h = o("AdsSmartDefaultConversionLocationUtils")
               .ConversionLocationDefaultingFactorEnum.QADefault));
-          var R = C.find(function (e) {
+          var C = p.find(function (e) {
             var t = e.source;
             return t === "ig_live_ads_source";
           });
-          if (R != null && b === null) {
-            var L;
+          if (C != null && _ === null) {
+            var b;
             if (
               (o(
                 "SharedSmartDefaultVariables",
@@ -332,27 +438,27 @@ __d(
                       : "control",
                   },
                 ),
-              ((L = a.promoted_object) == null
+              ((b = a.promoted_object) == null
                 ? void 0
-                : L.live_video_destination) === "INSTAGRAM" ||
+                : b.live_video_destination) === "INSTAGRAM" ||
                 o(
                   "AdsCampaignLiveVideoAdsUtils",
                 ).shouldDefaultLiveVideoConversionLocation(!1))
             )
               return (
-                (b = R),
-                (v = o("AdsSmartDefaultConversionLocationUtils")
+                (_ = C),
+                (h = o("AdsSmartDefaultConversionLocationUtils")
                   .ConversionLocationDefaultingFactorEnum
                   .DefaultFromIGLiveAdsSource),
-                b
+                _
               );
           }
-          var E = C.find(function (e) {
+          var v = p.find(function (e) {
             var t = e.source;
             return t === "ig_profile_visit_source";
           });
-          (E != null &&
-            b === null &&
+          (v != null &&
+            _ === null &&
             ((e || (e = o("ODS"))).bumpEntityKey(
               68,
               "traffic_objective_conversion_location_defaulting",
@@ -367,8 +473,8 @@ __d(
                 "traffic_objective_conversion_location_defaulting",
                 "pass_ig_profile_visit",
               ),
-              (b = E),
-              (v = o("AdsSmartDefaultConversionLocationUtils")
+              (_ = v),
+              (h = o("AdsSmartDefaultConversionLocationUtils")
                 .ConversionLocationDefaultingFactorEnum
                 .DefaultFromIGProfileVisitSource))),
             (e || (e = o("ODS"))).bumpEntityKey(
@@ -376,13 +482,13 @@ __d(
               "traffic_objective_conversion_location_defaulting",
               "before_mtml",
             ));
-          var k = o(
+          var S = o(
             "CTXAdsSmartDefaultConversionLocationStoreUtils",
           ).getCTXMTMLConversionLocationDefaultDataForTraffic(t);
           if (
-            k !== null &&
-            (k == null ? void 0 : k.conversion_location) !==
-              ((h = b) == null ? void 0 : h.conversion_location) &&
+            S !== null &&
+            (S == null ? void 0 : S.conversion_location) !==
+              ((c = _) == null ? void 0 : c.conversion_location) &&
             (o(
               "SharedSmartDefaultVariables",
             ).setEligibleMessageCTXIntentModelSourceDefaultTraffic(!0),
@@ -390,14 +496,14 @@ __d(
               "ClickToMessageCTXMDFeatureGating",
             ).isTrafficMTMLUnifiedConversionLocationDefaultingEnabled(!1))
           ) {
-            var I;
+            var R;
             return (
               (e || (e = o("ODS"))).bumpEntityKey(
                 68,
                 "traffic_objective_conversion_location_defaulting",
                 "pass_mtml." +
-                  ((I = k == null ? void 0 : k.conversion_location) != null
-                    ? I
+                  ((R = S == null ? void 0 : S.conversion_location) != null
+                    ? R
                     : "unknown"),
               ),
               o(
@@ -405,55 +511,55 @@ __d(
               ).logDefaultConversionLocationEvent(
                 o("AdsSmartDefaultConversionLocationUtils")
                   .ConversionLocationDefaultingFactorEnum.MTMLDefaulting,
-                k == null ? void 0 : k.conversion_location,
+                S == null ? void 0 : S.conversion_location,
                 a.objective,
                 t.account_id,
               ),
-              k
+              S
             );
           }
-          var T = o("AdsClickToCallAdsUtils").getDefaultFromCallAdsSource(C),
-            D = o("CallAdsMLDefaultingUtils").getCallAdsTrafficDefaultMLScore(
+          var L = o("AdsClickToCallAdsUtils").getDefaultFromCallAdsSource(p),
+            E = o("CallAdsMLDefaultingUtils").getCallAdsTrafficDefaultMLScore(
               t.account_id,
             );
-          (b === null && (T = s(a.objective, T, D)),
-            T != null &&
-              ((b = T),
-              (v = o("AdsSmartDefaultConversionLocationUtils")
+          (_ === null && (L = s(a.objective, L, E)),
+            L != null &&
+              ((_ = L),
+              (h = o("AdsSmartDefaultConversionLocationUtils")
                 .ConversionLocationDefaultingFactorEnum.CallAdsDefault)));
-          var x = C.find(function (e) {
+          var k = p.find(function (e) {
             var t = e.source;
             return t === "whatsapp_source";
           });
-          x != null &&
-            b === null &&
-            ((b = r("getODAXSmartDefaultDataFromWhatsappSource")(
-              x,
+          k != null &&
+            _ === null &&
+            ((_ = r("getODAXSmartDefaultDataFromWhatsappSource")(
+              k,
               t,
               a.objective,
               a.is_odax_campaign_group,
             )),
-            (v = o("AdsSmartDefaultConversionLocationUtils")
+            (h = o("AdsSmartDefaultConversionLocationUtils")
               .ConversionLocationDefaultingFactorEnum.DefaultsFromWaSource));
-          var $ = C.find(function (e) {
+          var I = p.find(function (e) {
             var t = e.source;
             return t === "instagram_source";
           });
-          $ != null &&
-            b === null &&
-            ((b = r("getODAXSmartDefaultDataForLinkClicksFromInstagramSource")(
-              $,
+          I != null &&
+            _ === null &&
+            ((_ = r("getODAXSmartDefaultDataForLinkClicksFromInstagramSource")(
+              I,
               a.objective,
               a.is_odax_campaign_group,
             )),
-            (v = o("AdsSmartDefaultConversionLocationUtils")
+            (h = o("AdsSmartDefaultConversionLocationUtils")
               .ConversionLocationDefaultingFactorEnum
               .DefaultFromInstagramSource));
-          var P = C.find(function (e) {
+          var T = p.find(function (e) {
             var t = e.source;
             return t === "web_ads_link_clicks_source";
           });
-          return P != null &&
+          return T != null &&
             o(
               "WebToWhatsappUtils",
             ).isInAdsManagerLinkClicksObjectiveWeblinkPrefillQEWizL2Defaulting(
@@ -466,24 +572,24 @@ __d(
                 o("AdsSmartDefaultConversionLocationUtils")
                   .ConversionLocationDefaultingFactorEnum
                   .WebAdsLinkClicksSource,
-                P == null ? void 0 : P.conversion_location,
+                T == null ? void 0 : T.conversion_location,
                 a.objective,
                 t.account_id,
               ),
-              P)
+              T)
             : (o(
                 "AdsSmartDefaultConversionLocationUtils",
               ).logDefaultConversionLocationEvent(
-                v,
-                (y = b) == null ? void 0 : y.conversion_location,
+                h,
+                (d = _) == null ? void 0 : d.conversion_location,
                 a.objective,
                 t.account_id,
               ),
-              b);
+              _);
         }
         case r("AdsAPIObjectives").CONVERSIONS: {
-          var N = f.conversions;
-          return N == null || N.length === 0
+          var D = l.conversions;
+          return D == null || D.length === 0
             ? null
             : o(
                   "isAccountEligibleForThreeCOL2AdEx",
@@ -500,137 +606,20 @@ __d(
                 }
               : null;
         }
-        case r("AdsAPIObjectives").OUTCOME_SALES: {
-          var M;
-          if (
-            (o(
-              "SharedSmartDefaultVariables",
-            ).setEligibleSalesWebAndAppSpendersDefaulting(!1),
-            o("SharedSmartDefaultVariables").setEligibleSalesPhoneCallRollback(
-              !1,
-            ),
-            o("AdsPCAUnifiedFormatAdSetupUtils").shouldSetupAdGroupAsPcaUnified(
-              a,
-            ))
-          )
-            return {
-              conversion_location: r("AdsPromotedObjectTypes").PIXEL,
-              source: "default",
-            };
-          var w = r("AdsInterfacesRouter").get(),
-            A = w.getTypedParams(),
-            F = A.conversion_location,
-            O = A.nav_source,
-            B = f.sales,
-            W = o("SharedSmartDefaultVariables").getQADefault(B);
-          if (W != null) return W;
-          var q = B.find(function (e) {
-            var t = e.source;
-            return t === "ig_live_ads_source";
-          });
-          if (q != null) {
-            var U;
-            if (
-              (o(
-                "SharedSmartDefaultVariables",
-              ).setEligibleIGLiveAdsSourceDefaultSales(!0),
-              n("cr:39253") == null ||
-                n("cr:39253").logIgLiveVideoAdsEvents(
-                  "ig_lva_conversion_location_defaulting_get_data",
-                  t.account_id,
-                  {
-                    objective: "OUTCOME_SALES",
-                    experiment_group: o(
-                      "AdsCampaignLiveVideoAdsUtils",
-                    ).shouldDefaultLiveVideoConversionLocation(!1)
-                      ? "test"
-                      : "control",
-                  },
-                ),
-              ((U = a.promoted_object) == null
-                ? void 0
-                : U.live_video_destination) === "INSTAGRAM" ||
-                o(
-                  "AdsCampaignLiveVideoAdsUtils",
-                ).shouldDefaultLiveVideoConversionLocation(!1))
-            )
-              return q;
-          }
-          var V = o(
-            "CTXAdsSmartDefaultConversionLocationStoreUtils",
-          ).getCTXMTMLConversionLocationDefaultDataForSales(t);
-          if (
-            V != null &&
-            (o(
-              "SharedSmartDefaultVariables",
-            ).setEligibleMessageCTXIntentModelSourceDefaultSales(!0),
-            o(
-              "ClickToMessageCTXMDFeatureGating",
-            ).isSalesMTMLUnifiedConversionLocationDefaultingEnabled(!1))
-          ) {
-            if (
-              (o(
-                "AdsSmartDefaultConversionLocationUtils",
-              ).logDefaultConversionLocationEvent(
-                o("AdsSmartDefaultConversionLocationUtils")
-                  .ConversionLocationDefaultingFactorEnum.MTMLDefaulting,
-                V == null ? void 0 : V.conversion_location,
-                r("AdsAPIObjectives").OUTCOME_SALES,
-                t.account_id,
-              ),
-              V.conversion_location === r("AdsPromotedObjectTypes").MESSENGER)
-            ) {
-              var H;
-              return c(
-                t,
-                (H = a.promoted_object) == null ? void 0 : H.page_id,
-                V,
-              );
-            }
-            return V;
-          }
-          var G = d(B, t);
-          if (G != null) return G;
-          var z = r("castToEnum")(F, r("AdsPromotedObjectTypes"));
-          if (z != null)
-            return {
-              conversion_location: z,
-              source: O != null ? O : "loading",
-            };
-          var j = u(
-            a.objective,
-            o("AdsClickToCallAdsUtils").getDefaultFromCallAdsSource(B),
-            o("CallAdsMLDefaultingUtils").getCallAdsSalesDefaultMLScore(
-              t.account_id,
-            ),
-          );
-          if (j != null) {
-            if (
-              o("AdsCallAdsPhoneCallRollbackUtils").isCurrentCallAdvertiser(B)
-            )
-              return j;
-            o("SharedSmartDefaultVariables").setEligibleSalesPhoneCallRollback(
-              !0,
-            );
-            var K = o(
-              "AdsCallAdsPhoneCallRollbackUtils",
-            ).maybeApplySalesPhoneCallRollback();
-            return K != null ? K : j;
-          }
-          return p(t, (M = a.promoted_object) == null ? void 0 : M.page_id, B);
-        }
+        case r("AdsAPIObjectives").OUTCOME_SALES:
+          return f(t, a, l.sales);
         case r("AdsAPIObjectives").LEAD_GENERATION:
-          return _(f.lead_gen);
+          return g(l.lead_gen);
         case r("AdsAPIObjectives").APP_INSTALLS: {
-          var Q = r("AdsInterfacesRouter").get(),
-            X = Q.getTypedParams(),
-            Y = X.conversion_location,
-            J = X.nav_source,
-            Z = r("castToEnum")(Y, r("AdsPromotedObjectTypes"));
-          return Z != null
+          var x = r("AdsInterfacesRouter").get(),
+            $ = x.getTypedParams(),
+            P = $.conversion_location,
+            N = $.nav_source,
+            M = r("castToEnum")(P, r("AdsPromotedObjectTypes"));
+          return M != null
             ? {
-                conversion_location: Z,
-                source: J != null ? J : "in_app_ads_setup",
+                conversion_location: M,
+                source: N != null ? N : "in_app_ads_setup",
               }
             : null;
         }
@@ -638,7 +627,7 @@ __d(
           return null;
       }
     }
-    l.default = f;
+    l.default = h;
   },
   98,
 );

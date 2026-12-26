@@ -3,9 +3,10 @@ __d(
   [
     "fbt",
     "WAWebFbtCommon",
-    "WAWebL10NAccentFold",
+    "WAWebOrgAdminDirectoryMemberDisplay",
+    "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPersonName",
-    "WAWebPhoneNumberSearch",
+    "WAWebOrgAdminSearch",
   ],
   function (t, n, r, o, a, i, l, s) {
     function e(e) {
@@ -15,9 +16,13 @@ __d(
       );
     }
     function u(e, t) {
+      var n = new Set();
       return e
-        .map(function (e, n) {
-          return g(e, n, t);
+        .map(function (e, r) {
+          var o,
+            a = (o = e.lid) != null ? o : "",
+            i = n.has(a) ? a + ":" + r.toString() : a;
+          return (n.add(a), f(e, i, t));
         })
         .sort(function (e, t) {
           return c(e, t, d);
@@ -31,36 +36,40 @@ __d(
       return e.isViewer ? 0 : e.isAdmin ? 1 : 2;
     }
     function m(e, t) {
-      var n = o("WAWebL10NAccentFold").accentFold(t.trim()),
-        r = o("WAWebPhoneNumberSearch").numberSearch(n);
       return e
         .filter(function (e) {
-          return p(e, n, r);
+          var n;
+          return (
+            p(e, t) ||
+            ((n = e.rosterEntries) != null ? n : []).some(function (e) {
+              return o(
+                "WAWebOrgAdminManagedRosterUtils",
+              ).orgAdminRosterEntryMatchesQuery(e, t);
+            })
+          );
         })
         .sort(function (e, t) {
-          return c(e, t, f);
+          return c(e, t, _);
         });
     }
-    function p(e, t, n) {
-      var r, o;
-      if (_(e).includes(t)) return !0;
-      var a =
-        (r = (o = e.phoneNumber) == null ? void 0 : o.replace(/\D/g, "")) !=
-        null
-          ? r
-          : "";
-      return n != null && n !== "" && a.includes(n);
-    }
+    var p = o("WAWebOrgAdminSearch").createOrgAdminSearch(
+      function (e) {
+        var t;
+        return [
+          e.isViewer ? e.label.toString() : null,
+          e.name,
+          e.memberTag,
+          e.secondaryMemberTag,
+        ].concat((t = e.alsoFoundBy) != null ? t : []);
+      },
+      function (e) {
+        return [e.phoneNumber];
+      },
+    );
     function _(e) {
-      var t = e.isViewer ? e.label.toString() : "";
-      return o("WAWebL10NAccentFold").accentFold(
-        [t, e.name, e.memberTag, e.secondaryMemberTag].join(" "),
-      );
-    }
-    function f(e) {
       return e.isViewer ? 0 : 1;
     }
-    function g(e, t, n) {
+    function f(e, t, n) {
       var a = e.lid,
         i = a == null ? null : n.directoryMemberByLID.get(a),
         l = a == null ? null : n.identityByLID.get(a),
@@ -69,12 +78,21 @@ __d(
         c = o("WAWebOrgAdminPersonName").getOrgAdminPersonName(i, s, l),
         d = c === "" ? null : c;
       return {
+        alsoFoundBy: [
+          i == null ? void 0 : i.displayName,
+          o("WAWebOrgAdminDirectoryMemberDisplay").getOrgAdminShownUsername(
+            i == null ? void 0 : i.username,
+          ),
+          o("WAWebOrgAdminDirectoryMemberDisplay").getOrgAdminShownUsername(
+            l == null ? void 0 : l.username,
+          ),
+        ],
         isAdmin: e.role === "ADMIN" || e.role === "SUPERADMIN",
         isInDirectory: i != null,
         isViewer: u,
-        key: (a != null ? a : "") + ":" + t.toString(),
-        label: u ? r("WAWebFbtCommon")("You") : y(a, d, n.identitiesLoading),
-        memberTag: h(i, s),
+        key: t,
+        label: u ? r("WAWebFbtCommon")("You") : h(a, d, n.identitiesLoading),
+        memberTag: g(i, s),
         name: d,
         participant: e,
         phoneNumber: o("WAWebOrgAdminPersonName").getOrgAdminPersonPhoneNumber(
@@ -82,10 +100,11 @@ __d(
           s,
           l,
         ),
+        rosterEntries: s == null ? void 0 : s.entries,
         secondaryMemberTag: s == null ? void 0 : s.secondaryMemberTag,
       };
     }
-    function h(e, t) {
+    function g(e, t) {
       var n;
       return (n = t == null ? void 0 : t.memberTag) != null
         ? n
@@ -93,7 +112,7 @@ __d(
           ? void 0
           : e.memberTag;
     }
-    function y(e, t, n) {
+    function h(e, t, n) {
       return e == null
         ? s._(/*BTDS*/ "")
         : t != null

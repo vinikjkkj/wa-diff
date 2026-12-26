@@ -4,7 +4,6 @@ __d(
     "AdsMgmtPreloadingUtils",
     "adsRelayHackPreloadersCreatePreloadingConfig",
     "adsRelayHackPreloadersMatchesIDsSubsetPreloader",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -29,7 +28,7 @@ __d(
       u = r("adsRelayHackPreloadersCreatePreloadingConfig")(
         babelHelpers.extends(
           {
-            ignoreCriticalErrors: r("gkx")("1355"),
+            ignoreCriticalErrors: !0,
             ignoreIfServerDidntBeatJSExecution: !1,
             isScenarioOngoing: o("AdsMgmtPreloadingUtils").isScenarioOngoing,
             raceServerPreloader: !1,

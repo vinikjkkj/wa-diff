@@ -31,88 +31,96 @@ __d(
     "PageWhatsAppPageSettingsLink.relayprovider",
     "GraphQLSkipMostFrequentWebsiteLink.relayprovider",
     "GraphQLIncludeCTWAHealthcareDefaulting.relayprovider",
+    "GraphQLIncludeCTWAFlowsCategoryDefaultTest.relayprovider",
     "GraphQLIncludeCTXStructuredLeadTemplates.relayprovider",
   ],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
-      var e = {
+      var e = [
+          {
+            kind: "Literal",
+            name: "gk_nawfal_pages_page_store_overfetch_launch",
+            value: !1,
+          },
+        ],
+        t = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        t = {
+        r = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "name",
           storageKey: null,
         },
-        r = [e, t],
-        o = {
+        o = [t, r],
+        a = {
           alias: null,
           args: null,
           concreteType: "AdBusiness",
           kind: "LinkedField",
           name: "business",
           plural: !1,
-          selections: r,
-          storageKey: null,
-        },
-        a = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "budget",
+          selections: o,
           storageKey: null,
         },
         i = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "budget_new_model",
+          name: "budget",
           storageKey: null,
         },
         l = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "budget_without_threshold",
+          name: "budget_new_model",
           storageKey: null,
         },
         s = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "reported_conversion",
+          name: "budget_without_threshold",
           storageKey: null,
         },
         u = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "reported_conversions_new_model",
+          name: "reported_conversion",
           storageKey: null,
         },
         c = {
           alias: null,
           args: null,
           kind: "ScalarField",
+          name: "reported_conversions_new_model",
+          storageKey: null,
+        },
+        d = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
           name: "reported_conversions_without_threshold",
           storageKey: null,
         },
-        d = [a, i, l, s, u, c],
-        m = {
+        m = [i, l, s, u, c, d],
+        p = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "can_manage_wa_flows",
           storageKey: null,
         },
-        p = [
-          a,
+        _ = [
+          i,
           {
             alias: null,
             args: null,
@@ -120,7 +128,7 @@ __d(
             name: "budget_leads",
             storageKey: null,
           },
-          i,
+          l,
           {
             alias: null,
             args: null,
@@ -135,8 +143,8 @@ __d(
             name: "budget_value",
             storageKey: null,
           },
-          l,
           s,
+          u,
           {
             alias: null,
             args: null,
@@ -158,8 +166,8 @@ __d(
             name: "reported_conversion_value",
             storageKey: null,
           },
-          u,
           c,
+          d,
           {
             alias: null,
             args: null,
@@ -189,41 +197,41 @@ __d(
             storageKey: null,
           },
         ],
-        _ = {
+        f = {
           kind: "Literal",
           name: "destination_type",
           value: "INSTAGRAM_DIRECT",
         },
-        f = { kind: "Literal", name: "destination_type", value: "WHATSAPP" },
-        g = {
+        g = { kind: "Literal", name: "destination_type", value: "WHATSAPP" },
+        h = {
           kind: "Literal",
           name: "destination_type",
           value: "MESSAGING_INSTAGRAM_DIRECT_MESSENGER",
         },
-        h = { kind: "Literal", name: "is_cbo", value: !0 },
-        y = {
+        y = { kind: "Literal", name: "is_cbo", value: !0 },
+        C = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_business_number",
           storageKey: null,
         },
-        C = [t, e],
-        b = {
+        b = [r, t],
+        v = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "page_whatsapp_number_id",
           storageKey: null,
         },
-        v = {
+        S = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "waba_id",
           storageKey: null,
         },
-        S = {
+        R = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -256,13 +264,7 @@ __d(
                             alias: null,
                             args: [],
                             fragment: {
-                              args: [
-                                {
-                                  kind: "Literal",
-                                  name: "gk_nawfal_pages_page_store_overfetch_launch",
-                                  value: !1,
-                                },
-                              ],
+                              args: e,
                               kind: "FragmentSpread",
                               name: "PageBasePageSpecResolver",
                             },
@@ -439,6 +441,11 @@ __d(
             {
               defaultValue: null,
               kind: "LocalArgument",
+              name: "__relay_internal__pv__GraphQLIncludeCTWAFlowsCategoryDefaultTestrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
               name: "__relay_internal__pv__GraphQLIncludeCTXStructuredLeadTemplatesrelayprovider",
             },
           ],
@@ -458,7 +465,7 @@ __d(
                   selections: [
                     {
                       name: "basepage_spec",
-                      args: null,
+                      args: e,
                       fragment: {
                         kind: "InlineFragment",
                         selections: [
@@ -546,7 +553,7 @@ __d(
                               },
                               {
                                 kind: "InlineFragment",
-                                selections: [e],
+                                selections: [t],
                                 type: "Node",
                                 abstractKey: "__isNode",
                               },
@@ -738,7 +745,7 @@ __d(
                             name: "ads_location",
                             plural: !1,
                             selections: [
-                              t,
+                              r,
                               {
                                 alias: null,
                                 args: null,
@@ -788,7 +795,7 @@ __d(
                             ],
                             storageKey: null,
                           },
-                          o,
+                          a,
                           {
                             alias: null,
                             args: null,
@@ -804,7 +811,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: [e, t, o],
+                                selections: [t, r, a],
                                 storageKey: null,
                               },
                             ],
@@ -839,7 +846,7 @@ __d(
                             kind: "LinkedField",
                             name: "call_ads_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -870,7 +877,7 @@ __d(
                             name: "can_manage_page_whatsapp",
                             storageKey: null,
                           },
-                          m,
+                          p,
                           {
                             condition:
                               "__relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider",
@@ -882,6 +889,21 @@ __d(
                                 args: null,
                                 kind: "ScalarField",
                                 name: "ctwa_flows_vertical",
+                                storageKey: null,
+                              },
+                            ],
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__GraphQLIncludeCTWAFlowsCategoryDefaultTestrelayprovider",
+                            kind: "Condition",
+                            passingValue: !0,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "ctwa_flows_category_default_family",
                                 storageKey: null,
                               },
                             ],
@@ -944,7 +966,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctd_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -955,7 +977,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctm_similar_advertiser_budget_recommendation_conversations",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -966,7 +988,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctm_similar_advertiser_budget_recommendation_purchase_optimization",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1170,7 +1192,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctx_cbo_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1181,7 +1203,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctx_cbo_similar_advertiser_budget_recommendation_purchase_optimization",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1255,95 +1277,102 @@ __d(
                           {
                             alias: null,
                             args: null,
+                            kind: "ScalarField",
+                            name: "ctwa_po_everywhere_defaulting_population",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey: null,
                           },
                           {
                             alias: "ctd_dfo_budget_guidance_sabr_zo",
-                            args: [_],
-                            concreteType:
-                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
-                            kind: "LinkedField",
-                            name: "ctx_dfo_budget_guidance_sabr_zo",
-                            plural: !1,
-                            selections: p,
-                            storageKey:
-                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"INSTAGRAM_DIRECT")',
-                          },
-                          {
-                            alias: "ctwa_dfo_budget_guidance_sabr_zo",
                             args: [f],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey:
-                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"WHATSAPP")',
+                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"INSTAGRAM_DIRECT")',
                           },
                           {
-                            alias: "ctxmd_dfo_budget_guidance_sabr_zo",
+                            alias: "ctwa_dfo_budget_guidance_sabr_zo",
                             args: [g],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey:
-                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"MESSAGING_INSTAGRAM_DIRECT_MESSENGER")',
+                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"WHATSAPP")',
                           },
                           {
-                            alias: "ctx_dfo_budget_guidance_sabr_zo_cbo",
+                            alias: "ctxmd_dfo_budget_guidance_sabr_zo",
                             args: [h],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
+                            storageKey:
+                              'ctx_dfo_budget_guidance_sabr_zo(destination_type:"MESSAGING_INSTAGRAM_DIRECT_MESSENGER")',
+                          },
+                          {
+                            alias: "ctx_dfo_budget_guidance_sabr_zo_cbo",
+                            args: [y],
+                            concreteType:
+                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                            kind: "LinkedField",
+                            name: "ctx_dfo_budget_guidance_sabr_zo",
+                            plural: !1,
+                            selections: _,
                             storageKey:
                               "ctx_dfo_budget_guidance_sabr_zo(is_cbo:true)",
                           },
                           {
                             alias: "ctd_dfo_budget_guidance_sabr_zo_cbo",
-                            args: [_, h],
+                            args: [f, y],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey:
                               'ctx_dfo_budget_guidance_sabr_zo(destination_type:"INSTAGRAM_DIRECT",is_cbo:true)',
                           },
                           {
                             alias: "ctwa_dfo_budget_guidance_sabr_zo_cbo",
-                            args: [f, h],
+                            args: [g, y],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey:
                               'ctx_dfo_budget_guidance_sabr_zo(destination_type:"WHATSAPP",is_cbo:true)',
                           },
                           {
                             alias: "ctxmd_dfo_budget_guidance_sabr_zo_cbo",
-                            args: [g, h],
+                            args: [h, y],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: p,
+                            selections: _,
                             storageKey:
                               'ctx_dfo_budget_guidance_sabr_zo(destination_type:"MESSAGING_INSTAGRAM_DIRECT_MESSENGER",is_cbo:true)',
                           },
@@ -1355,7 +1384,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctxmd_md_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1366,7 +1395,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctxmd_mwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1377,7 +1406,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctxmd_dwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1388,7 +1417,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctxmd_mdwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1399,7 +1428,7 @@ __d(
                             kind: "LinkedField",
                             name: "ctwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1416,7 +1445,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "wtwa_similar_advertiser_budget_recommendation",
                                 plural: !1,
-                                selections: d,
+                                selections: m,
                                 storageKey: null,
                               },
                             ],
@@ -1429,7 +1458,7 @@ __d(
                             kind: "LinkedField",
                             name: "wtwa_cbo_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: d,
+                            selections: m,
                             storageKey: null,
                           },
                           {
@@ -1546,7 +1575,7 @@ __d(
                             name: "has_whatsapp_number_in_location_structure",
                             storageKey: null,
                           },
-                          e,
+                          t,
                           {
                             alias: null,
                             args: null,
@@ -1582,7 +1611,7 @@ __d(
                             name: "is_business_calling_eligible_including_holdout",
                             storageKey: null,
                           },
-                          y,
+                          C,
                           {
                             alias: null,
                             args: null,
@@ -1933,6 +1962,20 @@ __d(
                                 storageKey: null,
                               },
                             ],
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "is_page_service_vertical",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "is_ctwa_po_everywhere_zero_outcome_eligible",
+                            storageKey: null,
                           },
                           {
                             alias: null,
@@ -2467,10 +2510,10 @@ __d(
                                 kind: "LinkedField",
                                 name: "user",
                                 plural: !1,
-                                selections: C,
+                                selections: b,
                                 storageKey: null,
                               },
-                              e,
+                              t,
                             ],
                             storageKey: null,
                           },
@@ -2536,7 +2579,7 @@ __d(
                             name: "marketing_messages_mapped_messenger_subscriber_pool",
                             plural: !1,
                             selections: [
-                              e,
+                              t,
                               {
                                 alias: null,
                                 args: null,
@@ -2614,8 +2657,8 @@ __d(
                                         ],
                                         storageKey: null,
                                       },
-                                      e,
                                       t,
+                                      r,
                                     ],
                                     storageKey: null,
                                   },
@@ -2697,8 +2740,8 @@ __d(
                                 name: "ctd_support_only_for_ig_app",
                                 storageKey: null,
                               },
-                              e,
                               t,
+                              r,
                               {
                                 alias: null,
                                 args: null,
@@ -2823,7 +2866,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: C,
+                                selections: b,
                                 storageKey: null,
                               },
                             ],
@@ -2836,7 +2879,7 @@ __d(
                             name: "page_token",
                             storageKey: null,
                           },
-                          b,
+                          v,
                           {
                             alias: null,
                             args: null,
@@ -2886,8 +2929,8 @@ __d(
                                 name: "flow_data",
                                 plural: !0,
                                 selections: [
-                                  e,
                                   t,
+                                  r,
                                   {
                                     alias: null,
                                     args: null,
@@ -3019,7 +3062,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: r,
+                                selections: o,
                                 storageKey: null,
                               },
                             ],
@@ -3133,7 +3176,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "subscribed_apps",
                                 plural: !0,
-                                selections: [e, t, v],
+                                selections: [t, r, S],
                                 storageKey: null,
                               },
                             ],
@@ -3146,7 +3189,7 @@ __d(
                             name: "has_whatsapp_number",
                             storageKey: null,
                           },
-                          S,
+                          R,
                           {
                             alias: null,
                             args: null,
@@ -3155,7 +3198,7 @@ __d(
                             name: "whatsapp_numbers_info",
                             plural: !0,
                             selections: [
-                              m,
+                              p,
                               {
                                 alias: null,
                                 args: null,
@@ -3163,9 +3206,9 @@ __d(
                                 name: "formatted_whatsapp_number",
                                 storageKey: null,
                               },
-                              y,
-                              b,
+                              C,
                               v,
+                              S,
                               {
                                 alias: null,
                                 args: null,
@@ -3173,7 +3216,7 @@ __d(
                                 name: "whatsapp_number",
                                 storageKey: null,
                               },
-                              S,
+                              R,
                               {
                                 alias: null,
                                 args: null,
@@ -3239,10 +3282,11 @@ __d(
                         abstractKey: null,
                       },
                       kind: "RelayResolver",
-                      storageKey: null,
+                      storageKey:
+                        "basepage_spec(gk_nawfal_pages_page_store_overfetch_launch:false)",
                       isOutputType: !0,
                     },
-                    e,
+                    t,
                   ],
                   storageKey: null,
                 },
@@ -3351,6 +3395,8 @@ __d(
               n("GraphQLSkipMostFrequentWebsiteLink.relayprovider"),
             __relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider:
               n("GraphQLIncludeCTWAHealthcareDefaulting.relayprovider"),
+            __relay_internal__pv__GraphQLIncludeCTWAFlowsCategoryDefaultTestrelayprovider:
+              n("GraphQLIncludeCTWAFlowsCategoryDefaultTest.relayprovider"),
             __relay_internal__pv__GraphQLIncludeCTXStructuredLeadTemplatesrelayprovider:
               n("GraphQLIncludeCTXStructuredLeadTemplates.relayprovider"),
           },

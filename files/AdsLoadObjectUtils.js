@@ -37,56 +37,70 @@ __d(
         a,
         l,
         u,
-        c;
-      for (var d of e) {
-        if (!(d instanceof r("LoadObject"))) {
-          n.push(d);
+        c,
+        d,
+        m;
+      for (var p of e) {
+        if (!(p instanceof r("LoadObject"))) {
+          n.push(p);
           continue;
         }
-        var m = d.match(s);
-        switch (m.type) {
+        var _ = p.match(s);
+        switch (_.type) {
           case "hasOperation": {
-            var p = d.getOperation();
-            if (!t)
-              return r("gkx")("28524") || r("gkx")("5486")
-                ? r("LoadObject")
-                    .loading(r("LoadObject").forwardMetadata(d, i.id))
-                    .set("operation", p)
-                : r("LoadObject")
+            var f = p.getOperation();
+            if (!t) {
+              var g;
+              if (d == null) {
+                if (!r("gkx")("5498"))
+                  return r("LoadObject")
                     .empty({ creatorModuleID: i.id })
-                    .setOperation(p);
-            (n.push(d.getValue()), (a = a || p), (u = u != null ? u : d));
+                    .setOperation(f);
+                ((d = p), (m = p));
+              } else
+                ((g = m) == null ? void 0 : g.getCreatorModuleIDs()) == null &&
+                  p.getCreatorModuleIDs() != null &&
+                  (m = p);
+              break;
+            }
+            (n.push(p.getValue()), (a = a || f), (u = u != null ? u : p));
             break;
           }
           case "error":
-            if (!t)
-              return r("gkx")("28524") || r("gkx")("5486")
+            if (!t) {
+              if (d != null) break;
+              return r("gkx")("5498")
                 ? r("LoadObject").withError(
-                    m.error,
-                    r("LoadObject").forwardMetadata(d, i.id),
+                    _.error,
+                    r("LoadObject").forwardMetadata(p, i.id),
                   )
-                : r("LoadObject").withError(m.error, { creatorModuleID: i.id });
-            (n.push(m.value), (l = l || m.error), (c = c != null ? c : d));
+                : r("LoadObject").withError(_.error, { creatorModuleID: i.id });
+            }
+            (n.push(_.value), (l = l || _.error), (c = c != null ? c : p));
             break;
           case "empty":
             (n.push(void 0), (o = !0));
             break;
           case "loaded":
-            n.push(m.value);
+            n.push(_.value);
             break;
         }
       }
+      if (d != null)
+        return r("LoadObject")
+          .loading(r("LoadObject").forwardMetadata(m, i.id))
+          .set("operation", d.getOperation());
       if (o && !t) return r("LoadObject").empty({ creatorModuleID: i.id });
-      var _ = n,
-        f = u != null ? u : c,
-        g =
-          f != null
+      var h = n,
+        y = u != null ? u : c,
+        C =
+          y != null
             ? r("LoadObject").withValue(
-                _,
-                r("LoadObject").forwardMetadata(f, i.id),
+                h,
+                r("LoadObject").forwardMetadata(y, i.id),
               )
-            : r("LoadObject").withValue(_, { creatorModuleID: i.id });
-      return g.setError(l).setOperation(a);
+            : r("LoadObject").withValue(h, { creatorModuleID: i.id });
+      return C.setError(l).setOperation(a);
     }
     function c(e) {
       return u(e, !1);

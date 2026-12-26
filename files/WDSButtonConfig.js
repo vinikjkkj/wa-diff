@@ -2,6 +2,7 @@ __d(
   "WDSButtonConfig",
   [
     "WDSButtonColorCommonConfig.stylex",
+    "WDSExtraLargeButtonConfig",
     "WDSHoverStateStyles",
     "cr:3448",
     "cr:3453",
@@ -49,125 +50,136 @@ __d(
           $$css: !0,
         },
       };
-    function u(t, r, o, a, i, l) {
-      var s = {};
+    function u(t, r, a, i, l, s) {
+      var u = {};
       switch (t) {
+        case "extraLarge": {
+          u = o("WDSExtraLargeButtonConfig").getExtraLargeButtonSizeStyles(
+            r,
+            a,
+            i,
+            l === "borderless",
+          );
+          break;
+        }
         case "large": {
-          switch (i) {
-            case "filled": {
-              r && a
-                ? (s = n("cr:3488").WDSButtonLargeIconAndLabelFilledStyles)
-                : a
-                  ? (s = n("cr:3488").WDSButtonLargeLabelOnlyFilledStyles)
-                  : r && o
-                    ? (s =
+          switch (l) {
+            case "filled":
+            case "gray": {
+              r && i
+                ? (u = n("cr:3488").WDSButtonLargeIconAndLabelFilledStyles)
+                : i
+                  ? (u = n("cr:3488").WDSButtonLargeLabelOnlyFilledStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3488",
                         ).WDSButtonLargeIconAndDropdownOnlyFilledStyles)
                     : r &&
-                      (s = n("cr:3488").WDSButtonLargeIconOnlyFilledStyles);
+                      (u = n("cr:3488").WDSButtonLargeIconOnlyFilledStyles);
               break;
             }
             case "tonal": {
-              r && a
-                ? (s = n("cr:3488").WDSButtonLargeIconAndLabelTonalStyles)
-                : a
-                  ? (s = n("cr:3488").WDSButtonLargeLabelOnlyTonalStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3488").WDSButtonLargeIconAndLabelTonalStyles)
+                : i
+                  ? (u = n("cr:3488").WDSButtonLargeLabelOnlyTonalStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3488",
                         ).WDSButtonLargeIconAndDropdownOnlyTonalStyles)
-                    : r && (s = n("cr:3488").WDSButtonLargeIconOnlyTonalStyles);
+                    : r && (u = n("cr:3488").WDSButtonLargeIconOnlyTonalStyles);
               break;
             }
             case "outline": {
-              r && a
-                ? (s = n("cr:3488").WDSButtonLargeIconAndLabelOutlineStyles)
-                : a
-                  ? (s = n("cr:3488").WDSButtonLargeLabelOnlyOutlineStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3488").WDSButtonLargeIconAndLabelOutlineStyles)
+                : i
+                  ? (u = n("cr:3488").WDSButtonLargeLabelOnlyOutlineStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3488",
                         ).WDSButtonLargeIconAndDropdownOnlyOutlineStyles)
                     : r &&
-                      (s = n("cr:3488").WDSButtonLargeIconOnlyOutlineStyles);
+                      (u = n("cr:3488").WDSButtonLargeIconOnlyOutlineStyles);
               break;
             }
             case "borderless": {
-              r && a
-                ? (s = n("cr:3488").WDSButtonLargeIconAndLabelBorderlessStyles)
-                : a
-                  ? (s = n("cr:3488").WDSButtonLargeLabelOnlyBorderlessStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3488").WDSButtonLargeIconAndLabelBorderlessStyles)
+                : i
+                  ? (u = n("cr:3488").WDSButtonLargeLabelOnlyBorderlessStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3488",
                         ).WDSButtonLargeIconAndDropdownOnlyBorderlessStyles)
                     : r &&
-                      (s = n("cr:3488").WDSButtonLargeIconOnlyBorderlessStyles);
+                      (u = n("cr:3488").WDSButtonLargeIconOnlyBorderlessStyles);
               break;
             }
           }
           break;
         }
         case "medium": {
-          switch (i) {
-            case "filled": {
-              r && a
-                ? (s = n("cr:3492").WDSButtonMediumIconAndLabelFilledStyles)
-                : a
-                  ? (s = n("cr:3492").WDSButtonMediumLabelOnlyFilledStyles)
-                  : r && o
-                    ? (s =
+          switch (l) {
+            case "filled":
+            case "gray": {
+              r && i
+                ? (u = n("cr:3492").WDSButtonMediumIconAndLabelFilledStyles)
+                : i
+                  ? (u = n("cr:3492").WDSButtonMediumLabelOnlyFilledStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3492",
                         ).WDSButtonMediumIconAndDropdownOnlyFilledStyles)
                     : r &&
-                      (s = n("cr:3492").WDSButtonMediumIconOnlyFilledStyles);
+                      (u = n("cr:3492").WDSButtonMediumIconOnlyFilledStyles);
               break;
             }
             case "tonal": {
-              r && a
-                ? (s = n("cr:3492").WDSButtonMediumIconAndLabelTonalStyles)
-                : a
-                  ? (s = n("cr:3492").WDSButtonMediumLabelOnlyTonalStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3492").WDSButtonMediumIconAndLabelTonalStyles)
+                : i
+                  ? (u = n("cr:3492").WDSButtonMediumLabelOnlyTonalStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3492",
                         ).WDSButtonMediumIconAndDropdownOnlyTonalStyles)
                     : r &&
-                      (s = n("cr:3492").WDSButtonMediumIconOnlyTonalStyles);
+                      (u = n("cr:3492").WDSButtonMediumIconOnlyTonalStyles);
               break;
             }
             case "outline": {
-              r && a
-                ? (s = n("cr:3492").WDSButtonMediumIconAndLabelOutlineStyles)
-                : a
-                  ? (s = n("cr:3492").WDSButtonMediumLabelOnlyOutlineStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3492").WDSButtonMediumIconAndLabelOutlineStyles)
+                : i
+                  ? (u = n("cr:3492").WDSButtonMediumLabelOnlyOutlineStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3492",
                         ).WDSButtonMediumIconAndDropdownOnlyOutlineStyles)
                     : r &&
-                      (s = n("cr:3492").WDSButtonMediumIconOnlyOutlineStyles);
+                      (u = n("cr:3492").WDSButtonMediumIconOnlyOutlineStyles);
               break;
             }
             case "borderless": {
-              r && a
-                ? (s = n("cr:3492").WDSButtonMediumIconAndLabelBorderlessStyles)
-                : a
-                  ? (s = n("cr:3492").WDSButtonMediumLabelOnlyBorderlessStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3492").WDSButtonMediumIconAndLabelBorderlessStyles)
+                : i
+                  ? (u = n("cr:3492").WDSButtonMediumLabelOnlyBorderlessStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3492",
                         ).WDSButtonMediumIconAndDropdownOnlyBorderlessStyles)
                     : r &&
-                      (s =
+                      (u =
                         n("cr:3492").WDSButtonMediumIconOnlyBorderlessStyles);
               break;
             }
@@ -175,60 +187,61 @@ __d(
           break;
         }
         case "small": {
-          switch (i) {
-            case "filled": {
-              r && a
-                ? (s = n("cr:3674").WDSButtonSmallIconAndLabelFilledStyles)
-                : a
-                  ? (s = n("cr:3674").WDSButtonSmallLabelOnlyFilledStyles)
-                  : r && o
-                    ? (s =
+          switch (l) {
+            case "filled":
+            case "gray": {
+              r && i
+                ? (u = n("cr:3674").WDSButtonSmallIconAndLabelFilledStyles)
+                : i
+                  ? (u = n("cr:3674").WDSButtonSmallLabelOnlyFilledStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3674",
                         ).WDSButtonSmallIconAndDropdownOnlyFilledStyles)
                     : r &&
-                      (s = n("cr:3674").WDSButtonSmallIconOnlyFilledStyles);
+                      (u = n("cr:3674").WDSButtonSmallIconOnlyFilledStyles);
               break;
             }
             case "tonal": {
-              r && a
-                ? (s = n("cr:3674").WDSButtonSmallIconAndLabelTonalStyles)
-                : a
-                  ? (s = n("cr:3674").WDSButtonSmallLabelOnlyTonalStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3674").WDSButtonSmallIconAndLabelTonalStyles)
+                : i
+                  ? (u = n("cr:3674").WDSButtonSmallLabelOnlyTonalStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3674",
                         ).WDSButtonSmallIconAndDropdownOnlyTonalStyles)
-                    : r && (s = n("cr:3674").WDSButtonSmallIconOnlyTonalStyles);
+                    : r && (u = n("cr:3674").WDSButtonSmallIconOnlyTonalStyles);
               break;
             }
             case "outline": {
-              r && a
-                ? (s = n("cr:3674").WDSButtonSmallIconAndLabelOutlineStyles)
-                : a
-                  ? (s = n("cr:3674").WDSButtonSmallLabelOnlyOutlineStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3674").WDSButtonSmallIconAndLabelOutlineStyles)
+                : i
+                  ? (u = n("cr:3674").WDSButtonSmallLabelOnlyOutlineStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3674",
                         ).WDSButtonSmallIconAndDropdownOnlyOutlineStyles)
                     : r &&
-                      (s = n("cr:3674").WDSButtonSmallIconOnlyOutlineStyles);
+                      (u = n("cr:3674").WDSButtonSmallIconOnlyOutlineStyles);
               break;
             }
             case "borderless": {
-              r && a
-                ? (s = n("cr:3674").WDSButtonSmallIconAndLabelBorderlessStyles)
-                : a
-                  ? (s = n("cr:3674").WDSButtonSmallLabelOnlyBorderlessStyles)
-                  : r && o
-                    ? (s =
+              r && i
+                ? (u = n("cr:3674").WDSButtonSmallIconAndLabelBorderlessStyles)
+                : i
+                  ? (u = n("cr:3674").WDSButtonSmallLabelOnlyBorderlessStyles)
+                  : r && a
+                    ? (u =
                         n(
                           "cr:3674",
                         ).WDSButtonSmallIconAndDropdownOnlyBorderlessStyles)
                     : r &&
-                      (s = n("cr:3674").WDSButtonSmallIconOnlyBorderlessStyles);
+                      (u = n("cr:3674").WDSButtonSmallIconOnlyBorderlessStyles);
               break;
             }
           }
@@ -236,13 +249,13 @@ __d(
         }
       }
       return {
-        content: [e.content, s.content],
-        item: [e.item, s.item],
-        pressed: [s.pressed],
-        addOnEnd: [s.addOnEnd],
-        addOnStart: [s.addOnStart],
-        horizontalContainer: s.horizontalContainer,
-        children: s.children,
+        content: [e.content, u.content],
+        item: [e.item, u.item],
+        pressed: [u.pressed],
+        addOnEnd: [u.addOnEnd],
+        addOnStart: [u.addOnStart],
+        horizontalContainer: u.horizontalContainer,
+        children: u.children,
       };
     }
     function c(e, t, r, a, i, l, u) {
@@ -281,6 +294,27 @@ __d(
               c = o(
                 "WDSButtonColorCommonConfig.stylex",
               ).WDSButtonTonalDestructiveColorStyles;
+              break;
+            }
+            case "media": {
+              c = n("cr:3448").WDSButtonTonalMediaColorStyles;
+              break;
+            }
+          }
+          break;
+        }
+        case "gray": {
+          switch (t) {
+            case "default": {
+              c = o(
+                "WDSButtonColorCommonConfig.stylex",
+              ).WDSButtonGrayDefaultColorStyles;
+              break;
+            }
+            case "destructive": {
+              c = o(
+                "WDSButtonColorCommonConfig.stylex",
+              ).WDSButtonGrayDestructiveColorStyles;
               break;
             }
             case "media": {
@@ -355,6 +389,7 @@ __d(
       return n("cr:3453").getButtonFontColorStyles(e, t, r);
     }
     var m = {
+      icon28: { height: "x1fgtraw", width: "xgd8bvy", $$css: !0 },
       icon24: { height: "xxk0z11", width: "xvy4d1p", $$css: !0 },
       icon20: { height: "x1qx5ct2", width: "xw4jnvo", $$css: !0 },
     };
@@ -366,6 +401,8 @@ __d(
           return t ? [24, m.icon24] : [20, m.icon20];
         case "small":
           return [20, m.icon20];
+        case "extraLarge":
+          return [28, m.icon28];
       }
     }
     ((l.getButtonSizeStyles = u),

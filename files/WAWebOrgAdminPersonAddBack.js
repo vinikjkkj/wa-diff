@@ -81,16 +81,9 @@ __d(
       var n = e.memberDirectoryEnabled,
         r = e.memberTagOptions;
       if (!n || t == null) return { memberTag: t };
-      var a = o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(t),
-        i = r.find(function (e) {
-          return (
-            o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(
-              e,
-            ) === a
-          );
-        });
-      return i != null
-        ? { memberTag: i }
+      var a = o("WAWebOrgAdminMemberTagOptions").findMemberTagOption(r, t);
+      return a != null
+        ? { memberTag: a }
         : r.length <
               o("WAWebOrgAdminMemberTagOptions").MAX_MEMBER_TAG_OPTIONS &&
             !o("WAWebOrgAdminMemberTagOptions").hasBlockedMemberTagCharacters(

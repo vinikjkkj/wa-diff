@@ -14,13 +14,10 @@ __d(
           return o(
             "MarketingMessagesGKUtils",
           ).canAdAccountAccessMessageMarketingInfra()
-            ? s._(
-                /*BTDS*/ "Any changes made to messages or ads in this ad account {account name} [{Ad account ID}] that haven't yet been published will be discarded.",
-                [
-                  s._param("account name", u.jsx("strong", { children: t })),
-                  s._param("Ad account ID", n),
-                ],
-              )
+            ? s._(/*BTDS*/ "", [
+                s._param("account name", u.jsx("strong", { children: t })),
+                s._param("Ad account ID", n),
+              ])
             : o("AdsConvergenceNuxContentUtils").getDeleteDraftDialogContent(
                 t,
                 n,

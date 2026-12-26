@@ -1,51 +1,52 @@
 __d(
   "AdsMgmt2025H2ExperimentUtils",
-  ["adsPostInteractionUtils", "gkx"],
+  [
+    "adsPostInteractionUtils",
+    "getIsAccountInPassbackOpenBetaWithoutExposure.entrypointutils",
+    "gkx",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return r("gkx")("5786") || d();
+      return c();
     }
     function s() {
-      return r("gkx")("5786");
+      return o(
+        "getIsAccountInPassbackOpenBetaWithoutExposure.entrypointutils",
+      ).getIsAccountInPassbackOpenBetaWithoutExposure();
     }
     function u() {
-      return r("gkx")("5881") || m();
+      return r("gkx")("30469");
     }
     function c() {
-      return r("gkx")("12663");
-    }
-    function d() {
       return r("gkx")("5940");
     }
-    function m() {
+    function d() {
       return r("gkx")("5946");
     }
-    function p() {
+    function m() {
       return !0;
     }
-    function _(e) {
-      return (
-        e === void 0 && (e = !1),
-        o("adsPostInteractionUtils").getIsEnabledForPostInteractionContent(e)
+    function p() {
+      return o("adsPostInteractionUtils").getIsEnabledForPostInteractionContent(
+        !1,
       );
     }
-    function f() {
+    function _() {
       return r("gkx")("13745");
     }
-    function g() {
+    function f() {
       return r("gkx")("296");
     }
     ((l.getIsAccountInPassbackOpenBetaReporting = e),
-      (l.getIsPassbackResultsDelayMessageEnabled = s),
-      (l.getIsAccountInPassbackOpenBetaReportingWithoutExposure = u),
-      (l.getIsAccountInPassbackReportingGA = c),
-      (l.getIsAccountInPassbackOpenBetaCreation = d),
-      (l.getIsAccountInPassbackOpenBetaCreationWithoutExposure = m),
-      (l.getIsAudienceControlModalUsingEntryPoint = p),
-      (l.getIsEnabledForPostInteraction = _),
-      (l.getIsAccountInAssetLevelBreakdown = f),
-      (l.getIsAccountInAssetLevelBreakdownWithoutExposure = g));
+      (l.getIsAccountInPassbackOpenBetaReportingWithoutExposure = s),
+      (l.getIsAccountInCustomAttributionSourceHovercard = u),
+      (l.getIsAccountInPassbackOpenBetaCreation = c),
+      (l.getIsAccountInPassbackOpenBetaCreationWithoutExposure = d),
+      (l.getIsAudienceControlModalUsingEntryPoint = m),
+      (l.getIsEnabledForPostInteraction = p),
+      (l.getIsAccountInAssetLevelBreakdown = _),
+      (l.getIsAccountInAssetLevelBreakdownWithoutExposure = f));
   },
   98,
 );

@@ -40,7 +40,7 @@ __d(
         return r("gkx")("2881");
       },
       b = "709868688063859",
-      v = s._(/*BTDS*/ "About Comscore Markets\u00ae"),
+      v = s._(/*BTDS*/ ""),
       S = function () {
         return d.jsx(r("AdsLearnMore.react"), {
           cmsID: b,
@@ -48,73 +48,48 @@ __d(
           label: v,
         });
       },
-      R = s._(
-        /*BTDS*/ "Designated Market Areas\u00ae (DMAs) are being replaced with Comscore Markets\u00ae",
-      ),
+      R = s._(/*BTDS*/ ""),
       L = function () {
-        return s._(
-          /*BTDS*/ "Starting {date}, ad sets using DMAs will stop delivering. Please edit your audience to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("date", _()), s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param("date", _()),
+          s._param("Learn more link", S()),
+        ]);
       };
     function E(e) {
-      return s._(
-        /*BTDS*/ "To publish {single or bulk}, you need to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-        [
-          s._param(
-            "single or bulk",
-            e ? s._(/*BTDS*/ "these ad sets") : s._(/*BTDS*/ "this ad set"),
-          ),
-          s._param("Learn more link", S()),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("single or bulk", e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "")),
+        s._param("Learn more link", S()),
+      ]);
     }
     E.displayName = E.name + " [from " + i.id + "]";
-    var k = s._(
-        /*BTDS*/ "Designated Market Areas\u00ae (DMAs) are no longer available",
-      ),
+    var k = s._(/*BTDS*/ ""),
       I = function () {
-        return s._(
-          /*BTDS*/ "DMAs have been replaced with Comscore Markets\u00ae. Please edit your audience to remove any DMAs or replace them with the equivalent Comscore Markets. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
       T = function () {
-        return s._(
-          /*BTDS*/ "Starting {date}, ad sets using DMAs will stop delivering. Please edit this saved audience to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("date", _()), s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param("date", _()),
+          s._param("Learn more link", S()),
+        ]);
       },
       D = function () {
-        return s._(
-          /*BTDS*/ "This saved audience includes one or more DMAs. To publish your ad set, you need to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
       x = function () {
-        return s._(
-          /*BTDS*/ "This saved audience includes one or more DMAs. Please edit your audience to remove these DMAs or replace them with the equivalent Comscore Markets. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
       $ = function () {
-        return s._(
-          /*BTDS*/ "This saved audience includes one or more DMAs. To use this audience, you need to remove these DMAs or replace them with the equivalent Comscore Markets. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
-      P = s._(/*BTDS*/ "See affected audiences"),
+      P = s._(/*BTDS*/ ""),
       N = function () {
-        return s._(
-          /*BTDS*/ "Starting {date}, ad sets using DMAs will stop delivering. Please edit your saved audiences to remove any DMAs or replace them with the equivalent Comscore Markets. You may see some changes to estimated audience sizes. {Learn more link}",
-          [s._param("date", _()), s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param("date", _()),
+          s._param("Learn more link", S()),
+        ]);
       },
       M = function () {
-        return s._(
-          /*BTDS*/ "Ad sets using DMAs have stopped delivering. Please edit your saved audiences to remove any DMAs or replace them with the equivalent Comscore Markets. You may see some changes to estimated audience sizes. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
       w = function () {
         var e = r("DateTime")
@@ -154,16 +129,13 @@ __d(
             });
       },
       W = function () {
-        return s._(
-          /*BTDS*/ "Please update your ad sets to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [s._param("Learn more link", S())]);
       },
       q = function () {
-        return s._(
-          /*BTDS*/ "Starting {date}, ad sets using DMAs will stop delivering. Please update your ad sets to replace any DMAs with the equivalent Comscore markets or remove them. You may see some changes to your estimated audience size. {Learn more link}",
-          [s._param("date", _()), s._param("Learn more link", S())],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param("date", _()),
+          s._param("Learn more link", S()),
+        ]);
       },
       U = function (t, n, r, o, a, i, l) {
         return l

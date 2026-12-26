@@ -12,7 +12,6 @@ __d(
     "AdsMgmtCampaignSelectionProvider",
     "AdsMgmtCampaignSelectionReducerPlugins",
     "Laminar",
-    "ifRequired_FOR_LAMINAR_CODEGEN",
   ],
   function (t, n, r, o, a, i) {
     "use strict";
@@ -57,21 +56,16 @@ __d(
         ];
       },
       function () {
-        return [
-          n("ifRequired_FOR_LAMINAR_CODEGEN")(
-            "AdsDraftDraftFragmentBatchDeletedDataActionLoggerPlugin",
-            function (e) {
-              return n("Laminar").__createLogger(
-                "AdsDraftDraftFragmentBatchDeletedDataActionLoggerPlugin",
-                e,
-                {},
-                ["AdsMgmtRegistry"],
-              );
-            },
-          ),
-        ];
+        return [];
       },
       "AdsDraft.DRAFT_FRAGMENT.BATCH_DELETED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

@@ -1,10 +1,20 @@
 __d(
   "WAWebOrgAdminRosterUploadRequest",
-  ["WAWebOrgAdminMemberTagOptions", "WAWebOrgAdminRosterUploadPlan"],
+  [
+    "WAWebOrgAdminMemberTagOptions",
+    "WAWebOrgAdminRosterUploadPlan",
+    "WAWebOrgAdminViewerRosterEntry",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = 5e3,
       s = 1e5,
-      u = { joined: [], nobodyMatched: !1, removed: [], withoutEmail: [] },
+      u = {
+        joined: [],
+        nobodyMatched: !1,
+        removed: [],
+        withoutEmail: [],
+        inLeftOutRow: [],
+      },
       c = {},
       d = { people: new Set(), rows: new Set() };
     function m(e) {
@@ -18,7 +28,7 @@ __d(
         d = e.roster,
         m = e.rosterStatus,
         _ = l === "replace",
-        h = _
+        g = _
           ? o(
               "WAWebOrgAdminRosterUploadPlan",
             ).getOrgAdminRosterUploadPeopleNotInFile(s, d)
@@ -27,77 +37,75 @@ __d(
           var n = e.rowNumber;
           return !t.rows.has(n);
         }),
-        b = s.updated.filter(function (e) {
+        v = s.updated.filter(function (e) {
           var n = e.rowNumber;
           return !t.rows.has(n);
         }),
-        v = h.removed.filter(function (e) {
+        S = g.removed.filter(function (e) {
           var n = e.id;
           return !t.people.has(n);
         }),
-        S = [].concat(C, b),
-        R = S.length + v.length > 0,
-        L = R ? l : "append",
-        E = d.length - v.length + C.length,
-        k = p(n),
-        I = new Set(i),
-        T = Array.from(
+        R = [].concat(C, v),
+        L = R.length + S.length > 0,
+        E = L ? l : "append",
+        k = d.length - S.length + C.length,
+        I = p(n),
+        T = new Set(i),
+        D = Array.from(
           new Set(
-            S.flatMap(function (e) {
+            R.filter(function (e) {
+              var t = e.changes,
+                n = e.match;
+              return n == null || t.includes("member_tag");
+            }).flatMap(function (e) {
               var t = e.entry.memberTag;
-              return t == null || I.has(t) ? [] : [t];
+              return t == null || T.has(t) ? [] : [t];
             }),
           ),
         ),
-        D = n && T.length > 0;
+        x = n && D.length > 0;
       return {
-        blocker: y({
-          entryCount: E,
-          maxEntryCount: k,
-          memberTagCount: i.length + T.length,
+        blocker: b({
+          entryCount: k,
+          maxEntryCount: I,
+          memberTagCount: i.length + D.length,
           rosterStatus: m,
-          savesMemberTags: D,
+          savesMemberTags: x,
         }),
         counts: {
           added: C.length,
           notImported:
             s.incomplete.length + s.unnamed.length + s.repeated.length,
-          removed: v.length,
-          updated: b.length,
+          removed: S.length,
+          updated: v.length,
         },
-        maxRosterEntries: k,
+        maxRosterEntries: I,
         memberTagNames: a,
-        newMemberTags: T,
-        notInFile: h,
-        plan: s,
+        newMemberTags: D,
+        notInFile: g,
         request: {
-          entries: S.map(function (e) {
+          entries: R.map(function (e) {
             var t = e.entry;
             return t;
           }),
-          inviteEmails: n
-            ? C.flatMap(function (e) {
-                var t = e.entry.emailAddress;
-                return t == null ? [] : [t];
-              })
-            : [],
+          inviteEmails: n ? f(C, v, S, d) : [],
           memberTagNames: Object.keys(a).length === 0 ? void 0 : a,
           memberTagOptions: i,
-          memberTagOptionsInUse: g(
-            L,
+          memberTagOptionsInUse: y(
+            E,
             n,
-            babelHelpers.extends({}, s, { added: C, updated: b }),
+            babelHelpers.extends({}, s, { added: C, updated: v }),
             d,
-            v,
+            S,
           ),
-          mode: L,
-          newMemberTagOptions: D ? T : [],
-          removes: v,
+          mode: E,
+          newMemberTagOptions: x ? D : [],
+          removes: S,
           roster: d,
-          updates: S.map(f),
+          updates: R.map(h),
         },
-        rosterCount: E,
-        rowNumbers: S.map(function (e) {
+        rosterCount: k,
+        rowNumbers: R.map(function (e) {
           var t = e.rowNumber;
           return t;
         }),
@@ -114,7 +122,7 @@ __d(
           "id" in t
         ) {
           var n = t.id;
-          return babelHelpers.extends({}, e, { people: h(e.people, n) });
+          return babelHelpers.extends({}, e, { people: C(e.people, n) });
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
@@ -122,7 +130,7 @@ __d(
           "rowNumber" in t
         ) {
           var r = t.rowNumber;
-          return babelHelpers.extends({}, e, { rows: h(e.rows, r) });
+          return babelHelpers.extends({}, e, { rows: C(e.rows, r) });
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -130,7 +138,56 @@ __d(
         );
       })(t);
     }
-    function f(e) {
+    function f(e, t, n, r) {
+      var a = new Set(
+          [].concat(
+            n.map(function (e) {
+              var t = e.id;
+              return t;
+            }),
+            t.map(function (e) {
+              var t = e.match;
+              return t == null ? void 0 : t.id;
+            }),
+          ),
+        ),
+        i = [].concat(
+          r.filter(function (e) {
+            var t = e.id;
+            return !a.has(t);
+          }),
+          t.map(g),
+        );
+      return o("WAWebOrgAdminViewerRosterEntry")
+        .linkOrgAdminViewerRosterEntry([].concat(i, e.map(g)))
+        .slice(i.length)
+        .flatMap(function (e) {
+          var t = e.emailAddress,
+            n = e.memberLID;
+          return t == null || n != null ? [] : [t];
+        });
+    }
+    function g(e) {
+      var t,
+        n = e.changes,
+        r = e.entry,
+        o = e.match,
+        a = e.rowNumber;
+      return {
+        emailAddress: r.emailAddress,
+        id: (t = o == null ? void 0 : o.id) != null ? t : "row-" + a,
+        memberLID:
+          n.includes("phone") && (o == null ? void 0 : o.status) !== "JOINED"
+            ? null
+            : o == null
+              ? void 0
+              : o.memberLID,
+        memberTag: r.memberTag,
+        name: r.name,
+        phoneNumber: r.phoneNumber,
+      };
+    }
+    function h(e) {
       var t,
         n,
         r,
@@ -160,7 +217,7 @@ __d(
               : null,
           };
     }
-    function g(e, t, n, r, a) {
+    function y(e, t, n, r, a) {
       if (!(e !== "replace" || t))
         return Array.from(
           new Set(
@@ -175,11 +232,11 @@ __d(
           ),
         );
     }
-    function h(e, t) {
+    function C(e, t) {
       var n = new Set(e);
       return (n.delete(t) || n.add(t), n);
     }
-    function y(e) {
+    function b(e) {
       var t = e.entryCount,
         n = e.maxEntryCount,
         r = e.memberTagCount,

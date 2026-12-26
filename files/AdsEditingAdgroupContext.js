@@ -2,18 +2,17 @@ __d(
   "AdsEditingAdgroupContext",
   [
     "AdsAdObjectRelayIDUtils",
-    "AdsAdgroupCombinedStore",
     "AdsAdgroupDraftFragmentStore",
     "AdsEditingCampaignContext",
     "AdsErrorUtils",
     "AdsObjectIDLevelRegistry",
     "AdsObjectTypes",
     "AdsPEAdgroupDraftSelectors",
+    "AdsPEAdgroupSelectors",
     "adsAdgroupValidationBootloadedErrorsSelectors",
     "adsCreateDynamicSelector",
     "adsCreateSelector",
     "adsCreateStoreSelector",
-    "adsCreateStoreThunkSelector",
     "adsEnforcePureGetStores",
     "distinctArray",
     "immutable",
@@ -24,17 +23,11 @@ __d(
       s,
       u = (function (e) {
         function t(n) {
-          var a, l, u;
+          var a, l;
           (l = r("adsEnforcePureGetStores"))(n);
-          var _ = l(
+          var u = l(
               r("adsCreateSelector")(
-                [
-                  n,
-                  r("adsCreateStoreThunkSelector")(
-                    (u = r("AdsAdgroupCombinedStore")),
-                    u.getRecord.bind(u),
-                  ),
-                ],
+                [n, o("AdsPEAdgroupSelectors").getRecordSelector_LEGACY],
                 function (t, n) {
                   return t
                     .map(function (e) {
@@ -52,9 +45,9 @@ __d(
                 i.id + ".selectedAdgroupsSelector",
               ),
             ),
-            f = l(
+            _ = l(
               r("adsCreateSelector")(
-                [n, r("adsCreateStoreThunkSelector")(u, u.getObject.bind(u))],
+                [n, o("AdsPEAdgroupSelectors").getSelector_LEGACY],
                 function (t, n) {
                   return t
                     .map(function (e) {
@@ -72,9 +65,9 @@ __d(
                 i.id + ".selectedAdgroupPlainObjectsSelector",
               ),
             ),
-            g = l(
+            f = l(
               r("adsCreateSelector")(
-                [_],
+                [u],
                 function (t) {
                   return (s || (s = r("distinctArray")))(
                     t.filter(Boolean).map(function (e) {
@@ -86,7 +79,7 @@ __d(
               ),
             );
           return (
-            (a = e.call(this, g) || this),
+            (a = e.call(this, f) || this),
             (a.adgroupSelector = c),
             (a.adgroupPlainObjectSelector = d),
             (a.customSelectors_ASK_ACE_TEAM_BEFORE_USING = m),
@@ -99,8 +92,8 @@ __d(
             ).AdsUEditorAdObjectLevels.ADGROUP),
             a instanceof t && (a.contextID = i.id),
             (a.selectedAdgroupIDsSelector = n),
-            (a.selectedAdgroupsSelector = _),
-            (a.selectedAdgroupPlainObjectsSelector = f),
+            (a.selectedAdgroupsSelector = u),
+            (a.selectedAdgroupPlainObjectsSelector = _),
             (a.adgroupPublishStatusSelector = r("adsEnforcePureGetStores")(
               r("adsCreateSelector")(
                 [
@@ -155,32 +148,50 @@ __d(
         return (babelHelpers.inheritsLoose(t, e), t);
       })(r("AdsEditingCampaignContext")),
       c = r("adsEnforcePureGetStores")(
-        (e = r("adsCreateStoreSelector"))(
-          [r("AdsAdgroupCombinedStore")],
-          function (t) {
+        r("adsCreateSelector")(
+          [
+            (e = r("adsCreateStoreSelector"))(
+              [],
+              function (t) {
+                return t;
+              },
+              { name: i.id },
+            ),
+            o("AdsPEAdgroupSelectors").getRecordSelector_LEGACY,
+          ],
+          function (t, n) {
             return (
               o("AdsObjectIDLevelRegistry").checkIDLevel(
                 t,
                 r("AdsObjectTypes").ADGROUP,
                 "AdsEditingAdgroupContext",
               ),
-              r("AdsAdgroupCombinedStore").getRecord(t).getValue()
+              n(t).getValue()
             );
           },
           i.id + ".adgroupSelector",
         ),
       ),
       d = r("adsEnforcePureGetStores")(
-        e(
-          [r("AdsAdgroupCombinedStore")],
-          function (t) {
+        r("adsCreateSelector")(
+          [
+            e(
+              [],
+              function (t) {
+                return t;
+              },
+              { name: i.id },
+            ),
+            o("AdsPEAdgroupSelectors").getSelector_LEGACY,
+          ],
+          function (t, n) {
             return (
               o("AdsObjectIDLevelRegistry").checkIDLevel(
                 t,
                 r("AdsObjectTypes").ADGROUP,
                 "AdsEditingAdgroupContext",
               ),
-              r("AdsAdgroupCombinedStore").getObject(t).getValue()
+              n(t).getValue()
             );
           },
           i.id + ".adgroupPlainObjectSelector",

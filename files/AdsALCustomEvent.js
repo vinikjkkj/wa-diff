@@ -20,7 +20,11 @@ __d(
       );
     }
     function d(e, t, n) {
-      var o = JSON.stringify({ eventName: e, annotations: t });
+      var o = JSON.stringify({
+        eventName: e,
+        annotations: t,
+        surface: n == null ? void 0 : n.surface,
+      });
       if (!s.has(o)) {
         var a = c(e, t, n);
         return (

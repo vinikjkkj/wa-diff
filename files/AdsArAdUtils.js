@@ -1,7 +1,6 @@
 __d(
   "AdsArAdUtils",
   [
-    "AdsAPIDevicePlatform",
     "AdsAPIObjectives",
     "AdsArDataContainerUtils",
     "AdsPlacementAPISpecReaderUtils",
@@ -43,36 +42,25 @@ __d(
       return f(e) || _(e);
     }
     function h(e) {
-      var t = [
-        { platform: "facebook", position: "feed" },
-        { platform: "facebook", position: "story" },
-        { platform: "facebook", position: "facebook_reels" },
-        { platform: "instagram", position: "stream" },
-        { platform: "instagram", position: "story" },
-        { platform: "instagram", position: "reels" },
-      ];
-      return (
-        o("AdsPlacementAPISpecReaderUtils").isOnlyActiveSelectedPlacements(
-          e,
-          r("immutable").List(t),
-        ) &&
-        o("AdsPlacementAPISpecReaderUtils").isOnlyActiveDevicePlatform(
-          e,
-          r("AdsAPIDevicePlatform").MOBILE,
-        )
-      );
-    }
-    function y(e) {
       return e != null && d.has(e);
     }
-    function C(e, t) {
+    function y(e, t) {
       return !(!c.has(e) || (m.has(e) && t != null && !p.has(t)));
     }
-    function b(e) {
+    function C(e) {
       return e + u;
     }
-    function v(e) {
+    function b(e) {
       return e != null ? e.endsWith(u) : !1;
+    }
+    function v(e, t) {
+      return e === t
+        ? !0
+        : e == null || t == null
+          ? !1
+          : r("immutable").is(e.assetID, t.assetID) &&
+            r("immutable").is(e.containerEffectEnum, t.containerEffectEnum) &&
+            r("immutable").is(e.jsonAsset, t.jsonAsset);
     }
     function S(e, t) {
       if (e === t || (e == null && t == null)) return !0;
@@ -80,7 +68,7 @@ __d(
       return (
         (e == null ? void 0 : e.dynamicEffect) !== null &&
           (t == null ? void 0 : t.dynamicEffect) !== null &&
-          (n = r("immutable").is(
+          (n = v(
             e == null ? void 0 : e.dynamicEffect,
             t == null ? void 0 : t.dynamicEffect,
           )),
@@ -98,11 +86,10 @@ __d(
     ((l.hasCompatibleIGArAdPlacement = _),
       (l.hasCompatibleFBArAdPlacement = f),
       (l.hasArAdCompatiblePlacement = g),
-      (l.hasOnlyARAdCompatiblePlacement = h),
-      (l.isEligibleBrandObjective = y),
-      (l.isEligibleCampaignSetup = C),
-      (l.getBackupDataContainerID = b),
-      (l.isBackupDataContainerID = v),
+      (l.isEligibleBrandObjective = h),
+      (l.isEligibleCampaignSetup = y),
+      (l.getBackupDataContainerID = C),
+      (l.isBackupDataContainerID = b),
       (l.dataContainerEquals = S));
   },
   98,

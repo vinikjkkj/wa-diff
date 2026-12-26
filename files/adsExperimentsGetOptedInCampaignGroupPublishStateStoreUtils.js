@@ -2,11 +2,12 @@ __d(
   "adsExperimentsGetOptedInCampaignGroupPublishStateStoreUtils",
   [
     "AdsAPICampaignGroupRecordUtils",
-    "AdsCampaignGroupCombinedStore",
     "AdsDraftFragmentStore",
+    "AdsPECampaignGroupSelectors",
     "adsConvertAdObjectRecordToPlainJS",
     "first",
     "isEmpty",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -23,31 +24,35 @@ __d(
           t == null
             ? void 0
             : t.data.filter(function (e) {
-                var t;
                 if (
                   e == null ||
                   e.ad_object_type !== "campaign" ||
                   e.status !== "SUCCESS"
                 )
                   return !1;
-                var n = e.ad_object_id,
-                  a =
-                    n != null
-                      ? (t = r("AdsCampaignGroupCombinedStore").getObject(n)) ==
-                        null
-                        ? void 0
-                        : t.getValue()
+                var t = e.ad_object_id,
+                  n =
+                    t != null
+                      ? o("AdsPECampaignGroupSelectors")
+                          .getByFieldsSelector()(t, {
+                            ad_creation_package_config: null,
+                            is_opted_into_experiments: null,
+                            smart_promotion_type: null,
+                          })
+                          .getValue()
                       : null;
                 return (
-                  a != null &&
+                  n != null &&
                   !o("AdsAPICampaignGroupRecordUtils").isSmartAppPromotion(
-                    r("adsConvertAdObjectRecordToPlainJS")(a),
+                    r("qex")._("3278") === !0
+                      ? n
+                      : r("adsConvertAdObjectRecordToPlainJS")(n),
                   ) &&
                   (!o("AdsAPICampaignGroupRecordUtils").isAutomatedShoppingAds(
-                    a,
+                    n,
                   ) ||
-                    a.ad_creation_package_config == null) &&
-                  a.is_opted_into_experiments === !0
+                    n.ad_creation_package_config == null) &&
+                  n.is_opted_into_experiments === !0
                 );
               }),
         i = n != null && n.length > 1,
@@ -72,84 +77,88 @@ __d(
         ? void 0
         : o
             .map(function (t) {
-              var n, o, a, i, l, s, u, c, d, m, p;
+              var n, o, a, i, l, s, u, c, d, m, p, _;
               if (t.status !== "SUCCESS") return null;
-              var _ = r("AdsDraftFragmentStore").getCached(t.fragment_id),
-                f =
-                  ((n = _.values) == null ||
+              var f = r("AdsDraftFragmentStore").getCached(t.fragment_id),
+                g =
+                  ((n = f.values) == null ||
                   (n = n.find(function (e) {
                     return e.field === "is_opted_into_experiments";
                   })) == null
                     ? void 0
                     : n.new_value) === "true";
               if (
-                !f ||
-                ((o = _.values) == null
+                !g ||
+                ((o = f.values) == null
                   ? void 0
                   : o.find(function (e) {
                       return e.field === "ab_test_config";
                     })) == null
               )
                 return null;
-              var g = JSON.parse(
-                  (a =
-                    (i = _.values) == null ||
-                    (i = i.find(function (e) {
-                      return e.field === "ab_test_config";
-                    })) == null
-                      ? void 0
-                      : i.new_value) != null
-                    ? a
-                    : "{}",
-                ),
-                h = JSON.parse(
-                  (l =
-                    (s = _.values) == null ||
-                    (s = s.find(function (e) {
-                      return e.field === "lightweight_split_test_options";
-                    })) == null
-                      ? void 0
-                      : s.new_value) != null
+              var h = JSON.parse(
+                (a =
+                  (i = f.values) == null ||
+                  (i = i.find(function (e) {
+                    return e.field === "ab_test_config";
+                  })) == null
+                    ? void 0
+                    : i.new_value) != null
+                  ? a
+                  : "{}",
+              );
+              if (h == null) return null;
+              var y =
+                  (l = JSON.parse(
+                    (s =
+                      (u = f.values) == null ||
+                      (u = u.find(function (e) {
+                        return e.field === "lightweight_split_test_options";
+                      })) == null
+                        ? void 0
+                        : u.new_value) != null
+                      ? s
+                      : "{}",
+                  )) != null
                     ? l
-                    : "{}",
-                ),
-                y =
-                  (u = _.values) == null ||
-                  (u = u.find(function (e) {
+                    : {},
+                C =
+                  (c = f.values) == null ||
+                  (c = c.find(function (e) {
                     return e.field === "lightweight_split_test";
                   })) == null ||
-                  (u = u.new_value) == null
+                  (c = c.new_value) == null
                     ? void 0
-                    : u.replace(/\"/g, "");
+                    : c.replace(/\"/g, "");
               return {
-                durationInSeconds: g.duration_in_seconds,
-                keyMetric: g.key_metric,
-                testVariable: g.test_variable,
+                durationInSeconds: h.duration_in_seconds,
+                keyMetric: h.key_metric,
+                testVariable: h.test_variable,
                 creativeMulticellTest: (e || (e = r("isEmpty")))(
-                  g.creative_multicell_test,
+                  h.creative_multicell_test,
                 )
                   ? null
                   : {
                       adgroupIDs:
-                        (c = g.creative_multicell_test) == null
+                        (d = h.creative_multicell_test) == null
                           ? void 0
-                          : c.adgroup_ids,
+                          : d.adgroup_ids,
                       studyID:
-                        (d = g.creative_multicell_test) == null
+                        (m = h.creative_multicell_test) == null
                           ? void 0
-                          : d.study_id,
+                          : m.study_id,
                       dailyBudget:
-                        (m = g.creative_multicell_test) == null
+                        (p = h.creative_multicell_test) == null
                           ? void 0
-                          : m.daily_budget,
+                          : p.daily_budget,
                       budgetPercentage:
-                        (p = g.creative_multicell_test) == null
+                        (_ = h.creative_multicell_test) == null
                           ? void 0
-                          : p.budget_percentage,
+                          : _.budget_percentage,
                     },
-                upgradeSolutionIDs: h.upgrade_solution_ids,
+                upgradeSolutionIDs: y.upgrade_solution_ids,
                 campaignGroupID: t.ad_object_id,
-                lightweightSplitTest: y,
+                lightweightSplitTest: C,
               };
             })
             .filter(Boolean);

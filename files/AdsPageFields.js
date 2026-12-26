@@ -99,7 +99,6 @@ __d(
         "whatsapp_smb_device",
         "website",
         "is_wtwa_high_intent_advertiser",
-        "profile_visit_extension_preserve_preference",
       ],
       d = (s = o("GraphAPIFieldUtils")).getFieldWithParameterizedSubfields(
         "more_than_10_messenger_page_sends_l28",
@@ -397,7 +396,6 @@ __d(
             "privacy_info_url",
             "website",
             "is_wtwa_high_intent_advertiser",
-            "profile_visit_extension_preserve_preference",
             d,
             m,
             $,

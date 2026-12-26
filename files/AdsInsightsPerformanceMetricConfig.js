@@ -36,7 +36,7 @@ __d(
             {
               id: m(t.RESULTS),
               color: n.getLightColor(n.RESULTS),
-              label: s._(/*BTDS*/ "Results (Cumulative)"),
+              label: s._(/*BTDS*/ ""),
               summaryFields: [
                 (e = o("AdsInsightsPerformanceSummariesUtils")).average(
                   t.RESULTS,
@@ -47,20 +47,20 @@ __d(
             {
               id: d(t.REACH),
               color: n.getLightColor(n.REACH),
-              label: s._(/*BTDS*/ "Reach (Cumulative)"),
+              label: s._(/*BTDS*/ ""),
             },
             {
               id: t.SPEND,
               color: n.SPEND,
-              label: s._(/*BTDS*/ "Amount spent"),
-              tooltipLabel: s._(/*BTDS*/ "Daily spend"),
+              label: s._(/*BTDS*/ ""),
+              tooltipLabel: s._(/*BTDS*/ ""),
               summaryFields: [e.average(t.SPEND)],
               type: "currency",
             },
             {
               id: m(t.SPEND),
               color: n.getLightColor(n.SPEND),
-              label: s._(/*BTDS*/ "Amount spent (Cumulative)"),
+              label: s._(/*BTDS*/ ""),
               summaryFields: [e.average(t.SPEND)],
               type: "currency",
             },
@@ -77,14 +77,14 @@ __d(
             {
               id: m(t.IMPRESSIONS),
               color: n.getLightColor(n.IMPRESSIONS),
-              label: s._(/*BTDS*/ "Impressions (Cumulative)"),
+              label: s._(/*BTDS*/ ""),
               summaryFields: [e.average(t.IMPRESSIONS)],
             },
             { id: t.FREQUENCY, color: n.getLightColor(n.FREQUENCY) },
             {
               id: c(t.FREQUENCY),
               color: n.getLightColor(n.FREQUENCY),
-              label: s._(/*BTDS*/ "Frequency (Cumulative)"),
+              label: s._(/*BTDS*/ ""),
             },
             {
               id: t.COST_PER_RESULT,
@@ -95,7 +95,7 @@ __d(
             {
               id: t.RELEVANCE_SCORE_VALUE,
               color: n.FREQUENCY,
-              label: s._(/*BTDS*/ "Relevance score"),
+              label: s._(/*BTDS*/ ""),
             },
           ],
           i = {};
@@ -126,17 +126,13 @@ __d(
       },
       C = function () {
         return f().ids;
-      },
-      b = function () {
-        return f().metricPropsByID;
       };
     ((l.partialFrequencies = c),
       (l.partialReaches = d),
       (l.partialSums = m),
       (l.partialVideoViews = p),
       (l.buildConfig = y),
-      (l.getIDs = C),
-      (l.getMetricPropsByID = b));
+      (l.getIDs = C));
   },
   226,
 );

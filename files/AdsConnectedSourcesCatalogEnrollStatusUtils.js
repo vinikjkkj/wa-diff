@@ -22,15 +22,18 @@ __d(
             enrollActionType: "DEFAULT",
           });
     }
-    var u = ["DEFAULT", "DEFAULT_OFF"];
-    function c(e, t) {
+    function u(e, t, n) {
+      return n ? e : s(e, t);
+    }
+    var c = ["DEFAULT", "DEFAULT_OFF"];
+    function d(e, t) {
       var n = e === "OPT_OUT";
       return {
-        isProductExtensionDefaultOptOut: n && u.includes(t),
+        isProductExtensionDefaultOptOut: n && c.includes(t),
         isProductExtensionOptOut: n,
       };
     }
-    function d(e) {
+    function m(e) {
       return (
         (e == null ? void 0 : e.isProductExtensionOptOut) === !0 &&
         !(
@@ -39,13 +42,53 @@ __d(
         )
       );
     }
-    function m(e) {
-      return d(e) && r("gkx")("29359");
-    }
     function p(e) {
-      return d(e) && r("gkx")("25146");
+      return m(e) && r("gkx")("29359");
     }
     function _(e) {
+      return m(e) && r("gkx")("25146");
+    }
+    function f(e, t) {
+      var n, r;
+      return (
+        ((n = e == null || (r = e.catalog) == null ? void 0 : r.enrollStatus) !=
+        null
+          ? n
+          : t
+            ? "OPT_IN"
+            : "OPT_OUT") === "OPT_IN"
+      );
+    }
+    function g(e) {
+      var t, n, r;
+      return (e == null || (t = e.ctwaCreateAdX2PProductsCard) == null
+        ? void 0
+        : t.catalogData) != null &&
+        f(e, !1) &&
+        (n =
+          (r = e.ctwaCreateAdX2PSelectedProducts) == null ? void 0 : r.count) !=
+          null
+        ? n
+        : 0;
+    }
+    function h(e) {
+      return Array.from(
+        new Set(
+          e.flatMap(function (e) {
+            var t,
+              n = (t = e.da_display_preview_url) != null ? t : e.image_url;
+            return n != null && n !== "" ? [n] : [];
+          }),
+        ),
+      );
+    }
+    function y(e) {
+      return (e == null ? void 0 : e.product_set_id) != null &&
+        e.catalog_id != null
+        ? { catalogID: String(e.catalog_id), id: String(e.product_set_id) }
+        : null;
+    }
+    function C(e) {
       var t,
         n = e == null ? void 0 : e.catalog,
         o =
@@ -57,14 +100,14 @@ __d(
             ? void 0
             : t.selectedStrategyID) != null;
       return (
-        (!p(n) &&
+        (!_(n) &&
           (((n == null ? void 0 : n.enrollStatus) === "OPT_IN" && o) || a)) ||
         ((n == null ? void 0 : n.isCarouselPEOptInWithoutCatalogConsent) ===
           !0 &&
           r("gkx")("22153"))
       );
     }
-    function f(e) {
+    function b(e) {
       var t;
       return (e == null ? void 0 : e.strategy) != null
         ? e.strategy.selectedStrategyID != null
@@ -72,20 +115,20 @@ __d(
             ? void 0
             : t.isLLMStrategySelected) === !0;
     }
-    function g(e) {
+    function v(e) {
       var t = e == null ? void 0 : e.catalog;
       return (
         (t == null ? void 0 : t.enrollStatus) === "OPT_IN" &&
-        ((t == null ? void 0 : t.productSetID) != null || f(e)) &&
+        ((t == null ? void 0 : t.productSetID) != null || b(e)) &&
         (t == null ? void 0 : t.enrollActionType) === "DEFAULT" &&
-        !m(t)
+        !p(t)
       );
     }
-    function h(e) {
+    function S(e) {
       var t = e == null ? void 0 : e.catalog;
-      return (t == null ? void 0 : t.enrollActionType) === "DEFAULT" && m(t);
+      return (t == null ? void 0 : t.enrollActionType) === "DEFAULT" && p(t);
     }
-    function y(e) {
+    function R(e) {
       var t,
         n,
         r,
@@ -105,7 +148,7 @@ __d(
           null
       );
     }
-    function C(e) {
+    function L(e) {
       var t,
         n,
         r,
@@ -127,9 +170,9 @@ __d(
             enrollActionType:
               i == null || (r = i.action_metadata) == null ? void 0 : r.type,
             enrollStatus: i == null ? void 0 : i.enroll_status,
-            isLLMStrategySelected: y(e),
+            isLLMStrategySelected: R(e),
           },
-          c(
+          d(
             l == null ? void 0 : l.enroll_status,
             l == null || (o = l.action_metadata) == null ? void 0 : o.type,
           ),
@@ -142,14 +185,14 @@ __d(
         ),
       };
     }
-    function b(e) {
+    function E(e) {
       return r("justknobx")._("850")
-        ? g(e())
+        ? v(e())
           ? "defaulted_on"
           : "unavailable"
         : "not_required";
     }
-    function v(e) {
+    function k(e) {
       var t = e.associatedProductSetID,
         n = e.catalogEnrollStatus,
         r = e.isKnobEnabled,
@@ -162,16 +205,21 @@ __d(
     }
     ((l.getProductsOptOutFields = e),
       (l.getFirstEligibleCatalog = s),
-      (l.getProductsOptOutFromSpec = c),
-      (l.isProductsOptOutKeptOff = d),
-      (l.isCatalogHiddenByPEOptOut = p),
-      (l.getCatalogEnrollStatus = _),
-      (l.hasActiveLLMStrategySelection = f),
-      (l.isCatalogDefaultedOn = g),
-      (l.isDefaultCatalogWithProductsOff = h),
-      (l.getSavedCatalogPluginState = C),
-      (l.getSEPEDefaultingState = b),
-      (l.shouldShowSavedProductSetForOptOut = v));
+      (l.getDestinationStepCatalog = u),
+      (l.getProductsOptOutFromSpec = d),
+      (l.isProductsOptOutKeptOff = m),
+      (l.isCatalogHiddenByPEOptOut = _),
+      (l.isX2PShowProductsOn = f),
+      (l.getCTWACreateAdPickCount = g),
+      (l.getCTWACreateAdPickImageURLs = h),
+      (l.getX2PCatalogProductSet = y),
+      (l.getCatalogEnrollStatus = C),
+      (l.hasActiveLLMStrategySelection = b),
+      (l.isCatalogDefaultedOn = v),
+      (l.isDefaultCatalogWithProductsOff = S),
+      (l.getSavedCatalogPluginState = L),
+      (l.getSEPEDefaultingState = E),
+      (l.shouldShowSavedProductSetForOptOut = k));
   },
   98,
 );

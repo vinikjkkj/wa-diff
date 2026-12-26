@@ -8,6 +8,7 @@ __d(
     "adsCFGetAccountAPIState_HACK",
     "adsDraftIsApplicationIDPowerEditor",
     "immutable",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -24,25 +25,46 @@ __d(
           (a.reduce = function (t, n) {
             var e = this,
               a = n.action;
-            return r("adsDraftIsApplicationIDPowerEditor")(a.adsApplicationID)
-              ? (function (n) {
-                  if (
-                    ((typeof n == "object" && n !== null) ||
-                      typeof n == "function") &&
-                    "actionType" in n &&
-                    n.actionType ===
-                      o("AdsAdgroupListBatchLoadedDataActionFlux").actionType
-                  ) {
-                    var r = n;
-                    return e.__handleListBatchLoaded(r, t);
-                  }
-                  return t;
-                })(a)
-              : t;
+            return (
+              r("observeRuntimeType")(
+                t,
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.reduce.state",
+              ),
+              r("adsDraftIsApplicationIDPowerEditor")(a.adsApplicationID)
+                ? r("observeRuntimeType")(
+                    (function (n) {
+                      if (
+                        ((typeof n == "object" && n !== null) ||
+                          typeof n == "function") &&
+                        "actionType" in n &&
+                        n.actionType ===
+                          o("AdsAdgroupListBatchLoadedDataActionFlux")
+                            .actionType
+                      ) {
+                        var r = n;
+                        return e.__handleListBatchLoaded(r, t);
+                      }
+                      return t;
+                    })(a),
+                    "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.reduce.return",
+                  )
+                : r("observeRuntimeType")(
+                    t,
+                    "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.reduce.return",
+                  )
+            );
           }),
           (a.__handleListBatchLoaded = function (n, o) {
-            var t = this,
-              a = o;
+            var t = this;
+            (r("observeRuntimeType")(
+              n,
+              "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.__handleListBatchLoaded.action",
+            ),
+              r("observeRuntimeType")(
+                o,
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.__handleListBatchLoaded.state",
+              ));
+            var a = o;
             return (
               n.responses.forEach(function (n, o) {
                 if (n[0] && n[0].adset_id) {
@@ -75,20 +97,45 @@ __d(
                 }
                 n.length === 0 && (a = t.__handleOne(a, o, []));
               }),
-              a
+              r("observeRuntimeType")(
+                a,
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.__handleListBatchLoaded.return",
+              )
             );
           }),
           (a.__loadAll = function (t) {
+            r("observeRuntimeType")(
+              t,
+              "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.__loadAll.campaignIDs",
+            );
             var e = r("adsCFGetAccountAPIState_HACK")().account_id;
             o(
               "AdsAdgroupLiveListDataManager",
             ).AdsAdgroupLiveListDataManager.loadForCampaigns(e, t);
           }),
           (a.getForCampaign = function (t, n) {
-            return this.get(n);
+            return (
+              r("observeRuntimeType")(
+                n,
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.getForCampaign.campaignID",
+              ),
+              r("observeRuntimeType")(
+                this.get(n),
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.getForCampaign.return",
+              )
+            );
           }),
           (a.getForCampaigns = function (t, n) {
-            return this.getAll(n);
+            return (
+              r("observeRuntimeType")(
+                n,
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.getForCampaigns.campaignIDs",
+              ),
+              r("observeRuntimeType")(
+                this.getAll(n),
+                "AdsAdgroupLiveIDNameListStore.AdsAdgroupLiveIDNameListStoreClass.getForCampaigns.return",
+              )
+            );
           }),
           (a.__getChunkSize = function () {
             return 1e3;

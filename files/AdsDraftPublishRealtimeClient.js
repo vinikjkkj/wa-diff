@@ -54,6 +54,7 @@ __d(
     "getByPath",
     "gkx",
     "performanceNow",
+    "qex",
     "setByPath",
     "setTimeout",
   ],
@@ -61,65 +62,67 @@ __d(
     "use strict";
     var e = ["error_code"],
       s = ["count"],
-      u = ["count", "fragment"],
-      c,
-      d,
-      m = r("getByPath")(
+      u = ["error_code"],
+      c = ["count", "fragment"],
+      d = ["error_code"],
+      m,
+      p,
+      _ = r("getByPath")(
         r("PowerEditorConfig.experimental"),
         ["config", "DRAFT", "PUBLISH_REALTIME_UPDATE_TIMEOUT"],
         1e3,
       ),
-      p = r("getByPath")(
+      f = r("getByPath")(
         r("PowerEditorConfig.experimental"),
         ["config", "DRAFT", "VALIDATION_REALTIME_UPDATE_TIMEOUT"],
         15e3,
       ),
-      _ = !1,
-      f = !1,
-      g = null,
-      h = new Map(),
-      y = new Map(),
+      g = !1,
+      h = !1,
+      y = null,
       C = new Map(),
-      b = {
-        handleDispatch: I,
-        handleAppendCompleted: H,
-        handleFragmentCompleted: P,
-        handleFragmentDeleted: q,
-        handleFragmentStarted: G,
-        handlePublishCompleted: V,
-        handlePublishStarted: z,
-        handleValidation: Q,
-        pushWaitTimeout: m,
+      b = new Map(),
+      v = new Map(),
+      S = {
+        handleDispatch: D,
+        handleAppendCompleted: z,
+        handleFragmentCompleted: M,
+        handleFragmentDeleted: V,
+        handleFragmentStarted: j,
+        handlePublishCompleted: G,
+        handlePublishStarted: K,
+        handleValidation: Z,
+        pushWaitTimeout: _,
       };
-    function v(e) {
+    function R(e) {
       return (
         e === r("AdDraftPublishStatuses").PRE_PUBLISH ||
         e === r("AdDraftPublishStatuses").FAILED ||
         e === r("AdDraftPublishStatuses").SUCCEEDED
       );
     }
-    function S(e, t, n) {
+    function L(e, t, n) {
       n === void 0 && (n = !1);
-      var o = y.get(e) === !0;
+      var o = b.get(e) === !0;
       (o
-        ? n && ((o = !1), y.set(e, o))
-        : ((o = t != null && v(t)), y.set(e, o)),
+        ? n && ((o = !1), b.set(e, o))
+        : ((o = t != null && R(t)), b.set(e, o)),
         o
-          ? r("findIterable")(y.values(), function (e) {
+          ? r("findIterable")(b.values(), function (e) {
               return !e;
-            }) == null && Y()
-          : J());
+            }) == null && te()
+          : ne());
     }
-    function R() {
-      _ || ((c || (c = r("AdsDataAtom"))).register(I), T(), D(), (_ = !0));
+    function E() {
+      g || ((m || (m = r("AdsDataAtom"))).register(D), x(), $(), (g = !0));
     }
-    function L() {
-      (r("AdsDraftPublishRealtimeConnection").startBuffering(), (f = !0));
+    function k() {
+      (r("AdsDraftPublishRealtimeConnection").startBuffering(), (h = !0));
     }
-    function E(e) {
+    function I(e) {
       e.forEach(function (e) {
         var t = e.id;
-        r("clearTimeout")(h.get(t));
+        r("clearTimeout")(C.get(t));
         var n = r("setTimeout")(function () {
           var n = r("AdsDraftFragmentValidationProvider")().get(e.id);
           ((n == null ||
@@ -130,15 +133,15 @@ __d(
               "No validation received. Polling on fragment %s",
               t,
             )),
-            h.delete(t));
-        }, p);
-        h.set(t, n);
+            C.delete(t));
+        }, f);
+        C.set(t, n);
       });
     }
-    function k(e) {
-      (r("clearTimeout")(h.get(e)), h.delete(e));
+    function T(e) {
+      (r("clearTimeout")(C.get(e)), C.delete(e));
     }
-    function I(e) {
+    function D(e) {
       var t,
         n = e.action;
       if (r("adsDraftIsApplicationIDPowerEditor")(n.adsApplicationID))
@@ -158,16 +161,16 @@ __d(
             );
             break;
           case o("AdsDraftDraftPublishInProgressDataActionFlux").actionType: {
-            f &&
+            h &&
               n.response &&
               (r("dangerouslyBypassDispatchError")(function () {
                 r("AdsDraftPublishRealtimeConnection").stopBuffering();
               }),
-              (f = !1));
+              (h = !1));
             break;
           }
           case r("AdsPEPublishStartedActionFlux").actionType:
-            S(n.asyncRequestSetID, r("AdDraftPublishStatuses").IN_PROGRESS);
+            L(n.asyncRequestSetID, r("AdDraftPublishStatuses").IN_PROGRESS);
             break;
           case o("AdsDraftDraftPublishCompletedDataActionFlux").actionType:
           case o("AdsDraftDraftPublishFailedErrorDataActionFlux").actionType: {
@@ -180,7 +183,7 @@ __d(
                 l,
                 s,
                 u = (i = n.response) == null ? void 0 : i.async_request_set_id;
-              S(
+              L(
                 u,
                 (l = (s = n.response) == null ? void 0 : s.status) != null
                   ? l
@@ -190,35 +193,35 @@ __d(
             break;
           }
           case r("AdsCopyCopyCompletedDataActionFlux").actionType: {
-            (c || (c = r("AdsDataAtom"))).waitFor([
+            (m || (m = r("AdsDataAtom"))).waitFor([
               r("AdsDraftFragmentStore").getDispatchToken(),
             ]);
-            var d = n.fragments.map(function (e) {
+            var c = n.fragments.map(function (e) {
               return r("AdsDraftFragmentStore").getCached(e.id);
             });
-            E(d);
+            I(c);
             break;
           }
           case o("AdsPEServerImportActions")
             .fragmentDownloadCompletedActionType:
           case r("AdsDraftDraftFragmentBatchCreatedDataActionFlux").actionType:
           case r("AdsDraftDraftFragmentBatchUpdatedDataActionFlux").actionType:
-            (n == null ? void 0 : n.shouldValidate) !== !1 && E(n.fragments);
+            (n == null ? void 0 : n.shouldValidate) !== !1 && I(n.fragments);
             break;
           case r("AdsDraftDraftPublishDataActionFlux").actionType:
             (t = n.fragmentIDs) == null ||
               t.forEach(function (e) {
-                return k(e);
+                return T(e);
               });
             break;
           case r("AdsDraftDraftFragmentBatchDeletedDataActionFlux").actionType:
             n.fragments.forEach(function (e, t) {
-              return k(t);
+              return T(t);
             });
             break;
         }
     }
-    function T() {
+    function x() {
       var e = r("AdsAccountStore").getSelectedAccountID();
       if (e != null) {
         var t = r("AdsDraftSelectionStore").getCached(e);
@@ -227,23 +230,23 @@ __d(
           r("AdsDraftPublishRealtimeConnection").subscribe(e, t.value);
       }
     }
-    function D() {
+    function $() {
       var e;
-      ((e = r("AdsDraftPublishRealtimeConnection")).addListener("d", q),
-        e.addListener("a", H),
-        e.addListener("validation_completed", Q),
-        e.addListener("validation_failed", Q),
-        e.addListener("draft_discarded", X),
-        r("gkx")("22313") || x());
+      ((e = r("AdsDraftPublishRealtimeConnection")).addListener("d", V),
+        e.addListener("a", z),
+        e.addListener("validation_completed", Z),
+        e.addListener("validation_failed", Z),
+        e.addListener("draft_discarded", ee),
+        r("gkx")("22313") || P());
     }
-    function x() {
+    function P() {
       var e;
-      ((e = r("AdsDraftPublishRealtimeConnection")).addListener("ps", z),
-        e.addListener("c", V),
-        e.addListener("fs", G),
-        e.addListener("f", P));
+      ((e = r("AdsDraftPublishRealtimeConnection")).addListener("ps", K),
+        e.addListener("c", G),
+        e.addListener("fs", j),
+        e.addListener("f", M));
     }
-    function $(e) {
+    function N(e) {
       var t = r("AdsDraftPublishDataProvider")().draftID,
         n = t !== e;
       return (
@@ -256,7 +259,7 @@ __d(
         n
       );
     }
-    function P(t, n, o) {
+    function M(t, n, o) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "FRAGMENT_COMPLETED", {
         data: {
           string: {
@@ -274,8 +277,8 @@ __d(
           int: { error_code: t.fragment.error_code },
         },
       }),
-        te());
-      var a = y.get(t.async_request_set_id),
+        ae());
+      var a = b.get(t.async_request_set_id),
         l = t.fragment.fragment_id;
       (a == null &&
         r("FBLogger")("ads").warn(
@@ -283,16 +286,16 @@ __d(
           l,
           o,
         ),
-        C.has(l) ||
+        v.has(l) ||
           r("FBLogger")("ads").warn(
             "Received FRAGMENT_COMPLETED for %s before receiving FRAGMENT_STARTED! This should not happen. Draft ID: %s",
             l,
             o,
           ),
-        C.delete(l));
-      var s = $(o);
+        v.delete(l));
+      var s = N(o);
       if (s) {
-        U([t.fragment], o);
+        H([t.fragment], o);
         return;
       }
       var u = r("adsDraftActivePublishSelector")().value;
@@ -326,10 +329,10 @@ __d(
           r("AdsAPIDraftPublishStatusPaths").FRAGMENT_STATUSES.DATA,
           d,
         ));
-      var h = babelHelpers.extends({}, u, ee(t));
-      (S(t.async_request_set_id, r("AdDraftPublishStatuses").IN_PROGRESS),
+      var h = babelHelpers.extends({}, u, oe(t));
+      (L(t.async_request_set_id, r("AdDraftPublishStatuses").IN_PROGRESS),
         r("gkx")("11746")
-          ? W.dispatch(t.async_request_set_id, o, h)
+          ? U.dispatch(t.async_request_set_id, o, h)
           : r("AdsDraftDraftPublishInProgressDataAction").dispatch(
               {
                 adsApplicationID: r("AdsApplicationIDs").ADS_POWER_EDITOR,
@@ -337,19 +340,19 @@ __d(
                 response: h,
               },
               {
-                line: "571",
+                line: "584",
                 module: "AdsDraftPublishRealtimeClient.js",
                 moduleID: i.id,
               },
             ));
     }
-    function N(e) {
+    function w(e) {
       var t = new Map(),
         n = r("debounce")(function () {
           (r("AdsDraftDraftFragmentBatchDeletedDataAction").dispatch(
             { fragments: t, forceDelete: e },
             {
-              line: "584",
+              line: "597",
               module: "AdsDraftPublishRealtimeClient.js",
               moduleID: i.id,
             },
@@ -360,14 +363,14 @@ __d(
         (t.set(e.id, e), n());
       };
     }
-    var M = N(!0),
-      w = N(!1),
-      A = r("getByPath")(
+    var A = w(!0),
+      F = w(!1),
+      O = r("getByPath")(
         r("PowerEditorConfig.experimental"),
         ["config", "DRAFT", "FRAGMENT_STARTED_DEBOUNCE_TIMEOUT"],
         250,
       );
-    function F() {
+    function B() {
       var e = new Map(),
         t = function () {
           var t = Array.from(e.values());
@@ -376,13 +379,13 @@ __d(
               r("AdsDraftPublishFragmentStartedAction").dispatch(
                 { fragments: t },
                 {
-                  line: "623",
+                  line: "636",
                   module: "AdsDraftPublishRealtimeClient.js",
                   moduleID: i.id,
                 },
               ));
         },
-        n = r("debounce")(t, A);
+        n = r("debounce")(t, O);
       return {
         cancel: function () {
           ((e = new Map()), n.reset());
@@ -398,8 +401,8 @@ __d(
         },
       };
     }
-    var O = F();
-    function B() {
+    var W = B();
+    function q() {
       var e = new Map(),
         t = r("debounce")(function () {
           (e.forEach(function (e) {
@@ -410,7 +413,7 @@ __d(
                 response: e.response,
               },
               {
-                line: "672",
+                line: "685",
                 module: "AdsDraftPublishRealtimeClient.js",
                 moduleID: i.id,
               },
@@ -427,8 +430,8 @@ __d(
         },
       };
     }
-    var W = B();
-    function q(e) {
+    var U = q();
+    function V(e) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "FRAGMENT_DELETED", {
         data: {
           string: {
@@ -438,12 +441,12 @@ __d(
           },
         },
       }),
-        w(e));
+        F(e));
     }
-    function U(e, t) {
+    function H(e, t) {
       e.forEach(function (e) {
         e.status === r("AdAsyncRequestStatus").SUCCESS &&
-          M({
+          A({
             action: e.action,
             ad_draft_id: t,
             ad_object_id: e.ad_object_id,
@@ -453,41 +456,48 @@ __d(
           });
       });
     }
-    function V(e, t, n) {
-      var a;
-      (y.has(e.async_request_set_id) ||
+    function G(e, t, n) {
+      var a, i;
+      (b.has(e.async_request_set_id) ||
         r("FBLogger")("ads").warn(
           "Received PUBLISH_COMPLETED before receiving PUBLISH_STARTED! This should not happen. Draft ID: %s",
           n,
         ),
-        te(),
-        S(e.async_request_set_id, e.status));
-      var i = $(n);
-      if (i) {
-        var l = e.fragment_statuses;
-        U(l, n);
+        ae(),
+        L(e.async_request_set_id, e.status));
+      var l = N(n);
+      if (l) {
+        var c = e.fragment_statuses;
+        H(c, n);
         return;
       }
-      (W.cancel(e.async_request_set_id), O.cancel());
-      var u = e.count,
-        c = babelHelpers.objectWithoutPropertiesLoose(e, s),
-        d = o("adsPELockedAndPublishingSelectors").adsPELockedIDsSelector(),
-        m = babelHelpers.extends(
+      (U.cancel(e.async_request_set_id), W.cancel());
+      var d = e.count,
+        m = babelHelpers.objectWithoutPropertiesLoose(e, s),
+        p = o("adsPELockedAndPublishingSelectors").adsPELockedIDsSelector(),
+        _ = (a = r("adsDraftActivePublishSelector")().value) != null ? a : {},
+        f = m.fragment_statuses.map(function (e) {
+          var t = e.error_code,
+            n = babelHelpers.objectWithoutPropertiesLoose(e, u),
+            r = n;
+          return (t != null && (r.error_code = t.toString()), r);
+        }),
+        g = babelHelpers.extends(
           {},
-          r("adsDraftActivePublishSelector")().value,
-          ee(e),
-          c,
-          ((a = {}), (a.fragment_statuses = { data: c.fragment_statuses }), a),
+          _,
+          oe(e),
+          m,
+          ((i = {}), (i.fragment_statuses = { data: f }), i),
         ),
-        p = r("AdsDraftPublishDataProvider")().requestMetadata;
+        h = r("AdsDraftPublishDataProvider")().requestMetadata;
       r("AdsDraftPublishDataManager").handlePublishCompleted(
         n,
-        m,
-        d,
-        p.has(e.async_request_set_id.toString()),
+        g,
+        p,
+        h.has(e.async_request_set_id.toString()),
       );
     }
-    function H(e, t, n) {
+    function z(e, t, n) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "APPEND_COMPLETED", {
         data: {
           int: {
@@ -499,18 +509,18 @@ __d(
           },
         },
       }),
-        !$(n) &&
+        !N(n) &&
           e.error &&
           r("AdsDraftAppendPublishErrorDataAction").dispatch(
             { error: r("adsDraftGetAdsErrorFromDraftError")(e.error) },
             {
-              line: "815",
+              line: "836",
               module: "AdsDraftPublishRealtimeClient.js",
               moduleID: i.id,
             },
           ));
     }
-    function G(e, t, n) {
+    function j(e, t, n) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "FRAGMENT_STARTED", {
         data: {
           string: {
@@ -526,14 +536,14 @@ __d(
           },
         },
       }),
-        te());
-      var o = y.get(e.async_request_set_id),
+        ae());
+      var o = b.get(e.async_request_set_id),
         a = e.fragment.fragment_id;
       if (
-        (C.set(
+        (v.set(
           a,
           e.timestamp_in_ms
-            ? (d || (d = r("performanceNow")))() - e.timestamp_in_ms
+            ? (p || (p = r("performanceNow")))() - e.timestamp_in_ms
             : 0,
         ),
         o == null &&
@@ -542,10 +552,10 @@ __d(
             a,
             n,
           ),
-        !$(n))
+        !N(n))
       ) {
-        if ((k(a), r("gkx")("11746"))) {
-          O.dispatch({
+        if ((T(a), r("gkx")("11746"))) {
+          W.dispatch({
             adObjectID: e.fragment.ad_object_id,
             adObjectType: e.fragment.ad_object_type,
             adObjectErrorCode: e.fragment.error_code,
@@ -565,14 +575,14 @@ __d(
             ],
           },
           {
-            line: "879",
+            line: "899",
             module: "AdsDraftPublishRealtimeClient.js",
             moduleID: i.id,
           },
         );
       }
     }
-    function z(e, t, n) {
+    function K(e, t, n) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "PUBLISH_STARTED", {
         data: {
           string: { async_request_set_id: e.async_request_set_id },
@@ -585,84 +595,112 @@ __d(
           },
         },
       }),
-        te());
+        ae());
       var o = e.count,
         a = e.fragment,
-        l = babelHelpers.objectWithoutPropertiesLoose(e, u),
+        l = babelHelpers.objectWithoutPropertiesLoose(e, c),
         s = Object.keys(a).map(function (e) {
-          return (k(e), a[e]);
+          T(e);
+          var t = a[e],
+            n = t.error_code,
+            r = babelHelpers.objectWithoutPropertiesLoose(t, d),
+            o = r;
+          return (n != null && (o.error_code = n.toString()), o);
         });
-      S(e.async_request_set_id, r("AdDraftPublishStatuses").IN_PROGRESS);
-      var c = babelHelpers.extends({}, l, ee(e), {
+      L(e.async_request_set_id, r("AdDraftPublishStatuses").IN_PROGRESS);
+      var u = babelHelpers.extends({}, l, oe(e), {
         status: r("AdDraftPublishStatuses").IN_PROGRESS,
         fragment_statuses: { data: s },
       });
       r("AdsDraftPublishPublishStartedAction").dispatch(
-        { draftID: n, response: c },
+        { draftID: n, response: u },
         {
-          line: "932",
+          line: "956",
           module: "AdsDraftPublishRealtimeClient.js",
           moduleID: i.id,
         },
       );
     }
-    var j = new Map(),
-      K = r("debounce")(function () {
+    var Q = new Map();
+    function X() {
+      Q.size !== 0 &&
         (r("AdsDraftDraftFragmentValidatedDataAction").dispatch(
-          { fragments: j },
+          { fragments: Q },
           {
-            line: "940",
+            line: "968",
             module: "AdsDraftPublishRealtimeClient.js",
             moduleID: i.id,
           },
         ),
-          (j = new Map()));
-      }, 500);
-    function Q(e) {
+        (Q = new Map()));
+    }
+    var Y = r("debounce")(function () {
+      X();
+    }, 500);
+    function J() {
+      var e = Y.isPending();
+      (Y(), !e && r("qex")._("5883") === !0 && X());
+    }
+    function Z(e) {
       r("QPLSharing").emitPoint("PUBLISH_REQUEST", "VALIDATION_COMPLETED", {
         data: { string: { fragment_id: e.id, ad_object_id: e.ad_object_id } },
       });
       var t = r("AdsDraftFragmentValidationProvider")().get(e.id);
-      (t != null &&
-        t.fragment_version.toString() !== e.fragment_version.toString()) ||
-        (e.validation_status !==
-          r("AdDraftFragmentValidationStatus").NEEDS_VALIDATION && k(e.id),
-        j.set(e.id, e),
-        K());
+      if (
+        !(
+          t != null &&
+          t.fragment_version.toString() !== e.fragment_version.toString()
+        )
+      ) {
+        if (
+          e.validation_status !==
+          r("AdDraftFragmentValidationStatus").NEEDS_VALIDATION
+        )
+          T(e.id);
+        else {
+          var n,
+            o = (n = Q.get(e.id)) != null ? n : t;
+          o != null &&
+            o.validation_status !==
+              r("AdDraftFragmentValidationStatus").NEEDS_VALIDATION &&
+            I([e]);
+        }
+        (Q.set(e.id, e), J());
+      }
     }
-    function X(e, t, n) {
+    function ee(e, t, n) {
       (r("QPLSharing").emitPoint("PUBLISH_REQUEST", "DRAFT_DISCARDED", {
         data: { string: { draft_version: e.draft_version } },
       }),
         r("AdsDraftDraftDiscardedNotificationAction").dispatch(
           { draftID: n, draftVersion: e.draft_version },
           {
-            line: "987",
+            line: "1045",
             module: "AdsDraftPublishRealtimeClient.js",
             moduleID: i.id,
           },
         ));
     }
-    function Y() {
-      g && (r("clearTimeout")(g), (g = null));
+    function te() {
+      y != null && (r("clearTimeout")(y), (y = null));
     }
-    function J() {
-      (Y(), (g = r("setTimeout")(Z, m)));
+    function ne() {
+      (te(), (y = r("setTimeout")(re, _)));
     }
-    function Z() {
+    function re() {
       var e = r("AdsDraftPublishDataProvider")().draftID;
       r("FBLogger")("ads").warn(
         "Publish of %s might be stalled as there have not been realtime updates for a while (more details on https://fburl.com/rti/fnz52pwv). Falling back to getting status from the API directly",
         e,
       );
-      var t = r("filterMapKeysToArray")(y, function (e) {
+      var t = r("filterMapKeysToArray")(b, function (e) {
         return e === !1;
       });
       e != null &&
         (r("AdsDraftPublishDataManager").fetchAndDispatchPublishStatus(e, t),
         r("adsMgmtLogger")("realtime_publish_stalled", {}));
     }
-    function ee(e) {
+    function oe(e) {
       if (!e || !e.count) return null;
       var t = {};
       return (
@@ -672,16 +710,16 @@ __d(
         t
       );
     }
-    function te() {
+    function ae() {
       o("AdsDraftPublishQPLUserFlowLogging").logToAllPublishUserFlows({
         bool: { has_used_gqls: !0 },
       });
     }
-    ((l.__debug = b),
-      (l.isPublishStatusFinished = v),
-      (l.updatePublishStatus = S),
-      (l.init = R),
-      (l.bufferUntilPublishStatusFetched = L));
+    ((l.__debug = S),
+      (l.isPublishStatusFinished = R),
+      (l.updatePublishStatus = L),
+      (l.init = E),
+      (l.bufferUntilPublishStatusFetched = k));
   },
   98,
 );

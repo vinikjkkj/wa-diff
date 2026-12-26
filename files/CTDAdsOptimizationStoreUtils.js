@@ -3,7 +3,6 @@ __d(
   [
     "AdsPageStore",
     "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
-    "gkx",
     "justknobx",
     "qex",
   ],
@@ -17,15 +16,12 @@ __d(
             ? (t = r("AdsPageStore").getLoadObject(e)) == null
               ? void 0
               : t.getValue()
-            : null,
-        a =
-          (n =
-            o == null
-              ? void 0
-              : o.is_ctd_purchase_optimization_goal_eligible) != null
-            ? n
-            : !1;
-      return a ? r("gkx")("15078") : !1;
+            : null;
+      return (n =
+        o == null ? void 0 : o.is_ctd_purchase_optimization_goal_eligible) !=
+        null
+        ? n
+        : !1;
     }
     function s(e) {
       return e.is_eligible_for_ctd_sd_defaulting_md_expansion !== !0

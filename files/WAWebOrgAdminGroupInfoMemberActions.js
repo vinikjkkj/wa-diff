@@ -5,35 +5,37 @@ __d(
     function e(e) {
       var t = e.changeMemberRole,
         n = e.closeMember,
-        r = e.hasPrivateDirectory,
-        a = e.orgID,
-        i = e.orgName,
-        l = e.removePerson,
-        s = e.rosterEntries,
-        u = e.showMemberRole;
+        r = e.groupsByMemberLID,
+        a = e.hasPrivateDirectory,
+        i = e.orgID,
+        l = e.orgName,
+        s = e.removePerson,
+        u = e.rosterEntries,
+        c = e.showMemberRole;
       return {
         removePerson: function (t) {
           return o(
             "WAWebOrgAdminRemovePersonDialog.react",
           ).openOrgAdminRemovePersonDialog({
-            hasPrivateDirectory: r,
+            groupsByMemberLID: r,
+            hasPrivateDirectory: a,
             name: o("WAWebOrgAdminPersonName").getOrgAdminPersonName(
               t.member,
               t,
             ),
             onRemove: function (t) {
-              return void l(a, t).then(function (e) {
+              return void s(i, t).then(function (e) {
                 e && t.memberLID != null && n(t.memberLID);
               });
             },
-            orgName: i,
+            orgName: l,
             person: t,
-            rosterEntries: s,
+            rosterEntries: u,
           });
         },
         setMemberRole: function (n, r) {
           return void t(n, r).then(function (e) {
-            e && u(n.lid, r);
+            e && c(n.lid, r);
           });
         },
       };

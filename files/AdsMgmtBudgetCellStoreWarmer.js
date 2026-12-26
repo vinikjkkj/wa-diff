@@ -5,16 +5,23 @@ __d(
     "AdsPECampaignSelectors",
     "FBLogger",
     "getErrorSafe",
+    "observeRuntimeType",
     "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 50;
     function s() {
-      return r("qex")._("4698") === !0;
+      return r("qex")._("3451") === !0;
     }
     function u(t) {
-      if (s()) {
+      if (
+        (r("observeRuntimeType")(
+          t,
+          "AdsMgmtBudgetCellStoreWarmer.warmBudgetCellStores.filteredIDs",
+        ),
+        !!s())
+      ) {
         var n = t.campaignGroupIDs.slice(0, e);
         if (n.length > 0)
           try {

@@ -1,6 +1,6 @@
 __d(
   "ClickToWhatsAppAdsUnifiedEventsTypedLogger",
-  ["GeneratedLoggerUtils"],
+  ["GeneratedLoggerUtils_DO_NOT_USE"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "ClickToWhatsAppAdsUnifiedEventsLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "ClickToWhatsAppAdsUnifiedEventsLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "ClickToWhatsAppAdsUnifiedEventsLoggerConfig",
               this.$1,
               t,

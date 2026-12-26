@@ -8,18 +8,17 @@ __d(
     "AdsInsightsUnitPerLabelsStatic",
     "AdsInsightsUnitValueLabelsStatic",
     "AdsLandingPageViewsUtils",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     function e(e, t) {
       if (e === "action_values:onsite_conversion.purchase")
-        return s._(/*BTDS*/ "Meta Purchase Conversion Value");
+        return s._(/*BTDS*/ "");
       if (
         o("AdsLandingPageViewsUtils").shouldUseLPVToVisitsRebranding() &&
         (e === "landing_page_view" || e === "omni_landing_page_view")
       )
-        return s._(/*BTDS*/ "Visits");
+        return s._(/*BTDS*/ "");
       var n = r("AdsInsightsUnitLabelsStatic")[e];
       if (n) return t === !0 ? n.plural : n.singular;
     }
@@ -35,12 +34,12 @@ __d(
     }
     function p(e) {
       if (e === "action_values:onsite_conversion.purchase")
-        return s._(/*BTDS*/ "Per Meta Purchase Conversion Value");
+        return s._(/*BTDS*/ "");
       if (
         o("AdsLandingPageViewsUtils").shouldUseLPVToVisitsRebranding() &&
         (e === "landing_page_view" || e === "omni_landing_page_view")
       )
-        return s._(/*BTDS*/ "Per Visit");
+        return s._(/*BTDS*/ "");
       var t = r("AdsInsightsUnitPerLabelsStatic")[e];
       return t;
     }
@@ -53,9 +52,8 @@ __d(
               : r("AdsInsightsUnitValueLabelsStatic")[e]) != null
             ? t
             : null;
-      return e === r("AdsInsightsUnit").OMNI_PURCHASE_MARGIN &&
-        r("gkx")("18427")
-        ? s._(/*BTDS*/ "Profit, Purchases")
+      return e === r("AdsInsightsUnit").OMNI_PURCHASE_MARGIN
+        ? s._(/*BTDS*/ "")
         : n;
     }
     function f(e) {

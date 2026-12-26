@@ -482,10 +482,7 @@ __d(
             : s._(/*BTDS*/ "")
           : t
             ? _e
-            : e &&
-                o(
-                  "PromoAdsAdsManagerGatingAndExperimentUtils",
-                ).isShopifySyncEnabled()
+            : e
               ? s._(/*BTDS*/ "")
               : s._(/*BTDS*/ "");
     }

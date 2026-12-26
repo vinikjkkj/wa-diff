@@ -26,8 +26,20 @@ __d(
         return t.some(u);
       },
       d = function (t, n, o, a) {
-        var e = n.split("."),
-          i = t;
+        var e = n.split(".").map(function (e) {
+          var t = e[0] === ":";
+          return { key: t ? e.substr(1) : e, isArray: t };
+        });
+        if (
+          e.some(function (e) {
+            var t = e.key;
+            return (
+              t === "__proto__" || t === "constructor" || t === "prototype"
+            );
+          })
+        )
+          return t;
+        var i = t;
         for (
           r("observeRuntimeType")(
             i,
@@ -35,19 +47,13 @@ __d(
           );
           e.length > 1;
         ) {
-          var l = e[0];
-          (e.shift(),
-            l[0] === ":"
-              ? ((l = l.substr(1)), l in i || (i[l] = []))
-              : l in i || (i[l] = {}),
-            (i = i[l]));
+          var l = e[0],
+            s = l.isArray,
+            u = l.key;
+          (e.shift(), Object.hasOwn(i, u) || (i[u] = s ? [] : {}), (i = i[u]));
         }
-        var s = e[0];
-        return (
-          s[0] === ":" && (s = s.substr(1)),
-          (i[s] = { newValue: o, oldValue: a }),
-          t
-        );
+        var c = e[0].key;
+        return ((i[c] = { newValue: o, oldValue: a }), t);
       },
       m = function (t, n) {
         if (
@@ -216,7 +222,7 @@ __d(
           r("AdsInterfacesFieldUsageLogger").logForAnalytics("USAGE", C, {
             level: u,
             action: l,
-            specDiff: d,
+            spec_diff: d,
             fields: y,
             source: "PE",
             ad_object_ids: g,

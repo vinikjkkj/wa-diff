@@ -18,7 +18,12 @@ __d(
         draftID: r("LoadObject").empty({ creatorModuleID: i.id }),
         accountID: void 0,
         currentPageByLevel: r("createObjectFrom")(e, 0),
+        isLoadedSortReverseGuardEnabled: !1,
+        lastTableSortToggleID: 0,
+        loadedSortInfoByLevel: {},
+        pendingLoadedSortReverse: null,
         previousSortInfo: null,
+        selectedIDsMapByLevel: {},
       }),
       u = {
         initialState: s(),

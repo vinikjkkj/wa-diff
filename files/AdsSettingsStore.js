@@ -30,6 +30,7 @@ __d(
     "JSResource",
     "PerformanceSummaryConfirmChartSettingsActionFlux",
     "immutable",
+    "justknobx",
     "nullthrows",
     "promiseDone",
   ],
@@ -55,16 +56,16 @@ __d(
       p = 32,
       _ = 8,
       f = {};
-    function g(e, t) {
-      var n =
+    function g(e, t, n) {
+      var o =
         t === "DEFAULT_OFF" ? "OPTED_OUT" : t === "STICKY" ? "OPTED_IN" : null;
-      n != null &&
+      o != null &&
         r("promiseDone")(
           r("JSResource")("AdsAdAccountSettingsStore")
             .__setRef("AdsSettingsStore")
             .load()
             .then(function (t) {
-              return t.updateFeatureStickyStatus(e, "text_generation", n);
+              return t.updateFeatureStickyStatus(e, n, o);
             }),
         );
     }
@@ -265,7 +266,7 @@ __d(
                   (e.text_variations_opt_in_out_ts = n.optInOrOutTimestamp),
                   e),
                 ),
-                g(n.accountID, n.optInActionType),
+                g(n.accountID, n.optInActionType, "text_generation"),
                 t
               );
             case r("AdsTextGenerationHeadlineSetStickyOptOutActionFlux")
@@ -279,6 +280,8 @@ __d(
                   (o.text_variations_hl_opt_in_out_ts = n.optInOrOutTimestamp),
                   o),
                 ),
+                r("justknobx")._("1638") &&
+                  g(n.accountID, n.optInActionType, "text_generation:headline"),
                 t
               );
             case r("AdsTextGenerationSetPersonaStickyStatusActionFlux")

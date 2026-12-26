@@ -1819,6 +1819,13 @@ __d(
                                           alias: null,
                                           args: null,
                                           kind: "ScalarField",
+                                          name: "whatsapp_pn_fix_block_reason",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
                                           name: "default_whatsapp_phone_number",
                                           storageKey: null,
                                         },
@@ -2082,7 +2089,7 @@ __d(
           ],
         },
         params: {
-          id: "30418117857776514",
+          id: "29866616959694688",
           metadata: {},
           name: "AdsMgmtCampaignDynamicStoreSourceFieldErrorTier1ServerQuery",
           operationKind: "query",

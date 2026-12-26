@@ -1,6 +1,6 @@
 __d(
   "PACFBExistingPostDataManager",
-  ["AdsGraphAPI", "FBLogger"],
+  ["AdsGraphAPI", "FBLogger", "observeRuntimeType"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function () {
@@ -35,6 +35,10 @@ __d(
         var t = e.prototype;
         return (
           (t.convertPostToAssetFeedSpec = function (t, n, a) {
+            r("observeRuntimeType")(
+              a,
+              "PACFBExistingPostDataManager.convertPostToAssetFeedSpec.instagramActorID",
+            );
             var e = [
               "asset_feed_spec_from_existing_post",
               "object_story_id(" + n + ")",

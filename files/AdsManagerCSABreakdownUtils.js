@@ -1,19 +1,19 @@
 __d(
   "AdsManagerCSABreakdownUtils",
-  ["AdsValueGkUtils"],
-  function (t, n, r, o, a, i, l) {
+  [],
+  function (t, n, r, o, a, i) {
     "use strict";
     function e() {
-      return o("AdsValueGkUtils").isAccountEligibleForVAR();
+      return !0;
     }
-    function s(e) {
+    function l(e) {
       return e == null
         ? !1
         : e.some(function (e) {
             return e === "user_persona_id" || e === "user_persona_name";
           });
     }
-    ((l.isCSAVARBreakdownEnabled = e), (l.isViewingVARBreakdown = s));
+    ((i.isCSAVARBreakdownEnabled = e), (i.isViewingVARBreakdown = l));
   },
-  98,
+  66,
 );

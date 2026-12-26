@@ -1,7 +1,7 @@
 __d(
   "AdsPENavSectionToSelectionSelectorMap",
   [
-    "AdsPENavigationUtils",
+    "AdsAdObjectIDUtils",
     "AdsSelectionLevelSelectors",
     "adsCreateSelector",
     "adsCreateStoreSelector",
@@ -16,11 +16,19 @@ __d(
     "adsMgmtCampaignSelectionSelector",
     "adsPENavSectionToSelectionSelectorMapUtils",
     "immutable",
+    "navSectionSelectorUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = (e = r("adsCreateSelector"))(
+      s = r("adsCreateStoreSelector")(
+        [],
+        function (t) {
+          return t;
+        },
+        { name: i.id + ".sourceNavSectionSelector" },
+      ),
+      u = (e = r("adsCreateSelector"))(
         [
           r("adsCreateStoreSelector")(
             [],
@@ -46,27 +54,16 @@ __d(
         },
         { name: i.id + ".selectAllClickedSelector" },
       ),
-      u = e(
-        [
-          r("adsCreateStoreSelector")(
-            [],
-            function (t) {
-              return t;
-            },
-            { name: i.id },
-          ),
-          o("AdsSelectionLevelSelectors").adsEditorLevelSelector,
-        ],
+      c = e(
+        [s, o("AdsSelectionLevelSelectors").adsEditorLevelSelector],
         function (t, n) {
-          return t === "PACKAGE_AD_CREATION"
-            ? r("AdsPENavigationUtils").getNavSectionFromAdObjectLevel(n)
-            : t;
+          return o("navSectionSelectorUtils").navSection(t, n);
         },
         { name: i.id + ".navSectionSelector" },
       ),
-      c = e(
+      d = e(
         [
-          u,
+          c,
           o("adsMgmtAdgroupSelectedIdsSelector")
             .adsMgmtAdgroupSelectedIdsSelector,
           o("adsMgmtCampaignSelectedIdsSelector")
@@ -84,7 +81,46 @@ __d(
         },
         { name: i.id + ".selectedIDsSelector" },
       ),
-      d = e(
+      m = e(
+        [s, o("AdsSelectionLevelSelectors").adsEditorLevelSelector],
+        function (t, n) {
+          return t !== "PACKAGE_AD_CREATION"
+            ? t
+            : n === "ad"
+              ? "L1"
+              : n === "ad_set"
+                ? "L2"
+                : n === "campaign"
+                  ? "L3"
+                  : null;
+        },
+        { name: i.id + ".strongSelectionSourceSectionSelector" },
+      ),
+      p = e(
+        [
+          m,
+          o("adsMgmtAdgroupSelectedIdsSelector")
+            .adsMgmtAdgroupSelectedIdsSelector,
+          o("adsMgmtCampaignSelectedIdsSelector")
+            .adsMgmtCampaignSelectedIdsSelector,
+          o("adsMgmtCampaignGroupSelectedIdsSelector")
+            .adsMgmtCampaignGroupSelectedIdsSelector,
+        ],
+        function (t, n, r, a) {
+          return t === "L1"
+            ? o("AdsAdObjectIDUtils").fromFBIDsAndAdObjectLevel(n, "ad")
+            : t === "L2"
+              ? o("AdsAdObjectIDUtils").fromFBIDsAndAdObjectLevel(r, "ad_set")
+              : t === "L3"
+                ? o("AdsAdObjectIDUtils").fromFBIDsAndAdObjectLevel(
+                    a,
+                    "campaign",
+                  )
+                : [];
+        },
+        { name: i.id + ".selectedStrongIDsSelector" },
+      ),
+      _ = e(
         [
           r("adsCreateStoreSelector")(
             [],
@@ -110,10 +146,12 @@ __d(
         },
         { name: i.id + ".selectionSelector" },
       );
-    ((l.selectAllClickedSelector = s),
-      (l.navSectionSelector = u),
-      (l.selectedIDsSelector = c),
-      (l.selectionSelector = d));
+    ((l.sourceNavSectionSelector = s),
+      (l.selectAllClickedSelector = u),
+      (l.navSectionSelector = c),
+      (l.selectedIDsSelector = d),
+      (l.selectedStrongIDsSelector = p),
+      (l.selectionSelector = _));
   },
   98,
 );

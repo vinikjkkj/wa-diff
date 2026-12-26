@@ -150,21 +150,6 @@ __d(
               ) || this),
             (t.$PEAppLogger$p_2 = !!m),
             (t.$PEAppLogger$p_3 = m === "trace"),
-            (t.logJavaScriptError = function (e, n, r, o) {
-              var a = {
-                  error_message: e.message,
-                  error_type: e.name,
-                  stack_trace: e.stack,
-                  js_error_category: n,
-                  error_data: JSON.stringify(e),
-                },
-                i = babelHelpers.extends({}, a, o);
-              t.logForAnalytics(
-                "errors",
-                r != null && r !== "" ? r : "javascript_error",
-                i,
-              );
-            }),
             C && C.MAX_EVENTS_PER_SECOND !== 0)
           ) {
             var n = r("createLogSuppressor")(C),
@@ -261,6 +246,21 @@ __d(
           }),
           (n.logForUserAction = function (t) {
             this.logForAnalytics("user_action", t);
+          }),
+          (n.logJavaScriptError = function (t, n, r, o) {
+            var e = {
+                error_message: t.message,
+                error_type: t.name,
+                stack_trace: t.stack,
+                js_error_category: n,
+                error_data: JSON.stringify(t),
+              },
+              a = babelHelpers.extends({}, e, o);
+            this.logForAnalytics(
+              "errors",
+              r != null && r !== "" ? r : "javascript_error",
+              a,
+            );
           }),
           (n.$PEAppLogger$p_4 = function (t, n, o) {
             if (n === "log_throttled" || !this.$PEAppLogger$p_1) return !1;

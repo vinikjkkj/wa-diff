@@ -14,11 +14,11 @@ __d(
       if (n != null) return n;
       switch (e) {
         case "campaign":
-          return s._(/*BTDS*/ "Campaign published");
+          return s._(/*BTDS*/ "");
         case "ad_set":
-          return s._(/*BTDS*/ "Ad set published");
+          return s._(/*BTDS*/ "");
         case "ad":
-          return s._(/*BTDS*/ "Ad published");
+          return s._(/*BTDS*/ "");
         default:
           return null;
       }

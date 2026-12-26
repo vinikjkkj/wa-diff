@@ -22,6 +22,13 @@ __d(
         return [];
       },
       "DRAFT_PUBLISH_FRAGMENT_STARTED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

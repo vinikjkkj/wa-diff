@@ -22,6 +22,13 @@ __d(
         return [];
       },
       "AdsDraft.DRAFT_FRAGMENT.TOO_MANY_FRAGMENTS_IN_DRAFT",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

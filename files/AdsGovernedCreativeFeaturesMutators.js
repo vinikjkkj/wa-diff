@@ -6,9 +6,12 @@ __d(
     "AdsAdgroupRecordAccessors",
     "AdsAppExperienceEnrollmentReplyUtils",
     "AdsAssetFeedSpecEnrollmentReplyUtils",
+    "AdsCreativeEnrollmentOperationUtils",
     "AdsMediaSourcingSpecEnrollmentReplyUtils",
     "ApiDynamicCreativeOptimizationTypes",
+    "ContextualMultiAdsActionMetadataType",
     "areEqual",
+    "castToEnum",
     "gkx",
     "ifRequired",
     "immutable",
@@ -188,7 +191,7 @@ __d(
           return t;
         var _ = [].concat(s, ["carousel_to_video"]),
           f = (c = t.getIn(_)) == null ? void 0 : c.toJS(),
-          h = T(i, _.slice(1));
+          h = D(i, _.slice(1));
         if (!(e || (e = r("areEqual")))(f, h)) return null;
         var y = p.length === 0 || p.includes("manual_uploads"),
           b = babelHelpers.extends({}, g(f), {
@@ -227,7 +230,7 @@ __d(
               if (c == null) return 0;
               var d = [].concat(s, [n]),
                 m = g((o = L.getIn(d)) == null ? void 0 : o.toJS()),
-                p = g(T(i, d.slice(1)));
+                p = g(D(i, d.slice(1)));
               if (
                 !(e || (e = r("areEqual")))(m.enroll_status, p.enroll_status) ||
                 !(e || (e = r("areEqual")))(
@@ -257,15 +260,15 @@ __d(
           if (((k = E()), k !== 0 && k)) return k.v;
       }
       if (n === "da_collection" && u) {
-        var D,
+        var T,
           x,
           $,
           P =
-            (D =
+            (T =
               (x = L.creative) == null || (x = x.asset_feed_spec) == null
                 ? void 0
                 : x.toJS()) != null
-              ? D
+              ? T
               : null,
           N = ($ = g(i).asset_feed_spec) != null ? $ : null;
         if (!(e || (e = r("areEqual")))(P, N)) return null;
@@ -289,16 +292,16 @@ __d(
       var a,
         i = ["creative"].concat(t);
       if (n == null)
-        return o != null && T(o, t) == null
+        return o != null && D(o, t) == null
           ? e
           : e.getIn(i) != null
             ? e.deleteIn(i)
             : e;
-      if (o != null && T(o, t) != null && e.getIn(i) == null) return e;
+      if (o != null && D(o, t) != null && e.getIn(i) == null) return e;
       var l =
           o == null
             ? n
-            : g(h((a = e.getIn(i)) == null ? void 0 : a.toJS(), T(o, t), n)),
+            : g(h((a = e.getIn(i)) == null ? void 0 : a.toJS(), D(o, t), n)),
         s = e.getSubRecordClass(i),
         u = s != null ? new s(l) : r("immutable").fromJS(l);
       return r("immutable").is(e.getIn(i), u) ? e : e.setIn(i, u);
@@ -311,7 +314,7 @@ __d(
         p = o("AdsAssetFeedSpecEnrollmentReplyUtils").mergeAssetFeedSpecReply(
           d,
           m,
-          T(l, a),
+          D(l, a),
           i,
         );
       if (p == null || (e || (e = r("areEqual")))(p, m != null ? m : null))
@@ -326,7 +329,7 @@ __d(
       var c;
       if (!d() || l == null || i == null) return t;
       var m = (c = t.getIn(n)) == null ? void 0 : c.toJS(),
-        p = T(l, a),
+        p = D(l, a),
         _ =
           a.length === 3
             ? o(
@@ -380,7 +383,9 @@ __d(
           h === "carousel" ||
           h === "sa_collection" ||
           h === "da_collection" ||
-          h === "video_slideshow",
+          h === "video_slideshow" ||
+          h === "single_media" ||
+          h === "catalog_single_media",
         S =
           (c = t.getIn(["creative", "format_transformation_spec"])) != null
             ? c
@@ -463,46 +468,175 @@ __d(
       var P = v(t, h, L, $, a, s, u);
       return P == null ? t : E(P, h, R, $);
     }
-    function I(e, t, n, a, i, l, c, d) {
-      c === void 0 && (c = !1);
-      var m = e;
+    function I(e, t, n) {
+      var a;
+      if (t == null || !u()) return e;
+      var i = g(
+          D(
+            n,
+            o("AdsCreativeEnrollmentOperationUtils")
+              .BIZ_AI_PROMPTS_ENROLLMENT_PATH,
+          ),
+        ),
+        l =
+          (a = e.creative) == null ||
+          (a = a.biz_ai) == null ||
+          (a = a.capabilities) == null
+            ? void 0
+            : a.prompts,
+        s = g(t).enroll_status;
+      if (
+        l == null ||
+        l.enroll_status !== i.enroll_status ||
+        l.action_metadata !== i.action_metadata ||
+        (s !== "OPT_IN" && s !== "OPT_OUT")
+      )
+        return e;
+      var c = r("castToEnum")(
+        g(t).action_metadata,
+        r("ContextualMultiAdsActionMetadataType"),
+        null,
+      );
+      if (c == null) return e;
+      var d = r("AdsAdgroupRecordAccessors").creative.biz_ai.capabilities
+          .prompts,
+        m = e;
+      if (l.enroll_status !== s) {
+        var p;
+        m = d.enroll_status.set(s, m);
+        var _ =
+          (p = e.creative) == null ||
+          (p = p.degrees_of_freedom_spec) == null ||
+          (p = p.creative_features_spec) == null
+            ? void 0
+            : p.biz_ai;
+        i.action_metadata === "MANUAL" &&
+          _ != null &&
+          _.enroll_status === i.enroll_status &&
+          (m = r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.degrees_of_freedom_spec.creative_features_spec.biz_ai.enroll_status.set(
+            s,
+          )(m));
+      }
+      return l.action_metadata !== c ? d.action_metadata.set(c, m) : m;
+    }
+    function T(t, n, a, i, l, c, d, m, p, _) {
+      d === void 0 && (d = !1);
+      var f = t;
       return (
-        t == null ||
-          t.forEach(function (e, t) {
-            var p,
-              _ =
-                (p = a == null ? void 0 : a.get(t)) != null
-                  ? p
-                  : [].concat(s.slice(1), [t]),
-              f = ["creative"].concat(_);
-            if (_[0] === "app_experience_spec") {
-              m = L(m, f, _, e, n, d, t);
+        n == null ||
+          n.forEach(function (t, n) {
+            var h,
+              y =
+                (h = i == null ? void 0 : i.get(n)) != null
+                  ? h
+                  : [].concat(s.slice(1), [n]),
+              C = ["creative"].concat(y);
+            if (y[0] === "biz_ai" || n === "biz_ai:prompts") {
+              n === "biz_ai:prompts" &&
+                (e || (e = r("areEqual")))(
+                  y,
+                  o("AdsCreativeEnrollmentOperationUtils")
+                    .BIZ_AI_PROMPTS_ENROLLMENT_PATH,
+                ) &&
+                (f = I(f, t, a));
               return;
             }
-            if (_[0] === "media_sourcing_spec") {
-              var g;
-              if (!u() || n == null || e == null) return;
-              var h = (g = m.getIn(f)) == null ? void 0 : g.toJS(),
-                y = o(
+            if (
+              y[0] === "contextual_multi_ads" ||
+              n === "contextual_multi_ads"
+            ) {
+              n === "contextual_multi_ads" &&
+                (e || (e = r("areEqual")))(
+                  y,
+                  o("AdsCreativeEnrollmentOperationUtils")
+                    .MULTI_ADVERTISER_ADS_ENROLLMENT_PATH,
+                ) &&
+                r("ifRequired")(
+                  "AdsMultiAdvertiserAdsEnrollmentMutators",
+                  function (e) {
+                    f = e.applyMultiAdvertiserAdsReply(f, t, a);
+                  },
+                );
+              return;
+            }
+            if (
+              y[0] === "destination_spec" ||
+              n === "destination:product_browsing" ||
+              n === "destination:website_optimization"
+            ) {
+              (n === "destination:product_browsing" &&
+                (e || (e = r("areEqual")))(
+                  y,
+                  o("AdsCreativeEnrollmentOperationUtils")
+                    .PRODUCT_BROWSING_CTA_ENROLLMENT_PATH,
+                ) &&
+                t != null &&
+                _ != null &&
+                r("ifRequired")(
+                  "AdsProductBrowsingCTAEnrollmentDecisions",
+                  function (e) {
+                    f = e.applyProductBrowsingCTAReply(f, g(D(a, y)), g(t), _);
+                  },
+                ),
+                n === "destination:website_optimization" &&
+                  (e || (e = r("areEqual")))(
+                    y,
+                    o("AdsCreativeEnrollmentOperationUtils")
+                      .WEBSITE_DESTINATION_OPTIMIZATION_ENROLLMENT_PATH,
+                  ) &&
+                  t != null &&
+                  p != null &&
+                  r("ifRequired")(
+                    "AdsWebsiteDestinationOptimizationEnrollmentMutators",
+                    function (e) {
+                      f = e.applyWebsiteDestinationOptimizationReply(
+                        f,
+                        g(D(a, y)),
+                        g(t),
+                        p,
+                      );
+                    },
+                  ));
+              return;
+            }
+            if (n === "promotions") {
+              r("ifRequired")("AdsStaticPromotionsSpecMutators", function (n) {
+                u() &&
+                  (e || (e = r("areEqual")))(y, n.PROMOTIONS_ENROLLMENT_PATH) &&
+                  (f = n.applyStaticPromotionsReply(f, t, g(D(a, y))));
+              });
+              return;
+            }
+            if (y[0] === "app_experience_spec") {
+              f = L(f, C, y, t, a, m, n);
+              return;
+            }
+            if (y[0] === "media_sourcing_spec") {
+              var b;
+              if (!u() || a == null || t == null) return;
+              var v = (b = f.getIn(C)) == null ? void 0 : b.toJS(),
+                E = o(
                   "AdsMediaSourcingSpecEnrollmentReplyUtils",
-                ).mergeMediaSourcingSpecReply(h, T(n, _), e);
-              y !== h && (m = m.setIn(f, r("immutable").fromJS(y)));
+                ).mergeMediaSourcingSpecReply(v, D(a, y), t);
+              E !== v && (f = f.setIn(C, r("immutable").fromJS(E)));
               return;
             }
-            if (_[0] === "asset_feed_spec") {
-              m = R(m, f, _, e, n);
+            if (y[0] === "asset_feed_spec") {
+              f = R(f, C, y, t, a);
               return;
             }
-            if (_[0] === "format_transformation_spec") {
-              m = k(m, _, e, n, t, i, l, c);
+            if (y[0] === "format_transformation_spec") {
+              f = k(f, y, t, a, n, l, c, d);
               return;
             }
-            m = S(m, _, e, n);
+            f = S(f, y, t, a);
           }),
-        m
+        f
       );
     }
-    function T(e, t) {
+    function D(e, t) {
       return t.reduce(function (e, t) {
         return g(e)[t];
       }, e);
@@ -514,7 +648,7 @@ __d(
       (l.getGovernedCreativeFeatureNames = p),
       (l.getUneditedGovernedCreativeFeatures = _),
       (l.mutateAdgroupToKeepGovernedFeatureReasons = f),
-      (l.mutateAdgroupForGovernedCreativeFeatures = I));
+      (l.mutateAdgroupForGovernedCreativeFeatures = T));
   },
   98,
 );

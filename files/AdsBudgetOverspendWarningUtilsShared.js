@@ -48,20 +48,14 @@ __d(
         l,
       );
       return a
-        ? s._(
-            /*BTDS*/ "Your {budgetType} ad set budget of {budget} looks higher than usual. If it's correct, you can ignore this warning.",
-            [
-              s._param("budgetType", i ? "lifetime" : "daily"),
-              s._param("budget", u),
-            ],
-          )
-        : s._(
-            /*BTDS*/ "Your {budgetType} campaign budget of {budget} looks higher than usual. If it's correct, you can ignore this warning.",
-            [
-              s._param("budgetType", i ? "lifetime" : "daily"),
-              s._param("budget", u),
-            ],
-          );
+        ? s._(/*BTDS*/ "", [
+            s._param("budgetType", i ? "lifetime" : "daily"),
+            s._param("budget", u),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._param("budgetType", i ? "lifetime" : "daily"),
+            s._param("budget", u),
+          ]);
     }
     ((l.generateCampaignOverspendWarning = e),
       (l.generateCampaignGroupOverspendWarning = u),

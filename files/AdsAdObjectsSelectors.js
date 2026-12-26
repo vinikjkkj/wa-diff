@@ -160,7 +160,9 @@ __d(
               adObjectLevel: c,
             });
           if (d.isLoading())
-            return r("LoadObject").loading({ creatorModuleID: i.id });
+            return r("LoadObject").loading(
+              r("LoadObject").forwardMetadata(d, i.id),
+            );
           var m = d.getValueEnforcing(),
             _;
           switch (c) {
@@ -203,7 +205,9 @@ __d(
               adObjectLevel: "ad",
             });
           if (s.isLoading())
-            return r("LoadObject").loading({ creatorModuleID: i.id });
+            return r("LoadObject").loading(
+              r("LoadObject").forwardMetadata(s, i.id),
+            );
           var u = s.getValueEnforcing();
           return r("LoadObject").withValue(
             r("immutable").Map(
@@ -230,7 +234,9 @@ __d(
               adObjectLevel: "ad_set",
             });
           if (o.isLoading())
-            return r("LoadObject").loading({ creatorModuleID: i.id });
+            return r("LoadObject").loading(
+              r("LoadObject").forwardMetadata(o, i.id),
+            );
           var a = o.getValueEnforcing();
           return r("LoadObject").withValue(
             r("immutable").Map(

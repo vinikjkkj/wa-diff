@@ -44,22 +44,6 @@ __d(
           );
           break;
         case r("AYMTClientSideChannelNames")
-          .AYMT_MARKETING_MESSAGES_AUTO_PLACEMENT_DUPLICATION_EDUCATION_CHANNEL:
-          r("JSResource").loadAll(
-            [
-              r("JSResource")(
-                "MessageMarketingAutoPlacementEducationAYMTTipsLoadedAction",
-              ).__setRef("AYMTTipActions"),
-            ],
-            function (n) {
-              return n.dispatch(
-                { channelName: t, tips: e },
-                { line: "60", module: "AYMTTipActions.js", moduleID: i.id },
-              );
-            },
-          );
-          break;
-        case r("AYMTClientSideChannelNames")
           .AYMT_MARKETING_MESSAGES_DUPLICATION_UPSELL_CHANNEL:
           r("JSResource").loadAll(
             [
@@ -70,7 +54,7 @@ __d(
             function (n) {
               return n.dispatch(
                 { channelName: t, tips: e },
-                { line: "70", module: "AYMTTipActions.js", moduleID: i.id },
+                { line: "56", module: "AYMTTipActions.js", moduleID: i.id },
               );
             },
           );
@@ -86,7 +70,7 @@ __d(
             function (n) {
               return n.dispatch(
                 { channelName: t, tips: e },
-                { line: "84", module: "AYMTTipActions.js", moduleID: i.id },
+                { line: "70", module: "AYMTTipActions.js", moduleID: i.id },
               );
             },
           );
@@ -105,11 +89,11 @@ __d(
         a.tip != null
           ? r("AdsPrivacyGuidanceFrameworkTipsLoadedV2Action").dispatch(
               { channelName: t, tips: e, params: a },
-              { line: "103", module: "AYMTTipActions.js", moduleID: i.id },
+              { line: "89", module: "AYMTTipActions.js", moduleID: i.id },
             )
           : r("AdsPrivacyGuidanceFrameworkTipsLoadedAction").dispatch(
               { channelName: t, tips: e, params: n },
-              { line: "109", module: "AYMTTipActions.js", moduleID: i.id },
+              { line: "95", module: "AYMTTipActions.js", moduleID: i.id },
             ));
     }
     function d(e, t, n, o, a, l) {
@@ -125,7 +109,7 @@ __d(
             (a == null ? void 0 : a()) !== !1 &&
               (n.dispatch(
                 { channelName: t, paginationEnabled: o === !0, tips: e },
-                { line: "139", module: "AYMTTipActions.js", moduleID: i.id },
+                { line: "125", module: "AYMTTipActions.js", moduleID: i.id },
               ),
               l == null || l());
           },
@@ -144,7 +128,7 @@ __d(
             function (n) {
               return n.dispatch(
                 { channelName: t, tips: e },
-                { line: "155", module: "AYMTTipActions.js", moduleID: i.id },
+                { line: "141", module: "AYMTTipActions.js", moduleID: i.id },
               );
             },
           );
@@ -160,7 +144,7 @@ __d(
             function (n) {
               return n.dispatch(
                 { channelName: t, tips: e },
-                { line: "162", module: "AYMTTipActions.js", moduleID: i.id },
+                { line: "148", module: "AYMTTipActions.js", moduleID: i.id },
               );
             },
           );
@@ -183,7 +167,7 @@ __d(
                   (r.dispatch(
                     { adAccountID: n.ad_account_id, channelName: t, tips: e },
                     {
-                      line: "186",
+                      line: "172",
                       module: "AYMTTipActions.js",
                       moduleID: i.id,
                     },
@@ -206,7 +190,7 @@ __d(
                   (n.dispatch(
                     { channelName: t, tips: e },
                     {
-                      line: "202",
+                      line: "188",
                       module: "AYMTTipActions.js",
                       moduleID: i.id,
                     },
@@ -229,7 +213,7 @@ __d(
                   (n.dispatch(
                     { channelName: t, tips: e },
                     {
-                      line: "217",
+                      line: "203",
                       module: "AYMTTipActions.js",
                       moduleID: i.id,
                     },
@@ -257,13 +241,11 @@ __d(
           );
         case r("AYMTClientSideChannelNames").AYMT_CREATOR_MONETIZATION_CHANNEL:
           return (
-            (e || (e = r("AdsDataAtom"))).dispatch({
-              action: {
-                channelName: n,
-                tips: t,
-                type: o("CreatorMonetizationAymtActionTypes")
-                  .CreatorMonetizationAymtActionTypes.TIPS_LOADED,
-              },
+            (e || (e = r("AdsDataAtom"))).dispatchAction({
+              channelName: n,
+              tips: t,
+              type: o("CreatorMonetizationAymtActionTypes")
+                .CreatorMonetizationAymtActionTypes.TIPS_LOADED,
             }),
             !0
           );
@@ -292,13 +274,89 @@ __d(
           return !1;
       }
     }
-    function f(e, t, n, a, l, f, g, h, y) {
-      var C = !1,
-        b = function () {
-          C || ((C = !0), y == null || y());
+    function f(e, t) {
+      switch (t) {
+        case r("AYMTClientSideChannelNames")
+          .AYMT_WAMO_MANUAL_PLACEMENT_CONFIRMATION_MODAL_CHANNEL:
+          return (
+            r("JSResource").loadAll(
+              [
+                r("JSResource")("AdsWAMOPEModalAYMTTipsLoadedAction").__setRef(
+                  "AYMTTipActions",
+                ),
+              ],
+              function (n) {
+                return n.dispatch(
+                  { channelName: t, tips: e },
+                  { line: "265", module: "AYMTTipActions.js", moduleID: i.id },
+                );
+              },
+            ),
+            !0
+          );
+        case r("AYMTClientSideChannelNames")
+          .AYMT_BUSINESS_SUPPORT_BANNER_CHANNEL:
+          return (
+            r("JSResource").loadAll(
+              [
+                r("JSResource")(
+                  "BusinessSupportBannerTipsLoadedAction",
+                ).__setRef("AYMTTipActions"),
+              ],
+              function (n) {
+                return n.dispatch(
+                  { channelName: t, tips: e },
+                  { line: "275", module: "AYMTTipActions.js", moduleID: i.id },
+                );
+              },
+            ),
+            !0
+          );
+        case r("AYMTClientSideChannelNames").AYMT_UBS_WHATS_APP_SECTION_CHANNEL:
+          return (
+            r("JSResource").loadAll(
+              [
+                r("JSResource")(
+                  "UBSWhatsAppSectionAYMTTipsLoadedAction",
+                ).__setRef("AYMTTipActions"),
+              ],
+              function (n) {
+                return n.dispatch(
+                  { channelName: t, tips: e },
+                  { line: "285", module: "AYMTTipActions.js", moduleID: i.id },
+                );
+              },
+            ),
+            !0
+          );
+        case r("AYMTClientSideChannelNames").AYMT_PARTNER_SHOWCASE_CHANNEL:
+          return (
+            r("JSResource").loadAll(
+              [
+                r("JSResource")("PartnerShowcaseAYMTTipsLoadedAction").__setRef(
+                  "AYMTTipActions",
+                ),
+              ],
+              function (n) {
+                return n.dispatch(
+                  { channelName: t, tips: e },
+                  { line: "295", module: "AYMTTipActions.js", moduleID: i.id },
+                );
+              },
+            ),
+            !0
+          );
+        default:
+          return !1;
+      }
+    }
+    function g(e, t, n, a, l, g, h, y, C) {
+      var b = !1,
+        v = function () {
+          b || ((b = !0), C == null || C());
         };
       if (
-        (d(e, t, f, g, h, b),
+        (d(e, t, g, h, y, v),
         o(
           "WhatsAppManagerGrowthCardAYMTTypes",
         ).isWhatsAppManagerOverviewCardChannel(t))
@@ -308,12 +366,16 @@ __d(
             .WhatsAppManagerGrowthCardsDispatcher && n.receiveTips(t, e);
         return;
       }
-      if (!_(e, t, a) && !p(e, t, l, b, h)) {
+      if (!_(e, t, a) && !p(e, t, l, v, y)) {
+        if (f(e, t)) {
+          v();
+          return;
+        }
         switch (t) {
           case r("AYMTClientSideChannelNames").AYMT_ASSET_LIBRARY_CHANNEL:
             r("AssetLibraryAYMTTipsLoadedAction").dispatch(
               { channelName: t, tips: e },
-              { line: "325", module: "AYMTTipActions.js", moduleID: i.id },
+              { line: "363", module: "AYMTTipActions.js", moduleID: i.id },
             );
             break;
           case r("AYMTClientSideChannelNames")
@@ -322,13 +384,13 @@ __d(
             .AYMT_CAMPAIGN_MANAGER_MEGAPHONE_CHANNEL:
             r("AdsAymtTipLoadedDataAction").dispatch(
               { data: { channelName: t, tips: e } },
-              { line: "332", module: "AYMTTipActions.js", moduleID: i.id },
+              { line: "370", module: "AYMTTipActions.js", moduleID: i.id },
             );
             break;
           case r("AYMTClientSideChannelNames").AYMT_BUSINESS_MANAGER_CHANNEL:
             r("BizHomeAYMTTipsLoadedAction").dispatch(
               { channelName: t, tips: e },
-              { line: "337", module: "AYMTTipActions.js", moduleID: i.id },
+              { line: "375", module: "AYMTTipActions.js", moduleID: i.id },
             );
             break;
           case r("AYMTClientSideChannelNames")
@@ -356,7 +418,7 @@ __d(
               function (n) {
                 return n.dispatch(
                   { channelName: t, tips: e },
-                  { line: "364", module: "AYMTTipActions.js", moduleID: i.id },
+                  { line: "402", module: "AYMTTipActions.js", moduleID: i.id },
                 );
               },
             );
@@ -372,69 +434,6 @@ __d(
             u(e, t);
             break;
           case r("AYMTClientSideChannelNames")
-            .AYMT_WAMO_MANUAL_PLACEMENT_CONFIRMATION_MODAL_CHANNEL:
-            r("JSResource").loadAll(
-              [
-                r("JSResource")("AdsWAMOPEModalAYMTTipsLoadedAction").__setRef(
-                  "AYMTTipActions",
-                ),
-              ],
-              function (n) {
-                return n.dispatch(
-                  { channelName: t, tips: e },
-                  { line: "380", module: "AYMTTipActions.js", moduleID: i.id },
-                );
-              },
-            );
-            break;
-          case r("AYMTClientSideChannelNames")
-            .AYMT_BUSINESS_SUPPORT_BANNER_CHANNEL:
-            r("JSResource").loadAll(
-              [
-                r("JSResource")(
-                  "BusinessSupportBannerTipsLoadedAction",
-                ).__setRef("AYMTTipActions"),
-              ],
-              function (n) {
-                return n.dispatch(
-                  { channelName: t, tips: e },
-                  { line: "390", module: "AYMTTipActions.js", moduleID: i.id },
-                );
-              },
-            );
-            break;
-          case r("AYMTClientSideChannelNames")
-            .AYMT_UBS_WHATS_APP_SECTION_CHANNEL:
-            r("JSResource").loadAll(
-              [
-                r("JSResource")(
-                  "UBSWhatsAppSectionAYMTTipsLoadedAction",
-                ).__setRef("AYMTTipActions"),
-              ],
-              function (n) {
-                return n.dispatch(
-                  { channelName: t, tips: e },
-                  { line: "400", module: "AYMTTipActions.js", moduleID: i.id },
-                );
-              },
-            );
-            break;
-          case r("AYMTClientSideChannelNames").AYMT_PARTNER_SHOWCASE_CHANNEL:
-            r("JSResource").loadAll(
-              [
-                r("JSResource")("PartnerShowcaseAYMTTipsLoadedAction").__setRef(
-                  "AYMTTipActions",
-                ),
-              ],
-              function (n) {
-                return n.dispatch(
-                  { channelName: t, tips: e },
-                  { line: "410", module: "AYMTTipActions.js", moduleID: i.id },
-                );
-              },
-            );
-            break;
-          case r("AYMTClientSideChannelNames")
             .AYMT_WHATSAPP_MANAGER_GUIDANCE_CARD_CHANNEL:
             r("JSResource").loadAll(
               [
@@ -445,7 +444,7 @@ __d(
               function (n) {
                 return n.dispatch(
                   { channelName: t, requestParams: l, tips: e },
-                  { line: "420", module: "AYMTTipActions.js", moduleID: i.id },
+                  { line: "418", module: "AYMTTipActions.js", moduleID: i.id },
                 );
               },
             );
@@ -464,16 +463,16 @@ __d(
             );
             break;
           default: {
-            var v = new Error(
+            var S = new Error(
               "Unregistered %s channel for AYMTTipActions.dispatchTips",
             );
-            throw (v.stack, v);
+            throw (S.stack, S);
           }
         }
-        s.has(t) || b();
+        s.has(t) || v();
       }
     }
-    function g(t, n, a) {
+    function h(t, n, a) {
       if (
         o(
           "WhatsAppManagerGrowthCardAYMTTypes",
@@ -486,12 +485,10 @@ __d(
       }
       switch (n) {
         case r("AYMTClientSideChannelNames").AYMT_CREATOR_MONETIZATION_CHANNEL:
-          (e || (e = r("AdsDataAtom"))).dispatch({
-            action: {
-              channelName: n,
-              type: o("CreatorMonetizationAymtActionTypes")
-                .CreatorMonetizationAymtActionTypes.TIPS_LOADING_ERROR,
-            },
+          (e || (e = r("AdsDataAtom"))).dispatchAction({
+            channelName: n,
+            type: o("CreatorMonetizationAymtActionTypes")
+              .CreatorMonetizationAymtActionTypes.TIPS_LOADING_ERROR,
           });
           break;
         case r("AYMTClientSideChannelNames")
@@ -500,7 +497,7 @@ __d(
           .AYMT_CAMPAIGN_MANAGER_MEGAPHONE_CHANNEL:
           r("AdsAymtTipLoadedErrorDataAction").dispatch(
             { data: { channelName: n, error: t } },
-            { line: "469", module: "AYMTTipActions.js", moduleID: i.id },
+            { line: "465", module: "AYMTTipActions.js", moduleID: i.id },
           );
           break;
         case r("AYMTClientSideChannelNames").AYMT_MOMA_MEGAPHONE_CHANNEL:
@@ -521,13 +518,13 @@ __d(
           );
           break;
         default:
-          (e || (e = r("AdsDataAtom"))).handleUpdateFromServerResponse({
+          (e || (e = r("AdsDataAtom"))).dispatchAction({
             data: { channelName: n, error: t },
             actionType: r("AYMTTipActionTypes").TIPS_LOADED_ERROR,
           });
       }
     }
-    ((l.dispatchTips = f), (l.dispatchTipsLoadingError = g));
+    ((l.dispatchTips = g), (l.dispatchTipsLoadingError = h));
   },
   98,
 );

@@ -7,121 +7,105 @@ __d(
     "AdsReachImpressionPEHBTUtils",
     "gkx",
     "igAccessAdsManagerUtils",
-    "isSixSecondVideoViewsEnabledForAccount",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e() {
-      return r("gkx")("10947") && r("isSixSecondVideoViewsEnabledForAccount")();
+    function e(e, t, n) {
+      return (
+        e === o("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
+        t === r("AdCampaignDestination").ON_POST &&
+        n === r("AdsAPIOptimizationGoals").IMPRESSIONS &&
+        S()
+      );
     }
     function s(e, t, n) {
       return (
         e === o("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
         t === r("AdCampaignDestination").ON_POST &&
-        n === r("AdsAPIOptimizationGoals").IMPRESSIONS &&
-        I()
-      );
-    }
-    function u(e, t, n) {
-      return (
-        e === o("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
-        t === r("AdCampaignDestination").ON_POST &&
         n === r("AdsAPIOptimizationGoals").REACH &&
-        I()
+        S()
       );
     }
-    function c() {
+    function u() {
       return !o("igAccessAdsManagerUtils").isIGAccessParityEnabled();
     }
-    function d(e) {
+    function c(e) {
       return (e === void 0 && (e = !1), !1);
     }
-    function m() {
-      return r("gkx")("11889");
-    }
-    function p() {
-      return r("gkx")("14387");
-    }
-    function _() {
-      return r("gkx")("14392");
-    }
-    function f() {
-      return r("gkx")("5580");
-    }
-    function g() {
-      return r("gkx")("15433");
-    }
-    function h() {
+    function d() {
       return r("gkx")("18098");
     }
-    function y() {
-      return r("gkx")("29575");
-    }
-    function C() {
+    function m() {
       return r("gkx")("29576");
     }
-    function b() {
+    function p() {
+      return r("justknobx")._("9142");
+    }
+    function _() {
+      return r("gkx")("30303");
+    }
+    function f() {
       return r("gkx")("18108");
     }
-    function v() {
+    function g() {
       return r("gkx")("18109");
     }
-    function S() {
+    function h() {
       return r("gkx")("28067");
     }
-    function R() {
+    function y() {
       return r("gkx")("21640");
     }
-    function L() {
+    function C() {
       return r("gkx")("17534");
     }
-    function E() {
+    function b() {
       return r("gkx")("17549");
     }
-    function k() {
+    function v() {
       return r("gkx")("28225");
     }
-    function I() {
+    function S() {
       var e = o("AdsReachImpressionPEHBTUtils").getReachImpressionPEHBTResult();
       return e != null ? e : r("gkx")("21410");
     }
-    function T() {
+    function R() {
       return r("gkx")("2655");
     }
-    function D() {
+    function L() {
       return r("gkx")("23831");
     }
-    function x() {
+    function E() {
       return r("gkx")("11740");
     }
-    function $() {
+    function k() {
       return r("gkx")("5973");
     }
-    ((l.isAccountEligibleFor6sVVReservation = e),
-      (l.isAccountEligibleForImpressionsDeprecationOnPost = s),
-      (l.isAccountEligibleForReachDeprecationOnPost = u),
-      (l.isAccountEligibleForProfileAndPageEngagement = c),
-      (l.isAccountEligibleForPostEngagementEnhancements2025 = d),
-      (l.isAccountEligibleForRTATentpoleTargetEditing = m),
-      (l.isAccountEligibleForRTATentpoleAgeGenderEditing = p),
-      (l.isAccountEligibleForRTATentpoleLocationEditing = _),
-      (l.isAccountEligibleForRTATentpoleRegionTargeting = f),
-      (l.isAccountEligibleForRTATentpoleScheduleChange = g),
-      (l.isAccountEligibleForRTADMATargeting = h),
-      (l.isAccountEligibleForRTATentpoleDMATargeting = y),
-      (l.isAccountEligibleForRTAComscoreInclusionAllCampaigns = C),
-      (l.isAccountEligibleForRTAAgeBreakdown = b),
-      (l.isAccountEligibleForRTAOSTargeting = v),
-      (l.isAccountEligibleForRTA21Plus = S),
-      (l.isRTATentpoleNewUIEnabled = R),
-      (l.isAccountEligibleForRTAHomeParentingTopics = L),
-      (l.isAccountEligibleForRTASpanishTopic = E),
-      (l.isAccountEligibleForRTAVideoGamingTopic = k),
-      (l.isReachImpressionDisabledUnderPostEngagement = I),
-      (l.isPostEngagementDefaultCTAUpdateEnabled = T),
-      (l.isAccountEligibleForExtendedTentpoleDates = D),
-      (l.isAccountEligibleForRTACustomAudienceExclusion = x),
-      (l.isAccountEligibleForSuperBurstPreflightEdits = $));
+    function I() {
+      return r("gkx")("3680");
+    }
+    ((l.isAccountEligibleForImpressionsDeprecationOnPost = e),
+      (l.isAccountEligibleForReachDeprecationOnPost = s),
+      (l.isAccountEligibleForProfileAndPageEngagement = u),
+      (l.isAccountEligibleForPostEngagementEnhancements2025 = c),
+      (l.isAccountEligibleForRTADMATargeting = d),
+      (l.isAccountEligibleForRTAComscoreInclusionAllCampaigns = m),
+      (l.isRTALocationPickerV2Enabled = p),
+      (l.isAccountEligibleForRTALocationListsInAdsManager = _),
+      (l.isAccountEligibleForRTAAgeBreakdown = f),
+      (l.isAccountEligibleForRTAOSTargeting = g),
+      (l.isAccountEligibleForRTA21Plus = h),
+      (l.isRTATentpoleNewUIEnabled = y),
+      (l.isAccountEligibleForRTAHomeParentingTopics = C),
+      (l.isAccountEligibleForRTASpanishTopic = b),
+      (l.isAccountEligibleForRTAVideoGamingTopic = v),
+      (l.isReachImpressionDisabledUnderPostEngagement = S),
+      (l.isPostEngagementDefaultCTAUpdateEnabled = R),
+      (l.isAccountEligibleForExtendedTentpoleDates = L),
+      (l.isAccountEligibleForRTACustomAudienceExclusion = E),
+      (l.isAccountEligibleForSuperBurstPreflightEdits = k),
+      (l.isAccountEligibleForRTAPublisherStandardBrandSafety = I));
   },
   98,
 );

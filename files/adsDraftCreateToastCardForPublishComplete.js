@@ -1,10 +1,14 @@
 __d(
   "adsDraftCreateToastCardForPublishComplete",
   [
+    "errorCode",
     "fbt",
     "AdsAccountStoreNew",
     "AdsCreativeFlexPushModelPublishUtils",
+    "AdsDismissToastCardAction",
     "AdsDraftConstants",
+    "AdsDraftDraftShowPublishDetailsDataAction",
+    "AdsDraftPublishToastLoggingUtils",
     "AdsFragmentsUtils",
     "AdsLoginAs",
     "AdsPLRAlphaBetaCheckUtil",
@@ -12,6 +16,7 @@ __d(
     "AdsPushModelStringConstants",
     "AdsRecommendationCTXHighValueSolutionsConstants",
     "AdsReportBuilderEntryPointEventSources",
+    "FBLogger",
     "GeoBaseText.react",
     "GeoLink.react",
     "ODS",
@@ -23,19 +28,73 @@ __d(
     "adsDraftObjectPublishedContent",
     "adsDraftObjectUpdatedContent",
     "adsDraftSortLevel",
+    "cr:13859",
+    "cr:16210",
     "cr:242",
+    "getErrorSafe",
     "gkx",
     "intlList",
     "isTruthy",
     "navigateToProductInsightsWithDefaultTab",
     "react",
+    "requireDeferred",
   ],
-  function (t, n, r, o, a, i, l, s) {
+  function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     var e,
-      u,
-      c = e || (e = o("react"));
-    function d() {
+      c,
+      d,
+      m = c || (c = o("react")),
+      p = r("requireDeferred")("AdsPreemptiveErrorTourFixErrors").__setRef(
+        "adsDraftCreateToastCardForPublishComplete",
+      ),
+      _ = (e = n("cr:16210")) != null ? e : n("cr:13859"),
+      f = String(1899005);
+    function g(e) {
+      return e.some(function (e) {
+        return String(e.error_code) === f;
+      });
+    }
+    function h(e, t, n) {
+      try {
+        var o;
+        return (o = p.getModuleIfRequireable()) == null
+          ? void 0
+          : o.getPreemptiveErrorTourFixErrorsCallToAction(
+              t,
+              function () {
+                return r("AdsDismissToastCardAction").dispatch(
+                  { id: e },
+                  {
+                    line: "103",
+                    module: "adsDraftCreateToastCardForPublishComplete.js",
+                    moduleID: i.id,
+                  },
+                );
+              },
+              function () {
+                return r("AdsDraftDraftShowPublishDetailsDataAction").dispatch(
+                  { areAllDeleting: n },
+                  {
+                    line: "105",
+                    module: "adsDraftCreateToastCardForPublishComplete.js",
+                    moduleID: i.id,
+                  },
+                );
+              },
+            );
+      } catch (e) {
+        return (
+          r("FBLogger")("ads")
+            .catching(r("getErrorSafe")(e))
+            .warn(
+              "Failed to build the Fix errors button for the publish toast",
+            ),
+          null
+        );
+      }
+    }
+    function y() {
       var e = r("AdsAccountStoreNew").getSelectedAccount().getValue();
       (o("AdsPLRLoggingUtil").logPLREvent(function () {
         return {
@@ -54,7 +113,7 @@ __d(
           { newWindow: !0 },
         ));
     }
-    function m(e) {
+    function C(e) {
       if (!e) return 0;
       var t = 0;
       for (var n of e)
@@ -78,7 +137,7 @@ __d(
         }
       return t;
     }
-    function p(e) {
+    function b(e) {
       return e
         ? e.some(function (e) {
             if (!e.values) return !1;
@@ -95,8 +154,8 @@ __d(
           })
         : !1;
     }
-    function _(e) {
-      return p(e) || !e
+    function v(e) {
+      return b(e) || !e
         ? !1
         : e.some(function (e) {
             if (!e.values) return !1;
@@ -120,124 +179,139 @@ __d(
             return !1;
           });
     }
-    function f(e, t, n, o, a, i, l, s, u, c, d) {
-      var p = m(o),
-        f = r("isTruthy")(u) || y(t, o, s),
-        C = r("gkx")("7496") && _(o),
-        b = !1;
+    function S(e, t, n, a, i, l, s, u, c, d, m) {
+      var p = C(a),
+        f = r("isTruthy")(c) || E(t, a, u),
+        y = v(a) && r("gkx")("7496"),
+        b = g(t),
+        S = !1;
       if (t.length > 0) {
-        var v = h(t, o);
-        b = v.areAllDeleting;
+        var k = L(t, a);
+        S = k.areAllDeleting;
       }
-      var S = g(t, o, f, C, c, d, p);
-      return (
-        S &&
-        r("adsDraftCreateToastCardForPublishEnd")(
-          babelHelpers.extends(
-            { id: e, canDismiss: !0, shouldFailInteraction: a },
-            S,
-          ),
-          i,
+      var I = R(
+          S && _ != null ? _.relabelCreativeTestingCampaignStatuses(t) : t,
+          a,
           f,
+          y,
+          d,
+          m,
+          p,
           b,
-        )
+        ),
+        T =
+          (I == null ? void 0 : I.cardType) === "error" && !b
+            ? h(e, t, S)
+            : null,
+        D =
+          I &&
+          r("adsDraftCreateToastCardForPublishEnd")(
+            babelHelpers.extends(
+              { id: e, canDismiss: !0, shouldFailInteraction: i },
+              I,
+            ),
+            l,
+            f,
+            S,
+            b,
+            T,
+          );
+      return (
+        o("AdsDraftPublishToastLoggingUtils").logPublishToastImpression(
+          n,
+          t,
+          D,
+        ),
+        D
       );
     }
-    function g(e, t, a, i, l, u, d) {
-      var m = l != null ? l : {},
-        _ = m.recommendationType,
+    function R(e, t, a, i, l, s, c, d) {
+      var p = l != null ? l : {},
+        _ = p.recommendationType,
         f = _ === "ctx_hvs",
-        g = p(t),
-        y = r("adsDraftGetLevelsWithCounts")(e),
-        C = Object.keys(y).sort(r("adsDraftSortLevel")),
-        b = C.filter(function (e) {
-          return y[e].error;
+        g = b(t),
+        h = r("adsDraftGetLevelsWithCounts")(e),
+        y = Object.keys(h).sort(r("adsDraftSortLevel")),
+        C = y.filter(function (e) {
+          return h[e].error;
         }),
-        E = C.filter(function (e) {
-          return y[e].success;
+        v = y.filter(function (e) {
+          return h[e].success;
         });
-      if (b.length > 0) {
-        var k = b.map(function (e) {
-            return r("adsDraftObjectLevelWithCount")(e, y[e].error);
+      if (C.length > 0) {
+        var S = C.map(function (e) {
+            return r("adsDraftObjectLevelWithCount")(e, h[e].error);
           }),
-          I,
-          D;
-        if (E.length > 0) {
-          var P = b
-            .map(function (e) {
-              return y[e].error;
-            })
-            .reduce(function (e, t) {
-              return t + e;
-            }, 0);
-          ((I = s._(/*BTDS*/ "Some items not published")),
-            (D = s._(
-              /*BTDS*/ '_j{"*":"{List of items with their error count} weren\'t published because of errors. All other items were published.","_1":"{List of items with their error count} wasn\'t published because of errors. All other items were published."}',
-              [
-                s._plural(P),
-                s._param(
-                  "List of items with their error count",
-                  r("intlList")(k),
-                ),
-              ],
-            )));
-        } else if (t) {
-          var N = h(e, t);
-          ((I = v(N, f)), (D = S(N, k, f)));
+          R,
+          E;
+        if (v.length > 0) {
+          var k = C.map(function (e) {
+            return h[e].error;
+          }).reduce(function (e, t) {
+            return t + e;
+          }, 0);
+          ((R = u._(/*BTDS*/ "")),
+            (E = u._(/*BTDS*/ "", [
+              u._plural(k),
+              u._param(
+                "List of items with their error count",
+                r("intlList")(S),
+              ),
+            ])));
+        } else if (d) ((R = u._(/*BTDS*/ "")), (E = u._(/*BTDS*/ "")));
+        else if (t) {
+          var I = L(e, t);
+          ((R = T(I, f)), (E = D(I, S, f)));
         } else
-          ((I = o("AdsDraftConstants").NO_CHANGES_APPLIED_HEADER),
-            (D = s._(
-              /*BTDS*/ "Your items weren't published because they had errors that need to be fixed.",
-            )));
+          ((R = o("AdsDraftConstants").NO_CHANGES_APPLIED_HEADER),
+            (E = u._(/*BTDS*/ "")));
         if (
+          !d &&
           o("AdsLoginAs").isEmployeeContingentOrUsingLoginAs() &&
           n("cr:242")
         ) {
-          var M = c.jsx(
+          var P = m.jsx(
             n("cr:242")
               .AdsManagerPublishingToastCardGuidedInvestigationComponent,
-            { fragmentStatuses: e, graphApiError: u },
+            { fragmentStatuses: e, graphApiError: s },
           );
-          D = s._(
-            /*BTDS*/ "{Render different types of bodyText}{newLine}{Publishing error guided investigation instance}",
-            [
-              s._param("Render different types of bodyText", D),
-              s._param("newLine", c.jsx("div", {})),
-              s._param("Publishing error guided investigation instance", M),
-            ],
-          );
+          E = u._(/*BTDS*/ "", [
+            u._param("Render different types of bodyText", E),
+            u._param("newLine", m.jsx("div", {})),
+            u._param("Publishing error guided investigation instance", P),
+          ]);
         }
-        return { cardType: "error", header: I, bodyText: D };
-      } else if (E.length > 0) {
-        var w = h(e, t, d),
-          A = E.map(function (e) {
-            return r("adsDraftObjectLevelWithCount")(e, y[e].success);
+        return { cardType: "error", header: R, bodyText: E };
+      } else if (v.length > 0) {
+        var N = L(e, t, c),
+          M = v.map(function (e) {
+            return r("adsDraftObjectLevelWithCount")(e, h[e].success);
           }),
-          F = 7e3;
+          A = 7e3;
         return r("isTruthy")(i)
           ? {
               cardType: "success",
-              dismissTimer: F,
-              header: R(w, !1),
-              bodyText: $(),
+              dismissTimer: A,
+              header: x(N, !1),
+              bodyText: O(),
             }
           : r("isTruthy")(a)
             ? {
                 cardType: "success",
-                dismissTimer: F,
-                header: T(w),
-                bodyText: x(),
+                dismissTimer: A,
+                header: w(N),
+                bodyText: F(),
               }
             : {
                 cardType: "success",
-                dismissTimer: F,
-                header: R(w, f),
-                bodyText: L(w, A, f, g, d),
+                dismissTimer: A,
+                header: x(N, f),
+                bodyText: $(N, M, f, g, c),
               };
       }
       return null;
     }
-    function h(e, t, n) {
+    function L(e, t, n) {
       n === void 0 && (n = 0);
       var r = e.length + n,
         a = n > 0;
@@ -251,12 +325,12 @@ __d(
             var t = e.action;
             return t === "add";
           }),
-        areAllDeleting: !a && C(e, t),
-        areAllEditing: b(e, t),
+        areAllDeleting: !a && k(e, t),
+        areAllEditing: I(e, t),
         level: o("AdsFragmentsUtils").getAdObjectLevel(e[0]),
       };
     }
-    function y(e, t, n) {
+    function E(e, t, n) {
       if (!r("isTruthy")(t) || !r("isTruthy")(n)) return !1;
       var o = e.some(function (e) {
         return e.ad_object_type === "ad";
@@ -286,7 +360,7 @@ __d(
       }, !1);
       return a;
     }
-    function C(e, t) {
+    function k(e, t) {
       return t != null
         ? o("AdsFragmentsUtils").areAllDeleting(t)
         : e.every(function (e) {
@@ -294,7 +368,7 @@ __d(
             return t === "archive" || t === "delete";
           });
     }
-    function b(e, t) {
+    function I(e, t) {
       return t != null
         ? o("AdsFragmentsUtils").areAllEditing(t)
         : e.every(function (e) {
@@ -302,270 +376,231 @@ __d(
             return t === "modify";
           });
     }
-    function v(e, t) {
+    function T(e, t) {
       var n = e.areAllCreatingNew,
         a = e.areAllDeleting,
         i = e.areAllEditing,
         l = e.isMultipleItems,
-        u = e.isSingleItem,
+        s = e.isSingleItem,
         c = e.level;
       return t
-        ? s._(/*BTDS*/ "Your duplicated campaign was not published")
-        : u && n
-          ? s._(/*BTDS*/ "{ad_object_level} Not published", [
-              s._param("ad_object_level", r("adsDraftObjectLevelName")(c)),
+        ? u._(/*BTDS*/ "")
+        : s && n
+          ? u._(/*BTDS*/ "", [
+              u._param("ad_object_level", r("adsDraftObjectLevelName")(c)),
             ])
           : l && n
-            ? s._(/*BTDS*/ "Multiple items couldn't be published")
-            : u && a
-              ? s._(/*BTDS*/ "{ad_object_level} Not deleted", [
-                  s._param("ad_object_level", r("adsDraftObjectLevelName")(c)),
+            ? u._(/*BTDS*/ "")
+            : s && a
+              ? u._(/*BTDS*/ "", [
+                  u._param("ad_object_level", r("adsDraftObjectLevelName")(c)),
                 ])
               : l && a
-                ? s._(/*BTDS*/ "Multiple items couldn't be deleted")
-                : u && i
-                  ? s._(/*BTDS*/ "{ad_object_level} not updated", [
-                      s._param(
+                ? u._(/*BTDS*/ "")
+                : s && i
+                  ? u._(/*BTDS*/ "", [
+                      u._param(
                         "ad_object_level",
                         r("adsDraftObjectLevelName")(c),
                       ),
                     ])
                   : l && i
-                    ? s._(/*BTDS*/ "Multiple items couldn't be updated")
+                    ? u._(/*BTDS*/ "")
                     : o("AdsDraftConstants").NO_CHANGES_APPLIED_HEADER;
     }
-    function S(e, t, n) {
+    function D(e, t, n) {
       var o = e.areAllCreatingNew,
         a = e.areAllDeleting,
         i = e.areAllEditing,
         l = e.isMultipleItems;
       return n
-        ? s._(
-            /*BTDS*/ "Something went wrong and your campaign was not published. Please try again later.",
-          )
+        ? u._(/*BTDS*/ "")
         : l && o
-          ? s._(
-              /*BTDS*/ "{List of successfully published items with counts} weren't published.",
-              [
-                s._param(
+          ? u._(/*BTDS*/ "", [
+              u._param(
+                "List of successfully published items with counts",
+                r("intlList")(t),
+              ),
+            ])
+          : l && a
+            ? u._(/*BTDS*/ "", [
+                u._param(
                   "List of successfully published items with counts",
                   r("intlList")(t),
                 ),
-              ],
-            )
-          : l && a
-            ? s._(
-                /*BTDS*/ "{List of successfully published items with counts} weren't deleted.",
-                [
-                  s._param(
+              ])
+            : l && i
+              ? u._(/*BTDS*/ "", [
+                  u._param(
                     "List of successfully published items with counts",
                     r("intlList")(t),
                   ),
-                ],
-              )
-            : l && i
-              ? s._(
-                  /*BTDS*/ "{List of successfully published items with counts} weren't updated.",
-                  [
-                    s._param(
-                      "List of successfully published items with counts",
-                      r("intlList")(t),
-                    ),
-                  ],
-                )
-              : s._(
-                  /*BTDS*/ "Your items weren't published because they had errors that need to be fixed.",
-                );
+                ])
+              : u._(/*BTDS*/ "");
     }
-    S.displayName = S.name + " [from " + i.id + "]";
-    function R(e, t) {
+    D.displayName = D.name + " [from " + i.id + "]";
+    function x(e, t) {
       var n = e.areAllCreatingNew,
         a = e.areAllDeleting,
         i = e.areAllEditing,
         l = e.isMultipleItems,
-        u = e.isSingleItem,
+        s = e.isSingleItem,
         c = e.level;
       return t
         ? o("AdsRecommendationCTXHighValueSolutionsConstants")
             .CTXHVSPublishToastCardHeader
-        : u && n
+        : s && n
           ? r("adsDraftObjectPublishedContent")(c)
           : l && n
-            ? s._(/*BTDS*/ "Multiple items published")
-            : u && a
+            ? u._(/*BTDS*/ "")
+            : s && a
               ? r("adsDraftObjectDeletedContent")(c)
               : l && a
-                ? s._(/*BTDS*/ "Multiple items deleted")
-                : u && i
+                ? u._(/*BTDS*/ "")
+                : s && i
                   ? r("adsDraftObjectUpdatedContent")(c)
                   : l && i
-                    ? s._(/*BTDS*/ "Multiple items edited")
-                    : s._(/*BTDS*/ "Publish was successful");
+                    ? u._(/*BTDS*/ "")
+                    : u._(/*BTDS*/ "");
     }
-    R.displayName = R.name + " [from " + i.id + "]";
-    function L(e, t, n, r, a) {
-      if (n) return E(t);
-      var i = k(e, t, r);
+    x.displayName = x.name + " [from " + i.id + "]";
+    function $(e, t, n, r, a) {
+      if (n) return P(t);
+      var i = N(e, t, r);
       return a != null && a > 0
         ? o("AdsPushModelStringConstants").getPushModelPublishSuccessBody(i, a)
         : i;
     }
-    function E(e) {
-      return s._(
-        /*BTDS*/ "The engagement objective and Maximize number of conversations performance goal have been applied to {List of successfully published items with counts}.",
-        [
-          s._param(
-            "List of successfully published items with counts",
-            r("intlList")(e),
-          ),
-        ],
-      );
+    function P(e) {
+      return u._(/*BTDS*/ "", [
+        u._param(
+          "List of successfully published items with counts",
+          r("intlList")(e),
+        ),
+      ]);
     }
-    E.displayName = E.name + " [from " + i.id + "]";
-    function k(e, t, n) {
+    P.displayName = P.name + " [from " + i.id + "]";
+    function N(e, t, n) {
       var a = e.areAllCreatingNew,
         i = e.areAllDeleting,
         l = e.areAllEditing,
-        m = e.itemCount;
+        s = e.itemCount;
       if (a)
         if (
-          ((u || (u = o("ODS"))).bumpEntityKey(
+          ((d || (d = o("ODS"))).bumpEntityKey(
             68,
             "new_ads_publish_success",
             n === !0 ? "dynamic_ad" : "non_dynamic_ad",
           ),
           n === !0 &&
-            o("AdsPLRAlphaBetaCheckUtil").isAllowedForPlrWithAlphaBetaCheck(
+            o(
+              "AdsPLRAlphaBetaCheckUtil",
+            ).isAllowedForPlrWithAlphaBetaCheckWithExposure(
               "adsDraftCreateToastCardForPublishComplete",
             ))
         ) {
-          (u || (u = o("ODS"))).bumpEntityKey(
+          (d || (d = o("ODS"))).bumpEntityKey(
             68,
             "new_ads_publish_success_plr_alpha_plus",
             n === !0 ? "dynamic_ad" : "non_dynamic_ad",
           );
-          var p = r("AdsAccountStoreNew").getSelectedAccount().getValue();
+          var c = r("AdsAccountStoreNew").getSelectedAccount().getValue();
           return (
             o("AdsPLRLoggingUtil").logPLREvent(function () {
               return {
-                ad_account_id: p == null ? void 0 : p.account_id,
+                ad_account_id: c == null ? void 0 : c.account_id,
                 event_severity: "info",
                 event: "ui_plr_entry_point_in_ad_publish_toast_show",
               };
             }),
-            s._(
-              /*BTDS*/ '_j{"*":"{List of successfully published items with counts} were published. View details to learn more. To view metrics about your products, go to {product insights link} .","_1":"{List of successfully published items with counts} was published. View details to learn more. To view metrics about your products, go to {product insights link} ."}',
-              [
-                s._plural(m),
-                s._param(
-                  "List of successfully published items with counts",
-                  r("intlList")(t),
-                ),
-                s._param(
-                  "product insights link",
-                  c.jsx(r("GeoLink.react"), {
-                    onClick: d,
-                    children: "Product insights",
-                  }),
-                ),
-              ],
-            )
+            u._(/*BTDS*/ "", [
+              u._plural(s),
+              u._param(
+                "List of successfully published items with counts",
+                r("intlList")(t),
+              ),
+              u._param(
+                "product insights link",
+                m.jsx(r("GeoLink.react"), {
+                  onClick: y,
+                  children: "Product insights",
+                }),
+              ),
+            ])
           );
         } else
-          return s._(
-            /*BTDS*/ '_j{"*":"{List of successfully published items with counts} were published.","_1":"{List of successfully published items with counts} was published."}',
-            [
-              s._plural(m),
-              s._param(
-                "List of successfully published items with counts",
-                r("intlList")(t),
-              ),
-            ],
-          );
-      else {
-        if (i)
-          return s._(
-            /*BTDS*/ '_j{"*":"{List of successfully published items with counts} were deleted.","_1":"{List of successfully published items with counts} was deleted."}',
-            [
-              s._plural(m),
-              s._param(
-                "List of successfully published items with counts",
-                r("intlList")(t),
-              ),
-            ],
-          );
-        if (l)
-          return s._(
-            /*BTDS*/ '_j{"*":"{List of successfully published items with counts} were updated.","_1":"{List of successfully published items with counts} was updated."}',
-            [
-              s._plural(m),
-              s._param(
-                "List of successfully published items with counts",
-                r("intlList")(t),
-              ),
-            ],
-          );
-      }
-      return s._(
-        /*BTDS*/ '_j{"*":"{Successfully published item} were published.","_1":"{Successfully published item} was published."}',
-        [
-          s._plural(m),
-          s._param("Successfully published item", r("intlList")(t)),
-        ],
-      );
-    }
-    k.displayName = k.name + " [from " + i.id + "]";
-    function I() {
-      return s._(/*BTDS*/ "Your shop is nearly ready");
-    }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(e) {
-      var t = e.itemCount;
-      return s._(
-        /*BTDS*/ '_j{"*":"Your ads will be published soon","_1":"Your ad will be published soon"}',
-        [s._plural(t)],
-      );
-    }
-    T.displayName = T.name + " [from " + i.id + "]";
-    function D(e, t) {
-      var n = e.itemCount,
-        o;
-      return (
-        (o = s._plural(n)),
-        s._(
-          /*BTDS*/ '_j{"*":"{List of successfully published items with counts} were published. When your shop is ready, the conversion location will be updated to {=m5}.","_1":"{List of successfully published items with counts} was published. When your shop is ready, the conversion location will be updated to {=m5}."}',
-          [
-            o,
-            s._param(
+          return u._(/*BTDS*/ "", [
+            u._plural(s),
+            u._param(
               "List of successfully published items with counts",
               r("intlList")(t),
             ),
-            s._implicitParam(
-              "=m5",
-              c.jsx(r("GeoBaseText.react"), {
-                color: "value",
-                size: "value",
-                weight: "bold",
-                children: s._(/*BTDS*/ '_j{"*":"website and shop"}', [o]),
-              }),
+          ]);
+      else {
+        if (i)
+          return u._(/*BTDS*/ "", [
+            u._plural(s),
+            u._param(
+              "List of successfully published items with counts",
+              r("intlList")(t),
             ),
-          ],
-        )
+          ]);
+        if (l)
+          return u._(/*BTDS*/ "", [
+            u._plural(s),
+            u._param(
+              "List of successfully published items with counts",
+              r("intlList")(t),
+            ),
+          ]);
+      }
+      return u._(/*BTDS*/ "", [
+        u._plural(s),
+        u._param("Successfully published item", r("intlList")(t)),
+      ]);
+    }
+    N.displayName = N.name + " [from " + i.id + "]";
+    function M() {
+      return u._(/*BTDS*/ "");
+    }
+    M.displayName = M.name + " [from " + i.id + "]";
+    function w(e) {
+      var t = e.itemCount;
+      return u._(/*BTDS*/ "", [u._plural(t)]);
+    }
+    w.displayName = w.name + " [from " + i.id + "]";
+    function A(e, t) {
+      var n = e.itemCount,
+        o;
+      return (
+        (o = u._plural(n)),
+        u._(/*BTDS*/ "", [
+          o,
+          u._param(
+            "List of successfully published items with counts",
+            r("intlList")(t),
+          ),
+          u._implicitParam(
+            "=m5",
+            m.jsx(r("GeoBaseText.react"), {
+              color: "value",
+              size: "value",
+              weight: "bold",
+              children: u._(/*BTDS*/ "", [o]),
+            }),
+          ),
+        ])
       );
     }
-    D.displayName = D.name + " [from " + i.id + "]";
-    function x() {
-      return s._(
-        /*BTDS*/ "We're setting up your shops on Facebook and Instagram, which might take a few minutes. This ad will be published once your shops are ready.",
-      );
+    A.displayName = A.name + " [from " + i.id + "]";
+    function F() {
+      return u._(/*BTDS*/ "");
     }
-    x.displayName = x.name + " [from " + i.id + "]";
-    function $() {
-      return s._(
-        /*BTDS*/ "We're setting up your shop on Facebook and Instagram, which might take a few minutes. These products will be active once your shop is ready.",
-      );
+    F.displayName = F.name + " [from " + i.id + "]";
+    function O() {
+      return u._(/*BTDS*/ "");
     }
-    (($.displayName = $.name + " [from " + i.id + "]"), (l.default = f));
+    ((O.displayName = O.name + " [from " + i.id + "]"), (l.default = S));
   },
   226,
 );

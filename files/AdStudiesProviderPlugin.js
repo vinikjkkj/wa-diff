@@ -6,7 +6,6 @@ __d(
     "LoadObject",
     "LoadObjectMap",
     "adStudiesProviderKeyFactory",
-    "asyncToGeneratorRuntime",
     "isEmpty",
     "promiseDone",
     "promiseLoadObjectsFromKeys",
@@ -34,28 +33,28 @@ __d(
     }
     function d(e) {
       var t = e.adAccountID,
-        a = e.attempt,
-        l = e.setState,
-        m = e.studyID;
-      a > s ||
+        n = e.attempt,
+        a = e.setState,
+        l = e.studyID;
+      n > s ||
         r("setTimeout")(
-          n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            var e = yield o("AdStudiesLoader").loadAdStudy(m);
+          async function () {
+            var e = await o("AdStudiesLoader").loadAdStudy(l);
             if (e.status !== "DRAFT" && c(e))
-              d({ adAccountID: t, setState: l, studyID: m, attempt: a + 1 });
+              d({ adAccountID: t, setState: a, studyID: l, attempt: n + 1 });
             else {
-              var n = new Map([
+              var s = new Map([
                 [
-                  { adAccountID: t, studyID: m },
+                  { adAccountID: t, studyID: l },
                   r("LoadObject").withValue(e, { creatorModuleID: i.id }),
                 ],
               ]);
-              l(function (e) {
-                return e.merge(n);
+              a(function (e) {
+                return e.merge(s);
               });
             }
-          }),
-          u * Math.pow(1.25, a),
+          },
+          u * Math.pow(1.25, n),
         );
     }
     function m(e) {

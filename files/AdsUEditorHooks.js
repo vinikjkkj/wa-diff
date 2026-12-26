@@ -10,6 +10,7 @@ __d(
     "AdsUEditorCampaignGroupContext",
     "AdsUEditorHostIDs",
     "FBLogger",
+    "InsecureRandom",
     "nullthrows",
     "react",
     "useSuspensefulAdsSelector",
@@ -20,7 +21,7 @@ __d(
       s = (e || (e = o("react"))).useContext,
       u = 1e4;
     function c(e) {
-      Math.random() < 1 / u &&
+      r("InsecureRandom").random() < 1 / u &&
         r("FBLogger")("am_frameworks").blameToPreviousDirectory().warn(e);
     }
     function d() {

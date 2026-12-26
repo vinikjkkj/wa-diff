@@ -1915,6 +1915,13 @@ __d(
                                           alias: null,
                                           args: null,
                                           kind: "ScalarField",
+                                          name: "whatsapp_pn_fix_block_reason",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
                                           name: "default_whatsapp_phone_number",
                                           storageKey: null,
                                         },

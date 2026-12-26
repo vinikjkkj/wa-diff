@@ -9,6 +9,7 @@ __d(
     "use strict";
     var e = [
       "billing_event",
+      "effective_status",
       "id",
       "name",
       "optimization_goal",

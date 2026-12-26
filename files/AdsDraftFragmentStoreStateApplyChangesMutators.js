@@ -4,6 +4,7 @@ __d(
     "invariant",
     "AdsCrepePackageConfigUtil",
     "AdsDraftFragmentStoreStateUtils",
+    "AdsDraftSyncOrderMark",
     "AdsMutatorUtils",
     "AdsNewIDs",
     "QPLDraftFragmentMutationLogger",
@@ -64,7 +65,12 @@ __d(
     function c(t, n, r) {
       for (var o of n) {
         var a = o.newValue;
-        (a && a.toJS && (a = a.toJS()), (t = e(r, t, o.path, a)));
+        if (a != null && typeof a == "object") {
+          var i = a,
+            l = i;
+          typeof l.toJS == "function" && (a = l.toJS());
+        }
+        t = e(r, t, o.path, a);
       }
       return t.set("validate", !0);
     }
@@ -116,7 +122,7 @@ __d(
           },
         );
       if (i.length > 0) {
-        var m = Date.now(),
+        var m = o("AdsDraftSyncOrderMark").nextSyncOrderMark(),
           p = a.dirtyIDs.withMutations(function (e) {
             i.forEach(function (t) {
               return e.set(t, m);

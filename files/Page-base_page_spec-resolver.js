@@ -533,6 +533,22 @@ __d(
       }
     }
     function T(e) {
+      var t;
+      if (e != null) {
+        var n = e.ads_data;
+        return n == null
+          ? { ads_data: void 0 }
+          : {
+              ads_data: {
+                experiment_state:
+                  n.experiment_state != null ? n.experiment_state : void 0,
+                wa_default_on_eligible:
+                  (t = n.wa_default_on_eligible) != null ? t : void 0,
+              },
+            };
+      }
+    }
+    function D(e) {
       var t,
         n,
         a,
@@ -541,9 +557,8 @@ __d(
         S,
         R,
         L,
-        T,
         D,
-        N,
+        x,
         M,
         w,
         A,
@@ -589,33 +604,14 @@ __d(
         automated_chat_default_template_id: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.automated_chat_default_template_id),
-        biz_ai_smb_data:
-          e.biz_ai_smb_data != null
-            ? {
-                ads_data:
-                  e.biz_ai_smb_data.ads_data != null
-                    ? {
-                        experiment_state:
-                          e.biz_ai_smb_data.ads_data.experiment_state != null
-                            ? e.biz_ai_smb_data.ads_data.experiment_state
-                            : void 0,
-                        wa_default_on_eligible:
-                          (n =
-                            e.biz_ai_smb_data.ads_data
-                              .wa_default_on_eligible) != null
-                            ? n
-                            : void 0,
-                      }
-                    : void 0,
-              }
-            : void 0,
+        biz_ai_smb_data: T(e.biz_ai_smb_data),
         business: f(e.business),
         businessprojects: u(e.businessprojects),
         call_ads_engagement_default_ml_score:
           e.call_ads_engagement_default_ml_score,
         call_ads_leads_default_ml_score: e.call_ads_leads_default_ml_score,
         call_ads_sales_default_ml_score: e.call_ads_sales_default_ml_score,
-        call_ads_similar_advertiser_budget_recommendation: x(
+        call_ads_similar_advertiser_budget_recommendation: $(
           e.call_ads_similar_advertiser_budget_recommendation,
         ),
         call_ads_traffic_default_ml_score: e.call_ads_traffic_default_ml_score,
@@ -640,17 +636,17 @@ __d(
                     .profile_picture_url,
                 ),
                 user_igid: o("TypeCoercionUtils").coerceNonMaybeValue(
-                  (a = e.ads_assoc_v2_linked_bizlink_instagram_account) == null
+                  (n = e.ads_assoc_v2_linked_bizlink_instagram_account) == null
                     ? void 0
-                    : a.instagram_user_id,
+                    : n.instagram_user_id,
                   "ads_assoc_v2_linked_bizlink_instagram_account.ads_assoc_v2_linked_bizlink_instagram_account.instagram_user_id",
                   i.id,
                 ),
               })
             : void 0,
         cover: y(e.ads_cover),
-        ctd_dfo_budget_guidance_sabr_zo: $(e.ctd_dfo_budget_guidance_sabr_zo),
-        ctd_dfo_budget_guidance_sabr_zo_cbo: $(
+        ctd_dfo_budget_guidance_sabr_zo: P(e.ctd_dfo_budget_guidance_sabr_zo),
+        ctd_dfo_budget_guidance_sabr_zo_cbo: P(
           e.ctd_dfo_budget_guidance_sabr_zo_cbo,
         ),
         ctd_leads_optimization_eligibility_expansion_universe: o(
@@ -669,7 +665,7 @@ __d(
             e.ctd_purchase_optimization_eligibility_expansion_universe,
           ),
         ),
-        ctd_similar_advertiser_budget_recommendation: x(
+        ctd_similar_advertiser_budget_recommendation: $(
           e.ctd_similar_advertiser_budget_recommendation,
         ),
         ctd_zo_recommendation_non_cbo: e.ctd_zo_recommendation_non_cbo,
@@ -677,23 +673,23 @@ __d(
           "TypeCoercionUtils",
         ).coerceObjectToUndefined({
           body: o("TypeCoercionUtils").coerceOptionalValue(
-            (l = e.ctm_odax_dfo_l2_modal_content) == null ? void 0 : l.body,
+            (a = e.ctm_odax_dfo_l2_modal_content) == null ? void 0 : a.body,
           ),
           created_dfo_before: o("TypeCoercionUtils").coerceOptionalValue(
-            (p = e.ctm_odax_dfo_l2_modal_content) == null
+            (l = e.ctm_odax_dfo_l2_modal_content) == null
               ? void 0
-              : p.created_dfo_before,
+              : l.created_dfo_before,
           ),
           title: o("TypeCoercionUtils").coerceOptionalValue(
-            (S = e.ctm_odax_dfo_l2_modal_content) == null ? void 0 : S.title,
+            (p = e.ctm_odax_dfo_l2_modal_content) == null ? void 0 : p.title,
           ),
         }),
         ctm_purchase_eligibility_tags: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(
-          (R = e.ctm_purchase_eligibility_tags) == null
+          (S = e.ctm_purchase_eligibility_tags) == null
             ? void 0
-            : R.map(function (e) {
+            : S.map(function (e) {
                 return o("TypeCoercionUtils").coerceOptionalValue(
                   o("XFBCtmPurchaseEligibilityTagUtils.facebook").toJSEnum(e),
                 );
@@ -707,10 +703,10 @@ __d(
                 "ctm_purchase_optimization_model_based_defaulting_pvalue",
                 i.id,
               ),
-        ctm_similar_advertiser_budget_recommendation_conversations: x(
+        ctm_similar_advertiser_budget_recommendation_conversations: $(
           e.ctm_similar_advertiser_budget_recommendation_conversations,
         ),
-        ctm_similar_advertiser_budget_recommendation_purchase_optimization: x(
+        ctm_similar_advertiser_budget_recommendation_purchase_optimization: $(
           e == null
             ? void 0
             : e.ctm_similar_advertiser_budget_recommendation_purchase_optimization,
@@ -718,9 +714,9 @@ __d(
         ctm_value_optimization_eligibility_config: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(
-          (L = e.ctm_value_optimization_eligibility_config) == null
+          (R = e.ctm_value_optimization_eligibility_config) == null
             ? void 0
-            : L.map(function (e) {
+            : R.map(function (e) {
                 return e.segment != null && e.is_eligible != null
                   ? { is_eligible: e.is_eligible, segment: e.segment }
                   : null;
@@ -730,23 +726,29 @@ __d(
           e.ctm_zo_recommendation_non_cbo_conversations,
         ctm_zo_recommendation_non_cbo_purchase_optimization:
           e.ctm_zo_recommendation_non_cbo_purchase_optimization,
-        ctwa_dfo_budget_guidance_sabr_zo: $(e.ctwa_dfo_budget_guidance_sabr_zo),
-        ctwa_dfo_budget_guidance_sabr_zo_cbo: $(
+        ctwa_dfo_budget_guidance_sabr_zo: P(e.ctwa_dfo_budget_guidance_sabr_zo),
+        ctwa_dfo_budget_guidance_sabr_zo_cbo: P(
           e.ctwa_dfo_budget_guidance_sabr_zo_cbo,
         ),
+        ctwa_flows_category_default_family: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(e.ctwa_flows_category_default_family),
         ctwa_flows_vertical: o("TypeCoercionUtils").coerceOptionalValue(
           e.ctwa_flows_vertical,
         ),
-        ctwa_similar_advertiser_budget_recommendation: x(
+        ctwa_po_everywhere_defaulting_population: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(e.ctwa_po_everywhere_defaulting_population),
+        ctwa_similar_advertiser_budget_recommendation: $(
           e.ctwa_similar_advertiser_budget_recommendation,
         ),
         ctwa_zo_recommendation_non_cbo: e.ctwa_zo_recommendation_non_cbo,
         ctx_account_based_default_source: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(
-          (T = e.ctx_account_based_default_source) == null
+          (L = e.ctx_account_based_default_source) == null
             ? void 0
-            : T.map(function (e) {
+            : L.map(function (e) {
                 return o("TypeCoercionUtils").coerceOptionalValue(
                   r("getJSEnumSafe")(r("ClickToMessageDefaultingSource"), e),
                 );
@@ -760,11 +762,11 @@ __d(
             e.ctx_awareness_conversion_location_intent_with_mtml_v4,
           ),
         ),
-        ctx_cbo_similar_advertiser_budget_recommendation: x(
+        ctx_cbo_similar_advertiser_budget_recommendation: $(
           e.ctx_cbo_similar_advertiser_budget_recommendation,
         ),
         ctx_cbo_similar_advertiser_budget_recommendation_purchase_optimization:
-          x(
+          $(
             e.ctx_cbo_similar_advertiser_budget_recommendation_purchase_optimization,
           ),
         ctx_cbo_zero_outcome_budget_recommendation: o(
@@ -803,8 +805,8 @@ __d(
             },
           ),
         ),
-        ctx_dfo_budget_guidance_sabr_zo: $(e.ctx_dfo_budget_guidance_sabr_zo),
-        ctx_dfo_budget_guidance_sabr_zo_cbo: $(
+        ctx_dfo_budget_guidance_sabr_zo: P(e.ctx_dfo_budget_guidance_sabr_zo),
+        ctx_dfo_budget_guidance_sabr_zo_cbo: P(
           e.ctx_dfo_budget_guidance_sabr_zo_cbo,
         ),
         ctx_effective_value_budget_daily_anchor:
@@ -825,7 +827,7 @@ __d(
             e.ctx_leads_conversion_location_intent_with_mtml_v4,
           ),
         ),
-        ctx_ml_scores: (N = e.ctx_ml_scores) != null ? N : null,
+        ctx_ml_scores: (x = e.ctx_ml_scores) != null ? x : null,
         ctx_page_based_default_greeting_text: _(
           e.ctx_page_based_default_greeting_text,
         ),
@@ -859,22 +861,22 @@ __d(
             e.ctx_traffic_high_intent_default_messsage_destination_with_mtml_v4,
           ),
         ),
-        ctxmd_dfo_budget_guidance_sabr_zo: $(
+        ctxmd_dfo_budget_guidance_sabr_zo: P(
           e.ctxmd_dfo_budget_guidance_sabr_zo,
         ),
-        ctxmd_dfo_budget_guidance_sabr_zo_cbo: $(
+        ctxmd_dfo_budget_guidance_sabr_zo_cbo: P(
           e.ctxmd_dfo_budget_guidance_sabr_zo_cbo,
         ),
-        ctxmd_dwa_similar_advertiser_budget_recommendation: x(
+        ctxmd_dwa_similar_advertiser_budget_recommendation: $(
           e.ctxmd_dwa_similar_advertiser_budget_recommendation,
         ),
-        ctxmd_md_similar_advertiser_budget_recommendation: x(
+        ctxmd_md_similar_advertiser_budget_recommendation: $(
           e.ctxmd_md_similar_advertiser_budget_recommendation,
         ),
-        ctxmd_mdwa_similar_advertiser_budget_recommendation: x(
+        ctxmd_mdwa_similar_advertiser_budget_recommendation: $(
           e.ctxmd_mdwa_similar_advertiser_budget_recommendation,
         ),
-        ctxmd_mwa_similar_advertiser_budget_recommendation: x(
+        ctxmd_mwa_similar_advertiser_budget_recommendation: $(
           e.ctxmd_mwa_similar_advertiser_budget_recommendation,
         ),
         currency: o("TypeCoercionUtils").coerceOptionalValue(e.currency),
@@ -1089,6 +1091,9 @@ __d(
         ).coerceOptionalValue(
           e.is_ctwa_lead_optimization_goal_eligible_with_important_labels_flows,
         ),
+        is_ctwa_po_everywhere_zero_outcome_eligible: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(e.is_ctwa_po_everywhere_zero_outcome_eligible),
         is_ctwa_purchase_conversions_optimization_goal_eligible: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -1346,6 +1351,9 @@ __d(
         is_page_rtc_enabled: o("TypeCoercionUtils").coerceOptionalValue(
           e.is_biz_rtc_enabled,
         ),
+        is_page_service_vertical: o("TypeCoercionUtils").coerceOptionalValue(
+          e.is_page_service_vertical,
+        ),
         is_part_of_location_structure: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.is_part_of_location_structure),
@@ -1402,7 +1410,7 @@ __d(
                 : e.link_in_bio_source === "UNAVAILABLE"
                   ? "UNAVAILABLE"
                   : null,
-        live_shopping_page_level_experiment: P(
+        live_shopping_page_level_experiment: N(
           e.live_shopping_page_level_experiment,
         ),
         loadState: "LOADED",
@@ -1638,24 +1646,24 @@ __d(
         wtm_opt_outs_l28: o("TypeCoercionUtils").coerceNumbertoZeroOrNumber(
           e.wtm_opt_outs_l28,
         ),
-        wtwa_cbo_similar_advertiser_budget_recommendation: x(
+        wtwa_cbo_similar_advertiser_budget_recommendation: $(
           e.wtwa_cbo_similar_advertiser_budget_recommendation,
         ),
-        wtwa_similar_advertiser_budget_recommendation: x(
+        wtwa_similar_advertiser_budget_recommendation: $(
           e.wtwa_similar_advertiser_budget_recommendation,
         ),
         wtwa_zo_recommendation_non_cbo: e.wtwa_zo_recommendation_non_cbo,
       };
       return j;
     }
-    function D(t) {
+    function x(t) {
       var r = o("RelayHooks").readFragment(
         e !== void 0 ? e : (e = n("PageBasePageSpecResolver.graphql")),
         t,
       );
-      return T(r);
+      return D(r);
     }
-    function x(e) {
+    function $(e) {
       return o(
         "TypeCoercionUtils",
       ).coerceObjectWithNullAndEmptyArraysToUndefined({
@@ -1685,7 +1693,7 @@ __d(
         ),
       });
     }
-    function $(e) {
+    function P(e) {
       return o(
         "TypeCoercionUtils",
       ).coerceObjectWithNullAndEmptyArraysToUndefined({
@@ -1751,10 +1759,10 @@ __d(
         ),
       });
     }
-    function P(e) {
+    function N(e) {
       return null;
     }
-    ((l.coerceGraphQLSpecToGraphAPI = T), (l.basepage_spec = D));
+    ((l.coerceGraphQLSpecToGraphAPI = D), (l.basepage_spec = x));
   },
   98,
 );

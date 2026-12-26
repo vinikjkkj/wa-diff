@@ -11,6 +11,13 @@ __d(
         return [];
       },
       "AdsDraft.DRAFT_FRAGMENT.BATCH_UPDATE_ERROR",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

@@ -23,21 +23,21 @@ __d(
             : t.id
           : null;
     }
-    function s(e, t, n) {
-      var a,
-        i = r("getUnfilteredDefaultData_DO_NOT_CALL_DIRECTLY")(e, t, n);
-      if (i == null) {
-        var l;
+    function s(e, t) {
+      var n,
+        a = r("getUnfilteredDefaultData_DO_NOT_CALL_DIRECTLY")(e, t);
+      if (a == null) {
+        var i;
         return (
           r("AdsInterfacesLogger").log({
             eventName: "threeco_l2_conversion_location_default",
             data:
-              ((l = {}),
-              (l.action_type = "NONE"),
-              (l.custom_event_type = "default"),
-              (l.objective = t.objective),
-              (l.campaign_group_id = t.id),
-              l),
+              ((i = {}),
+              (i.action_type = "NONE"),
+              (i.custom_event_type = "default"),
+              (i.objective = t.objective),
+              (i.campaign_group_id = t.id),
+              i),
           }),
           null
         );
@@ -46,22 +46,22 @@ __d(
         (r("AdsInterfacesLogger").log({
           eventName: "threeco_l2_conversion_location_default",
           data:
-            ((a = {}),
-            (a.action_type = i.conversion_location),
-            (a.custom_event_type = "default"),
-            (a.objective = t.objective),
-            (a.campaign_group_id = t.id),
-            a),
+            ((n = {}),
+            (n.action_type = a.conversion_location),
+            (n.custom_event_type = "default"),
+            (n.objective = t.objective),
+            (n.campaign_group_id = t.id),
+            n),
         }),
         o("AdsManagerIGLoginUtils").getIsIGLogin(e))
       ) {
-        var s = o(
+        var l = o(
           "AdsManagerIGLoginUtils",
         ).getIgLoginSupportedAdsPromotedObjects(t.objective);
-        if (!s.includes(i.conversion_location)) return null;
-        if (o("igAccessAdsManagerUtils").isIGAccessParityEnabled()) return i;
+        if (!l.includes(a.conversion_location)) return null;
+        if (o("igAccessAdsManagerUtils").isIGAccessParityEnabled()) return a;
       }
-      return i;
+      return a;
     }
     function u(e, t, n, a, i) {
       var l;

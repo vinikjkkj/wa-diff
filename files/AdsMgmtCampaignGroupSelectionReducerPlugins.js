@@ -2,6 +2,7 @@ __d(
   "AdsMgmtCampaignGroupSelectionReducerPlugins",
   [
     "AdFLEXSelectRowCheckboxHeaderConfig",
+    "AdsMgmtDrawerOpenTargetActionUtils",
     "AdsObjectTypes",
     "AdsPECampaignGroupVisibleIDsSelectors",
     "Laminar",
@@ -26,7 +27,13 @@ __d(
       u = {
         reduce: function (t, n) {
           return n.objectLevel === "campaign"
-            ? r("adsUpdateSelectedAdObjectIDs")(t, n.ids)
+            ? r("adsUpdateSelectedAdObjectIDs")(
+                t,
+                o("AdsMgmtDrawerOpenTargetActionUtils").getDrawerOpenTargetIDs(
+                  n,
+                  "campaign",
+                ),
+              )
             : t;
         },
       },

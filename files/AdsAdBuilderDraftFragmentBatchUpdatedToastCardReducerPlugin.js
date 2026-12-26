@@ -10,7 +10,7 @@ __d(
           return {
             toastCards: [
               {
-                bodyText: s._(/*BTDS*/ "Autosaved"),
+                bodyText: s._(/*BTDS*/ ""),
                 canDismiss: !1,
                 cardType: "success",
                 "data-testid": "adbuilder-toast-autosaved-success",

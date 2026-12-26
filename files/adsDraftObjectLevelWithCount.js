@@ -14,18 +14,11 @@ __d(
       if (o != null) return o;
       switch (e) {
         case "campaign":
-          return s._(
-            /*BTDS*/ '_j{"*":"{number} campaigns","_1":"1 campaign"}',
-            [s._plural(t, "number")],
-          );
+          return s._(/*BTDS*/ "", [s._plural(t, "number")]);
         case "ad_set":
-          return s._(/*BTDS*/ '_j{"*":"{number} ad sets","_1":"1 ad set"}', [
-            s._plural(t, "number"),
-          ]);
+          return s._(/*BTDS*/ "", [s._plural(t, "number")]);
         case "ad":
-          return s._(/*BTDS*/ '_j{"*":"{number} ads","_1":"1 ad"}', [
-            s._plural(t, "number"),
-          ]);
+          return s._(/*BTDS*/ "", [s._plural(t, "number")]);
         default:
           return null;
       }

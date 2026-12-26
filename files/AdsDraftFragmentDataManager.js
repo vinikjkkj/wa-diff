@@ -4,9 +4,11 @@ __d(
     "errorCode",
     "fbt",
     "invariant",
+    "AdsAMUIQualityFixesExperiment",
     "AdsAddToastCardAction",
     "AdsApplicationIDs",
     "AdsBaseDataManager",
+    "AdsDismissToastCardAction",
     "AdsDraftDraftFragmentBatchCreateErrorDataAction",
     "AdsDraftDraftFragmentBatchCreatedDataAction",
     "AdsDraftDraftFragmentBatchDeleteErrorDataAction",
@@ -18,24 +20,29 @@ __d(
     "AdsDraftDraftFragmentTooManyFragmentsInDraftDataAction",
     "AdsDraftFragmentDataManagerFields",
     "AdsDraftFragmentDataManagerUtils",
+    "AdsDraftFragmentDeletedRegistry",
     "AdsDraftPublishRealtimeClient",
+    "AdsDraftSaveOperation",
     "AdsGraphAPI",
+    "AdsInstagramUserIdMigrationLogger",
     "AdsMgmtQPLLogger",
     "AdsNewIDs",
     "AdsPEHoverCardUtils",
     "AdsScopeUtils",
     "AdsUECampaignIncrementalAttributionUtils",
     "FBLogger",
+    "GraphAPIRetry",
     "JSResource",
-    "Promise",
     "QPLDraftFragmentMutationLogger",
     "QPLUserFlow",
     "QuickPerformanceLogger",
-    "asyncToGeneratorRuntime",
+    "adsDraftIsRecoverableError",
     "err",
+    "getAdsDraftSaveErrorMetadata",
     "getErrorSafe",
     "gkx",
     "isFalsey",
+    "justknobx",
     "maybePreloadAdsPreflightRecommendations",
     "promiseDone",
     "qpl",
@@ -46,31 +53,47 @@ __d(
       d = ["id"],
       m = ["id"],
       p,
-      _,
-      f = "acting_business_id";
-    function g(e) {
+      _ = "acting_business_id";
+    function f(e) {
       var t = o("AdsScopeUtils").getSelectedBusinessID();
       return t == null ||
         !r("gkx")("20290") ||
         e.some(function (e) {
-          return e.field === f;
+          return e.field === _;
         })
         ? e
-        : [].concat(e, [{ field: f, old_value: null, new_value: t }]);
+        : [].concat(e, [{ field: _, old_value: null, new_value: t }]);
     }
-    var h = r("qpl")._(270215142, "1053");
-    function y(e, t) {
+    function g(e, t, n) {
+      e === "ad" &&
+        o("AdsInstagramUserIdMigrationLogger").logBlankIGIDV2InFragmentValues(
+          t,
+          { action: n.action, source: n.source },
+        );
+    }
+    var h = 2;
+    function y(e) {
+      if (!(e instanceof Error) && (typeof e != "object" || e === null))
+        return !1;
+      var t = e;
+      return t.code === 1 && t.error_subcode === 1357045;
+    }
+    function C(e) {
+      return y(e) && r("justknobx")._("6726");
+    }
+    var b = r("qpl")._(270215142, "1053");
+    function v(e, t) {
       (r("AdsDraftDraftFragmentBatchUpdateErrorDataAction").dispatch(
         { errors: e, adsApplicationID: t },
         {
-          line: "127",
+          line: "181",
           module: "AdsDraftFragmentDataManager.js",
           moduleID: i.id,
         },
       ),
-        L(!0));
+        N(!0));
     }
-    function C(e, t) {
+    function S(e, t) {
       (t === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
         o("AdsMgmtQPLLogger").addPoint(
           r("qpl")._(41484308, "1757"),
@@ -82,11 +105,12 @@ __d(
         r("AdsDraftDraftFragmentBatchUpdatedDataAction").dispatch(
           { fragments: e, adsApplicationID: t },
           {
-            line: "148",
+            line: "202",
             module: "AdsDraftFragmentDataManager.js",
             moduleID: i.id,
           },
         ),
+        x(e, t),
         t === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
           (o("AdsMgmtQPLLogger").addPoint(
             r("qpl")._(41484308, "1757"),
@@ -95,20 +119,20 @@ __d(
             void 0,
             !0,
           ),
-          L()));
+          N()));
     }
-    function b(e, t) {
+    function R(e, t) {
       (r("AdsDraftDraftFragmentBatchDeleteErrorDataAction").dispatch(
         { errors: e, adsApplicationID: t },
         {
-          line: "168",
+          line: "223",
           module: "AdsDraftFragmentDataManager.js",
           moduleID: i.id,
         },
       ),
-        L(!0));
+        N(!0));
     }
-    function v(e, t) {
+    function L(e, t) {
       (t === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
         o("AdsMgmtQPLLogger").addPoint(
           r("qpl")._(41484308, "1757"),
@@ -120,7 +144,7 @@ __d(
         r("AdsDraftDraftFragmentBatchDeletedDataAction").dispatch(
           { fragments: e, adsApplicationID: t, forceDelete: !1 },
           {
-            line: "190",
+            line: "245",
             module: "AdsDraftFragmentDataManager.js",
             moduleID: i.id,
           },
@@ -133,13 +157,53 @@ __d(
             void 0,
             !0,
           ),
-          L()));
+          N()));
     }
-    function S(e, t) {
+    var E = new Map(),
+      k = new Set();
+    function I(e) {
+      return "draftFragmentCreateError:" + e;
+    }
+    function T(e) {
+      (E.delete(e), k.delete(e));
+    }
+    function D(e, t) {
+      var n,
+        o = (n = E.get(t)) != null ? n : new Set();
+      (e.forEach(function (e, n) {
+        var a = e.ad_object_id;
+        a == null
+          ? o.add(n)
+          : r("adsDraftIsRecoverableError")(e)
+            ? o.add(a)
+            : k.add(t);
+      }),
+        E.set(t, o));
+    }
+    function x(e, t) {
+      var n = E.get(t);
+      n != null &&
+        (e.forEach(function (e) {
+          e.ad_object_id != null && n.delete(e.ad_object_id);
+          var t = e.tempID;
+          t != null && n.delete(String(t));
+        }),
+        !(n.size > 0 || k.has(t)) &&
+          (T(t),
+          r("AdsDismissToastCardAction").dispatch(
+            { id: I(t) },
+            {
+              line: "328",
+              module: "AdsDraftFragmentDataManager.js",
+              moduleID: i.id,
+            },
+          )));
+    }
+    function $(e, t) {
       (r("AdsDraftDraftFragmentBatchCreateErrorDataAction").dispatch(
         { errors: e, adsApplicationID: t },
         {
-          line: "211",
+          line: "337",
           module: "AdsDraftFragmentDataManager.js",
           moduleID: i.id,
         },
@@ -160,37 +224,53 @@ __d(
               return e.dispatch(
                 { isCreating: !1 },
                 {
-                  line: "226",
+                  line: "352",
                   module: "AdsDraftFragmentDataManager.js",
                   moduleID: i.id,
                 },
               );
             }),
         ));
-      var n = u._(/*BTDS*/ "Some draft changes not saved"),
-        o = u._(
-          /*BTDS*/ "There was a problem saving some draft changes in your campaign. Please try again later.",
-        );
-      (r("AdsAddToastCardAction").dispatch(
-        {
-          toastCard: {
-            useCase: "creationError",
-            canDismiss: !0,
-            cardType: "error",
-            id: t,
-            header: n,
-            bodyText: o,
+      var n = u._(/*BTDS*/ ""),
+        a = u._(/*BTDS*/ ""),
+        l =
+          o("AdsAMUIQualityFixesExperiment").isAMUIQualityFixesTestArm(
+            "t295803908",
+          ) && r("justknobx")._("1544");
+      (l && D(e, t),
+        r("AdsAddToastCardAction").dispatch(
+          {
+            toastCard: {
+              useCase: "creationError",
+              loggingMetadata: r("getAdsDraftSaveErrorMetadata")(
+                Array.from(e, function (e) {
+                  var t = e[0],
+                    n = e[1];
+                  return { error: n, fragmentID: t };
+                }),
+                r("AdsDraftSaveOperation").Create,
+              ),
+              canDismiss: !0,
+              cardType: "error",
+              id: l ? I(t) : t,
+              onDismiss: l
+                ? function () {
+                    return T(t);
+                  }
+                : void 0,
+              header: n,
+              bodyText: a,
+            },
           },
-        },
-        {
-          line: "244",
-          module: "AdsDraftFragmentDataManager.js",
-          moduleID: i.id,
-        },
-      ),
-        L(!0));
+          {
+            line: "376",
+            module: "AdsDraftFragmentDataManager.js",
+            moduleID: i.id,
+          },
+        ),
+        N(!0));
     }
-    function R(e, t, n) {
+    function P(e, t, n) {
       (n === void 0 && (n = !0),
         t === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
           o("AdsMgmtQPLLogger").addPoint(
@@ -203,11 +283,12 @@ __d(
         r("AdsDraftDraftFragmentBatchCreatedDataAction").dispatch(
           { fragments: e, adsApplicationID: t, shouldValidate: n },
           {
-            line: "272",
+            line: "413",
             module: "AdsDraftFragmentDataManager.js",
             moduleID: i.id,
           },
         ),
+        x(e, t),
         t === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
           (o("AdsMgmtQPLLogger").addPoint(
             r("qpl")._(41484308, "1757"),
@@ -216,59 +297,71 @@ __d(
             void 0,
             !0,
           ),
-          L()),
+          N()),
         r("maybePreloadAdsPreflightRecommendations")(Array.from(e.values()), {
+          shouldPreloadDeferredRecommendationFetchBatch: !0,
           shouldPreloadOptimistically: !0,
         }));
     }
-    function L(e) {
+    function N(e) {
       var t;
       e === void 0 && (e = !1);
-      var n = (_ || (_ = r("QuickPerformanceLogger"))).getMarker(h, 0);
+      var n = (p || (p = r("QuickPerformanceLogger"))).getMarker(b, 0);
       n != null &&
         ((t = n.annotations) == null || (t = t.string) == null
           ? void 0
           : t.user_action) ===
           o("AdsPEHoverCardUtils").HoverCardAction.SaveToDraft &&
         (e
-          ? r("QPLUserFlow").endFailure(h, "DRAFT_FRAGMENT_API_FAILED")
-          : r("QPLUserFlow").endSuccess(h));
+          ? r("QPLUserFlow").endFailure(b, "DRAFT_FRAGMENT_API_FAILED")
+          : r("QPLUserFlow").endSuccess(b));
     }
-    var E = new Map(),
-      k = 10,
-      I = 1e4;
-    function T() {
-      if (E.size >= k) {
-        var e = E.keys().next().value;
-        e != null && E.delete(e);
+    var M = new Map(),
+      w = 10,
+      A = 1e4;
+    function F() {
+      if (M.size >= w) {
+        var e = M.keys().next().value;
+        e != null && M.delete(e);
       }
     }
-    function D(e) {
-      var t = E.get(e);
+    function O(e) {
+      var t = M.get(e);
       if (t == null) return !1;
       var n = Date.now();
-      return n - t > I ? (E.delete(e), !1) : !0;
+      return n - t > A ? (M.delete(e), !1) : !0;
     }
-    var x = (function (t) {
-        function a() {
+    var B = (function (t) {
+        function n() {
           for (var n, a = arguments.length, l = new Array(a), s = 0; s < a; s++)
             l[s] = arguments[s];
           return (
             (n = t.call.apply(t, [this].concat(l)) || this),
             (n.load = function (e) {
-              return o("AdsGraphAPI")
-                .get(i.id)
-                .root("addraftfragment_" + e)
-                .batched()
-                .get({ fields: r("AdsDraftFragmentDataManagerFields").fields })
-                .then(
-                  function (t) {
-                    return n.__handleSuccess(["load"], e, null, t);
-                  },
-                  function (t) {
-                    return n.__handleError(["load"], e, null, t);
-                  },
-                );
+              return o("AdsDraftFragmentDeletedRegistry").isDeleted(e)
+                ? Promise.resolve().then(function () {
+                    n.__handleError(
+                      ["load"],
+                      e,
+                      null,
+                      o("AdsDraftFragmentDeletedRegistry").buildDeletedError(),
+                    );
+                  })
+                : o("AdsGraphAPI")
+                    .get(i.id)
+                    .root("addraftfragment_" + e)
+                    .batched()
+                    .get({
+                      fields: r("AdsDraftFragmentDataManagerFields").fields,
+                    })
+                    .then(
+                      function (t) {
+                        return n.__handleSuccess(["load"], e, null, t);
+                      },
+                      function (t) {
+                        return n.__handleError(["load"], e, null, t);
+                      },
+                    );
             }),
             (n.delete = function (e, t, o) {
               var a = o != null ? o : r("AdsApplicationIDs").ADS_POWER_EDITOR;
@@ -278,12 +371,12 @@ __d(
               var l = t == null ? void 0 : t.ad_object_id;
               l != null &&
                 l !== "" &&
-                D(l) &&
+                O(l) &&
                 (r("FBLogger")("ads_draft_sync").mustfix(
                   "Attempting to delete ad object %s that was recently published.",
                   l,
                 ),
-                E.delete(l));
+                M.delete(l));
               var s = o("AdsGraphAPI")
                 .get(i.id)
                 .object("addraft_fragment", e)
@@ -312,60 +405,64 @@ __d(
                 },
               );
             }),
-            (n.update = function (t, a) {
-              var l = t.active_errors,
-                s = t.validation_status,
-                u = babelHelpers.objectWithoutPropertiesLoose(t, e);
-              ((u.ad_object_type === "ad" ||
-                u.ad_object_type === "ad_set" ||
-                u.ad_object_type === "campaign") &&
-                u.values != null &&
-                (u.values = g(u.values)),
+            (n.update = function (t, r) {
+              var a = t.active_errors,
+                l = t.validation_status,
+                s = babelHelpers.objectWithoutPropertiesLoose(t, e);
+              return (
+                (s.ad_object_type === "ad" ||
+                  s.ad_object_type === "ad_set" ||
+                  s.ad_object_type === "campaign") &&
+                  s.values != null &&
+                  (s.values = f(s.values)),
+                g(s.ad_object_type, s.values, s),
                 o("QPLDraftFragmentMutationLogger").markerStart(),
                 o(
                   "QPLDraftFragmentMutationLogger",
-                ).qplDraftSyncEmitPointUpdateAPICall(a));
-              var c = o("AdsGraphAPI")
-                .get(i.id)
-                .object("addraft_fragment", u.id);
-              return (
-                r("gkx")("12569") || (c = c.batched()),
-                c.post(u).then(
-                  function (e) {
-                    var r = o(
-                      "AdsDraftFragmentDataManagerUtils",
-                    ).transformUpdateResponse(e, t, a);
-                    (o(
-                      "AdsUECampaignIncrementalAttributionUtils",
-                    ).refreshIncrementalAttributionStatus(t.id),
-                      n.__handleSuccess(["update"], t.id, null, r));
-                  },
-                  function (e) {
-                    return n.__handleError(
-                      ["update"],
-                      t.id,
-                      null,
-                      babelHelpers.extends({}, e, {
-                        message: e.message,
-                        ad_object_id: t.ad_object_id,
-                        adsApplicationID: a,
-                      }),
-                    );
-                  },
-                )
+                ).qplDraftSyncEmitPointUpdateAPICall(r),
+                o("GraphAPIRetry")
+                  .postWithRetries_UNSAFE_IDEMPOTENT_ONLY(
+                    o("AdsGraphAPI").get(i.id).object("addraft_fragment", s.id),
+                    s,
+                    h,
+                    C,
+                  )
+                  .then(
+                    function (e) {
+                      var a = o(
+                        "AdsDraftFragmentDataManagerUtils",
+                      ).transformUpdateResponse(e, t, r);
+                      (o(
+                        "AdsUECampaignIncrementalAttributionUtils",
+                      ).refreshIncrementalAttributionStatus(t.id),
+                        n.__handleSuccess(["update"], t.id, null, a));
+                    },
+                    function (e) {
+                      return n.__handleError(
+                        ["update"],
+                        t.id,
+                        null,
+                        babelHelpers.extends({}, e, {
+                          message: e.message,
+                          ad_object_id: t.ad_object_id,
+                          adsApplicationID: r,
+                        }),
+                      );
+                    },
+                  )
               );
             }),
             babelHelpers.assertThisInitialized(n) ||
               babelHelpers.assertThisInitialized(n)
           );
         }
-        babelHelpers.inheritsLoose(a, t);
-        var l = a.prototype;
+        babelHelpers.inheritsLoose(n, t);
+        var a = n.prototype;
         return (
-          (l.loadAll = function (t) {
-            return (p || (p = n("Promise"))).all(t.map(this.load, this));
+          (a.loadAll = function (t) {
+            return Promise.all(t.map(this.load, this));
           }),
-          (l.$AdsDraftFragmentDataManager$p_1 = function (t, n, r, a, i) {
+          (a.$AdsDraftFragmentDataManager$p_1 = function (t, n, r, a, i) {
             var e = o(
               "AdsDraftFragmentDataManagerUtils",
             ).transformCreateResponse(t, i, n, r, a);
@@ -387,7 +484,7 @@ __d(
               e
             );
           }),
-          (l.$AdsDraftFragmentDataManager$p_2 = function (t, n, r, a, i, l) {
+          (a.$AdsDraftFragmentDataManager$p_2 = function (t, n, r, a, i, l) {
             for (var e = 0; e < i.length; e++) {
               var s = t.campaign_values[e],
                 u = i[e],
@@ -411,7 +508,7 @@ __d(
               );
             }
           }),
-          (l.$AdsDraftFragmentDataManager$p_3 = function (t, n, r, a, i) {
+          (a.$AdsDraftFragmentDataManager$p_3 = function (t, n, r, a, i) {
             for (var e = 0; e < i.length; e++) {
               var l,
                 s = t.adgroup_values[e],
@@ -444,11 +541,11 @@ __d(
               );
             }
           }),
-          (l.createMultiObjects = function (t, n, a) {
+          (a.createMultiObjects = function (t, n, a) {
             var e = this,
               l = n.campaigns.map(function (e) {
                 var t = e.values;
-                return g(t);
+                return f(t);
               }),
               s = n.campaigns
                 .map(function (e) {
@@ -458,9 +555,13 @@ __d(
                 .filter(Boolean),
               u = (n.adgroups || []).map(function (e) {
                 var t = e.values;
-                return g(t);
-              }),
-              c = n.campaignGroup != null ? g(n.campaignGroup.values) : void 0,
+                return f(t);
+              });
+            (n.adgroups || []).forEach(function (e) {
+              return g("ad", e.values, e);
+            });
+            var c =
+                n.campaignGroup != null ? f(n.campaignGroup.values) : void 0,
               d = this.getAPIParams(t, n.campaigns[0], a),
               m = d.params,
               p = d.tempID;
@@ -511,17 +612,18 @@ __d(
                 var u = n.campaigns.length !== o.campaign_values.length,
                   c =
                     n.adgroups != null &&
-                    n.adgroups.length !== o.campaign_values.length;
+                    n.adgroups.length !== o.adgroup_values.length;
                 if (u || c) {
                   var d = u ? "Campaign" : "Adgroup",
                     m = r("err")(d + " creation failed");
+                  m.is_js_error = !0;
+                  var _ = m;
                   throw (
-                    (m.is_js_error = !0),
                     e.__handleError(
                       ["create"],
                       p,
                       null,
-                      babelHelpers.extends({}, m, {
+                      babelHelpers.extends({}, _, {
                         message: m.message,
                         campaign_object_ids: s,
                         adsApplicationID: a,
@@ -549,7 +651,7 @@ __d(
               },
             );
           }),
-          (l.create = function (t, n, r) {
+          (a.create = function (t, n, r) {
             var e = this,
               a = this.getAPIParams(t, n, r),
               l = a.adObjectID,
@@ -592,7 +694,7 @@ __d(
                 )
             );
           }),
-          (l.getAPIParams = function (t, n, a) {
+          (a.getAPIParams = function (t, n, a) {
             var e =
                 n.id != null && n.id !== ""
                   ? n.id
@@ -619,19 +721,22 @@ __d(
                 n.ad_object_type === "ad_set" ||
                 n.ad_object_type === "campaign") &&
               s.values != null
-                ? g(s.values)
+                ? f(s.values)
                 : s.values;
-            return {
-              params: babelHelpers.extends({}, s, {
-                values: u,
-                is_delete: n.action === "delete",
-                is_archive: n.action === "archive",
-              }),
-              adObjectID: i,
-              tempID: e,
-            };
+            return (
+              g(n.ad_object_type, u, n),
+              {
+                params: babelHelpers.extends({}, s, {
+                  values: u,
+                  is_delete: n.action === "delete",
+                  is_archive: n.action === "archive",
+                }),
+                adObjectID: i,
+                tempID: e,
+              }
+            );
           }),
-          (l.createAndPublish = function (t, n, a, l) {
+          (a.createAndPublish = function (t, n, a, l) {
             var e = this,
               s = n.ad_object_id;
             +s || delete n.ad_object_id;
@@ -649,7 +754,8 @@ __d(
                 n.ad_object_type === "ad_set" ||
                 n.ad_object_type === "campaign") &&
                 c.values != null &&
-                (c.values = g(c.values)),
+                (c.values = f(c.values)),
+              g(n.ad_object_type, c.values, n),
               o("AdsGraphAPI")
                 .get(i.id)
                 .object("addraft", t)
@@ -661,9 +767,9 @@ __d(
                     var r = o(
                       "AdsDraftFragmentDataManagerUtils",
                     ).transformCreateResponse(e, n, t, a, l);
-                    r.ad_object_id && (T(), E.set(r.ad_object_id, Date.now()));
+                    r.ad_object_id && (F(), M.set(r.ad_object_id, Date.now()));
                     var i = new Map();
-                    (delete r.adsApplicationID, i.set(r.id, r), R(i, l, !1));
+                    (delete r.adsApplicationID, i.set(r.id, r), P(i, l, !1));
                     var s = r;
                     if ((s == null ? void 0 : s.async_request_set_id) != null) {
                       var u;
@@ -692,116 +798,111 @@ __d(
                 )
             );
           }),
-          (l.quickCreate = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, t, n) {
-                var a = this,
-                  l = t.map(function (e) {
-                    return {
-                      ad_object_type: e.ad_object_type,
-                      values:
-                        e.ad_object_type === "ad" ||
-                        e.ad_object_type === "ad_set" ||
-                        e.ad_object_type === "campaign"
-                          ? g(e.values)
-                          : e.values,
-                    };
-                  }),
-                  s = { id: e, values_per_level: l },
-                  u = t.map(function (e) {
-                    return e.id != null && e.id !== ""
-                      ? e.id
-                      : String(o("AdsNewIDs").newNegativeID());
-                  });
-                try {
-                  var c = yield o("AdsGraphAPI")
-                      .get(i.id)
-                      .object("addraft", e)
-                      .edge("quick_create_fragments")
-                      .post(s),
-                    d,
-                    m;
-                  return (
-                    c.data.forEach(function (e, n) {
-                      var r = t[n];
-                      switch (r.ad_object_type) {
-                        case "campaign":
-                          d = e.ad_object_id;
-                          break;
-                        case "ad_set":
-                          m = e.ad_object_id;
-                          break;
-                      }
-                    }),
-                    c.data.map(function (r, i) {
-                      var l = t[i],
-                        s = u[i],
-                        c = [].concat(l.values);
-                      switch (l.ad_object_type) {
-                        case "ad":
-                          (c.push({
-                            field: "campaign_id",
-                            old_value: null,
-                            new_value: d,
-                          }),
-                            c.push({
-                              field: "adset_id",
-                              old_value: null,
-                              new_value: m,
-                            }));
-                          break;
-                        case "ad_set":
-                          c.push({
-                            field: "campaign_id",
-                            old_value: null,
-                            new_value: d,
-                          });
-                          break;
-                      }
-                      var p = o(
-                        "AdsDraftFragmentDataManagerUtils",
-                      ).transformCreateResponse(
-                        r,
-                        babelHelpers.extends({}, l, { values: c }),
-                        e,
-                        s,
-                        n,
-                      );
-                      return (a.__handleSuccess(["create"], p.id, null, p), p);
-                    })
+          (a.quickCreate = async function (t, n, a) {
+            var e = this,
+              l = n.map(function (e) {
+                return {
+                  ad_object_type: e.ad_object_type,
+                  values:
+                    e.ad_object_type === "ad" ||
+                    e.ad_object_type === "ad_set" ||
+                    e.ad_object_type === "campaign"
+                      ? f(e.values)
+                      : e.values,
+                };
+              });
+            n.forEach(function (e, t) {
+              return g(e.ad_object_type, l[t].values, e);
+            });
+            var s = { id: t, values_per_level: l },
+              u = n.map(function (e) {
+                return e.id != null && e.id !== ""
+                  ? e.id
+                  : String(o("AdsNewIDs").newNegativeID());
+              });
+            try {
+              var c = await o("AdsGraphAPI")
+                  .get(i.id)
+                  .object("addraft", t)
+                  .edge("quick_create_fragments")
+                  .post(s),
+                d,
+                m;
+              return (
+                c.data.forEach(function (e, t) {
+                  var r = n[t];
+                  switch (r.ad_object_type) {
+                    case "campaign":
+                      d = e.ad_object_id;
+                      break;
+                    case "ad_set":
+                      m = e.ad_object_id;
+                      break;
+                  }
+                }),
+                c.data.map(function (r, i) {
+                  var l = n[i],
+                    s = u[i],
+                    c = [].concat(l.values);
+                  switch (l.ad_object_type) {
+                    case "ad":
+                      (c.push({
+                        field: "campaign_id",
+                        old_value: null,
+                        new_value: d,
+                      }),
+                        c.push({
+                          field: "adset_id",
+                          old_value: null,
+                          new_value: m,
+                        }));
+                      break;
+                    case "ad_set":
+                      c.push({
+                        field: "campaign_id",
+                        old_value: null,
+                        new_value: d,
+                      });
+                      break;
+                  }
+                  var p = o(
+                    "AdsDraftFragmentDataManagerUtils",
+                  ).transformCreateResponse(
+                    r,
+                    babelHelpers.extends({}, l, { values: c }),
+                    t,
+                    s,
+                    a,
                   );
-                } catch (e) {
-                  var p = r("getErrorSafe")(e);
-                  throw (
-                    t.forEach(function (e, t) {
-                      var r = u[t];
-                      a.__handleError(
-                        ["create"],
-                        r,
-                        null,
-                        babelHelpers.extends({}, p, {
-                          message: p.message,
-                          ad_object_id: e.ad_object_id,
-                          adsApplicationID: n,
-                        }),
-                      );
+                  return (e.__handleSuccess(["create"], p.id, null, p), p);
+                })
+              );
+            } catch (t) {
+              var p = r("getErrorSafe")(t);
+              throw (
+                n.forEach(function (t, n) {
+                  var r = u[n];
+                  e.__handleError(
+                    ["create"],
+                    r,
+                    null,
+                    babelHelpers.extends({}, p, {
+                      message: p.message,
+                      ad_object_id: t.ad_object_id,
+                      adsApplicationID: a,
                     }),
-                    p
                   );
-                }
-              },
-            );
-            function t(t, n, r) {
-              return e.apply(this, arguments);
+                }),
+                p
+              );
             }
-            return t;
-          })()),
-          (l.__onBatchCreated = function (t) {
+          }),
+          (a.__onBatchCreated = function (t) {
             o(
               "AdsDraftFragmentDataManagerUtils",
-            ).groupResponsesByAppAndDispatch(t, R);
+            ).groupResponsesByAppAndDispatch(t, P);
           }),
-          (l.__onBatchCreateError = function (t) {
+          (a.__onBatchCreateError = function (t) {
             var e,
               n = [];
             (t.forEach(function (r, o) {
@@ -814,7 +915,7 @@ __d(
                 ).dispatch(
                   { error: e, fragmentIDs: n },
                   {
-                    line: "1107",
+                    line: "1280",
                     module: "AdsDraftFragmentDataManager.js",
                     moduleID: i.id,
                   },
@@ -822,54 +923,54 @@ __d(
               t.size > 0 &&
                 o(
                   "AdsDraftFragmentDataManagerUtils",
-                ).groupResponsesByAppAndDispatch(t, S));
+                ).groupResponsesByAppAndDispatch(t, $));
           }),
-          (l.__onBatchDeleted = function (t) {
+          (a.__onBatchDeleted = function (t) {
+            o(
+              "AdsDraftFragmentDataManagerUtils",
+            ).groupResponsesByAppAndDispatch(t, L);
+          }),
+          (a.__onBatchDeleteError = function (t) {
+            o(
+              "AdsDraftFragmentDataManagerUtils",
+            ).groupResponsesByAppAndDispatch(t, R);
+          }),
+          (a.__onBatchLoaded = function (t) {
+            r("AdsDraftDraftFragmentBatchLoadedDataAction").dispatch(
+              { fragments: t },
+              {
+                line: "1317",
+                module: "AdsDraftFragmentDataManager.js",
+                moduleID: i.id,
+              },
+            );
+          }),
+          (a.__onBatchLoadError = function (t) {
+            r("AdsDraftDraftFragmentBatchLoadErrorDataAction").dispatch(
+              { errors: t },
+              {
+                line: "1323",
+                module: "AdsDraftFragmentDataManager.js",
+                moduleID: i.id,
+              },
+            );
+          }),
+          (a.__onBatchUpdated = function (t) {
+            o(
+              "AdsDraftFragmentDataManagerUtils",
+            ).groupResponsesByAppAndDispatch(t, S);
+          }),
+          (a.__onBatchUpdateError = function (t) {
             o(
               "AdsDraftFragmentDataManagerUtils",
             ).groupResponsesByAppAndDispatch(t, v);
           }),
-          (l.__onBatchDeleteError = function (t) {
-            o(
-              "AdsDraftFragmentDataManagerUtils",
-            ).groupResponsesByAppAndDispatch(t, b);
-          }),
-          (l.__onBatchLoaded = function (t) {
-            r("AdsDraftDraftFragmentBatchLoadedDataAction").dispatch(
-              { fragments: t },
-              {
-                line: "1141",
-                module: "AdsDraftFragmentDataManager.js",
-                moduleID: i.id,
-              },
-            );
-          }),
-          (l.__onBatchLoadError = function (t) {
-            r("AdsDraftDraftFragmentBatchLoadErrorDataAction").dispatch(
-              { errors: t },
-              {
-                line: "1148",
-                module: "AdsDraftFragmentDataManager.js",
-                moduleID: i.id,
-              },
-            );
-          }),
-          (l.__onBatchUpdated = function (t) {
-            o(
-              "AdsDraftFragmentDataManagerUtils",
-            ).groupResponsesByAppAndDispatch(t, C);
-          }),
-          (l.__onBatchUpdateError = function (t) {
-            o(
-              "AdsDraftFragmentDataManagerUtils",
-            ).groupResponsesByAppAndDispatch(t, y);
-          }),
-          a
+          n
         );
       })(r("AdsBaseDataManager")),
-      $ = new x(),
-      P = $;
-    l.default = P;
+      W = new B(),
+      q = W;
+    l.default = q;
   },
   226,
 );

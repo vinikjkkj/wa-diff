@@ -93,28 +93,24 @@ __d(
               )
             );
           }),
-          (a.__getFieldsString = function (t, n, o) {
-            (r("observeRuntimeType")(
-              t,
-              "FieldGranularDerivedStore.__getFieldsString.fieldsMap",
-            ),
+          (a.__getFieldsString = function (t, n) {
+            return (
+              r("observeRuntimeType")(
+                t,
+                "FieldGranularDerivedStore.__getFieldsString.fieldsMap",
+              ),
               r("observeRuntimeType")(
                 n,
                 "FieldGranularDerivedStore.__getFieldsString.trimKey",
               ),
               r("observeRuntimeType")(
-                o,
-                "FieldGranularDerivedStore.__getFieldsString.module",
-              ));
-            var e = o != null ? o.split(".")[0] + "-" : "";
-            return r("observeRuntimeType")(
-              e +
                 Object.keys(t)
                   .map(function (e) {
                     return n ? e.substring(0, 10) : e;
                   })
                   .join("."),
-              "FieldGranularDerivedStore.__getFieldsString.return",
+                "FieldGranularDerivedStore.__getFieldsString.return",
+              )
             );
           }),
           (a.getCachedSingleField = function (o, a) {

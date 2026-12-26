@@ -1,16 +1,21 @@
 __d(
   "adsExperimentsPublishStudyForCreativeMulticellTest",
   [
+    "fbt",
     "AdStudiesLoader",
     "AdStudyGraphAPIUtils",
+    "AdsExperimentsCreativeMulticellScheduleError",
     "AdsExperimentsFunnelLogger",
     "AdsTALStudyType",
-    "adsExperimentsDeleteFreeformStudy",
+    "DateTime",
+    "adsExperimentsCastToGraphAPIError",
+    "adsExperimentsDeleteCreativeMulticellStudyAfterFailedActivation",
     "adsExperimentsGetAdjustedStudyStartTime",
-    "emptyFunction",
+    "getErrorSafe",
     "promiseDone",
+    "setTimeoutAcrossTransitions",
   ],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e) {
       var t = e.adAccount,
@@ -22,7 +27,24 @@ __d(
           studyStartTime: n.start_time,
           studyType: o("AdsTALStudyType").AdStudyTypeName.SPLIT_TEST_V2,
           timezoneID: t.timezone_id,
+        }),
+        u = r("DateTime").createFromISOString(n.end_time, t.timezone_id);
+      if (l.getUnixTimestampSeconds() >= u.getUnixTimestampSeconds()) {
+        r("AdsExperimentsFunnelLogger").logCreationAction({
+          name: "DEBUG",
+          debugActionName: "CREATIVE_MULTICELL_SCHEDULE_VALIDATION_FAILED",
+          actionPayloadValues: new Map([
+            ["failure_stage", "ACTIVATE_STUDY"],
+            ["validation_reason", "START_NOT_BEFORE_END"],
+          ]),
         });
+        var c = s._(/*BTDS*/ "").toString();
+        a(
+          new (r("AdsExperimentsCreativeMulticellScheduleError"))(c),
+          n.lightweight_type,
+        );
+        return;
+      }
       r("promiseDone")(
         o("AdStudyGraphAPIUtils").updateStudy({
           id: n.id,
@@ -49,13 +71,9 @@ __d(
               i(n.type));
           } else {
             var l;
-            (r("promiseDone")(
-              r("adsExperimentsDeleteFreeformStudy")({
-                studyID: n.id,
-                error: null,
-                setFreeformDuplicationTestError: r("emptyFunction"),
-              }),
-            ),
+            (r(
+              "adsExperimentsDeleteCreativeMulticellStudyAfterFailedActivation",
+            )(n.id),
               r("AdsExperimentsFunnelLogger")
                 .withAccountID(t.account_id)
                 .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ERROR")
@@ -73,17 +91,13 @@ __d(
                     : l.entry_source,
                 )
                 .log(),
-              a());
+              a(void 0, n.lightweight_type));
           }
         },
         function (e) {
           var o;
-          (r("promiseDone")(
-            r("adsExperimentsDeleteFreeformStudy")({
-              studyID: n.id,
-              error: null,
-              setFreeformDuplicationTestError: r("emptyFunction"),
-            }),
+          (r("adsExperimentsDeleteCreativeMulticellStudyAfterFailedActivation")(
+            n.id,
           ),
             r("AdsExperimentsFunnelLogger")
               .withAccountID(t.account_id)
@@ -99,16 +113,16 @@ __d(
                   : o.entry_source,
               )
               .log(),
-            a());
+            a(e, n.lightweight_type));
         },
       );
     }
-    function s(t) {
+    function u(t) {
       var n = t.adAccount,
         a = t.adStudy,
         i = t.showFailedToast,
         l = t.showSuccessToast;
-      window.setTimeout(function () {
+      r("setTimeoutAcrossTransitions")(function () {
         r("promiseDone")(
           o("AdStudiesLoader").loadAdStudy(a.id),
           function (t) {
@@ -133,15 +147,15 @@ __d(
                 l(t.type));
             } else
               e({
-                adStudy: a,
+                adStudy: t,
                 adAccount: n,
                 showSuccessToast: l,
                 showFailedToast: i,
               });
           },
           function (e) {
-            var t;
-            r("AdsExperimentsFunnelLogger")
+            var t, o;
+            (r("AdsExperimentsFunnelLogger")
               .withAccountID(n.account_id)
               .setAction("COPY_VARIANT_IN_TEST_PUBLISH_ERROR")
               .addActionPayload("lightweightSplitTestType", a.lightweight_type)
@@ -154,12 +168,20 @@ __d(
                   ? void 0
                   : t.entry_source,
               )
-              .log();
+              .log(),
+              r("AdsExperimentsFunnelLogger").logCreationAction({
+                name: "PUBLISH_TEST_FAILURE",
+                error: r("adsExperimentsCastToGraphAPIError")(
+                  r("getErrorSafe")(e),
+                ),
+                lightweightType: (o = a.lightweight_type) != null ? o : void 0,
+                studyID: a.id,
+              }));
           },
         );
       }, 3e3);
     }
-    l.default = s;
+    l.default = u;
   },
-  98,
+  226,
 );

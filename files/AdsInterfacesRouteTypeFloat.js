@@ -16,7 +16,7 @@ __d(
         Array.isArray(t) || s(0, 12166, typeof t, JSON.stringify(t), e),
         t
           .map(function (e) {
-            return parseFloat(e);
+            return parseFloat(String(e));
           })
           .join(",")
       );

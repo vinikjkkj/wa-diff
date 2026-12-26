@@ -6,7 +6,7 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c(e) {
-      if (!e) return null;
+      if (e == null || e === "") return null;
       var t = o("UnicodeBidi").getDirection(e),
         n =
           "_3dfi" +
@@ -16,7 +16,7 @@ __d(
     }
     c.displayName = c.name + " [from " + i.id + "]";
     function d(e) {
-      if (!e) return null;
+      if (e == null || e === "") return null;
       var t = o("UnicodeBidi").getDirection(e),
         n =
           "_3dfi" +

@@ -3,7 +3,6 @@ __d(
   [
     "invariant",
     "AdsFluxCurrentContainer",
-    "AdsFluxSuspensePromiseRegistry",
     "FBLogger",
     "FluxContainerSubscriptions",
     "Laminar",
@@ -13,10 +12,8 @@ __d(
     "deepEquals",
     "err",
     "gkx",
-    "justknobx",
     "qex",
     "react",
-    "react-compiler-runtime",
     "shallowEqual",
     "useLoadObjectLoadingStateLogger",
     "useSubscriptionValue",
@@ -32,97 +29,63 @@ __d(
       _ = c.useReducer,
       f = "adsFluxContainer(unknown)",
       g = r("err")("global_bail_out_of_set_state"),
-      h = r("justknobx")._("5235"),
-      y = new Set();
-    function C(e, t, n, a) {
-      var i,
-        l = o("react-compiler-runtime").c(10),
-        s = a === void 0 ? {} : a,
-        u = s.isPromiseExperiment,
-        c = u === void 0 ? !1 : u,
-        d;
-      l[0] === Symbol.for("react.memo_cache_sentinel")
-        ? ((d = b()), (l[0] = d))
-        : (d = l[0]);
-      var m = d,
-        p;
-      l[1] !== t || l[2] !== e
-        ? ((p = function () {
+      h = new Set();
+    function y(e, t, n) {
+      var a,
+        i = C(),
+        l = d(
+          function () {
             if (o("AdsFluxCurrentContainer").getCurrentContainer() == null)
-              throw h ? r("err")("bail_out_of_set_state") : g;
+              throw g;
             return e(t);
-          }),
-          (l[1] = t),
-          (l[2] = e),
-          (l[3] = p))
-        : (p = l[3]);
-      var _ = p,
-        f;
-      l[4] !== e || l[5] !== n
-        ? ((f = function (o) {
-            var t = e.getStores(n),
-              a = new (r("FluxContainerSubscriptions"))(m);
+          },
+          [e, t],
+        ),
+        s = d(
+          function (t) {
+            var o = e.getStores(n),
+              a = new (r("FluxContainerSubscriptions"))(i);
             return (
-              t.length > 0 && a.setStores(t),
-              a.addListener(o),
+              o.length > 0 && a.setStores(o),
+              a.addListener(t),
               function () {
                 return a.reset();
               }
             );
-          }),
-          (l[4] = e),
-          (l[5] = n),
-          (l[6] = f))
-        : (f = l[6]);
-      var C = f,
-        v;
-      l[7] !== _ || l[8] !== C
-        ? ((v = {
-            getCurrentValue: _,
-            subscribe: C,
-            containerName: r("gkx")("10400") ? m : void 0,
-          }),
-          (l[7] = _),
-          (l[8] = C),
-          (l[9] = v))
-        : (v = l[9]);
-      var S = r("useSubscriptionValue")(v);
+          },
+          [i, e, n],
+        ),
+        u = r("useSubscriptionValue")({
+          getCurrentValue: l,
+          subscribe: s,
+          containerName: r("gkx")("10400") ? i : void 0,
+        });
       if (
         (r("useLoadObjectLoadingStateLogger")(
-          S,
-          (i = e.name) != null ? i : "unknown",
-          m,
+          u,
+          (a = e.name) != null ? a : "unknown",
+          i,
         ),
-        S instanceof r("LoadObject") && S.isLoading())
+        u instanceof r("LoadObject") && u.isLoading() && e.name != null)
       ) {
-        if (e.name != null) {
-          var R = m + ":" + e.name;
-          r("gkx")("25274") &&
-            !y.has(R) &&
-            (r("FBLogger")("ads_flux_hooks").info("LoadingLoadObject: %s", R),
-            y.add(R));
-        }
-        if (c) {
-          var L = o("AdsFluxSuspensePromiseRegistry").getOrCreatePromise(
-            e,
-            t,
-            n,
-          );
-          if (L != null) throw L;
-        }
+        var c = i + ":" + e.name;
+        r("gkx")("25274") &&
+          !h.has(c) &&
+          (r("FBLogger")("ads_flux_hooks").info("LoadingLoadObject: %s", c),
+          h.add(c));
       }
-      return S;
+      return u;
     }
-    function b() {
+    function C() {
       var e = o("AdsFluxCurrentContainer").getCurrentContainer();
       return e != null ? e : f;
     }
-    function v(e, t, n) {
+    function b(e, t, n) {
       var r = babelHelpers.extends({}, n, { isFluxContainer: !0 }),
         a = o("Laminar").laminarContainer(e, t, r);
       return a;
     }
-    function S(e, t, n) {
+    function v(e, t, n) {
       var a = p(
         function () {
           var t;
@@ -146,38 +109,31 @@ __d(
           },
           [a],
         ),
-        C(a, t, n)
+        y(a, t, n)
       );
     }
-    function R(e, t, n) {
-      var r = o("react-compiler-runtime").c(3),
-        a = C(e, t, n),
-        i = _(L, a),
-        l = i[0],
-        s = i[1],
-        u,
-        c;
+    function S(e, t, n) {
+      var r = y(e, t, n),
+        o = _(R, r),
+        a = o[0],
+        i = o[1];
       return (
-        r[0] !== a
-          ? ((u = function () {
-              s(a);
-            }),
-            (c = [a]),
-            (r[0] = a),
-            (r[1] = u),
-            (r[2] = c))
-          : ((u = r[1]), (c = r[2])),
-        m(u, c),
-        l
+        m(
+          function () {
+            i(r);
+          },
+          [r],
+        ),
+        a
       );
     }
-    function L(e, t) {
+    function R(e, t) {
       return r("deepEquals")(e, t) ? e : t;
     }
-    ((l.useAdsSelector = C),
-      (l.adsFluxContainer = v),
-      (l.useSelectorShallowEqual = S),
-      (l.useSelectorDeepEqual = R));
+    ((l.useAdsSelector = y),
+      (l.adsFluxContainer = b),
+      (l.useSelectorShallowEqual = v),
+      (l.useSelectorDeepEqual = S));
   },
   98,
 );

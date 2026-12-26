@@ -1,16 +1,16 @@
 __d(
   "UnicodeBidiGlobalDirection",
   ["Locale", "UnicodeBidiDirection", "UnicodeBidiGlobalDirectionCore"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    ((n("UnicodeBidiGlobalDirectionCore").initDir = function () {
-      n("UnicodeBidiGlobalDirectionCore").setDir(
-        n("Locale").isRTL()
-          ? n("UnicodeBidiDirection").RTL
-          : n("UnicodeBidiDirection").LTR,
+    ((r("UnicodeBidiGlobalDirectionCore").initDir = function () {
+      r("UnicodeBidiGlobalDirectionCore").setDir(
+        o("Locale").isRTL()
+          ? o("UnicodeBidiDirection").RTL
+          : o("UnicodeBidiDirection").LTR,
       );
     }),
-      (a.exports = n("UnicodeBidiGlobalDirectionCore")));
+      (l.default = r("UnicodeBidiGlobalDirectionCore")));
   },
-  null,
+  98,
 );

@@ -5,36 +5,35 @@ __d(
     "use strict";
     var e,
       s,
-      u = [
-        {
-          id: (e = r("AdsInsightsField")).RESULTS,
-          color: (s = r("AdsInsightsStyle")).RESULTS,
-        },
-        { id: e.SPEND, color: s.SPEND },
-        { id: e.REACH, color: s.REACH },
-        { id: e.IMPRESSIONS, color: s.IMPRESSIONS },
-      ],
-      c = {};
-    u.forEach(function (e) {
-      return (c[e.id] = e);
-    });
-    var d = function (t) {
+      u,
+      c =
+        ((e = {}),
+        (e[(s = r("AdsInsightsField")).RESULTS] = {
+          id: s.RESULTS,
+          color: (u = r("AdsInsightsStyle")).RESULTS,
+        }),
+        (e[s.SPEND] = { id: s.SPEND, color: u.SPEND }),
+        (e[s.REACH] = { id: s.REACH, color: u.REACH }),
+        (e[s.IMPRESSIONS] = { id: s.IMPRESSIONS, color: u.IMPRESSIONS }),
+        e),
+      d = [c[s.RESULTS], c[s.SPEND], c[s.REACH], c[s.IMPRESSIONS]],
+      m = function (t) {
         return c[t];
       },
-      m = u.map(function (e) {
+      p = d.map(function (e) {
         return e.id;
       }),
-      p = { showInSelector: !0 },
-      _ = function (t) {
-        var e = d(t),
+      _ = { showInSelector: !0 },
+      f = function (t) {
+        var e = m(t),
           n = t,
           r = o("AdsInsightsFields").getConfig(n);
-        return babelHelpers.extends({}, p, r, e, {
+        return babelHelpers.extends({}, _, r, e, {
           fields: [n],
           primaryField: n,
         });
       };
-    ((l.metricPropsByID = c), (l.ids = m), (l.buildConfig = _));
+    ((l.ids = p), (l.buildConfig = f));
   },
   98,
 );

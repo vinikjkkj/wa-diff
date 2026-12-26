@@ -11,18 +11,18 @@ __d(
     "AdsDraftDraftCreateCurrentDraftDataActionFlux",
     "AdsDraftDraftCurrentDraftLoadErrorDataActionFlux",
     "AdsDraftDraftCurrentDraftLoadedDataActionFlux",
-    "AdsDraftDraftSetCurrentDraftDataActionFlux",
-    "AdsDraftDraftSetCurrentDraftErrorDataActionFlux",
     "AdsDraftDraftSetCurrentDraftSuccessDataActionFlux",
     "AdsDraftLoginAsDraftsLoadedDataActionFlux",
     "AdsDraftSelectionUIStore",
     "AdsDraftTypes",
     "AdsLoginAs",
+    "AdsPEAdAccountDraftUtils",
     "FluxStore",
     "LoadObject",
     "WebApiApplication",
     "adsCastToAdsApplicationID",
     "adsCreateStoreThunkSelector",
+    "gkx",
     "immutable",
     "promiseDone",
   ],
@@ -35,6 +35,7 @@ __d(
           return (
             (n = t.call(this, e || (e = r("AdsDataAtom"))) || this),
             (n.$AdsDraftSelectionStore$p_2 = r("immutable").Map()),
+            (n.$AdsDraftSelectionStore$p_3 = new Map()),
             (n.getCachedSelector = r("adsCreateStoreThunkSelector")(
               n,
               function () {
@@ -54,8 +55,6 @@ __d(
               o("AdsDraftDraftCreateCurrentDraftDataActionFlux").actionType,
               o("AdsDraftDraftCurrentDraftLoadErrorDataActionFlux").actionType,
               o("AdsDraftDraftCurrentDraftLoadedDataActionFlux").actionType,
-              o("AdsDraftDraftSetCurrentDraftDataActionFlux").actionType,
-              o("AdsDraftDraftSetCurrentDraftErrorDataActionFlux").actionType,
               o("AdsDraftDraftSetCurrentDraftSuccessDataActionFlux").actionType,
               o("AdsDraftLoginAsDraftsLoadedDataActionFlux").actionType,
             ];
@@ -69,7 +68,7 @@ __d(
               l = e.get(n);
             if (!l) {
               ((l = r("LoadObject").loading({ creatorModuleID: i.id })),
-                this.$AdsDraftSelectionStore$p_3(t, n, l));
+                this.$AdsDraftSelectionStore$p_4(t, n, l));
               var s =
                 o("AdsLoginAs").isUsingLoginAsDrafts() &&
                 o("AdsApplicationUtils").isPowerEditor();
@@ -77,11 +76,21 @@ __d(
                 ? r("promiseDone")(
                     r("AdsDraftDataManager").getCurrentDraftIncludingLoginAs(t),
                   )
-                : r("AdsDraftDataManager").getOrCreateCurrentDraft({
-                    accountID: t,
-                    adsApplicationID: n,
-                    ownershipType: a,
-                  });
+                : o("AdsApplicationUtils").isPowerEditor() &&
+                    n === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
+                    o("AdsPEAdAccountDraftUtils").isAdAccountDraftRequested() &&
+                    r("gkx")("28551")
+                  ? r("AdsDraftDataManager").getOrCreateCurrentDraft({
+                      accountID: t,
+                      adsApplicationID: n,
+                      ownershipType: r("AdDraftOwnership").AD_ACCOUNT,
+                      type: r("AdsDraftTypes").AD_ACCOUNT_ACTIVE,
+                    })
+                  : r("AdsDraftDataManager").getOrCreateCurrentDraft({
+                      accountID: t,
+                      adsApplicationID: n,
+                      ownershipType: a,
+                    });
             }
             return l;
           }),
@@ -121,6 +130,10 @@ __d(
             }
             return !1;
           }),
+          (a.isAdAccountDraft = function (t) {
+            var e = this.getCached(t).getValue();
+            return e != null && this.$AdsDraftSelectionStore$p_3.get(t) === e;
+          }),
           (a.__onDispatch = function (t) {
             var e = t.action;
             switch (
@@ -129,7 +142,7 @@ __d(
             ) {
               case o("AdsDraftDraftCreateCurrentDraftDataActionFlux")
                 .actionType:
-                this.$AdsDraftSelectionStore$p_4(
+                this.$AdsDraftSelectionStore$p_5(
                   e.accountID,
                   e.adsApplicationID,
                   e.draftType,
@@ -138,10 +151,11 @@ __d(
               case o("AdsDraftDraftCurrentDraftLoadedDataActionFlux")
                 .actionType:
                 if (
-                  (this.$AdsDraftSelectionStore$p_5(
+                  (this.$AdsDraftSelectionStore$p_6(
                     e.accountID,
                     e.draftID,
                     e.adsApplicationID,
+                    e.draftType,
                   ),
                   e.adsApplicationID ===
                     r("AdsApplicationIDs").ADS_POWER_EDITOR)
@@ -170,13 +184,6 @@ __d(
                 break;
               case o("AdsDraftDraftSetCurrentDraftSuccessDataActionFlux")
                 .actionType:
-                this.$AdsDraftSelectionStore$p_5(
-                  e.accountID,
-                  e.draftID,
-                  e.adsApplicationID,
-                );
-                break;
-              case o("AdsDraftDraftSetCurrentDraftDataActionFlux").actionType:
                 this.$AdsDraftSelectionStore$p_6(
                   e.accountID,
                   e.draftID,
@@ -184,8 +191,6 @@ __d(
                 );
                 break;
               case o("AdsDraftDraftCurrentDraftLoadErrorDataActionFlux")
-                .actionType:
-              case o("AdsDraftDraftSetCurrentDraftErrorDataActionFlux")
                 .actionType:
                 this.$AdsDraftSelectionStore$p_7(
                   e.accountID,
@@ -198,42 +203,41 @@ __d(
                 break;
             }
           }),
-          (a.$AdsDraftSelectionStore$p_3 = function (t, n, r) {
+          (a.$AdsDraftSelectionStore$p_4 = function (t, n, r) {
             var e = this.$AdsDraftSelectionStore$p_1.get(t) || new Map();
             (e.set(n, r), this.$AdsDraftSelectionStore$p_1.set(t, e));
           }),
-          (a.$AdsDraftSelectionStore$p_4 = function (t, n, o) {
+          (a.$AdsDraftSelectionStore$p_5 = function (t, n, o) {
             (o === void 0 && (o = r("AdsDraftTypes").ACTIVE),
-              this.$AdsDraftSelectionStore$p_3(
+              this.$AdsDraftSelectionStore$p_4(
                 t,
                 n,
                 r("LoadObject").loading({ creatorModuleID: i.id }),
-              ),
-              r("AdsDraftDataManager").getOrCreateCurrentDraft({
-                accountID: t,
-                adsApplicationID: n,
-                ownershipType: r("AdDraftOwnership").USER,
-                type: o,
-              }),
-              this.__emitChange());
-          }),
-          (a.$AdsDraftSelectionStore$p_6 = function (t, n, o) {
-            var e = r("LoadObject")
-              .loading({ creatorModuleID: i.id })
-              .setValue(n);
-            (this.$AdsDraftSelectionStore$p_3(t, o, e),
-              r("AdsDraftDataManager").setCurrentDraft(t, n, o),
+              ));
+            var e =
+              n === r("AdsApplicationIDs").ADS_POWER_EDITOR &&
+              o === r("AdsDraftTypes").AD_ACCOUNT_ACTIVE;
+            (r("AdsDraftDataManager").getOrCreateCurrentDraft({
+              accountID: t,
+              adsApplicationID: n,
+              ownershipType: e
+                ? r("AdDraftOwnership").AD_ACCOUNT
+                : r("AdDraftOwnership").USER,
+              type: e ? r("AdsDraftTypes").AD_ACCOUNT_ACTIVE : o,
+            }),
               this.__emitChange());
           }),
           (a.$AdsDraftSelectionStore$p_7 = function (t, n, o) {
             var e = r("LoadObject")
               .empty({ creatorModuleID: i.id })
               .setError(n);
-            (this.$AdsDraftSelectionStore$p_3(t, o, e), this.__emitChange());
+            (this.$AdsDraftSelectionStore$p_4(t, o, e), this.__emitChange());
           }),
-          (a.$AdsDraftSelectionStore$p_5 = function (t, n, o) {
+          (a.$AdsDraftSelectionStore$p_6 = function (t, n, o, a) {
+            a === r("AdsDraftTypes").AD_ACCOUNT_ACTIVE &&
+              this.$AdsDraftSelectionStore$p_3.set(t, n);
             var e = r("LoadObject").withValue(n, { creatorModuleID: i.id });
-            (this.$AdsDraftSelectionStore$p_3(t, o, e), this.__emitChange());
+            (this.$AdsDraftSelectionStore$p_4(t, o, e), this.__emitChange());
           }),
           (a.$AdsDraftSelectionStore$p_8 = function (t, n) {
             this.$AdsDraftSelectionStore$p_2 =
@@ -259,7 +263,7 @@ __d(
           }),
           (a.__setCurrentDraftIDs = function (t, n, o) {
             var e = r("LoadObject").withValue(o, { creatorModuleID: i.id });
-            this.$AdsDraftSelectionStore$p_3(t, n, e);
+            this.$AdsDraftSelectionStore$p_4(t, n, e);
           }),
           n
         );

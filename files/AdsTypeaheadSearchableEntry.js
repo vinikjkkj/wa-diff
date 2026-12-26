@@ -26,7 +26,7 @@ __d(
       var d = e == null ? void 0 : e.effective_status,
         m = null;
       t === !0 || d == null
-        ? (m = a === c.ADS_AI ? s._(/*BTDS*/ "In Draft") : s._(/*BTDS*/ "New"))
+        ? (m = a === c.ADS_AI ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""))
         : (m = r("AdsCampaignStatusLabels")[d]);
       var p = [
           m,
@@ -93,7 +93,7 @@ __d(
     function m(e, t, n) {
       var o =
         t === !0
-          ? [n === !0 ? s._(/*BTDS*/ "New") : null, e.id]
+          ? [n === !0 ? s._(/*BTDS*/ "") : null, e.id]
               .filter(function (e) {
                 return !!e;
               })
@@ -114,11 +114,9 @@ __d(
       var r,
         o = (r = e.campaign) == null ? void 0 : r.name,
         a = [
-          t === !0 ? s._(/*BTDS*/ "New") : null,
+          t === !0 ? s._(/*BTDS*/ "") : null,
           e.id,
-          s._(/*BTDS*/ "Campaign: {Campaign Name}", [
-            s._param("Campaign Name", o),
-          ]),
+          s._(/*BTDS*/ "", [s._param("Campaign Name", o)]),
         ]
           .filter(function (e) {
             return !!e;
@@ -133,14 +131,15 @@ __d(
         c = t.campaign,
         m = (i = (l = t.campaign) == null ? void 0 : l.name) != null ? i : "",
         p = o("AdsAssetFeedSimpleFieldCheckUtils").isCampaignWithDCAssetFeed(t),
-        _ = s._(/*BTDS*/ "Ad sets");
+        _ = s._(/*BTDS*/ "");
       return new (r("SearchableEntry"))({
         subtitle: n,
         title: t.name || t.id,
         uniqueID: t.id || "NEW_CAMPAIGN_GROUP_ID",
         auxiliaryData: {
           campaignGroupID: (u = t.campaign) == null ? void 0 : u.id,
-          campaignGroup: m ? d(c) : null,
+          campaignGroup:
+            m !== "" && (c == null ? void 0 : c.name) != null ? d(c) : null,
           campaign: t,
           hasPricing: f(t),
           hasTargeting: !(e || (e = r("isEmpty")))(t.targeting),
@@ -175,21 +174,13 @@ __d(
         },
       });
     }
-    function h(e) {
-      return new (r("SearchableEntry"))({
-        title: e.name,
-        uniqueID: e.id,
-        photo: e.pictureURL != null ? e.pictureURL.toString() : null,
-      });
-    }
     ((l.TypeaheadDisplayContext = c),
       (l.createForCampaignGroup = d),
       (l.createForAdgroup = m),
       (l.createForCampaign = p),
       (l.createForCampaignWithSubtitle = _),
       (l.campaignHasPricing = f),
-      (l.createForAccount = g),
-      (l.createForBusiness = h));
+      (l.createForAccount = g));
   },
   226,
 );

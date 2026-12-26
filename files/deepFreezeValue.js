@@ -1,7 +1,7 @@
 __d(
   "deepFreezeValue",
   ["ImmutableValue"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     function e(e) {
       if (e != null)
         switch (typeof e) {
@@ -14,10 +14,10 @@ __d(
           case "function":
             return;
           default:
-            n("ImmutableValue").deepFreezeRootNode(e);
+            r("ImmutableValue").deepFreezeRootNode(e);
         }
     }
-    i.default = e;
+    l.default = e;
   },
-  66,
+  98,
 );

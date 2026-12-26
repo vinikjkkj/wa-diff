@@ -1,1 +1,15 @@
-__d("AdsCampaignOptimizationPluginType",["react"],(function(t,n,r,o,a,i,l){"use strict";var e,s=e||(e=o("react")),u=["objective","promotedObjectType","destinationType","isFullFunnel"];l.order=u}),98);
+__d(
+  "AdsCampaignOptimizationPluginType",
+  [],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = [
+      "objective",
+      "promotedObjectType",
+      "destinationType",
+      "isFullFunnel",
+    ];
+    i.order = e;
+  },
+  66,
+);

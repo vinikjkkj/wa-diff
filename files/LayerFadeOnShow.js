@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = (function () {
       function e(e) {
-        ((this._layer = e),
+        ((this.layer = e),
           r("Bootloader").loadModules(
             ["CSSFade"],
             r("emptyFunction"),
@@ -16,8 +16,8 @@ __d(
         (t.enable = function () {
           var e = this;
           this.subscriptions = [
-            this._layer.subscribe("show", function () {
-              return e._animate();
+            this.layer.subscribe("show", function () {
+              return e.animate();
             }),
           ];
         }),
@@ -33,9 +33,9 @@ __d(
         (t.getDuration = function () {
           return 100;
         }),
-        (t._animate = function () {
+        (t.animate = function () {
           var e = this,
-            t = this._layer.getRoot();
+            t = this.layer.getRoot();
           r("ifRequired")(
             "CSSFade",
             function (n) {

@@ -4,26 +4,45 @@ __d(
     "AdsPEAdgroupAvailableIDStore",
     "AdsPECampaignAvailableIDStore",
     "AdsPECampaignGroupAvailableIDStore",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return r("AdsPECampaignGroupAvailableIDStore").getAvailableIDs;
+      return r("observeRuntimeType")(
+        r("AdsPECampaignGroupAvailableIDStore").getAvailableIDs,
+        "AdsMgmtAvailableIDsMigrationSelectors.getCampaignGroupAvailableIDsSelector.return",
+      );
     }
     function s() {
-      return r("AdsPECampaignAvailableIDStore").getAvailableIDs;
+      return r("observeRuntimeType")(
+        r("AdsPECampaignAvailableIDStore").getAvailableIDs,
+        "AdsMgmtAvailableIDsMigrationSelectors.getCampaignAvailableIDsSelector.return",
+      );
     }
     function u() {
-      return r("AdsPEAdgroupAvailableIDStore").getAvailableIDs;
+      return r("observeRuntimeType")(
+        r("AdsPEAdgroupAvailableIDStore").getAvailableIDs,
+        "AdsMgmtAvailableIDsMigrationSelectors.getAdgroupAvailableIDsSelector.return",
+      );
     }
     function c() {
-      return r("AdsPECampaignGroupAvailableIDStore").getAvailableCount;
+      return r("observeRuntimeType")(
+        r("AdsPECampaignGroupAvailableIDStore").getAvailableCount,
+        "AdsMgmtAvailableIDsMigrationSelectors.getCampaignGroupAvailableCountSelector.return",
+      );
     }
     function d() {
-      return r("AdsPECampaignAvailableIDStore").getAvailableCount;
+      return r("observeRuntimeType")(
+        r("AdsPECampaignAvailableIDStore").getAvailableCount,
+        "AdsMgmtAvailableIDsMigrationSelectors.getCampaignAvailableCountSelector.return",
+      );
     }
     function m() {
-      return r("AdsPEAdgroupAvailableIDStore").getAvailableCount;
+      return r("observeRuntimeType")(
+        r("AdsPEAdgroupAvailableIDStore").getAvailableCount,
+        "AdsMgmtAvailableIDsMigrationSelectors.getAdgroupAvailableCountSelector.return",
+      );
     }
     ((l.getCampaignGroupAvailableIDsSelector = e),
       (l.getCampaignAvailableIDsSelector = s),

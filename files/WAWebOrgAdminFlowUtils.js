@@ -16,9 +16,11 @@ __d(
               ? s._(/*BTDS*/ "").toString()
               : null;
     }
-    function m(e, t, n, r) {
-      var o = e === "groups" && t !== "join_requests";
-      return r != null && n == null && !o;
+    function m(e, t, n, r, o, a) {
+      if (n != null && n.notLoaded == null) return !1;
+      if (o == null) return n != null || r;
+      var i = e === "groups" && t !== "join_requests" && !(a && r);
+      return !i;
     }
     function p(e, t, n, r) {
       return e || n
@@ -29,9 +31,7 @@ __d(
             ? s._(/*BTDS*/ "")
             : null;
     }
-    async function _(t, n) {
-      if (!n)
-        return { entries: [], failed: !1, isTruncated: !1, totalCount: null };
+    async function _(t) {
       try {
         return babelHelpers.extends(
           {},

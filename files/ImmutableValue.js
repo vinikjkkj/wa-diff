@@ -1,34 +1,34 @@
 __d(
   "ImmutableValue",
   ["invariant", "isNode"],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "_DONT_EVER_TYPE_THIS_SECRET_KEY",
-      s = Math.random(),
-      u = (function () {
+      u = Math.random(),
+      c = (function () {
         function e(t) {
-          t === e.$1 || l(0, 5608);
+          t === e.$1 || s(0, 5608);
         }
         return (
           (e.mergeAllPropertiesInto = function (t, n) {
             for (var e = n.length, r = 0; r < e; r++) Object.assign(t, n[r]);
           }),
-          (e.deepFreezeRootNode = function (r) {
-            if (!n("isNode")(r)) {
-              Object.freeze(r);
-              for (var t in r)
-                Object.prototype.hasOwnProperty.call(r, t) &&
-                  e.recurseDeepFreeze(r[t]);
-              Object.seal(r);
+          (e.deepFreezeRootNode = function (n) {
+            if (!r("isNode")(n)) {
+              Object.freeze(n);
+              for (var t in n)
+                Object.prototype.hasOwnProperty.call(n, t) &&
+                  e.recurseDeepFreeze(n[t]);
+              Object.seal(n);
             }
           }),
-          (e.recurseDeepFreeze = function (r) {
-            if (!(n("isNode")(r) || !e.shouldRecurseFreeze(r))) {
-              Object.freeze(r);
-              for (var t in r)
-                Object.prototype.hasOwnProperty.call(r, t) &&
-                  e.recurseDeepFreeze(r[t]);
-              Object.seal(r);
+          (e.recurseDeepFreeze = function (n) {
+            if (!(r("isNode")(n) || !e.shouldRecurseFreeze(n))) {
+              Object.freeze(n);
+              for (var t in n)
+                Object.prototype.hasOwnProperty.call(n, t) &&
+                  e.recurseDeepFreeze(n[t]);
+              Object.seal(n);
             }
           }),
           (e.shouldRecurseFreeze = function (n) {
@@ -37,7 +37,7 @@ __d(
           e
         );
       })();
-    ((u.$1 = s), (u[e] = s), (i.default = u));
+    ((c.$1 = u), (c[e] = u), (l.default = c));
   },
-  66,
+  98,
 );

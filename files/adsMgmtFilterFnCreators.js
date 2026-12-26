@@ -1,6 +1,7 @@
 __d(
   "adsMgmtFilterFnCreators",
   [
+    "AdsAPIBidConstraintSource",
     "AdsAPIDevicePlatform",
     "AdsAPITargetFields",
     "AdsCampaignGroupUtils",
@@ -71,6 +72,24 @@ __d(
     }
     function d(e, t) {
       function n(e) {
+        var n = e.bid_constraint_source,
+          o =
+            n === r("AdsAPIBidConstraintSource").INHERITED ||
+            n === (1).valueOf() ||
+            n === String((1).valueOf()),
+          a = o
+            ? r("AdsAPIBidConstraintSource").INHERITED
+            : r("AdsAPIBidConstraintSource").NONE;
+        return t.includes(a);
+      }
+      e: {
+        if (e === "IN") return n;
+        if (e === "NOT_IN") return s(n);
+        throw r("err")("wrong operator: " + e);
+      }
+    }
+    function m(e, t) {
+      function n(e) {
         var n = e.delivery_sub_status;
         return n != null && n !== "" && t.includes(n);
       }
@@ -80,7 +99,7 @@ __d(
         throw r("err")("wrong operator: " + e);
       }
     }
-    function m(e, t) {
+    function p(e, t) {
       var n =
           typeof t == "string" || t instanceof String
             ? t.split(",").map(function (e) {
@@ -102,7 +121,7 @@ __d(
         }
       }
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = t.split(",").map(function (e) {
           return e.trim();
         }),
@@ -122,7 +141,7 @@ __d(
         }
       }
     }
-    function _(e, t) {
+    function f(e, t) {
       function n(e) {
         var n,
           r = (n = e.is_message_campaign) != null ? n : !1;
@@ -134,7 +153,7 @@ __d(
         throw r("err")("wrong operator: " + e);
       }
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = new Set(t);
       function r(e) {
         var t = e.id;
@@ -150,7 +169,7 @@ __d(
         }
       }
     }
-    function g(e, t) {
+    function h(e, t) {
       function n(e) {
         return !1;
       }
@@ -163,7 +182,7 @@ __d(
         }
       }
     }
-    function h(e, t) {
+    function y(e, t) {
       function n(e) {
         var t;
         return (
@@ -175,7 +194,7 @@ __d(
       var r = new TypeError("wrong operator: " + e);
       throw (r.stack, r);
     }
-    function y(t, n) {
+    function C(t, n) {
       function a(t) {
         var r = t.name || "";
         return Array.isArray(n)
@@ -249,7 +268,7 @@ __d(
         }
       }
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       var o = 0,
         a = [];
       typeof n == "number" ? (o = n) : (a = n);
@@ -280,8 +299,8 @@ __d(
         throw r("err")("wrong operator: " + t);
       }
     }
-    function b(e, t) {
-      return C(
+    function v(e, t) {
+      return b(
         function (e) {
           return e.updated_time;
         },
@@ -289,8 +308,8 @@ __d(
         t,
       );
     }
-    function v(e, t) {
-      return C(
+    function S(e, t) {
+      return b(
         function (e) {
           return e.start_time;
         },
@@ -298,8 +317,8 @@ __d(
         t,
       );
     }
-    function S(e, t) {
-      return C(
+    function R(e, t) {
+      return b(
         function (e) {
           return e.stop_time;
         },
@@ -307,7 +326,7 @@ __d(
         t,
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       function n(e) {
         var n = e.adlabels || [],
           r = n.map(function (e) {
@@ -337,7 +356,7 @@ __d(
         }
       }
     }
-    function L(e, t) {
+    function E(e, t) {
       function n(e) {
         var n = e.topline_id;
         return n != null && t.includes(n);
@@ -352,7 +371,7 @@ __d(
         }
       }
     }
-    function E(e, t) {
+    function k(e, t) {
       function n(e) {
         var n = e.objective;
         return t.includes(n || "");
@@ -367,7 +386,7 @@ __d(
         }
       }
     }
-    function k(e, t) {
+    function I(e, t) {
       function n(e) {
         return (
           e.conversion_location != null && t.includes(e.conversion_location)
@@ -383,7 +402,7 @@ __d(
         }
       }
     }
-    function I(e, t) {
+    function T(e, t) {
       function n(e) {
         return t.some(function (t) {
           return a(t, e.placement);
@@ -463,7 +482,7 @@ __d(
         }
       }
     }
-    function T(e, t) {
+    function D(e, t) {
       function n(e) {
         var n = e.id;
         return t.includes(n || "");
@@ -477,7 +496,7 @@ __d(
         }
       }
     }
-    function D(e, t) {
+    function x(e, t) {
       function n(e) {
         return t.includes(o("AdsCampaignGroupUtils").getCampaignGroupType());
       }
@@ -493,24 +512,25 @@ __d(
     }
     ((l.createDeliveryInfoFilterFn = u),
       (l.createDeliveryStatusFilterFn = c),
-      (l.createLearningPhaseStatusFilterFn = d),
-      (l.createIDFilterFn = m),
-      (l.createProductCatalogIDFilterFn = p),
-      (l.createIsMessageCampaignFilterFn = _),
-      (l.createIDsFilterFn = f),
-      (l.createDraftFilterFn = g),
-      (l.createHasProductCatalogIDFilterFn = h),
-      (l.createNameFilterFn = y),
-      (l.createChangedFilterFn = b),
-      (l.createStartTimeFilterFn = v),
-      (l.createEndTimeFilterFn = S),
-      (l.createLabelFilterFn = R),
-      (l.createToplineFilterFn = L),
-      (l.createObjectivesFilterFn = E),
-      (l.createConversionLocationFn = k),
-      (l.createPlacementFilterFn = I),
-      (l.createSelectedFilterFn = T),
-      (l.createCampaignGroupTypeFilterFn = D));
+      (l.createBidConstraintSourceFilterFn = d),
+      (l.createLearningPhaseStatusFilterFn = m),
+      (l.createIDFilterFn = p),
+      (l.createProductCatalogIDFilterFn = _),
+      (l.createIsMessageCampaignFilterFn = f),
+      (l.createIDsFilterFn = g),
+      (l.createDraftFilterFn = h),
+      (l.createHasProductCatalogIDFilterFn = y),
+      (l.createNameFilterFn = C),
+      (l.createChangedFilterFn = v),
+      (l.createStartTimeFilterFn = S),
+      (l.createEndTimeFilterFn = R),
+      (l.createLabelFilterFn = L),
+      (l.createToplineFilterFn = E),
+      (l.createObjectivesFilterFn = k),
+      (l.createConversionLocationFn = I),
+      (l.createPlacementFilterFn = T),
+      (l.createSelectedFilterFn = D),
+      (l.createCampaignGroupTypeFilterFn = x));
   },
   98,
 );

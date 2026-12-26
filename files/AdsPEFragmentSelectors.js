@@ -28,7 +28,7 @@ __d(
       m = r("adsCreateSelectorsByLevel")(function (e) {
         var t = r("AdsObjectLevelToFragmentStore").get(e);
         return r("adsCreateStoreSelector")(
-          [r("AdsAccountStore"), t],
+          [r("AdsAccountStore")].concat(t != null ? [t] : []),
           function () {
             return _(r("AdsAccountStore").getSelectedAccountID(), t);
           },
@@ -59,7 +59,7 @@ __d(
         );
       }),
       _ = function (t, n) {
-        return r("isTruthy")(t)
+        return r("isTruthy")(t) && n != null
           ? n.getFragmentsInDraftFor(t)
           : r("immutable").Map();
       },

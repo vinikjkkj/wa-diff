@@ -30,7 +30,7 @@ __d(
       var n = null;
       try {
         var a;
-        n = await _(t);
+        n = await f(t);
         var i = await o("WAWebMediaLoad").image(n),
           l = i.fullHeight,
           s = i.fullWidth,
@@ -45,6 +45,7 @@ __d(
             sX: (s - u) / 2,
             sY: (l - u) / 2,
             src: n,
+            whiteBackground: !0,
           },
           m = await Promise.all([
             o("WAWebImageUtils").crop(
@@ -58,10 +59,10 @@ __d(
             ),
           ]),
           p = m[0],
-          f = m[1];
+          _ = m[1];
         return {
           full: o("WAWebNonEmptyString").asNonEmptyString(p.images.dataUrl),
-          thumb: o("WAWebNonEmptyString").asNonEmptyString(f.images.dataUrl),
+          thumb: o("WAWebNonEmptyString").asNonEmptyString(_.images.dataUrl),
         };
       } catch (t) {
         return (
@@ -83,7 +84,7 @@ __d(
     async function m(e) {
       var t = null;
       try {
-        return ((t = await _(e)), await o("WAWebMediaLoad").image(t), t);
+        return ((t = await f(e)), await o("WAWebMediaLoad").image(t), t);
       } catch (e) {
         return (
           o("WALogger")
@@ -103,41 +104,57 @@ __d(
     async function p(e, t) {
       try {
         var n = await t;
-        if (n == null) return;
-        await o("WAWebOrgAdminGroupRequestPacers").setPhotoPacer.waitForTurn();
-        var a = o(
-          "WAWebProfilePicThumbCollection",
-        ).ProfilePicThumbCollection.get(e);
+        if (n == null) return !1;
         if (
-          (a == null ? void 0 : a.tag) != null ||
-          (a == null ? void 0 : a.pendingPic) != null
+          (await o(
+            "WAWebOrgAdminGroupRequestPacers",
+          ).setPhotoPacer.waitForTurn(),
+          _(e))
         )
-          return;
-        var i = await (
+          return !0;
+        var a = await (
             o("WAWebBackendRuntime").isWebDiBackendEnabled()
               ? o("WAWebBackendRuntime").runtime(
                   o("WAWebProfilePictureService").ProfilePictureService,
                 ).sendSetPicture
               : o("WAWebContactProfilePicThumbBridge").sendSetPicture
           )(e, n.thumb, n.full),
-          l = i.eurl,
-          s = i.tag;
-        o("WAWebProfilePicThumbCollection")
-          .ProfilePicThumbCollection.gadd(e)
-          .set({ eurl: l, tag: s });
+          i = a.eurl,
+          l = a.tag;
+        return (
+          _(e, l) ||
+            o("WAWebProfilePicThumbCollection")
+              .ProfilePicThumbCollection.gadd(e)
+              .set({ eurl: i, tag: l }),
+          !0
+        );
       } catch (e) {
-        o("WALogger")
-          .WARN(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
-                "[org-admin] photo of a created group dropped",
-              ])),
-          )
-          .catching(r("getErrorSafe")(e))
-          .sendLogs("org-admin-created-group-photo-failed");
+        return (
+          o("WALogger")
+            .WARN(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[org-admin] photo of a created group dropped",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("org-admin-created-group-photo-failed"),
+          !1
+        );
       }
     }
-    async function _(e) {
+    function _(e, t) {
+      var n = o("WAWebProfilePicThumbCollection").ProfilePicThumbCollection.get(
+          e,
+        ),
+        r = o("WAWebNonEmptyString").asMaybeNonEmptyString(
+          n == null ? void 0 : n.tag,
+        );
+      return (
+        (n == null ? void 0 : n.pendingPic) != null || (r != null && r !== t)
+      );
+    }
+    async function f(e) {
       var t = await window.fetch(e, { cache: "no-store" });
       if (!t.ok)
         throw r("err")(

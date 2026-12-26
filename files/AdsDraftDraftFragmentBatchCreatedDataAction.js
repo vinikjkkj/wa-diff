@@ -2,13 +2,11 @@ __d(
   "AdsDraftDraftFragmentBatchCreatedDataAction",
   [
     "AdsCFCampaignProvider",
-    "AdsCampaignStructureCreationLoadingUIDataProvider",
     "AdsDraftDraftFragmentBatchCreatedDataLoggerPlugin",
     "AdsDraftFragmentValidationProvider",
     "AdsDraftFragmentValidationReducerPlugins",
     "AdsExperimentsLightweightTestCreationProvider",
     "AdsExperimentsLightweightVersionsUpdatedReducerPlugins",
-    "AdsMultiObjectiveEngagementAdSetCreatedReducerPlugin",
     "AdsUEditorCampaignCTXBusinessHourDefaultingReducerPlugins",
     "Laminar",
   ],
@@ -32,12 +30,6 @@ __d(
             "",
           ),
           n("Laminar").__createReducer(
-            n("AdsMultiObjectiveEngagementAdSetCreatedReducerPlugin"),
-            n("AdsCampaignStructureCreationLoadingUIDataProvider"),
-            {},
-            "",
-          ),
-          n("Laminar").__createReducer(
             n("AdsUEditorCampaignCTXBusinessHourDefaultingReducerPlugins")
               .AdsUEditorCampaignCTXBusinessHourDraftFragmentCreatedReducerPlugin,
             n("AdsCFCampaignProvider"),
@@ -56,6 +48,13 @@ __d(
         ];
       },
       "AdsDraft.DRAFT_FRAGMENT.BATCH_CREATED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

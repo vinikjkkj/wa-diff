@@ -46,7 +46,6 @@ __d(
     "cr:39253",
     "gkx",
     "immutable",
-    "qex",
     "vulture",
   ],
   function (t, n, r, o, a, i, l) {
@@ -459,7 +458,7 @@ __d(
                 defaultedCampaignIDs: [a],
               },
               {
-                line: "614",
+                line: "610",
                 module: "AdsSmartDefaultConversionLocationUtils.js",
                 moduleID: i.id,
               },
@@ -471,7 +470,7 @@ __d(
             r("AdsUEditorCampaignCTXDestinationDefaultedAction").dispatch(
               { hostID: r("AdsUEditorHostIDs").EDITING, campaignIDs: [a] },
               {
-                line: "626",
+                line: "622",
                 module: "AdsSmartDefaultConversionLocationUtils.js",
                 moduleID: i.id,
               },
@@ -489,7 +488,7 @@ __d(
             r("AdsUEditorCampaignWhatsAppDestinationDefaultedAction").dispatch(
               { hostID: r("AdsUEditorHostIDs").EDITING, campaignIDs: [a] },
               {
-                line: "636",
+                line: "632",
                 module: "AdsSmartDefaultConversionLocationUtils.js",
                 moduleID: i.id,
               },
@@ -648,25 +647,89 @@ __d(
         r("AdsCampaignRecordAccessors").destination_type.set(_, c)
       );
     }
-    function k(e) {
-      e === "above_10k"
-        ? r("qex")._("5554")
-        : e === "1k_to_10k" && (r("qex")._("5678"), r("gkx")("25965"));
+    function k(e, t, n, a) {
+      if (a.conversion_location === r("AdsPromotedObjectTypes").MOBILE_APP) {
+        var i = r(
+          "AdsCampaignRecordAccessors",
+        ).promoted_object.application_id.set(null, e);
+        return (
+          (i = r(
+            "AdsCampaignRecordAccessors",
+          ).promoted_object.object_store_url.set(null, i)),
+          i
+        );
+      }
+      if (a.conversion_location === r("AdsPromotedObjectTypes").WEB_AND_APP)
+        return r(
+          "AdsCampaignRecordAccessors",
+        ).promoted_object.omnichannel_object.pixel.set(
+          r("immutable").List(),
+          e,
+        );
+      if (
+        a.conversion_location ===
+        r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE
+      ) {
+        var l = r("immutable")
+          .Map()
+          .set("offline_conversion_data_set_id", "")
+          .set("custom_event_type", "PURCHASE");
+        return r(
+          "AdsCampaignRecordAccessors",
+        ).promoted_object.omnichannel_object.offline.set(
+          r("immutable").List([l]),
+          e,
+        );
+      }
+      if (
+        a.conversion_location ===
+        r("AdsPromotedObjectTypes").IG_PROFILE_AND_FB_PAGE
+      ) {
+        var s,
+          u,
+          c,
+          d,
+          m = (d = r("AdsCampaignRecordAccessors")).destination_type.set(
+            r("AdCampaignDestination").INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE,
+            e,
+          );
+        ((m = d.optimization_goal.set(
+          r("AdsAPIOptimizationGoals").PROFILE_VISIT,
+          m,
+        )),
+          (m = d.is_dynamic_creative_optimization.set(!1, m)),
+          (m = d.is_dynamic_creative.set(!1, m)));
+        var p =
+          (s =
+            (u = a.default_page_id) != null
+              ? u
+              : (c = r("AdsDefaultPageDataProvider")()
+                    .get(t.account_id)
+                    .getValue()) == null
+                ? void 0
+                : c.pageID) != null
+            ? s
+            : o("AdsSmartDefaultPageUtils").getDefaultPageID(e, t, n);
+        return (
+          p != null &&
+            (m = r("AdsCampaignRecordAccessors").promoted_object.page_id.set(
+              p,
+              m,
+            )),
+          m
+        );
+      }
+      return null;
     }
-    function I(e, t, a, i) {
-      var l, s, u;
+    function I(e, t, a) {
+      var i, l, s, u;
       if (
         !r("adsCFCampaignIsNew")(e) ||
         o("AdsODAXUtils").isODAXSalesCatalogCampaignGroup(t) ||
-        r("gkx")("17913")
-      )
-        return e;
-      var d = o("URIInitDataUtil").getDefaultDestination(),
-        m = o("URIInitDataUtil").getDefaultObjective();
-      if (
+        r("gkx")("17913") ||
         o("URIInitDataUtil").shouldPreserveExplicitDestination(
-          d,
-          m,
+          o("URIInitDataUtil").getDefaultDestination(),
+          o("URIInitDataUtil").getDefaultObjective(),
           t.objective,
         )
       )
@@ -691,170 +754,83 @@ __d(
           e,
         );
       if (t.objective === r("AdsAPIObjectives").OUTCOME_LEADS) {
-        var _ = o("AdsLeadGenSmartDefaultUtils").getDefaultFromPfrSource();
-        if (_ != null && c.has(_.conversion_location))
+        var d = o("AdsLeadGenSmartDefaultUtils").getDefaultFromPfrSource();
+        if (d != null && c.has(d.conversion_location))
           return r("AdsCampaignRecordAccessors").destination_type.set(
-            c.get(_.conversion_location),
+            c.get(d.conversion_location),
             e,
           );
       }
-      var f = { band: null },
-        g = o("AdsSmartDefaultPageUtils").getDefaultData(a, t, function (e) {
-          f.band = e;
-        }),
-        h =
-          (l = o(
+      var m = o("AdsSmartDefaultPageUtils").getDefaultData(a, t),
+        _ =
+          (i = o(
             "AdsEngagementDefaultRelevancyUtils",
           ).maybeApplyEngagementLocationOverride(
             t.objective,
             o("AdsEngagementDefaultRelevancyUtils").isExcludedCreation(a, e, t),
-            g,
+            m,
           )) != null
-            ? l
-            : g;
+            ? i
+            : m;
       if (
         (o("SharedSmartDefaultVariables").setSmartDefaultLogData({
-          source: (s = h == null ? void 0 : h.source) != null ? s : "loading",
+          source: (l = _ == null ? void 0 : _.source) != null ? l : "loading",
           newCampaignCFID: e.id,
           defaultCommerceProductSetID:
-            h == null ? void 0 : h.default_commerce_product_set_id,
+            _ == null ? void 0 : _.default_commerce_product_set_id,
         }),
-        h == null)
+        _ == null)
       )
         return e;
       r("AdsInterfacesLogger").log({
         eventName: "cl_defaulting_exposed",
         data:
-          ((u = {}),
-          (u.new_value = h.conversion_location),
-          (u.old_value = h.source),
-          (u.objective = t.objective),
-          (u.campaign_id = e.id),
-          u),
+          ((s = {}),
+          (s.new_value = _.conversion_location),
+          (s.old_value = _.source),
+          (s.objective = t.objective),
+          (s.campaign_id = e.id),
+          s),
       });
-      var y = o("AdsManagerIGLoginUtils").getIsIGLogin(a)
+      var f = o("AdsManagerIGLoginUtils").getIsIGLogin(a)
         ? r("AdCampaignDestination").INSTAGRAM_DIRECT
         : r("AdCampaignDestination").MESSENGER;
       if (
         t.objective === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
-        h.conversion_location === r("AdsPromotedObjectTypes").MESSENGER &&
-        h.source === "ctx_upsell_source"
+        _.conversion_location === r("AdsPromotedObjectTypes").MESSENGER &&
+        _.source === "ctx_upsell_source"
       ) {
-        var C = h.default_page_id,
-          b = r("AdsCampaignRecordAccessors").destination_type.set(y, e);
+        var g = _.default_page_id,
+          h = r("AdsCampaignRecordAccessors").destination_type.set(f, e);
         return (
-          C != null &&
-            (b = r("AdsCampaignRecordAccessors").promoted_object.page_id.set(
-              C,
-              b,
+          g != null &&
+            (h = r("AdsCampaignRecordAccessors").promoted_object.page_id.set(
+              g,
+              h,
             )),
-          b
+          h
         );
       }
-      var v = L(e, a, t, h);
-      if (v != null) return v;
-      var S = E(e, a, t, h);
-      if (S != null) return S;
-      if (h.conversion_location === r("AdsPromotedObjectTypes").MOBILE_APP) {
-        var R = r(
-          "AdsCampaignRecordAccessors",
-        ).promoted_object.application_id.set(null, e);
-        return (
-          (R = r(
-            "AdsCampaignRecordAccessors",
-          ).promoted_object.object_store_url.set(null, R)),
-          R
-        );
-      }
-      if (h.conversion_location === r("AdsPromotedObjectTypes").WEB_AND_APP)
-        return r(
-          "AdsCampaignRecordAccessors",
-        ).promoted_object.omnichannel_object.pixel.set(
-          r("immutable").List(),
-          e,
-        );
-      if (
-        h.conversion_location ===
-        r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE
-      ) {
-        var k = r("immutable")
-          .Map()
-          .set("offline_conversion_data_set_id", "")
-          .set("custom_event_type", "PURCHASE");
-        return r(
-          "AdsCampaignRecordAccessors",
-        ).promoted_object.omnichannel_object.offline.set(
-          r("immutable").List([k]),
-          e,
-        );
-      }
-      if (
-        h.conversion_location ===
-        r("AdsPromotedObjectTypes").IG_PROFILE_AND_FB_PAGE
-      ) {
-        var I,
-          T,
-          D,
-          x,
-          $ = (x = r("AdsCampaignRecordAccessors")).destination_type.set(
-            r("AdCampaignDestination").INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE,
-            e,
-          );
-        (($ = x.optimization_goal.set(
-          r("AdsAPIOptimizationGoals").PROFILE_VISIT,
-          $,
-        )),
-          ($ = x.is_dynamic_creative_optimization.set(!1, $)),
-          ($ = x.is_dynamic_creative.set(!1, $)));
-        var P =
-          (I =
-            (T = h.default_page_id) != null
-              ? T
-              : (D = r("AdsDefaultPageDataProvider")()
-                    .get(a.account_id)
-                    .getValue()) == null
-                ? void 0
-                : D.pageID) != null
-            ? I
-            : o("AdsSmartDefaultPageUtils").getDefaultPageID(e, a, t);
-        return (
-          P != null &&
-            ($ = r("AdsCampaignRecordAccessors").promoted_object.page_id.set(
-              P,
-              $,
-            )),
-          $
-        );
-      }
-      if (h.conversion_location === r("AdsPromotedObjectTypes").LIVE_VIDEO) {
+      var y = L(e, a, t, _);
+      if (y != null) return y;
+      var C = E(e, a, t, _);
+      if (C != null) return C;
+      var b = k(e, a, t, _);
+      if (b != null) return b;
+      if (_.conversion_location === r("AdsPromotedObjectTypes").LIVE_VIDEO) {
         n("cr:39253") == null ||
           n("cr:39253").logIgLiveVideoAdsEvents(
             "ig_lva_conversion_location_defaulting_set_default",
             a.account_id,
             { objective: t.objective },
           );
-        var N = r("AdsCampaignRecordAccessors").destination_type.set(
+        var v = r("AdsCampaignRecordAccessors").destination_type.set(
           r("AdCampaignDestination").INSTAGRAM_LIVE,
           e,
         );
-        return N;
+        return v;
       }
-      var M = p(e, t, h.conversion_location, y),
-        w = f.band;
-      return (
-        M != null &&
-          w != null &&
-          i != null &&
-          !o("AdsManagerIGLoginUtils").getIsIGLogin(a) &&
-          !(
-            m === t.objective &&
-            o(
-              "AdsCampaignLiveVideoAdsUtils",
-            ).isInstagramLiveDestinationForObjective(d, m)
-          ) &&
-          i(M, w, h.conversion_location),
-        M != null ? M : e
-      );
+      return (u = p(e, t, _.conversion_location, f)) != null ? u : e;
     }
     ((l.ConversionLocationDefaultingFactorEnum = d),
       (l.logSmartDefault = _),
@@ -865,7 +841,6 @@ __d(
       (l.maybeLogExposureForIGPVDefaulting = v),
       (l.logDefaultConversionLocationEvent = S),
       (l.maybeLogExposureAndMarkWADefaulted = R),
-      (l.logL28RevenueDefaultingExposure = k),
       (l.setSmartDefaultingField = I));
   },
   98,

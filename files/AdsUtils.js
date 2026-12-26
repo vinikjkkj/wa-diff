@@ -1,6 +1,6 @@
 __d(
   "AdsUtils",
-  ["react", "react-compiler-runtime"],
+  ["react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -100,20 +100,13 @@ __d(
       );
     }
     function S(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = c(!1),
-        r,
-        a;
-      (t[0] !== e
-        ? ((r = function () {
-            n.current || (e(), (n.current = !0));
-          }),
-          (a = [e]),
-          (t[0] = e),
-          (t[1] = r),
-          (t[2] = a))
-        : ((r = t[1]), (a = t[2])),
-        u(r, a));
+      var t = c(!1);
+      u(
+        function () {
+          t.current || (e(), (t.current = !0));
+        },
+        [e],
+      );
     }
     ((l.isObject = d),
       (l.count = m),

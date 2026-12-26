@@ -24,101 +24,110 @@ __d(
       p,
       _,
       f,
-      g = new (u || (u = o("hyperionHook"))).Hook(),
-      h,
-      y = function () {
+      g,
+      h = new (c || (c = o("hyperionHook"))).Hook(),
+      y,
+      C = function () {
         return Date.now();
       };
-    function C(e) {
-      y = e;
+    function b(e) {
+      C = e;
     }
-    var b = -1,
-      v = 0,
-      S = typeof performance == "object",
-      R = S && typeof performance.now == "function";
-    S &&
+    var v = -1,
+      S = 0,
+      R = typeof performance == "object",
+      L = R && typeof performance.now == "function";
+    R &&
       (performance.timeOrigin
-        ? (b = performance.timeOrigin)
+        ? (v = performance.timeOrigin)
         : performance.timing &&
           performance.timing.navigationStart &&
-          (b = performance.timing.navigationStart));
-    var L,
-      E,
-      k = function () {
+          (v = performance.timing.navigationStart));
+    var E,
+      k,
+      I = function () {
         return 0;
       };
-    if (R && b !== -1) {
+    if (L && v !== -1) {
       if (
-        ((L = function () {
-          return performance.now() + b;
-        }),
-        (E = function () {
-          return L() + v;
+        ((E = function () {
+          return performance.now() + v;
         }),
         (k = function () {
-          var e = Date.now() - L();
-          return (e > 500 && ((v = e), g.call(e)), e);
+          return E() + S;
+        }),
+        (I = function () {
+          var e = Date.now() - E();
+          return (e > 500 && ((S = e), h.call(e)), e);
         }),
         typeof window == "object" &&
           typeof window.addEventListener == "function")
       ) {
-        var I = { capture: !1, passive: !0 };
-        (window.addEventListener("blur", k, I),
-          window.addEventListener("focus", k, I));
+        var T = { capture: !1, passive: !0 };
+        (window.addEventListener("blur", I, T),
+          window.addEventListener("focus", I, T));
       }
     } else
-      E = L = function () {
-        return y();
+      k = E = function () {
+        return C();
       };
-    var T = {
-      setFallback: C,
+    var D = {
+      setFallback: b,
       fromRelativeTime: (function () {
         if (
           (o("hyperionGlobals").assert(
-            b !== -1,
+            v !== -1,
             "cannot convert from relative time without a time origin value for navigation start",
           ),
-          b === -1)
+          v === -1)
         ) {
-          var e = R ? Date.now() - performance.now() : 0;
+          var e = L ? Date.now() - performance.now() : 0;
           return function (t) {
             return t + e;
           };
         } else
           return function (e) {
-            return e + b;
+            return e + v;
           };
       })(),
-      __adjust: k,
+      __adjust: I,
     };
-    h = Object.assign(E, T);
-    var D = new (c || (c = o("hyperionUtil"))).SessionPersistentData(
-      "alcei",
-      function () {
-        return -1;
-      },
-      function (e) {
-        return "" + e;
-      },
-      function (e) {
-        return parseInt(e) || -1;
-      },
-    );
-    function x() {
-      return D.setValue(D.getValue() + 1);
-    }
+    y = Object.assign(k, D);
+    var x = null;
     function $() {
-      return D.getValue();
+      return (
+        x == null &&
+          (x = new (d || (d = o("hyperionUtil"))).SessionPersistentData(
+            "alcei",
+            function () {
+              return -1;
+            },
+            function (e) {
+              return "" + e;
+            },
+            function (e) {
+              return parseInt(e) || -1;
+            },
+          )),
+        x
+      );
     }
-    var P = Object.freeze({
+    function P() {
+      var e = $();
+      return e.setValue(e.getValue() + 1);
+    }
+    function N() {
+      return $().getValue();
+    }
+    var M = Object.freeze({
       __proto__: null,
-      getLastUsedEventIndex: $,
-      getNextEventIndex: x,
+      getLastUsedEventIndex: N,
+      getNextEventIndex: P,
     });
-    function N(e) {
+    function w(e) {
       return { id: e.id, name: e.getFullName() };
     }
-    var M = (function (e) {
+    var A = (function (e) {
         function t() {
           return e.apply(this, arguments) || this;
         }
@@ -126,33 +135,33 @@ __d(
         var n = t.prototype;
         return (
           (n.toJSON = function () {
-            return babelHelpers.extends({}, N(this), {
+            return babelHelpers.extends({}, w(this), {
               data: {
                 surface: this.data.surface,
                 triggerFlowlet:
-                  this.data.triggerFlowlet && N(this.data.triggerFlowlet),
+                  this.data.triggerFlowlet && w(this.data.triggerFlowlet),
               },
             });
           }),
           t
         );
-      })((d || (d = o("hyperionFlowletCore"))).Flowlet),
-      w = (function (e) {
+      })((m || (m = o("hyperionFlowletCore"))).Flowlet),
+      F = (function (e) {
         function t() {
-          return e.call(this, M) || this;
+          return e.call(this, A) || this;
         }
         return (babelHelpers.inheritsLoose(t, e), t);
-      })(d.FlowletManager),
-      A = new w();
-    function F(e, t, n) {
+      })(m.FlowletManager),
+      O = new F();
+    function B(e, t, n) {
       var r,
-        o = A.top(),
+        o = O.top(),
         a = babelHelpers.extends(
           {
             event: "custom",
-            eventTimestamp: h(),
+            eventTimestamp: y(),
             eventIndex:
-              (r = n == null ? void 0 : n.eventIndex) != null ? r : x(),
+              (r = n == null ? void 0 : n.eventIndex) != null ? r : P(),
             callFlowlet: o,
             triggerFlowlet: o == null ? void 0 : o.data.triggerFlowlet,
             metadata: t,
@@ -161,34 +170,34 @@ __d(
         );
       return (e.emit("al_custom_event", a), a);
     }
-    var O = Object.freeze({ __proto__: null, emitALCustomEvent: F }),
-      B = function (t) {
+    var W = Object.freeze({ __proto__: null, emitALCustomEvent: B }),
+      q = function (t) {
         return !0;
       },
-      W = B;
-    function q(e) {
-      W = e;
+      U = q;
+    function V(e) {
+      U = e;
     }
-    var U = null,
-      V = "__reactFiber$",
-      H = function (t) {
+    var H = null,
+      G = "__reactFiber$",
+      z = function (t) {
         var e = null,
           n = null,
           r = !1,
           o = t;
-        if ((U != null && (e = o[V + U]), e != null)) return e;
+        if ((H != null && (e = o[G + H]), e != null)) return e;
         for (var a of Object.keys(t))
-          if (a.startsWith(V)) {
-            ((n = a), (U = a.replace(V, "")));
+          if (a.startsWith(G)) {
+            ((n = a), (H = a.replace(G, "")));
             break;
           } else a.startsWith("_reactListening") && (r = !0);
         return n == null
           ? r && t.parentElement != null
-            ? H(t.parentElement)
+            ? z(t.parentElement)
             : null
           : o[n];
       },
-      G = function (t) {
+      j = function (t) {
         var e,
           n,
           r = (e = t.displayName) != null ? e : t.name;
@@ -196,11 +205,11 @@ __d(
         var o = r.match(/.*\[from (.*)\.react\]/);
         return (n = o == null ? void 0 : o[1]) != null ? n : r;
       };
-    function z(e, t) {
+    function K(e, t) {
       if (e == null) return null;
       var n = e;
       try {
-        for (var r = null, o = [], a = H(n), i = 0, l = !1; a; ) {
+        for (var r = null, o = [], a = z(n), i = 0, l = !1; a; ) {
           if (t != null && t(r != null, i++)) {
             (o.push("..."), (l = !0));
             break;
@@ -210,9 +219,9 @@ __d(
             a = a.return;
             continue;
           }
-          var u = G(s);
-          (u == null && s.render != null && (u = G(s.render)),
-            u != null && u !== "" && (o.push(u), r == null && W(u) && (r = u)),
+          var u = j(s);
+          (u == null && s.render != null && (u = j(s.render)),
+            u != null && u !== "" && (o.push(u), r == null && U(u) && (r = u)),
             (a = a.return));
         }
         return o.length > 0 ? { name: r, stack: o, isTruncated: l } : null;
@@ -220,18 +229,18 @@ __d(
         return null;
       }
     }
-    var j = "__alInfo",
-      K = "data-auto-logging-component-type",
-      Q = (function () {
+    var Q = "__alInfo",
+      X = "data-auto-logging-component-type",
+      Y = (function () {
         function e(e) {
           ((this.reactComponentData = null),
             (this.reactComponentType = null),
             (this.element = e),
-            (m || (m = o("hyperionCore"))).intercept(
+            (p || (p = o("hyperionCore"))).intercept(
               e,
-              (p || (p = o("hyperionDOM"))).IElementtPrototype,
+              (_ || (_ = o("hyperionDOM"))).IElementtPrototype,
             ),
-            m.setVirtualPropertyValue(e, j, this),
+            p.setVirtualPropertyValue(e, Q, this),
             this.cacheInfo());
         }
         var t = e.prototype;
@@ -240,7 +249,7 @@ __d(
             (this.getReactComponentData(), this.getReactComponentType());
           }),
           (e.get = function (t) {
-            return (m || (m = o("hyperionCore"))).getVirtualPropertyValue(t, j);
+            return (p || (p = o("hyperionCore"))).getVirtualPropertyValue(t, Q);
           }),
           (e.getOrCreate = function (n) {
             var t;
@@ -252,12 +261,12 @@ __d(
               (o = e.get(n)) == null ? void 0 : o.getReactComponentData()) !=
               null
               ? t
-              : z(n, r);
+              : K(n, r);
           }),
           (t.getReactComponentData = function () {
             return (
               this.reactComponentData ||
-                (this.reactComponentData = z(this.element)),
+                (this.reactComponentData = K(this.element)),
               this.reactComponentData
             );
           }),
@@ -268,71 +277,99 @@ __d(
           (t.getReactComponentType = function () {
             return (
               this.reactComponentType ||
-                (this.reactComponentType = this.element.getAttribute(K)),
+                (this.reactComponentType = this.element.getAttribute(X)),
               this.reactComponentType
             );
           }),
           e
         );
       })();
-    function X(e, t) {
+    function J(e, t) {
       var n;
       return (n = e.__ext) == null ? void 0 : n[t];
     }
-    function Y(e, t, n) {
+    function Z(e, t, n) {
       var r, o, a;
       (r = e.__ext) != null || (e.__ext = {});
       var i = (a = (o = e.__ext)[t]) != null ? a : (o[t] = {});
       Object.assign(i, n);
     }
-    var J = Object.freeze({
+    var ee = Object.freeze({
         __proto__: null,
-        getEventExtension: X,
-        setEventExtension: Y,
+        getEventExtension: J,
+        setEventExtension: Z,
       }),
-      Z = "data-surface",
-      ee = "data-non-int-surface",
-      te = "/",
-      ne = "data-surface-wrapper";
-    function re(e) {
-      var t, n;
-      return (t = (n = oe(e)) == null ? void 0 : n.getAttribute(Z)) != null
-        ? t
-        : null;
-    }
-    function oe(e) {
-      var t;
-      return (t = e == null ? void 0 : e.closest("[" + Z + "]")) != null
-        ? t
-        : null;
-    }
+      te = "data-surface",
+      ne = "data-non-int-surface",
+      re = "/",
+      oe = "data-surface-wrapper";
     function ae(e) {
-      var t;
-      return (t = e == null ? void 0 : e.getAttribute(Z)) != null ? t : null;
+      var t, n;
+      return (t = (n = ie(e)) == null ? void 0 : n.getAttribute(te)) != null
+        ? t
+        : null;
     }
-    function ie() {
-      return document.querySelectorAll("[" + Z + "]");
+    function ie(e) {
+      var t;
+      return (t = e == null ? void 0 : e.closest("[" + te + "]")) != null
+        ? t
+        : null;
     }
     function le(e) {
-      return e.getAttribute(ne) === "1";
+      var t;
+      return (t = e == null ? void 0 : e.getAttribute(te)) != null ? t : null;
     }
-    function se(e) {
+    function se() {
+      return document.querySelectorAll("[" + te + "]");
+    }
+    function ue(e) {
+      return e.getAttribute(oe) === "1";
+    }
+    function ce(e) {
       return Array.from(
         document.querySelectorAll(
-          "[" + Z + '="' + e + '"],[' + ee + '="' + e + '"]',
+          "[" + te + '="' + e + '"],[' + ne + '="' + e + '"]',
         ),
       );
     }
-    var ue = Object.freeze({
+    var de = Object.freeze({
         __proto__: null,
-        getAncestralSurfaceNode: oe,
-        getElementSurface: ae,
-        getElementsWithSurfaces: ie,
-        getSurfaceElement: se,
-        getSurfacePath: re,
-        isSurfaceWrapper: le,
+        getAncestralSurfaceNode: ie,
+        getElementSurface: le,
+        getElementsWithSurfaces: se,
+        getSurfaceElement: ce,
+        getSurfacePath: ae,
+        isSurfaceWrapper: ue,
       }),
-      ce = {
+      me = function (t) {
+        var e = globalThis.scheduler;
+        if (typeof (e == null ? void 0 : e.postTask) == "function") {
+          var n = e.postTask.bind(e);
+          me = function (t) {
+            n(t, { priority: "user-blocking" }).catch(function () {});
+          };
+        } else if (typeof MessageChannel == "function") {
+          var r = [],
+            o = new MessageChannel();
+          ((o.port1.onmessage = function () {
+            var e = r.shift();
+            e == null || e();
+          }),
+            (me = function (t) {
+              (r.push(t), o.port2.postMessage(null));
+            }));
+        } else
+          me = function (t) {
+            setTimeout(t, 0);
+          };
+        me(t);
+      };
+    function pe(e) {
+      requestAnimationFrame(function () {
+        me(e);
+      });
+    }
+    var _e = {
         click: "onClick",
         contextmenu: "onContextMenu",
         dblclick: "onDoubleClick",
@@ -356,21 +393,21 @@ __d(
         mouseup: "onMouseUp",
         submit: "onSubmit",
       },
-      de = { capture: !0, passive: !0 },
-      me = { capture: !1, passive: !0 },
-      pe = "data-interactable",
-      _e = "interactableAncestor",
-      fe = function (t, n, r) {
+      fe = { capture: !0, passive: !0 },
+      ge = { capture: !1, passive: !0 },
+      he = "data-interactable",
+      ye = "interactableAncestor",
+      Ce = function (t, n, r) {
         var e;
         function a(e, t, n, r) {
           var i, l, s, u;
-          u = (m || (m = o("hyperionCore"))).getVirtualPropertyValue(e, _e);
+          u = (p || (p = o("hyperionCore"))).getVirtualPropertyValue(e, ye);
           var c = (i = u) == null || (i = i[t]) == null ? void 0 : i[n ? 0 : 1];
           if (c !== void 0) return c;
           r != null ||
             (r =
               "[" +
-              pe +
+              he +
               '*="' +
               t +
               '"]' +
@@ -378,20 +415,20 @@ __d(
                 ? ""
                 : ",input,button,select,option,details,dialog,summary,a[href]"));
           var d = e;
-          ((d.matches(r) || he(d, t)) && !ye(d)
+          ((d.matches(r) || ve(d, t)) && !Se(d)
             ? (c = d)
             : d.parentElement
               ? (c = a(d.parentElement, t, n, r))
               : (c = null),
             u != null || (u = {}));
-          var p = (s = (l = u)[t]) != null ? s : (l[t] = []);
-          return ((p[n ? 0 : 1] = c), m.setVirtualPropertyValue(e, _e, u), c);
+          var m = (s = (l = u)[t]) != null ? s : (l[t] = []);
+          return ((m[n ? 0 : 1] = c), p.setVirtualPropertyValue(e, ye, u), c);
         }
         function i(e, t, n) {
           for (
             var r =
                 "[" +
-                pe +
+                he +
                 '*="' +
                 t +
                 '"]' +
@@ -402,8 +439,8 @@ __d(
             o != null;
             o = o.parentElement
           )
-            if (o.matches(r) || he(o, t)) {
-              if (ye(o)) continue;
+            if (o.matches(r) || ve(o, t)) {
+              if (Se(o)) continue;
               return o;
             }
           return null;
@@ -412,19 +449,19 @@ __d(
           (e = o("hyperionGlobals").getFlags()) == null
             ? void 0
             : e.optimizeInteractibiltyCheck;
-        return ((fe = l ? a : i), fe(t, n, r));
+        return ((Ce = l ? a : i), Ce(t, n, r));
       };
-    function ge(e, t, n) {
+    function be(e, t, n) {
       return (
         n === void 0 && (n = !1),
-        e instanceof Element ? fe(e, t, n) : null
+        e instanceof Element ? Ce(e, t, n) : null
       );
     }
-    function he(e, t) {
+    function ve(e, t) {
       var n = e["on" + t];
       return n != null;
     }
-    var ye = function (t) {
+    var Se = function (t) {
         var e;
         function n(e) {
           return (
@@ -439,12 +476,12 @@ __d(
         function a(e) {
           var t;
           return (
-            (t = (m || (m = o("hyperionCore"))).getVirtualPropertyValue(e, r)),
+            (t = (p || (p = o("hyperionCore"))).getVirtualPropertyValue(e, r)),
             t === !1 ||
               t === !0 ||
               ((t = n(e)),
               t &&
-                (m || (m = o("hyperionCore"))).setVirtualPropertyValue(
+                (p || (p = o("hyperionCore"))).setVirtualPropertyValue(
                   e,
                   r,
                   t,
@@ -453,76 +490,96 @@ __d(
           );
         }
         return (
-          (ye =
+          (Se =
             (e = o("hyperionGlobals").getFlags()) != null &&
             e.optimizeInteractibiltyCheck
               ? a
               : n),
-          ye(t)
+          Se(t)
         );
       },
-      Ce = new Map(),
-      be = new Set();
-    function ve(e) {
-      var t = Ce.get(e);
+      Re = new Map(),
+      Le = new Set();
+    function Ee(e) {
+      var t = Re.get(e);
       (t == null ? void 0 : t.active) === !0 &&
-        (window.document.removeEventListener(e, t.captureHandler, de),
-        window.document.removeEventListener(e, t.bubbleHandler, me),
-        be.delete(e),
-        Ce.set(e, babelHelpers.extends({}, t, { active: !1 })));
+        (window.document.removeEventListener(e, t.captureHandler, fe),
+        window.document.removeEventListener(e, t.bubbleHandler, ge),
+        Le.delete(e),
+        Re.set(e, babelHelpers.extends({}, t, { active: !1 })));
     }
-    function Se(e, t) {
+    function ke(e, t) {
       var n,
-        r = Ce.get(e);
-      (t != null && (ve(e), (r = babelHelpers.extends({}, t, { active: !1 }))),
+        r = Re.get(e);
+      (t != null && (Ee(e), (r = babelHelpers.extends({}, t, { active: !1 }))),
         ((n = r) == null ? void 0 : n.active) === !1 &&
-          (Re(),
-          window.document.addEventListener(e, r.captureHandler, de),
-          window.document.addEventListener(e, r.bubbleHandler, me),
-          be.add(e),
-          Ce.set(e, babelHelpers.extends({}, r, { active: !0 }))));
+          (Ie(),
+          window.document.addEventListener(e, r.captureHandler, fe),
+          window.document.addEventListener(e, r.bubbleHandler, ge),
+          Le.add(e),
+          Re.set(e, babelHelpers.extends({}, r, { active: !0 }))));
     }
-    var Re = function () {
-      var e = function (t) {
-        return "|" + t + "|";
-      };
-      function t(t, n) {
-        var r = e(t);
+    var Ie = function () {
+      var e,
+        t = function (t) {
+          return "|" + t + "|";
+        };
+      function n(e, n) {
+        var r = t(e);
         return n ? (n.includes(r) ? n : n + r) : r;
       }
-      function n(t, n) {
-        var r = e(t);
+      function r(e, n) {
+        var r = t(e);
         return n == null ? void 0 : n.replace(r, "");
       }
-      ((p || (p = o("hyperionDOM"))).addEventListener.onBeforeCallObserverAdd(
-        function (e, n) {
-          be.has(e) &&
-            this instanceof Element &&
-            !ye(this) &&
-            this.setAttribute(pe, t(e, this.getAttribute(pe)));
+      function a(e, t) {
+        Se(e) || e.setAttribute(he, n(t, e.getAttribute(he)));
+      }
+      var i = new WeakMap();
+      function l(e, t) {
+        var n = i.get(e);
+        if (!(n != null && n.has(t))) {
+          var r = n != null ? n : new Set();
+          (n == null && i.set(e, r),
+            r.add(t),
+            pe(function () {
+              r.delete(t) && a(e, t);
+            }));
+        }
+      }
+      var s =
+        (e = o("hyperionGlobals").getFlags()) != null &&
+        e.deferInteractabilityCheck
+          ? l
+          : a;
+      ((_ || (_ = o("hyperionDOM"))).addEventListener.onBeforeCallObserverAdd(
+        function (e, t) {
+          Le.has(e) && this instanceof Element && s(this, e);
         },
       ),
-        p.removeEventListener.onBeforeCallObserverAdd(function (e, t) {
+        _.removeEventListener.onBeforeCallObserverAdd(function (e, t) {
           if (this instanceof Element) {
-            var r = n(e, this.getAttribute(pe));
-            r ? this.setAttribute(pe, r) : this.removeAttribute(pe);
+            var n;
+            (n = i.get(this)) == null || n.delete(e);
+            var o = r(e, this.getAttribute(he));
+            o ? this.setAttribute(he, o) : this.removeAttribute(he);
           }
         }),
-        (f || (f = o("hyperionReact"))).onReactDOMElement.add(function (e, n) {
-          if (n != null) {
-            var r = n[pe];
-            (be.forEach(function (e) {
-              n[ce[e]] != null && (r = t(e, r));
+        (g || (g = o("hyperionReact"))).onReactDOMElement.add(function (e, t) {
+          if (t != null) {
+            var r = t[he];
+            (Le.forEach(function (e) {
+              t[_e[e]] != null && (r = n(e, r));
             }),
-              r && (n[pe] = r));
+              r && (t[he] = r));
           }
         }),
-        (Re = function () {}));
+        (Ie = function () {}));
     };
-    function Le(e) {
-      return be.has(e);
+    function Te(e) {
+      return Le.has(e);
     }
-    function Ee(e) {
+    function De(e) {
       var t = e.replace(/[\u200B-\u200D\uFEFF]/g, "");
       if (t) {
         var n = t.split(/\r\n|\r|\n/),
@@ -531,36 +588,36 @@ __d(
       }
       return "";
     }
-    var ke = null,
-      Ie = 20,
-      Te = null;
-    function De(e) {
+    var xe = null,
+      $e = 20,
+      Pe = null;
+    function Ne(e) {
       var t;
-      ((ke = e),
-        (Ie = (t = ke.maxDepth) != null ? t : Ie),
-        e.enableElementTextCache && (Te = new WeakMap()));
+      ((xe = e),
+        ($e = (t = xe.maxDepth) != null ? t : $e),
+        e.enableElementTextCache && (Pe = new WeakMap()));
     }
-    function xe(e, t, n, r) {
+    function Me(e, t, n, r) {
       var o, a, i;
       return (
         (o =
           (a = r == null ? void 0 : r.updateText) != null
             ? a
-            : (i = ke) == null
+            : (i = xe) == null
               ? void 0
               : i.updateText) == null || o(e, t),
         n.push(e),
         n
       );
     }
-    function $e(e, t, n, r, o) {
+    function we(e, t, n, r, o) {
       var a = t.nodeValue;
-      return a != null && a !== "" ? xe({ text: a, source: n }, e, r, o) : null;
+      return a != null && a !== "" ? Me({ text: a, source: n }, e, r, o) : null;
     }
-    function Pe(e) {
+    function Ae(e) {
       return e instanceof Element;
     }
-    function Ne(e, t, n, r) {
+    function Fe(e, t, n, r) {
       var o,
         a =
           (o = e.element.getAttribute(t)) == null
@@ -574,33 +631,33 @@ __d(
                   return document.getElementById(e);
                 })
                 .filter(function (e) {
-                  return Pe(e);
+                  return Ae(e);
                 });
       if (!(a != null && a.length)) return null;
       for (var i = 0; i < a.length; i++)
         (i && n.push({ text: " ", source: t }),
           (e.element = a[i]),
-          we(e, t, n, r));
+          Be(e, t, n, r));
       return n;
     }
-    function Me(e, t, n, r) {
+    function Oe(e, t, n, r) {
       var o = e.element.getAttribute(t);
-      return o != null && o !== "" ? xe({ text: o, source: t }, e, n, r) : null;
+      return o != null && o !== "" ? Me({ text: o, source: t }, e, n, r) : null;
     }
-    function we(e, t, n, r) {
+    function Be(e, t, n, r) {
       for (
         var o = e.element, a = e.surface, i = o.firstChild;
         i;
         i = i.nextSibling
       )
         i instanceof Element && i.nodeType === Node.ELEMENT_NODE
-          ? we({ element: i, surface: a }, t, n, r)
+          ? Be({ element: i, surface: a }, t, n, r)
           : i instanceof Text &&
             i.nodeType === Node.TEXT_NODE &&
-            $e({ element: o, surface: a }, i, t, n, r);
+            we({ element: o, surface: a }, i, t, n, r);
       return null;
     }
-    var Ae =
+    var We =
         typeof ((e = window.CSS) == null ? void 0 : e.escape) == "function"
           ? function (e) {
               return window.CSS.escape(e);
@@ -610,85 +667,85 @@ __d(
                 return "\\" + e;
               });
             },
-      Fe = /BUTTON|INPUT|METER|OUTPUT|PROGRESS|SELECT|TEXTAREA/;
-    function Oe(e, t, n, r) {
+      qe = /BUTTON|INPUT|METER|OUTPUT|PROGRESS|SELECT|TEXTAREA/;
+    function Ue(e, t, n, r) {
       var o = e.element,
         a = e.surface,
         i = o.labels;
       if (i && i.length) {
         for (var l = 0, s = i.length; l < s; ++l) {
           var u = i[l];
-          we({ element: u, surface: a }, t, n, r);
+          Be({ element: u, surface: a }, t, n, r);
         }
         return n;
       }
-      if (!Fe.test(o.nodeName)) return null;
+      if (!qe.test(o.nodeName)) return null;
       if (o.parentElement instanceof HTMLLabelElement)
-        return (we({ element: o.parentElement, surface: a }, t, n, r), n);
+        return (Be({ element: o.parentElement, surface: a }, t, n, r), n);
       if (o.id)
         try {
-          var c = Ae(o.id),
+          var c = We(o.id),
             d = document.querySelectorAll("label[for='" + c + "']");
           if (d.length > 0) {
             for (var m = 0, p = d.length; m < p; ++m) {
               var _ = d[m];
-              we({ element: _, surface: a }, t, n, r);
+              Be({ element: _, surface: a }, t, n, r);
             }
             return n;
           }
         } catch (e) {}
       return null;
     }
-    function Be(e, t, n, r, o) {
+    function Ve(e, t, n, r, o) {
       var a, i, l, s;
-      if ((r === void 0 && (r = 0), !(r > Ie))) {
+      if ((r === void 0 && (r = 0), !(r > $e))) {
         var u = { element: e, surface: t },
           c =
             (a =
               (i =
                 (l =
-                  (s = Oe(u, "label", n, o)) != null
+                  (s = Ue(u, "label", n, o)) != null
                     ? s
-                    : Ne(u, "aria-labelledby", n, o)) != null
+                    : Fe(u, "aria-labelledby", n, o)) != null
                   ? l
-                  : Me(u, "aria-label", n, o)) != null
+                  : Oe(u, "aria-label", n, o)) != null
                 ? i
-                : Me(u, "aria-description", n, o)) != null
+                : Oe(u, "aria-description", n, o)) != null
               ? a
-              : Ne(u, "aria-describedby", n, o);
+              : Fe(u, "aria-describedby", n, o);
         if (!c)
           for (var d = e.firstChild; d; d = d.nextSibling)
             (o != null &&
               o.skipChildSurface &&
               d instanceof Element &&
-              ae(d) != null) ||
+              le(d) != null) ||
               (d instanceof HTMLElement && d.nodeType === Node.ELEMENT_NODE
-                ? Be(d, t, n, r + 1, o)
+                ? Ve(d, t, n, r + 1, o)
                 : d instanceof Text &&
                   d.nodeType === Node.TEXT_NODE &&
-                  $e({ element: e, surface: t }, d, "innerText", n, o));
+                  we({ element: e, surface: t }, d, "innerText", n, o));
       }
     }
-    function We(e, t, n, r, o) {
+    function He(e, t, n, r, o) {
       var a, i, l, s, u;
       if (!e || !(e instanceof HTMLElement))
         return { elementName: null, elementText: null };
       if (r) {
         var c,
-          d = (c = Te) == null ? void 0 : c.get(e);
+          d = (c = Pe) == null ? void 0 : c.get(e);
         if (d && d.surface === t) return d.result;
       }
       var m = [];
-      if ((Be(e, t, m, 0, o), m.length === 0 && n)) {
-        var p = ge(e.parentElement, n, !0);
-        p && Be(p, t, m, 0, o);
+      if ((Ve(e, t, m, 0, o), m.length === 0 && n)) {
+        var p = be(e.parentElement, n, !0);
+        p && Ve(p, t, m, 0, o);
       }
       var _ =
           (a =
             (i =
               (l = o == null ? void 0 : o.getText) != null
                 ? l
-                : (s = ke) == null
+                : (s = xe) == null
                   ? void 0
                   : s.getText) == null
               ? void 0
@@ -696,7 +753,7 @@ __d(
             ? a
             : m.reduce(
                 function (e, t) {
-                  var n = Ee(t.text),
+                  var n = De(t.text),
                     r = babelHelpers.extends({}, e, t, { text: e.text + n });
                   return r;
                 },
@@ -708,25 +765,25 @@ __d(
         };
       if (r) {
         var g;
-        (g = Te) == null || g.set(e, { surface: t, result: f });
+        (g = Pe) == null || g.set(e, { surface: t, result: f });
       }
       return f;
     }
-    var qe = Object.freeze({
+    var Ge = Object.freeze({
         __proto__: null,
-        SafeBubbleEventListenerOptions: me,
-        SafeCaptureEventListenerOptions: de,
-        UIEventNames: be,
-        cssEscape: Ae,
-        disableUIEventHandlers: ve,
-        enableUIEventHandlers: Se,
-        extractCleanText: Ee,
-        getElementTextEvent: We,
-        getInteractable: ge,
-        init: De,
-        isTrackedEvent: Le,
+        SafeBubbleEventListenerOptions: ge,
+        SafeCaptureEventListenerOptions: fe,
+        UIEventNames: Le,
+        cssEscape: We,
+        disableUIEventHandlers: Ee,
+        enableUIEventHandlers: ke,
+        extractCleanText: De,
+        getElementTextEvent: He,
+        getInteractable: be,
+        init: Ne,
+        isTrackedEvent: Te,
       }),
-      Ue;
+      ze;
     (function (e) {
       ((e.REGAIN_PAGE_VISIBILITY = "REGAIN_PAGE_VISIBILITY"),
         (e.PAGE_FOCUS_GAINED = "PAGE_FOCUS_GAINED"),
@@ -734,113 +791,113 @@ __d(
         (e.SCHEDULED = "SCHEDULED"),
         (e.START = "START"),
         (e.STOP = "STOP"));
-    })(Ue || (Ue = {}));
-    var Ve = 30 * 1e3,
-      He = 4 * Ve,
-      Ge = "visibilitychange",
-      ze = 0,
-      je = h(),
-      Ke = null,
-      Qe = null,
-      Xe;
-    function Ye() {
+    })(ze || (ze = {}));
+    var je = 30 * 1e3,
+      Ke = 4 * je,
+      Qe = "visibilitychange",
+      Xe = 0,
+      Ye = y(),
+      Je = null,
+      Ze = null,
+      et;
+    function tt() {
       var e, t;
-      return (e = (t = Qe) == null ? void 0 : t.heartbeatInterval) != null
+      return (e = (t = Ze) == null ? void 0 : t.heartbeatInterval) != null
         ? e
-        : Ve;
+        : je;
     }
-    function Je() {
-      return Ke != null;
+    function nt() {
+      return Je != null;
     }
-    function Ze(e) {
-      if (!Je()) {
-        Qe = e;
+    function rt(e) {
+      if (!nt()) {
+        Ze = e;
         var t = e.channel,
           r = t.addListener("al_ui_event", function (e) {
             var t = e.eventTimestamp;
-            je = t;
+            Ye = t;
           }),
           o = function (t) {
             var e = document.hidden;
             if (!e) {
-              var n = h();
-              if (n - ze >= Ve)
-                if (((je = n), tt(Ue.REGAIN_PAGE_VISIBILITY), Je())) {
+              var n = y();
+              if (n - Xe >= je)
+                if (((Ye = n), at(ze.REGAIN_PAGE_VISIBILITY), nt())) {
                   var r;
-                  (r = Ke) == null || r.delay(Ye());
-                } else nt();
+                  (r = Je) == null || r.delay(tt());
+                } else it();
             }
           };
-        document.addEventListener(Ge, o);
+        document.addEventListener(Qe, o);
         var a;
         window.addEventListener(
           "focus",
           (a = function () {
-            return tt(Ue.PAGE_FOCUS_GAINED);
+            return at(ze.PAGE_FOCUS_GAINED);
           }),
-          me,
+          ge,
         );
         var i;
         (window.addEventListener(
           "blur",
           (i = function () {
-            return tt(Ue.PAGE_FOCUS_LOST);
+            return at(ze.PAGE_FOCUS_LOST);
           }),
-          me,
+          ge,
         ),
-          (Xe = function () {
-            (document.removeEventListener(Ge, o),
-              window.removeEventListener("focus", a, me),
-              window.removeEventListener("blur", i, me),
+          (et = function () {
+            (document.removeEventListener(Qe, o),
+              window.removeEventListener("focus", a, ge),
+              window.removeEventListener("blur", i, ge),
               t.removeListener("al_ui_event", r));
           }),
-          tt(Ue.START),
-          nt(),
+          at(ze.START),
+          it(),
           window.addEventListener("beforeunload", function () {
-            (s || (s = n("Promise"))).resolve().then(et);
+            (u || (u = n("Promise"))).resolve().then(ot);
           }));
       }
     }
-    function et() {
-      Je() &&
-        (Ke != null && (Ke.cancel(), (Ke = null)),
-        Xe == null || Xe(),
-        tt(Ue.STOP));
+    function ot() {
+      nt() &&
+        (Je != null && (Je.cancel(), (Je = null)),
+        et == null || et(),
+        at(ze.STOP));
     }
-    function tt(e) {
-      var t = h();
-      if (t - je <= He) {
+    function at(e) {
+      var t = y();
+      if (t - Ye <= Ke) {
         var n;
-        ((n = Qe) == null ||
+        ((n = Ze) == null ||
           n.channel.emit("al_heartbeat_event", {
             event: "heartbeat",
-            eventIndex: x(),
+            eventIndex: P(),
             eventTimestamp: t,
             heartbeatType: e,
             metadata: {},
           }),
-          (ze = t));
+          (Xe = t));
       }
     }
-    function nt() {
-      Ke = new (o("hyperionTimedTrigger").TimedTrigger)(function () {
-        Je() && (tt(Ue.SCHEDULED), nt());
-      }, Ye());
+    function it() {
+      Je = new (o("hyperionTimedTrigger").TimedTrigger)(function () {
+        nt() && (at(ze.SCHEDULED), it());
+      }, tt());
     }
-    var rt = "data-auto-logging-id";
-    function ot(e) {
-      return e ? e.getAttribute(rt) : null;
-    }
-    function at(e) {
-      var t = (c || (c = o("hyperionUtil"))).guid();
-      return (e.setAttribute(rt, t), t);
-    }
-    function it(e) {
-      var t;
-      return (t = ot(e)) != null ? t : at(e);
-    }
-    var lt;
+    var lt = "data-auto-logging-id";
     function st(e) {
+      return e ? e.getAttribute(lt) : null;
+    }
+    function ut(e) {
+      var t = (d || (d = o("hyperionUtil"))).guid();
+      return (e.setAttribute(lt, t), t);
+    }
+    function ct(e) {
+      var t;
+      return (t = st(e)) != null ? t : ut(e);
+    }
+    var dt;
+    function mt(e) {
       var t,
         n,
         r = window.location.hostname;
@@ -849,10 +906,10 @@ __d(
         "invalid top level domain for this page",
       );
       var a = e.maxAge || 10;
-      lt = new (c || (c = o("hyperionUtil"))).CookiePersistentData(
+      dt = new (d || (d = o("hyperionUtil"))).CookiePersistentData(
         (t = e.cookieName) != null ? t : "alsfid",
         function () {
-          return { id: (c || (c = o("hyperionUtil"))).guid(), timestamp: h() };
+          return { id: (d || (d = o("hyperionUtil"))).guid(), timestamp: y() };
         },
         function (e) {
           return JSON.stringify(e);
@@ -867,15 +924,15 @@ __d(
           "; domain=" +
           e.domain,
       );
-      var i = h(),
-        l = (i - lt.getValue().timestamp) / 1e3;
+      var i = y(),
+        l = (i - dt.getValue().timestamp) / 1e3;
       l > a &&
-        lt.setValue({
-          id: (c || (c = o("hyperionUtil"))).guid(),
+        dt.setValue({
+          id: (d || (d = o("hyperionUtil"))).guid(),
           timestamp: i,
         });
       var s = new (o("hyperionTimedTrigger").TimedTrigger)(function () {
-        lt.setValue({ id: lt.getValue().id, timestamp: h() });
+        dt.setValue({ id: dt.getValue().id, timestamp: y() });
       }, 500);
       function u() {
         s.restart();
@@ -883,14 +940,14 @@ __d(
       (e.channel.addListener("al_ui_event_capture", u),
         e.channel.addListener("al_ui_event", u),
         e.channel.addListener("al_heartbeat_event", function (e) {
-          e.heartbeatType === Ue.STOP && u();
+          e.heartbeatType === ze.STOP && u();
         }));
     }
-    function ut() {
+    function pt() {
       var e;
-      return (e = lt) == null ? void 0 : e.getValue();
+      return (e = dt) == null ? void 0 : e.getValue();
     }
-    var ct = (function () {
+    var _t = (function () {
         function e(e, t) {
           var n, r;
           ((this.$1 = !1),
@@ -944,7 +1001,7 @@ __d(
           e
         );
       })(),
-      dt = (function (e) {
+      ft = (function (e) {
         function t() {
           var n;
           return (
@@ -971,11 +1028,11 @@ __d(
           }),
           t
         );
-      })(ct);
-    dt.singlton = new dt();
-    var mt = "__uiEventMetadata",
-      pt = new Map(),
-      _t = (function (e) {
+      })(_t);
+    ft.singlton = new ft();
+    var gt = "__uiEventMetadata",
+      ht = new Map(),
+      yt = (function (e) {
         function t(t, n, r, o, a, i, l, s, u, c) {
           var d;
           return (
@@ -992,17 +1049,17 @@ __d(
             (d.domAttributeName = u),
             (d.domAttributeValue = c),
             d.parent.addChild(d),
-            (i != null && i.nonInteractive) || pt.set(n, d),
+            (i != null && i.nonInteractive) || ht.set(n, d),
             d.setUIEventMetadata(s),
             d
           );
         }
         (babelHelpers.inheritsLoose(t, e),
           (t.tryGet = function (t) {
-            return pt.get(t);
+            return ht.get(t);
           }),
           (t.get = function (t) {
-            var e = pt.get(t);
+            var e = ht.get(t);
             return (
               o("hyperionGlobals").assert(
                 e != null,
@@ -1035,7 +1092,7 @@ __d(
           }),
           (n.setUIEventMetadata = function (t) {
             if (t) {
-              var e = this.getInheritedPropery(mt),
+              var e = this.getInheritedPropery(gt),
                 n;
               (e
                 ? ((n = Object.create(e)),
@@ -1043,12 +1100,12 @@ __d(
                     n[r] = babelHelpers.extends({}, e[r], t[r]);
                   }))
                 : (n = t),
-                this.setInheritedPropery(mt, n));
+                this.setInheritedPropery(gt, n));
             }
           }),
           (n.getInheriteUIEventMetadata = function (t) {
             var e;
-            return (e = this.getInheritedPropery(mt)) == null ? void 0 : e[t];
+            return (e = this.getInheritedPropery(gt)) == null ? void 0 : e[t];
           }),
           (n.getMutationEvent = function () {
             return this.$ALSurfaceData$p_1;
@@ -1079,38 +1136,40 @@ __d(
               var e = this.parent.removeChild(this);
               e && this.parent.isRemovable() && this.parent.remove();
             }
-            return (pt.delete(this.surface), !0);
+            return (ht.delete(this.surface), !0);
           }),
           t
         );
-      })(ct);
-    _t.root = dt.singlton;
-    var ft = _t.root,
-      gt = new c.SafeGetterSetter("ALSurfaceContext");
-    function ht(e) {
-      o("hyperionGlobals").assert(!gt.isSet(), "Already initilized");
-      var t = (f || (f = o("hyperionReact"))).ReactModule.get();
-      return (gt.set(t.createContext(ft)), gt.get());
+      })(_t);
+    yt.root = ft.singlton;
+    var Ct = yt.root,
+      bt = new (d || (d = o("hyperionUtil"))).SafeGetterSetter(
+        "ALSurfaceContext",
+      );
+    function vt(e) {
+      o("hyperionGlobals").assert(!bt.isSet(), "Already initilized");
+      var t = (g || (g = o("hyperionReact"))).ReactModule.get();
+      return (bt.set(t.createContext(Ct)), bt.get());
     }
-    function yt() {
-      if (!gt.isSet()) return ft;
-      var e = (f || (f = o("hyperionReact"))).ReactModule.get().useContext(
-        gt.get(),
+    function St() {
+      if (!bt.isSet()) return Ct;
+      var e = (g || (g = o("hyperionReact"))).ReactModule.get().useContext(
+        bt.get(),
       );
       return (
         o("hyperionGlobals").assert(
           !!e,
           "useALSurfaceContext must be used within an ALSurface",
         ),
-        e != null ? e : ft
+        e != null ? e : Ct
       );
     }
-    var Ct = new c.SafeGetterSetter();
-    function bt(e) {
+    var Rt = new d.SafeGetterSetter();
+    function Lt(e) {
       return e ? JSON.stringify(e) : "";
     }
-    var vt = new c.SafeGetterSetter();
-    function St(e) {
+    var Et = new d.SafeGetterSetter();
+    function kt(e) {
       var t = e.surfaceData,
         n = e.nodeRef,
         r = e.domAttributeName,
@@ -1120,10 +1179,10 @@ __d(
         s = e.triggerFlowlet,
         u = e.metadata,
         c = e.isProxy,
-        d = Ct.get(),
-        m = (f || (f = o("hyperionReact"))).ReactModule.get();
+        d = Rt.get(),
+        m = (g || (g = o("hyperionReact"))).ReactModule.get();
       return (
-        vt.get().enableRenderEvents &&
+        Et.get().enableRenderEvents &&
           d.emit("al_surface_render", {
             surface: a,
             surfaceData: t,
@@ -1175,15 +1234,15 @@ __d(
         e.children
       );
     }
-    function Rt(e) {
+    function It(e) {
       var t = e.capability,
         n = e.domAttributeName,
         r = e.domAttributeValue,
         a = e.surfaceData,
         i = e.children,
-        l = (f || (f = o("hyperionReact"))).ReactModule.get(),
+        l = (g || (g = o("hyperionReact"))).ReactModule.get(),
         s = e.nodeRef == null,
-        u = f.ReactModule.get().useRef();
+        u = g.ReactModule.get().useRef();
       if (s) {
         var c,
           d,
@@ -1193,19 +1252,19 @@ __d(
               : { display: "contents" };
         i = l.createElement(
           e.wrapperElementType,
-          ((d = {}), (d[ne] = "1"), (d[n] = r), (d.style = m), (d.ref = u), d),
+          ((d = {}), (d[oe] = "1"), (d[n] = r), (d.style = m), (d.ref = u), d),
           i,
         );
       }
       if (!t || t.trackMutation !== !1 || t.trackVisibilityThreshold) {
         var p,
           _ = e.callFlowlet,
-          g = e.metadata,
+          f = e.metadata,
           h = e.isProxy,
           y = _.data.triggerFlowlet,
           C = (p = e.nodeRef) != null ? p : u;
         i = l.createElement(
-          St,
+          kt,
           {
             nodeRef: C,
             domAttributeName: n,
@@ -1213,50 +1272,50 @@ __d(
             surfaceData: a,
             callFlowlet: _,
             triggerFlowlet: y,
-            metadata: g,
+            metadata: f,
             isProxy: h,
             capability: t,
           },
           i,
         );
       }
-      return l.createElement(gt.get().Provider, { value: a }, i);
+      return l.createElement(bt.get().Provider, { value: a }, i);
     }
-    var Lt = function (t) {
+    var Tt = function (t) {
       var e,
         n = t.surface,
-        r = (f || (f = o("hyperionReact"))).ReactModule.get(),
+        r = (g || (g = o("hyperionReact"))).ReactModule.get(),
         a,
         i,
         l,
         s,
-        u = yt(),
+        u = St(),
         c = u.surface,
         d = u.nonInteractiveSurface,
         m = t.capability,
         p;
-      ((i = (d != null ? d : "") + te + n),
+      ((i = (d != null ? d : "") + re + n),
         m != null && m.nonInteractive
-          ? ((a = c != null ? c : te), (l = ee), (s = i))
-          : ((a = (c != null ? c : "") + te + n), (l = Z), (s = a)),
+          ? ((a = c != null ? c : re), (l = ne), (s = i))
+          : ((a = (c != null ? c : "") + re + n), (l = te), (s = a)),
         (p = u.getChild(n)));
       var _ = (e = t.metadata) != null ? e : {},
-        g = t.uiEventMetadata,
+        f = t.uiEventMetadata,
         h;
       if (p) h = p.callFlowlet;
       else {
         var y;
-        ((h = new A.flowletCtor(n, (y = u.callFlowlet) != null ? y : A.root)),
+        ((h = new O.flowletCtor(n, (y = u.callFlowlet) != null ? y : O.root)),
           (h.data.surface = i),
-          (p = new _t(n, a, u, i, h, m, _, g, l, s)));
+          (p = new yt(n, a, u, i, h, m, _, f, l, s)));
       }
       ((_.original_call_flowlet = h.getFullName()),
-        (_.surface_capability = bt(m)),
+        (_.surface_capability = Lt(m)),
         (p.metadata = _),
-        p.setUIEventMetadata(g));
+        p.setUIEventMetadata(f));
       var C = t.renderer ? t.renderer(t.children) : t.children;
       return r.createElement(
-        Rt,
+        It,
         {
           wrapperElementType: "span",
           capability: m,
@@ -1271,16 +1330,16 @@ __d(
         C,
       );
     };
-    function Et(e) {
-      (vt.set(e), Ct.set(e.channel), ht());
+    function Dt(e) {
+      (Et.set(e), Rt.set(e.channel), vt());
     }
-    var kt;
+    var xt;
     (function (e) {
       ((e.MOUSE = "mouse"), (e.KEY = "key"), (e.INPUT = "input"));
-    })(kt || (kt = {}));
-    var It = new WeakMap(),
-      Tt = {};
-    function Dt(e, t) {
+    })(xt || (xt = {}));
+    var $t = new WeakMap(),
+      Pt = {};
+    function Nt(e, t) {
       t.reduce(function (t, n, r) {
         return (
           n.forEach(function (n) {
@@ -1288,22 +1347,22 @@ __d(
           }),
           t
         );
-      }, Tt);
+      }, Pt);
     }
-    (Dt(kt.MOUSE, [
+    (Nt(xt.MOUSE, [
       ["mouseover", "mouseenter"],
       ["mousedown", "mouseup", "click"],
       ["mouseout", "mouseleave"],
     ]),
-      Dt(kt.INPUT, [["input", "change"]]));
-    function xt(e) {
-      return e in Tt;
+      Nt(xt.INPUT, [["input", "change"]]));
+    function Mt(e) {
+      return e in Pt;
     }
-    function $t(e) {
+    function wt(e) {
       var t = e.target,
-        n = Tt[e.type];
+        n = Pt[e.type];
       if (t instanceof Element && n) {
-        var r = It.get(t);
+        var r = $t.get(t);
         if (r && r.eventOrder <= n.order && r.type === n.groupType)
           return (
             (r.eventOrder = n.order),
@@ -1311,27 +1370,27 @@ __d(
             r.groupFlowlet
           );
         var o = n.groupType,
-          a = new A.flowletCtor(o, A.root);
+          a = new O.flowletCtor(o, O.root);
         return (
           (r = { groupFlowlet: a, type: o, eventOrder: n.order }),
-          It.set(t, r),
+          $t.set(t, r),
           a
         );
       }
-      return A.root;
+      return O.root;
     }
-    var Pt = new URL("http://undefined");
-    function Nt() {
-      return Pt;
+    var At = new URL("http://undefined");
+    function Ft() {
+      return At;
     }
-    var Mt = new u.Hook();
-    function wt(e, t) {
+    var Ot = new c.Hook();
+    function Bt(e, t) {
       t === void 0 && (t = !1);
       try {
-        if (Pt.href !== e) {
-          var n = new URL(e, Pt.href);
-          if (Pt.href !== n.href) {
-            ((Pt = n), Mt.call(Pt));
+        if (At.href !== e) {
+          var n = new URL(e, At.href);
+          if (At.href !== n.href) {
+            ((At = n), Ot.call(At));
             return;
           }
         }
@@ -1346,28 +1405,30 @@ __d(
     }
     if (
       typeof window == "object" &&
+      typeof ((s = window.document) == null ? void 0 : s.createElement) ==
+        "function" &&
       typeof window.location == "object" &&
       typeof window.location.href == "string"
     ) {
-      wt(window.location.href);
-      var At = function () {
-        return wt(window.location.href, !0);
+      Bt(window.location.href);
+      var Wt = function () {
+        return Bt(window.location.href, !0);
       };
-      (window.addEventListener("hashchange", At),
-        window.addEventListener("popstate", At),
+      (window.addEventListener("hashchange", Wt),
+        window.addEventListener("popstate", Wt),
         typeof window.navigation == "object" &&
           window.navigation.addEventListener("navigate", function (e) {
-            wt(window.location.href, !0);
+            Bt(window.location.href, !0);
           }),
-        (p || (p = o("hyperionDOM"))).replaceState.onAfterCallMapperAdd(At),
-        p.pushState.onAfterCallMapperAdd(At));
+        (_ || (_ = o("hyperionDOM"))).replaceState.onAfterCallMapperAdd(Wt),
+        _.pushState.onAfterCallMapperAdd(Wt));
     }
-    var Ft = 500;
-    function Ot(e, t) {
-      Se(e, t);
+    var qt = 500;
+    function Ut(e, t) {
+      ke(e, t);
     }
-    function Bt(e, t, n) {
-      var r = h(),
+    function Vt(e, t, n) {
+      var r = y(),
         o = e.eventFilter,
         a = e.interactableElementsOnly,
         i = a === void 0 ? !0 : a;
@@ -1375,8 +1436,8 @@ __d(
       var l = null,
         s = null;
       if (i) {
-        if (((l = ge(n.target, t)), l == null)) return null;
-        s = it(l);
+        if (((l = be(n.target, t)), l == null)) return null;
+        s = ct(l);
       } else l = n.target instanceof Element ? n.target : null;
       var u,
         c = {};
@@ -1407,18 +1468,18 @@ __d(
         autoLoggingID: s,
         metadata: c,
         value: u,
-        pageURI: Nt(),
+        pageURI: Ft(),
       };
     }
-    var Wt;
-    function qt() {
+    var Ht;
+    function Gt() {
       var e;
-      return (e = Wt) == null ? void 0 : e.data;
+      return (e = Ht) == null ? void 0 : e.data;
     }
-    function Ut(e) {
+    function zt(e) {
       var t = e.uiEvents,
         n = e.channel,
-        r = A;
+        r = O;
       t.forEach(function (e) {
         var t = e.eventName,
           i = e.cacheElementReactInfo,
@@ -1426,42 +1487,42 @@ __d(
           s = e.useCachedElementText,
           u = s === void 0 ? !/click|change|input|key/.test(t) : s,
           c = e.enableElementTextExtraction,
-          _ = c === void 0 ? !1 : c;
-        if (!Le(t)) {
+          d = c === void 0 ? !1 : c;
+        if (!Te(t)) {
           var f = function (s) {
             var i,
               c,
-              p = Bt(e, t, s);
-            if (p) {
-              var f = p.element,
-                g = p.targetElement,
-                h = p.autoLoggingID,
-                y = re(g),
+              _ = Vt(e, t, s);
+            if (_) {
+              var f = _.element,
+                g = _.targetElement,
+                h = _.autoLoggingID,
+                y = ae(g),
                 C = t + "(",
                 b = "",
                 v = null;
               if (y) {
                 var S;
-                ((C += b + "surface=" + y), (b = "&"), (v = _t.get(y)));
+                ((C += b + "surface=" + y), (b = "&"), (v = yt.get(y)));
                 var R =
                   (S = v) == null ? void 0 : S.getInheriteUIEventMetadata(t);
-                R && Object.assign(p.metadata, R);
+                R && Object.assign(_.metadata, R);
               }
               (h && (C += b + "element=" + h), (C += ")"));
-              var L = new r.flowletCtor(C, $t(s));
+              var L = new r.flowletCtor(C, wt(s));
               y && ((L.data.surface = y), (L.data.triggerUIEventName = t));
               var E = o("hyperionGlobals").getFlags().preciseTriggerFlowlet
                   ? r.top()
                   : L,
                 k = null;
               if (g && l) {
-                var I = Q.getOrCreate(g);
+                var I = Y.getOrCreate(g);
                 k = I.getReactComponentData();
               }
-              var T = _ ? We(f, y, t, u) : We(null, null),
+              var T = d ? He(f, y, t, u) : He(null, null),
                 D = babelHelpers.extends(
                   {},
-                  p,
+                  _,
                   {
                     callFlowlet: E,
                     triggerFlowlet: L,
@@ -1475,23 +1536,23 @@ __d(
                   },
                 );
               (a(D),
-                (m || (m = o("hyperionCore"))).intercept(s),
-                (d || (d = o("hyperionFlowletCore"))).setTriggerFlowlet(s, L),
+                (p || (p = o("hyperionCore"))).intercept(s),
+                (m || (m = o("hyperionFlowletCore"))).setTriggerFlowlet(s, L),
                 n.emit("al_ui_event_capture", D));
             }
           };
-          (p || (p = o("hyperionDOM"))).stopPropagation.onBeforeCallObserverAdd(
+          (_ || (_ = o("hyperionDOM"))).stopPropagation.onBeforeCallObserverAdd(
             function () {
-              Wt != null &&
-                Wt.data.domEvent === this &&
-                ((Wt.data.metadata.propagation_was_stopped = "true"),
-                Wt.timedEmitter.run());
+              Ht != null &&
+                Ht.data.domEvent === this &&
+                ((Ht.data.metadata.propagation_was_stopped = "true"),
+                Ht.timedEmitter.run());
             },
           );
           var g = function (o) {
-            var r = Bt(e, t, o);
-            if (r && (n.emit("al_ui_event_bubble", r), Wt != null)) {
-              var a = Wt,
+            var r = Vt(e, t, o);
+            if (r && (n.emit("al_ui_event_bubble", r), Ht != null)) {
+              var a = Ht,
                 i = a.data,
                 l = a.timedEmitter;
               i.event === t &&
@@ -1499,29 +1560,29 @@ __d(
                 (Object.assign(i.metadata, r.metadata), l.run());
             }
           };
-          Ot(t, { captureHandler: f, bubbleHandler: g });
+          Ut(t, { captureHandler: f, bubbleHandler: g });
         }
       });
       function a(e) {
-        if (Wt != null) {
-          var t = Wt,
+        if (Ht != null) {
+          var t = Ht,
             r = t.timedEmitter;
           r.run();
         }
-        var a = babelHelpers.extends({}, e, { eventIndex: x() });
-        Wt = {
+        var a = babelHelpers.extends({}, e, { eventIndex: P() });
+        Ht = {
           data: a,
           timedEmitter: new (o("hyperionTimedTrigger").TimedTrigger)(function (
             e,
           ) {
             ((a.metadata.has_timed_out_before_bubble = "" + e),
               n.emit("al_ui_event", a),
-              (Wt = null));
-          }, Ft),
+              (Ht = null));
+          }, qt),
         };
       }
     }
-    function Vt(e) {
+    function jt(e) {
       var t = e.channel;
       function n(e, t) {
         var n = window.getComputedStyle(e);
@@ -1546,13 +1607,13 @@ __d(
         if (n) {
           var o = r(n),
             a = o.outerHTML,
-            i = F(
+            i = B(
               t,
               { event_name: "dom_snapshot", snapshot: a },
               { relatedEventIndex: e.eventIndex },
             );
           ((e.metadata.snapshot_event_index = "" + i.eventIndex),
-            Y(e, "autologging", { snapshot: a }));
+            Z(e, "autologging", { snapshot: a }));
         }
       }
       e.eventConfig.forEach(function (e) {
@@ -1570,9 +1631,9 @@ __d(
         }
       });
     }
-    function Ht(e) {
+    function Kt(e) {
       var t = e.channel,
-        n = A,
+        n = O,
         r = e.uiEvents.find(function (e) {
           return e.eventName === "change";
         });
@@ -1585,17 +1646,17 @@ __d(
         c = r.enableElementTextExtraction,
         d = c === void 0 ? !1 : c,
         m = r.interactableElementsOnly ? null : "click";
-      function _(e) {
+      function p(e) {
         var r,
           o,
           i = e.element,
           l = e.surface,
           s = null;
         if (a) {
-          var u = Q.getOrCreate(i);
+          var u = Y.getOrCreate(i);
           s = u.getReactComponentData();
         }
-        var c = d ? We(i, l, m, !0) : We(null, null),
+        var c = d ? He(i, l, m, !0) : He(null, null),
           p = n.top();
         t.emit(
           "al_ui_event",
@@ -1608,9 +1669,9 @@ __d(
             e,
             {
               targetElement: e.element,
-              eventIndex: x(),
-              eventTimestamp: h(),
-              autoLoggingID: it(i),
+              eventIndex: P(),
+              eventTimestamp: y(),
+              autoLoggingID: ct(i),
               callFlowlet: p,
               triggerFlowlet: p.data.triggerFlowlet,
             },
@@ -1618,7 +1679,7 @@ __d(
             {
               reactComponentName: (r = s) == null ? void 0 : r.name,
               reactComponentStack: (o = s) == null ? void 0 : o.stack,
-              pageURI: Nt(),
+              pageURI: Ft(),
             },
           ),
         );
@@ -1667,14 +1728,14 @@ __d(
             ++i
           ) {
             var l = o[i],
-              s = oe(l);
+              s = ie(l);
             if (s === t)
               switch (l.nodeName) {
                 case "INPUT": {
                   var c = l;
                   if (u || c.checked) {
                     var d;
-                    _({
+                    p({
                       surface: e,
                       surfaceData: n,
                       element: l,
@@ -1691,7 +1752,7 @@ __d(
                 case "SELECT": {
                   var m = l;
                   m.selectedIndex > -1 &&
-                    _({
+                    p({
                       surface: e,
                       surfaceData: n,
                       element: l,
@@ -1718,37 +1779,37 @@ __d(
             !n == null || !r || !o || g(n, r, o);
           }
         });
-      var y = null;
+      var h = null;
       (t.addListener("al_surface_mutation_event", function (e) {
         e.event === "mount_component" &&
-          (y = { event: "mount_component", eventIndex: e.eventIndex });
+          (h = { event: "mount_component", eventIndex: e.eventIndex });
       }),
         t.addListener("al_ui_event", function (e) {
           e.event === "click"
-            ? (y = { event: "ui_event", eventIndex: e.eventIndex })
-            : (y = null);
+            ? (h = { event: "ui_event", eventIndex: e.eventIndex })
+            : (h = null);
         }),
-        (p || (p = o("hyperionDOM"))).checked.setter.onBeforeCallObserverAdd(
+        (_ || (_ = o("hyperionDOM"))).checked.setter.onBeforeCallObserverAdd(
           function (e) {
             var t, n, r, o;
             if (this.checked !== e) {
-              var a = re(this);
+              var a = ae(this);
               if (a) {
                 var i =
-                  (t = (n = y) == null ? void 0 : n.eventIndex) != null
+                  (t = (n = h) == null ? void 0 : n.eventIndex) != null
                     ? t
                     : -1;
-                _({
+                p({
                   element: this,
                   surface: a,
-                  surfaceData: a ? _t.get(a) : null,
+                  surfaceData: a ? yt.get(a) : null,
                   relatedEventIndex: i,
                   value: "" + e,
                   metadata: {
                     type: (r = this.getAttribute("type")) != null ? r : "",
                     old_value: this.checked + "",
                     is_default:
-                      ((o = y) == null ? void 0 : o.event) === "mount_component"
+                      ((o = h) == null ? void 0 : o.event) === "mount_component"
                         ? "true"
                         : "false",
                   },
@@ -1758,12 +1819,12 @@ __d(
           },
         ));
     }
-    function Gt(e) {
-      (d || (d = o("hyperionFlowletCore"))).onFlowletInit.add(function (t) {
+    function Qt(e) {
+      (m || (m = o("hyperionFlowletCore"))).onFlowletInit.add(function (t) {
         e.channel.emit("al_flowlet_event", { flowlet: t, metadata: {} });
       });
     }
-    function zt(e) {
+    function Xt(e) {
       var t = e.channel,
         n = e.uiEvents,
         r = n.find(function (e) {
@@ -1800,23 +1861,23 @@ __d(
                 hover_duration_ms: o.toString(),
               }),
               domEvent: a,
-              eventIndex: x(),
+              eventIndex: P(),
               event: "hover",
             }),
           );
         }
       }
     }
-    function jt(e) {
+    function Yt(e) {
       return new URL(e, "http://undefined");
     }
-    function Kt(e, t) {
+    function Jt(e, t) {
       var n = e.indexOf("?") !== -1 ? "&" : "?",
         r = decodeURIComponent(t.toString());
       return "" + e + n + r;
     }
-    var Qt = "requestInfo";
-    function Xt() {
+    var Zt = "requestInfo";
+    function en() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var r = t[0],
@@ -1828,20 +1889,20 @@ __d(
           body: o == null ? void 0 : o.body,
           method: (i = o == null ? void 0 : o.method) != null ? i : "GET",
           url: r,
-          uri: jt(r),
+          uri: Yt(r),
         };
       } else
         r instanceof Request
-          ? (a = { body: r.body, method: r.method, url: r.url, uri: jt(r.url) })
+          ? (a = { body: r.body, method: r.method, url: r.url, uri: Yt(r.url) })
           : (a = { method: "GET", url: r.href, uri: r });
       return a;
     }
-    function Yt(e) {
+    function tn(e) {
       var t = e.channel,
         n = e.requestUrlMarker,
-        r = A;
+        r = O;
       (n &&
-        (p || (p = o("hyperionDOM"))).fetch.onBeforeCallMapperAdd(function (e) {
+        (_ || (_ = o("hyperionDOM"))).fetch.onBeforeCallMapperAdd(function (e) {
           var t = new URLSearchParams(),
             r = e[0];
           if (typeof r == "string") {
@@ -1854,11 +1915,11 @@ __d(
               },
               t,
             ),
-              (e[0] = Kt(r, t)));
+              (e[0] = Jt(r, t)));
           } else
             r instanceof Request &&
               (n(r, t),
-              (e[0] = new Request(Kt(r.url, t), {
+              (e[0] = new Request(Jt(r.url, t), {
                 credentials: r.credentials,
                 headers: r.headers,
                 integrity: r.integrity,
@@ -1872,13 +1933,13 @@ __d(
               })));
           return e;
         }),
-        (p || (p = o("hyperionDOM"))).fetch.onBeforeAndAfterCallMapperAdd(
+        (_ || (_ = o("hyperionDOM"))).fetch.onBeforeAndAfterCallMapperAdd(
           function (n) {
             var a,
               i = n[0],
               l = n[1],
               s,
-              u = Xt(i, l);
+              u = en(i, l);
             if (!e.requestFilter || e.requestFilter(u)) {
               var c = r.top();
               t.emit(
@@ -1887,8 +1948,8 @@ __d(
                   {
                     initiatorType: "fetch",
                     event: "network_request",
-                    eventTimestamp: h(),
-                    eventIndex: x(),
+                    eventTimestamp: y(),
+                    eventIndex: P(),
                     callFlowlet: c,
                     triggerFlowlet: c == null ? void 0 : c.data.triggerFlowlet,
                   },
@@ -1897,25 +1958,25 @@ __d(
                 )),
               );
             } else s = null;
-            var p = (a = r.top()) == null ? void 0 : a.data.triggerFlowlet,
+            var d = (a = r.top()) == null ? void 0 : a.data.triggerFlowlet,
               _ = new r.flowletCtor(
                 "fetch(method=" + u.method + "&url=" + u.uri.pathname + ")",
-                p,
+                d,
               );
             return function (e) {
               return (
-                (d || (d = o("hyperionFlowletCore"))).setTriggerFlowlet(e, _),
+                (m || (m = o("hyperionFlowletCore"))).setTriggerFlowlet(e, _),
                 s &&
-                  ((m || (m = o("hyperionCore"))).intercept(
+                  ((p || (p = o("hyperionCore"))).intercept(
                     e,
-                    m.IPromisePrototype,
+                    p.IPromisePrototype,
                   ),
-                  m.setVirtualPropertyValue(e, Qt, s),
+                  p.setVirtualPropertyValue(e, Zt, s),
                   e.then(function (n) {
                     var a,
                       i = (
-                        m || (m = o("hyperionCore"))
-                      ).getVirtualPropertyValue(e, Qt);
+                        p || (p = o("hyperionCore"))
+                      ).getVirtualPropertyValue(e, Zt);
                     o("hyperionGlobals").assert(
                       i != null,
                       "Unexpected situation! Request info missing from fetch promise object",
@@ -1931,8 +1992,8 @@ __d(
                       t.emit("al_network_response", {
                         initiatorType: "fetch",
                         event: "network_response",
-                        eventTimestamp: h(),
-                        eventIndex: x(),
+                        eventTimestamp: y(),
+                        eventIndex: P(),
                         relatedEventIndex: i.eventIndex,
                         callFlowlet: l,
                         triggerFlowlet: _,
@@ -1947,44 +2008,44 @@ __d(
           },
         ));
     }
-    function Jt(e) {
+    function nn(e) {
       var t = e.channel,
         n = e.requestUrlMarker,
-        r = A;
+        r = O;
       (n &&
-        (p || (p = o("hyperionDOM"))).open.onBeforeCallMapperAdd(function (e) {
+        (_ || (_ = o("hyperionDOM"))).open.onBeforeCallMapperAdd(function (e) {
           var t = new URLSearchParams(),
             r = e[0],
             o = e[1];
           return (
             typeof o == "string"
-              ? (n({ method: r, url: o }, t), (e[1] = Kt(o, t)))
+              ? (n({ method: r, url: o }, t), (e[1] = Jt(o, t)))
               : o instanceof URL &&
                 n({ method: r, url: o.href }, o.searchParams),
             e
           );
         }),
-        (p || (p = o("hyperionDOM"))).open.onBeforeCallObserverAdd(
+        (_ || (_ = o("hyperionDOM"))).open.onBeforeCallObserverAdd(
           function (e, t) {
             var n,
               a =
                 typeof t == "string"
-                  ? { method: e, url: t, uri: jt(t) }
+                  ? { method: e, url: t, uri: Yt(t) }
                   : { method: e, url: t.href, uri: t };
-            (m || (m = o("hyperionCore"))).setVirtualPropertyValue(this, Qt, a);
+            (p || (p = o("hyperionCore"))).setVirtualPropertyValue(this, Zt, a);
             var i = (n = r.top()) == null ? void 0 : n.data.triggerFlowlet,
               l = new r.flowletCtor(
                 "xhr(method=" + e + "&url=" + a.uri.pathname + ")",
                 i,
               );
-            (d || (d = o("hyperionFlowletCore"))).setTriggerFlowlet(this, l);
+            (m || (m = o("hyperionFlowletCore"))).setTriggerFlowlet(this, l);
           },
         ),
-        p.send.onBeforeCallObserverAdd(function (n) {
+        _.send.onBeforeCallObserverAdd(function (n) {
           var a = this,
-            i = (m || (m = o("hyperionCore"))).getVirtualPropertyValue(
+            i = (p || (p = o("hyperionCore"))).getVirtualPropertyValue(
               this,
-              Qt,
+              Zt,
             );
           o("hyperionGlobals").assert(
             i != null,
@@ -1995,7 +2056,7 @@ __d(
                 ? i
                 : babelHelpers.extends({}, i, { body: n }),
             s = r.top(),
-            u = (d || (d = o("hyperionFlowletCore"))).getTriggerFlowlet(this);
+            u = (m || (m = o("hyperionFlowletCore"))).getTriggerFlowlet(this);
           if (!e.requestFilter || e.requestFilter(l)) {
             var c;
             (t.emit(
@@ -2004,8 +2065,8 @@ __d(
                 {
                   initiatorType: "xmlhttprequest",
                   event: "network_request",
-                  eventTimestamp: h(),
-                  eventIndex: x(),
+                  eventTimestamp: y(),
+                  eventIndex: P(),
                   callFlowlet: s,
                   triggerFlowlet: u,
                 },
@@ -2031,8 +2092,8 @@ __d(
                     t.emit("al_network_response", {
                       initiatorType: "xmlhttprequest",
                       event: "network_response",
-                      eventTimestamp: h(),
-                      eventIndex: x(),
+                      eventTimestamp: y(),
+                      eventIndex: P(),
                       relatedEventIndex: c.eventIndex,
                       callFlowlet: s,
                       triggerFlowlet: u,
@@ -2046,22 +2107,22 @@ __d(
           }
         }));
     }
-    function Zt(e) {
-      (Yt(e), Jt(e));
+    function rn(e) {
+      (tn(e), nn(e));
     }
-    function en(e) {
+    function on(e) {
       var t,
         n = e.channel,
         r = e.cacheElementReactInfo,
         a = e.enableElementTextExtraction,
         i = a === void 0 ? !1 : a,
-        l = A,
+        l = O,
         s =
           (t = o("hyperionGlobals").getFlags().enableSurfaceDataGC) != null
             ? t
             : !1;
       function u(e, t) {
-        var o = h(),
+        var o = y(),
           a = e.element,
           u = e.surface,
           c = e.metadata,
@@ -2086,10 +2147,10 @@ __d(
                   f,
                   g = null;
                 if (r) {
-                  var y = Q.getOrCreate(a);
-                  g = y.getReactComponentData();
+                  var h = Y.getOrCreate(a);
+                  g = h.getReactComponentData();
                 }
-                var C = i ? We(a, u) : We(null, null);
+                var C = i ? He(a, u) : He(null, null);
                 (m &&
                   (c.add_call_flowlet = m == null ? void 0 : m.getFullName()),
                   n.emit(
@@ -2101,17 +2162,17 @@ __d(
                         {
                           event: "mount_component",
                           eventTimestamp: o,
-                          eventIndex: x(),
+                          eventIndex: P(),
                           surface: u,
                           surfaceData: d,
                           element: a,
-                          autoLoggingID: it(a),
+                          autoLoggingID: ct(a),
                           reactComponentName: (_ = g) == null ? void 0 : _.name,
                           reactComponentStack:
                             (f = g) == null ? void 0 : f.stack,
                         },
                         C,
-                        { metadata: c, pageURI: Nt() },
+                        { metadata: c, pageURI: Ft() },
                       ),
                     )),
                   ));
@@ -2128,7 +2189,7 @@ __d(
                       babelHelpers.extends({}, p, {
                         event: "unmount_component",
                         eventTimestamp: b,
-                        eventIndex: x(),
+                        eventIndex: P(),
                         relatedEventIndex: p.eventIndex,
                         mountedDuration: (b - p.eventTimestamp) / 1e3,
                         mountEvent: p,
@@ -2151,23 +2212,23 @@ __d(
           !e.isProxy && u(e, "removed");
         }));
     }
-    function tn(e) {
+    function an(e) {
       var t = e.children,
         n = e.container,
-        r = yt();
+        r = St();
       if (r.surface == null) return t;
       var a = r.domAttributeName,
         i = r.domAttributeValue,
         l = r.capability,
         s = r.callFlowlet,
         u = r.metadata,
-        c = (f || (f = o("hyperionReact"))).ReactModule.get().useRef();
+        c = (g || (g = o("hyperionReact"))).ReactModule.get().useRef();
       return (
         n instanceof Element &&
           (n.childElementCount === 0 || n.getAttribute(a) === i) &&
           (n.setAttribute(a, i), (c.current = n)),
-        f.ReactModule.get().createElement(
-          Rt,
+        g.ReactModule.get().createElement(
+          It,
           {
             wrapperElementType: n instanceof SVGElement ? "g" : "span",
             capability: l,
@@ -2183,11 +2244,11 @@ __d(
         )
       );
     }
-    function nn(e) {
+    function ln(e) {
       var t = e.react.IReactDOMModule;
-      if (t instanceof (s || (s = n("Promise")))) {
+      if (t instanceof (u || (u = n("Promise")))) {
         t.then(function (t) {
-          nn(
+          ln(
             babelHelpers.extends({}, e, {
               react: babelHelpers.extends({}, e.react, { IReactDOMModule: t }),
             }),
@@ -2201,9 +2262,9 @@ __d(
         return (
           n != null &&
             (t[0] = (
-              f || (f = o("hyperionReact"))
+              g || (g = o("hyperionReact"))
             ).ReactModule.get().createElement(
-              tn,
+              an,
               babelHelpers.extends({}, e, { container: r }),
               n,
             )),
@@ -2211,9 +2272,9 @@ __d(
         );
       });
     }
-    var rn = "_vis_observer",
-      on = "_vis_surfacedata";
-    function an(e) {
+    var sn = "_vis_observer",
+      un = "_vis_surfacedata";
+    function cn(e) {
       var t = e.channel,
         n = o("hyperionGlobals").getFlags().enableDynamicChildTracking === !0,
         r = (function () {
@@ -2252,9 +2313,9 @@ __d(
         i = new r(),
         l = new Map();
       function s(e) {
-        if (le(e)) {
+        if (ue(e)) {
           for (var t = [], n = e.firstElementChild; n; n = n.nextElementSibling)
-            le(n) || t.push(n);
+            ue(n) || t.push(n);
           if (t.length > 0) return t;
           for (var r = e.firstElementChild; r; r = r.nextElementSibling) {
             var o = s(r);
@@ -2267,20 +2328,20 @@ __d(
         (l === void 0 && (l = !0),
           l && e.observe(t),
           n &&
-            ((m || (m = o("hyperionCore"))).setVirtualPropertyValue(t, rn, e),
-            m.setVirtualPropertyValue(t, on, r)),
+            ((p || (p = o("hyperionCore"))).setVirtualPropertyValue(t, sn, e),
+            p.setVirtualPropertyValue(t, un, r)),
           a.set(t, r),
           i.set(r, t));
       }
       function c(e, t, r) {
         (e.unobserve(t),
           n &&
-            ((m || (m = o("hyperionCore"))).setVirtualPropertyValue(
+            ((p || (p = o("hyperionCore"))).setVirtualPropertyValue(
               t,
-              rn,
+              sn,
               null,
             ),
-            m.setVirtualPropertyValue(t, on, null)),
+            p.setVirtualPropertyValue(t, un, null)),
           a.delete(t, r),
           i.delete(r, t));
       }
@@ -2290,11 +2351,11 @@ __d(
           for (var t of e)
             if (t.type === "childList") {
               var n = t.target,
-                r = (m || (m = o("hyperionCore"))).getVirtualPropertyValue(
+                r = (p || (p = o("hyperionCore"))).getVirtualPropertyValue(
                   n,
-                  rn,
+                  sn,
                 ),
-                i = m.getVirtualPropertyValue(n, on);
+                i = p.getVirtualPropertyValue(n, un);
               if (!r || !i) return;
               if (
                 (t.removedNodes.length > 0 && _(r, n, i, t.removedNodes),
@@ -2305,8 +2366,8 @@ __d(
                   c(r, n, i);
                   var d = s(n);
                   if (d.length > 0)
-                    for (var p = 0; p < d.length; ++p) {
-                      u(r, d[p], i);
+                    for (var m = 0; m < d.length; ++m) {
+                      u(r, d[m], i);
                       break;
                     }
                   else u(r, n, i);
@@ -2314,7 +2375,7 @@ __d(
               }
             }
         }));
-      function p(e, t, r) {
+      function m(e, t, r) {
         var o = s(t);
         if (o.length > 0) for (var a = 0; a < o.length; ++a) u(e, o[a], r);
         else if (n) {
@@ -2331,14 +2392,14 @@ __d(
             u && u.includes(n) && (c(e, s, n), (o = !0));
           }
         }
-        o && p(e, t, n);
+        o && m(e, t, n);
       }
       function f(e, t, n) {
-        var r = y(n);
-        p(r, t, e);
+        var r = h(n);
+        m(r, t, e);
       }
       function g(e, t, r) {
-        var o = y(r),
+        var o = h(r),
           a = s(t);
         if (a.length > 0) for (var i = 0; i < a.length; ++i) c(o, a[i], e);
         else n && c(o, t, e);
@@ -2378,7 +2439,7 @@ __d(
             !((t = e.capability) != null && t.trackVisibilityThreshold) ||
             g(e.surfaceData, e.element, e.capability.trackVisibilityThreshold);
         }));
-      function y(e) {
+      function h(e) {
         var n = l.get(e);
         return (
           n ||
@@ -2413,25 +2474,25 @@ __d(
                       g != null,
                       "Invalid situation! Surface visibility change without mutation event first",
                     );
-                    var y = f.isIntersecting;
+                    var h = f.isIntersecting;
                     (t.emit(
                       "al_surface_visibility_event",
                       p.setVisibilityEvent(
                         babelHelpers.extends(
                           {},
-                          y
-                            ? { event: "surface_visible", isIntersecting: y }
-                            : { event: "surface_hidden", isIntersecting: y },
+                          h
+                            ? { event: "surface_visible", isIntersecting: h }
+                            : { event: "surface_hidden", isIntersecting: h },
                           {
-                            eventTimestamp: h.fromRelativeTime(f.time),
-                            eventIndex: x(),
+                            eventTimestamp: y.fromRelativeTime(f.time),
+                            eventIndex: P(),
                             relatedEventIndex: g.eventIndex,
                             surface: p.nonInteractiveSurface,
                             surfaceData: p,
                             element: g.element,
                             autoLoggingID: g.autoLoggingID,
                             metadata: babelHelpers.extends({}, p.metadata, {
-                              emit_time: "" + h(),
+                              emit_time: "" + y(),
                             }),
                             callFlowlet: g.callFlowlet,
                             triggerFlowlet: g.triggerFlowlet,
@@ -2441,7 +2502,7 @@ __d(
                         ),
                       ),
                     ),
-                      y || p.setVisibilityEvent(null));
+                      h || p.setVisibilityEvent(null));
                   }
                 }
               },
@@ -2452,11 +2513,11 @@ __d(
         );
       }
     }
-    var ln = new (o("hyperionTestAndSet").TestAndSet)();
-    function sn(e) {
-      if (!ln.testAndSet()) {
+    var dn = new (o("hyperionTestAndSet").TestAndSet)();
+    function mn(e) {
+      if (!dn.testAndSet()) {
         var t = e.channel,
-          n = A,
+          n = O,
           r = new n.flowletCtor("pageload", n.root);
         r.data.triggerFlowlet = r;
         var a = new ((function () {
@@ -2496,30 +2557,30 @@ __d(
         var l = "isTriggerFlowletSetup";
         if (
           ((
-            p || (p = o("hyperionDOM"))
+            _ || (_ = o("hyperionDOM"))
           ).addEventListener.onBeforeCallObserverAdd(function (e, t) {
-            xt(e) &&
-              !Le(e) &&
+            Mt(e) &&
+              !Te(e) &&
               this instanceof Element &&
-              !(m || (m = o("hyperionCore"))).getVirtualPropertyValue(
+              !(p || (p = o("hyperionCore"))).getVirtualPropertyValue(
                 this,
                 l,
               ) &&
-              ((m || (m = o("hyperionCore"))).setVirtualPropertyValue(
+              ((p || (p = o("hyperionCore"))).setVirtualPropertyValue(
                 this,
                 l,
                 !0,
               ),
-              (p || (p = o("hyperionDOM"))).addEventListener.getOriginal().call(
+              (_ || (_ = o("hyperionDOM"))).addEventListener.getOriginal().call(
                 this,
                 e,
                 function (t) {
                   if (
-                    !(d || (d = o("hyperionFlowletCore"))).getTriggerFlowlet(t)
+                    !(m || (m = o("hyperionFlowletCore"))).getTriggerFlowlet(t)
                   ) {
-                    var r = $t(t),
-                      a = new n.flowletCtor(e + "(ts=" + h() + ")", r);
-                    (d || (d = o("hyperionFlowletCore"))).setTriggerFlowlet(
+                    var r = wt(t),
+                      a = new n.flowletCtor(e + "(ts=" + y() + ")", r);
+                    (m || (m = o("hyperionFlowletCore"))).setTriggerFlowlet(
                       t,
                       a,
                     );
@@ -2531,7 +2592,7 @@ __d(
           e.enablePerSurfaceTracking)
         ) {
           var s = new Map(),
-            u = (m || (m = o("hyperionCore"))).interceptFunction(i);
+            u = (p || (p = o("hyperionCore"))).interceptFunction(i);
           ((i = u.interceptor),
             u.onBeforeCallObserverAdd(function (e, t) {
               if (t && e) {
@@ -2552,7 +2613,7 @@ __d(
         }
         e.enableFlowletConstructorTracking &&
           ((n.root.data.isRooted = !0),
-          (d || (d = o("hyperionFlowletCore"))).onFlowletInit.add(function (e) {
+          (m || (m = o("hyperionFlowletCore"))).onFlowletInit.add(function (e) {
             (e.data.isRooted || e.getFullName(), e.parent || a.add(e));
           }));
         var c = e.react.IReactModule;
@@ -2574,7 +2635,7 @@ __d(
             .forEach(function (e) {
               e.onBeforeCallMapperAdd(function (t) {
                 t[0] = n.wrap(t[0], e.name);
-                var r = (m || (m = o("hyperionCore"))).getFunctionInterceptor(
+                var r = (p || (p = o("hyperionCore"))).getFunctionInterceptor(
                   t[0],
                 );
                 return (
@@ -2597,7 +2658,7 @@ __d(
             .forEach(function (e) {
               e.onAfterCallMapperAdd(function (t) {
                 t[1] = n.wrap(t[1], e.name);
-                var r = (m || (m = o("hyperionCore"))).getFunctionInterceptor(
+                var r = (p || (p = o("hyperionCore"))).getFunctionInterceptor(
                   t[1],
                 );
                 return (
@@ -2621,7 +2682,7 @@ __d(
               e.react.enableInterceptClassComponentMethods,
               "Trigger Flowlet would need interception of class component methods",
             ),
-            (f || (f = o("hyperionReact"))).onReactClassComponentIntercept.add(
+            (g || (g = o("hyperionReact"))).onReactClassComponentIntercept.add(
               function (e) {
                 var t = e.setState;
                 t.testAndSet(l) ||
@@ -2635,15 +2696,15 @@ __d(
             )),
           e.enableReactMethodFlowlet)
         ) {
-          var _ = "isFlowletSetup";
-          ((f || (f = o("hyperionReact"))).onReactClassComponentIntercept.add(
+          var d = "isFlowletSetup";
+          ((g || (g = o("hyperionReact"))).onReactClassComponentIntercept.add(
             function (e) {
               var t = e.ctor,
                 r = t.getOriginal();
               !r.contextType &&
                 !r.contextTypes &&
-                ((r.contextType = gt),
-                (t.interceptor.contextType = gt),
+                ((r.contextType = bt),
+                (t.interceptor.contextType = bt),
                 t.onAfterCallObserverAdd(function (e) {
                   var t;
                   e._callFlowlet =
@@ -2661,7 +2722,7 @@ __d(
                 e.componentDidCatch,
               ];
               o.forEach(function (e) {
-                e.testAndSet(_) ||
+                e.testAndSet(d) ||
                   (e.onBeforeCallObserverAdd(function () {
                     var e = this._callFlowlet;
                     e && n.push(e);
@@ -2673,11 +2734,11 @@ __d(
               });
             },
           ),
-            f.onReactFunctionComponentIntercept.add(function (e) {
-              e.testAndSet(_) ||
+            g.onReactFunctionComponentIntercept.add(function (e) {
+              e.testAndSet(d) ||
                 e.onBeforeAndAfterCallMapperAdd(function (e) {
                   var t = e[0],
-                    r = yt(),
+                    r = St(),
                     o = r == null ? void 0 : r.callFlowlet;
                   return o
                     ? (n.push(o),
@@ -2692,11 +2753,11 @@ __d(
         }
       }
     }
-    var un = new c.SafeGetterSetter("AutoLogging options");
-    function cn(e) {
+    var pn = new d.SafeGetterSetter("AutoLogging options");
+    function _n(e) {
       var t;
-      if (un.isSet()) return !1;
-      un.set(e);
+      if (pn.isSet()) return !1;
+      pn.set(e);
       var n = e.channel;
       if (e.plugins) {
         var r = new (o("hyperionChannel").Channel)();
@@ -2706,16 +2767,16 @@ __d(
           }),
           (n = r));
       }
-      e.componentNameValidator && q(e.componentNameValidator);
+      e.componentNameValidator && V(e.componentNameValidator);
       var a = { channel: n };
       typeof o("hyperionGlobals").globalScope != "undefined" &&
         (o("hyperionGlobals").globalScope == null ||
         (t = o("hyperionGlobals").globalScope.document) == null
           ? void 0
           : t.createElement) != null &&
-        ((_ || (_ = o("hyperionFlowlet"))).initFlowletTrackers(A),
+        ((f || (f = o("hyperionFlowlet"))).initFlowletTrackers(O),
         e.triggerFlowlet &&
-          sn(babelHelpers.extends({ react: e.react }, a, e.triggerFlowlet)));
+          mn(babelHelpers.extends({ react: e.react }, a, e.triggerFlowlet)));
       var i = e.react;
       if (typeof i.enableInterceptClassComponentConstructor != "boolean") {
         var l;
@@ -2743,51 +2804,66 @@ __d(
           i.enableInterceptClassComponentMethods ||
           i.enableInterceptDomElement ||
           i.enableInterceptFunctionComponentRender) &&
-          (f || (f = o("hyperionReact"))).init(e.react),
-        e.sessionFlowID && st(babelHelpers.extends({}, a, e.sessionFlowID)),
-        e.elementText && De(e.elementText),
+          (g || (g = o("hyperionReact"))).init(e.react),
+        e.sessionFlowID && mt(babelHelpers.extends({}, a, e.sessionFlowID)),
+        e.elementText && Ne(e.elementText),
         e.flowletPublisher &&
-          Gt(babelHelpers.extends({}, a, e.flowletPublisher)),
+          Qt(babelHelpers.extends({}, a, e.flowletPublisher)),
         e.surfaceMutationPublisher &&
-          en(babelHelpers.extends({}, a, e.surfaceMutationPublisher)),
+          on(babelHelpers.extends({}, a, e.surfaceMutationPublisher)),
         e.surfaceVisibilityPublisher &&
-          an(babelHelpers.extends({}, a, e.surfaceVisibilityPublisher)),
+          cn(babelHelpers.extends({}, a, e.surfaceVisibilityPublisher)),
         e.uiEventPublisher &&
-          (Ut(babelHelpers.extends({}, a, e.uiEventPublisher)),
-          zt(babelHelpers.extends({}, a, e.uiEventPublisher)),
-          Ht(babelHelpers.extends({}, a, e.uiEventPublisher))),
-        e.heartbeat && Ze(babelHelpers.extends({}, a, e.heartbeat)),
-        e.network && Zt(babelHelpers.extends({}, a, e.network)),
+          (zt(babelHelpers.extends({}, a, e.uiEventPublisher)),
+          Xt(babelHelpers.extends({}, a, e.uiEventPublisher)),
+          Kt(babelHelpers.extends({}, a, e.uiEventPublisher))),
+        e.heartbeat && rt(babelHelpers.extends({}, a, e.heartbeat)),
+        e.network && rn(babelHelpers.extends({}, a, e.network)),
         e.domSnapshotPublisher &&
-          Vt(babelHelpers.extends({}, a, e.domSnapshotPublisher)),
-        Et(babelHelpers.extends({}, a, e.surface)),
-        nn({ react: e.react }),
+          jt(babelHelpers.extends({}, a, e.domSnapshotPublisher)),
+        Dt(babelHelpers.extends({}, a, e.surface)),
+        ln({ react: e.react }),
         !0
       );
     }
-    function dn() {
-      return un.get();
+    function fn(e) {
+      return Rt.isSet()
+        ? !1
+        : ((g || (g = o("hyperionReact"))).ReactModule.isSet() ||
+            (g || (g = o("hyperionReact"))).ReactModule.set(
+              e.react.ReactModule,
+            ),
+          Dt(e),
+          !0);
     }
-    var mn = Object.freeze({ __proto__: null, getInitOptions: dn, init: cn });
-    ((l.ALCustomEvent = O),
-      (l.ALElementInfo = Q),
-      (l.ALEventExtension = J),
-      (l.ALEventIndex = P),
-      (l.ALFlowlet = M),
-      (l.ALFlowletManager = w),
-      (l.ALFlowletManagerInstance = A),
-      (l.ALHeartbeatType = Ue),
-      (l.ALInteractableDOMElement = qe),
-      (l.ALSurfaceChannel = Ct),
-      (l.ALSurfaceData = _t),
-      (l.ALSurfaceUtils = ue),
-      (l.AutoLogging = mn),
-      (l.SURFACE_SEPARATOR = te),
-      (l.Surface = Lt),
-      (l.getCurrentUIEventData = qt),
-      (l.getOrSetAutoLoggingID = it),
-      (l.getSessionFlowID = ut),
-      (l.useALSurfaceContext = yt));
+    function gn() {
+      return pn.get();
+    }
+    var hn = Object.freeze({
+      __proto__: null,
+      getInitOptions: gn,
+      init: _n,
+      initSurfaces: fn,
+    });
+    ((l.ALCustomEvent = W),
+      (l.ALElementInfo = Y),
+      (l.ALEventExtension = ee),
+      (l.ALEventIndex = M),
+      (l.ALFlowlet = A),
+      (l.ALFlowletManager = F),
+      (l.ALFlowletManagerInstance = O),
+      (l.ALHeartbeatType = ze),
+      (l.ALInteractableDOMElement = Ge),
+      (l.ALSurfaceChannel = Rt),
+      (l.ALSurfaceData = yt),
+      (l.ALSurfaceUtils = de),
+      (l.AutoLogging = hn),
+      (l.SURFACE_SEPARATOR = re),
+      (l.Surface = Tt),
+      (l.getCurrentUIEventData = Gt),
+      (l.getOrSetAutoLoggingID = ct),
+      (l.getSessionFlowID = pt),
+      (l.useALSurfaceContext = St));
   },
   98,
 );

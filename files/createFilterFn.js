@@ -21,6 +21,8 @@ __d(
         (e.CAMPAIGN_DELIVERY_STATUS = u.createDeliveryStatusFilterFn),
         (e.ADGROUP_DELIVERY_STATUS = u.createDeliveryStatusFilterFn),
         (e.LEARNING_PHASE_STATUS = u.createLearningPhaseStatusFilterFn),
+        (e.CAMPAIGN_BID_CONSTRAINT_SOURCE =
+          u.createBidConstraintSourceFilterFn),
         (e.SEARCH_BY_LABEL = u.createLabelFilterFn),
         (e.SEARCH_BY_TOPLINE = u.createToplineFilterFn),
         (e.CAMPAIGN_GROUP_CHANGED = u.createChangedFilterFn),

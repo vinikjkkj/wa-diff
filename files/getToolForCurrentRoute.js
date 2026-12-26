@@ -17,7 +17,7 @@ __d(
           },
           r("getAdFLEXConfigCurrentRouteClass"),
         ),
-        n = new (e || (e = r("URI")))(window.location.href);
+        n = (e || (e = r("URI"))).getRequestURI();
       return r("getToolForRouteOrCurrentWindowURI")(t, n);
     }
     l.default = s;

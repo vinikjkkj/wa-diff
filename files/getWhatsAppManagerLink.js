@@ -7,23 +7,25 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e, t) {
-      var n,
-        o = e,
-        a = r("AdsPERouterHelper").getRouter(),
-        i = (n = a == null ? void 0 : a.getQueryParams()) != null ? n : {},
-        l = i.business_id;
-      l != null && (o = l);
-      var s = r(
+    function e(e, t, n) {
+      var o,
+        a = e,
+        i = r("AdsPERouterHelper").getRouter(),
+        l = (o = i == null ? void 0 : i.getQueryParams()) != null ? o : {},
+        s = l.business_id;
+      s != null && (a = s);
+      var u = r(
         t === !0
           ? "XBizWebCometWhatsAppManagerPhoneNumbersControllerRouteBuilder"
           : "XBizWebCometWhatsAppManagerOverviewControllerRouteBuilder",
       );
-      return s
-        .buildUri({
-          business_id: o != null ? o : "",
-          nav_ref: "ads_manager_l1_mm_phone_display_name_status_link",
-        })
+      return u
+        .buildUri(
+          babelHelpers.extends({}, n != null ? { asset_id: n } : {}, {
+            business_id: a != null ? a : "",
+            nav_ref: "ads_manager_l1_mm_phone_display_name_status_link",
+          }),
+        )
         .toString();
     }
     l.default = e;

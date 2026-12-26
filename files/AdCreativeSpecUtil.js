@@ -8,6 +8,7 @@ __d(
     "AdCreativeDestinationType",
     "AdCreativeFeatureActionType",
     "AdCreativeFeatureEnrollStatus",
+    "AdCreativeFeatureGenerationPathType",
     "AdCreativeFormatTransformationCustomizationConfigName",
     "AdCreativeFormatTransformationDataSourceType",
     "AdCreativeFormatTransformationFormatType",
@@ -303,7 +304,19 @@ __d(
       var t = o("XFBGenAIMVPEntryPointUtils.facebook").toJSEnum(e);
       return t != null ? t : void 0;
     }
-    function _(e, t) {
+    function _(e) {
+      return p(e) === "ads_manager__pre_publish_ad_copy";
+    }
+    function f(e) {
+      return e === "LIVE_GEN"
+        ? "live_gen"
+        : e === "OFFLINE_GEN"
+          ? "offline_gen"
+          : e === "PREGEN"
+            ? "pregen"
+            : void 0;
+    }
+    function g(e, t) {
       if (e != null)
         return o("TypeCoercionUtils").coerceObjectToUndefined({
           action_metadata: e.action_metadata
@@ -332,21 +345,21 @@ __d(
             : void 0,
         });
     }
-    function f(e) {
+    function h(e) {
       if (e != null) {
         var t = "destination_spec.native_commerce_experience";
         return o("TypeCoercionUtils").coerceObjectToUndefined({
-          agentic_checkout: _(e.agentic_checkout, t + ".agentic_checkout"),
-          product_browsing: _(e.product_browsing, t + ".product_browsing"),
-          shop: _(e.shop, t + ".shop"),
-          shopping_experience: _(
+          agentic_checkout: g(e.agentic_checkout, t + ".agentic_checkout"),
+          product_browsing: g(e.product_browsing, t + ".product_browsing"),
+          shop: g(e.shop, t + ".shop"),
+          shopping_experience: g(
             e.shopping_experience,
             t + ".shopping_experience",
           ),
         });
       }
     }
-    function g(e) {
+    function y(e) {
       if (e) {
         var t = e.website,
           n = t == null ? void 0 : t.optimization;
@@ -399,7 +412,7 @@ __d(
                     : void 0,
               })
             : void 0,
-          native_commerce_experience: f(e.native_commerce_experience),
+          native_commerce_experience: h(e.native_commerce_experience),
           website: t
             ? o("TypeCoercionUtils").coerceObjectToUndefined({
                 optimization: n
@@ -433,16 +446,16 @@ __d(
         });
       }
     }
-    function h(e, t) {
-      var n = C(e);
+    function C(e, t) {
+      var n = v(e);
       return (n == null ? void 0 : n.enroll_status) !== "OPT_IN" ||
         r("gkx")("23914")
         ? n
-        : y(t)
+        : b(t)
           ? void 0
           : { action_metadata: void 0, enroll_status: "OPT_OUT" };
     }
-    function y(e) {
+    function b(e) {
       return e.some(function (e) {
         return (
           r("getJSEnumSafe")(
@@ -460,7 +473,7 @@ __d(
         );
       });
     }
-    function C(e) {
+    function v(e) {
       var t;
       if (e != null) {
         var n = (t = e.action_metadata) == null ? void 0 : t.type;
@@ -489,8 +502,8 @@ __d(
         });
       }
     }
-    function b(e, t, n) {
-      if (!n || e == null || t == null || !L(e)) return e;
+    function S(e, t, n) {
+      if (!n || e == null || t == null || !k(e)) return e;
       var o = t.video_data != null,
         a = babelHelpers.extends({}, e, {
           object_story_spec: t,
@@ -504,16 +517,16 @@ __d(
                   carousel_delivery_mode: void 0,
                 }),
         });
-      return r("gkx")("9636") ? v(a, t, e.object_story_spec) : a;
+      return r("gkx")("9636") ? R(a, t, e.object_story_spec) : a;
     }
-    function v(e, t, n) {
+    function R(e, t, n) {
       var r = o("AdsInstagramUserIdMigrationUtils").normalizeLoadedIGID(
           e.instagram_actor_id,
         ),
         a = o("AdsInstagramUserIdMigrationUtils").normalizeLoadedIGID(
           e.instagram_user_id,
         ),
-        i = S(t, e, n),
+        i = L(t, e, n),
         l =
           i === t.instagram_user_id
             ? t
@@ -563,7 +576,7 @@ __d(
             { instagram_user_id: void 0, object_story_spec: l },
           );
     }
-    function S(e, t, n) {
+    function L(e, t, n) {
       var r =
           o("AdsInstagramUserIdMigrationUtils").normalizeLoadedIGID(
             e.instagram_user_id,
@@ -596,9 +609,9 @@ __d(
         (d ? c === l : u == null);
       return m ? l : r;
     }
-    function R(e) {
+    function E(e) {
       var t, n;
-      return L(e)
+      return k(e)
         ? ((t =
             e == null ||
             (n = e.object_story_spec) == null ||
@@ -610,7 +623,7 @@ __d(
             : 0) === 0
         : !1;
     }
-    function L(e) {
+    function k(e) {
       var t,
         n,
         r = e == null ? void 0 : e.media_sourcing_spec;
@@ -623,7 +636,7 @@ __d(
           return e.source === "multi_media";
         });
     }
-    function E(e) {
+    function I(e) {
       var t, n, a, i, l, s, c, d, m, p, _, f, g, h, y, C;
       if (e)
         return o("TypeCoercionUtils").coerceObjectToUndefined({
@@ -724,7 +737,7 @@ __d(
             (C = e == null ? void 0 : e.ui_version) != null ? C : void 0,
         });
     }
-    function k(e) {
+    function T(e) {
       var t, n;
       if (e != null) {
         var a = e.website_images,
@@ -795,7 +808,79 @@ __d(
         });
       }
     }
-    function I(e) {
+    function D(e) {
+      var t;
+      if (e != null) {
+        var n = e == null || (t = e.action_metadata) == null ? void 0 : t.type,
+          a = e == null ? void 0 : e.enroll_status,
+          l = e == null ? void 0 : e.scope;
+        return babelHelpers.extends(
+          {
+            action_metadata: n
+              ? {
+                  type: o("TypeCoercionUtils").coerceNonMaybeValue(
+                    r("getJSEnumSafe")(r("AdCreativeSourceActionType"), n),
+                    "creative_sourcing_spec.site_links_data_consented.action_metadata.type",
+                    i.id,
+                  ),
+                }
+              : void 0,
+            enroll_status: a
+              ? o("TypeCoercionUtils").coerceNonMaybeValue(
+                  r("getJSEnumSafe")(r("AdCreativeSourceEnrollStatus"), a),
+                  "creative_sourcing_spec.site_links_data_consented.enroll_status",
+                  i.id,
+                )
+              : void 0,
+          },
+          l
+            ? { scope: r("getJSEnumSafe")(r("AdCreativeSEConsentScope"), l) }
+            : {},
+        );
+      }
+    }
+    function x(e) {
+      var t;
+      if (e != null)
+        return {
+          action_metadata:
+            e != null && (t = e.action_metadata) != null && t.type
+              ? {
+                  type: o("TypeCoercionUtils").coerceNonMaybeValue(
+                    r("getJSEnumSafe")(
+                      r("AdCreativeSourceActionType"),
+                      e.action_metadata.type,
+                    ),
+                    "creative_sourcing_spec.catalog.action_metadata.type",
+                    i.id,
+                  ),
+                }
+              : void 0,
+          enroll_status:
+            e != null && e.enroll_status
+              ? o("TypeCoercionUtils").coerceNonMaybeValue(
+                  r("getJSEnumSafe")(
+                    r("AdCreativeSourceEnrollStatus"),
+                    e.enroll_status,
+                  ),
+                  "creative_sourcing_spec.catalog.enroll_status",
+                  i.id,
+                )
+              : void 0,
+          selection_enhancement_tag_source:
+            e != null && e.selection_enhancement_tag_source
+              ? o("TypeCoercionUtils").coerceNonMaybeValue(
+                  r("getJSEnumSafe")(
+                    r("AdCreativeSourceCatalogTagSource"),
+                    e.selection_enhancement_tag_source,
+                  ),
+                  "creative_sourcing_spec.catalog.selection_enhancement_tag_source",
+                  i.id,
+                )
+              : void 0,
+        };
+    }
+    function $(e) {
       var t, n, a;
       if (e != null)
         return {
@@ -824,7 +909,7 @@ __d(
             (a = e == null ? void 0 : e.enroll_status) != null ? a : void 0,
         };
     }
-    function T(e) {
+    function P(e) {
       var t;
       if (e != null)
         return {
@@ -908,7 +993,7 @@ __d(
           ),
         };
     }
-    function D(e) {
+    function N(e) {
       var t,
         n =
           (t = r("getJSEnumSafe")(
@@ -969,7 +1054,7 @@ __d(
         { data_source: o, format: n },
       );
     }
-    function x(e) {
+    function M(e) {
       var t, n, r, a, i, l, s, c;
       if (e != null)
         return o("TypeCoercionUtils").coerceObjectToUndefined({
@@ -1018,24 +1103,20 @@ __d(
               : void 0,
         });
     }
-    function $(t) {
+    function w(t) {
       var n,
         a,
         l,
         u,
         c,
-        _,
-        f,
-        y,
-        C,
+        g,
+        h,
+        b,
         v,
-        S,
         R,
         L,
-        $,
-        P,
-        N,
-        M,
+        E,
+        k,
         w,
         A,
         F,
@@ -1338,20 +1419,18 @@ __d(
         ma,
         pa,
         _a,
-        fa,
-        ga,
-        ha;
+        fa;
       r("isSEScaledAlphaEnabled")();
-      var ya =
+      var ga =
           (n = t.dynamic_ad_creative_attachment) == null
             ? void 0
             : n.recommender_settings,
-        Ca =
+        ha =
           (a = t.dynamic_ad_creative_attachment) == null
             ? void 0
             : a.template_url_spec;
-      Ca == null && (Ca = t.template_url_spec);
-      var ba = {
+      ha == null && (ha = t.template_url_spec);
+      var ya = {
         actor_type:
           (l = r("getJSEnumSafe")(r("AdActorTypes"), t.actor_type)) != null
             ? l
@@ -1376,84 +1455,84 @@ __d(
                 i.id,
               ),
               url:
-                (_ = (f = t.ad_disclaimer_spec) == null ? void 0 : f.url) !=
+                (g = (h = t.ad_disclaimer_spec) == null ? void 0 : h.url) !=
                 null
-                  ? _
+                  ? g
                   : void 0,
             }
           : void 0,
         app_experience_spec: d(t.app_experience_spec),
         applink_treatment:
-          (y = r("getJSEnumSafe")(
+          (b = r("getJSEnumSafe")(
             r("AdsApplinkTreatments"),
             t.applink_treatment,
           )) != null
-            ? y
+            ? b
             : void 0,
         asset_feed_id: void 0,
         asset_feed_spec:
-          (C = t.asset_feed_spec) != null && C.ad_creative_asset_feed_spec
+          (v = t.asset_feed_spec) != null && v.ad_creative_asset_feed_spec
             ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                (v = t.asset_feed_spec) == null
+                (R = t.asset_feed_spec) == null
                   ? void 0
-                  : v.ad_creative_asset_feed_spec,
+                  : R.ad_creative_asset_feed_spec,
               )
             : void 0,
         authorization_category:
-          (S = r("getJSEnumSafe")(
+          (L = r("getJSEnumSafe")(
             r("AdCreativeAuthorizationCategory"),
-            (R = t.authorization_attachment) == null
+            (E = t.authorization_attachment) == null
               ? void 0
-              : R.authorization_category,
+              : E.authorization_category,
           )) != null
-            ? S
+            ? L
             : void 0,
         biz_ai: m(t.biz_ai),
-        body: (L = t.body_content) != null ? L : void 0,
-        branded_content: E(t.branded_content),
+        body: (k = t.body_content) != null ? k : void 0,
+        branded_content: I(t.branded_content),
         branded_content_boosting_type:
-          ($ = r("getJSEnumSafe")(
+          (w = r("getJSEnumSafe")(
             r("BrandedContentBoostingType"),
             t.branded_content_boosting_type,
           )) != null
-            ? $
+            ? w
             : void 0,
         branded_content_sponsor_page_id: t.branded_content_sponsor_page_id,
         call_to_action:
-          (P =
-            (N = t.call_to_action) == null ? void 0 : N.call_to_action_spec) !=
+          (A =
+            (F = t.call_to_action) == null ? void 0 : F.call_to_action_spec) !=
           null
-            ? P
+            ? A
             : void 0,
         call_to_action_type:
-          (M = r("getJSEnumSafe")(
+          (O = r("getJSEnumSafe")(
             r("CallToActionTypes"),
             t.call_to_action_type,
           )) != null
-            ? M
-            : void 0,
-        categorization_criteria:
-          (w = t.dynamic_category_ad_attachment) != null &&
-          w.categorization_criteria &&
-          (A = o("enumUtils").coerceFromKey(
-            (F = t.dynamic_category_ad_attachment) == null
-              ? void 0
-              : F.categorization_criteria,
-            r("DynamicCategorizationCriteria"),
-          )) != null
-            ? A
-            : void 0,
-        category_media_source:
-          (O = r("getJSEnumSafe")(
-            r("DynamicCategoryAdMediaSource"),
-            (B = t.dynamic_category_ad_attachment) == null
-              ? void 0
-              : B.category_media_source,
-          )) != null
             ? O
             : void 0,
+        categorization_criteria:
+          (B = t.dynamic_category_ad_attachment) != null &&
+          B.categorization_criteria &&
+          (W = o("enumUtils").coerceFromKey(
+            (q = t.dynamic_category_ad_attachment) == null
+              ? void 0
+              : q.categorization_criteria,
+            r("DynamicCategorizationCriteria"),
+          )) != null
+            ? W
+            : void 0,
+        category_media_source:
+          (U = r("getJSEnumSafe")(
+            r("DynamicCategoryAdMediaSource"),
+            (V = t.dynamic_category_ad_attachment) == null
+              ? void 0
+              : V.category_media_source,
+          )) != null
+            ? U
+            : void 0,
         collaborative_ads_lsb_image_bank_id: void 0,
-        contextual_multi_ads: I(t.contextual_multi_ads),
+        contextual_multi_ads: $(t.contextual_multi_ads),
         creative_id: void 0,
         creative_optional: void 0,
         creative_sourcing_spec: t.creative_sourcing_spec
@@ -1461,20 +1540,20 @@ __d(
               "TypeCoercionUtils",
             ).coerceObjectWithNullAndEmptyArraysToUndefined({
               ad_extensions_relevancy_spec:
-                (W = t.creative_sourcing_spec) != null &&
-                W.ad_extensions_relevancy_spec
+                (H = t.creative_sourcing_spec) != null &&
+                H.ad_extensions_relevancy_spec
                   ? {
                       ai_relevancy_ent_id:
-                        (q = t.creative_sourcing_spec) == null ||
-                        (q = q.ad_extensions_relevancy_spec) == null
+                        (G = t.creative_sourcing_spec) == null ||
+                        (G = G.ad_extensions_relevancy_spec) == null
                           ? void 0
-                          : q.ai_relevancy_ent_id,
+                          : G.ai_relevancy_ent_id,
                       extension_specs:
-                        (U = t.creative_sourcing_spec) == null ||
-                        (U = U.ad_extensions_relevancy_spec) == null ||
-                        (U = U.extension_specs) == null
+                        (z = t.creative_sourcing_spec) == null ||
+                        (z = z.ad_extensions_relevancy_spec) == null ||
+                        (z = z.extension_specs) == null
                           ? void 0
-                          : U.map(function (e) {
+                          : z.map(function (e) {
                               return {
                                 extension_type: e.extension_type,
                                 selected_strategy_id: e.selected_strategy_id,
@@ -1484,10 +1563,10 @@ __d(
                       se_ai_relevancy_ent_id: r(
                         "shouldServeSERelevanceSessionSiteLinks",
                       )(!0)
-                        ? (V = t.creative_sourcing_spec) == null ||
-                          (V = V.ad_extensions_relevancy_spec) == null
+                        ? (j = t.creative_sourcing_spec) == null ||
+                          (j = j.ad_extensions_relevancy_spec) == null
                           ? void 0
-                          : V.se_ai_relevancy_ent_id
+                          : j.se_ai_relevancy_ent_id
                         : void 0,
                     }
                   : void 0,
@@ -1745,20 +1824,20 @@ __d(
                 }
               })(),
               associated_product_set_id:
-                (H =
-                  (G = t.creative_sourcing_spec) == null
+                (K =
+                  (Q = t.creative_sourcing_spec) == null
                     ? void 0
-                    : G.associated_product_set_id) != null
-                  ? H
+                    : Q.associated_product_set_id) != null
+                  ? K
                   : void 0,
               brand:
-                (z = t.creative_sourcing_spec) != null && z.brand
+                (X = t.creative_sourcing_spec) != null && X.brand
                   ? {
                       action_metadata:
-                        (j = t.creative_sourcing_spec) != null &&
-                        (j = j.brand) != null &&
-                        (j = j.action_metadata) != null &&
-                        j.type
+                        (Y = t.creative_sourcing_spec) != null &&
+                        (Y = Y.brand) != null &&
+                        (Y = Y.action_metadata) != null &&
+                        Y.type
                           ? {
                               type: o("TypeCoercionUtils").coerceNonMaybeValue(
                                 r("getJSEnumSafe")(
@@ -1772,9 +1851,9 @@ __d(
                             }
                           : void 0,
                       enroll_status:
-                        (K = t.creative_sourcing_spec) != null &&
-                        (K = K.brand) != null &&
-                        K.enroll_status
+                        (J = t.creative_sourcing_spec) != null &&
+                        (J = J.brand) != null &&
+                        J.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
@@ -1785,69 +1864,23 @@ __d(
                             )
                           : void 0,
                       preset_id:
-                        (Q = t.creative_sourcing_spec) == null ||
-                        (Q = Q.brand) == null
+                        (Z = t.creative_sourcing_spec) == null ||
+                        (Z = Z.brand) == null
                           ? void 0
-                          : Q.preset_id,
+                          : Z.preset_id,
                     }
                   : void 0,
-              catalog:
-                (X = t.creative_sourcing_spec) != null && X.catalog
-                  ? {
-                      action_metadata:
-                        (Y = t.creative_sourcing_spec) != null &&
-                        (Y = Y.catalog) != null &&
-                        (Y = Y.action_metadata) != null &&
-                        Y.type
-                          ? {
-                              type: o("TypeCoercionUtils").coerceNonMaybeValue(
-                                r("getJSEnumSafe")(
-                                  r("AdCreativeSourceActionType"),
-                                  t.creative_sourcing_spec.catalog
-                                    .action_metadata.type,
-                                ),
-                                "creative_sourcing_spec.catalog.action_metadata.type",
-                                i.id,
-                              ),
-                            }
-                          : void 0,
-                      enroll_status:
-                        (J = t.creative_sourcing_spec) != null &&
-                        (J = J.catalog) != null &&
-                        J.enroll_status
-                          ? o("TypeCoercionUtils").coerceNonMaybeValue(
-                              r("getJSEnumSafe")(
-                                r("AdCreativeSourceEnrollStatus"),
-                                t.creative_sourcing_spec.catalog.enroll_status,
-                              ),
-                              "creative_sourcing_spec.catalog.enroll_status",
-                              i.id,
-                            )
-                          : void 0,
-                      selection_enhancement_tag_source:
-                        (Z = t.creative_sourcing_spec) != null &&
-                        (Z = Z.catalog) != null &&
-                        Z.selection_enhancement_tag_source
-                          ? o("TypeCoercionUtils").coerceNonMaybeValue(
-                              r("getJSEnumSafe")(
-                                r("AdCreativeSourceCatalogTagSource"),
-                                t.creative_sourcing_spec.catalog
-                                  .selection_enhancement_tag_source,
-                              ),
-                              "creative_sourcing_spec.catalog.selection_enhancement_tag_source",
-                              i.id,
-                            )
-                          : void 0,
-                    }
-                  : void 0,
+              catalog: x(
+                (ee = t.creative_sourcing_spec) == null ? void 0 : ee.catalog,
+              ),
               destination_screenshot_spec:
-                (ee = t.creative_sourcing_spec) != null &&
-                ee.destination_screenshot_spec
+                (te = t.creative_sourcing_spec) != null &&
+                te.destination_screenshot_spec
                   ? {
                       enroll_status:
-                        (te = t.creative_sourcing_spec) != null &&
-                        (te = te.destination_screenshot_spec) != null &&
-                        te.enroll_status
+                        (ne = t.creative_sourcing_spec) != null &&
+                        (ne = ne.destination_screenshot_spec) != null &&
+                        ne.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
@@ -1859,29 +1892,29 @@ __d(
                             )
                           : void 0,
                       screenshot_image_hash:
-                        (ne =
-                          (re = t.creative_sourcing_spec) == null ||
-                          (re = re.destination_screenshot_spec) == null
+                        (re =
+                          (oe = t.creative_sourcing_spec) == null ||
+                          (oe = oe.destination_screenshot_spec) == null
                             ? void 0
-                            : re.screenshot_image_hash) != null
-                          ? ne
+                            : oe.screenshot_image_hash) != null
+                          ? re
                           : void 0,
                     }
                   : void 0,
-              dynamic_data_refresh_spec: k(
-                (oe = t.creative_sourcing_spec) == null
+              dynamic_data_refresh_spec: T(
+                (ae = t.creative_sourcing_spec) == null
                   ? void 0
-                  : oe.dynamic_data_refresh_spec,
+                  : ae.dynamic_data_refresh_spec,
               ),
               dynamic_site_links_spec:
-                (ae = t.creative_sourcing_spec) != null &&
-                ae.dynamic_site_links_spec
+                (ie = t.creative_sourcing_spec) != null &&
+                ie.dynamic_site_links_spec
                   ? {
                       action_metadata:
-                        (ie = t.creative_sourcing_spec) != null &&
-                        (ie = ie.dynamic_site_links_spec) != null &&
-                        (ie = ie.action_metadata) != null &&
-                        ie.type
+                        (le = t.creative_sourcing_spec) != null &&
+                        (le = le.dynamic_site_links_spec) != null &&
+                        (le = le.action_metadata) != null &&
+                        le.type
                           ? {
                               type: o("TypeCoercionUtils").coerceNonMaybeValue(
                                 r("getJSEnumSafe")(
@@ -1896,9 +1929,9 @@ __d(
                             }
                           : void 0,
                       enroll_status:
-                        (le = t.creative_sourcing_spec) != null &&
-                        (le = le.dynamic_site_links_spec) != null &&
-                        le.enroll_status
+                        (se = t.creative_sourcing_spec) != null &&
+                        (se = se.dynamic_site_links_spec) != null &&
+                        se.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
@@ -1912,36 +1945,36 @@ __d(
                     }
                   : void 0,
               enable_social_feedback_preservation:
-                (se =
-                  (ue = t.creative_sourcing_spec) == null
+                (ue =
+                  (ce = t.creative_sourcing_spec) == null
                     ? void 0
-                    : ue.enable_social_feedback_preservation) != null
-                  ? se
+                    : ce.enable_social_feedback_preservation) != null
+                  ? ue
                   : void 0,
               featured_offering_spec:
-                (ce = t.creative_sourcing_spec) != null &&
-                ce.featured_offering_spec
+                (de = t.creative_sourcing_spec) != null &&
+                de.featured_offering_spec
                   ? o("TypeCoercionUtils").coerceObjectToUndefined({
                       action_metadata:
-                        (de = t.creative_sourcing_spec) != null &&
-                        (de = de.featured_offering_spec) != null &&
-                        de.action_metadata
+                        (me = t.creative_sourcing_spec) != null &&
+                        (me = me.featured_offering_spec) != null &&
+                        me.action_metadata
                           ? o("TypeCoercionUtils").coerceObjectToUndefined({
                               type:
-                                (me = t.creative_sourcing_spec) != null &&
-                                (me = me.featured_offering_spec) != null &&
-                                (me = me.action_metadata) != null &&
-                                me.type
+                                (pe = t.creative_sourcing_spec) != null &&
+                                (pe = pe.featured_offering_spec) != null &&
+                                (pe = pe.action_metadata) != null &&
+                                pe.type
                                   ? o("TypeCoercionUtils").coerceNonMaybeValue(
                                       r("getJSEnumSafe")(
                                         r("AdCreativeSourceActionType"),
-                                        (pe = t.creative_sourcing_spec) ==
+                                        (_e = t.creative_sourcing_spec) ==
                                           null ||
-                                          (pe = pe.featured_offering_spec) ==
+                                          (_e = _e.featured_offering_spec) ==
                                             null ||
-                                          (pe = pe.action_metadata) == null
+                                          (_e = _e.action_metadata) == null
                                           ? void 0
-                                          : pe.type,
+                                          : _e.type,
                                       ),
                                       "creative_sourcing_spec.featured_offering_spec.action_metadata.type",
                                       i.id,
@@ -1950,57 +1983,57 @@ __d(
                             })
                           : void 0,
                       adex_had_data:
-                        (_e =
-                          (fe = t.creative_sourcing_spec) == null ||
-                          (fe = fe.featured_offering_spec) == null
+                        (fe =
+                          (ge = t.creative_sourcing_spec) == null ||
+                          (ge = ge.featured_offering_spec) == null
                             ? void 0
-                            : fe.adex_had_data) != null
-                          ? _e
+                            : ge.adex_had_data) != null
+                          ? fe
                           : void 0,
                       adex_had_impression:
-                        (ge =
-                          (he = t.creative_sourcing_spec) == null ||
-                          (he = he.featured_offering_spec) == null
+                        (he =
+                          (ye = t.creative_sourcing_spec) == null ||
+                          (ye = ye.featured_offering_spec) == null
                             ? void 0
-                            : he.adex_had_impression) != null
-                          ? ge
+                            : ye.adex_had_impression) != null
+                          ? he
                           : void 0,
                       default_status:
-                        (ye = t.creative_sourcing_spec) != null &&
-                        (ye = ye.featured_offering_spec) != null &&
-                        ye.default_status
+                        (Ce = t.creative_sourcing_spec) != null &&
+                        (Ce = Ce.featured_offering_spec) != null &&
+                        Ce.default_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
-                                (Ce = t.creative_sourcing_spec) == null ||
-                                  (Ce = Ce.featured_offering_spec) == null
+                                (be = t.creative_sourcing_spec) == null ||
+                                  (be = be.featured_offering_spec) == null
                                   ? void 0
-                                  : Ce.default_status,
+                                  : be.default_status,
                               ),
                               "creative_sourcing_spec.featured_offering_spec.default_status",
                               i.id,
                             )
                           : void 0,
                       enroll_status:
-                        (be = t.creative_sourcing_spec) != null &&
-                        (be = be.featured_offering_spec) != null &&
-                        be.enroll_status
+                        (ve = t.creative_sourcing_spec) != null &&
+                        (ve = ve.featured_offering_spec) != null &&
+                        ve.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
-                                (ve = t.creative_sourcing_spec) == null ||
-                                  (ve = ve.featured_offering_spec) == null
+                                (Se = t.creative_sourcing_spec) == null ||
+                                  (Se = Se.featured_offering_spec) == null
                                   ? void 0
-                                  : ve.enroll_status,
+                                  : Se.enroll_status,
                               ),
                               "creative_sourcing_spec.featured_offering_spec.enroll_status",
                               i.id,
                             )
                           : void 0,
                       media:
-                        (Se = t.creative_sourcing_spec) != null &&
-                        (Se = Se.featured_offering_spec) != null &&
-                        Se.media
+                        (Re = t.creative_sourcing_spec) != null &&
+                        (Re = Re.featured_offering_spec) != null &&
+                        Re.media
                           ? t.creative_sourcing_spec.featured_offering_spec.media.map(
                               function (e) {
                                 var t, n, r, o, a;
@@ -2035,31 +2068,31 @@ __d(
                     })
                   : void 0,
               ncs_testimonial:
-                (Re = t.creative_sourcing_spec) != null && Re.ncs_testimonial
+                (Le = t.creative_sourcing_spec) != null && Le.ncs_testimonial
                   ? {
                       auto_linked_with_campaign_group_id:
-                        (Le =
-                          (Ee = t.creative_sourcing_spec) == null ||
-                          (Ee = Ee.ncs_testimonial) == null
+                        (Ee =
+                          (ke = t.creative_sourcing_spec) == null ||
+                          (ke = ke.ncs_testimonial) == null
                             ? void 0
-                            : Ee.auto_linked_with_campaign_group_id) != null
-                          ? Le
+                            : ke.auto_linked_with_campaign_group_id) != null
+                          ? Ee
                           : void 0,
                       brief_id:
-                        (ke =
-                          (Ie = t.creative_sourcing_spec) == null ||
-                          (Ie = Ie.ncs_testimonial) == null
+                        (Ie =
+                          (Te = t.creative_sourcing_spec) == null ||
+                          (Te = Te.ncs_testimonial) == null
                             ? void 0
-                            : Ie.brief_id) != null
-                          ? ke
+                            : Te.brief_id) != null
+                          ? Ie
                           : void 0,
                     }
                   : void 0,
               pca_spec:
-                ((Te = t.creative_sourcing_spec) == null ||
-                (Te = Te.pca_spec) == null
+                ((De = t.creative_sourcing_spec) == null ||
+                (De = De.pca_spec) == null
                   ? void 0
-                  : Te.pca_use_case) != null
+                  : De.pca_use_case) != null
                   ? {
                       pca_use_case:
                         typeof t.creative_sourcing_spec.pca_spec.pca_use_case ==
@@ -2076,41 +2109,41 @@ __d(
                     }
                   : void 0,
               product_media_metadata_spec:
-                (De = t.creative_sourcing_spec) != null &&
-                De.product_media_metadata_spec
+                (xe = t.creative_sourcing_spec) != null &&
+                xe.product_media_metadata_spec
                   ? {
                       description:
-                        (xe =
-                          ($e = t.creative_sourcing_spec) == null ||
-                          ($e = $e.product_media_metadata_spec) == null
+                        ($e =
+                          (Pe = t.creative_sourcing_spec) == null ||
+                          (Pe = Pe.product_media_metadata_spec) == null
                             ? void 0
-                            : $e.description) != null
-                          ? xe
+                            : Pe.description) != null
+                          ? $e
                           : void 0,
                       format_option:
-                        (Pe =
-                          (Ne = t.creative_sourcing_spec) == null ||
-                          (Ne = Ne.product_media_metadata_spec) == null
+                        (Ne =
+                          (Me = t.creative_sourcing_spec) == null ||
+                          (Me = Me.product_media_metadata_spec) == null
                             ? void 0
-                            : Ne.format_option) != null
-                          ? Pe
+                            : Me.format_option) != null
+                          ? Ne
                           : void 0,
                       headline:
-                        (Me =
-                          (we = t.creative_sourcing_spec) == null ||
-                          (we = we.product_media_metadata_spec) == null
+                        (we =
+                          (Ae = t.creative_sourcing_spec) == null ||
+                          (Ae = Ae.product_media_metadata_spec) == null
                             ? void 0
-                            : we.headline) != null
-                          ? Me
+                            : Ae.headline) != null
+                          ? we
                           : void 0,
                       image_layer_specs: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
-                        (Ae = t.creative_sourcing_spec) == null ||
-                          (Ae = Ae.product_media_metadata_spec) == null ||
-                          (Ae = Ae.image_layer_specs) == null
+                        (Fe = t.creative_sourcing_spec) == null ||
+                          (Fe = Fe.product_media_metadata_spec) == null ||
+                          (Fe = Fe.image_layer_specs) == null
                           ? void 0
-                          : Ae.map(function (e) {
+                          : Fe.map(function (e) {
                               var t,
                                 n,
                                 a,
@@ -2282,60 +2315,60 @@ __d(
                             }),
                       ),
                       image_template_id:
-                        (Fe =
-                          (Oe = t.creative_sourcing_spec) == null ||
-                          (Oe = Oe.product_media_metadata_spec) == null
+                        (Oe =
+                          (Be = t.creative_sourcing_spec) == null ||
+                          (Be = Be.product_media_metadata_spec) == null
                             ? void 0
-                            : Oe.image_template_id) != null
-                          ? Fe
+                            : Be.image_template_id) != null
+                          ? Oe
                           : void 0,
                       image_template_spec:
-                        (Be =
-                          (We = t.creative_sourcing_spec) == null ||
-                          (We = We.product_media_metadata_spec) == null
+                        (We =
+                          (qe = t.creative_sourcing_spec) == null ||
+                          (qe = qe.product_media_metadata_spec) == null
                             ? void 0
-                            : We.image_template_spec) != null
-                          ? Be
+                            : qe.image_template_spec) != null
+                          ? We
                           : void 0,
                       message:
-                        (qe =
-                          (Ue = t.creative_sourcing_spec) == null ||
-                          (Ue = Ue.product_media_metadata_spec) == null
+                        (Ue =
+                          (Ve = t.creative_sourcing_spec) == null ||
+                          (Ve = Ve.product_media_metadata_spec) == null
                             ? void 0
-                            : Ue.message) != null
-                          ? qe
+                            : Ve.message) != null
+                          ? Ue
                           : void 0,
                       multi_share_end_card:
-                        (Ve =
-                          (He = t.creative_sourcing_spec) == null ||
-                          (He = He.product_media_metadata_spec) == null
+                        (He =
+                          (Ge = t.creative_sourcing_spec) == null ||
+                          (Ge = Ge.product_media_metadata_spec) == null
                             ? void 0
-                            : He.multi_share_end_card) != null
-                          ? Ve
+                            : Ge.multi_share_end_card) != null
+                          ? He
                           : void 0,
                       pinned_product_ids:
-                        (Ge =
-                          (ze = t.creative_sourcing_spec) == null ||
-                          (ze = ze.product_media_metadata_spec) == null
+                        (ze =
+                          (je = t.creative_sourcing_spec) == null ||
+                          (je = je.product_media_metadata_spec) == null
                             ? void 0
-                            : ze.pinned_product_ids) != null
-                          ? Ge
+                            : je.pinned_product_ids) != null
+                          ? ze
                           : void 0,
                       prioritize_video:
-                        (je =
-                          (Ke = t.creative_sourcing_spec) == null ||
-                          (Ke = Ke.product_media_metadata_spec) == null
+                        (Ke =
+                          (Qe = t.creative_sourcing_spec) == null ||
+                          (Qe = Qe.product_media_metadata_spec) == null
                             ? void 0
-                            : Ke.prioritize_video) != null
-                          ? je
+                            : Qe.prioritize_video) != null
+                          ? Ke
                           : void 0,
                     }
                   : void 0,
               promotion_metadata_spec: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (Qe = t.creative_sourcing_spec) != null &&
-                  Qe.promotion_metadata_spec
+                (Xe = t.creative_sourcing_spec) != null &&
+                  Xe.promotion_metadata_spec
                   ? t.creative_sourcing_spec.promotion_metadata_spec.map(
                       function (e) {
                         return {
@@ -2363,63 +2396,15 @@ __d(
                     )
                   : [],
               ),
-              site_links_data_consented:
-                (Xe = t.creative_sourcing_spec) != null &&
-                Xe.site_links_data_consented
-                  ? babelHelpers.extends(
-                      {
-                        action_metadata:
-                          (Ye = t.creative_sourcing_spec) != null &&
-                          (Ye = Ye.site_links_data_consented) != null &&
-                          (Ye = Ye.action_metadata) != null &&
-                          Ye.type
-                            ? {
-                                type: o(
-                                  "TypeCoercionUtils",
-                                ).coerceNonMaybeValue(
-                                  r("getJSEnumSafe")(
-                                    r("AdCreativeSourceActionType"),
-                                    t.creative_sourcing_spec
-                                      .site_links_data_consented.action_metadata
-                                      .type,
-                                  ),
-                                  "creative_sourcing_spec.site_links_data_consented.action_metadata.type",
-                                  i.id,
-                                ),
-                              }
-                            : void 0,
-                        enroll_status:
-                          (Je = t.creative_sourcing_spec) != null &&
-                          (Je = Je.site_links_data_consented) != null &&
-                          Je.enroll_status
-                            ? o("TypeCoercionUtils").coerceNonMaybeValue(
-                                r("getJSEnumSafe")(
-                                  r("AdCreativeSourceEnrollStatus"),
-                                  t.creative_sourcing_spec
-                                    .site_links_data_consented.enroll_status,
-                                ),
-                                "creative_sourcing_spec.site_links_data_consented.enroll_status",
-                                i.id,
-                              )
-                            : void 0,
-                      },
-                      (Ze = t.creative_sourcing_spec) != null &&
-                        (Ze = Ze.site_links_data_consented) != null &&
-                        Ze.scope
-                        ? {
-                            scope: r("getJSEnumSafe")(
-                              r("AdCreativeSEConsentScope"),
-                              t.creative_sourcing_spec.site_links_data_consented
-                                .scope,
-                            ),
-                          }
-                        : {},
-                    )
-                  : void 0,
+              site_links_data_consented: D(
+                (Ye = t.creative_sourcing_spec) == null
+                  ? void 0
+                  : Ye.site_links_data_consented,
+              ),
               site_links_spec: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (et = t.creative_sourcing_spec) != null && et.site_links_spec
+                (Je = t.creative_sourcing_spec) != null && Je.site_links_spec
                   ? t.creative_sourcing_spec.site_links_spec.map(function (e) {
                       return {
                         is_site_link_sticky: e.is_site_link_sticky,
@@ -2443,24 +2428,24 @@ __d(
                   : [],
               ),
               source_url:
-                (tt =
-                  (nt = t.creative_sourcing_spec) == null
+                (Ze =
+                  (et = t.creative_sourcing_spec) == null
                     ? void 0
-                    : nt.source_url) != null
-                  ? tt
+                    : et.source_url) != null
+                  ? Ze
                   : void 0,
-              ugc_spec: h(
-                (rt = t.creative_sourcing_spec) == null ? void 0 : rt.ugc_spec,
+              ugc_spec: C(
+                (tt = t.creative_sourcing_spec) == null ? void 0 : tt.ugc_spec,
                 t.format_transformation_spec,
               ),
               website_media_spec:
-                (ot = t.creative_sourcing_spec) != null && ot.website_media_spec
+                (nt = t.creative_sourcing_spec) != null && nt.website_media_spec
                   ? {
                       action_metadata:
-                        (at = t.creative_sourcing_spec) != null &&
-                        (at = at.website_media_spec) != null &&
-                        (at = at.action_metadata) != null &&
-                        at.type
+                        (rt = t.creative_sourcing_spec) != null &&
+                        (rt = rt.website_media_spec) != null &&
+                        (rt = rt.action_metadata) != null &&
+                        rt.type
                           ? {
                               type: o("TypeCoercionUtils").coerceNonMaybeValue(
                                 r("getJSEnumSafe")(
@@ -2474,25 +2459,25 @@ __d(
                             }
                           : void 0,
                       adex_had_data:
+                        (ot =
+                          (at = t.creative_sourcing_spec) == null ||
+                          (at = at.website_media_spec) == null
+                            ? void 0
+                            : at.adex_had_data) != null
+                          ? ot
+                          : void 0,
+                      adex_had_impression:
                         (it =
                           (lt = t.creative_sourcing_spec) == null ||
                           (lt = lt.website_media_spec) == null
                             ? void 0
-                            : lt.adex_had_data) != null
+                            : lt.adex_had_impression) != null
                           ? it
                           : void 0,
-                      adex_had_impression:
-                        (st =
-                          (ut = t.creative_sourcing_spec) == null ||
-                          (ut = ut.website_media_spec) == null
-                            ? void 0
-                            : ut.adex_had_impression) != null
-                          ? st
-                          : void 0,
                       enroll_status:
-                        (ct = t.creative_sourcing_spec) != null &&
-                        (ct = ct.website_media_spec) != null &&
-                        ct.enroll_status
+                        (st = t.creative_sourcing_spec) != null &&
+                        (st = st.website_media_spec) != null &&
+                        st.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
@@ -2505,9 +2490,9 @@ __d(
                           : void 0,
                       image_clusters: void 0,
                       media: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (dt = t.creative_sourcing_spec) != null &&
-                          (dt = dt.website_media_spec) != null &&
-                          dt.media
+                        (ut = t.creative_sourcing_spec) != null &&
+                          (ut = ut.website_media_spec) != null &&
+                          ut.media
                           ? t.creative_sourcing_spec.website_media_spec.media.map(
                               function (e) {
                                 var t,
@@ -2668,24 +2653,24 @@ __d(
                           : [],
                       ),
                       scope:
-                        (mt =
-                          (pt = t.creative_sourcing_spec) == null ||
-                          (pt = pt.website_media_spec) == null
+                        (ct =
+                          (dt = t.creative_sourcing_spec) == null ||
+                          (dt = dt.website_media_spec) == null
                             ? void 0
-                            : pt.scope) != null
-                          ? mt
+                            : dt.scope) != null
+                          ? ct
                           : void 0,
                     }
                   : void 0,
               website_summary_spec:
-                (_t = t.creative_sourcing_spec) != null &&
-                _t.website_summary_spec
+                (mt = t.creative_sourcing_spec) != null &&
+                mt.website_summary_spec
                   ? {
                       action_metadata:
-                        (ft = t.creative_sourcing_spec) != null &&
-                        (ft = ft.website_summary_spec) != null &&
-                        (ft = ft.action_metadata) != null &&
-                        ft.type
+                        (pt = t.creative_sourcing_spec) != null &&
+                        (pt = pt.website_summary_spec) != null &&
+                        (pt = pt.action_metadata) != null &&
+                        pt.type
                           ? {
                               type: o("TypeCoercionUtils").coerceNonMaybeValue(
                                 r("getJSEnumSafe")(
@@ -2699,9 +2684,9 @@ __d(
                             }
                           : void 0,
                       enroll_status:
-                        (gt = t.creative_sourcing_spec) != null &&
-                        (gt = gt.website_summary_spec) != null &&
-                        gt.enroll_status
+                        (_t = t.creative_sourcing_spec) != null &&
+                        (_t = _t.website_summary_spec) != null &&
+                        _t.enroll_status
                           ? o("TypeCoercionUtils").coerceNonMaybeValue(
                               r("getJSEnumSafe")(
                                 r("AdCreativeSourceEnrollStatus"),
@@ -2713,46 +2698,46 @@ __d(
                             )
                           : void 0,
                       is_selling_points_available:
+                        (ft =
+                          (gt = t.creative_sourcing_spec) == null ||
+                          (gt = gt.website_summary_spec) == null
+                            ? void 0
+                            : gt.is_selling_points_available) != null
+                          ? ft
+                          : void 0,
+                      is_summary_text_available:
                         (ht =
                           (yt = t.creative_sourcing_spec) == null ||
                           (yt = yt.website_summary_spec) == null
                             ? void 0
-                            : yt.is_selling_points_available) != null
+                            : yt.is_summary_text_available) != null
                           ? ht
                           : void 0,
-                      is_summary_text_available:
+                      mgenai_website_entity_id:
                         (Ct =
                           (bt = t.creative_sourcing_spec) == null ||
                           (bt = bt.website_summary_spec) == null
                             ? void 0
-                            : bt.is_summary_text_available) != null
+                            : bt.mgenai_website_entity_id) != null
                           ? Ct
                           : void 0,
-                      mgenai_website_entity_id:
+                      page_text_signals_asset_id:
                         (vt =
                           (St = t.creative_sourcing_spec) == null ||
                           (St = St.website_summary_spec) == null
                             ? void 0
-                            : St.mgenai_website_entity_id) != null
+                            : St.page_text_signals_asset_id) != null
                           ? vt
                           : void 0,
-                      page_text_signals_asset_id:
-                        (Rt =
-                          (Lt = t.creative_sourcing_spec) == null ||
-                          (Lt = Lt.website_summary_spec) == null
-                            ? void 0
-                            : Lt.page_text_signals_asset_id) != null
-                          ? Rt
-                          : void 0,
                       selling_points:
-                        (Et = t.creative_sourcing_spec) != null &&
-                        (Et = Et.website_summary_spec) != null &&
-                        Et.selling_points
+                        (Rt = t.creative_sourcing_spec) != null &&
+                        (Rt = Rt.website_summary_spec) != null &&
+                        Rt.selling_points
                           ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                              (kt = t.creative_sourcing_spec) == null ||
-                                (kt = kt.website_summary_spec) == null
+                              (Lt = t.creative_sourcing_spec) == null ||
+                                (Lt = Lt.website_summary_spec) == null
                                 ? void 0
-                                : kt.selling_points.map(function (e) {
+                                : Lt.selling_points.map(function (e) {
                                     var t, n, r, o, a;
                                     return {
                                       anchor_text:
@@ -2790,12 +2775,12 @@ __d(
                       subfeatures: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
-                        (It = t.creative_sourcing_spec) != null &&
-                          (It = It.website_summary_spec) != null &&
-                          It.subfeatures
+                        (Et = t.creative_sourcing_spec) != null &&
+                          (Et = Et.website_summary_spec) != null &&
+                          Et.subfeatures
                           ? t.creative_sourcing_spec.website_summary_spec.subfeatures.map(
                               function (e) {
-                                var t, n;
+                                var t, n, a;
                                 return {
                                   action_metadata:
                                     (t = e.action_metadata) != null && t.type
@@ -2838,44 +2823,45 @@ __d(
                                         i.id,
                                       )
                                     : void 0,
+                                  scope: (a = e.scope) != null ? a : void 0,
                                 };
                               },
                             )
                           : [],
                       ),
                       summary_text:
+                        (kt =
+                          (It = t.creative_sourcing_spec) == null ||
+                          (It = It.website_summary_spec) == null
+                            ? void 0
+                            : It.summary_text) != null
+                          ? kt
+                          : void 0,
+                      webu_request_id:
                         (Tt =
                           (Dt = t.creative_sourcing_spec) == null ||
                           (Dt = Dt.website_summary_spec) == null
                             ? void 0
-                            : Dt.summary_text) != null
+                            : Dt.webu_request_id) != null
                           ? Tt
-                          : void 0,
-                      webu_request_id:
-                        (xt =
-                          ($t = t.creative_sourcing_spec) == null ||
-                          ($t = $t.website_summary_spec) == null
-                            ? void 0
-                            : $t.webu_request_id) != null
-                          ? xt
                           : void 0,
                     }
                   : void 0,
             })
           : void 0,
         degrees_of_freedom_spec:
-          (Pt = t.degrees_of_freedom_spec) != null &&
-          Pt.ads_degrees_of_freedom_spec
+          (xt = t.degrees_of_freedom_spec) != null &&
+          xt.ads_degrees_of_freedom_spec
             ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                (Nt = t.degrees_of_freedom_spec) == null
+                ($t = t.degrees_of_freedom_spec) == null
                   ? void 0
-                  : Nt.ads_degrees_of_freedom_spec,
+                  : $t.ads_degrees_of_freedom_spec,
               )
             : void 0,
-        destination_spec: g(t.destination_spec),
+        destination_spec: y(t.destination_spec),
         dynamic_ad_voice:
-          (Mt = t.dynamic_local_ad_creative_attachment) != null &&
-          Mt.dynamic_ad_voice
+          (Pt = t.dynamic_local_ad_creative_attachment) != null &&
+          Pt.dynamic_ad_voice
             ? o("TypeCoercionUtils").coerceNonMaybeValue(
                 r("getJSEnumSafe")(
                   r("AdsDynamicAdVoices"),
@@ -2889,29 +2875,29 @@ __d(
         effective_instagram_media_id: void 0,
         effective_instagram_story_id: void 0,
         effective_object_story_id:
-          (wt = t.effective_object_story_id) != null ? wt : void 0,
+          (Nt = t.effective_object_story_id) != null ? Nt : void 0,
         enable_direct_install:
-          (At =
-            (Ft = t.mobile_app_install_attachment) == null
+          (Mt =
+            (wt = t.mobile_app_install_attachment) == null
               ? void 0
-              : Ft.enable_direct_install) != null
-            ? At
+              : wt.enable_direct_install) != null
+            ? Mt
             : !1,
-        existing_post_title: (Ot = t.existing_post_title) != null ? Ot : void 0,
+        existing_post_title: (At = t.existing_post_title) != null ? At : void 0,
         facebook_branded_content: t.facebook_branded_content
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               sponsor_page_id:
-                (Bt =
-                  (Wt = t.facebook_branded_content) == null
+                (Ft =
+                  (Ot = t.facebook_branded_content) == null
                     ? void 0
-                    : Wt.sponsor_page_id) != null
-                  ? Bt
+                    : Ot.sponsor_page_id) != null
+                  ? Ft
                   : void 0,
             })
           : void 0,
         format_transformation_spec: o(
           "TypeCoercionUtils",
-        ).coerceEmptyArrayToUndefined(t.format_transformation_spec.map(D)),
+        ).coerceEmptyArrayToUndefined(t.format_transformation_spec.map(N)),
         generative_asset_spec:
           t.generative_asset_spec != null
             ? o(
@@ -2919,46 +2905,46 @@ __d(
               ).coerceObjectWithNullAndEmptyArraysToUndefined(
                 babelHelpers.extends({}, t.generative_asset_spec, {
                   images:
-                    ((qt = t.generative_asset_spec) == null
+                    ((Bt = t.generative_asset_spec) == null
                       ? void 0
-                      : qt.images) != null
+                      : Bt.images) != null
                       ? o(
                           "TypeCoercionUtils",
                         ).coerceObjectWithNullAndEmptyArraysToUndefined(
                           babelHelpers.extends(
                             {},
-                            (Ut = t.generative_asset_spec) == null
+                            (Wt = t.generative_asset_spec) == null
                               ? void 0
-                              : Ut.images,
+                              : Wt.images,
                             {
                               enroll_status: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyStringToUndefined(
-                                (Vt = t.generative_asset_spec) == null ||
-                                  (Vt = Vt.images) == null
+                                (qt = t.generative_asset_spec) == null ||
+                                  (qt = qt.images) == null
                                   ? void 0
-                                  : Vt.enroll_status,
+                                  : qt.enroll_status,
                               ),
                               hero_image: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyStringToUndefined(
-                                (Ht = t.generative_asset_spec) == null ||
-                                  (Ht = Ht.images) == null
+                                (Ut = t.generative_asset_spec) == null ||
+                                  (Ut = Ut.images) == null
                                   ? void 0
-                                  : Ht.hero_image,
+                                  : Ut.hero_image,
                               ),
                               variations:
-                                ((Gt = t.generative_asset_spec) == null ||
-                                (Gt = Gt.images) == null
+                                ((Vt = t.generative_asset_spec) == null ||
+                                (Vt = Vt.images) == null
                                   ? void 0
-                                  : Gt.variations) != null
+                                  : Vt.variations) != null
                                   ? o(
                                       "TypeCoercionUtils",
                                     ).coerceEmptyArrayToUndefined(
-                                      (zt = t.generative_asset_spec) == null ||
-                                        (zt = zt.images) == null
+                                      (Ht = t.generative_asset_spec) == null ||
+                                        (Ht = Ht.images) == null
                                         ? void 0
-                                        : zt.variations.map(function (e) {
+                                        : Ht.variations.map(function (e) {
                                             var t, n;
                                             return babelHelpers.extends({}, e, {
                                               action_metadata:
@@ -3003,9 +2989,9 @@ __d(
                         )
                       : void 0,
                   logo_overlay:
-                    ((jt = t.generative_asset_spec) == null
+                    ((Gt = t.generative_asset_spec) == null
                       ? void 0
-                      : jt.logo_overlay) != null
+                      : Gt.logo_overlay) != null
                       ? o(
                           "TypeCoercionUtils",
                         ).coerceObjectWithNullAndEmptyArraysToUndefined(
@@ -3016,21 +3002,21 @@ __d(
                               enroll_status:
                                 t.generative_asset_spec.logo_overlay
                                   .enroll_status &&
-                                (Kt = r("getJSEnumSafe")(
+                                (zt = r("getJSEnumSafe")(
                                   r("AdCreativeFeatureEnrollStatus"),
                                   t.generative_asset_spec.logo_overlay
                                     .enroll_status,
                                 )) != null
-                                  ? Kt
+                                  ? zt
                                   : void 0,
                               logos: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyArrayToUndefined(
-                                (Qt =
-                                  (Xt = t.generative_asset_spec) == null ||
-                                  (Xt = Xt.logo_overlay) == null
+                                (jt =
+                                  (Kt = t.generative_asset_spec) == null ||
+                                  (Kt = Kt.logo_overlay) == null
                                     ? void 0
-                                    : Xt.logos.map(function (e) {
+                                    : Kt.logos.map(function (e) {
                                         return babelHelpers.extends({}, e, {
                                           hash: o(
                                             "TypeCoercionUtils",
@@ -3053,7 +3039,7 @@ __d(
                                           ),
                                         });
                                       })) != null
-                                  ? Qt
+                                  ? jt
                                   : [],
                               ),
                             },
@@ -3061,9 +3047,9 @@ __d(
                         )
                       : void 0,
                   text_overlay:
-                    ((Yt = t.generative_asset_spec) == null
+                    ((Qt = t.generative_asset_spec) == null
                       ? void 0
-                      : Yt.text_overlay) != null
+                      : Qt.text_overlay) != null
                       ? o(
                           "TypeCoercionUtils",
                         ).coerceObjectWithNullAndEmptyArraysToUndefined(
@@ -3072,54 +3058,54 @@ __d(
                             t.generative_asset_spec.text_overlay,
                             {
                               action_metadata:
-                                (Jt = t.generative_asset_spec) != null &&
-                                (Jt = Jt.text_overlay) != null &&
-                                Jt.action_metadata &&
-                                (Zt = r("getJSEnumSafe")(
+                                (Xt = t.generative_asset_spec) != null &&
+                                (Xt = Xt.text_overlay) != null &&
+                                Xt.action_metadata &&
+                                (Yt = r("getJSEnumSafe")(
                                   r("AdCreativeFeatureActionType"),
-                                  (en = t.generative_asset_spec.text_overlay) ==
+                                  (Jt = t.generative_asset_spec.text_overlay) ==
                                     null
                                     ? void 0
-                                    : en.action_metadata,
+                                    : Jt.action_metadata,
                                 )) != null
-                                  ? Zt
+                                  ? Yt
                                   : void 0,
                               enroll_status:
-                                (tn = t.generative_asset_spec) != null &&
-                                (tn = tn.text_overlay) != null &&
-                                tn.enroll_status &&
-                                (nn = r("getJSEnumSafe")(
+                                (Zt = t.generative_asset_spec) != null &&
+                                (Zt = Zt.text_overlay) != null &&
+                                Zt.enroll_status &&
+                                (en = r("getJSEnumSafe")(
                                   r("AdCreativeFeatureEnrollStatus"),
                                   t.generative_asset_spec.text_overlay
                                     .enroll_status,
                                 )) != null
-                                  ? nn
+                                  ? en
                                   : void 0,
                               font_name: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyStringToUndefined(
-                                (rn = t.generative_asset_spec) == null ||
-                                  (rn = rn.text_overlay) == null
+                                (tn = t.generative_asset_spec) == null ||
+                                  (tn = tn.text_overlay) == null
                                   ? void 0
-                                  : rn.font_name,
+                                  : tn.font_name,
                               ),
                               font_style: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyStringToUndefined(
-                                (on = t.generative_asset_spec) == null ||
-                                  (on = on.text_overlay) == null
+                                (nn = t.generative_asset_spec) == null ||
+                                  (nn = nn.text_overlay) == null
                                   ? void 0
-                                  : on.font_style,
+                                  : nn.font_style,
                               ),
                               texts: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyArrayToUndefined(
-                                (an =
-                                  (ln = t.generative_asset_spec) == null ||
-                                  (ln = ln.text_overlay) == null ||
-                                  (ln = ln.texts) == null
+                                (rn =
+                                  (on = t.generative_asset_spec) == null ||
+                                  (on = on.text_overlay) == null ||
+                                  (on = on.texts) == null
                                     ? void 0
-                                    : ln.map(function (e) {
+                                    : on.map(function (e) {
                                         return babelHelpers.extends({}, e, {
                                           source: o(
                                             "TypeCoercionUtils",
@@ -3135,7 +3121,7 @@ __d(
                                           ),
                                         });
                                       })) != null
-                                  ? an
+                                  ? rn
                                   : [],
                               ),
                             },
@@ -3143,9 +3129,9 @@ __d(
                         )
                       : void 0,
                   transparency_metadata:
-                    ((sn = t.generative_asset_spec) == null
+                    ((an = t.generative_asset_spec) == null
                       ? void 0
-                      : sn.transparency_metadata) != null
+                      : an.transparency_metadata) != null
                       ? o(
                           "TypeCoercionUtils",
                         ).coerceObjectWithNullAndEmptyArraysToUndefined(
@@ -3154,29 +3140,29 @@ __d(
                             t.generative_asset_spec.transparency_metadata,
                             {
                               self_disclosure:
-                                (un = t.generative_asset_spec) != null &&
-                                (un = un.transparency_metadata) != null &&
-                                un.self_disclosure
+                                (ln = t.generative_asset_spec) != null &&
+                                (ln = ln.transparency_metadata) != null &&
+                                ln.self_disclosure
                                   ? o(
                                       "TypeCoercionUtils",
                                     ).coerceObjectToUndefined({
                                       enroll_status:
-                                        (cn = t.generative_asset_spec) !=
+                                        (sn = t.generative_asset_spec) !=
                                           null &&
-                                        (cn = cn.transparency_metadata) !=
+                                        (sn = sn.transparency_metadata) !=
                                           null &&
-                                        (cn = cn.self_disclosure) != null &&
-                                        cn.enroll_status &&
-                                        (dn = r("getJSEnumSafe")(
+                                        (sn = sn.self_disclosure) != null &&
+                                        sn.enroll_status &&
+                                        (un = r("getJSEnumSafe")(
                                           r("AdCreativeFeatureEnrollStatus"),
-                                          (mn =
+                                          (cn =
                                             t.generative_asset_spec
                                               .transparency_metadata) == null ||
-                                            (mn = mn.self_disclosure) == null
+                                            (cn = cn.self_disclosure) == null
                                             ? void 0
-                                            : mn.enroll_status,
+                                            : cn.enroll_status,
                                         )) != null
-                                          ? dn
+                                          ? un
                                           : void 0,
                                     })
                                   : void 0,
@@ -3185,9 +3171,9 @@ __d(
                         )
                       : void 0,
                   videos:
-                    ((pn = t.generative_asset_spec) == null
+                    ((dn = t.generative_asset_spec) == null
                       ? void 0
-                      : pn.videos) != null
+                      : dn.videos) != null
                       ? o(
                           "TypeCoercionUtils",
                         ).coerceObjectWithNullAndEmptyArraysToUndefined(
@@ -3196,36 +3182,36 @@ __d(
                             t.generative_asset_spec.videos,
                             {
                               ad_sourced_asset:
-                                (_n =
+                                (mn =
                                   t.generative_asset_spec.videos
                                     .ad_sourced_asset) != null
-                                  ? _n
+                                  ? mn
                                   : void 0,
                               enroll_status:
                                 t.generative_asset_spec.videos.enroll_status &&
-                                (fn = r("getJSEnumSafe")(
+                                (pn = r("getJSEnumSafe")(
                                   r("AdCreativeFeatureEnrollStatus"),
                                   t.generative_asset_spec.videos.enroll_status,
                                 )) != null
-                                  ? fn
+                                  ? pn
                                   : void 0,
                               request_id:
-                                (gn =
-                                  (hn = t.generative_asset_spec) == null ||
-                                  (hn = hn.videos) == null
+                                (_n =
+                                  (fn = t.generative_asset_spec) == null ||
+                                  (fn = fn.videos) == null
                                     ? void 0
-                                    : hn.request_id) != null
-                                  ? gn
+                                    : fn.request_id) != null
+                                  ? _n
                                   : void 0,
                               variations: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyArrayToUndefined(
-                                (yn =
-                                  (Cn = t.generative_asset_spec) == null ||
-                                  (Cn = Cn.videos) == null ||
-                                  (Cn = Cn.variations) == null
+                                (gn =
+                                  (hn = t.generative_asset_spec) == null ||
+                                  (hn = hn.videos) == null ||
+                                  (hn = hn.variations) == null
                                     ? void 0
-                                    : Cn.map(function (e) {
+                                    : hn.map(function (e) {
                                         return babelHelpers.extends({}, e, {
                                           source_hash: o(
                                             "TypeCoercionUtils",
@@ -3241,16 +3227,16 @@ __d(
                                           ),
                                         });
                                       })) != null
-                                  ? yn
+                                  ? gn
                                   : [],
                               ),
                               video_generation_status_list: o(
                                 "TypeCoercionUtils",
                               ).coerceEmptyArrayToUndefined(
-                                (bn = t.generative_asset_spec) == null ||
-                                  (bn = bn.videos) == null
+                                (yn = t.generative_asset_spec) == null ||
+                                  (yn = yn.videos) == null
                                   ? void 0
-                                  : bn.video_generation_status_list,
+                                  : yn.video_generation_status_list,
                               ),
                             },
                           ),
@@ -3259,46 +3245,46 @@ __d(
                 }),
               )
             : void 0,
-        id: (vn = t.id) != null ? vn : void 0,
+        id: (Cn = t.id) != null ? Cn : void 0,
         image_crops:
-          (Sn =
-            (Rn = t.image_crops) == null
+          (bn =
+            (vn = t.image_crops) == null
               ? void 0
-              : Rn.ad_image_crops_per_dimension_spec) != null
-            ? Sn
+              : vn.ad_image_crops_per_dimension_spec) != null
+            ? bn
             : void 0,
-        image_hash: (Ln = t.image_hash_api) != null ? Ln : void 0,
-        image_url: (En = t.image_url) != null ? En : void 0,
-        instagram_actor_id: (kn = t.instagram_actor_id) != null ? kn : void 0,
+        image_hash: (Sn = t.image_hash_api) != null ? Sn : void 0,
+        image_url: (Rn = t.image_url) != null ? Rn : void 0,
+        instagram_actor_id: (Ln = t.instagram_actor_id) != null ? Ln : void 0,
         instagram_branded_content: t.instagram_branded_content_attachment
           ? {
               sponsor_id:
-                (In =
-                  (Tn = t.instagram_branded_content_attachment) == null
+                (En =
+                  (kn = t.instagram_branded_content_attachment) == null
                     ? void 0
-                    : Tn.sponsor_id) != null
-                  ? In
+                    : kn.sponsor_id) != null
+                  ? En
                   : void 0,
             }
           : void 0,
         instagram_permalink_url: void 0,
-        instagram_story_id: (Dn = t.instagram_story_id) != null ? Dn : void 0,
+        instagram_story_id: (In = t.instagram_story_id) != null ? In : void 0,
         instagram_user_id:
-          (xn = o("AdsInstagramUserIdMigrationUtils").parseIGIDV2(
+          (Tn = o("AdsInstagramUserIdMigrationUtils").parseIGIDV2(
             t.instagram_user_id,
           )) != null
-            ? xn
+            ? Tn
             : void 0,
         instant_checkout_setting:
-          ($n = o("enumUtils").coerceFromKey(
+          (Dn = o("enumUtils").coerceFromKey(
             t.instant_checkout_setting,
             r("AdInstantCheckoutSetting"),
           )) != null
-            ? $n
+            ? Dn
             : void 0,
         interactive_components_spec:
-          (Pn = t.interactive_components_spec) != null &&
-          Pn.ad_creative_interactive_component_spec
+          (xn = t.interactive_components_spec) != null &&
+          xn.ad_creative_interactive_component_spec
             ? babelHelpers.extends(
                 {},
                 t.interactive_components_spec
@@ -3319,76 +3305,76 @@ __d(
               )
             : void 0,
         link_og_id: void 0,
-        link_url: (Nn = t.link_url_from_api) != null ? Nn : void 0,
+        link_url: ($n = t.link_url_from_api) != null ? $n : void 0,
         live_video_reminder:
           t.live_video_reminder != null
             ? o("TypeCoercionUtils").coerceObjectToUndefined({
                 enroll_status:
-                  (Mn = t.live_video_reminder) != null &&
-                  Mn.enroll_status &&
-                  (wn = r("getJSEnumSafe")(
+                  (Pn = t.live_video_reminder) != null &&
+                  Pn.enroll_status &&
+                  (Nn = r("getJSEnumSafe")(
                     r("AdCreativeFeatureEnrollStatus"),
                     t.live_video_reminder.enroll_status,
                   )) != null
-                    ? wn
+                    ? Nn
                     : void 0,
                 start_time:
-                  (An =
-                    (Fn = t.live_video_reminder) == null
+                  (Mn =
+                    (wn = t.live_video_reminder) == null
                       ? void 0
-                      : Fn.start_time) != null
-                    ? An
+                      : wn.start_time) != null
+                    ? Mn
                     : void 0,
               })
             : void 0,
         marketing_message_spec: o(
           "TypeCoercionUtils",
         ).coerceEmptyStringToUndefined(
-          (On = t.marketing_message_attachment) == null
+          (An = t.marketing_message_attachment) == null
             ? void 0
-            : On.message_json,
+            : An.message_json,
         ),
         marketing_message_structured_spec: t.marketing_message_attachment
           ? {
               asset_customization:
-                ((Bn = t.marketing_message_attachment) == null
+                ((Fn = t.marketing_message_attachment) == null
                   ? void 0
-                  : Bn.asset_customization) != null
+                  : Fn.asset_customization) != null
                   ? {
                       body:
-                        (Wn =
-                          (qn = t.marketing_message_attachment) == null ||
-                          (qn = qn.asset_customization) == null
+                        (On =
+                          (Bn = t.marketing_message_attachment) == null ||
+                          (Bn = Bn.asset_customization) == null
                             ? void 0
-                            : qn.body) != null
-                          ? Wn
+                            : Bn.body) != null
+                          ? On
                           : "",
                     }
                   : void 0,
               automation_config:
-                ((Un = t.marketing_message_attachment) == null ||
-                (Un = Un.automation_config) == null
+                ((Wn = t.marketing_message_attachment) == null ||
+                (Wn = Wn.automation_config) == null
                   ? void 0
-                  : Un.config_id) != null
+                  : Wn.config_id) != null
                   ? {
                       config_id:
-                        (Vn = t.marketing_message_attachment) == null ||
-                        (Vn = Vn.automation_config) == null
+                        (qn = t.marketing_message_attachment) == null ||
+                        (qn = qn.automation_config) == null
                           ? void 0
-                          : Vn.config_id,
+                          : qn.config_id,
                     }
                   : void 0,
               autoreply:
-                ((Hn = t.marketing_message_attachment) == null
+                ((Un = t.marketing_message_attachment) == null
                   ? void 0
-                  : Hn.auto_reply) != null
+                  : Un.auto_reply) != null
                   ? {
                       buttons: o(
                         "TypeCoercionUtils",
                       ).coerceEmptyArrayToUndefined(
-                        (Gn = t.marketing_message_attachment) == null
+                        (Vn = t.marketing_message_attachment) == null
                           ? void 0
-                          : Gn.auto_reply.buttons.map(function (e) {
+                          : Vn.auto_reply.buttons.map(function (e) {
                               var t, n;
                               return {
                                 coupon_code: e.coupon_code,
@@ -3408,46 +3394,46 @@ __d(
                             }),
                       ),
                       image_hash:
+                        (Hn = t.marketing_message_attachment) == null ||
+                        (Hn = Hn.auto_reply) == null
+                          ? void 0
+                          : Hn.image_hash,
+                      is_optimized_auto_reply:
+                        (Gn = t.marketing_message_attachment) == null ||
+                        (Gn = Gn.auto_reply) == null
+                          ? void 0
+                          : Gn.is_optimized_auto_reply,
+                      save_template:
                         (zn = t.marketing_message_attachment) == null ||
                         (zn = zn.auto_reply) == null
                           ? void 0
-                          : zn.image_hash,
-                      is_optimized_auto_reply:
+                          : zn.save_template,
+                      template_name:
                         (jn = t.marketing_message_attachment) == null ||
                         (jn = jn.auto_reply) == null
                           ? void 0
-                          : jn.is_optimized_auto_reply,
-                      save_template:
+                          : jn.template_name,
+                      text:
                         (Kn = t.marketing_message_attachment) == null ||
                         (Kn = Kn.auto_reply) == null
                           ? void 0
-                          : Kn.save_template,
-                      template_name:
+                          : Kn.text,
+                      video_id:
                         (Qn = t.marketing_message_attachment) == null ||
                         (Qn = Qn.auto_reply) == null
                           ? void 0
-                          : Qn.template_name,
-                      text:
+                          : Qn.video_id,
+                      video_thumbnail_url:
                         (Xn = t.marketing_message_attachment) == null ||
                         (Xn = Xn.auto_reply) == null
                           ? void 0
-                          : Xn.text,
-                      video_id:
-                        (Yn = t.marketing_message_attachment) == null ||
-                        (Yn = Yn.auto_reply) == null
-                          ? void 0
-                          : Yn.video_id,
-                      video_thumbnail_url:
-                        (Jn = t.marketing_message_attachment) == null ||
-                        (Jn = Jn.auto_reply) == null
-                          ? void 0
-                          : Jn.video_thumbnail_url,
+                          : Xn.video_thumbnail_url,
                     }
                   : void 0,
               buttons: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (Zn = t.marketing_message_attachment) == null
+                (Yn = t.marketing_message_attachment) == null
                   ? void 0
-                  : Zn.buttons.map(function (e) {
+                  : Yn.buttons.map(function (e) {
                       var t, n, a, i, l, s, u, c, d, m, p;
                       return e.is_derived_from_cta !== !0
                         ? {
@@ -3519,66 +3505,66 @@ __d(
                     }),
               ),
               conversation_template_id:
-                (er =
-                  (tr = t.marketing_message_attachment) == null
+                (Jn =
+                  (Zn = t.marketing_message_attachment) == null
                     ? void 0
-                    : tr.conversation_template_id) != null
-                  ? er
+                    : Zn.conversation_template_id) != null
+                  ? Jn
                   : void 0,
               dynamic_product_message_spec:
-                ((nr = t.marketing_message_attachment) == null
+                ((er = t.marketing_message_attachment) == null
                   ? void 0
-                  : nr.dynamic_product_message_spec) != null
+                  : er.dynamic_product_message_spec) != null
                   ? {
                       description:
+                        (tr =
+                          (nr = t.marketing_message_attachment) == null ||
+                          (nr = nr.dynamic_product_message_spec) == null
+                            ? void 0
+                            : nr.description) != null
+                          ? tr
+                          : "",
+                      headline:
                         (rr =
                           (or = t.marketing_message_attachment) == null ||
                           (or = or.dynamic_product_message_spec) == null
                             ? void 0
-                            : or.description) != null
+                            : or.headline) != null
                           ? rr
                           : "",
-                      headline:
+                      text:
                         (ar =
                           (ir = t.marketing_message_attachment) == null ||
                           (ir = ir.dynamic_product_message_spec) == null
                             ? void 0
-                            : ir.headline) != null
+                            : ir.text) != null
                           ? ar
-                          : "",
-                      text:
-                        (lr =
-                          (sr = t.marketing_message_attachment) == null ||
-                          (sr = sr.dynamic_product_message_spec) == null
-                            ? void 0
-                            : sr.text) != null
-                          ? lr
                           : "",
                     }
                   : void 0,
               footer:
+                (lr =
+                  (sr = t.marketing_message_attachment) == null
+                    ? void 0
+                    : sr.footer) != null
+                  ? lr
+                  : void 0,
+              greeting:
                 (ur =
                   (cr = t.marketing_message_attachment) == null
                     ? void 0
-                    : cr.footer) != null
+                    : cr.greeting) != null
                   ? ur
                   : void 0,
-              greeting:
+              is_optimized_text:
                 (dr =
                   (mr = t.marketing_message_attachment) == null
                     ? void 0
-                    : mr.greeting) != null
+                    : mr.is_optimized_text) != null
                   ? dr
                   : void 0,
-              is_optimized_text:
-                (pr =
-                  (_r = t.marketing_message_attachment) == null
-                    ? void 0
-                    : _r.is_optimized_text) != null
-                  ? pr
-                  : void 0,
               language:
-                (fr = Object.keys(r("HSMAvailableLanguagesType")).find(
+                (pr = Object.keys(r("HSMAvailableLanguagesType")).find(
                   function (e) {
                     var n;
                     return (
@@ -3589,46 +3575,46 @@ __d(
                     );
                   },
                 )) != null
-                  ? fr
+                  ? pr
                   : void 0,
               offer:
-                ((gr = t.marketing_message_attachment) == null
+                ((_r = t.marketing_message_attachment) == null
                   ? void 0
-                  : gr.offer) != null
+                  : _r.offer) != null
                   ? {
                       expiration_time:
-                        (hr = t.marketing_message_attachment) == null ||
-                        (hr = hr.offer) == null
+                        (fr = t.marketing_message_attachment) == null ||
+                        (fr = fr.offer) == null
                           ? void 0
-                          : hr.expiration_time_iso_string,
+                          : fr.expiration_time_iso_string,
                       is_offer_code_personalized:
-                        (yr =
-                          (Cr = t.marketing_message_attachment) == null ||
-                          (Cr = Cr.offer) == null
+                        (gr =
+                          (hr = t.marketing_message_attachment) == null ||
+                          (hr = hr.offer) == null
                             ? void 0
-                            : Cr.is_offer_code_personalized) != null
-                          ? yr
+                            : hr.is_offer_code_personalized) != null
+                          ? gr
                           : !1,
                       text:
-                        (br = t.marketing_message_attachment) == null ||
-                        (br = br.offer) == null
+                        (yr = t.marketing_message_attachment) == null ||
+                        (yr = yr.offer) == null
                           ? void 0
-                          : br.text,
+                          : yr.text,
                     }
                   : void 0,
             }
           : void 0,
-        media_optimization_spec: T(t.media_optimization_spec),
+        media_optimization_spec: P(t.media_optimization_spec),
         media_sourcing_spec: t.media_sourcing_spec
           ? o(
               "TypeCoercionUtils",
             ).coerceObjectWithNullAndEmptyArraysToUndefined(
               babelHelpers.extends({}, t.media_sourcing_spec, {
                 bodies: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                  (vr = t.media_sourcing_spec) == null ||
-                    (vr = vr.bodies) == null
+                  (Cr = t.media_sourcing_spec) == null ||
+                    (Cr = Cr.bodies) == null
                     ? void 0
-                    : vr.map(function (e) {
+                    : Cr.map(function (e) {
                         var t, n, a, l, s, u, c;
                         return {
                           action_type:
@@ -3662,10 +3648,10 @@ __d(
                 descriptions: o(
                   "TypeCoercionUtils",
                 ).coerceEmptyArrayToUndefined(
-                  (Sr = t.media_sourcing_spec) == null ||
-                    (Sr = Sr.descriptions) == null
+                  (br = t.media_sourcing_spec) == null ||
+                    (br = br.descriptions) == null
                     ? void 0
-                    : Sr.map(function (e) {
+                    : br.map(function (e) {
                         return {
                           text:
                             e.text != null
@@ -3681,10 +3667,10 @@ __d(
                 destinations: o(
                   "TypeCoercionUtils",
                 ).coerceEmptyArrayToUndefined(
-                  (Rr = t.media_sourcing_spec) == null ||
-                    (Rr = Rr.destinations) == null
+                  (vr = t.media_sourcing_spec) == null ||
+                    (vr = vr.destinations) == null
                     ? void 0
-                    : Rr.map(function (e) {
+                    : vr.map(function (e) {
                         return {
                           display_url:
                             e.display_url != null
@@ -3706,12 +3692,12 @@ __d(
                       }),
                 ),
                 images:
-                  (Lr = t.media_sourcing_spec) != null && Lr.images
+                  (Sr = t.media_sourcing_spec) != null && Sr.images
                     ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (Er = t.media_sourcing_spec) == null ||
-                          (Er = Er.images) == null
+                        (Rr = t.media_sourcing_spec) == null ||
+                          (Rr = Rr.images) == null
                           ? void 0
-                          : Er.map(function (t) {
+                          : Rr.map(function (t) {
                               var n,
                                 a,
                                 l,
@@ -3720,8 +3706,6 @@ __d(
                                 c,
                                 d,
                                 m,
-                                _,
-                                f,
                                 g,
                                 h,
                                 y,
@@ -3730,34 +3714,40 @@ __d(
                                 v,
                                 S,
                                 R,
-                                L = t.creative_audience_pairing_persona,
-                                E = t.gen_ai_metadata,
-                                k = t.variant_types,
-                                I = babelHelpers.objectWithoutPropertiesLoose(
+                                L,
+                                E,
+                                k,
+                                I,
+                                T,
+                                D,
+                                x = t.creative_audience_pairing_persona,
+                                $ = t.gen_ai_metadata,
+                                P = t.variant_types,
+                                N = babelHelpers.objectWithoutPropertiesLoose(
                                   t,
                                   e,
                                 );
-                              return babelHelpers.extends({}, I, {
+                              return babelHelpers.extends({}, N, {
                                 action_metadata:
                                   (n = r("getJSEnumSafe")(
                                     r("AdCreativeFeatureActionType"),
-                                    I.action_metadata,
+                                    N.action_metadata,
                                   )) != null
                                     ? n
                                     : void 0,
                                 creation_source:
-                                  I.creation_source != null
-                                    ? I.creation_source
+                                  N.creation_source != null
+                                    ? N.creation_source
                                     : void 0,
                                 creative_audience_pairing_persona:
-                                  L != null
+                                  x != null
                                     ? {
                                         age_max:
-                                          (a = L.age_max) != null ? a : void 0,
+                                          (a = x.age_max) != null ? a : void 0,
                                         age_min:
-                                          (l = L.age_min) != null ? l : void 0,
+                                          (l = x.age_min) != null ? l : void 0,
                                         genders: r("filterNulls")(
-                                          L.genders.map(function (e) {
+                                          x.genders.map(function (e) {
                                             var t;
                                             return (t = o("enumUtils").coerce(
                                               e,
@@ -3770,7 +3760,7 @@ __d(
                                       }
                                     : void 0,
                                 destination_customizations:
-                                  (s = I.destination_customizations) == null
+                                  (s = N.destination_customizations) == null
                                     ? void 0
                                     : s.map(function (e) {
                                         return {
@@ -3797,47 +3787,80 @@ __d(
                                         };
                                       }),
                                 gen_ai_metadata:
-                                  E != null && !r("justknobx")._("1042")
-                                    ? {
-                                        adoption_entrypoint: p(
-                                          E.adoption_entrypoint,
-                                        ),
-                                        user_action:
-                                          (u = r("getJSEnumSafe")(
-                                            r("AdCreativeFeatureActionType"),
-                                            E.user_action,
-                                          )) != null
-                                            ? u
-                                            : void 0,
-                                      }
+                                  $ != null && !r("justknobx")._("1042")
+                                    ? babelHelpers.extends(
+                                        {
+                                          adoption_entrypoint: p(
+                                            $.adoption_entrypoint,
+                                          ),
+                                        },
+                                        _($.adoption_entrypoint)
+                                          ? {
+                                              generation_path:
+                                                (u = r("getJSEnumSafe")(
+                                                  r(
+                                                    "AdCreativeFeatureGenerationPathType",
+                                                  ),
+                                                  $.generation_path,
+                                                )) != null
+                                                  ? u
+                                                  : void 0,
+                                              generation_type: f(
+                                                $.generation_type,
+                                              ),
+                                              image_variation_id:
+                                                (c = $.image_variation_id) !=
+                                                null
+                                                  ? c
+                                                  : void 0,
+                                              model_name:
+                                                (d = $.model_name) != null
+                                                  ? d
+                                                  : void 0,
+                                              recipe_name:
+                                                (m = $.recipe_name) != null
+                                                  ? m
+                                                  : void 0,
+                                            }
+                                          : {},
+                                        {
+                                          user_action:
+                                            (g = r("getJSEnumSafe")(
+                                              r("AdCreativeFeatureActionType"),
+                                              $.user_action,
+                                            )) != null
+                                              ? g
+                                              : void 0,
+                                        },
+                                      )
                                     : void 0,
                                 group_id:
-                                  I.group_id != null
+                                  N.group_id != null
                                     ? o(
                                         "TypeCoercionUtils",
                                       ).coerceNonMaybeValue(
-                                        I.group_id,
+                                        N.group_id,
                                         "media_sourcing_spec.images[].group_id",
                                         i.id,
                                       )
                                     : void 0,
                                 hash:
-                                  I.hash != null
+                                  N.hash != null
                                     ? o(
                                         "TypeCoercionUtils",
                                       ).coerceNonMaybeValue(
-                                        I.hash,
+                                        N.hash,
                                         "media_sourcing_spec.images[].hash",
                                         i.id,
                                       )
                                     : void 0,
                                 image_crops:
-                                  (c = o(
+                                  (h = o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (d = I.image_crops) == null
+                                    (y = N.image_crops) == null
                                       ? void 0
-                                      : d.map(function (e) {
+                                      : y.map(function (e) {
                                           var t, n, a;
                                           return {
                                             crop_spec:
@@ -3863,44 +3886,44 @@ __d(
                                           };
                                         }),
                                   )) != null
-                                    ? c
+                                    ? h
                                     : void 0,
                                 opt_in_status: o(
                                   "AdsCreativeFlexSpecUtils",
                                 ).convertSpecStringToRelatedMediaSelection(
-                                  I.opt_in_status,
+                                  N.opt_in_status,
                                 ),
                                 organic_media_source:
-                                  I.organic_media_source != null
+                                  N.organic_media_source != null
                                     ? {
                                         original_ig_account_fbid:
-                                          (m =
-                                            I.organic_media_source
+                                          (C =
+                                            N.organic_media_source
                                               .original_ig_account_fbid) != null
-                                            ? m
+                                            ? C
                                             : void 0,
                                         original_ig_media_fbid:
-                                          (_ =
-                                            I.organic_media_source
+                                          (b =
+                                            N.organic_media_source
                                               .original_ig_media_fbid) != null
-                                            ? _
+                                            ? b
                                             : void 0,
                                         original_ig_media_permalink:
-                                          (f =
-                                            I.organic_media_source
+                                          (v =
+                                            N.organic_media_source
                                               .original_ig_media_permalink) !=
                                           null
-                                            ? f
+                                            ? v
                                             : void 0,
                                       }
                                     : void 0,
                                 placement_customizations:
-                                  (g = o(
+                                  (S = o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (h = I.placement_customizations) == null
+                                    (R = N.placement_customizations) == null
                                       ? void 0
-                                      : h.map(function (e) {
+                                      : R.map(function (e) {
                                           var t, n;
                                           return babelHelpers.extends({}, e, {
                                             placement_exclusions:
@@ -3921,33 +3944,33 @@ __d(
                                           });
                                         }),
                                   )) != null
-                                    ? g
+                                    ? S
                                     : void 0,
                                 retriever_sources:
-                                  (y =
-                                    (C = I.retriever_sources) == null
+                                  (L =
+                                    (E = N.retriever_sources) == null
                                       ? void 0
-                                      : C.map(
+                                      : E.map(
                                           o("AdsCreativeFlexSpecUtils")
                                             .convertSpecStringToRetrieverSource,
                                         ).filter(Boolean)) != null
-                                    ? y
+                                    ? L
                                     : void 0,
                                 source:
-                                  (b = r("getJSEnumSafe")(
+                                  (k = r("getJSEnumSafe")(
                                     r("CreativeMultiMediaSource"),
-                                    I == null ? void 0 : I.source,
+                                    N == null ? void 0 : N.source,
                                   )) != null
-                                    ? b
+                                    ? k
                                     : void 0,
                                 text_customizations: {
                                   bodies: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (v = I.text_customizations) == null ||
-                                      (v = v.bodies) == null
+                                    (I = N.text_customizations) == null ||
+                                      (I = I.bodies) == null
                                       ? void 0
-                                      : v.map(function (e) {
+                                      : I.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -3965,10 +3988,10 @@ __d(
                                   descriptions: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (S = I.text_customizations) == null ||
-                                      (S = S.descriptions) == null
+                                    (T = N.text_customizations) == null ||
+                                      (T = T.descriptions) == null
                                       ? void 0
-                                      : S.map(function (e) {
+                                      : T.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -3986,10 +4009,10 @@ __d(
                                   titles: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (R = I.text_customizations) == null ||
-                                      (R = R.titles) == null
+                                    (D = N.text_customizations) == null ||
+                                      (D = D.titles) == null
                                       ? void 0
-                                      : R.map(function (e) {
+                                      : D.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -4006,22 +4029,22 @@ __d(
                                   ),
                                 },
                                 url:
-                                  I.url != null
+                                  N.url != null
                                     ? o(
                                         "TypeCoercionUtils",
                                       ).coerceNonMaybeValue(
-                                        I.url,
+                                        N.url,
                                         "media_sourcing_spec.images[].url",
                                         i.id,
                                       )
                                     : void 0,
                                 variant_types:
-                                  k != null
+                                  P != null
                                     ? o(
                                         "TypeCoercionUtils",
                                       ).coerceEmptyArrayToUndefined(
                                         r("filterNulls")(
-                                          k.map(function (e) {
+                                          P.map(function (e) {
                                             var t;
                                             return (t = r("getJSEnumSafe")(
                                               r("AdsAspectRatioTypes"),
@@ -4038,12 +4061,12 @@ __d(
                       )
                     : void 0,
                 posts:
-                  (kr = t.media_sourcing_spec) != null && kr.posts
+                  (Lr = t.media_sourcing_spec) != null && Lr.posts
                     ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (Ir = t.media_sourcing_spec) == null ||
-                          (Ir = Ir.posts) == null
+                        (Er = t.media_sourcing_spec) == null ||
+                          (Er = Er.posts) == null
                           ? void 0
-                          : Ir.map(function (e) {
+                          : Er.map(function (e) {
                               var t, n, a, l, s, u, c;
                               return {
                                 destination_customizations:
@@ -4191,37 +4214,37 @@ __d(
                 push_metadata_ids: o(
                   "TypeCoercionUtils",
                 ).coerceEmptyArrayToUndefined(
-                  (Tr = t.media_sourcing_spec) == null ||
-                    (Tr = Tr.push_metadata_ids) == null
+                  (kr = t.media_sourcing_spec) == null ||
+                    (kr = kr.push_metadata_ids) == null
                     ? void 0
-                    : Tr.map(function (e) {
+                    : kr.map(function (e) {
                         return o("TypeCoercionUtils").coerceMaybeNumberToString(
                           e,
                         );
                       }),
                 ),
                 related_media:
-                  (Dr = t.media_sourcing_spec) != null && Dr.related_media
+                  (Ir = t.media_sourcing_spec) != null && Ir.related_media
                     ? o(
                         "TypeCoercionUtils",
                       ).coerceObjectWithNullAndEmptyArraysToUndefined(
                         babelHelpers.extends(
                           {},
-                          (xr = t.media_sourcing_spec) == null
+                          (Tr = t.media_sourcing_spec) == null
                             ? void 0
-                            : xr.related_media,
+                            : Tr.related_media,
                           {
                             images:
-                              ($r = t.media_sourcing_spec) != null &&
-                              ($r = $r.related_media) != null &&
-                              $r.images
+                              (Dr = t.media_sourcing_spec) != null &&
+                              (Dr = Dr.related_media) != null &&
+                              Dr.images
                                 ? o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (Pr = t.media_sourcing_spec) == null ||
-                                      (Pr = Pr.related_media) == null
+                                    (xr = t.media_sourcing_spec) == null ||
+                                      (xr = xr.related_media) == null
                                       ? void 0
-                                      : Pr.images.map(function (e) {
+                                      : xr.images.map(function (e) {
                                           var t,
                                             n,
                                             a,
@@ -4426,16 +4449,16 @@ __d(
                                   )
                                 : void 0,
                             videos:
-                              (Nr = t.media_sourcing_spec) != null &&
-                              (Nr = Nr.related_media) != null &&
-                              Nr.videos
+                              ($r = t.media_sourcing_spec) != null &&
+                              ($r = $r.related_media) != null &&
+                              $r.videos
                                 ? o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (Mr = t.media_sourcing_spec) == null ||
-                                      (Mr = Mr.related_media) == null
+                                    (Pr = t.media_sourcing_spec) == null ||
+                                      (Pr = Pr.related_media) == null
                                       ? void 0
-                                      : Mr.videos.map(function (e) {
+                                      : Pr.videos.map(function (e) {
                                           var t, n, a, l, s, u, c, d, m, p;
                                           return babelHelpers.extends({}, e, {
                                             action_metadata:
@@ -4609,10 +4632,10 @@ __d(
                       )
                     : void 0,
                 titles: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                  (wr = t.media_sourcing_spec) == null ||
-                    (wr = wr.titles) == null
+                  (Nr = t.media_sourcing_spec) == null ||
+                    (Nr = Nr.titles) == null
                     ? void 0
-                    : wr.map(function (e) {
+                    : Nr.map(function (e) {
                         var t, n, a, l, s, u, c;
                         return {
                           action_type:
@@ -4644,12 +4667,12 @@ __d(
                       }),
                 ),
                 videos:
-                  (Ar = t.media_sourcing_spec) != null && Ar.videos
+                  (Mr = t.media_sourcing_spec) != null && Mr.videos
                     ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        (Fr = t.media_sourcing_spec) == null ||
-                          (Fr = Fr.videos) == null
+                        (wr = t.media_sourcing_spec) == null ||
+                          (wr = wr.videos) == null
                           ? void 0
-                          : Fr.map(function (e) {
+                          : wr.map(function (e) {
                               var t,
                                 n,
                                 a,
@@ -4658,7 +4681,6 @@ __d(
                                 c,
                                 d,
                                 m,
-                                _,
                                 f,
                                 g,
                                 h,
@@ -4669,35 +4691,37 @@ __d(
                                 S,
                                 R,
                                 L,
-                                E = e.creative_audience_pairing_persona,
-                                k = e.gen_ai_metadata,
-                                I = e.thumbnail_gen_ai_metadata,
-                                T = e.variant_types,
-                                D = babelHelpers.objectWithoutPropertiesLoose(
+                                E,
+                                k,
+                                I = e.creative_audience_pairing_persona,
+                                T = e.gen_ai_metadata,
+                                D = e.thumbnail_gen_ai_metadata,
+                                x = e.variant_types,
+                                $ = babelHelpers.objectWithoutPropertiesLoose(
                                   e,
                                   s,
                                 );
-                              return babelHelpers.extends({}, D, {
+                              return babelHelpers.extends({}, $, {
                                 action_metadata:
                                   (t = r("getJSEnumSafe")(
                                     r("AdCreativeFeatureActionType"),
-                                    D.action_metadata,
+                                    $.action_metadata,
                                   )) != null
                                     ? t
                                     : void 0,
                                 creation_source:
-                                  D.creation_source != null
-                                    ? D.creation_source
+                                  $.creation_source != null
+                                    ? $.creation_source
                                     : void 0,
                                 creative_audience_pairing_persona:
-                                  E != null
+                                  I != null
                                     ? {
                                         age_max:
-                                          (n = E.age_max) != null ? n : void 0,
+                                          (n = I.age_max) != null ? n : void 0,
                                         age_min:
-                                          (a = E.age_min) != null ? a : void 0,
+                                          (a = I.age_min) != null ? a : void 0,
                                         genders: r("filterNulls")(
-                                          E.genders.map(function (e) {
+                                          I.genders.map(function (e) {
                                             var t;
                                             return (t = o("enumUtils").coerce(
                                               e,
@@ -4710,7 +4734,7 @@ __d(
                                       }
                                     : void 0,
                                 destination_customizations:
-                                  (l = D.destination_customizations) == null
+                                  (l = $.destination_customizations) == null
                                     ? void 0
                                     : l.map(function (e) {
                                         return {
@@ -4737,54 +4761,69 @@ __d(
                                         };
                                       }),
                                 gen_ai_metadata:
-                                  k != null && !r("justknobx")._("1042")
-                                    ? {
-                                        adoption_entrypoint: p(
-                                          k.adoption_entrypoint,
-                                        ),
-                                      }
+                                  T != null && !r("justknobx")._("1042")
+                                    ? babelHelpers.extends(
+                                        {
+                                          adoption_entrypoint: p(
+                                            T.adoption_entrypoint,
+                                          ),
+                                        },
+                                        _(T.adoption_entrypoint)
+                                          ? {
+                                              generation_path:
+                                                (u = r("getJSEnumSafe")(
+                                                  r(
+                                                    "AdCreativeFeatureGenerationPathType",
+                                                  ),
+                                                  T.generation_path,
+                                                )) != null
+                                                  ? u
+                                                  : void 0,
+                                            }
+                                          : {},
+                                      )
                                     : void 0,
                                 opt_in_status: o(
                                   "AdsCreativeFlexSpecUtils",
                                 ).convertSpecStringToRelatedMediaSelection(
-                                  D.opt_in_status,
+                                  $.opt_in_status,
                                 ),
                                 organic_media_source:
-                                  D.organic_media_source != null
+                                  $.organic_media_source != null
                                     ? {
                                         original_ig_account_fbid:
-                                          (u =
-                                            D.organic_media_source
-                                              .original_ig_account_fbid) != null
-                                            ? u
-                                            : void 0,
-                                        original_ig_media_fbid:
                                           (c =
-                                            D.organic_media_source
-                                              .original_ig_media_fbid) != null
+                                            $.organic_media_source
+                                              .original_ig_account_fbid) != null
                                             ? c
                                             : void 0,
-                                        original_ig_media_permalink:
+                                        original_ig_media_fbid:
                                           (d =
-                                            D.organic_media_source
+                                            $.organic_media_source
+                                              .original_ig_media_fbid) != null
+                                            ? d
+                                            : void 0,
+                                        original_ig_media_permalink:
+                                          (m =
+                                            $.organic_media_source
                                               .original_ig_media_permalink) !=
                                           null
-                                            ? d
+                                            ? m
                                             : void 0,
                                       }
                                     : void 0,
                                 original_video_id: o(
                                   "TypeCoercionUtils",
                                 ).coerceMaybeNumberToString(
-                                  D.original_video_id,
+                                  $.original_video_id,
                                 ),
                                 placement_customizations:
-                                  (m = o(
+                                  (f = o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (_ = D.placement_customizations) == null
+                                    (g = $.placement_customizations) == null
                                       ? void 0
-                                      : _.map(function (e) {
+                                      : g.map(function (e) {
                                           var t, n;
                                           return babelHelpers.extends({}, e, {
                                             placement_exclusions:
@@ -4805,35 +4844,35 @@ __d(
                                           });
                                         }),
                                   )) != null
-                                    ? m
+                                    ? f
                                     : void 0,
                                 retriever_sources:
-                                  (f =
-                                    (g = D.retriever_sources) == null
+                                  (h =
+                                    (y = $.retriever_sources) == null
                                       ? void 0
-                                      : g
+                                      : y
                                           .map(
                                             o("AdsCreativeFlexSpecUtils")
                                               .convertSpecStringToRetrieverSource,
                                           )
                                           .filter(Boolean)) != null
-                                    ? f
+                                    ? h
                                     : void 0,
                                 source:
-                                  (h = r("getJSEnumSafe")(
+                                  (C = r("getJSEnumSafe")(
                                     r("CreativeMultiMediaSource"),
-                                    D == null ? void 0 : D.source,
+                                    $ == null ? void 0 : $.source,
                                   )) != null
-                                    ? h
+                                    ? C
                                     : void 0,
                                 text_customizations: {
                                   bodies: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (y = D.text_customizations) == null ||
-                                      (y = y.bodies) == null
+                                    (b = $.text_customizations) == null ||
+                                      (b = b.bodies) == null
                                       ? void 0
-                                      : y.map(function (e) {
+                                      : b.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -4851,10 +4890,10 @@ __d(
                                   descriptions: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (C = D.text_customizations) == null ||
-                                      (C = C.descriptions) == null
+                                    (v = $.text_customizations) == null ||
+                                      (v = v.descriptions) == null
                                       ? void 0
-                                      : C.map(function (e) {
+                                      : v.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -4872,10 +4911,10 @@ __d(
                                   titles: o(
                                     "TypeCoercionUtils",
                                   ).coerceEmptyArrayToUndefined(
-                                    (b = D.text_customizations) == null ||
-                                      (b = b.titles) == null
+                                    (S = $.text_customizations) == null ||
+                                      (S = S.titles) == null
                                       ? void 0
-                                      : b.map(function (e) {
+                                      : S.map(function (e) {
                                           return {
                                             text:
                                               e.text != null
@@ -4892,37 +4931,37 @@ __d(
                                   ),
                                 },
                                 thumbnail_gen_ai_metadata:
-                                  I != null && !r("justknobx")._("5957")
+                                  D != null && !r("justknobx")._("5957")
                                     ? {
                                         image_variation_id:
-                                          (v = I.image_variation_id) != null
-                                            ? v
+                                          (R = D.image_variation_id) != null
+                                            ? R
                                             : void 0,
                                         recipe_name:
-                                          (S = I.recipe_name) != null
-                                            ? S
+                                          (L = D.recipe_name) != null
+                                            ? L
                                             : void 0,
                                       }
                                     : void 0,
                                 thumbnail_id: o(
                                   "TypeCoercionUtils",
-                                ).coerceMaybeNumberToString(D.thumbnail_id),
+                                ).coerceMaybeNumberToString($.thumbnail_id),
                                 thumbnail_source:
-                                  (R = r("getJSEnumSafe")(
+                                  (E = r("getJSEnumSafe")(
                                     r("VideoThumbnailSource"),
-                                    D.thumbnail_source,
+                                    $.thumbnail_source,
                                   )) != null
-                                    ? R
+                                    ? E
                                     : void 0,
                                 thumbnail_url:
-                                  (L = D.thumbnail_url) != null ? L : void 0,
+                                  (k = $.thumbnail_url) != null ? k : void 0,
                                 variant_types:
-                                  T != null
+                                  x != null
                                     ? o(
                                         "TypeCoercionUtils",
                                       ).coerceEmptyArrayToUndefined(
                                         r("filterNulls")(
-                                          T.map(function (e) {
+                                          x.map(function (e) {
                                             var t;
                                             return (t = r("getJSEnumSafe")(
                                               r("AdsAspectRatioTypes"),
@@ -4937,7 +4976,7 @@ __d(
                                 video_id: o(
                                   "TypeCoercionUtils",
                                 ).coerceNonMaybeValue(
-                                  D.video_id,
+                                  $.video_id,
                                   "media_sourcing_spec.videos[].video_id",
                                   i.id,
                                 ),
@@ -4949,62 +4988,62 @@ __d(
             )
           : void 0,
         media_type:
-          (Or = r("getJSEnumSafe")(
+          (Ar = r("getJSEnumSafe")(
             r("AdCreativeMediaType"),
             t == null ? void 0 : t.media_type,
           )) != null
-            ? Or
+            ? Ar
             : void 0,
-        mockup_id: (Br = t.mockup_id) != null ? Br : void 0,
-        object_id: (Wr = t.object_id) != null ? Wr : void 0,
-        object_story_id: (qr = t.object_story_id) != null ? qr : void 0,
+        mockup_id: (Fr = t.mockup_id) != null ? Fr : void 0,
+        object_id: (Or = t.object_id) != null ? Or : void 0,
+        object_story_id: (Br = t.object_story_id) != null ? Br : void 0,
         object_story_spec:
-          (Ur = t.object_story_specification) != null ? Ur : void 0,
+          (Wr = t.object_story_specification) != null ? Wr : void 0,
         object_type:
-          (Vr = r("getJSEnumSafe")(r("ApiAdObjectTypes"), t.object_type)) !=
+          (qr = r("getJSEnumSafe")(r("ApiAdObjectTypes"), t.object_type)) !=
           null
-            ? Vr
+            ? qr
             : void 0,
-        object_url: (Hr = t.object_url) != null ? Hr : void 0,
+        object_url: (Ur = t.object_url) != null ? Ur : void 0,
         omnichannel_link_spec:
-          (Gr = t.omnichannel_link_spec) != null &&
-          Gr.omnichannel_link_spec_ad_object_spec
+          (Vr = t.omnichannel_link_spec) != null &&
+          Vr.omnichannel_link_spec_ad_object_spec
             ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                (zr = t.omnichannel_link_spec) == null
+                (Hr = t.omnichannel_link_spec) == null
                   ? void 0
-                  : zr.omnichannel_link_spec_ad_object_spec,
+                  : Hr.omnichannel_link_spec_ad_object_spec,
               )
             : void 0,
         page_welcome_message:
-          (jr = t.page_welcome_message) != null ? jr : void 0,
+          (Gr = t.page_welcome_message) != null ? Gr : void 0,
         page_whatsapp_number_id:
-          (Kr = t.page_whatsapp_number_id) != null ? Kr : void 0,
+          (zr = t.page_whatsapp_number_id) != null ? zr : void 0,
         place_page_set_id:
-          (Qr =
-            (Xr = t.dynamic_local_ad_creative_attachment) == null
+          (jr =
+            (Kr = t.dynamic_local_ad_creative_attachment) == null
               ? void 0
-              : Xr.place_page_set_id) != null
-            ? Qr
+              : Kr.place_page_set_id) != null
+            ? jr
             : void 0,
-        platform_customizations: x(t.platform_customizations),
-        playable_asset_id: (Yr = t.playable_asset_id) != null ? Yr : void 0,
+        platform_customizations: M(t.platform_customizations),
+        playable_asset_id: (Qr = t.playable_asset_id) != null ? Qr : void 0,
         portrait_customizations: t.portrait_customizations_attachment
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               carousel_delivery_mode:
-                (Jr = o("enumUtils").coerceFromKey(
-                  (Zr = t.portrait_customizations_attachment) == null
+                (Xr = o("enumUtils").coerceFromKey(
+                  (Yr = t.portrait_customizations_attachment) == null
                     ? void 0
-                    : Zr.carousel_delivery_mode,
+                    : Yr.carousel_delivery_mode,
                   r("ApiCarouselDeliveryMode"),
                 )) != null
-                  ? Jr
+                  ? Xr
                   : void 0,
               specifications: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (eo = t.portrait_customizations_attachment) == null
+                (Jr = t.portrait_customizations_attachment) == null
                   ? void 0
-                  : eo.specifications.map(function (e) {
+                  : Jr.specifications.map(function (e) {
                       var t, n, r, o;
                       return {
                         background_color: e.background_color
@@ -5046,24 +5085,24 @@ __d(
               })
             : [],
         ),
-        product_set_id: (to = t.product_set_id) != null ? to : void 0,
+        product_set_id: (Zr = t.product_set_id) != null ? Zr : void 0,
         product_suggestion_settings: t.product_suggestion_settings
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               enabled:
-                (no =
-                  (ro = t.product_suggestion_settings) == null
+                (eo =
+                  (to = t.product_suggestion_settings) == null
                     ? void 0
-                    : ro.enabled) != null
-                  ? no
+                    : to.enabled) != null
+                  ? eo
                   : void 0,
             })
           : void 0,
-        recommender_settings: ya
+        recommender_settings: ga
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               preferred_events: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                ya.preferred_events.map(function (e) {
+                ga.preferred_events.map(function (e) {
                   return o("TypeCoercionUtils").coerceNonMaybeValue(
                     o("enumUtils").coerceFromKey(
                       e,
@@ -5075,202 +5114,202 @@ __d(
                 }),
               ),
               product_sales_channel:
-                (oo = ya.product_sales_channel) != null ? oo : void 0,
+                (no = ga.product_sales_channel) != null ? no : void 0,
             })
           : void 0,
         shop_spec: t.shop_spec
           ? {
               collection_id:
-                (ao = (io = t.shop_spec) == null ? void 0 : io.collection_id) !=
+                (ro = (oo = t.shop_spec) == null ? void 0 : oo.collection_id) !=
                 null
-                  ? ao
+                  ? ro
                   : void 0,
               landing_view:
-                (lo = r("getJSEnumSafe")(
+                (ao = r("getJSEnumSafe")(
                   r("AdsAPIAdCreativeShopSpecLandingViews"),
-                  (so = t.shop_spec) == null ? void 0 : so.landing_view,
+                  (io = t.shop_spec) == null ? void 0 : io.landing_view,
                 )) != null
-                  ? lo
+                  ? ao
                   : void 0,
               shop_id:
-                (uo = (co = t.shop_spec) == null ? void 0 : co.shop_id) != null
-                  ? uo
+                (lo = (so = t.shop_spec) == null ? void 0 : so.shop_id) != null
+                  ? lo
                   : void 0,
             }
           : void 0,
         source_facebook_post_id:
-          (mo = t.source_facebook_post_id) != null ? mo : void 0,
+          (uo = t.source_facebook_post_id) != null ? uo : void 0,
         source_instagram_media_id:
-          (po = t.source_instagram_media_id) != null ? po : void 0,
+          (co = t.source_instagram_media_id) != null ? co : void 0,
         template_url:
-          (_o =
-            (fo = t.dynamic_ad_creative_attachment) == null
+          (mo =
+            (po = t.dynamic_ad_creative_attachment) == null
               ? void 0
-              : fo.template_url) != null
-            ? _o
+              : po.template_url) != null
+            ? mo
             : void 0,
-        template_url_spec: Ca
+        template_url_spec: ha
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               android: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_name:
-                  (go = (ho = Ca.android) == null ? void 0 : ho.app_name) !=
+                  (_o = (fo = ha.android) == null ? void 0 : fo.app_name) !=
                   null
-                    ? go
+                    ? _o
                     : void 0,
                 package:
-                  (yo = (Co = Ca.android) == null ? void 0 : Co.package) != null
-                    ? yo
+                  (go = (ho = ha.android) == null ? void 0 : ho.package) != null
+                    ? go
                     : void 0,
                 url:
-                  (bo = (vo = Ca.android) == null ? void 0 : vo.url) != null
-                    ? bo
+                  (yo = (Co = ha.android) == null ? void 0 : Co.url) != null
+                    ? yo
                     : void 0,
               }),
               config: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_id:
-                  (So = (Ro = Ca.config) == null ? void 0 : Ro.app_id) != null
-                    ? So
+                  (bo = (vo = ha.config) == null ? void 0 : vo.app_id) != null
+                    ? bo
                     : void 0,
                 enable_third_party_deeplink:
-                  (Lo =
-                    (Eo = Ca.config) == null
+                  (So =
+                    (Ro = ha.config) == null
                       ? void 0
-                      : Eo.enable_third_party_deeplink) != null
-                    ? Lo
+                      : Ro.enable_third_party_deeplink) != null
+                    ? So
                     : void 0,
               }),
               ios: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_name:
-                  (ko = (Io = Ca.ios) == null ? void 0 : Io.app_name) != null
-                    ? ko
+                  (Lo = (Eo = ha.ios) == null ? void 0 : Eo.app_name) != null
+                    ? Lo
                     : void 0,
                 app_store_id:
-                  (To = (Do = Ca.ios) == null ? void 0 : Do.app_store_id) !=
+                  (ko = (Io = ha.ios) == null ? void 0 : Io.app_store_id) !=
                   null
-                    ? To
+                    ? ko
                     : void 0,
                 url:
-                  (xo = ($o = Ca.ios) == null ? void 0 : $o.url) != null
-                    ? xo
+                  (To = (Do = ha.ios) == null ? void 0 : Do.url) != null
+                    ? To
                     : void 0,
               }),
               ipad: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_name:
-                  (Po = (No = Ca.ipad) == null ? void 0 : No.app_name) != null
-                    ? Po
+                  (xo = ($o = ha.ipad) == null ? void 0 : $o.app_name) != null
+                    ? xo
                     : void 0,
                 app_store_id:
-                  (Mo = (wo = Ca.ipad) == null ? void 0 : wo.app_store_id) !=
+                  (Po = (No = ha.ipad) == null ? void 0 : No.app_store_id) !=
                   null
-                    ? Mo
+                    ? Po
                     : void 0,
                 url:
-                  (Ao = (Fo = Ca.ipad) == null ? void 0 : Fo.url) != null
-                    ? Ao
+                  (Mo = (wo = ha.ipad) == null ? void 0 : wo.url) != null
+                    ? Mo
                     : void 0,
               }),
               iphone: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_name:
-                  (Oo = (Bo = Ca.iphone) == null ? void 0 : Bo.app_name) != null
-                    ? Oo
+                  (Ao = (Fo = ha.iphone) == null ? void 0 : Fo.app_name) != null
+                    ? Ao
                     : void 0,
                 app_store_id:
-                  (Wo = (qo = Ca.iphone) == null ? void 0 : qo.app_store_id) !=
+                  (Oo = (Bo = ha.iphone) == null ? void 0 : Bo.app_store_id) !=
                   null
-                    ? Wo
+                    ? Oo
                     : void 0,
                 url:
-                  (Uo = (Vo = Ca.iphone) == null ? void 0 : Vo.url) != null
-                    ? Uo
+                  (Wo = (qo = ha.iphone) == null ? void 0 : qo.url) != null
+                    ? Wo
                     : void 0,
               }),
               web: o("TypeCoercionUtils").coerceObjectToUndefined({
                 should_fallback:
-                  (Ho = (Go = Ca.web) == null ? void 0 : Go.should_fallback) !=
+                  (Uo = (Vo = ha.web) == null ? void 0 : Vo.should_fallback) !=
                   null
-                    ? Ho
+                    ? Uo
                     : void 0,
                 url:
-                  (zo = (jo = Ca.web) == null ? void 0 : jo.url) != null
-                    ? zo
+                  (Ho = (Go = ha.web) == null ? void 0 : Go.url) != null
+                    ? Ho
                     : void 0,
               }),
               windows_phone: o("TypeCoercionUtils").coerceObjectToUndefined({
                 app_id:
-                  (Ko = (Qo = Ca.windows_phone) == null ? void 0 : Qo.app_id) !=
+                  (zo = (jo = ha.windows_phone) == null ? void 0 : jo.app_id) !=
+                  null
+                    ? zo
+                    : void 0,
+                app_name:
+                  (Ko =
+                    (Qo = ha.windows_phone) == null ? void 0 : Qo.app_name) !=
                   null
                     ? Ko
                     : void 0,
-                app_name:
-                  (Xo =
-                    (Yo = Ca.windows_phone) == null ? void 0 : Yo.app_name) !=
+                url:
+                  (Xo = (Yo = ha.windows_phone) == null ? void 0 : Yo.url) !=
                   null
                     ? Xo
-                    : void 0,
-                url:
-                  (Jo = (Zo = Ca.windows_phone) == null ? void 0 : Zo.url) !=
-                  null
-                    ? Jo
                     : void 0,
               }),
             })
           : void 0,
         text_type: void 0,
-        threads_user_id: (ea = t.threads_user_id) != null ? ea : void 0,
+        threads_user_id: (Jo = t.threads_user_id) != null ? Jo : void 0,
         thumbnail_height: void 0,
-        thumbnail_url: (ta = t.thumbnail_url) != null ? ta : void 0,
+        thumbnail_url: (Zo = t.thumbnail_url) != null ? Zo : void 0,
         thumbnail_width: void 0,
-        title: (na = t.title_content) != null ? na : void 0,
-        uca_draft_version: (ra = t.uca_draft_version) != null ? ra : void 0,
-        url_tags: (oa = t.url_tags) != null ? oa : void 0,
+        title: (ea = t.title_content) != null ? ea : void 0,
+        uca_draft_version: (ta = t.uca_draft_version) != null ? ta : void 0,
+        url_tags: (na = t.url_tags) != null ? na : void 0,
         use_page_actor_override:
-          (aa =
-            (ia = t.mobile_app_install_attachment) == null
+          (ra =
+            (oa = t.mobile_app_install_attachment) == null
               ? void 0
-              : ia.use_page_actor_override) != null
-            ? aa
+              : oa.use_page_actor_override) != null
+            ? ra
             : !1,
-        video_id: (la = t.video_id) != null ? la : void 0,
+        video_id: (aa = t.video_id) != null ? aa : void 0,
         wamo_whatsapp_identity_spec: t.wamo_whatsapp_identity_attachment
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               wamo_whatsapp_identity_id:
-                (sa =
-                  (ua = t.wamo_whatsapp_identity_attachment) == null
+                (ia =
+                  (la = t.wamo_whatsapp_identity_attachment) == null
                     ? void 0
-                    : ua.wamo_whatsapp_identity_id) != null
-                  ? sa
+                    : la.wamo_whatsapp_identity_id) != null
+                  ? ia
                   : void 0,
             })
           : void 0,
         whats_app_business_asset_id:
-          (ca = t.whats_app_business_asset_id) != null ? ca : void 0,
+          (sa = t.whats_app_business_asset_id) != null ? sa : void 0,
         whatsapp_business_phone_number_id:
-          (da = t.whatsapp_business_phone_number_id) != null ? da : void 0,
+          (ua = t.whatsapp_business_phone_number_id) != null ? ua : void 0,
         whatsapp_business_profile_id:
-          (ma = t.whatsapp_business_profile_id) != null ? ma : void 0,
+          (ca = t.whatsapp_business_profile_id) != null ? ca : void 0,
         whatsapp_channel_spec: t.whatsapp_channel_attachment
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               channel_id:
+                (da =
+                  (ma = t.whatsapp_channel_attachment) == null
+                    ? void 0
+                    : ma.channel_id) != null
+                  ? da
+                  : void 0,
+              channel_url:
                 (pa =
                   (_a = t.whatsapp_channel_attachment) == null
                     ? void 0
-                    : _a.channel_id) != null
+                    : _a.channel_url) != null
                   ? pa
-                  : void 0,
-              channel_url:
-                (fa =
-                  (ga = t.whatsapp_channel_attachment) == null
-                    ? void 0
-                    : ga.channel_url) != null
-                  ? fa
                   : void 0,
             })
           : void 0,
         whatsapp_mm_business_phone_number_id:
-          (ha = t.whatsapp_mm_business_phone_number_id) != null ? ha : void 0,
+          (fa = t.whatsapp_mm_business_phone_number_id) != null ? fa : void 0,
       };
-      return b(
-        ba,
+      return S(
+        ya,
         t.mmu_object_story_spec_json == null
           ? void 0
           : JSON.parse(t.mmu_object_story_spec_json),
@@ -5278,11 +5317,11 @@ __d(
       );
     }
     ((l.coerceAppExperienceSpec = d),
-      (l.coerceNativeCommerceExperience = f),
-      (l.coerceUGCSpec = h),
-      (l.projectCreativeForMMUAuthoring = b),
-      (l.isMMUAuthoringCreative = R),
-      (l.coerceGraphQLSpecToGraphAPI = $));
+      (l.coerceNativeCommerceExperience = h),
+      (l.coerceUGCSpec = C),
+      (l.projectCreativeForMMUAuthoring = S),
+      (l.isMMUAuthoringCreative = E),
+      (l.coerceGraphQLSpecToGraphAPI = w));
   },
   98,
 );

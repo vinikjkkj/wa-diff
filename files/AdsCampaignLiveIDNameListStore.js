@@ -7,6 +7,7 @@ __d(
     "FluxLoadObjectStore",
     "adsCFGetAccountAPIState_HACK",
     "adsDraftIsApplicationIDPowerEditor",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -20,16 +21,28 @@ __d(
         var a = n.prototype;
         return (
           (a.__getActionTypes = function () {
-            return [
-              this.getActionTypeStartLoad(),
-              o("AdsCampaignListBatchLoadedActionFlux").actionType,
-            ];
+            return r("observeRuntimeType")(
+              [
+                this.getActionTypeStartLoad(),
+                o("AdsCampaignListBatchLoadedActionFlux").actionType,
+              ],
+              "AdsCampaignLiveIDNameListStore.__getActionTypes.return",
+            );
           }),
           (a.reduce = function (n, a) {
             var t = this,
               i = a.action;
-            if (!r("adsDraftIsApplicationIDPowerEditor")(i.adsApplicationID))
-              return n;
+            if (
+              (r("observeRuntimeType")(
+                n,
+                "AdsCampaignLiveIDNameListStore.reduce.state",
+              ),
+              !r("adsDraftIsApplicationIDPowerEditor")(i.adsApplicationID))
+            )
+              return r("observeRuntimeType")(
+                n,
+                "AdsCampaignLiveIDNameListStore.reduce.return",
+              );
             e: {
               if (
                 i.actionType ===
@@ -48,22 +61,53 @@ __d(
                     }
                     n.length === 0 && (l = t.__handleOne(l, r, []));
                   }),
-                  l
+                  r("observeRuntimeType")(
+                    l,
+                    "AdsCampaignLiveIDNameListStore.reduce.return",
+                  )
                 );
                 break e;
               }
-              return n;
+              return r("observeRuntimeType")(
+                n,
+                "AdsCampaignLiveIDNameListStore.reduce.return",
+              );
             }
           }),
           (a.__loadAll = function (t) {
+            r("observeRuntimeType")(
+              t,
+              "AdsCampaignLiveIDNameListStore.__loadAll.campaignGroupIDs",
+            );
             var e = r("adsCFGetAccountAPIState_HACK")().account_id;
-            r("AdsCampaignLiveListDataManager").loadForCampaignGroups(e, t);
+            r("AdsCampaignLiveListDataManager").loadForCampaignGroups(
+              e,
+              Array.from(t),
+            );
           }),
           (a.getForCampaignGroup = function (t, n) {
-            return this.get(n);
+            return (
+              r("observeRuntimeType")(
+                n,
+                "AdsCampaignLiveIDNameListStore.getForCampaignGroup.campaignGroupID",
+              ),
+              r("observeRuntimeType")(
+                this.get(n),
+                "AdsCampaignLiveIDNameListStore.getForCampaignGroup.return",
+              )
+            );
           }),
           (a.getForCampaignGroups = function (t, n) {
-            return this.getAll(n);
+            return (
+              r("observeRuntimeType")(
+                n,
+                "AdsCampaignLiveIDNameListStore.getForCampaignGroups.campaignGroupIDs",
+              ),
+              r("observeRuntimeType")(
+                this.getAll(n),
+                "AdsCampaignLiveIDNameListStore.getForCampaignGroups.return",
+              )
+            );
           }),
           (a.__getChunkSize = function () {
             return 1e3;

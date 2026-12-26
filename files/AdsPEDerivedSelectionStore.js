@@ -3,30 +3,54 @@ __d(
   [
     "invariant",
     "AdsAccountStore",
+    "AdsAdObjectIDUtils",
     "AdsBaseDerivedSelectionStore",
-    "AdsCampaignCombinedStore",
-    "AdsCampaignGroupCombinedStore",
     "AdsDataAtom",
+    "AdsObjectTypeUtils",
     "AdsPEAdgroupSelectors",
+    "AdsPECampaignGroupSelectors",
+    "AdsPECampaignSelectors",
     "AdsPENavSectionToSelectionSelectorMap",
     "AdsSelectionLevelSelectors",
     "FBLogger",
     "adsCreateStoreThunkSelector",
     "adsPENavStateSelector",
+    "gkx",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
       u = (function (e) {
         function t() {
-          for (var t, n = arguments.length, o = new Array(n), a = 0; a < n; a++)
-            o[a] = arguments[a];
+          for (var t, n = arguments.length, a = new Array(n), i = 0; i < n; i++)
+            a[i] = arguments[i];
           return (
-            (t = e.call.apply(e, [this].concat(o)) || this),
+            (t = e.call.apply(e, [this].concat(a)) || this),
             (t.getSelector = r("adsCreateStoreThunkSelector")(
               babelHelpers.assertThisInitialized(t),
               t.get.bind(babelHelpers.assertThisInitialized(t)),
             )),
+            (t.getStrong = function (e) {
+              var n = o("AdsObjectTypeUtils").getObjectLevelFromAdLevel(e);
+              if (n == null) return [];
+              if (r("gkx")("24808") && t.__getCurrentAdObjectLevel() === n) {
+                var a = t.__getCurrentSection();
+                if (a == null) return [];
+                var i = t.__getSelectedStrongIDs(a);
+                return i.every(function (e) {
+                  return o("AdsAdObjectIDUtils").isStrongAdObjectIDAtLevel(
+                    e,
+                    n,
+                  );
+                })
+                  ? i
+                  : [];
+              }
+              return o("AdsAdObjectIDUtils").fromFBIDsAndAdObjectLevel(
+                t.get(e),
+                n,
+              );
+            }),
             babelHelpers.assertThisInitialized(t) ||
               babelHelpers.assertThisInitialized(t)
           );
@@ -35,16 +59,19 @@ __d(
         var n = t.prototype;
         return (
           (n.__getStores = function () {
-            return [
-              r("AdsAccountStore"),
-              r("AdsCampaignCombinedStore"),
-              r("AdsCampaignGroupCombinedStore"),
-            ].concat(
+            var e = o("AdsPECampaignGroupSelectors").getAllSelector,
+              t = o("AdsPECampaignSelectors").getAllSelector;
+            return [r("AdsAccountStore")].concat(
               o("AdsPEAdgroupSelectors").getAllSelector_LEGACY.getStores(),
+              e.getStores(),
+              t.getStores(),
               r("adsPENavStateSelector").getStores(),
               o(
                 "AdsPENavSectionToSelectionSelectorMap",
               ).selectedIDsSelector.getStores(),
+              o(
+                "AdsPENavSectionToSelectionSelectorMap",
+              ).selectedStrongIDsSelector.getStores(),
               o(
                 "AdsSelectionLevelSelectors",
               ).adsSelectionLevelSelector.getStores(),
@@ -61,6 +88,11 @@ __d(
             return o(
               "AdsPENavSectionToSelectionSelectorMap",
             ).selectedIDsSelector(t);
+          }),
+          (n.__getSelectedStrongIDs = function (t) {
+            return o(
+              "AdsPENavSectionToSelectionSelectorMap",
+            ).selectedStrongIDsSelector(t);
           }),
           (n.__getSelectedObjects = function (t, n) {
             var e = null;
@@ -100,14 +132,19 @@ __d(
                 break e;
               }
             }
-            var a = o("AdsPEAdgroupSelectors").getAllSelector_LEGACY;
+            var a = o("AdsPEAdgroupSelectors").getAllSelector_LEGACY,
+              i = o("AdsPECampaignGroupSelectors").getAllSelector,
+              l = o("AdsPECampaignSelectors").getAllSelector;
             return e === "ad"
               ? a()(n)
               : e === "ad_set"
-                ? r("AdsCampaignCombinedStore").getAllObjects(n)
+                ? l()(n)
                 : e === "campaign"
-                  ? r("AdsCampaignGroupCombinedStore").getAllObjects(n)
+                  ? i()(n)
                   : s(!1, "level %s not supported", e);
+          }),
+          (n.__getCachedData = function (t, n) {
+            s(0, 1537, this.constructor.name, "__getCachedData");
           }),
           t
         );

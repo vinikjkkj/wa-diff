@@ -1,12 +1,15 @@
 __d(
   "AdsPESortLiveUtils",
   [
+    "AdsInsightsComparisonColumn",
     "AdsInsightsField",
     "AdsInsightsSortDirection",
+    "AdsMgmtCustomLabelsGatingUtils",
+    "AdsMgmtCustomLabelsStringOperations",
     "AdsMgmtFlowSearchAndFilterMR2026H1GatingUtils",
     "AdsReportSortSubFieldConst",
     "GraphSort",
-    "unsafeCast",
+    "adsObserveRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -18,11 +21,19 @@ __d(
       "stop_time",
     ]);
     function s(e) {
+      return (
+        e === "current_value" ||
+        e === "comparison_value" ||
+        e === "change" ||
+        e === "change_percentage"
+      );
+    }
+    function u(e) {
       return e === r("AdsInsightsSortDirection").DESC
         ? r("GraphSort").DESC
         : r("GraphSort").ASC;
     }
-    function u(e) {
+    function c(e) {
       return e === r("AdsInsightsField").RESULTS
         ? r("AdsInsightsField").OBJECTIVE_RESULTS
         : e === r("AdsInsightsField").RESULT_RATE
@@ -33,34 +44,69 @@ __d(
               ? r("AdsInsightsField").SPEND
               : null;
     }
-    function c(e) {
+    function d(e) {
+      return (
+        o("AdsMgmtCustomLabelsStringOperations").isCustomLabelSortField(e) &&
+        o(
+          "AdsMgmtCustomLabelsGatingUtils",
+        ).getIsAccountInCustomLabelsWithoutExposure()
+      );
+    }
+    function m(e) {
+      return e.sort.map(function (e) {
+        return {
+          field: e.field,
+          direction: e.order === 1 ? 1 : -1,
+          comparisonColumnType: e.comparisonColumnType,
+        };
+      });
+    }
+    function p(e) {
       return e.sort
         .filter(function (e) {
-          return e.field !== "errors" && e.field !== "edit_status";
+          return (
+            e.field !== "errors" &&
+            e.field !== "edit_status" &&
+            (!o("AdsMgmtCustomLabelsStringOperations").isCustomLabelSortField(
+              e.field,
+            ) ||
+              d(e.field))
+          );
         })
         .map(function (e) {
           var t,
-            n = (t = u(e.field)) != null ? t : e.field;
-          return "" + n + g(e.comparisonColumnType) + s(e.order);
+            n = (t = c(e.field)) != null ? t : e.field;
+          return "" + n + b(e.comparisonColumnType) + u(e.order);
         });
     }
-    function d(e) {
+    function _(e) {
       return e.datePreset;
     }
-    function m(e) {
+    function f(e) {
       var t;
       return ((t = e.sort[0]) == null ? void 0 : t.field) === "errors";
     }
-    function p(t) {
+    function g(t) {
       var n,
         r = (n = t.sort[0]) == null ? void 0 : n.field;
-      return r != null && !e.has(r);
+      return r != null && !d(r) && !e.has(r);
     }
-    function _(e) {
+    function h(e) {
+      var t;
+      return (t =
+        e == null
+          ? void 0
+          : e.sort.some(function (e) {
+              return d(e.field);
+            })) != null
+        ? t
+        : !1;
+    }
+    function y(e) {
       var t;
       return ((t = e.sort[0]) == null ? void 0 : t.field) === "edit_status";
     }
-    function f(e) {
+    function C(e) {
       if (!e) return !1;
       var t = e.sort[0];
       return (
@@ -68,40 +114,46 @@ __d(
         (t == null ? void 0 : t.order) === r("AdsInsightsSortDirection").DESC
       );
     }
-    function g(e) {
+    function b(e) {
       return e ? "" + r("AdsReportSortSubFieldConst").SUB_FIELD_PREFIX + e : "";
     }
-    function h(e, t) {
-      var n, r, o, a;
+    function v(e, t) {
+      var n,
+        r,
+        o,
+        a,
+        i,
+        l = e == null || (n = e.sort[0]) == null ? void 0 : n.field;
       return (
         e != null &&
         t != null &&
         e.sort.length === 1 &&
         t.sort.length === 1 &&
-        ((n = e.sort[0]) == null ? void 0 : n.field) ===
-          ((r = t.sort[0]) == null ? void 0 : r.field) &&
-        ((o = e.sort[0]) == null ? void 0 : o.order) !==
-          ((a = t.sort[0]) == null ? void 0 : a.order) &&
-        !m(e) &&
-        !_(e)
+        ((r = e.sort[0]) == null ? void 0 : r.field) ===
+          ((o = t.sort[0]) == null ? void 0 : o.field) &&
+        ((a = e.sort[0]) == null ? void 0 : a.order) !==
+          ((i = t.sort[0]) == null ? void 0 : i.order) &&
+        !f(e) &&
+        !y(e) &&
+        (l == null || !d(l))
       );
     }
-    function y(e) {
+    function S(e) {
       if (e == null) return !1;
       var t = e.getAvailableIDs(),
         n = e.getAvailableCount();
       return t != null && n != null && n <= t.length;
     }
-    function C(e, t, n) {
-      return h(e, t) && y(n);
+    function R(e, t, n) {
+      return v(e, t) && S(n);
     }
-    function b(e, t, n) {
+    function L(e, t, n) {
       var r = t.getAvailableIDs(),
         a = t.getPinnedAdObjectIDs(),
         i = t.getCreatedIDSet(),
         l =
           i.size > 0 &&
-          f(n) &&
+          C(n) &&
           o(
             "AdsMgmtFlowSearchAndFilterMR2026H1GatingUtils",
           ).getDraftBehaviorVariantForAccount() !==
@@ -126,13 +178,13 @@ __d(
           _ = r.filter(function (e) {
             return i.has(e);
           }),
-          g = _.filter(function (e) {
+          f = _.filter(function (e) {
             return !p.has(e);
           }),
-          h = _.filter(function (e) {
+          g = _.filter(function (e) {
             return p.has(e);
           });
-        c = [].concat(s, g, u, h);
+        c = [].concat(s, f, u, g);
       }
       return {
         filteredIDs: {
@@ -143,7 +195,7 @@ __d(
         totalCounts: {},
       };
     }
-    function v(e) {
+    function E(e) {
       if (!e) return null;
       var t, n;
       if (e.endsWith(r("GraphSort").DESC))
@@ -153,32 +205,41 @@ __d(
         ((t = r("AdsInsightsSortDirection").ASC),
           (n = e.slice(0, -r("GraphSort").ASC.length)));
       else return null;
-      var o,
-        a = null,
-        i = n.indexOf(r("AdsReportSortSubFieldConst").SUB_FIELD_PREFIX);
-      if (i !== -1) {
-        o = n.substring(0, i);
-        var l = n.substring(
-          i + r("AdsReportSortSubFieldConst").SUB_FIELD_PREFIX.length,
+      var a,
+        i = null,
+        l = n.indexOf(r("AdsReportSortSubFieldConst").SUB_FIELD_PREFIX);
+      if (l !== -1) {
+        a = n.substring(0, l);
+        var u = n.substring(
+          l + r("AdsReportSortSubFieldConst").SUB_FIELD_PREFIX.length,
         );
-        a = l ? r("unsafeCast")(l) : null;
-      } else o = n;
+        (o("adsObserveRuntimeType").adsObserveEnumValue(
+          "enum_value:sort_comparison_column",
+          "?AdsInsightsComparisonColumnType",
+          r("AdsInsightsComparisonColumn"),
+          u,
+        ),
+          (i = s(u) ? u : null));
+      } else a = n;
       return {
         datePreset: null,
-        sort: [{ field: o, order: t, comparisonColumnType: a }],
+        sort: [{ field: a, order: t, comparisonColumnType: i }],
       };
     }
-    ((l.getSortParams = c),
-      (l.getDatePreset = d),
-      (l.isSortByError = m),
-      (l.isDateChangeRelatedSort = p),
-      (l.isSortByChanged = _),
-      (l.isSortByDeliveryInfoDescending = f),
-      (l.getComparisonColumnTypeAPIValue = g),
-      (l.canReverseSortFromStore = y),
-      (l.canReverseSort = C),
-      (l.reverseFilteredIDs = b),
-      (l.parseSortParam = v));
+    ((l.toInsightsSortSpec = m),
+      (l.getSortParams = p),
+      (l.getDatePreset = _),
+      (l.isSortByError = f),
+      (l.isDateChangeRelatedSort = g),
+      (l.isSortByCustomLabel = h),
+      (l.isSortByChanged = y),
+      (l.isSortByDeliveryInfoDescending = C),
+      (l.getComparisonColumnTypeAPIValue = b),
+      (l.isReversingPreviousSort = v),
+      (l.canReverseSortFromStore = S),
+      (l.canReverseSort = R),
+      (l.reverseFilteredIDs = L),
+      (l.parseSortParam = E));
   },
   98,
 );

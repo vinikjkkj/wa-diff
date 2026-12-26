@@ -16,6 +16,8 @@ __d(
         "EXTERNAL_CREATION_TO_QUICK_CREATE",
         "CREATIVE_LIBRARY",
         "CREATIVE_HUB",
+        "CREATIVE_COMPASS",
+        "MAIBA_MARKETING_DEEPLINK",
         "LWI_GRADUATION",
         "PREVIEW_SHARING",
         "DIGITAL_CIRCULAR",
@@ -27,7 +29,6 @@ __d(
         "FULL_FUNNEL_AWARENESS_CREATION",
         "FULL_FUNNEL_SALES_CREATION",
         "FULL_FUNNEL_SALES_CREATION_FROM_DROPDOWN",
-        "MULTI_OBJECTIVE_CREATION",
       ]),
       l = e;
     i.default = l;

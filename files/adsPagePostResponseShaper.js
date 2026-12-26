@@ -1,7 +1,7 @@
 __d(
   "adsPagePostResponseShaper",
-  ["getPostTypeFromAttachments"],
-  function (t, n, r, o, a, i, l) {
+  ["invariant", "getPostTypeFromAttachments"],
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e) {
       var t,
@@ -10,35 +10,37 @@ __d(
         a,
         i,
         l,
-        s =
+        u =
           (t =
             e == null || (n = e.attachments) == null || (n = n.data) == null
               ? void 0
               : n.length) != null
             ? t
             : 0,
-        u = e == null || (o = e.attachments) == null ? void 0 : o.data[0],
-        c = u == null ? void 0 : u.media_type,
-        d = r("getPostTypeFromAttachments")({
-          numAttachments: s,
-          firstAttachmentMediaType: c,
+        c = e == null || (o = e.attachments) == null ? void 0 : o.data[0],
+        d = c == null ? void 0 : c.media_type,
+        m = r("getPostTypeFromAttachments")({
+          numAttachments: u,
+          firstAttachmentMediaType: d,
           isFbStories: (e == null ? void 0 : e.is_fb_stories) === !0,
-          firstAttachmentType: u == null ? void 0 : u.type,
-        }),
-        m = d === "event" ? e.message : u == null ? void 0 : u.description;
+          firstAttachmentType: c == null ? void 0 : c.type,
+        });
+      m != null || s(0, 189902);
+      var p = m === "event" ? e.message : c == null ? void 0 : c.description;
       return babelHelpers.extends({}, e, {
-        caption: u == null ? void 0 : u.title,
-        description: m,
+        caption: c == null ? void 0 : c.title,
+        description: p,
         link:
-          (a = u == null ? void 0 : u.unshimmed_url) != null
+          (a = c == null ? void 0 : c.unshimmed_url) != null
             ? a
-            : u == null
+            : c == null
               ? void 0
-              : u.url,
-        name: u == null ? void 0 : u.title,
-        object_id: u == null || (i = u.target) == null ? void 0 : i.id,
-        source: u == null || (l = u.media) == null ? void 0 : l.source,
-        type: d,
+              : c.url,
+        name: c == null ? void 0 : c.title,
+        object_id: c == null || (i = c.target) == null ? void 0 : i.id,
+        postSource: "facebook_post",
+        source: c == null || (l = c.media) == null ? void 0 : l.source,
+        type: m,
       });
     }
     l.default = e;

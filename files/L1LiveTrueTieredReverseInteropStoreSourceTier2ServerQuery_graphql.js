@@ -34,6 +34,13 @@ __d(
         },
         l = [
           {
+            kind: "Variable",
+            name: "fetch_instagram_field",
+            variableName: "fetch_instagram_field",
+          },
+        ],
+        s = [
+          {
             alias: null,
             args: null,
             kind: "ScalarField",
@@ -48,7 +55,7 @@ __d(
             storageKey: null,
           },
         ],
-        s = [
+        u = [
           {
             name: "conversion_action_query_spec",
             args: null,
@@ -304,13 +311,7 @@ __d(
                       alias: null,
                       args: [],
                       fragment: {
-                        args: [
-                          {
-                            kind: "Variable",
-                            name: "fetch_instagram_field",
-                            variableName: "fetch_instagram_field",
-                          },
-                        ],
+                        args: l,
                         kind: "FragmentSpread",
                         name: "AdgroupAdObjectSpecTier2Resolver",
                       },
@@ -354,7 +355,7 @@ __d(
                   selections: [
                     {
                       name: "adgroup_spec_tier2",
-                      args: null,
+                      args: l,
                       fragment: {
                         kind: "InlineFragment",
                         selections: [
@@ -679,7 +680,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "global_feedback",
                                 plural: !0,
-                                selections: l,
+                                selections: s,
                                 storageKey: null,
                               },
                               {
@@ -704,7 +705,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "review_feedback",
                                     plural: !0,
-                                    selections: l,
+                                    selections: s,
                                     storageKey: null,
                                   },
                                 ],
@@ -720,7 +721,7 @@ __d(
                             kind: "LinkedField",
                             name: "optimization_specs",
                             plural: !0,
-                            selections: s,
+                            selections: u,
                             storageKey: null,
                           },
                           {
@@ -839,7 +840,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "custom_conversion",
                                 plural: !0,
-                                selections: s,
+                                selections: u,
                                 storageKey: null,
                               },
                               {
@@ -849,7 +850,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "custom_tracking",
                                 plural: !0,
-                                selections: s,
+                                selections: u,
                                 storageKey: null,
                               },
                               {
@@ -859,7 +860,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "default_conversion",
                                 plural: !0,
-                                selections: s,
+                                selections: u,
                                 storageKey: null,
                               },
                               {
@@ -869,7 +870,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "default_tracking",
                                 plural: !0,
-                                selections: s,
+                                selections: u,
                                 storageKey: null,
                               },
                             ],
@@ -882,7 +883,7 @@ __d(
                             kind: "LinkedField",
                             name: "tracking_specs",
                             plural: !0,
-                            selections: s,
+                            selections: u,
                             storageKey: null,
                           },
                           {

@@ -1,6 +1,6 @@
 __d(
   "ClickToMessengerGrowthTypedLogger",
-  ["GeneratedLoggerUtils", "nullthrows"],
+  ["GeneratedLoggerUtils_DO_NOT_USE", "nullthrows"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "ClickToMessengerGrowthLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "ClickToMessengerGrowthLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "ClickToMessengerGrowthLoggerConfig",
               this.$1,
               t,
@@ -66,7 +66,7 @@ __d(
           (t.setMatchedRegexes = function (t) {
             return (
               (this.$1.matched_regexes = n(
-                "GeneratedLoggerUtils",
+                "GeneratedLoggerUtils_DO_NOT_USE",
               ).serializeVector(t)),
               this
             );
@@ -88,14 +88,21 @@ __d(
           }),
           (t.setProducts = function (t) {
             return (
-              (this.$1.products = n("GeneratedLoggerUtils").serializeVector(t)),
+              (this.$1.products = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeVector(t)),
               this
             );
           }),
           (t.updateExtraData = function (t) {
-            var e = n("nullthrows")(n("GeneratedLoggerUtils").serializeMap(t));
+            var e = n("nullthrows")(
+              n("GeneratedLoggerUtils_DO_NOT_USE").serializeMap(t),
+            );
             return (
-              n("GeneratedLoggerUtils").checkExtraDataFieldNames(e, l),
+              n("GeneratedLoggerUtils_DO_NOT_USE").checkExtraDataFieldNames(
+                e,
+                l,
+              ),
               (this.$1 = babelHelpers.extends({}, this.$1, e)),
               this
             );

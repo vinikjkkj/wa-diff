@@ -4,8 +4,8 @@ __d(
   function (t, n, r, o, a, i) {
     "use strict";
     var e = new Map();
-    function l(t, n) {
-      e.set(t, n);
+    function l(t, n, r) {
+      e.set(t, { fields: n, isNewAdgroup: r });
     }
     function s() {
       return e;
@@ -13,7 +13,9 @@ __d(
     function u() {
       e.clear();
     }
-    ((i.stashFlags = l), (i.getStashedFlags = s), (i.clearStash = u));
+    ((i.stashAlwaysOnFields = l),
+      (i.getStashedAlwaysOnEntries = s),
+      (i.clearStash = u));
   },
   66,
 );

@@ -17,42 +17,42 @@ __d(
       return i && a;
     }
     function s(e) {
-      return c(e) && r("gkx")("7228");
-    }
-    function u(e) {
       return (
         o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(e) &&
         r("gkx")("18975")
       );
     }
-    function c(e) {
+    function u(e) {
       return o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(e)
         ? r("gkx")("21900")
           ? !0
           : r("qex")._("1817") === !0
         : !1;
     }
+    function c() {
+      return r("gkx")("16964");
+    }
     function d() {
-      return r("gkx")("14389") ? !0 : r("gkx")("16964");
+      return r("gkx")("16968");
     }
     function m() {
-      return r("gkx")("14389") ? !0 : r("gkx")("16968");
-    }
-    function p() {
       return r("gkx")("16644");
     }
-    function _() {
+    function p() {
       return o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
         "MONETIZATION_MANAGER",
       );
     }
-    function f() {
-      return _();
+    function _() {
+      return p();
     }
-    function g() {
+    function f() {
       return o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
         "EVENTS_MANAGER",
       );
+    }
+    function g() {
+      return f();
     }
     function h() {
       return r("gkx")("20") ? "footer" : "none";
@@ -104,6 +104,20 @@ __d(
       if (!e) return !1;
       var t = e.pathname,
         n = e.searchParams,
+        r = n.get("sc_1nn");
+      return (
+        t.replace(/\/$/, "") ===
+          o("AdsAIContextPathUtils").ADS_MANAGER_BASE_PATHNAME +
+            o("AdsAIContextPathUtils").SIMPLE_CREATE_PATHNAME &&
+        n.has("act") &&
+        (r === "true" || r === "1")
+      );
+    }
+    function R() {
+      var e = o("AdsAIContextPathUtils").getURLParams();
+      if (!e) return !1;
+      var t = e.pathname,
+        n = e.searchParams,
         r = t.replace(/\/$/, ""),
         a = n.has("act"),
         i = r.startsWith(o("AdsAIContextPathUtils").ADS_MANAGER_BASE_PATHNAME),
@@ -114,13 +128,14 @@ __d(
             r ===
               o("AdsAIContextPathUtils").ADS_MANAGER_BASE_PATHNAME +
                 "/creation" ||
+            S() ||
             r.startsWith(
               o("AdsAIContextPathUtils").ADS_MANAGER_BASE_PATHNAME +
                 o("AdsAIContextPathUtils").CREATION_PACKAGE_PATHNAME,
             ));
       return l && a;
     }
-    function R() {
+    function L() {
       var e = o("AdsAIContextPathUtils").getURLParams();
       if (!e) return !1;
       var t = e.pathname,
@@ -134,7 +149,7 @@ __d(
         a
       );
     }
-    function L() {
+    function E() {
       var e = o("AdsAIContextPathUtils").getURLParams();
       if (!e) return !1;
       var t = e.pathname,
@@ -146,7 +161,7 @@ __d(
           o("AdsAIContextPathUtils").ADS_REPORTING_PATHNAME;
       return r.startsWith(i) && a;
     }
-    function E() {
+    function k() {
       var e = o("AdsAIContextPathUtils").getURLParams();
       if (!e) return !1;
       var t = e.pathname,
@@ -161,7 +176,7 @@ __d(
           o("AdsAIContextPathUtils").AD_ACCOUNT_SETTINGS_PATHNAME;
       return (r.startsWith(i) || r.startsWith(l)) && a;
     }
-    function k() {
+    function I() {
       var e = o("AdsAIContextPathUtils").getURLParams();
       if (!e) return !1;
       var t = e.pathname,
@@ -176,22 +191,22 @@ __d(
         )
       );
     }
-    function I() {
+    function T() {
       return (
         e() ||
         C() ||
         b() ||
-        S() ||
         R() ||
         L() ||
-        (r("justknobx")._("3100") && k()) ||
         E() ||
+        (r("justknobx")._("3100") && I()) ||
+        k() ||
         v()
       );
     }
-    function T() {
+    function D() {
       return (
-        I() &&
+        T() &&
         h() === "footer" &&
         o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
           "getShouldShowFabInFooter",
@@ -200,27 +215,24 @@ __d(
       );
     }
     ((l.isTableView = e),
-      (l.getIsMAIBAAnomalyEntrypointAvailable = s),
-      (l.getIsMAIBAMPEntrypointAvailable = u),
-      (l.getIsGoldenPathEntrypointAvailable = c),
-      (l.getIsInSituExperiment = d),
-      (l.getIsInSituExperimentWithoutExposure = m),
-      (l.getIsGoldenPathJanMVPEntrypointAvailable = p),
-      (l.getIsAdsAIBetaEntrypointAvailableForMonetizationManager = _),
-      (l.getShouldShowMoMaFab = f),
-      (l.getIsAdsAIBetaEntrypointAvailableForEventsManager = g),
-      (l.getFabPosition = h),
+      (l.getIsMAIBAMPEntrypointAvailable = s),
+      (l.getIsGoldenPathEntrypointAvailable = u),
+      (l.getIsInSituExperiment = c),
+      (l.getIsInSituExperimentWithoutExposure = d),
+      (l.getIsGoldenPathJanMVPEntrypointAvailable = m),
+      (l.getShouldShowMoMaFab = _),
+      (l.getIsAdsAIBetaEntrypointAvailableForEventsManager = f),
+      (l.getShouldShowEMFab = g),
       (l.getMaibaAMDFabEntrypointIfEligible = y),
-      (l.isAccountOverviewPage = C),
       (l.isAudiencesPage = b),
       (l.isHistoryPage = v),
-      (l.isCreationEditingPage = S),
-      (l.isInsightsPage = R),
-      (l.isAdsReportingPage = L),
-      (l.isAdvertisingSettingsPage = E),
-      (l.isBillingPage = k),
-      (l.isFabFooterEligiblePage = I),
-      (l.getShouldShowFabInFooter = T));
+      (l.isSimpleCreatePage = S),
+      (l.isCreationEditingPage = R),
+      (l.isAdsReportingPage = E),
+      (l.isAdvertisingSettingsPage = k),
+      (l.isBillingPage = I),
+      (l.isFabFooterEligiblePage = T),
+      (l.getShouldShowFabInFooter = D));
   },
   98,
 );

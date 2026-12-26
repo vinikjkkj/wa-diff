@@ -13,21 +13,21 @@ __d(
       u = e || (e = o("react"));
     function c() {
       return r("AdsFetaStatusData").is_feta_account
-        ? s._(/*BTDS*/ "{=m0}", [
+        ? s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m0",
               u.jsx(r("AHGHelpTrayLink2.react"), {
                 helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                children: s._(/*BTDS*/ "Meta Accounts"),
+                children: s._(/*BTDS*/ ""),
               }),
             ),
           ])
-        : s._(/*BTDS*/ "{=m0}", [
+        : s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m0",
               u.jsx(r("AHGHelpTrayLink2.react"), {
                 helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                children: s._(/*BTDS*/ "Accounts Center accounts"),
+                children: s._(/*BTDS*/ ""),
               }),
             ),
           ]);

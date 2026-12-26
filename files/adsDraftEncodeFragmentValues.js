@@ -1,9 +1,10 @@
 __d(
   "adsDraftEncodeFragmentValues",
-  [],
-  function (t, n, r, o, a, i) {
+  ["observeRuntimeType"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
+      r("observeRuntimeType")(e, "adsDraftEncodeFragmentValues.fragment");
       var t = e.values.map(function (e) {
         return (
           (e.old_value = JSON.stringify(e.old_value)),
@@ -13,7 +14,7 @@ __d(
       });
       return ((e.values = t), e);
     }
-    i.default = e;
+    l.default = e;
   },
-  66,
+  98,
 );

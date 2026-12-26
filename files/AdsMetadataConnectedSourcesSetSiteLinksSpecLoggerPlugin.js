@@ -4,6 +4,7 @@ __d(
     "AdsAdgroupDraftFragmentStore",
     "AdsConnectedSourcesCatalogEnrollStatusUtils",
     "AdsConnectedSourcesDataProvider",
+    "AdsMetadataSiteExtensionDecisionTypes",
     "AdsMetadataSiteLinksDefaultingDecisionUtils",
     "Laminar",
     "SEFunnelLogger",
@@ -13,15 +14,60 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        log: function (t) {
-          var e = o(
+    function e(e, t) {
+      var n = e.siteLinksRequestID;
+      n != null &&
+        e.adgroupIDs.forEach(function (r) {
+          var a, i, l;
+          if (!t.includes(r)) {
+            var s =
+              (a = o(
+                "AdsMetadataSiteLinksDefaultingDecisionUtils",
+              ).getSiteLinksSpecDefaultingSkipReason(e, r)) != null
+                ? a
+                : "NO_PROCESSABLE_AD";
+            o("SEFunnelLogger").logL1SiteLinkDefaultDecision(
+              {
+                ad_account_id: e.siteLinksRequestAccountID,
+                adgroup_id: r,
+                object_level: "ad_level",
+                raw_object_creation_source:
+                  e.siteLinksRequestRawObjectCreationSource,
+              },
+              o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
+                s,
+                o(
+                  "AdsMetadataSiteExtensionDecisionTypes",
+                ).createSEDecisionInputResolution(
+                  "not_required",
+                  "not_required",
+                ),
+                { blockingReasonsExhaustive: !1 },
+              ),
+              {
+                decision_source: "existing_post_offer",
+                is_defaulting_eligible:
+                  ((i = e.siteLinksSpec) == null || (i = i.first()) == null
+                    ? void 0
+                    : i.is_defaulting_eligible) === !0,
+                recommendation_type: e.defaultOnType,
+                se_default_enabled: !1,
+                site_links_request_id: n,
+                source_url: (l = e.defaultOnURL) != null ? l : e.sourceURL,
+              },
+            );
+          }
+        });
+    }
+    var s = {
+        log: function (n) {
+          var t = o(
             "AdsMetadataSiteLinksDefaultingDecisionUtils",
-          ).getProcessedSiteLinksSpecDefaultingAdgroupIDs(t);
-          if (e.length !== 0) {
-            var n = r("justknobx")._("850"),
-              a = function () {
-                return n
+          ).getProcessedSiteLinksSpecDefaultingAdgroupIDs(n);
+          if ((e(n, t), t.length !== 0)) {
+            var a = r("justknobx")._("850"),
+              i = function () {
+                return a
                   ? o(
                       "AdsConnectedSourcesCatalogEnrollStatusUtils",
                     ).isCatalogDefaultedOn(
@@ -31,19 +77,19 @@ __d(
                     : "unavailable"
                   : "not_required";
               },
-              i = t.adgroupIDs.length > 1;
+              l = n.adgroupIDs.length > 1;
             return o("Laminar").withFluxSelectors(
               {
                 accountID: r("adsUEditorAccountIDSelector"),
                 userSettings: r("userSettingsSelector"),
               },
-              function (t, n, l) {
+              function (e, n, a) {
                 var s,
-                  u = l.accountID,
-                  c = l.userSettings,
+                  u = a.accountID,
+                  c = a.userSettings,
                   d = o(
                     "AdsMetadataSiteLinksDefaultingDecisionUtils",
-                  ).getSiteLinksSpecDefaultingEvaluation(n, u, c, a);
+                  ).getSiteLinksSpecDefaultingEvaluation(n, u, c, i);
                 if (d.shouldLog) {
                   var m = n.seSessionLogFields,
                     p =
@@ -59,14 +105,23 @@ __d(
                             ),
                           }
                         : {};
-                  e.forEach(function (e) {
+                  t.forEach(function (e) {
                     var t,
                       a,
-                      l,
+                      i,
                       s,
                       u,
                       c,
-                      _ = babelHelpers.extends(
+                      _ = o(
+                        "AdsMetadataSiteLinksDefaultingDecisionUtils",
+                      ).getSiteLinksSpecDefaultingFormatOffDecision(n, e),
+                      f =
+                        _ != null
+                          ? babelHelpers.extends({}, d.logFields, {
+                              se_default_enabled: !1,
+                            })
+                          : d.logFields,
+                      g = babelHelpers.extends(
                         {
                           adgroup_id: e,
                           object_level: "ad_level",
@@ -74,11 +129,11 @@ __d(
                             "AdsAdgroupDraftFragmentStore",
                           ).sourceSelector(e),
                         },
-                        i ? { object_creation_source: "bulk_edit" } : {},
+                        l ? { object_creation_source: "bulk_edit" } : {},
                       ),
-                      f = babelHelpers.extends(
+                      h = babelHelpers.extends(
                         {},
-                        d.logFields,
+                        f,
                         o("SEFunnelLogger").getSEGKBlocklistFields(),
                         {
                           ai_relevancy_session_id:
@@ -90,8 +145,8 @@ __d(
                               ? a
                               : null,
                           ai_relevancy_strategy_id:
-                            (l = m == null ? void 0 : m.strategyID) != null
-                              ? l
+                            (i = m == null ? void 0 : m.strategyID) != null
+                              ? i
                               : null,
                           ai_relevancy_strategy_type:
                             (s = m == null ? void 0 : m.strategyType) != null
@@ -110,24 +165,25 @@ __d(
                               ? void 0
                               : u.is_defaulting_eligible) === !0,
                           recommendation_type: n.defaultOnType,
+                          site_links_request_id: n.siteLinksRequestID,
                           source_url:
                             (c = n.defaultOnURL) != null ? c : n.sourceURL,
                         },
                       );
                     o("SEFunnelLogger").logL1SiteLinkDefaultDecision(
-                      _,
-                      d.decision,
-                      f,
+                      g,
+                      _ != null ? _ : d.decision,
+                      h,
                     );
                   });
                 }
               },
-            )(void 0, t);
+            )(void 0, n);
           }
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );
