@@ -9,26 +9,29 @@ __d(
   function (t, n, r, o, a, i, l) {
     async function e(e) {
       var t = e.groups,
-        n = e.isSelectedOrganization,
-        r = e.orgID,
-        a = e.people,
-        i = await o("WAConcurrentIterate").concurrentIterate(
+        n = e.isAlreadyEmailed,
+        r = e.isSelectedOrganization,
+        a = e.orgID,
+        i = e.people,
+        l = await o("WAConcurrentIterate").concurrentIterate(
           t.length,
           async function (e) {
-            var n = t[e],
-              i = await o(
+            var r = t[e],
+              l = await o(
                 "WAWebOrgAdminAddPeopleToGroupAction",
-              ).addPeopleToGroup(r, n, a),
-              l = i.emailedRosterEntryIDs,
-              u = i.result;
+              ).addPeopleToGroup(a, r, i, function (e) {
+                return n(r.gid, e);
+              }),
+              u = l.emailedRosterEntryIDs,
+              c = l.result;
             return {
-              addResult: u,
-              emailedRosterEntryIDs: l,
-              group: n,
+              addResult: c,
+              emailedRosterEntryIDs: u,
+              group: r,
               reachedPeople: s(
-                a,
-                new Set(u == null ? void 0 : u.addedLIDs),
-                new Set(l),
+                i,
+                new Set(c == null ? void 0 : c.addedLIDs),
+                new Set(u),
               ),
             };
           },
@@ -36,7 +39,7 @@ __d(
         );
       return (
         u(
-          i
+          l
             .flatMap(function (e) {
               var t,
                 n = e.addResult;
@@ -53,10 +56,10 @@ __d(
               };
             }),
           function () {
-            return n(r);
+            return r(a);
           },
         ),
-        i
+        l
       );
     }
     function s(e, t, n) {

@@ -15,7 +15,6 @@ __d(
     "KFTimeSystem",
     "KFTransformSystem",
     "KFTrimPathSystem",
-    "asyncToGeneratorRuntime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -37,46 +36,36 @@ __d(
               },
             }));
         }
-        var a = t.prototype;
+        var n = t.prototype;
         return (
-          (a.boot = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, t) {
-                var n = new Uint8Array(e);
-                t != null
-                  ? yield t(n, this.$5, this.$2)
-                  : yield r("KFLoader")(n, this.$5, this.$2);
-                var a = this.$5.getComponent(
-                  this.$5.getEntitiesWithComponent(
-                    o("KFComponentNames").ROOT,
-                  )[0],
-                  o("KFComponentNames").SCENE,
-                );
-                a &&
-                  (a.onEnd(this.$6.stop.bind(this.$6)),
-                  (this.$4.style.position = "relative"),
-                  (this.$4.style.display = "inline-block"),
-                  (this.$4.style.boxSizing = "border-box"),
-                  (this.$4.style.padding = "0"),
-                  (this.$4.style.margin = "0"),
-                  this.$6.registerCallback(this.$8.bind(this)),
-                  this.$6.start(),
-                  this.$9(),
-                  this.$10());
-              },
+          (n.boot = async function (t, n) {
+            var e = new Uint8Array(t);
+            n != null
+              ? await n(e, this.$5, this.$2)
+              : await r("KFLoader")(e, this.$5, this.$2);
+            var a = this.$5.getComponent(
+              this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
+              o("KFComponentNames").SCENE,
             );
-            function t(t, n) {
-              return e.apply(this, arguments);
-            }
-            return t;
-          })()),
-          (a.$8 = function (n, r) {
+            a &&
+              (a.onEnd(this.$6.stop.bind(this.$6)),
+              (this.$4.style.position = "relative"),
+              (this.$4.style.display = "inline-block"),
+              (this.$4.style.boxSizing = "border-box"),
+              (this.$4.style.padding = "0"),
+              (this.$4.style.margin = "0"),
+              this.$6.registerCallback(this.$8.bind(this)),
+              this.$6.start(),
+              this.$9(),
+              this.$10());
+          }),
+          (n.$8 = function (n, r) {
             var t, o, a;
             for (t = 0; t < e.length; t++)
               for (a = this.$7.__priority[e[t]], o = 0; o < a.length; o++)
                 a[o].update(n, r);
           }),
-          (a.$9 = function () {
+          (n.$9 = function () {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
@@ -104,119 +93,119 @@ __d(
                 ));
             }
           }),
-          (a.addSystem = function (t, n) {
+          (n.addSystem = function (t, n) {
             (n === void 0 && (n = "update"),
               (this.$7[t.toString()] = t),
               this.$7.__priority[n].push(t));
           }),
-          (a.onUpdate = function (t) {
+          (n.onUpdate = function (t) {
             this.$6.registerCallback(t);
           }),
-          (a.$10 = function (t) {
+          (n.$10 = function (t) {
             (t && (this.$3 = t), this.$3 && this.$3.appendChild(this.$4));
           }),
-          (a.getLayer = function (t) {
+          (n.getLayer = function (t) {
             return this.$5.getEntity(t);
           }),
-          (a.getEngine = function () {
+          (n.getEngine = function () {
             return this.$6;
           }),
-          (a.getSystem = function (t) {
+          (n.getSystem = function (t) {
             return this.$7[t];
           }),
-          (a.getElement = function () {
+          (n.getElement = function () {
             return this.$4;
           }),
-          (a.getDuration = function () {
+          (n.getDuration = function () {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return e ? e.getDuration() : 0;
           }),
-          (a.getFrameRate = function () {
+          (n.getFrameRate = function () {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return e ? e.getFrameRate() : 60;
           }),
-          (a.onError = function (t) {
+          (n.onError = function (t) {
             return this;
           }),
-          (a.onRepeatEnd = function (t) {
+          (n.onRepeatEnd = function (t) {
             return (t && this.$11().onRepeat(t), this);
           }),
-          (a.onProgress = function (t) {
+          (n.onProgress = function (t) {
             return (t && this.$11().onUpdate(t), this);
           }),
-          (a.repeatCount = function (t) {
+          (n.repeatCount = function (t) {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.setPlayCount(t), this);
           }),
-          (a.resetPlayCount = function () {
+          (n.resetPlayCount = function () {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.resetPlayCount(), this);
           }),
-          (a.setWidth = function (t) {
+          (n.setWidth = function (t) {
             return (this.$1 && this.$1.setWidth(t), this);
           }),
-          (a.setHeight = function (t) {
+          (n.setHeight = function (t) {
             return (this.$1 && this.$1.setHeight(t), this);
           }),
-          (a.seekToProgress = function (t) {
+          (n.seekToProgress = function (t) {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.seekToProgress(t), this);
           }),
-          (a.mute = function () {
+          (n.mute = function () {
             return this;
           }),
-          (a.unMute = function () {
+          (n.unMute = function () {
             return this;
           }),
-          (a.play = function () {
+          (n.play = function () {
             return (this.$6.start(), this);
           }),
-          (a.pause = function () {
+          (n.pause = function () {
             return (this.$6.stop(), this);
           }),
-          (a.resetDimensions = function () {
+          (n.resetDimensions = function () {
             return this;
           }),
-          (a.setStartAndEndAt = function (t, n) {
+          (n.setStartAndEndAt = function (t, n) {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.setStartAndEndProgress(t, n), this);
           }),
-          (a.setStartAt = function (t) {
+          (n.setStartAt = function (t) {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.setStartProgress(t), this);
           }),
-          (a.setEndAt = function (t) {
+          (n.setEndAt = function (t) {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,
             );
             return (e && e.setEndProgress(t), this);
           }),
-          (a.redrawIfNeeded = function () {
+          (n.redrawIfNeeded = function () {
             return this;
           }),
-          (a.$11 = function () {
+          (n.$11 = function () {
             var e = this.$5.getComponent(
               this.$5.getEntitiesWithComponent(o("KFComponentNames").ROOT)[0],
               o("KFComponentNames").SCENE,

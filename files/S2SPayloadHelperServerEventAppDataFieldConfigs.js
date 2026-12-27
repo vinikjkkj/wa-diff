@@ -1,0 +1,127 @@
+__d(
+  "S2SPayloadHelperServerEventAppDataFieldConfigs",
+  ["fbt", "S2SPayloadHelperServerEventConfigAssets"],
+  function (t, n, r, o, a, i, l, s) {
+    "use strict";
+    var e,
+      u,
+      c =
+        ((e = {}),
+        (e.extinfo_version = {
+          description: (u = r("S2SPayloadHelperServerEventConfigAssets"))
+            .TYPE_STRING,
+          example: "a2",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.app_package_name = {
+          description: u.TYPE_STRING,
+          example: "com.some.app",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.short_version = {
+          description: u.TYPE_STRING,
+          example: "771",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.long_version = {
+          description: u.TYPE_STRING,
+          example: "Version 7.7.1",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.os_version = {
+          description: u.TYPE_STRING,
+          example: "10.1.1",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.device_model_name = {
+          description: u.TYPE_STRING,
+          example: "OnePlus6",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.locale = {
+          description: u.TYPE_STRING,
+          example: "en_US",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.timezone_abbreviation = {
+          description: u.TYPE_STRING,
+          example: "GMT-1",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.carrier = {
+          description: u.TYPE_STRING,
+          example: "TMobile",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.screen_width = {
+          description: u.TYPE_INT,
+          example: "1920",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.screen_height = {
+          description: u.TYPE_INT,
+          example: "1080",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.screen_density = {
+          description: u.TYPE_STRING,
+          example: "2.00",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.cpu_cores = {
+          description: u.TYPE_INT,
+          example: "2",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.external_storage_size_in_gb = {
+          description: u.TYPE_INT,
+          example: "128",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.free_space_on_external_storage_in_gb = {
+          description: u.TYPE_INT,
+          example: "128",
+          isOptional: !1,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        (e.device_timezone = {
+          description: u.TYPE_STRING,
+          example: "USA/New York",
+          isOptional: !0,
+          key: s._(/*BTDS*/ ""),
+          tooltipInfo: s._(/*BTDS*/ ""),
+        }),
+        e);
+    l.SERVER_EVENT_APP_DATA_EXTINFO_CONFIG = c;
+  },
+  226,
+);

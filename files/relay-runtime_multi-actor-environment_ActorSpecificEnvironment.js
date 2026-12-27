@@ -13,9 +13,12 @@ __d(
     var e = (function () {
       function e(e) {
         var t = this;
-        ((this.getOperationLoader = function () {
-          return t.$3;
+        ((this.getDataID = function () {
+          return t.multiActorEnvironment.getDataID();
         }),
+          (this.getOperationLoader = function () {
+            return t.$3;
+          }),
           (this.configName = e.configName),
           (this.actorIdentifier = e.actorIdentifier),
           (this.multiActorEnvironment = e.multiActorEnvironment),

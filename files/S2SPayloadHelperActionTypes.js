@@ -1,0 +1,42 @@
+__d(
+  "S2SPayloadHelperActionTypes",
+  ["$InternalEnum"],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = n("$InternalEnum").Mirrored([
+        "ACTION_SOURCE_LINK_CLICKED",
+        "ADD_ANOTHER_VALUE_CLICKED",
+        "BUSINESS_TOOLS_TERMS_CLICKED",
+        "COPY_PAYLOAD_CLICKED",
+        "CURRENCY_CODE_LINK_CLICKED",
+        "CUSTOM_EVENT_LINK_CLICKED",
+        "DATA_FIELD_ADDED",
+        "DEDUPLICATION_LINK_CLICKED",
+        "ERROR_CODE_RECEIVED",
+        "EVENT_NAME_LINK_CLICKED",
+        "EVENT_SOURCE_LINK_CLICKED",
+        "EVENT_SOURCE_URL_LINK_CLICKED",
+        "EVENT_TIME_LINK_CLICKED",
+        "EXTERNAL_ID_LINK_CLICKED",
+        "FBC_AND_FBP_LINK_CLICKED",
+        "GENERATE_SDK_CODE",
+        "GRAPH_EXPLORER_LINK_CLICKED",
+        "LEAD_EVENT_SOURCE_LINK_CLICKED",
+        "LEAD_ID_LINK_CLICKED",
+        "OFFLINE_SECTION_CLICKED",
+        "PAYLOAD_HELPER_LOADED",
+        "POST_TO_TEST_EVENTS",
+        "POST_TO_TEST_EVENTS_CONVERSION_LEADS",
+        "POST_TO_TEST_EVENTS_OFFLINE",
+        "SELECT_CONVERSION_LEADS",
+        "SELECTED_PRODUCT_LINK_CLICKED",
+        "STANDARD_EVENT_LINK_CLICKED",
+        "USER_AGENT_LINK_CLICKED",
+        "VALIDATION_FAILED",
+        "VALIDATION_SUCCEEDED",
+      ]),
+      l = e;
+    i.default = l;
+  },
+  66,
+);

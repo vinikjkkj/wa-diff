@@ -14,17 +14,19 @@ __d(
     function e(e) {
       var t = e.createEnvironmentConfig,
         n = e.createMultiActorEnvironmentConfig,
-        a = function (t, r) {
+        a = function (t, r, a) {
           return o("CometRelayMultiActorEnvironment").forActor({
             actorEnvironmentKey: r,
             actorID: t,
             createMultiActorEnvironmentConfig: n,
+            options: a,
           });
         },
-        i = function (t, n) {
+        i = function (t, n, r) {
           return a(
             o("relay-runtime/multi-actor-environment").getActorIdentifier(t),
             n,
+            r,
           );
         },
         l = i(r("RelayAPIConfig").actorID);

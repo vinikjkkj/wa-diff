@@ -8,6 +8,7 @@ __d(
     "WAWebOrgAdminGroupMembers",
     "WAWebOrgAdminGroupParticipantsAction",
     "WAWebUserPrefsMeUser",
+    "WAWebUserUtils",
     "useWAWebPowerAdminHubActivityClock",
   ],
   function (t, n, r, o, a, i, l) {
@@ -68,30 +69,43 @@ __d(
         )
       );
     }
-    function m(e) {
-      var t,
-        n,
-        a =
-          (t = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
+    function m(e, t) {
+      var n,
+        a,
+        i =
+          (n = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
             ? void 0
-            : t.user,
-        i = r("WAWebGroupMetadataCollection").get(
+            : n.user,
+        l = r("WAWebGroupMetadataCollection").get(
           o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(e.gid),
         );
-      return a == null ||
-        (i == null ? void 0 : i.participants.iAmMember()) === !0
+      return i == null ||
+        (l == null ? void 0 : l.participants.iAmMember()) === !0
         ? !1
-        : i != null && !i.stale && i.participants.length >= e.participantCount
+        : l != null && p(l, e.participantCount)
           ? !0
-          : o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(
+          : (o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(
               e,
-            ) &&
-            ((n = e.participants) == null
+            ) ||
+              (t && l == null)) &&
+            ((a = e.participants) == null
               ? void 0
-              : n.some(function (e) {
+              : a.some(function (e) {
                   var t = e.lid;
-                  return t === a;
+                  return t === i;
                 })) !== !0;
+    }
+    function p(e, t) {
+      var n = e.participants,
+        r = e.pastParticipants,
+        a = e.stale;
+      return (
+        r.some(function (e) {
+          var t = e.id;
+          return o("WAWebUserUtils").isMeAccount(t);
+        }) ||
+        (!a && n.length >= t)
+      );
     }
     ((l.groupHasStatus = s),
       (l.isGroupNearMemberLimit = u),

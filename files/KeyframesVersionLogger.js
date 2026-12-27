@@ -1,32 +1,30 @@
 __d(
   "KeyframesVersionLogger",
-  ["BanzaiLogger", "CurrentUser"],
+  ["CurrentUser", "KeyframesFramePerfTypedLogger"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = "KeyframesFramePerfLoggerConfig",
-      s = {
+    var e = {
         appid: 256281040558,
         isemployee: r("CurrentUser").isEmployee() ? 1 : 0,
       },
-      u = { USE_LEGACY: "keyframes2_used", USE_MODERN: "keyframes3_used" };
-    function c(t, n) {
-      r("BanzaiLogger").log(
-        e,
-        babelHelpers.extends({}, s, {
-          name: t,
-          extras: n != null ? n : void 0,
-        }),
-      );
+      s = { USE_LEGACY: "keyframes2_used", USE_MODERN: "keyframes3_used" };
+    function u(t, n) {
+      new (r("KeyframesFramePerfTypedLogger"))()
+        .setAppID(e.appid)
+        .setIsemployee(e.isemployee)
+        .setName(t)
+        .setExtras(n != null ? n : void 0)
+        .log();
     }
-    var d = {
+    var c = {
       logLegacy: function (t) {
-        c(u.USE_LEGACY, t);
+        u(s.USE_LEGACY, t);
       },
       logModern: function (t) {
-        c(u.USE_MODERN, t);
+        u(s.USE_MODERN, t);
       },
     };
-    l.KeyframesVersionLogger = d;
+    l.KeyframesVersionLogger = c;
   },
   98,
 );

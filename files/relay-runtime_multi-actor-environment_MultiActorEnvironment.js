@@ -289,6 +289,9 @@ __d(
           var e = this.$12.get(n);
           return e === "active";
         }),
+        (t.getDataID = function () {
+          return this.$6;
+        }),
         (t.isServer = function () {
           return this.$8;
         }),

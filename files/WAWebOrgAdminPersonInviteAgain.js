@@ -4,6 +4,7 @@ __d(
     "fbt",
     "WALogger",
     "WAWebNullFunc",
+    "WAWebOrgAdminIsolatedText",
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPeople",
     "WAWebOrgAdminPersonAddBack",
@@ -21,7 +22,7 @@ __d(
         i = a == null ? null : await y(e);
       if (a == null || i == null) return R(r);
       var l = o("WAWebOrgAdminPersonAddBack").getOrgAdminPersonAddBack(i, a);
-      if (l.status !== "ready") return k(r, l.problem);
+      if (l.status !== "ready") return k(r, l.problem, e.memberTagName);
       var s = await h(e, i, {
           entries: [],
           inviteEmails: [],
@@ -215,21 +216,29 @@ __d(
     function E(e) {
       return s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function k(e, t) {
+    function k(e, t, n) {
       return t === "phone_number"
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : t === "name"
           ? s._(/*BTDS*/ "")
-          : t === "member_tag"
-            ? s._(/*BTDS*/ "", [s._param("person name", e)])
-            : t == null
-              ? R(e)
-              : (function () {
-                  throw Error(
-                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                      t,
-                  );
-                })();
+          : t === "member_tag" && n != null
+            ? s._(/*BTDS*/ "", [
+                s._param(
+                  "field name",
+                  o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(n),
+                ),
+                s._param("person name", e),
+              ])
+            : t === "member_tag"
+              ? s._(/*BTDS*/ "", [s._param("person name", e)])
+              : t == null
+                ? R(e)
+                : (function () {
+                    throw Error(
+                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                        t,
+                    );
+                  })();
     }
     l.inviteOrgAdminPersonAgain = d;
   },

@@ -1,6 +1,6 @@
 __d(
   "KFSceneComponent",
-  ["invariant", "KFComponentNames", "vulture"],
+  ["invariant", "KFComponentNames"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "update",
@@ -18,7 +18,7 @@ __d(
             (this.$8 = 0),
             (this.$9 = 1),
             (this.$10 = 0),
-            (this.$11 = { update: [], repeat: [], end: [] }));
+            (this.$11 = { end: [], repeat: [], update: [] }));
         }
         var n = t.prototype;
         return (
@@ -72,12 +72,6 @@ __d(
           }),
           (n.getFrameRate = function () {
             return this.$3;
-          }),
-          (n.toString = function () {
-            return (
-              r("vulture")("9VdSmb8fTRF6SDG4GbEZ28tDYc4="),
-              o("KFComponentNames").SCENE
-            );
           }),
           (n.seekToProgress = function (t) {
             ((t >= 0 && t <= 1) || s(0, 749, t), (this.$7 = t));

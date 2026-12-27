@@ -23,7 +23,7 @@ __d(
           return h(e, t, n);
         },
         function (e) {
-          return g(e, n);
+          return g(e, n.rosterDetailsByMemberLID);
         },
       );
     }
@@ -65,7 +65,7 @@ __d(
             var n = e.member;
             return o("WAWebOrgAdminPersonName").getOrgAdminPersonName(
               n,
-              t.rosterDetailsByMemberLID.get(n.lid),
+              t.get(n.lid),
             );
           }
           if (
@@ -86,7 +86,7 @@ __d(
     function h(e, t, n) {
       var r = C(e, n);
       return t === "name"
-        ? g(e, n)
+        ? g(e, n.rosterDetailsByMemberLID)
         : t === "phone"
           ? r.phoneNumber
           : t === "email"
@@ -178,7 +178,8 @@ __d(
     }
     ((l.sortOrgAdminPeopleRows = p),
       (l.getOrgAdminPeopleRowKey = _),
-      (l.formatOrgAdminPhoneNumber = f));
+      (l.formatOrgAdminPhoneNumber = f),
+      (l.getOrgAdminPeopleRowName = g));
   },
   98,
 );

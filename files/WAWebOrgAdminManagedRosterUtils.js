@@ -30,16 +30,16 @@ __d(
         },
       );
     function c(e, t, n, r, o, a) {
-      if ((a === void 0 && (a = null), !e || M(r, o, a))) return t;
-      var i = D(n);
+      if ((a === void 0 && (a = null), !e || A(r, o, a))) return t;
+      var i = $(n);
       return t.filter(function (e) {
         var t;
-        return x(e, (t = i.get(e.lid)) != null ? t : [], r, o, a);
+        return P(e, (t = i.get(e.lid)) != null ? t : [], r, o, a);
       });
     }
     function d(e, t, n, r, o, a) {
       if (!t || (o === "" && (a == null || a.size === 0))) return [];
-      var i = D(n),
+      var i = $(n),
         l = new Set(
           e.map(function (e) {
             return e.lid;
@@ -49,7 +49,7 @@ __d(
         var t;
         if (l.has(e.lid)) return !1;
         var n = (t = i.get(e.lid)) != null ? t : [];
-        return x(e, n, o, a, null);
+        return P(e, n, o, a, null);
       });
     }
     function m(e, t) {
@@ -70,7 +70,7 @@ __d(
       );
       return t.filter(function (e) {
         return (
-          (e.memberLID == null || !i.has(e.memberLID)) && N(e, o, a) && A(e, r)
+          (e.memberLID == null || !i.has(e.memberLID)) && w(e, o, a) && O(e, r)
         );
       });
     }
@@ -94,15 +94,18 @@ __d(
     function f(e) {
       return e === "CREATOR" ? "owner" : e === "ADMIN" ? "admin" : "member";
     }
-    function g(e) {
-      var t;
-      return e.memberLID != null
-        ? null
-        : e.status === "INVITED" || e.status === "EMAIL_SENT"
-          ? ((t = e.inviteExpiry) != null ? t : 0) > o("WATimeUtils").unixTime()
-            ? "invited"
-            : "invite_expired"
-          : "not_invited";
+    function g(e, t) {
+      var n;
+      return (
+        t === void 0 && (t = o("WATimeUtils").unixTime()),
+        e.memberLID != null
+          ? null
+          : e.status === "INVITED" || e.status === "EMAIL_SENT"
+            ? ((n = e.inviteExpiry) != null ? n : 0) > t
+              ? "invited"
+              : "invite_expired"
+            : "not_invited"
+      );
     }
     function h(e) {
       return g(e) === "not_invited";
@@ -137,7 +140,15 @@ __d(
                   );
                 })();
     }
-    function b(e, t, n, r, o, a, i, l) {
+    function b(e, t) {
+      return (
+        e.some(function (e) {
+          var t = e.role;
+          return f(t) === "member";
+        }) || p(!0, t, e, "", null).length > 0
+      );
+    }
+    function v(e, t, n, r, o, a, i, l) {
       (r === void 0 && (r = ""),
         o === void 0 && (o = null),
         a === void 0 && (a = "all"),
@@ -155,8 +166,8 @@ __d(
             return C(e, a);
           });
         },
-        f = D(t),
-        g = w(
+        f = $(t),
+        g = F(
           n,
           [].concat(
             d(null, l).map(function (e) {
@@ -174,7 +185,7 @@ __d(
             }),
           ),
         ),
-        h = w(
+        h = F(
           i,
           [].concat(
             d(o, null).map(function (e) {
@@ -219,7 +230,7 @@ __d(
         },
       };
     }
-    function v(e) {
+    function S(e) {
       return e.filter(function (e) {
         return (
           h(e) &&
@@ -231,7 +242,7 @@ __d(
         );
       });
     }
-    function S(e) {
+    function R(e) {
       var t = g(e);
       return (
         (t === "invite_expired" || t === "invited") &&
@@ -241,19 +252,30 @@ __d(
         )
       );
     }
-    function R(e) {
-      return g(e) === "invite_expired" && S(e);
-    }
-    function L(t) {
-      var n,
-        r = ((n = t.inviteExpiry) != null ? n : 0) - e;
+    function L(e, t) {
       return (
-        g(t) === "invited" &&
-        S(t) &&
-        o("WATimeUtils").unixTime() - r >= o("WATimeUtils").WEEK_SECONDS
+        t === void 0 && (t = o("WATimeUtils").unixTime()),
+        g(e, t) === "invite_expired" && R(e)
       );
     }
     function E(t, n) {
+      var r;
+      n === void 0 && (n = o("WATimeUtils").unixTime());
+      var a = ((r = t.inviteExpiry) != null ? r : 0) - e;
+      return (
+        g(t, n) === "invited" && R(t) && n - a >= o("WATimeUtils").WEEK_SECONDS
+      );
+    }
+    function k(t) {
+      var n,
+        r = ((n = t.inviteExpiry) != null ? n : 0) - e;
+      return (
+        t.status === "EMAIL_SENT" &&
+        R(t) &&
+        Math.abs(o("WATimeUtils").unixTime() - r) < o("WATimeUtils").DAY_SECONDS
+      );
+    }
+    function I(t, n) {
       var r = new Set(n),
         a = o("WATimeUtils").unixTime() + e;
       return t.map(function (e) {
@@ -262,8 +284,8 @@ __d(
           : e;
       });
     }
-    function k(e) {
-      var t = D(e),
+    function T(e) {
+      var t = $(e),
         n = new Map();
       for (var r of e) {
         var a,
@@ -307,7 +329,7 @@ __d(
       }
       return n;
     }
-    function I(e, t) {
+    function D(e, t) {
       var n = new Map(
         t.map(function (e) {
           var t;
@@ -318,17 +340,17 @@ __d(
         var t,
           r = (t = e.emailAddress) == null ? void 0 : t.toLowerCase(),
           o = r == null ? null : n.get(r);
-        return o != null && T(o) === T(e);
+        return o != null && x(o) === x(e);
       });
     }
-    function T(e) {
+    function x(e) {
       var t = e.lastName,
         n = e.name;
       return o("WAWebOrgMemberDisplayName")
         .getOrgMemberFullName(n, t)
         .normalize("NFC");
     }
-    function D(e) {
+    function $(e) {
       var t = new Map();
       for (var n of e) {
         var r,
@@ -340,18 +362,18 @@ __d(
       }
       return t;
     }
-    function x(e, t, n, r, a) {
+    function P(e, t, n, r, a) {
       var i =
         o(
           "WAWebOrgAdminDirectoryMemberDisplay",
         ).orgAdminDirectoryMemberMatchesQuery(e, n) ||
         s(e, n) ||
         t.some(function (e) {
-          return A(e, n);
+          return O(e, n);
         });
-      return i && $(e, t, r) && P(t, a);
+      return i && N(e, t, r) && M(t, a);
     }
-    function $(e, t, n) {
+    function N(e, t, n) {
       return (
         n == null ||
         n.size === 0 ||
@@ -361,7 +383,7 @@ __d(
         })
       );
     }
-    function P(e, t) {
+    function M(e, t) {
       return (
         t == null ||
         t.size === 0 ||
@@ -370,7 +392,7 @@ __d(
         })
       );
     }
-    function N(e, t, n) {
+    function w(e, t, n) {
       return (
         (t == null ||
           t.size === 0 ||
@@ -380,12 +402,12 @@ __d(
           (e.secondaryMemberTag != null && n.has(e.secondaryMemberTag)))
       );
     }
-    function M(e, t, n) {
+    function A(e, t, n) {
       return (
         e === "" && (t == null || t.size === 0) && (n == null || n.size === 0)
       );
     }
-    function w(e, t) {
+    function F(e, t) {
       var n = new Map();
       for (var r of t)
         for (var o of new Set(r)) {
@@ -399,7 +421,7 @@ __d(
         }),
       );
     }
-    function A(e, t) {
+    function O(e, t) {
       return t === "" || u(e, t);
     }
     ((l.INVITE_LIFETIME_SECONDS = e),
@@ -413,15 +435,17 @@ __d(
       (l.isOrgAdminRosterEntryNotInvited = h),
       (l.isOrgAdminPeopleStatusOffered = y),
       (l.orgAdminRosterOnlyEntryMatchesStatus = C),
-      (l.getWAWebOrgAdminPeopleCounts = b),
-      (l.getWAWebOrgAdminRosterInvitees = v),
-      (l.canResendOrgAdminRosterInvite = S),
-      (l.isOrgAdminRosterInviteExpired = R),
-      (l.isOrgAdminRosterInviteUnanswered = L),
-      (l.withOrgAdminRosterEntriesInvited = E),
-      (l.getWAWebOrgAdminRosterDetailsByMemberLID = k),
-      (l.getSavedOrgAdminRosterEntries = I),
-      (l.orgAdminRosterEntryMatchesQuery = A));
+      (l.hasPeopleBesidesOrgAdmins = b),
+      (l.getWAWebOrgAdminPeopleCounts = v),
+      (l.getWAWebOrgAdminRosterInvitees = S),
+      (l.canResendOrgAdminRosterInvite = R),
+      (l.isOrgAdminRosterInviteExpired = L),
+      (l.isOrgAdminRosterInviteUnanswered = E),
+      (l.isOrgAdminRosterInviteRecent = k),
+      (l.withOrgAdminRosterEntriesInvited = I),
+      (l.getWAWebOrgAdminRosterDetailsByMemberLID = T),
+      (l.getSavedOrgAdminRosterEntries = D),
+      (l.orgAdminRosterEntryMatchesQuery = O));
   },
   98,
 );

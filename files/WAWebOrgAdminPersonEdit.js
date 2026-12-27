@@ -7,6 +7,7 @@ __d(
     "WAWebOrgAdminGroupCandidate",
     "WAWebOrgAdminMemberTagOptions",
     "WAWebOrgAdminPeople",
+    "WAWebOrgAdminPersonName",
     "WAWebOrgAdminRosterUploadMessages",
     "WAWebOrgAdminRosterUploadPlan",
     "WAWebOrgAdminRosterUploadRequest",
@@ -16,19 +17,27 @@ __d(
     "intlNumUtils",
   ],
   function (t, n, r, o, a, i, l, s) {
-    var e, u;
-    function c(e, t) {
+    var e,
+      u,
+      c = [
+        "lastName",
+        "memberTag",
+        "name",
+        "phoneNumber",
+        "secondaryMemberTag",
+      ];
+    function d(e, t) {
       return (
         o("WAWebOrgAdminPeople").getOrgAdminPersonRosterEntries(e, t).length > 0
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       var n = e.memberDirectoryEnabled,
         r = e.memberTagOptions,
         o = e.roster;
       return (
         t === void 0 && (t = []),
-        p(
+        _(
           r,
           [].concat(
             n
@@ -42,8 +51,8 @@ __d(
         )
       );
     }
-    function m(e) {
-      return p(
+    function p(e) {
+      return _(
         [],
         e.map(function (e) {
           var t = e.secondaryMemberTag;
@@ -51,7 +60,7 @@ __d(
         }),
       );
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = new Set(
           e.map(o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption),
         ),
@@ -70,7 +79,7 @@ __d(
         }),
       );
     }
-    async function _(e, t, n, r, o) {
+    async function f(e, t, n, r, o) {
       var a = n.flatMap(function (t) {
         var n = e.roster.find(function (e) {
           var n = e.id;
@@ -78,76 +87,128 @@ __d(
         });
         return n == null ? [] : [{ entry: n, openedEntry: t }];
       });
-      if (a.length === 0) return R();
+      if (a.length === 0)
+        return S(t, e.roster) ? x() : $(t, n, e.memberDirectoryEnabled);
       var i = a.flatMap(function (e) {
         var n = e.entry,
           o = e.openedEntry,
-          a = E(t, o, n, r);
+          a = N(t, o, n, r);
         return a == null ? [] : [{ entry: n, update: a }];
       });
       if (i.length === 0) return null;
       try {
-        var l = await g(e, i);
-        if (l != null) return l;
+        var l = await C(e, i),
+          u = v(t, l) ? $(t, n, e.memberDirectoryEnabled) : b(e, l);
+        if (u != null) return u;
       } catch (e) {
-        return L();
+        return P();
       }
       return (o(s._(/*BTDS*/ ""), i), null);
     }
-    async function f(e, t) {
-      var n = e.roster.flatMap(function (e) {
-        var n = t.find(function (t) {
-            var n = t.entry.id;
-            return n === e.id;
-          }),
-          r = n == null ? null : I(n, e);
-        return r == null ? [] : [{ entry: e, update: r }];
-      });
-      if (n.length === 0) return "nothing_to_undo";
-      var r = await g(e, n);
-      return r == null ? "undone" : { error: r };
-    }
     async function g(e, t) {
+      var n = e.roster.flatMap(function (e) {
+          var n = t.find(function (t) {
+              var n = t.entry.id;
+              return n === e.id;
+            }),
+            r = n == null ? null : w(n, e);
+          return r == null ? [] : [{ entry: e, update: r }];
+        }),
+        r = n.length === 0 ? null : await y(e, n);
+      if (r != null) return { error: r };
+      var o = t.flatMap(function (t) {
+        var n = t.entry,
+          r = t.update,
+          o = e.roster.find(function (e) {
+            var t = e.id;
+            return t === n.id;
+          });
+        return c
+          .filter(function (e) {
+            return r[e] != null;
+          })
+          .map(function (e) {
+            var t, a, i;
+            return (
+              o != null &&
+              [
+                (t = n[e]) != null ? t : "",
+                (a = r[e]) == null ? void 0 : a.normalize("NFC"),
+              ].includes((i = o[e]) != null ? i : "")
+            );
+          });
+      });
+      return h(o);
+    }
+    function h(e) {
+      return e.some(Boolean)
+        ? e.every(Boolean)
+          ? "undone"
+          : "partly_undone"
+        : "changed_since";
+    }
+    async function y(e, t) {
+      return b(e, await C(e, t));
+    }
+    async function C(e, t) {
       var n = new Set(
-          t.map(function (e) {
-            var t = e.update;
-            return t.memberTag;
-          }),
-        ),
-        a = await e.upload({
-          entries: t.map(function (e) {
-            var t = e.entry;
-            return o("WAWebOrgAdminRosterUploadPlan").toEntryInput(t);
-          }),
-          inviteEmails: [],
-          memberTagOptions: e.memberTagOptions,
-          mode: "append",
-          newMemberTagOptions: Array.from(n).flatMap(function (t) {
-            return t === "" ? [] : D(e, t);
-          }),
-          removes: [],
-          roster: e.roster,
-          updates: t.map(function (e) {
-            var t = e.update;
-            return t;
-          }),
-        });
-      return b(
-        a,
+        t.map(function (e) {
+          var t = e.update;
+          return t.memberTag;
+        }),
+      );
+      return await e.upload({
+        entries: t.map(function (e) {
+          var t = e.entry;
+          return o("WAWebOrgAdminRosterUploadPlan").toEntryInput(t);
+        }),
+        inviteEmails: [],
+        memberTagOptions: e.memberTagOptions,
+        mode: "append",
+        newMemberTagOptions: Array.from(n).flatMap(function (t) {
+          return t === "" ? [] : O(e, t);
+        }),
+        removes: [],
+        roster: e.roster,
+        updates: t.map(function (e) {
+          var t = e.update;
+          return t;
+        }),
+      });
+    }
+    function b(e, t) {
+      return I(
+        t,
         r("WAWebNoop"),
         o("WAWebOrgAdminRosterUploadRequest").getMaxOrgAdminRosterEntries(
           e.memberDirectoryEnabled,
         ),
       );
     }
-    async function h(t, n, a) {
+    function v(e, t) {
+      var n;
+      return (
+        t.status === "network_changed" &&
+        ((n = t.network) == null ? void 0 : n.rosterStatus) === "loaded" &&
+        !S(e, t.network.roster)
+      );
+    }
+    function S(e, t) {
+      var n = e.emailAddress;
+      return (
+        o("WAWebOrgAdminPeople").getOrgAdminPersonRosterEntries(e, t).length >
+          0 ||
+        (n != null && k(t, n) != null)
+      );
+    }
+    async function R(t, n, a) {
       var i = o("WAWebOrgAdminRosterUploadRequest").getMaxOrgAdminRosterEntries(
         t.memberDirectoryEnabled,
       );
-      if (t.roster.length >= i) return S(i);
+      if (t.roster.length >= i) return D(i);
       try {
         var l = await t.upload({
-          entries: [T(n)],
+          entries: [F(n)],
           inviteEmails:
             t.memberDirectoryEnabled &&
             !o("WAWebOrgAdminViewerRosterEntry").isNewOrgAdminViewerPhoneNumber(
@@ -159,12 +220,12 @@ __d(
           knownMemberTagNames: t.memberTagNames,
           memberTagOptions: t.memberTagOptions,
           mode: "append",
-          newMemberTagOptions: D(t, n.memberTag),
+          newMemberTagOptions: O(t, n.memberTag),
           removes: [],
           roster: t.roster,
           updates: [null],
         });
-        return b(l, a, i);
+        return I(l, a, i);
       } catch (t) {
         return (
           o("WALogger")
@@ -188,7 +249,32 @@ __d(
         );
       }
     }
-    async function y(e, t) {
+    async function L(e, t, n) {
+      var a = e.roster.find(function (e) {
+        var n = e.id;
+        return n === t;
+      });
+      if (a == null || !A(a, n)) return "changed_since";
+      var i = await e.upload({
+          entries: [],
+          inviteEmails: [],
+          memberTagOptions: e.memberTagOptions,
+          mode: "append",
+          newMemberTagOptions: [],
+          removes: [a],
+          roster: e.roster,
+          updates: [],
+        }),
+        l = I(
+          i,
+          r("WAWebNoop"),
+          o("WAWebOrgAdminRosterUploadRequest").getMaxOrgAdminRosterEntries(
+            e.memberDirectoryEnabled,
+          ),
+        );
+      return l == null ? "undone" : { error: l };
+    }
+    async function E(e, t) {
       try {
         var n = await e.upload({
           entries: [],
@@ -207,7 +293,7 @@ __d(
           roster: e.roster,
           updates: [],
         });
-        return b(
+        return I(
           n,
           r("WAWebNoop"),
           o("WAWebOrgAdminRosterUploadRequest").getMaxOrgAdminRosterEntries(
@@ -225,11 +311,11 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("org-admin-add-custom-field-failed"),
-          L()
+          P()
         );
       }
     }
-    function C(e, t) {
+    function k(e, t) {
       var n = t.trim().toLowerCase();
       return e.find(function (e) {
         var t;
@@ -238,7 +324,7 @@ __d(
         );
       });
     }
-    function b(e, t, n) {
+    function I(e, t, n) {
       e: {
         var r = e;
         if (
@@ -255,14 +341,14 @@ __d(
           ((typeof r == "object" && r !== null) || typeof r == "function") &&
           r.status === "network_changed"
         )
-          return R();
+          return x();
         if (
           ((typeof r == "object" && r !== null) || typeof r == "function") &&
           r.status === "validation_error" &&
           "errorReason" in r
         ) {
           var i = r.errorReason;
-          return v(i, n);
+          return T(i, n);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -270,14 +356,14 @@ __d(
         );
       }
     }
-    function v(e, t) {
+    function T(e, t) {
       return e === "TOO_MANY_ROSTER_ENTRIES"
-        ? S(t)
+        ? D(t)
         : o(
             "WAWebOrgAdminRosterUploadMessages",
           ).getRosterReplaceValidationMessage(e, null, null, t);
     }
-    function S(e) {
+    function D(e) {
       return s._(/*BTDS*/ "", [
         s._param(
           "maximum people",
@@ -285,18 +371,27 @@ __d(
         ),
       ]);
     }
-    function R() {
+    function x() {
       return s._(/*BTDS*/ "");
     }
-    function L() {
+    function $(e, t, n) {
+      var r = o("WAWebOrgAdminPersonName").getOrgAdminPersonLabel(
+          o("WAWebOrgAdminPersonName").getOrgAdminPersonName(e.member, e),
+        ),
+        a = o("WAWebOrgAdminPeople").getOrgAdminPersonRemovals(e, t, !n);
+      return o("WAWebOrgAdminPeople").keepsOrgAdminMembers(a)
+        ? s._(/*BTDS*/ "", [s._param("person name", r)])
+        : s._(/*BTDS*/ "", [s._param("person name", r)]);
+    }
+    function P() {
       return s._(/*BTDS*/ "");
     }
-    function E(e, t, n, r) {
+    function N(e, t, n, r) {
       var a = {
-        lastName: k(e.lastName, t.lastName, n.lastName, r.lastName),
-        memberTag: k(e.memberTag, t.memberTag, n.memberTag, r.memberTag),
-        name: k(e.name, t.name, n.name, r.name),
-        phoneNumber: k(
+        lastName: M(e.lastName, t.lastName, n.lastName, r.lastName),
+        memberTag: M(e.memberTag, t.memberTag, n.memberTag, r.memberTag),
+        name: M(e.name, t.name, n.name, r.name),
+        phoneNumber: M(
           o("WAWebOrgAdminGroupCandidate").normalizeOrgAdminRosterPhoneNumber(
             e.phoneNumber,
           ),
@@ -308,7 +403,7 @@ __d(
           ),
           r.phoneNumber,
         ),
-        secondaryMemberTag: k(
+        secondaryMemberTag: M(
           e.secondaryMemberTag,
           t.secondaryMemberTag,
           n.secondaryMemberTag,
@@ -321,13 +416,13 @@ __d(
         ? babelHelpers.extends({}, a, { id: n.id })
         : null;
     }
-    function k(e, t, n, r) {
+    function M(e, t, n, r) {
       var o = r != null ? r : "",
         a = n != null ? n : "",
         i = o === "" && a !== (t != null ? t : "");
       return o === (e != null ? e : "") || o === a || i ? null : o;
     }
-    function I(e, t) {
+    function w(e, t) {
       var n = e.entry,
         r = e.update,
         o = function (o) {
@@ -352,7 +447,20 @@ __d(
         ? babelHelpers.extends({}, a, { id: t.id })
         : null;
     }
-    function T(e) {
+    function A(e, t) {
+      var n = e.memberLID != null || e.status === "JOINED";
+      return (
+        (!n || o("WAWebOrgAdminPersonName").isOrgAdminViewer(e.memberLID)) &&
+        c.every(function (n) {
+          var r, o;
+          return (
+            ((r = e[n]) != null ? r : "") ===
+            ((o = t[n]) != null ? o : "").normalize("NFC")
+          );
+        })
+      );
+    }
+    function F(e) {
       var t = e.emailAddress,
         n = e.lastName,
         r = e.memberTag,
@@ -370,20 +478,22 @@ __d(
         ? l
         : babelHelpers.extends({}, l, { secondaryMemberTag: i });
     }
-    function D(e, t) {
+    function O(e, t) {
       var n = e.memberDirectoryEnabled,
         r = e.memberTagOptions;
       return n && t != null && !r.includes(t) ? [t] : [];
     }
-    ((l.canEditOrgAdminPerson = c),
-      (l.getOrgAdminPersonEditMemberTags = d),
-      (l.getOrgAdminPersonEditSecondaryMemberTags = m),
-      (l.saveOrgAdminPerson = _),
-      (l.undoOrgAdminPersonEdit = f),
-      (l.addOrgAdminPerson = h),
-      (l.addOrgAdminMemberTagOptions = y),
-      (l.findOrgAdminRosterEntryByEmail = C),
-      (l.getNewMemberTagOptions = D));
+    ((l.canEditOrgAdminPerson = d),
+      (l.getOrgAdminPersonEditMemberTags = m),
+      (l.getOrgAdminPersonEditSecondaryMemberTags = p),
+      (l.saveOrgAdminPerson = f),
+      (l.undoOrgAdminPersonEdit = g),
+      (l.getOrgAdminUndoResult = h),
+      (l.addOrgAdminPerson = R),
+      (l.undoOrgAdminAddPerson = L),
+      (l.addOrgAdminMemberTagOptions = E),
+      (l.findOrgAdminRosterEntryByEmail = k),
+      (l.getNewMemberTagOptions = O));
   },
   226,
 );

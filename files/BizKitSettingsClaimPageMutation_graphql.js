@@ -1,0 +1,221 @@
+__d(
+  "BizKitSettingsClaimPageMutation.graphql",
+  ["BizKitSettingsClaimPageMutation_facebookRelayOperation"],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = (function () {
+      var e = { defaultValue: null, kind: "LocalArgument", name: "businessID" },
+        t = {
+          defaultValue: null,
+          kind: "LocalArgument",
+          name: "claimingEntryPoint",
+        },
+        r = { defaultValue: null, kind: "LocalArgument", name: "igAuthCode" },
+        o = { defaultValue: null, kind: "LocalArgument", name: "igOIDCToken" },
+        a = {
+          defaultValue: null,
+          kind: "LocalArgument",
+          name: "isMMAPageTransfer",
+        },
+        i = { defaultValue: null, kind: "LocalArgument", name: "pageID" },
+        l = { defaultValue: null, kind: "LocalArgument", name: "qplJoinID" },
+        s = {
+          defaultValue: null,
+          kind: "LocalArgument",
+          name: "selectedFBUserID",
+        },
+        u = {
+          defaultValue: null,
+          kind: "LocalArgument",
+          name: "shouldRemoveDirectUsersBeforeClaiming",
+        },
+        c = {
+          kind: "Variable",
+          name: "business_id",
+          variableName: "businessID",
+        },
+        d = [
+          c,
+          {
+            kind: "Variable",
+            name: "claiming_entry_point",
+            variableName: "claimingEntryPoint",
+          },
+          {
+            kind: "Variable",
+            name: "direct_users_handle",
+            variableName: "shouldRemoveDirectUsersBeforeClaiming",
+          },
+          {
+            kind: "Variable",
+            name: "ig_auth_code",
+            variableName: "igAuthCode",
+          },
+          {
+            kind: "Variable",
+            name: "ig_oidc_token",
+            variableName: "igOIDCToken",
+          },
+          {
+            kind: "Variable",
+            name: "is_mma_page_transfer",
+            variableName: "isMMAPageTransfer",
+          },
+          { kind: "Variable", name: "page_id", variableName: "pageID" },
+          { kind: "Variable", name: "qpl_join_id", variableName: "qplJoinID" },
+          {
+            kind: "Variable",
+            name: "selected_fb_user_id_for_mma_user",
+            variableName: "selectedFBUserID",
+          },
+        ],
+        m = [c],
+        p = {
+          alias: null,
+          args: m,
+          kind: "ScalarField",
+          name: "business_object_relationship_to_business",
+          storageKey: null,
+        },
+        _ = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "name",
+          storageKey: null,
+        },
+        f = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "id",
+          storageKey: null,
+        },
+        g = {
+          alias: null,
+          args: null,
+          concreteType: "AdBusiness",
+          kind: "LinkedField",
+          name: "owner_business",
+          plural: !1,
+          selections: [f, _],
+          storageKey: null,
+        },
+        h = [f],
+        y = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "__typename",
+          storageKey: null,
+        };
+      return {
+        fragment: {
+          argumentDefinitions: [e, t, r, o, a, i, l, s, u],
+          kind: "Fragment",
+          metadata: null,
+          name: "BizKitSettingsClaimPageMutation",
+          selections: [
+            {
+              alias: null,
+              args: d,
+              concreteType: "Page",
+              kind: "LinkedField",
+              name: "business_settings_add_owned_page",
+              plural: !1,
+              selections: [
+                p,
+                _,
+                g,
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "bizlink_instagram_account_for_business_page",
+                  plural: !1,
+                  selections: [
+                    {
+                      alias: null,
+                      args: m,
+                      concreteType: null,
+                      kind: "LinkedField",
+                      name: "business_user_for_business",
+                      plural: !1,
+                      selections: h,
+                      storageKey: null,
+                    },
+                  ],
+                  storageKey: null,
+                },
+              ],
+              storageKey: null,
+            },
+          ],
+          type: "Mutation",
+          abstractKey: null,
+        },
+        kind: "Request",
+        operation: {
+          argumentDefinitions: [e, i, t, r, o, u, s, a, l],
+          kind: "Operation",
+          name: "BizKitSettingsClaimPageMutation",
+          selections: [
+            {
+              alias: null,
+              args: d,
+              concreteType: "Page",
+              kind: "LinkedField",
+              name: "business_settings_add_owned_page",
+              plural: !1,
+              selections: [
+                p,
+                _,
+                g,
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "bizlink_instagram_account_for_business_page",
+                  plural: !1,
+                  selections: [
+                    y,
+                    {
+                      alias: null,
+                      args: m,
+                      concreteType: null,
+                      kind: "LinkedField",
+                      name: "business_user_for_business",
+                      plural: !1,
+                      selections: [y, f],
+                      storageKey: null,
+                    },
+                    {
+                      kind: "InlineFragment",
+                      selections: h,
+                      type: "Node",
+                      abstractKey: "__isNode",
+                    },
+                  ],
+                  storageKey: null,
+                },
+                f,
+              ],
+              storageKey: null,
+            },
+          ],
+        },
+        params: {
+          id: n("BizKitSettingsClaimPageMutation_facebookRelayOperation"),
+          metadata: {},
+          name: "BizKitSettingsClaimPageMutation",
+          operationKind: "mutation",
+          text: null,
+        },
+      };
+    })();
+    a.exports = e;
+  },
+  null,
+);

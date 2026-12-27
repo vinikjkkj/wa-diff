@@ -1,0 +1,16 @@
+__d(
+  "BusinessSensitiveActionApprovalProcess",
+  [],
+  function (t, n, r, o, a, i) {
+    var e = Object.freeze({
+      ADDITIONAL_ADMIN_APPROVAL: "ADDITIONAL_ADMIN_APPROVAL",
+      AUTHENTICITY_DYNAMIC_CHALLENGES: "AUTHENTICITY_DYNAMIC_CHALLENGES",
+      EMAIL_VERIFICATION: "EMAIL_VERIFICATION",
+      EPSILON_ENROLLMENT: "EPSILON_ENROLLMENT",
+      NONE: "NONE",
+      SYSTEM_DETERMINED_CHALLENGE: "SYSTEM_DETERMINED_CHALLENGE",
+    });
+    i.default = e;
+  },
+  66,
+);

@@ -17,9 +17,10 @@ __d(
     var e,
       s,
       u,
-      c = 50,
-      d = 1;
-    function m(e) {
+      c,
+      d = 50,
+      m = 1;
+    function p(e) {
       var t = e.filter(function (e) {
         return !o(
           "WAWebOrgAdminGroupParticipantsAction",
@@ -36,20 +37,20 @@ __d(
         }),
       };
     }
-    function p(e) {
-      return m(e).emailInvitees;
-    }
     function _(e) {
-      return d + e;
+      return p(e).emailInvitees;
     }
     function f(e) {
+      return m + e;
+    }
+    function g(e) {
       var t = o(
         "WAWebOrgAdminGroupCandidate",
       ).getOrgAdminGroupCandidateEmailInviteID(e);
       return t == null ? [] : [t];
     }
-    async function g(t, n, a) {
-      if (a.length === 0) return [];
+    async function h(t, n, a) {
+      if (a.length === 0) return { notSentIDs: [], sentIDs: [] };
       try {
         await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -75,28 +76,38 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("org-admin-create-group-invite-link-failed"),
-          a
+          { notSentIDs: a, sentIDs: [] }
         );
       }
-      return await C(t, n, a, 0);
+      return await b(t, n, a, 0);
     }
-    async function h(e, t, n) {
-      var r = new Set(await g(e, t, n.flatMap(f)));
+    async function y(e, t, n) {
+      var r = await h(e, t, n.flatMap(g)),
+        a = new Set(r.notSentIDs),
+        i = new Set(r.sentIDs);
       return (
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           e,
           t,
           n,
-          r,
+          a,
         ),
-        n.filter(function (e) {
-          return f(e).some(function (e) {
-            return r.has(e);
-          });
-        })
+        {
+          notSent: n.filter(function (e) {
+            return g(e).some(function (e) {
+              return a.has(e);
+            });
+          }),
+          removed: n.filter(function (e) {
+            return g(e).some(function (e) {
+              return !a.has(e) && !i.has(e);
+            });
+          }),
+          sentCount: i.size,
+        }
       );
     }
-    async function y(e) {
+    async function C(e) {
       try {
         var t = await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -128,9 +139,9 @@ __d(
         );
       }
     }
-    async function C(e, t, n, r) {
-      if (r >= n.length) return [];
-      var a = n.slice(r, r + c),
+    async function b(e, t, n, r) {
+      if (r >= n.length) return { notSentIDs: [], sentIDs: [] };
+      var a = n.slice(r, r + d),
         i = a;
       try {
         i = await o("WAWebOrgAdminGraphQL").sendOrgManagedGroupEmailInvites(
@@ -138,7 +149,10 @@ __d(
           t,
           a,
         );
-      } catch (e) {
+      } catch (a) {
+        var l = n.slice(r),
+          s = await v(e, l, a);
+        if (s.length < l.length) return await b(e, t, s, 0);
         o("WALogger")
           .ERROR(
             u ||
@@ -148,15 +162,58 @@ __d(
           )
           .sendLogs("org-admin-create-group-email-invites-failed");
       }
-      return i.concat(await C(e, t, n, r + c));
+      var c = await b(e, t, n, r + d),
+        m = c.notSentIDs,
+        p = c.sentIDs;
+      return {
+        notSentIDs: i.concat(m),
+        sentIDs: a
+          .filter(function (e) {
+            return !i.includes(e);
+          })
+          .concat(p),
+      };
     }
-    ((l.splitOrgAdminGroupMembers = m),
-      (l.getOrgAdminGroupEmailInvitees = p),
-      (l.getOrgAdminGroupMemberCountAtEmailInvite = _),
-      (l.getEmailInviteRosterEntryIDs = f),
-      (l.sendEmailInvites = g),
-      (l.resendEmailInvites = h),
-      (l.copyOrgManagedGroupInviteLink = y));
+    async function v(e, t, n) {
+      if (!(n instanceof Error) || n.message !== "INVALID_ROSTER_ENTRY")
+        return t;
+      try {
+        var a = await o("WAWebOrgAdminGraphQL").loadOrgAdminRoster(e),
+          i = a.entries,
+          l = a.isTruncated,
+          s = new Set(
+            i.map(function (e) {
+              var t = e.id;
+              return t;
+            }),
+          );
+        return l
+          ? t
+          : t.filter(function (e) {
+              return s.has(e);
+            });
+      } catch (e) {
+        return (
+          o("WALogger")
+            .ERROR(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "[org-admin] organization list for group email invites failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("org-admin-group-email-invites-list-failed"),
+          t
+        );
+      }
+    }
+    ((l.splitOrgAdminGroupMembers = p),
+      (l.getOrgAdminGroupEmailInvitees = _),
+      (l.getOrgAdminGroupMemberCountAtEmailInvite = f),
+      (l.getEmailInviteRosterEntryIDs = g),
+      (l.sendEmailInvites = h),
+      (l.resendEmailInvites = y),
+      (l.copyOrgManagedGroupInviteLink = C));
   },
   98,
 );

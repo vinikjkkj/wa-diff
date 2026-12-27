@@ -1,0 +1,53 @@
+__d(
+  "BusinessSensitiveActionType",
+  [],
+  function (t, n, r, o, a, i) {
+    var e = Object.freeze({
+      ACCEPT_TRUSTED_RELATION: "accept_trusted_relation",
+      ACTIVATE_TRUSTED_EMAIL: "activate_trusted_email",
+      AD_ACCOUNT_SECURITY_SETTINGS: "ad_account_security_settings",
+      ADD_ASSET_TO_ASSETS: "add_asset_to_assets",
+      ADS_MANAGER_ADS_CREATION: "ads_manager_ads_creation",
+      ADS_MANAGER_ADS_CREATION_V2: "ads_manager_ads_creation_v2",
+      BULK_UPDATE_USER_PERMISSION: "bulk_update_user_permission",
+      BUSINESS_ADD_AD_ACCOUNT: "business_add_ad_account",
+      BUSINESS_ADD_BUSINESS_ASSET_GROUP: "business_add_business_asset_group",
+      BUSINESS_ADD_USER_TO_ROLE_ON_AD_ACCOUNT:
+        "business_add_user_to_role_on_ad_account",
+      BUSINESS_ADD_USER_TO_ROLE_ON_BUSINESS_ASSET_GROUP:
+        "business_add_user_to_role_on_business_asset_group",
+      BUSINESS_ADD_USER_TO_ROLE_ON_PAGE: "business_add_user_to_role_on_page",
+      BUSINESS_BULK_REMOVE_USERS: "business_bulk_remove_users",
+      BUSINESS_CLAIM: "business_claim",
+      BUSINESS_INVITE_CREATION: "business_invitation_creation",
+      BUSINESS_NAME_CHANGE: "business_name_change",
+      BUSINESS_REMOVE_USER: "business_remove_user",
+      BUSINESS_SECURE_REFUND: "business_secure_refund",
+      BUSINESS_UPDATE_USER_ROLE_ON_AD_ACCOUNT:
+        "business_update_user_role_on_ad_account",
+      CLAIM_IG_ACCOUNT: "claim_ig_account",
+      CREATE_WORK_ACCOUNT: "create_work_account",
+      DEACTIVATE_TRUSTED_EMAIL_SETTINGS: "deactivate_trusted_email_settings",
+      DEACTIVATE_USER: "deactivate_user",
+      DELETE_SSO_SETTINGS: "delete_sso_settings",
+      DOMAIN_VERIFICATION: "domain_verificatoin",
+      ENTERPRISE_BUSINESS_CREATION: "enterprise_business_creation",
+      GEN_SYSTEM_TOKEN: "gen_system_token",
+      MMA_ENABLE_PRODUCT: "mma_enable_product",
+      REMOVE_EXTERNAL_USER: "remove_external_user",
+      SHARE_AD_ACCOUNT: "share_ad_account",
+      SHARE_BUSINESS_ASSET_GROUP: "share_business_asset_group",
+      SHARE_CREDIT_LINE: "share_credit_line",
+      TEST_VERIFICATION: "test_verification",
+      UPDATE_DOMAIN_PROTECTION: "update_domain_protection",
+      UPDATE_EXTERNAL_RELATIONSHIP_ROLES: "update_external_relationship_roles",
+      UPDATE_PASSKEY_SETTINGS: "update_passkey_settings",
+      UPDATE_SSO_SETTINGS: "update_sso_settings",
+      UPDATE_TWO_FACTOR_SETTINGS: "update_two_factor_settings",
+      UPDATE_USER_PERMISSION: "update_user_permission",
+      VERIFY_USER_SESSION: "verify_user_session",
+    });
+    i.default = e;
+  },
+  66,
+);

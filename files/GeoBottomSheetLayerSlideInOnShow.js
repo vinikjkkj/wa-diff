@@ -1,6 +1,6 @@
 __d(
   "GeoBottomSheetLayerSlideInOnShow",
-  ["csx", "cx", "Style", "SubscriptionsHandler", "autoFlipStyleProps"],
+  ["csx", "cx", "Style", "SubscriptionsHandler"],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     var e = 600,
@@ -75,7 +75,7 @@ __d(
               t = 40,
               n = this.$1.getContentRoot(),
               o = this.$1.getWidth(),
-              a = r("autoFlipStyleProps")({
+              a = {
                 borderRadius: "8px 8px 0px 0px",
                 bottom: "0px",
                 height: "calc(100% - " + t + "px)",
@@ -84,10 +84,9 @@ __d(
                 margin: "0 auto",
                 right: e + "px",
                 width: "calc(100% - " + e * 2 + "px)",
-              }),
+              },
               i = { maxWidth: o + "px" };
             n != null &&
-              a != null &&
               (r("Style").apply(n, a), o != null && r("Style").apply(n, i));
           }),
           (n.$5 = function () {

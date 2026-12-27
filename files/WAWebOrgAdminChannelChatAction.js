@@ -4,7 +4,6 @@ __d(
     "WAJids",
     "WALogger",
     "WAWebChatEntryPoint",
-    "WAWebDrawerManager",
     "WAWebFollowNewsletter",
     "WAWebLoadNewsletterPreviewChatAction",
     "WAWebNewsletterCollection",
@@ -48,7 +47,7 @@ __d(
         );
     }
     function d(t, n) {
-      if ((o("WAWebDrawerManager").DrawerManager.closeDrawerMid(), n == null)) {
+      if (n == null) {
         o("WAWebOpenNewsletterPreviewChat").openNewsletterPreviewChat({
           chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.InfoDrawer,
           discoverySurface: o("WAWebWamEnumTsSurface").TS_SURFACE

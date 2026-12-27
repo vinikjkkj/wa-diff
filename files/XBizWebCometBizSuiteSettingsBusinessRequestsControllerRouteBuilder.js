@@ -1,0 +1,14 @@
+__d(
+  "XBizWebCometBizSuiteSettingsBusinessRequestsControllerRouteBuilder",
+  ["jsRouteBuilder"],
+  function (t, n, r, o, a, i, l) {
+    var e = r("jsRouteBuilder")(
+        "/latest/settings/requests/",
+        Object.freeze({}),
+        void 0,
+      ),
+      s = e;
+    l.default = s;
+  },
+  98,
+);

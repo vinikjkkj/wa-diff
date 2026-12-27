@@ -4,6 +4,8 @@ __d(
     "AdsErrorBoundary.react",
     "AdsProgressDialog.react",
     "CometPlaceholder.react",
+    "CometSSRInitData",
+    "CometSSRRenderingStateHooks",
     "FluxContainer",
     "LoadingMarkerArea.react",
     "lazyLoadComponent",
@@ -16,34 +18,34 @@ __d(
     function u(e) {
       var t = e.loader,
         n = e.placeholderComponent,
-        o = e.shouldPreload,
-        a = e.shouldShow,
-        l = e.stores,
-        u = r("lazyLoadComponent")(t),
-        c = (function (e) {
-          function c() {
+        a = e.shouldPreload,
+        l = e.shouldShow,
+        u = e.stores,
+        c = r("lazyLoadComponent")(t),
+        d = (function (e) {
+          function o() {
             for (
-              var t, n = arguments.length, r = new Array(n), o = 0;
-              o < n;
-              o++
+              var t, n = arguments.length, r = new Array(n), a = 0;
+              a < n;
+              a++
             )
-              r[o] = arguments[o];
+              r[a] = arguments[a];
             return (
               (t = e.call.apply(e, [this].concat(r)) || this),
-              (t.state = c.calculateState()),
+              (t.state = o.calculateState()),
               babelHelpers.assertThisInitialized(t) ||
                 babelHelpers.assertThisInitialized(t)
             );
           }
-          (babelHelpers.inheritsLoose(c, e),
-            (c.calculateState = function () {
-              var e = a();
-              return { shouldLoad: e || !!(o && o()), shouldShow: e };
+          (babelHelpers.inheritsLoose(o, e),
+            (o.calculateState = function () {
+              var e = l();
+              return { shouldLoad: e || !!(a && a()), shouldShow: e };
             }),
-            (c.getStores = function () {
-              return l;
+            (o.getStores = function () {
+              return u;
             }));
-          var d = c.prototype;
+          var d = o.prototype;
           return (
             (d.render = function () {
               if (!this.state.shouldLoad) return null;
@@ -57,16 +59,23 @@ __d(
                     fallback:
                       this.state.shouldShow && e != null ? s.jsx(e, {}) : null,
                     name: i.id,
-                    children: s.jsx(u, babelHelpers.extends({}, this.props)),
+                    children: s.jsx(c, babelHelpers.extends({}, this.props)),
                   }),
                 }),
               });
             }),
-            c
+            o
           );
         })(s.PureComponent),
-        d = r("FluxContainer").create(c);
-      return ((d.displayName = "LazyContainer(" + t.getModuleId() + ")"), d);
+        m = r("FluxContainer").create(d);
+      m.displayName = "LazyContainer(" + t.getModuleId() + ")";
+      function p(e) {
+        var t = o("CometSSRRenderingStateHooks").useIsClientRendering();
+        return o("CometSSRInitData").isDocumentServerRendered() && !t
+          ? null
+          : s.jsx(m, babelHelpers.extends({}, e));
+      }
+      return ((p.displayName = p.name + " [from " + i.id + "]"), p);
     }
     function c(e) {
       return u({
@@ -74,12 +83,9 @@ __d(
         shouldPreload: e.shouldPreload,
         shouldShow: e.shouldShow,
         stores: e.stores,
-        placeholderComponent:
-          e.disablePlaceholder === !0
-            ? null
-            : function () {
-                return s.jsx(r("AdsProgressDialog.react"), { shown: !0 });
-              },
+        placeholderComponent: function () {
+          return s.jsx(r("AdsProgressDialog.react"), { shown: !0 });
+        },
       });
     }
     ((l.create = u), (l.createForDialog = c));

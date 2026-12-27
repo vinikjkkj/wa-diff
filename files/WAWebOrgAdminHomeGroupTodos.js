@@ -70,7 +70,7 @@ __d(
             {
               Icon: r("WDSIconIcGroup.react"),
               actionLabel: f(),
-              body: _(),
+              body: s._(/*BTDS*/ "", [s._plural(i)]),
               ids: a.map(function (t) {
                 var n = t.gid;
                 return e + ":at_member_limit:" + n;

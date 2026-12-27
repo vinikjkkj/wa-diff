@@ -1,0 +1,122 @@
+__d(
+  "BusinessVerificationUIType",
+  [],
+  function (t, n, r, o, a, i) {
+    var e = Object.freeze({
+      ACCOUNT_QUALITY: "account_quality",
+      ACCOUNT_QUALITY_L3: "account_quality_l3",
+      ACCOUNT_QUALITY_L3_RIGHT_SIDEBAR_WIDGET:
+        "account_quality_l3_right_sidebar_widget",
+      ACCOUNT_QUALITY_MOBILE: "account_quality_mobile",
+      ACCOUNT_QUALITY_PAID_ACTOR_ONBOARDING:
+        "account_quality_paid_actor_onboarding",
+      AD_ACCOUNT_SETTINGS: "ad_account_settings",
+      ADS_MANAGER_ACCOUNT_OVERVIEW_SYD: "ads_manager_account_overview_syd",
+      ADS_MANAGER_AD_CREATION: "ads_manager_ad_creation",
+      ADS_MANAGER_AYMT_GLOBAL_BANNER: "ads_manager_aymt_global_banner",
+      ADS_MANAGER_CAMPAIGN_MANAGER_BANNER:
+        "ads_manager_campaign_manager_banner",
+      ADS_MANAGER_FEDERAL_INFORM_ONE_CLICK:
+        "ads_manager_federal_inform_one_click",
+      ADS_MANAGER_FEDERAL_INFORM_ONE_CLICK_EDIT_HANDOFF_TO_COMMERCE_MANAGER:
+        "ads_manager_federal_inform_one_click_edit_handoff_to_commerce_manager",
+      AI_DEV_CENTER: "ai_dev_center",
+      AYMT_ADS_MANAGER: "aymt_ads_manager",
+      BILLING_HUB: "billing_hub",
+      BILLING_HUB_SPEND_MORE_WIZARD_HANDOFF:
+        "billing_hub_spend_more_wizard_handoff",
+      BILLING_SPEND_MORE: "billing_spend_more",
+      BLUE_BADGE: "blue_badge",
+      BUSINESS_MANAGER: "business_manager",
+      BUSINESS_MANAGER_MULTI_PRODUCT_STATUS_CARD:
+        "business_manager_multi_product_status_card",
+      COMMERCE_MANAGER: "commerce_manager",
+      COMMERCE_MANAGER_FEDERAL_INFORM_ONE_CLICK:
+        "commerce_manager_federal_inform_one_click",
+      COMMERCE_MANAGER_FEDERAL_INFORM_ONE_CLICK_EDIT:
+        "commerce_manager_federal_inform_one_click_edit",
+      COMMERCE_MANAGER_LEFT_COLUMN: "commerce_manager_left_column",
+      COMMERCE_MANAGER_RIGHT_COLUMN: "commerce_manager_right_column",
+      COMMERCE_MANAGER_SETTINGS_LEGAL_FEDERAL_INFORM:
+        "commerce_manager_settings_legal_federal_inform",
+      COMMERCE_MANAGER_STEPPER: "commerce_manager_stepper",
+      COMMERCE_MANAGER_TOP_BANNER: "commerce_manager_top_banner",
+      CPO: "CPO",
+      CPO_COMET: "cpo_comet",
+      DEV_HUB_BUSINESS_VERIFICATION: "dev_hub_business_verification",
+      DEVELOPER_PLATFORM_ONBOARDING_WHATSAPP_BUSINESS:
+        "developer_platform_onboarding_whatsapp_business",
+      FB_MOBILE: "fb_mobile",
+      FB_MOBILE_MV4B: "fb_mobile_mv4b",
+      FB_MOBILE_SHOPS_AYMT: "fb_mobile_shops_aymt",
+      FB_MOBILE_SHOPS_ONBOARDING: "fb_mobile_shops_onboarding",
+      FB_MOBILE_SHOPS_PREVIEW_PAGE: "fb_mobile_shops_preview_page",
+      FED_INFORM_EMAIL: "fed_inform_email",
+      FED_INFORM_MBS_GUIDANCE_CARD: "fed_inform_mbs_guidance_card",
+      FED_INFORM_SHOPIFY_BANNER: "fed_inform_shopify_banner",
+      FED_INFORM_SHOPIFY_MODEL: "fed_inform_shopify_model",
+      FEV: "FEV",
+      FEV_COMET: "FEV_COMET",
+      FINANCIAL_SERVICES: "financial_services",
+      FLEX_BILLING_DESKTOP: "flex_billing_desktop",
+      FLEX_BILLING_MOBILE: "flex_billing_mobile",
+      G2_EXTERNAL_VENDOR_REVIEW: "g2_external_vendor_review",
+      GAME_RESOLUTION: "game_resolution",
+      IDES_COMET: "ides_comet",
+      IG_LWI_MOBILE: "ig_lwi_mobile",
+      IG_MOBILE: "ig_mobile",
+      IG_MOBILE_MV4B: "ig_mobile_mv4b",
+      IG_WEB: "ig_web",
+      INTERNAL_TOOL_GEODESIC: "internal_tool_geodesic",
+      LWI_COMET: "lwi_comet",
+      LWI_MOBILE: "lwi_mobile",
+      MARKETPLACE_COMET: "marketplace_comet",
+      MBS_SETTINGS_MULTI_PRODUCT_STATUS_CARD:
+        "mbs_settings_multi_product_status_card",
+      MBS_SETTINGS_VERIFICATION_CENTER_VIA_CX_INSIGHTS:
+        "mbs_settings_verification_center_via_cx_insights",
+      MFT_CREATOR_PAYOUT: "mft_creator_payout",
+      MFT_PHONE_VERIFICATION_BILLING_WIZARD:
+        "mft_phone_verification_billing_wizard",
+      MONTHLY_INVOICING_BM: "monthly_invoicing_bm",
+      MV4B_MBS_SETTINGS: "mv4b_mbs_settings",
+      NOT_AVAILABLE_PREAUTHORIZATION: "not_available_preauthorization",
+      OCULUS_DEVELOPER_DASHBOARD: "oculus_developer_dashboard",
+      ONBOARDING_EFFICIENCY_TOOL: "onboarding_efficiency_tool",
+      PAGE_ADMIN_MANAGE_SHOP: "page_admin_manage_shop",
+      PAGE_ADMIN_WELCOME_TO_SHOP: "page_admin_welcome_to_shop",
+      PAYMENT_SETTINGS: "payment_settings",
+      PAYOUTS: "payouts",
+      PAYOUTS_COMET: "payouts_comet",
+      PREAUTHORIZATION_LFV: "preauthorization_lfv",
+      SHOPIFY_META_APP: "shopify_meta_app",
+      SHOPIFY_META_APP_FEDERAL_INFORM_ONE_CLICK:
+        "shopify_meta_app_federal_inform_one_click",
+      SHOPIFY_META_APP_FEDERAL_INFORM_ONE_CLICK_EDIT:
+        "shopify_meta_app_federal_inform_one_click_edit",
+      SHOPIFY_META_APP_FEDERAL_INFORM_ONE_CLICK_EDIT_HANDOFF_TO_COMMERCE_MANAGER:
+        "shopify_meta_app_federal_inform_one_click_edit_handoff_to_commerce_manager",
+      STANDALONE_EMAIL_VERIFICATION: "standalone_email_verification",
+      STANDALONE_XFAC_TRUSTLY: "standalone_xfac_trustly",
+      WA_MOBILE_MV4B: "wa_mobile_mv4b",
+      WA_SMB_BB_PRO: "wa_smb_bb_pro",
+      WA_SMB_MOBILE_BB_PRO: "wa_smb_mobile_bb_pro",
+      WA_SMB_PROSUB_BIZ: "wa_smb_prosub_biz",
+      WA_WEB_META_ONE: "wa_web_meta_one",
+      WABA_BSP: "waba_bsp",
+      WEARABLES_DEV_CENTER: "wearables_dev_center",
+      ACCOUNT_QUALITY_COMET: "account_quality_comet",
+      ADVERTISER_SETTINGS_PAGE: "advertiser_settings_page",
+      BUSINESS_MANAGER_COMET: "business_manager_comet",
+      BUSINESS_SUPPORT_HOME: "business_support_home",
+      FB_MOBILE_ADVERTISER_VERIFICATION: "fb_mobile_advertiser_verification",
+      IG_MOBILE_ADVERTISER_VERIFICATION: "ig_mobile_advertiser_verification",
+      INTERNAL_TOOL: "internal_tool",
+      LWI_MBS: "lwi_mbs",
+      MBS_SETTINGS_VERIFICATION_CENTER: "mbs_settings_verification_center",
+      VERIFICATION_HUB: "verification_hub",
+    });
+    i.default = e;
+  },
+  66,
+);

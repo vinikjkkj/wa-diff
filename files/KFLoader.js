@@ -50,26 +50,26 @@ __d(
       r("KFManifest")(n, t);
     }
     function _(e, t, n, r, a) {
-      t = t || e.defaultScene();
-      var i = e.scenes(t),
-        l = r.createEntity();
-      n && r.addComponent(l, o("KFComponentNames").ROOT);
-      var s = r.addComponent(
-        l,
+      var i = t || e.defaultScene(),
+        l = e.scenes(i),
+        s = r.createEntity();
+      n && r.addComponent(s, o("KFComponentNames").ROOT);
+      var u = r.addComponent(
+        s,
         o("KFComponentNames").SCENE,
         [],
-        i.duration() * 1e3,
-        i.frameRate(),
-        F(i.size()),
+        l.duration() * 1e3,
+        l.frameRate(),
+        F(l.size()),
       );
       return (
-        g(e, l, r, i.rootLayer(), s, a),
-        s.setEntities(
-          s.getEntities().sort(function (e, t) {
+        g(e, s, r, l.rootLayer(), u, a),
+        u.setEntities(
+          u.getEntities().sort(function (e, t) {
             return f(r, e) < f(r, t) ? -1 : 1;
           }),
         ),
-        l
+        s
       );
     }
     function f(e, t) {
@@ -77,15 +77,15 @@ __d(
       return n ? n.zIndex : -1 / 0;
     }
     function g(e, t, n, r, o, a, i) {
-      ((t = t || n.createEntity()),
-        i || o.addEntity(t),
-        y(t, n, r),
-        k(t, n, r),
-        b(t, n, r),
-        $(t, n, r),
-        U(t, n, r, a));
-      var l = E(t, n, r);
-      return (h(e, t, n, r, o, a, l || i), t);
+      var l = t || n.createEntity();
+      (i || o.addEntity(l),
+        y(l, n, r),
+        k(l, n, r),
+        b(l, n, r),
+        $(l, n, r),
+        U(l, n, r));
+      var s = E(l, n, r);
+      return (h(e, l, n, r, o, a, s || i), l);
     }
     function h(e, t, n, r, a, i, l) {
       var s,
@@ -516,9 +516,9 @@ __d(
     function q(e) {
       return R(e, W);
     }
-    function U(e, t, n, r) {
-      var a = n.bitmapIndex();
-      a !== -1 && t.addComponent(e, o("KFComponentNames").IMAGE, a);
+    function U(e, t, n) {
+      var r = n.bitmapIndex();
+      r !== -1 && t.addComponent(e, o("KFComponentNames").IMAGE, r);
     }
     function V(e, t) {
       var n = e.assets();
@@ -544,7 +544,7 @@ __d(
         return t.createImageBitmap
           ? t
               .createImageBitmap(s, 0, 0, u, c)
-              .catch(function (e) {
+              .catch(function () {
                 return z(s, u, c);
               })
               .then(function (e) {
@@ -570,7 +570,7 @@ __d(
         ((a.onload = function () {
           return e({ src: a, width: r, height: o });
         }),
-          (a.onerror = function (e) {
+          (a.onerror = function () {
             return n("Decode: error requesting image uri " + t);
           }),
           (a.src = t));

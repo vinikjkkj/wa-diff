@@ -14,15 +14,16 @@ __d(
       var n = t.actorEnvironmentKey,
         r = t.actorID,
         a = t.createMultiActorEnvironmentConfig,
-        i = n != null ? n : null,
-        l = e.get(i);
+        i = t.options,
+        l = n != null ? n : null,
+        s = e.get(l);
       return (
-        l == null &&
-          ((l = new (o(
+        s == null &&
+          ((s = new (o(
             "relay-runtime/multi-actor-environment",
-          ).MultiActorEnvironment)(a({ actorEnvironmentKey: i }))),
-          e.set(i, l)),
-        l.forActor(r)
+          ).MultiActorEnvironment)(a({ actorEnvironmentKey: l, options: i }))),
+          e.set(l, s)),
+        s.forActor(r)
       );
     }
     ((l.commitMultiActorUpdate = s), (l.forActor = u));

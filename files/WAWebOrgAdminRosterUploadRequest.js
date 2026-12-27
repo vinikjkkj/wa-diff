@@ -25,97 +25,104 @@ __d(
     }
     function _(e) {
       var t = e.holds,
-        n = e.memberDirectoryEnabled,
-        r = e.memberTagNames,
-        a = r === void 0 ? d : r,
-        i = e.memberTagOptions,
-        l = e.mode,
-        s = e.plan,
-        u = e.roster,
-        m = e.rosterStatus,
-        p = l === "replace",
-        _ = p
+        n = e.knownMemberTagNames,
+        r = e.memberDirectoryEnabled,
+        a = e.memberTagNames,
+        i = a === void 0 ? d : a,
+        l = e.memberTagOptions,
+        s = e.mode,
+        u = e.plan,
+        m = e.roster,
+        p = e.rosterStatus,
+        _ = s === "replace",
+        g = _
           ? o(
               "WAWebOrgAdminRosterUploadPlan",
-            ).getOrgAdminRosterUploadPeopleNotInFile(s, u)
+            ).getOrgAdminRosterUploadPeopleNotInFile(u, m)
           : c,
-        g = s.added.filter(function (e) {
+        y = u.added.filter(function (e) {
           var n = e.rowNumber;
           return !t.rows.has(n);
         }),
-        y = s.updated.filter(function (e) {
+        v = u.updated.filter(function (e) {
           var n = e.rowNumber;
           return !t.rows.has(n);
         }),
-        v = _.removed.filter(function (e) {
+        R = g.removed.filter(function (e) {
           var n = e.id;
           return !t.people.has(n);
         }),
-        R = [].concat(g, y),
-        L = R.length + v.length > 0,
-        E = L ? l : "append",
-        k = u.length - v.length + g.length,
-        I = f(n),
-        T = new Set(i),
-        D = Array.from(
+        L = [].concat(y, v),
+        E = L.length + R.length > 0,
+        k = E ? s : "append",
+        I = m.length - R.length + y.length,
+        T = f(r),
+        D = new Set(l),
+        x = Array.from(
           new Set(
-            R.filter(function (e) {
+            L.filter(function (e) {
               var t = e.changes,
                 n = e.match;
               return n == null || t.includes("member_tag");
             }).flatMap(function (e) {
               var t = e.entry.memberTag;
-              return t == null || T.has(t) ? [] : [t];
+              return t == null || D.has(t) ? [] : [t];
             }),
           ),
         ),
-        x = n && D.length > 0;
+        $ = r && x.length > 0;
       return {
         blocker: S({
-          entryCount: k,
-          maxEntryCount: I,
-          memberTagCount: i.length + D.length,
-          rosterStatus: m,
-          savesMemberTags: x,
+          entryCount: I,
+          maxEntryCount: T,
+          memberTagCount: l.length + x.length,
+          rosterStatus: p,
+          savesMemberTags: $,
         }),
         counts: {
-          added: g.length,
+          added: y.length,
           notImported:
-            s.incomplete.length + s.unnamed.length + s.repeated.length,
-          removed: v.length,
-          skippedPhones: [].concat(R, s.unchanged).filter(function (e) {
+            u.incomplete.length + u.unnamed.length + u.repeated.length,
+          removed: R.length,
+          skippedPhones: [].concat(L, u.unchanged).filter(function (e) {
             var t = e.isPhoneSkipped;
             return t;
           }).length,
-          updated: y.length,
+          updated: v.length,
         },
-        maxRosterEntries: I,
-        memberTagNames: a,
-        newMemberTags: D,
-        notInFile: _,
+        maxRosterEntries: T,
+        memberTagNames: i,
+        newMemberTags: x,
+        notInFile: g,
         request: {
-          entries: R.map(function (e) {
+          entries: L.map(function (e) {
             var t = e.entry;
             return t;
           }),
-          inviteEmails: n ? h(g, y, v, u) : [],
-          memberTagNames: Object.keys(a).length === 0 ? void 0 : a,
-          memberTagOptions: i,
+          inviteEmails: r ? h(y, v, R, m) : [],
+          isCompleteList: _,
+          knownMemberTagNames: n,
+          memberTagNames: Object.keys(i).length === 0 ? void 0 : i,
+          memberTagOptions: l,
           memberTagOptionsInUse: b(
-            E,
-            n,
-            babelHelpers.extends({}, s, { added: g, updated: y }),
-            u,
-            v,
+            k,
+            r,
+            babelHelpers.extends({}, u, { added: y, updated: v }),
+            m,
+            R,
           ),
-          mode: E,
-          newMemberTagOptions: x ? D : [],
-          removes: v,
-          roster: u,
-          updates: R.map(C),
+          mode: k,
+          newMemberTagOptions: $ ? x : [],
+          removes: R,
+          roster: m,
+          unchanged: u.unchanged.flatMap(function (e) {
+            var t = e.match;
+            return t != null ? t : [];
+          }),
+          updates: L.map(C),
         },
-        rosterCount: k,
-        rowNumbers: R.map(function (e) {
+        rosterCount: I,
+        rowNumbers: L.map(function (e) {
           var t = e.rowNumber;
           return t;
         }),

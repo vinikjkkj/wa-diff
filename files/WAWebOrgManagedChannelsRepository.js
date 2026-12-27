@@ -162,12 +162,15 @@ __d(
       }
     }
     function $(e) {
-      var t = w(A(e).channels);
+      var t = A(e),
+        n = t.channels,
+        r = t.status,
+        o = w(n);
       return (
         F(e, {
-          channels: t,
+          channels: o,
           error: null,
-          status: t.length === 0 ? "loading" : "refreshing",
+          status: r === "ready" || o.length > 0 ? "refreshing" : "loading",
         }),
         P(e)
       );

@@ -1,0 +1,35 @@
+__d(
+  "adsULBusinessConsoleUIFields",
+  [],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    a.exports = {
+      ACTUAL_EVENT_TIME: "actual_event_time",
+      BUSINESS_CONSOLE_ID: "business_console_id",
+      BUSINESS_ID: "business_id",
+      BUSINESS_IDS_IN_BULK_ACTION: "business_ids_in_bulk_action",
+      EVENT_CATEGORY: "event_category",
+      EVENT_NAME: "event_name",
+      FLOW_SESSION_ID: "flow_session_id",
+      FLOW_SESSION_IDS: "flow_session_ids",
+      MANUAL_MIGRATION_ATTEMPT_ID: "manual_migration_attempt_id",
+      MESSAGE: "message",
+      NEXT_STEP: "next_step",
+      PEOPLE_ABSOLUTE_START_INDEX: "people_absolute_start_index",
+      PEOPLE_FILTERS_ACTIVE: "people_filters_active",
+      PEOPLE_HAS_NEXT: "people_has_next",
+      PEOPLE_PAGE_ORDINAL: "people_page_ordinal",
+      PEOPLE_QUERY_ID: "people_query_id",
+      PEOPLE_RETURNED_COUNT: "people_returned_count",
+      PEOPLE_SEARCH_ACTIVE: "people_search_active",
+      PEOPLE_SESSION_ID: "people_session_id",
+      PREVIOUS_STEP: "previous_step",
+      SESSION_ID: "session_id",
+      TIME_SINCE_LOAD: "time_since_load",
+      URI_DOMAIN_PATH: "uri_domain_path",
+      VITAL: "vital",
+      WEBSESSION_ID: "websession_id",
+    };
+  },
+  null,
+);

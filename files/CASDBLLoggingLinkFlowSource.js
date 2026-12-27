@@ -1,0 +1,43 @@
+__d(
+  "CASDBLLoggingLinkFlowSource",
+  ["$InternalEnum"],
+  function (t, n, r, o, a, i) {
+    var e = n("$InternalEnum")({
+        PAGE_SETTINGS: "page_settings",
+        UNIFIED_INBOX: "unified_inbox",
+        PAGES_MANAGER_APP: "pages_manager_app",
+        BIZ_APP: "biz_app",
+        BIZ_WEB: "biz_web",
+        BIZ_MANAGER: "biz_manager",
+        ADS_MANAGER_APP: "ads_manager_app",
+        ADS_MANAGER: "ads_manager",
+        FB_APP: "fb_app",
+        MSITE: "msite",
+        AYMT_LINK_CONFIRMATION_MOBILE: "aymt_link_confirmation_mobile",
+        AYMT_LINK_CONFIRMATION_WWW: "aymt_link_confirmation_www",
+        PROFILE_PLUS_ON_COMET: "profile_plus_on_comet",
+        INSTAGRAM: "instagram",
+        FB_WWW: "fb_www",
+        COMET: "comet",
+        INTEGRATION_TEST: "INTEGRATION_TEST",
+        MEDIA_MANAGER_WWW: "media_manager_www",
+        BUSINESS_CENTRAL_IDENTITY_CREATION:
+          "BUSINESS_CENTRAL_IDENTITY_CREATION",
+        SHOPIFY_META_APP: "shopify_meta_app",
+        COMMERCE: "commerce",
+        WHATSAPP_SMB: "whatsapp_smb",
+        IG_APP: "ig_app",
+        IG_WEB: "ig_web",
+        FBL4B: "fbl4b",
+        MAIBA_BUSINESS_SETUP: "maiba_business_setup",
+        INTERNAL_TOOL: "internal_tool",
+        ENT_INTEGRITY: "ent_integrity",
+        EXAMPLE: "example",
+        PAGE_WA_LINKING_PLACEHOLDER: "page_wa_linking_placeholder",
+        UNKNOWN_DO_NOT_USE: "unknown_do_not_use",
+      }),
+      l = e;
+    i.default = l;
+  },
+  66,
+);
