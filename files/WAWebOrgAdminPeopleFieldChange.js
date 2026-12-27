@@ -86,7 +86,33 @@ __d(
         }),
       ).size;
     }
-    function d(e, t, n) {
+    function d(e) {
+      var t = e.roster,
+        n = e.updates,
+        r = new Map(
+          t.map(function (e) {
+            var t = e.id,
+              n = e.memberLID;
+            return [t, n != null ? n : t];
+          }),
+        ),
+        o = new Map(
+          n.flatMap(function (e, t) {
+            var n = e == null ? null : r.get(e.id);
+            return n == null ? [] : [[n, t]];
+          }),
+        );
+      return function (e) {
+        return {
+          done: Array.from(o.values()).filter(function (t) {
+            return t < e;
+          }).length,
+          total: o.size,
+          type: "change",
+        };
+      };
+    }
+    function m(e, t, n) {
       var r = e.field,
         a = e.values,
         i = new Map(
@@ -100,13 +126,13 @@ __d(
         var s,
           u = l.memberLID,
           c = u != null && i.has(u) ? u : l;
-        i.set(c, (s = m(l, r)) != null ? s : i.get(c));
+        i.set(c, (s = p(l, r)) != null ? s : i.get(c));
       }
       var d = new Map();
-      for (var p of i.values())
-        if (p != null) {
+      for (var m of i.values())
+        if (m != null) {
           var _;
-          d.set(p, ((_ = d.get(p)) != null ? _ : 0) + 1);
+          d.set(m, ((_ = d.get(m)) != null ? _ : 0) + 1);
         }
       var f = new Map(
           a.map(function (e) {
@@ -140,10 +166,10 @@ __d(
       }
       return g;
     }
-    function m(e, t) {
+    function p(e, t) {
       return t === "member_tag" ? e.memberTag : e.secondaryMemberTag;
     }
-    function p(e, t, n) {
+    function _(e, t, n) {
       var r = e.memberDirectoryEnabled,
         a = e.memberTagOptions,
         i = e.roster,
@@ -167,11 +193,11 @@ __d(
         roster: i,
         updates: l.map(function (e) {
           var r = e.id;
-          return C(r, t, n.get(r));
+          return b(r, t, n.get(r));
         }),
       };
     }
-    function _(e, t) {
+    function f(e, t) {
       var n =
         e === "member_tag"
           ? t == null
@@ -186,7 +212,7 @@ __d(
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
-    function f(e, t) {
+    function g(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -217,17 +243,17 @@ __d(
         );
       })(e);
     }
-    function g() {
+    function h() {
       return s._(/*BTDS*/ "");
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._plural(n, "number"),
         s._param("field name", e),
         s._param("value", t),
       ]);
     }
-    function y(e, t, n, r) {
+    function C(e, t, n, r) {
       return s._(/*BTDS*/ "", [
         s._param("number of people changed", n, [0]),
         s._plural(r, "number of people to change"),
@@ -235,7 +261,7 @@ __d(
         s._param("value", t),
       ]);
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       return {
         id: e,
         lastName: null,
@@ -249,14 +275,15 @@ __d(
     ((l.getOrgAdminPeopleFieldChoices = e),
       (l.getOrgAdminPeopleFieldTarget = u),
       (l.countOrgAdminRosterPeople = c),
-      (l.getOrgAdminPeopleFieldCounts = d),
-      (l.getOrgAdminPeopleFieldValue = m),
-      (l.getOrgAdminPeopleFieldRequest = p),
-      (l.getOrgAdminPeopleFieldChangeTitle = _),
-      (l.getOrgAdminPeopleFieldSaveError = f),
-      (l.getOrgAdminPeopleFieldSaveFailedMessage = g),
-      (l.getOrgAdminPeopleFieldChangedMessage = h),
-      (l.getOrgAdminPeopleFieldPartlyChangedMessage = y));
+      (l.trackOrgAdminPeopleFieldChange = d),
+      (l.getOrgAdminPeopleFieldCounts = m),
+      (l.getOrgAdminPeopleFieldValue = p),
+      (l.getOrgAdminPeopleFieldRequest = _),
+      (l.getOrgAdminPeopleFieldChangeTitle = f),
+      (l.getOrgAdminPeopleFieldSaveError = g),
+      (l.getOrgAdminPeopleFieldSaveFailedMessage = h),
+      (l.getOrgAdminPeopleFieldChangedMessage = y),
+      (l.getOrgAdminPeopleFieldPartlyChangedMessage = C));
   },
   226,
 );

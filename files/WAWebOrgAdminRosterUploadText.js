@@ -23,7 +23,7 @@ __d(
             ])
           : null,
         e.emailText,
-        v(e.phoneText),
+        t || !e.isPhoneSkipped ? v(e.phoneText) : null,
         e.memberTag,
         e.secondaryMemberTag,
       ]);
@@ -62,6 +62,9 @@ __d(
         e.notImported > 0
           ? s._(/*BTDS*/ "", [s._plural(e.notImported, "number")])
           : null,
+        e.skippedPhones > 0
+          ? s._(/*BTDS*/ "", [s._plural(e.skippedPhones, "number")])
+          : null,
       ]
         .filter(Boolean)
         .map(function (e) {
@@ -70,7 +73,7 @@ __d(
         .join(" \u2022 ");
     }
     function p(e, t) {
-      return e.removed + e.updated > 0
+      return e.removed + e.updated > 0 || (t && e.notImported > 0)
         ? m(e)
         : t
           ? null
@@ -146,14 +149,14 @@ __d(
               : e.blocker === "too_many_member_tags"
                 ? s._(/*BTDS*/ "", [
                     s._param(
-                      "maximum member tags",
+                      "maximum options",
                       r("intlNumUtils").formatNumber(
                         o("WAWebOrgAdminMemberTagOptions")
                           .MAX_MEMBER_TAG_OPTIONS,
                       ),
                     ),
                     s._param(
-                      "number of new member tags",
+                      "number of new options",
                       r("intlNumUtils").formatNumberWithThousandDelimiters(
                         e.newMemberTags.length,
                         0,

@@ -1,6 +1,7 @@
 __d(
   "WAWebOrgAdminGroupViewerAccess",
   [
+    "WAWebChatCollection",
     "WAWebGroupMetadataCollection",
     "WAWebNoop",
     "WAWebOrgAdminGroupChatAction",
@@ -31,7 +32,7 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(f(e, t, n));
+      })(g(e, t, n));
     }
     function c(e, t, n) {
       return (function (e) {
@@ -41,7 +42,7 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(f(e, t, n));
+      })(g(e, t, n));
     }
     function d(e, t) {
       var n;
@@ -59,26 +60,52 @@ __d(
     }
     function m(e) {
       var t,
-        n = r("WAWebGroupMetadataCollection").get(
-          o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(e.gid),
-        );
-      if ((n == null ? void 0 : n.isSuspendedOrTerminated()) === !0) return !1;
-      var a = n == null ? void 0 : n.participants;
-      if (a != null && a.length > 0) return a.iAmAdmin();
-      var i = o("WAWebUserUtils").getMeLidUserOrThrow().user,
-        l =
-          (t = e.participants) == null
+        n,
+        a = o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(
+          e.gid,
+        ),
+        i = r("WAWebGroupMetadataCollection").get(a);
+      if ((i == null ? void 0 : i.isSuspendedOrTerminated()) === !0) return !1;
+      var l = i == null ? void 0 : i.participants;
+      if (
+        l != null &&
+        (l.length > 0 ||
+          ((t = o("WAWebChatCollection").ChatCollection.get(a)) == null
             ? void 0
-            : t.find(function (e) {
+            : t.isReadOnly) === !0)
+      )
+        return l.iAmAdmin();
+      var s = o("WAWebUserUtils").getMeLidUserOrThrow().user,
+        u =
+          (n = e.participants) == null
+            ? void 0
+            : n.find(function (e) {
                 var t = e.lid;
-                return t === i;
+                return t === s;
               });
       return (
-        (l == null ? void 0 : l.role) === "ADMIN" ||
-        (l == null ? void 0 : l.role) === "SUPERADMIN"
+        (u == null ? void 0 : u.role) === "ADMIN" ||
+        (u == null ? void 0 : u.role) === "SUPERADMIN"
       );
     }
-    function p(e, t) {
+    function p(e) {
+      var t,
+        n =
+          (t = o("WAWebChatCollection").ChatCollection.get(
+            o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(
+              e.gid,
+            ),
+          )) == null || (t = t.groupMetadata) == null
+            ? void 0
+            : t.participants;
+      return (
+        n != null &&
+        n.length >= e.participantCount &&
+        m(e) &&
+        n.getAdmins().length === 1
+      );
+    }
+    function _(e, t) {
       var n;
       if (o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(e)) return !1;
       var r =
@@ -89,7 +116,7 @@ __d(
       var a = o("WAWebOrgAdminGroupChatAction").getOrgAdminGroupChat(e.gid);
       return u(e, r, a) && (!t || c(e, r, a));
     }
-    function _(t, n) {
+    function f(t, n) {
       var o = t == null ? void 0 : t.groupMetadata;
       if (o == null) return r("WAWebNoop");
       var a = o.participants;
@@ -101,7 +128,7 @@ __d(
         }
       );
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       var r;
       if (e == null || t == null) return "unknown";
       var a =
@@ -111,18 +138,18 @@ __d(
               var n = e.lid;
               return n === t;
             });
-      if (a != null) return a.role === "MEMBER" && !g(n) ? "member" : "admin";
-      var i = h(n, e.participantCount);
+      if (a != null) return a.role === "MEMBER" && !h(n) ? "member" : "admin";
+      var i = y(n, e.participantCount);
       return i === "unknown" &&
         o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e)
         ? "none"
         : i;
     }
-    function g(e) {
+    function h(e) {
       var t = e == null ? void 0 : e.groupMetadata;
       return t != null && !t.stale && t.participants.iAmAdmin();
     }
-    function h(e, t) {
+    function y(e, t) {
       var n = e == null ? void 0 : e.groupMetadata;
       if (n == null) return "unknown";
       var r = n.participants,
@@ -139,8 +166,9 @@ __d(
       (l.canManageOrgAdminGroupMembers = c),
       (l.canViewerBeInOrgAdminGroup = d),
       (l.isViewerAdminInOrgAdminGroup = m),
-      (l.canInviteToOrgAdminGroup = p),
-      (l.subscribeToOrgAdminGroupViewerAccess = _));
+      (l.isViewerOnlyAdminInOrgAdminGroup = p),
+      (l.canInviteToOrgAdminGroup = _),
+      (l.subscribeToOrgAdminGroupViewerAccess = f));
   },
   98,
 );

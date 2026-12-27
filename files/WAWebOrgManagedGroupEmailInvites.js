@@ -40,13 +40,7 @@ __d(
       return m(e).emailInvitees;
     }
     function _(e) {
-      return (
-        d +
-        e.filter(
-          o("WAWebOrgAdminGroupParticipantsAction")
-            .canAddOrgGroupCandidateDirectly,
-        ).length
-      );
+      return d + e;
     }
     function f(e) {
       var t = o(

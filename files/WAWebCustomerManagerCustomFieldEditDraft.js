@@ -158,7 +158,9 @@ __d(
     function h(e, t) {
       return e === ""
         ? "empty"
-        : e.length >
+        : o("WAWebCustomerManagerCustomFieldTypes").customFieldCharacterCount(
+              e,
+            ) >
             o("WAWebCustomerManagerCustomFieldTypes")
               .MAX_CUSTOM_FIELD_NAME_LENGTH
           ? "tooLong"
@@ -179,7 +181,9 @@ __d(
           continue;
         }
         if (
-          i.length >
+          o("WAWebCustomerManagerCustomFieldTypes").customFieldCharacterCount(
+            i,
+          ) >
           o("WAWebCustomerManagerCustomFieldTypes")
             .MAX_CUSTOM_FIELD_ENUM_VALUE_LENGTH
         ) {

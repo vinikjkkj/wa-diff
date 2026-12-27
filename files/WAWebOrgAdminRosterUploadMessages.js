@@ -1,16 +1,11 @@
 __d(
   "WAWebOrgAdminRosterUploadMessages",
-  [
-    "fbt",
-    "WALogger",
-    "WAWebOrgAdminPeopleColumns",
-    "WAWebOrgAdminRosterCSVParser",
-    "intlNumUtils",
-  ],
+  ["fbt", "WALogger", "WAWebOrgAdminRosterCSVParser", "intlNumUtils"],
   function (t, n, r, o, a, i, l, s) {
     var e,
       u = 1048576;
     function c(e, t) {
+      var n, r;
       return e === "first_name"
         ? s._(/*BTDS*/ "")
         : e === "last_name"
@@ -20,14 +15,13 @@ __d(
             : e === "phone"
               ? s._(/*BTDS*/ "")
               : e === "member_tag"
-                ? o("WAWebOrgAdminPeopleColumns").getOrgAdminPeopleColumnLabel(
-                    "member_tag",
-                    t,
-                  )
+                ? (n = t == null ? void 0 : t.memberTagName) != null
+                  ? n
+                  : s._(/*BTDS*/ "")
                 : e === "secondary_member_tag"
-                  ? o(
-                      "WAWebOrgAdminPeopleColumns",
-                    ).getOrgAdminPeopleColumnLabel("secondary_member_tag", t)
+                  ? (r = t == null ? void 0 : t.secondaryMemberTagName) != null
+                    ? r
+                    : s._(/*BTDS*/ "")
                   : e === "skip"
                     ? s._(/*BTDS*/ "")
                     : (function () {

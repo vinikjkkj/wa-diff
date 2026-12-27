@@ -280,7 +280,9 @@ __d(
         source: "roster",
       };
     }
-    ((l.directoryMemberToGroupCandidate = g),
+    ((l.PHONE_NUMBER_INPUT_FORMATTING = e),
+      (l.CLEAR_CALL_PREFIX = d),
+      (l.directoryMemberToGroupCandidate = g),
       (l.rosterEntryToGroupCandidate = h),
       (l.getOrgAdminGroupCandidates = y),
       (l.getOrgAdminGroupCandidateIdentityLabel = C),
@@ -294,7 +296,8 @@ __d(
       (l.isCurrentUserOrgAdminRosterEntry = T),
       (l.normalizeOrgAdminRosterPhoneNumber = D),
       (l.normalizeOrgAdminRosterPhoneNumberInput = x),
-      (l.isOrgAdminRosterPhoneNumberInputWithoutCountryCode = $));
+      (l.isOrgAdminRosterPhoneNumberInputWithoutCountryCode = $),
+      (l.readPhoneNumberInput = P));
   },
   98,
 );

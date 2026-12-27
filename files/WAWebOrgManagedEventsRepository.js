@@ -80,13 +80,15 @@ __d(
     }
     async function k(e) {
       var t = $(e);
-      P(e, {
-        events: t.events,
-        status:
-          t.status === "ready" || t.events.length > 0
-            ? "refreshing"
-            : "loading",
-      });
+      P(
+        e,
+        babelHelpers.extends({}, t, {
+          status:
+            t.status === "ready" || t.events.length > 0
+              ? "refreshing"
+              : "loading",
+        }),
+      );
       var n;
       try {
         n = await o("WAWebOrgAdminGraphQL").loadOrgAdminEvents(e);
@@ -103,7 +105,7 @@ __d(
           a
             .catching(r("getErrorSafe")(t))
             .sendLogs("org-admin-managed-events-load-failed"),
-          P(e, { events: $(e).events, status: "error" }));
+          P(e, { events: $(e).events, outdated: !0, status: "error" }));
         return;
       }
       (I(e, n), P(e, { events: n, status: "ready" }), T(e, n));

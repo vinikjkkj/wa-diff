@@ -23,7 +23,7 @@ __d(
               u = i.result;
             return {
               addResult: u,
-              emailedCount: l.length,
+              emailedRosterEntryIDs: l,
               group: n,
               reachedPeople: s(
                 a,
