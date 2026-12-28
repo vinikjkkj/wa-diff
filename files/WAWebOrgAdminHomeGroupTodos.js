@@ -62,42 +62,42 @@ __d(
           ];
     }
     function c(e, t, n) {
-      var a = t.filter(o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit),
-        i = a.length;
-      return i === 0
+      var o = t.size;
+      return o === 0
         ? []
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
               actionLabel: f(),
-              body: s._(/*BTDS*/ "", [s._plural(i)]),
-              ids: a.map(function (t) {
-                var n = t.gid;
-                return e + ":at_member_limit:" + n;
+              body: s._(/*BTDS*/ "", [s._plural(o)]),
+              ids: Array.from(t, function (t) {
+                return e + ":at_member_limit:" + t;
               }),
               kind: "at_member_limit",
               onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+              title: s._(/*BTDS*/ "", [s._plural(o, "group count")]),
             },
           ];
     }
-    function d(e, t, n) {
-      var a = t.filter(o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit),
-        i = a.length;
-      return i === 0
+    function d(e, t, n, a) {
+      var i = t.filter(function (e) {
+          return o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit(e, n);
+        }),
+        l = i.length;
+      return l === 0
         ? []
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
               actionLabel: f(),
               body: _(),
-              ids: a.map(function (t) {
+              ids: i.map(function (t) {
                 var n = t.gid;
                 return e + ":near_member_limit:" + n;
               }),
               kind: "near_member_limit",
-              onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+              onPress: a,
+              title: s._(/*BTDS*/ "", [s._plural(l, "group count")]),
             },
           ];
     }

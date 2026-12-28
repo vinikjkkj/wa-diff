@@ -2,6 +2,7 @@ __d(
   "WAWebOrgAdminGroupStatus",
   [
     "WATimeUtils",
+    "WAWebChatCollection",
     "WAWebGroupMetadataCollection",
     "WAWebMiscGatingUtils",
     "WAWebOrgAdminGroupChatAction",
@@ -17,25 +18,26 @@ __d(
       var r,
         o,
         a = n.emailInviteNotSentByGID,
-        i = n.onlyAdminGIDs,
-        l = n.outsideGIDs,
-        s = n.quietGIDs;
+        i = n.fullGIDs,
+        l = n.onlyAdminGIDs,
+        s = n.outsideGIDs,
+        c = n.quietGIDs;
       return t === "all"
         ? !0
         : t === "at_member_limit"
-          ? c(e)
+          ? i.has(e.gid)
           : t === "invites_not_sent"
             ? ((r = (o = a.get(e.gid)) == null ? void 0 : o.length) != null
                 ? r
                 : 0) > 0
             : t === "near_member_limit"
-              ? u(e)
+              ? u(e, i)
               : t === "not_a_member"
-                ? l.has(e.gid)
+                ? s.has(e.gid)
                 : t === "only_admin"
-                  ? i.has(e.gid)
+                  ? l.has(e.gid)
                   : t === "quiet"
-                    ? s.has(e.gid)
+                    ? c.has(e.gid)
                     : (function () {
                         throw Error(
                           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -43,9 +45,9 @@ __d(
                         );
                       })();
     }
-    function u(t) {
+    function u(t, n) {
       return (
-        !c(t) &&
+        !n.has(t.gid) &&
         t.participantCount >= o("WAWebMiscGatingUtils").getGroupSizeLimit() * e
       );
     }
@@ -55,21 +57,44 @@ __d(
       );
     }
     function d(e) {
-      var t,
-        n = o("WAWebOrgAdminGroupChatAction").getOrgAdminGroupChat(e.gid);
+      var t;
+      if (!c(e)) return !0;
+      var n =
+        (t = o("WAWebChatCollection").ChatCollection.get(
+          o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(e.gid),
+        )) == null
+          ? void 0
+          : t.groupMetadata;
       return (
-        (n == null ? void 0 : n.t) != null &&
-        n.t > 0 &&
-        ((t = n.groupMetadata) == null
+        n != null &&
+        !n.stale &&
+        n.participants.iAmMember() &&
+        n.participants.length < o("WAWebMiscGatingUtils").getGroupSizeLimit()
+      );
+    }
+    function m(e) {
+      return !d(e);
+    }
+    function p(e) {
+      var t,
+        n,
+        r = o("WAWebOrgAdminGroupChatAction").getOrgAdminGroupChat(e.gid);
+      return (
+        (r == null ? void 0 : r.t) != null &&
+        r.t > 0 &&
+        ((t = r.groupMetadata) == null
           ? void 0
           : t.participants.iAmMember()) === !0 &&
+        ((n = r.groupMetadata) == null
+          ? void 0
+          : n.isSuspendedOrTerminated()) !== !0 &&
         !o("useWAWebPowerAdminHubActivityClock").isPowerAdminHubChatActive(
-          n,
+          r,
           o("WATimeUtils").unixTime(),
         )
       );
     }
-    function m(e, t) {
+    function _(e, t) {
       var n,
         a,
         i =
@@ -82,7 +107,7 @@ __d(
       return i == null ||
         (l == null ? void 0 : l.participants.iAmMember()) === !0
         ? !1
-        : l != null && p(l, e.participantCount)
+        : l != null && f(l, e.participantCount)
           ? !0
           : (o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(
               e,
@@ -95,7 +120,7 @@ __d(
                   return t === i;
                 })) !== !0;
     }
-    function p(e, t) {
+    function f(e, t) {
       var n = e.participants,
         r = e.pastParticipants,
         a = e.stale;
@@ -110,8 +135,10 @@ __d(
     ((l.groupHasStatus = s),
       (l.isGroupNearMemberLimit = u),
       (l.isGroupAtMemberLimit = c),
-      (l.isOrgAdminGroupQuiet = d),
-      (l.isViewerOutsideOrgAdminGroup = m));
+      (l.hasOrgAdminGroupRoom = d),
+      (l.isOrgAdminGroupFull = m),
+      (l.isOrgAdminGroupQuiet = p),
+      (l.isViewerOutsideOrgAdminGroup = _));
   },
   98,
 );

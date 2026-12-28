@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBrazilGroupPaymentOrphanKey",
     "WAWebBrazilGroupPaymentRequest",
+    "WAWebBrazilPaidAmount",
     "WAWebBrazilPaymentAppSwitchStatus",
     "WAWebBrazilPaymentStateDb",
     "WAWebPaymentDetailsModels",
@@ -33,19 +34,22 @@ __d(
             .getTable()
             .bulkGet([a]),
           l = i[0],
-          c = l != null ? d(l.status) : null;
+          c = l != null ? m(l.status) : null;
         if (!(l == null || c == null)) {
-          var m = await o(
+          var p = await o(
             "WAWebBrazilPaymentStateDb",
           ).updateStoredBrazilPaymentState(n, function (e) {
-            return o("WAWebBrazilPaymentAppSwitchStatus").applySystemStatus(
-              e,
-              c,
-              l.ts * s,
-              u,
+            return d(
+              o("WAWebBrazilPaymentAppSwitchStatus").applySystemStatus(
+                e,
+                c,
+                l.ts * s,
+                u,
+              ),
+              l,
             );
           });
-          if (m == null) {
+          if (p == null) {
             o("WALogger")
               .WARN(
                 e ||
@@ -56,15 +60,23 @@ __d(
               .sendLogs("br-group-payment-status-write-failed");
             return;
           }
-          (m.updatedPayload != null &&
-            t.set({ interactivePayload: m.updatedPayload }),
+          (p.updatedPayload != null &&
+            t.set({ interactivePayload: p.updatedPayload }),
             await o("WAWebSchemaOrphanPaymentNotification")
               .getTable()
               .bulkRemove([a]));
         }
       }
     }
-    function d(e) {
+    function d(e, t) {
+      var n = o("WAWebBrazilPaidAmount").readPaidAmount(t);
+      return e.status ===
+        o("WAWebPaymentDetailsModels").PaymentDetailsStatus.PAYMENT_SENT &&
+        n != null
+        ? babelHelpers.extends({}, e, { paidAmount: n })
+        : e;
+    }
+    function m(e) {
       return e ===
         o("WAWebPaymentStatusUtils").NotificationTransactionStatus
           .SEND_PAY_SUCCESS

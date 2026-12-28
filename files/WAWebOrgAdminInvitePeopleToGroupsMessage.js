@@ -19,6 +19,11 @@ __d(
           return (t == null ? void 0 : t.failedMemberCount) !== 0;
         }),
         a = n && r.length > 0 ? r : e;
+      if (e.some(d))
+        return {
+          message: a.length === 1 ? m(a[0], t.length) : f(n),
+          success: !1,
+        };
       if (a.length === 1) {
         var i = a[0],
           l = i.addResult,
@@ -37,8 +42,8 @@ __d(
         var t = e.group;
         return t;
       });
-      if (c.length === 0) return { message: p(e, n), success: !0 };
-      var _ = e.every(function (e) {
+      if (c.length === 0) return { message: y(e, n), success: !0 };
+      var p = e.every(function (e) {
         var t = e.addResult;
         return (
           (t == null ? void 0 : t.failedMemberCount) === 0 ||
@@ -46,7 +51,7 @@ __d(
         );
       });
       return {
-        message: _ ? d(c, e.length, n) : m(c, e.length, n),
+        message: p ? g(c, e.length, n) : h(c, e.length, n),
         success: !1,
       };
     }
@@ -59,7 +64,47 @@ __d(
             s._plural(e),
           ]);
     }
-    function d(e, t, n) {
+    function d(e) {
+      var t,
+        n = e.addResult;
+      return (
+        ((t = n == null ? void 0 : n.unconfirmedEmailCount) != null ? t : 0) > 0
+      );
+    }
+    function m(e, t) {
+      var n = e.addResult,
+        r = e.group,
+        a = n != null ? n : {},
+        i = a.addedMemberCount,
+        l = i === void 0 ? 0 : i,
+        u = a.alreadyMemberCount,
+        c = u === void 0 ? 0 : u,
+        d = a.unconfirmedEmailCount,
+        m = d === void 0 ? 0 : d,
+        g = o("WAWebOrgAdminGroupName").getOrgAdminGroupName(r.subject),
+        h = t - c - m;
+      return h > 0 && h === l
+        ? s._(/*BTDS*/ "", [
+            s._plural(l, "number of people added"),
+            s._param("group name", g),
+            s._param("what is not known about the others", _(m)),
+          ])
+        : h > 0
+          ? f(!1)
+          : p(g, m);
+    }
+    function p(e, t) {
+      return t === 1
+        ? s._(/*BTDS*/ "", [s._param("group name", e)])
+        : s._(/*BTDS*/ "", [s._param("group name", e)]);
+    }
+    function _(e) {
+      return e === 1 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    }
+    function f(e) {
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    }
+    function g(e, t, n) {
       return n
         ? s._(/*BTDS*/ "", [
             s._param("number of groups that failed", e.length, [0]),
@@ -78,7 +123,7 @@ __d(
               s._plural(e.length),
             ]);
     }
-    function m(e, t, n) {
+    function h(e, t, n) {
       return n
         ? s._(/*BTDS*/ "", [
             s._param("number of groups that failed", e.length, [0]),
@@ -96,7 +141,7 @@ __d(
               s._plural(t, "number"),
             ]);
     }
-    function p(e, t) {
+    function y(e, t) {
       var n = new Set(
           e.flatMap(function (e) {
             var t = e.reachedPeople;
@@ -138,7 +183,9 @@ __d(
     }
     ((l.getOrgAdminInvitingPeopleToGroupsMessage = e),
       (l.getOrgAdminInvitePeopleToGroupsMessage = u),
-      (l.getOrgAdminLeftOutGroupsMessage = c));
+      (l.getOrgAdminLeftOutGroupsMessage = c),
+      (l.getUnconfirmedInvitesToGroupMessage = p),
+      (l.getUnconfirmedInvitesMessage = f));
   },
   226,
 );

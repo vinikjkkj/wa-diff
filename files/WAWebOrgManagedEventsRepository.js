@@ -5,7 +5,9 @@ __d(
     "WALogger",
     "WATimeUtils",
     "WAWebNetworkStatus",
+    "WAWebOrgAdminAccessAfterRefusal",
     "WAWebOrgAdminGraphQL",
+    "WAWebOrgAdminRefusal",
     "WAWebOrgManagedRows",
     "getErrorSafe",
     "shallowEqual",
@@ -34,21 +36,23 @@ __d(
         }
       );
     }
-    function v(e) {
-      var t = _.get(e);
-      if (t != null) return t;
-      var n = k(e);
+    function v(e, t) {
+      t === void 0 && (t = !1);
+      var n = _.get(e);
+      if (n != null) return n;
+      var r = k(e, t);
       return (
-        _.set(e, n),
-        n.finally(function () {
-          _.get(e) === n && _.delete(e);
+        _.set(e, r),
+        r.finally(function () {
+          _.get(e) === r && _.delete(e);
         }),
-        n
+        r
       );
     }
-    async function S(e) {
-      var t = _.get(e);
-      (t != null && (await t, !x(e))) || (await v(e));
+    async function S(e, t) {
+      var n = _.get(e);
+      (n != null && (await n, !x(e))) ||
+        (await v(e, t == null ? void 0 : t.keepsLoadedList));
     }
     async function R(t, n, r) {
       var a = n[0],
@@ -78,37 +82,46 @@ __d(
     function E() {
       (g.clear(), h.clear());
     }
-    async function k(e) {
-      var t = $(e);
+    async function k(e, t) {
+      var n = $(e);
       P(
         e,
-        babelHelpers.extends({}, t, {
+        babelHelpers.extends({}, n, {
           status:
-            t.status === "ready" || t.events.length > 0
+            n.status === "ready" || n.events.length > 0
               ? "refreshing"
               : "loading",
         }),
       );
-      var n;
+      var a;
       try {
-        n = await o("WAWebOrgAdminGraphQL").loadOrgAdminEvents(e);
-      } catch (t) {
-        var a = o("WALogger").ERROR(
-          s ||
-            (s = babelHelpers.taggedTemplateLiteralLoose([
-              "[org-admin] managed events request failed: ",
-              "",
-            ])),
-          o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(t),
-        );
+        a = await o("WAWebOrgAdminGraphQL").loadOrgAdminEvents(e);
+      } catch (a) {
+        o("WAWebOrgAdminAccessAfterRefusal").checkOrgAdminAccessAfterRefusal(a);
+        var i =
+            t &&
+            n.status === "ready" &&
+            !o("WAWebOrgAdminRefusal").isOrgAdminRefusal(a),
+          l = o("WALogger").ERROR(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[org-admin] managed events request failed: ",
+                "",
+              ])),
+            o("WAWebOrgAdminGraphQL").getOrgAdminServerFailureReason(a),
+          );
         (r("WAWebNetworkStatus").online &&
-          a
-            .catching(r("getErrorSafe")(t))
+          l
+            .catching(r("getErrorSafe")(a))
             .sendLogs("org-admin-managed-events-load-failed"),
-          P(e, { events: $(e).events, outdated: !0, status: "error" }));
+          P(e, {
+            events: $(e).events,
+            outdated: !0,
+            status: i ? "ready" : "error",
+          }));
         return;
       }
-      (I(e, n), P(e, { events: n, status: "ready" }), T(e, n));
+      (I(e, a), P(e, { events: a, status: "ready" }), T(e, a));
     }
     function I(e, t) {
       var n = new Set(

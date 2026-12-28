@@ -42,26 +42,33 @@ __d(
     async function d(e, t, n, r) {
       r === void 0 && (r = o("WAWebBoolFunc").returnFalse);
       var a = [];
-      return (await m(e, 0, t, a, n, r), y(a, e.length));
+      return (await p(e, 0, t, a, n, r), C(a, e.length));
     }
-    async function m(e, t, n, r, o, a) {
+    function m(e) {
+      var t = e.groupResults.filter(function (e) {
+        var t = e.status;
+        return t !== "not_attempted";
+      });
+      return C(t, t.length);
+    }
+    async function p(e, t, n, r, o, a) {
       var i = e[t];
       if (i != null) {
-        var l = await _(i, n);
+        var l = await f(i, n);
         if ((r.push(l), l.status === "association_failed" || a())) {
           (r.push.apply(
             r,
             e.slice(t + 1).map(function (e) {
-              return h(e, "not_attempted");
+              return y(e, "not_attempted");
             }),
           ),
-            p(o, y(r, e.length)));
+            _(o, C(r, e.length)));
           return;
         }
-        (p(o, y(r, e.length)), await m(e, t + 1, n, r, o, a));
+        (_(o, C(r, e.length)), await p(e, t + 1, n, r, o, a));
       }
     }
-    function p(t, n) {
+    function _(t, n) {
       try {
         t(n);
       } catch (t) {
@@ -76,7 +83,7 @@ __d(
           .sendLogs("org-admin-bulk-create-progress-failed");
       }
     }
-    async function _(e, t) {
+    async function f(e, t) {
       var n;
       try {
         n = await t({
@@ -97,25 +104,28 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("org-admin-bulk-create-group-failed"),
-          h(e, "unexpected_failure")
+          y(e, "unexpected_failure")
         );
       }
       return (function (t) {
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
-          t.status === "association_failed"
-        )
-          return g(e);
+          t.status === "association_failed" &&
+          "gid" in t
+        ) {
+          var r = t.gid;
+          return h(e, r);
+        }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.status === "create_failed"
         )
-          return h(e, "create_failed");
+          return y(e, "create_failed");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.status === "in_progress"
         )
-          return h(e, "operation_busy");
+          return y(e, "operation_busy");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.status === "success" &&
@@ -127,23 +137,26 @@ __d(
           "invitedMemberCount" in t &&
           "runParticipantFollowUp" in t
         ) {
-          var r = t.addedMemberCount,
-            o = t.emailInviteNotSentMembers,
-            a = t.emailInviteSentCount,
-            i = t.failedMemberCount,
-            l = t.group,
-            s = t.invitedMemberCount,
-            u = t.runParticipantFollowUp;
-          return f({
-            addedMemberCount: r,
-            emailInviteNotSentCount: o.length,
-            emailInviteSentCount: a,
-            failedMemberCount: i,
+          var o,
+            a = t.addedMemberCount,
+            i = t.emailInviteNotSentMembers,
+            l = t.emailInviteSentCount,
+            s = t.failedMemberCount,
+            u = t.group,
+            c = t.invitedMemberCount,
+            d = t.runParticipantFollowUp;
+          return g({
+            addedMemberCount: a,
+            emailInviteNotSentCount: i.length,
+            emailInviteSentCount: l,
+            emailInviteUnconfirmedCount:
+              (o = n.emailInviteUnconfirmedCount) != null ? o : 0,
+            failedMemberCount: s,
             group: e,
-            invitedMemberCount: s,
-            invitesNotSent: { group: l, people: o },
+            invitedMemberCount: c,
+            invitesNotSent: { group: u, people: i },
             privateInvites: n.privateInvites,
-            runParticipantFollowUp: u,
+            runParticipantFollowUp: d,
           });
         }
         throw Error(
@@ -152,39 +165,30 @@ __d(
         );
       })(n);
     }
-    function f(e) {
+    function g(e) {
       var t = e.addedMemberCount,
         n = e.emailInviteNotSentCount,
         r = e.emailInviteSentCount,
-        o = e.failedMemberCount,
-        a = e.group,
-        i = e.invitedMemberCount,
-        l = e.invitesNotSent,
-        s = e.privateInvites,
-        u = e.runParticipantFollowUp;
+        o = e.emailInviteUnconfirmedCount,
+        a = e.failedMemberCount,
+        i = e.group,
+        l = e.invitedMemberCount,
+        s = e.invitesNotSent,
+        u = e.privateInvites,
+        c = e.runParticipantFollowUp;
       return {
         addedMemberCount: t,
         emailInviteNotSentCount: n,
         emailInviteSentCount: r,
-        failedMemberCount: o,
-        invitedMemberCount: i,
-        invitesNotSent: l,
-        name: a.name,
-        privateInvites: s,
-        runParticipantFollowUp: u,
+        emailInviteUnconfirmedCount: o,
+        failedMemberCount: a,
+        invitedMemberCount: l,
+        invitesNotSent: s,
+        key: i.key,
+        name: i.name,
+        privateInvites: u,
+        runParticipantFollowUp: c,
         status: "success",
-      };
-    }
-    function g(e) {
-      return {
-        addedMemberCount: 0,
-        emailInviteNotSentCount: 0,
-        emailInviteSentCount: 0,
-        failedMemberCount: e.members.length,
-        invitedMemberCount: 0,
-        name: e.name,
-        runParticipantFollowUp: null,
-        status: "association_failed",
       };
     }
     function h(e, t) {
@@ -193,13 +197,28 @@ __d(
         emailInviteNotSentCount: 0,
         emailInviteSentCount: 0,
         failedMemberCount: e.members.length,
+        gid: t,
         invitedMemberCount: 0,
+        key: e.key,
+        name: e.name,
+        runParticipantFollowUp: null,
+        status: "association_failed",
+      };
+    }
+    function y(e, t) {
+      return {
+        addedMemberCount: 0,
+        emailInviteNotSentCount: 0,
+        emailInviteSentCount: 0,
+        failedMemberCount: e.members.length,
+        invitedMemberCount: 0,
+        key: e.key,
         name: e.name,
         runParticipantFollowUp: null,
         status: t,
       };
     }
-    function y(e, t) {
+    function C(e, t) {
       return e.reduce(function (e, n) {
         return {
           addedMemberCount: e.addedMemberCount + n.addedMemberCount,
@@ -222,7 +241,8 @@ __d(
     }
     ((l.buildEmptyOrgAdminBulkGroupExecutionProgress = u),
       (l.withCurrentInvitesNotSent = c),
-      (l.executeOrgAdminBulkGroupPlan = d));
+      (l.executeOrgAdminBulkGroupPlan = d),
+      (l.withoutGroupsNotAttempted = m));
   },
   98,
 );

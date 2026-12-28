@@ -52,7 +52,7 @@ __d(
           }) ||
             (t != null &&
               i != null &&
-              t(r, o).some(function (e) {
+              t(r).some(function (e) {
                 return y(e, i, u);
               }))
         );

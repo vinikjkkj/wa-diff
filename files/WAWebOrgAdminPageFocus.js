@@ -12,7 +12,7 @@ __d(
           : e.querySelector("main");
     }
     function s(e) {
-      u(e) ||
+      d(e) ||
         (e.hasAttribute("tabindex") ||
           ((e.tabIndex = -1),
           e.addEventListener("blur", function t() {
@@ -22,6 +22,14 @@ __d(
         e.focus({ preventScroll: !0 }));
     }
     function u(e) {
+      e == null ||
+        e.scrollIntoView == null ||
+        e.scrollIntoView({ block: "center" });
+    }
+    function c(e) {
+      e != null && (e.scrollTop = 0);
+    }
+    function d(e) {
       var t,
         n,
         r =
@@ -39,11 +47,11 @@ __d(
           t.getState() === o("WAWebUim").UIMState.ACTIVE &&
           !n.contains(e) &&
           !e.contains(n) &&
-          !c(n)
+          !m(n)
         );
       });
     }
-    function c(e) {
+    function m(e) {
       return (
         !o("WDSDialogBridge").isWDSDialogOpen() &&
         e.closest(o("WDSDialogBridge").WDS_DIALOG_OVERLAY_SELECTOR) != null
@@ -51,7 +59,9 @@ __d(
     }
     ((l.findOrgAdminPage = e),
       (l.focusOrgAdminPage = s),
-      (l.isOrgAdminCovered = u));
+      (l.scrollToOrgAdminError = u),
+      (l.scrollToOrgAdminListTop = c),
+      (l.isOrgAdminCovered = d));
   },
   98,
 );

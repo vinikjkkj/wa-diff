@@ -6,6 +6,7 @@ __d(
     "WAWebCopyToClipboard",
     "WAWebGroupInviteService",
     "WAWebMexFetchGroupInviteCodeJob",
+    "WAWebOrgAdminAnswerLost",
     "WAWebOrgAdminGraphQL",
     "WAWebOrgAdminGroupCandidate",
     "WAWebOrgAdminGroupParticipantsAction",
@@ -50,7 +51,8 @@ __d(
       return t == null ? [] : [t];
     }
     async function h(t, n, a) {
-      if (a.length === 0) return { notSentIDs: [], sentIDs: [] };
+      if (a.length === 0)
+        return { notSentIDs: [], sentIDs: [], unconfirmedIDs: [] };
       try {
         await (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -76,34 +78,40 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("org-admin-create-group-invite-link-failed"),
-          { notSentIDs: a, sentIDs: [] }
+          { notSentIDs: a, sentIDs: [], unconfirmedIDs: [] }
         );
       }
       return await b(t, n, a, 0);
     }
     async function y(e, t, n) {
       var r = await h(e, t, n.flatMap(g)),
-        a = new Set(r.notSentIDs),
-        i = new Set(r.sentIDs);
+        a = new Set(r.unconfirmedIDs),
+        i = new Set(
+          r.notSentIDs.filter(function (e) {
+            return !a.has(e);
+          }),
+        ),
+        l = new Set(r.sentIDs);
       return (
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           e,
           t,
           n,
-          a,
+          i,
         ),
         {
           notSent: n.filter(function (e) {
             return g(e).some(function (e) {
-              return a.has(e);
+              return i.has(e);
             });
           }),
           removed: n.filter(function (e) {
             return g(e).some(function (e) {
-              return !a.has(e) && !i.has(e);
+              return !i.has(e) && !l.has(e) && !a.has(e);
             });
           }),
-          sentCount: i.size,
+          sentCount: l.size,
+          unconfirmedCount: a.size,
         }
       );
     }
@@ -140,9 +148,11 @@ __d(
       }
     }
     async function b(e, t, n, r) {
-      if (r >= n.length) return { notSentIDs: [], sentIDs: [] };
+      if (r >= n.length)
+        return { notSentIDs: [], sentIDs: [], unconfirmedIDs: [] };
       var a = n.slice(r, r + d),
-        i = a;
+        i = a,
+        l = !1;
       try {
         i = await o("WAWebOrgAdminGraphQL").sendOrgManagedGroupEmailInvites(
           e,
@@ -150,28 +160,31 @@ __d(
           a,
         );
       } catch (a) {
-        var l = n.slice(r),
-          s = await v(e, l, a);
-        if (s.length < l.length) return await b(e, t, s, 0);
-        o("WALogger")
-          .ERROR(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
-                "[org-admin] group email invites failed",
-              ])),
-          )
-          .sendLogs("org-admin-create-group-email-invites-failed");
+        var s = n.slice(r),
+          c = await v(e, s, a);
+        if (c.length < s.length) return await b(e, t, c, 0);
+        ((l = o("WAWebOrgAdminAnswerLost").isOrgAdminAnswerLost(a)),
+          o("WALogger")
+            .ERROR(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[org-admin] group email invites failed",
+                ])),
+            )
+            .sendLogs("org-admin-create-group-email-invites-failed"));
       }
-      var c = await b(e, t, n, r + d),
-        m = c.notSentIDs,
-        p = c.sentIDs;
+      var m = await b(e, t, n, r + d),
+        p = m.notSentIDs,
+        _ = m.sentIDs,
+        f = m.unconfirmedIDs;
       return {
-        notSentIDs: i.concat(m),
+        notSentIDs: i.concat(p),
         sentIDs: a
           .filter(function (e) {
             return !i.includes(e);
           })
-          .concat(p),
+          .concat(_),
+        unconfirmedIDs: l ? a.concat(f) : f,
       };
     }
     async function v(e, t, n) {

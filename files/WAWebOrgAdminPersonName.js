@@ -26,8 +26,9 @@ __d(
               .trim(),
           })) != null
             ? r
-            : "",
-        l = _(e, t, n);
+            : "";
+      if (i !== "") return i;
+      var l = _(e, t, n);
       return o(
         "WAWebOrgMemberDisplayName",
       ).getOrgMemberNameWithUsernameFallback(

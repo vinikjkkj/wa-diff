@@ -14,12 +14,12 @@ __d(
     function c(t, n, r, o) {
       return (
         r === void 0 && (r = !1),
-        o === void 0 && (o = !1),
+        o === void 0 && (o = !0),
         e.filter(function (e) {
           return (
             (e !== "email" || t) &&
             (e !== "groups" || n) &&
-            (e !== "member_tag" || !o) &&
+            (e !== "member_tag" || o) &&
             (e !== "secondary_member_tag" || r)
           );
         })

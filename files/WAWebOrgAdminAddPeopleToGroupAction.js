@@ -2,9 +2,9 @@ __d(
   "WAWebOrgAdminAddPeopleToGroupAction",
   [
     "WAWebOrgAdminAddMembersToGroupAction",
-    "WAWebOrgAdminGroupCandidate",
     "WAWebOrgAdminGroupChatAction",
     "WAWebOrgAdminGroupMembers",
+    "WAWebOrgAdminGroupMembership",
     "WAWebOrgAdminGroupParticipantsAction",
     "WAWebOrgAdminGroupStatus",
     "WAWebOrgAdminGroupViewerAccess",
@@ -19,6 +19,7 @@ __d(
         failedMemberCount: 0,
         invitedMemberCount: 0,
         runParticipantFollowUp: null,
+        unconfirmedEmailCount: 0,
       },
       s = { notAdded: 0, notEmailed: 0 };
     async function u(e, t, n, r) {
@@ -44,97 +45,112 @@ __d(
       var i,
         l,
         s,
-        u = new Set(
-          (i = n.participants) == null
-            ? void 0
-            : i.map(function (e) {
-                return e.lid;
-              }),
-        ),
-        c = function (t) {
-          var e = o("WAWebOrgAdminGroupCandidate").getOrgAdminGroupCandidateLID(
+        u = function (t) {
+          return o("WAWebOrgAdminGroupMembership").isCandidateInOrgAdminGroup(
+            n,
             t,
           );
-          return e != null && u.has(e);
         },
-        p = function (t) {
+        c = function (t) {
           return (
             o(
               "WAWebOrgAdminGroupParticipantsAction",
-            ).canAddOrgGroupCandidateDirectly(t) || c(t)
+            ).canAddOrgGroupCandidateDirectly(t) || u(t)
           );
         },
-        _ = r.filter(c).length,
-        f = r.filter(p),
-        g = r
+        p = r.filter(u).length,
+        _ = r.filter(c),
+        f = r
           .filter(function (e) {
-            return !p(e);
+            return !c(e);
           })
           .flatMap(
             o("WAWebOrgManagedGroupEmailInvites").getEmailInviteRosterEntryIDs,
           ),
-        h = f.length - _,
-        y = g.length;
-      if (d(n, h, y)) {
-        var C = r.length - _;
+        g = _.length - p,
+        h = f.length;
+      if (d(n, g, h)) {
+        var y = r.length - p;
         return {
           emailedRosterEntryIDs: [],
           result: babelHelpers.extends({}, e, {
-            alreadyMemberCount: _,
-            failedMemberCount: C,
+            alreadyMemberCount: p,
+            failedMemberCount: y,
             needsGroupAdmin:
-              !o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(n) &&
-              h + y === C,
+              o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(n) &&
+              g + h === y,
           }),
         };
       }
-      var b = await o(
+      var C = await o(
           "WAWebOrgAdminAddMembersToGroupAction",
-        ).addOrgAdminMembersToGroup(t, n, f),
-        v = new Set(g.filter(a)),
-        S = await o("WAWebOrgManagedGroupEmailInvites").sendEmailInvites(
+        ).addOrgAdminMembersToGroup(t, n, _),
+        b = new Set(f.filter(a)),
+        v = await o("WAWebOrgManagedGroupEmailInvites").sendEmailInvites(
           t,
           n.gid,
-          g.filter(function (e) {
-            return !v.has(e);
+          f.filter(function (e) {
+            return !b.has(e);
           }),
         ),
-        R = S.notSentIDs,
-        L = S.sentIDs;
-      o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
-        t,
-        n.gid,
-        r,
-        new Set(R),
-      );
-      var E =
-          (l = b == null ? void 0 : b.failedMemberCount) != null
-            ? l
-            : f.length - _,
-        k = await m(t, n.gid, { notAdded: E, notEmailed: R.length });
-      k.notEmailed > 0 &&
+        S = v.notSentIDs,
+        R = v.sentIDs,
+        L = v.unconfirmedIDs,
+        E = new Set(S);
+      (L.forEach(function (e) {
+        return E.delete(e);
+      }),
+        o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
+          t,
+          n.gid,
+          r,
+          E,
+        ));
+      var k = new Set(
+          r
+            .filter(u)
+            .flatMap(
+              o("WAWebOrgManagedGroupEmailInvites")
+                .getEmailInviteRosterEntryIDs,
+            ),
+        ),
+        I = L.filter(function (e) {
+          return k.has(e);
+        }).length,
+        T =
+          (i = C == null ? void 0 : C.failedMemberCount) != null
+            ? i
+            : _.length - p,
+        D = await m(t, n.gid, { notAdded: T, notEmailed: E.size });
+      D.notEmailed > 0 &&
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           t,
           n.gid,
           r,
           new Set(),
         );
-      var I = Array.from(v).concat(L),
-        T = r.length - f.length - I.length,
-        D = E + T,
-        x =
-          D > 0 &&
-          k.notAdded + k.notEmailed === D &&
-          ((s = b == null ? void 0 : b.invitedMemberCount) != null ? s : 0) ===
+      var x = Array.from(b).concat(R),
+        $ = L.length - I,
+        P = r.length - _.length - x.length - I,
+        N = T + P,
+        M =
+          N > 0 &&
+          D.notAdded + D.notEmailed === N &&
+          ((l = C == null ? void 0 : C.invitedMemberCount) != null ? l : 0) ===
             0;
       return {
-        emailedRosterEntryIDs: I,
+        emailedRosterEntryIDs: x,
         result:
-          b == null && !x
+          C == null && !M && $ === 0
             ? null
-            : babelHelpers.extends({}, e, { alreadyMemberCount: _ }, b, {
-                failedMemberCount: D,
-                needsGroupAdmin: x,
+            : babelHelpers.extends({}, e, C, {
+                alreadyMemberCount:
+                  ((s = C == null ? void 0 : C.alreadyMemberCount) != null
+                    ? s
+                    : p) + I,
+                failedMemberCount: N,
+                needsGroupAdmin: M,
+                unconfirmedEmailCount: $,
               }),
       };
     }
@@ -143,7 +159,7 @@ __d(
         o("WAWebOrgAdminGroupViewerAccess").canInviteToOrgAdminGroup(e, t === 0)
         ? !1
         : t === 0 ||
-            !o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(e) ||
+            o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(e) ||
             o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e);
     }
     async function m(e, t, n) {

@@ -2,6 +2,7 @@ __d(
   "WAWebBrazilPaymentState",
   [
     "WAWebBizOrderDetailsParams",
+    "WAWebBrazilPaidAmount",
     "WAWebBrazilPaymentAppSwitchStatus",
     "WAWebBrazilPaymentStateKeys",
     "WAWebPaymentDetailsModels",
@@ -135,27 +136,31 @@ __d(
             ? void 0
             : t[o("WAWebBrazilPaymentStateKeys").BRAZIL_PAYMENT_STATE_KEY],
         );
-      return a == null
-        ? o("WAWebPaymentDetailsModels").EMPTY_BRAZIL_PAYMENT_STATE
-        : {
-            status:
-              (n = o("WAWebPaymentDetailsModels").PaymentDetailsStatus.cast(
-                O(a.status),
-              )) != null
-                ? n
-                : null,
-            actor:
-              (r = o("WAWebPaymentDetailsModels").PaymentDetailsActor.cast(
-                O(a.actor),
-              )) != null
-                ? r
-                : null,
-            statusUpdatedAtMs: B(a.updated_at),
-            receiptMsgId: O(a.receipt_message_id),
-            receiptAddedAtMs: B(a.receipt_added_at),
-            bankName: O(a.bank_name),
-            transactionE2eId: O(a.transaction_e2e_id),
-          };
+      if (a == null)
+        return o("WAWebPaymentDetailsModels").EMPTY_BRAZIL_PAYMENT_STATE;
+      var i = o("WAWebBrazilPaidAmount").readPaidAmount(a.paid_amount);
+      return babelHelpers.extends(
+        {
+          status:
+            (n = o("WAWebPaymentDetailsModels").PaymentDetailsStatus.cast(
+              O(a.status),
+            )) != null
+              ? n
+              : null,
+          actor:
+            (r = o("WAWebPaymentDetailsModels").PaymentDetailsActor.cast(
+              O(a.actor),
+            )) != null
+              ? r
+              : null,
+          statusUpdatedAtMs: B(a.updated_at),
+          receiptMsgId: O(a.receipt_message_id),
+          receiptAddedAtMs: B(a.receipt_added_at),
+          bankName: O(a.bank_name),
+          transactionE2eId: O(a.transaction_e2e_id),
+        },
+        i != null ? { paidAmount: i } : {},
+      );
     }
     function R(e, t) {
       var n;
@@ -192,6 +197,9 @@ __d(
                       receipt_added_at: t.receiptAddedAtMs,
                     },
                     N(t),
+                    o("WAWebBrazilPaidAmount").getPaidAmountParams(
+                      t.paidAmount,
+                    ),
                   )),
                 i),
               ),
@@ -241,7 +249,8 @@ __d(
         e.receiptMsgId === t.receiptMsgId &&
         e.receiptAddedAtMs === t.receiptAddedAtMs &&
         e.bankName === t.bankName &&
-        e.transactionE2eId === t.transactionE2eId
+        e.transactionE2eId === t.transactionE2eId &&
+        o("WAWebBrazilPaidAmount").isSamePaidAmount(e.paidAmount, t.paidAmount)
       );
     }
     function D(e) {

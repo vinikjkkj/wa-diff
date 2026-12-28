@@ -105,43 +105,51 @@ __d(
           ]);
     }
     function g(e, t, n, o) {
-      return e === "TOO_MANY_ROSTER_ENTRIES"
-        ? s._(/*BTDS*/ "", [
-            s._param(
-              "maximum people",
-              r("intlNumUtils").formatNumberWithThousandDelimiters(o, 0),
-            ),
-          ])
-        : e === "INVALID_MEMBER_TAG" && t != null
+      return e === "STILL_SAVING"
+        ? h()
+        : e === "TOO_MANY_ROSTER_ENTRIES"
           ? s._(/*BTDS*/ "", [
-              s._param("row number", r("intlNumUtils").formatNumber(t)),
+              s._param(
+                "maximum people",
+                r("intlNumUtils").formatNumberWithThousandDelimiters(o, 0),
+              ),
             ])
-          : e === "INVALID_MEMBER_TAG" && n != null
+          : e === "INVALID_MEMBER_TAG" && t != null
             ? s._(/*BTDS*/ "", [
-                s._param("name of someone already in the organization", n),
+                s._param("row number", r("intlNumUtils").formatNumber(t)),
               ])
-            : (e === "INVALID_ROSTER_ENTRY" ||
-                  e === "DUPLICATE_ROSTER_CONTACT" ||
-                  e === "DUPLICATE_EMAIL") &&
-                t != null
+            : e === "INVALID_MEMBER_TAG" && n != null
               ? s._(/*BTDS*/ "", [
-                  s._param("row number", r("intlNumUtils").formatNumber(t)),
+                  s._param("name of someone already in the organization", n),
                 ])
               : (e === "INVALID_ROSTER_ENTRY" ||
                     e === "DUPLICATE_ROSTER_CONTACT" ||
                     e === "DUPLICATE_EMAIL") &&
-                  n != null
+                  t != null
                 ? s._(/*BTDS*/ "", [
-                    s._param("name of someone already in the organization", n),
+                    s._param("row number", r("intlNumUtils").formatNumber(t)),
                   ])
-                : e === "INVALID_MEMBER_TAG" ||
-                    e === "INVALID_ROSTER_ENTRY" ||
-                    e === "DUPLICATE_ROSTER_CONTACT" ||
-                    e === "DUPLICATE_EMAIL"
-                  ? y()
-                  : h();
+                : (e === "INVALID_ROSTER_ENTRY" ||
+                      e === "DUPLICATE_ROSTER_CONTACT" ||
+                      e === "DUPLICATE_EMAIL") &&
+                    n != null
+                  ? s._(/*BTDS*/ "", [
+                      s._param(
+                        "name of someone already in the organization",
+                        n,
+                      ),
+                    ])
+                  : e === "INVALID_MEMBER_TAG" ||
+                      e === "INVALID_ROSTER_ENTRY" ||
+                      e === "DUPLICATE_ROSTER_CONTACT" ||
+                      e === "DUPLICATE_EMAIL"
+                    ? C()
+                    : y();
     }
     function h() {
+      return s._(/*BTDS*/ "");
+    }
+    function y() {
       return (
         o("WALogger")
           .ERROR(
@@ -151,10 +159,10 @@ __d(
               ])),
           )
           .sendLogs("org-admin-roster-unknown-validation-reason"),
-        y()
+        C()
       );
     }
-    function y() {
+    function C() {
       return s._(/*BTDS*/ "");
     }
     ((l.getOrgAdminRosterUploadColumnName = c),
@@ -162,7 +170,8 @@ __d(
       (l.getOrgAdminRosterUploadFieldNames = m),
       (l.getCSVErrorMessage = p),
       (l.getCSVFileCountMessage = _),
-      (l.getRosterReplaceValidationMessage = g));
+      (l.getRosterReplaceValidationMessage = g),
+      (l.getOrgAdminStillSavingMessage = h));
   },
   226,
 );

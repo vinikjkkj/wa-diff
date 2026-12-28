@@ -63,14 +63,9 @@ __d(
             o("WAWebUsernameTypes").asUsername(e),
           );
     }
-    function b(e, t) {
-      var n =
-        /^[\t-\r \(\)\+\x2D\.0-9\xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+$/.test(
-          t,
-        )
-          ? v(e)
-          : c.get(e);
-      return [n == null ? void 0 : n.user, e.phoneNumber];
+    function b(e) {
+      var t;
+      return [(t = v(e)) == null ? void 0 : t.user, e.phoneNumber];
     }
     function v(t) {
       if (c.has(t)) return c.get(t);

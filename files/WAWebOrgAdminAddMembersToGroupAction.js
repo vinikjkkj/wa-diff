@@ -3,7 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebLidMigrationUtils",
-    "WAWebOrgAdminGroupCandidate",
+    "WAWebOrgAdminGroupMembership",
     "WAWebOrgAdminGroupParticipantsAction",
     "WAWebOrgAdminGroupRequestPacers",
     "WAWebOrgManagedGroupsRepository",
@@ -14,31 +14,23 @@ __d(
       s = ["runParticipantFollowUp"],
       u = "200";
     async function c(t, n, a) {
-      var i,
-        l = new Set(
-          (i = n.participants) == null
-            ? void 0
-            : i.map(function (e) {
-                return e.lid;
-              }),
-        ),
-        c = a.filter(function (e) {
-          var t = o("WAWebOrgAdminGroupCandidate").getOrgAdminGroupCandidateLID(
+      var i = a.filter(function (e) {
+          return !o("WAWebOrgAdminGroupMembership").isCandidateInOrgAdminGroup(
+            n,
             e,
           );
-          return t == null || !l.has(t);
         }),
-        d = a.length - c.length;
-      if (c.length === 0)
+        l = a.length - i.length;
+      if (i.length === 0)
         return {
           addedMemberCount: 0,
-          alreadyMemberCount: d,
+          alreadyMemberCount: l,
           failedMemberCount: 0,
           invitedMemberCount: 0,
           runParticipantFollowUp: null,
         };
       try {
-        var m = await o(
+        var c = await o(
             "WAWebOrgManagedGroupsRepository",
           ).runOrgManagedGroupsMutation(t, async function (e) {
             var t = e.refreshGroupAfterMutation,
@@ -46,31 +38,31 @@ __d(
                 "WAWebOrgAdminGroupParticipantsAction",
               ).addOrgGroupCandidatesToGroup(
                 n.gid,
-                c,
+                i,
                 o("WAWebOrgAdminGroupRequestPacers").addPeoplePacer.waitForTurn,
               );
             return (await t(n.gid), r);
           }),
-          p = m.runParticipantFollowUp,
-          _ = babelHelpers.objectWithoutPropertiesLoose(m, s),
-          f = _.participants.filter(function (e) {
+          d = c.runParticipantFollowUp,
+          m = babelHelpers.objectWithoutPropertiesLoose(c, s),
+          p = m.participants.filter(function (e) {
             var t = e.code;
             return (
               t !==
               o("WAWebOrgAdminGroupParticipantsAction").ALREADY_MEMBER_CODE
             );
           }),
-          g = _.participants.length - f.length;
+          _ = m.participants.length - p.length;
         return babelHelpers.extends(
           {},
           o(
             "WAWebOrgAdminGroupParticipantsAction",
           ).getOrgAdminGroupParticipantOutcomeCounts(
-            c.length - g,
-            babelHelpers.extends({}, _, { participants: f }),
+            i.length - _,
+            babelHelpers.extends({}, m, { participants: p }),
           ),
           {
-            addedLIDs: f.flatMap(function (e) {
+            addedLIDs: p.flatMap(function (e) {
               var t,
                 n,
                 r = e.code,
@@ -84,8 +76,8 @@ __d(
                   : []
                 : [];
             }),
-            alreadyMemberCount: d + g,
-            runParticipantFollowUp: p,
+            alreadyMemberCount: l + _,
+            runParticipantFollowUp: d,
           },
         );
       } catch (t) {

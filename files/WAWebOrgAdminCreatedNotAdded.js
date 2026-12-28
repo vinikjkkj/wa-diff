@@ -4,12 +4,13 @@ __d(
   function (t, n, r, o, a, i) {
     var e = [],
       l = new Set(),
-      s = new Map();
-    function u(t) {
+      s = new Map(),
+      u = new Map();
+    function c(t) {
       var n;
       return (n = s.get(t)) != null ? n : e;
     }
-    function c(e) {
+    function d(e) {
       return (
         l.add(e),
         function () {
@@ -17,33 +18,57 @@ __d(
         }
       );
     }
-    function d(e, t) {
-      var n = u(e);
-      n.some(function (e) {
-        var n = e.id,
-          r = e.type;
-        return n === t.id && r === t.type;
-      }) || p(e, [].concat(n, [t]));
+    function m(e, t) {
+      var n = c(e),
+        r = function (n) {
+          var e = n.id,
+            r = n.type;
+          return e === t.id && r === t.type;
+        };
+      g(
+        e,
+        n.some(r)
+          ? n.map(function (e) {
+              return r(e) ? t : e;
+            })
+          : [].concat(n, [t]),
+      );
     }
-    function m(e, t, n) {
-      var r = u(e),
+    function p(e, t) {
+      return u.get(e + "/" + t);
+    }
+    function _(e, t, n) {
+      (u.set(e + "/" + t, n),
+        g(
+          e,
+          c(e).filter(function (e) {
+            var n = e.id,
+              r = e.type;
+            return n !== t || r !== "group";
+          }),
+        ));
+    }
+    function f(e, t, n) {
+      var r = c(e),
         o = r.filter(function (e) {
           var r = e.id,
             o = e.type;
           return r !== n || o !== t;
         });
-      o.length < r.length && p(e, o);
+      o.length < r.length && g(e, o);
     }
-    function p(e, t) {
+    function g(e, t) {
       (s.set(e, t),
         l.forEach(function (e) {
           return e();
         }));
     }
-    ((i.getOrgAdminCreatedNotAdded = u),
-      (i.subscribeToOrgAdminCreatedNotAdded = c),
-      (i.rememberOrgAdminCreatedNotAdded = d),
-      (i.forgetOrgAdminCreatedNotAdded = m));
+    ((i.getOrgAdminCreatedNotAdded = c),
+      (i.subscribeToOrgAdminCreatedNotAdded = d),
+      (i.rememberOrgAdminCreatedNotAdded = m),
+      (i.getOrgAdminGroupAddedLater = p),
+      (i.rememberOrgAdminGroupAddedLater = _),
+      (i.forgetOrgAdminCreatedNotAdded = f));
   },
   66,
 );

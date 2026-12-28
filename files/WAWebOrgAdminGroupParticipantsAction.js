@@ -30,11 +30,19 @@ __d(
       _,
       f,
       g = 207,
-      h = "409";
-    function y() {
+      h = "409",
+      y = "404",
+      C = "406";
+    function b() {
       return Math.max(0, o("WAWebMiscGatingUtils").getGroupSizeLimit() - 1);
     }
-    function C(e, t) {
+    var v = (function (e) {
+      function t() {
+        return e.apply(this, arguments) || this;
+      }
+      return (babelHelpers.inheritsLoose(t, e), t);
+    })(o("WAWebMiscErrors").ActionError);
+    function S(e, t) {
       var n,
         r,
         o = Math.min(e, (n = t.duplicateMemberCount) != null ? n : 0),
@@ -77,10 +85,10 @@ __d(
         invitedMemberCount: Math.min(u, _ - f),
       };
     }
-    function b(e) {
-      return e.source === "directory" || v(e.rosterEntry);
+    function R(e) {
+      return e.source === "directory" || L(e.rosterEntry);
     }
-    function v(e) {
+    function L(e) {
       var t = e.memberLID;
       if (t == null) return !1;
       try {
@@ -93,12 +101,12 @@ __d(
         return !1;
       }
     }
-    async function S(t, n, r) {
-      var a = await k(t),
+    async function E(t, n, r) {
+      var a = await D(t),
         i = a.groupWid,
         l = a.isLidAddressingMode,
         s = a.requestNeededAdds,
-        u = R(n, function (e) {
+        u = k(n, function (e) {
           return (function (e) {
             if (
               ((typeof e == "object" && e !== null) ||
@@ -107,7 +115,7 @@ __d(
               "directoryMember" in e
             ) {
               var t = e.directoryMember;
-              return x(t, l);
+              return N(t, l);
             }
             if (
               ((typeof e == "object" && e !== null) ||
@@ -117,7 +125,7 @@ __d(
               "memberLID" in e.rosterEntry
             ) {
               var n = e.rosterEntry.memberLID;
-              if (n != null) return x({ lid: n, username: null }, l);
+              if (n != null) return N({ lid: n, username: null }, l);
             }
             return null;
           })(e);
@@ -154,24 +162,24 @@ __d(
           "WAWebGroupRootKeyEntryPoints",
         ).distributeCurrentRootKeyToChangedParticipants(
           i,
-          d.map($),
+          d.map(M),
           p.participants,
           "group_join",
         ),
         babelHelpers.extends({}, p, {
           duplicateMemberCount: c,
-          runParticipantFollowUp: I(p, s),
+          runParticipantFollowUp: x(p, s),
           skippedMemberCount: m,
         })
       );
     }
-    function R(e, t) {
+    function k(e, t) {
       var n = [],
         r = new Set(),
         o = 0,
         a = 0,
         i = 0,
-        l = y();
+        l = b();
       for (var s of e) {
         if (n.length >= l) {
           a += e.length - i;
@@ -198,8 +206,8 @@ __d(
         skippedMemberCount: a,
       };
     }
-    async function L(e, t) {
-      var n = await k(e),
+    async function I(e, t) {
+      var n = await D(e),
         a = n.groupWid,
         i = n.isLidAddressingMode,
         l = t.lid;
@@ -240,7 +248,7 @@ __d(
             : o("WAWebGroupModifyParticipantsJob").removeGroupParticipants
         )(a, [m], i),
         _ = p.participants.find(function (e) {
-          return e.code !== "200";
+          return e.code !== "200" && e.code !== y;
         });
       if (p.status !== g || _ != null) {
         var f;
@@ -257,12 +265,14 @@ __d(
               (f = _ == null ? void 0 : _.code) != null ? f : "missing",
             )
             .sendLogs("org-admin-remove-participant-failed"),
-          new (o("WAWebMiscErrors").ActionError)()
+          (_ == null ? void 0 : _.code) === C
+            ? new v()
+            : new (o("WAWebMiscErrors").ActionError)()
         );
       }
     }
-    async function E(e, t, n, r) {
-      var a = await k(e),
+    async function T(e, t, n, r) {
+      var a = await D(e),
         i = a.groupWid,
         l = a.isLidAddressingMode,
         s = t.lid;
@@ -326,8 +336,8 @@ __d(
           null,
         );
     }
-    async function k(e) {
-      var t = D(e),
+    async function D(e) {
+      var t = P(e),
         n = o("WAWebSchemaGroupMetadata").getGroupMetadataTable(),
         a = await n.get(t.toString());
       if (a == null) {
@@ -380,7 +390,7 @@ __d(
         },
       };
     }
-    function I(e, t) {
+    function x(e, t) {
       if (e.status !== g) return null;
       var n = e.participants.some(function (e) {
         return e.code === "403";
@@ -398,11 +408,11 @@ __d(
           }
         : null;
     }
-    function T(e) {
+    function $(e) {
       return e.includes("@") ? e : e + "@g.us";
     }
-    function D(e) {
-      var t = T(e);
+    function P(e) {
+      var t = $(e);
       try {
         return o("WAWebWidFactory").asGroupWidOrThrow(
           o("WAWebWidFactory").createWid(t),
@@ -422,7 +432,7 @@ __d(
         );
       }
     }
-    function x(e, t) {
+    function N(e, t) {
       try {
         var n = o("WAWebWidFactory").createUserLidOrThrow(e.lid, "lid");
         return o(
@@ -443,18 +453,19 @@ __d(
         return null;
       }
     }
-    function $(e) {
+    function M(e) {
       return e.lid != null ? e.lid : e.phoneNumber;
     }
     ((l.ALREADY_MEMBER_CODE = h),
-      (l.getMaxOrgAdminParticipantsPerRequest = y),
-      (l.getOrgAdminGroupParticipantOutcomeCounts = C),
-      (l.canAddOrgGroupCandidateDirectly = b),
-      (l.canAddOrgAdminRosterEntryDirectly = v),
-      (l.addOrgGroupCandidatesToGroup = S),
-      (l.removeOrgGroupParticipantFromGroup = L),
-      (l.setOrgGroupParticipantAdmin = E),
-      (l.getOrgAdminGroupJid = T));
+      (l.getMaxOrgAdminParticipantsPerRequest = b),
+      (l.OrgAdminGroupCreatorNotRemovedError = v),
+      (l.getOrgAdminGroupParticipantOutcomeCounts = S),
+      (l.canAddOrgGroupCandidateDirectly = R),
+      (l.canAddOrgAdminRosterEntryDirectly = L),
+      (l.addOrgGroupCandidatesToGroup = E),
+      (l.removeOrgGroupParticipantFromGroup = I),
+      (l.setOrgGroupParticipantAdmin = T),
+      (l.getOrgAdminGroupJid = $));
   },
   98,
 );

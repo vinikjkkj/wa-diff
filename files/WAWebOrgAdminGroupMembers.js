@@ -76,7 +76,8 @@ __d(
         s = a == null ? null : n.rosterDetailsByLID.get(a),
         u = a != null && a === n.viewerLID,
         c = o("WAWebOrgAdminPersonName").getOrgAdminPersonName(i, s, l),
-        d = c === "" ? null : c;
+        d = c === "" ? null : c,
+        m = a != null && d == null && g(l, n);
       return {
         alsoFoundBy: [
           i == null ? void 0 : i.displayName,
@@ -89,10 +90,11 @@ __d(
         ],
         isAdmin: e.role === "ADMIN" || e.role === "SUPERADMIN",
         isInDirectory: i != null,
+        isNameLoading: m,
         isViewer: u,
         key: t,
-        label: u ? r("WAWebFbtCommon")("You") : h(a, d, n.identitiesLoading),
-        memberTag: g(i, s),
+        label: u ? r("WAWebFbtCommon")("You") : y(a, d, m),
+        memberTag: h(i, s),
         name: d,
         participant: e,
         phoneNumber: o("WAWebOrgAdminPersonName").getOrgAdminPersonPhoneNumber(
@@ -105,6 +107,11 @@ __d(
       };
     }
     function g(e, t) {
+      var n = t.identitiesLoading,
+        r = t.peopleLoading;
+      return r === !0 || (e == null && n);
+    }
+    function h(e, t) {
       var n;
       return (n = t == null ? void 0 : t.memberTag) != null
         ? n
@@ -112,7 +119,7 @@ __d(
           ? void 0
           : e.memberTag;
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       return e == null
         ? s._(/*BTDS*/ "")
         : t != null

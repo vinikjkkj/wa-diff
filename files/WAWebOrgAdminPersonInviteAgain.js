@@ -10,6 +10,7 @@ __d(
     "WAWebOrgAdminPersonAddBack",
     "WAWebOrgAdminPersonEdit",
     "WAWebOrgAdminPersonName",
+    "WAWebOrgAdminRosterUploadMessages",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -19,29 +20,33 @@ __d(
     async function d(e, t, n) {
       var r = o("WAWebOrgAdminPersonName").getOrgAdminPersonName(t.member, t),
         a = o("WAWebOrgAdminPeople").getOrgAdminPersonRosterEntry(t, e.roster),
-        i = a == null ? null : await y(e);
-      if (a == null || i == null) return R(r);
+        i = a == null ? null : await C(e);
+      if (a == null || i == null) return L(r);
       var l = o("WAWebOrgAdminPersonAddBack").getOrgAdminPersonAddBack(i, a);
-      if (l.status !== "ready") return k(r, l.problem, e.memberTagName);
-      var s = await h(e, i, {
-          entries: [],
-          inviteEmails: [],
-          removes: [a],
-          roster: e.roster,
-        }),
-        u = await p(e, a, s);
+      if (l.status !== "ready") return I(r, l.problem, e.memberTagName);
+      var s = await y(e, i, {
+        entries: [],
+        inviteEmails: [],
+        removes: [a],
+        roster: e.roster,
+      });
+      if (g(s))
+        return o(
+          "WAWebOrgAdminRosterUploadMessages",
+        ).getOrgAdminStillSavingMessage();
+      var u = await p(e, a, s);
       return u == null
-        ? (S(
+        ? (R(
             "could not read the roster after a write",
             s,
             "org-admin-invite-again-roster-unavailable",
           ),
-          E(r))
+          k(r))
         : o("WAWebOrgAdminPersonEdit").findOrgAdminRosterEntryByEmail(
               u,
               l.emailAddress,
             ) != null
-          ? R(r)
+          ? L(r)
           : await m(
               { context: e, entry: a, name: r, onAddedBack: n },
               u,
@@ -53,7 +58,7 @@ __d(
     async function m(e, t, n, r, a) {
       var i = e.context,
         l = e.name,
-        s = await h(i, n, {
+        s = await y(i, n, {
           entries: [r.entry],
           inviteEmails: [r.emailAddress],
           removes: [],
@@ -62,20 +67,20 @@ __d(
       if (s.status === "success")
         return _(e, r.entry.memberTag, s.invitedCount);
       s.status === "failed" &&
-        S(
+        R(
           "could not add back a person",
           s,
           "org-admin-invite-again-add-back-threw",
         );
-      var u = await C(i);
+      var u = await b(i);
       if (u == null)
         return (
-          S(
+          R(
             "could not read the roster after a write",
             s,
             "org-admin-invite-again-roster-unavailable",
           ),
-          E(l)
+          k(l)
         );
       var c = o(
           "WAWebOrgAdminManagedRosterUtils",
@@ -92,7 +97,7 @@ __d(
             : 0,
         );
       if (a > 1 && f(s)) {
-        var p = await y(i);
+        var p = await C(i);
         return await m(
           e,
           u,
@@ -102,18 +107,18 @@ __d(
             r,
             n,
             p,
-            g(s),
+            h(s),
           ),
           a - 1,
         );
       }
       return (
-        S(
+        R(
           "removed a person but could not add them back",
           s,
           "org-admin-invite-again-add-failed",
         ),
-        L(l)
+        E(l)
       );
     }
     async function p(e, t, n) {
@@ -123,12 +128,12 @@ __d(
             return n !== t.id;
           })
         : (n.status !== "network_changed" &&
-            S(
+            R(
               "could not remove a person",
               n,
               "org-admin-invite-again-remove-failed",
             ),
-          n.status === "failed" ? await C(e) : e.roster);
+          n.status === "failed" ? await b(e) : e.roster);
     }
     function _(e, t, n) {
       var r = e.entry,
@@ -136,15 +141,22 @@ __d(
       return (o(n, r.memberTag != null && t == null), null);
     }
     function f(e) {
-      return e.status === "network_changed" || e.status === "failed" || g(e);
+      return (
+        e.status === "network_changed" || e.status === "failed" || h(e) || g(e)
+      );
     }
     function g(e) {
+      return (
+        e.status === "validation_error" && e.errorReason === "STILL_SAVING"
+      );
+    }
+    function h(e) {
       return (
         e.status === "validation_error" &&
         e.errorReason === "INVALID_MEMBER_TAG"
       );
     }
-    async function h(e, t, n) {
+    async function y(e, t, n) {
       try {
         return await e.upload(
           babelHelpers.extends({}, n, {
@@ -161,22 +173,22 @@ __d(
         return { error: r("getErrorSafe")(e), status: "failed" };
       }
     }
-    async function y(e) {
+    async function C(e) {
       try {
         return await e.loadMemberTags();
       } catch (e) {
-        return (b("member tags", e), null);
+        return (v("member tags", e), null);
       }
     }
-    async function C(e) {
+    async function b(e) {
       try {
         var t = await e.loadRoster();
         return t.isTruncated ? null : t.entries;
       } catch (e) {
-        return (b("roster", e), null);
+        return (v("roster", e), null);
       }
     }
-    function b(t, n) {
+    function v(t, n) {
       o("WALogger")
         .ERROR(
           e ||
@@ -189,12 +201,12 @@ __d(
         .catching(r("getErrorSafe")(n))
         .sendLogs("org-admin-invite-again-read-failed");
     }
-    function v(e) {
+    function S(e) {
       return e.status === "validation_error"
         ? "validation_error " + e.errorReason
         : e.status;
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       var r = o("WALogger").ERROR(
         u ||
           (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -203,12 +215,9 @@ __d(
             "",
           ])),
         e,
-        v(t),
+        S(t),
       );
       (t.status === "failed" ? r.catching(t.error) : r).sendLogs(n);
-    }
-    function R(e) {
-      return s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
     function L(e) {
       return s._(/*BTDS*/ "", [s._param("person name", e)]);
@@ -216,7 +225,10 @@ __d(
     function E(e) {
       return s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function k(e, t, n) {
+    function k(e) {
+      return s._(/*BTDS*/ "", [s._param("person name", e)]);
+    }
+    function I(e, t, n) {
       return t === "phone_number"
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : t === "name"
@@ -232,7 +244,7 @@ __d(
             : t === "member_tag"
               ? s._(/*BTDS*/ "", [s._param("person name", e)])
               : t == null
-                ? R(e)
+                ? L(e)
                 : (function () {
                     throw Error(
                       "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +

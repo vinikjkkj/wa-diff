@@ -6,6 +6,7 @@ __d(
     "WATimeUtils",
     "WAWebNetworkStatus",
     "WAWebNewsletterMetadataCollection",
+    "WAWebOrgAdminAccessAfterRefusal",
     "WAWebOrgAdminGraphQL",
     "WAWebOrgManagedRows",
     "getErrorSafe",
@@ -23,7 +24,7 @@ __d(
       g = new Map(),
       h = new Map(),
       y = new Map(),
-      C = B();
+      C = W();
     function b() {
       return C;
     }
@@ -39,8 +40,8 @@ __d(
       var t,
         n = (t = _.get(e)) == null ? void 0 : t.pendingRead;
       if (n != null) return n;
-      var r = D(e, function () {
-          return $(e);
+      var r = x(e, function () {
+          return P(e);
         }),
         o = _.get(e);
       return (
@@ -51,7 +52,7 @@ __d(
     function R(e) {
       var t,
         n = (t = f.get(e)) != null ? t : 0;
-      return A(e).status !== "error" &&
+      return F(e).status !== "error" &&
         Math.abs(o("WATimeUtils").unixTimeMs() - n) < u
         ? Promise.resolve()
         : S(e);
@@ -62,16 +63,16 @@ __d(
         Array.from(p.values()).includes(e) && (await S(e)));
     }
     function E(e, t) {
-      return D(
+      return x(
         e,
         async function () {
           var n = await t();
           if (n.status !== "success") return n;
-          await $(e);
-          var r = A(e).channels.find(function (e) {
+          await P(e);
+          var r = F(e).channels.find(function (e) {
             return e.id === n.channel.id;
           });
-          return (r == null && T(e, n.channel), n);
+          return (r == null && D(e, n.channel), n);
         },
         !0,
       );
@@ -79,11 +80,11 @@ __d(
     function k(e, t, n) {
       if (!(n == null || n.trim() === "")) {
         y.set(t, { keptUntil: o("WATimeUtils").unixTimeMs() + d, name: n });
-        var r = A(e);
+        var r = F(e);
         r.channels.some(function (e) {
           return e.id === t && e.name !== n;
         }) &&
-          F(
+          O(
             e,
             babelHelpers.extends({}, r, {
               channels: r.channels.map(function (e) {
@@ -95,28 +96,45 @@ __d(
           );
       }
     }
-    function I(e) {
+    function I(e, t) {
+      C.listStateByOrgID.forEach(function (n, r) {
+        n.channels.some(function (n) {
+          return n.id === e && n.followerCount !== t;
+        }) &&
+          O(
+            r,
+            babelHelpers.extends({}, n, {
+              channels: n.channels.map(function (n) {
+                return n.id === e
+                  ? babelHelpers.extends({}, n, { followerCount: t })
+                  : n;
+              }),
+            }),
+          );
+      });
+    }
+    function T(e) {
       (g.set(e, o("WATimeUtils").unixTimeMs() + s),
         C.listStateByOrgID.forEach(function (e, t) {
-          var n = w(e.channels);
+          var n = A(e.channels);
           n.length !== e.channels.length &&
-            F(t, babelHelpers.extends({}, e, { channels: n }));
+            O(t, babelHelpers.extends({}, e, { channels: n }));
         }));
     }
-    function T(e, t) {
+    function D(e, t) {
       h.set(t.id, o("WATimeUtils").unixTimeMs() + c);
-      var n = A(e),
-        r = w(
+      var n = F(e),
+        r = A(
           [].concat(
-            N([t]),
+            M([t]),
             n.channels.filter(function (e) {
               return e.id !== t.id;
             }),
           ),
         );
-      F(e, babelHelpers.extends({}, n, { channels: r }));
+      O(e, babelHelpers.extends({}, n, { channels: r }));
     }
-    function D(e, t, n) {
+    function x(e, t, n) {
       var r;
       n === void 0 && (n = !1);
       var o = _.get(e),
@@ -142,16 +160,16 @@ __d(
         }),
         a.then(
           function () {
-            return x(e, a);
+            return $(e, a);
           },
           function () {
-            return x(e, a);
+            return $(e, a);
           },
         ),
         a
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       var n = _.get(e);
       if (n != null) {
         var r = n.pendingRead === t ? null : n.pendingRead;
@@ -161,26 +179,27 @@ __d(
             _.set(e, babelHelpers.extends({}, n, { pendingRead: r }));
       }
     }
-    function $(e) {
-      var t = A(e),
+    function P(e) {
+      var t = F(e),
         n = t.channels,
         r = t.status,
-        o = w(n);
+        o = A(n);
       return (
-        F(e, {
+        O(e, {
           channels: o,
           error: null,
           status: r === "ready" || o.length > 0 ? "refreshing" : "loading",
         }),
-        P(e)
+        N(e)
       );
     }
-    async function P(t) {
+    async function N(t) {
       f.set(t, o("WATimeUtils").unixTimeMs());
       try {
         var n = await o("WAWebOrgAdminGraphQL").loadOrgAdminChannels(t);
-        F(t, { channels: M(t, N(w(n))), error: null, status: "ready" });
+        O(t, { channels: w(t, M(A(n))), error: null, status: "ready" });
       } catch (n) {
+        o("WAWebOrgAdminAccessAfterRefusal").checkOrgAdminAccessAfterRefusal(n);
         var a = o("WALogger").ERROR(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -193,15 +212,15 @@ __d(
           a
             .catching(r("getErrorSafe")(n))
             .sendLogs("org-admin-managed-channels-load-failed");
-        var i = A(t);
-        F(t, {
+        var i = F(t);
+        O(t, {
           channels: i.channels,
           error: r("getErrorSafe")(n),
           status: "error",
         });
       }
     }
-    function N(e) {
+    function M(e) {
       var t = o("WATimeUtils").unixTimeMs();
       return e.map(function (e) {
         var n = y.get(e.id);
@@ -210,14 +229,14 @@ __d(
           : babelHelpers.extends({}, e, { name: n.name });
       });
     }
-    function M(e, t) {
+    function w(e, t) {
       t.forEach(function (e) {
         var t = e.id;
         return h.delete(t);
       });
       var n = o("WATimeUtils").unixTimeMs();
       return [].concat(
-        A(e).channels.filter(function (e) {
+        F(e).channels.filter(function (e) {
           var t,
             r = e.id;
           return ((t = h.get(r)) != null ? t : 0) > n;
@@ -225,7 +244,7 @@ __d(
         t,
       );
     }
-    function w(e) {
+    function A(e) {
       var t = o("WATimeUtils").unixTimeMs();
       return e.filter(function (e) {
         var n,
@@ -241,32 +260,32 @@ __d(
         );
       });
     }
-    function A(e) {
+    function F(e) {
       var t;
       return (t = C.listStateByOrgID.get(e)) != null
         ? t
         : { channels: m, error: null, status: "idle" };
     }
-    function F(e, t) {
+    function O(e, t) {
       var n = new Map(C.listStateByOrgID);
       (n.set(
         e,
         babelHelpers.extends({}, t, {
           channels: o("WAWebOrgManagedRows").keepRowsIfEqual(
-            A(e).channels,
+            F(e).channels,
             t.channels,
           ),
         }),
       ),
         (C = babelHelpers.extends({}, C, { listStateByOrgID: n })),
-        O());
+        B());
     }
-    function O() {
+    function B() {
       p.forEach(function (e, t) {
         return t();
       });
     }
-    function B() {
+    function W() {
       return { listStateByOrgID: new Map() };
     }
     ((l.getOrgManagedChannelsRepositorySnapshot = b),
@@ -276,7 +295,8 @@ __d(
       (l.refreshOrgManagedChannelsAfterPendingRead = L),
       (l.runOrgManagedChannelCreation = E),
       (l.renameOrgManagedChannel = k),
-      (l.removeOrgManagedChannel = I));
+      (l.updateOrgManagedChannelFollowerCount = I),
+      (l.removeOrgManagedChannel = T));
   },
   98,
 );

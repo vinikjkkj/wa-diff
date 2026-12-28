@@ -23,20 +23,17 @@ __d(
               t.member,
               t,
             ),
-            onRemove: function (t) {
-              return void s(i, t).then(function (e) {
-                e && t.memberLID != null && n(t.memberLID);
-              });
+            onRemove: async function (t) {
+              var e = await s(i, t);
+              e && t.memberLID != null && n(t.memberLID);
             },
             orgName: l,
             person: t,
             rosterEntries: u,
           });
         },
-        setMemberRole: function (n, r) {
-          return void t(n, r).then(function (e) {
-            e && c(n.lid, r);
-          });
+        setMemberRole: async function (n, r) {
+          (await t(n, r)) && c(n.lid, r);
         },
       };
     }

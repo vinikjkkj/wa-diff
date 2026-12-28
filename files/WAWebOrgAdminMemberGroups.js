@@ -1,7 +1,7 @@
 __d(
   "WAWebOrgAdminMemberGroups",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebOrgAdminGroupMembership", "WAWebOrgMemberLidEligibility"],
+  function (t, n, r, o, a, i, l) {
     function e(e) {
       var t = new Map();
       for (var n of e)
@@ -16,24 +16,21 @@ __d(
         }
       return t;
     }
-    function l(e, t) {
+    function s(e, t) {
+      var n = t.map(
+        o("WAWebOrgMemberLidEligibility").parseWAWebOrgMemberLidUser,
+      );
       return e.filter(function (e) {
-        var n = e.participants,
-          r = new Set(
-            n == null
-              ? void 0
-              : n.map(function (e) {
-                  var t = e.lid;
-                  return t;
-                }),
+        return n.some(function (t) {
+          return (
+            t == null ||
+            !o("WAWebOrgAdminGroupMembership").isMemberOfOrgAdminGroup(e, t)
           );
-        return t.some(function (e) {
-          return e == null || !r.has(e);
         });
       });
     }
-    ((i.getOrgAdminGroupsByMemberLID = e),
-      (i.getOrgAdminGroupsSomeoneIsMissingFrom = l));
+    ((l.getOrgAdminGroupsByMemberLID = e),
+      (l.getOrgAdminGroupsSomeoneIsMissingFrom = s));
   },
-  66,
+  98,
 );

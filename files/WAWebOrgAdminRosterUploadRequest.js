@@ -94,6 +94,12 @@ __d(
         memberTagNames: i,
         newMemberTags: x,
         notInFile: g,
+        notInFileCount:
+          _ || p !== "loaded"
+            ? 0
+            : o(
+                "WAWebOrgAdminRosterUploadPlan",
+              ).getOrgAdminRosterUploadNotInFileCount(u, m),
         request: {
           entries: L.map(function (e) {
             var t = e.entry;

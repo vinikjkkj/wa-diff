@@ -51,7 +51,8 @@ __d(
               : null) != null
             ? n
             : o("WAWebBrazilPaymentState").getPaymentDetailsFlow(c),
-        g = s(d);
+        g = s(d),
+        h = g != null ? g : _.paidAmount;
       return {
         pov: p,
         flow: f,
@@ -72,10 +73,10 @@ __d(
             : null,
         note: o("WAWebBrazilPaymentState").getPaymentNote(c),
         amount:
-          g != null
+          h != null && o("WAWebCurrencyUtils").isSupportedCurrency(h.currency)
             ? o("WAWebCurrencyUtils").formatAmount1000({
-                amount: g.amount1000,
-                currency: g.currency,
+                amount: h.amount1000,
+                currency: h.currency,
               })
             : null,
         requestedAmount: g,

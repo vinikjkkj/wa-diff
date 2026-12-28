@@ -221,6 +221,12 @@ __d(
           return null;
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.status === "network_changed" &&
+          e.stopped === !0
+        )
+          return { message: h(), staysOnPage: !1, stopped: !0 };
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.status === "network_changed"
         )
           return { message: s._(/*BTDS*/ ""), staysOnPage: !1 };

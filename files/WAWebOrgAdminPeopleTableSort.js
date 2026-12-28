@@ -84,27 +84,26 @@ __d(
       );
     }
     function h(e, t, n) {
+      if (t === "name") return g(e, n.rosterDetailsByMemberLID);
       var r = C(e, n);
-      return t === "name"
-        ? g(e, n.rosterDetailsByMemberLID)
-        : t === "phone"
-          ? r.phoneNumber
-          : t === "email"
-            ? r.email
-            : t === "member_tag"
-              ? r.memberTag
-              : t === "secondary_member_tag"
-                ? r.secondaryMemberTag
-                : t === "status"
-                  ? r.status
-                  : t === "groups"
-                    ? y(r.lid, n.groupsByMemberLID)
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            t,
-                        );
-                      })();
+      return t === "phone"
+        ? r.phoneNumber
+        : t === "email"
+          ? r.email
+          : t === "member_tag"
+            ? r.memberTag
+            : t === "secondary_member_tag"
+              ? r.secondaryMemberTag
+              : t === "status"
+                ? r.status
+                : t === "groups"
+                  ? y(r.lid, n.groupsByMemberLID)
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          t,
+                      );
+                    })();
     }
     function y(e, t) {
       var n,

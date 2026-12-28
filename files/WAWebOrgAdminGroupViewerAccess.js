@@ -107,7 +107,7 @@ __d(
     }
     function _(e, t) {
       var n;
-      if (o("WAWebOrgAdminGroupStatus").isGroupAtMemberLimit(e)) return !1;
+      if (!o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(e)) return !1;
       var r =
         (n = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
           ? void 0

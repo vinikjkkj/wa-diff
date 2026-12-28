@@ -11,8 +11,12 @@ __d(
       u = "",
       c = { includedByKey: new Map(), names: new Map() },
       d = /[^\u0131]+/g,
-      m = [];
-    function p(t) {
+      m = [],
+      p = [],
+      _ = o(
+        "WAWebOrgAdminBulkGroupNaming",
+      ).getDefaultOrgAdminBulkGroupNameTemplate("");
+    function f(t) {
       var n = t.candidates,
         r = t.edits,
         a = r === void 0 ? c : r,
@@ -20,21 +24,23 @@ __d(
         l = i === void 0 ? m : i,
         s = t.maxGroupNameLength,
         d = t.maxGroupsPerRun,
-        p = d === void 0 ? 1 / 0 : d,
-        g = t.maxMembersPerGroup,
-        h = t.selection,
-        y = t.template,
-        v = new Map(),
-        R = 0,
-        L = 0,
-        E = h.scope == null ? [] : [h.scope],
-        k = C(h) ? b(n, h.scope) : [],
-        I = new Map(
-          h.tags.map(function (e) {
+        f = d === void 0 ? 1 / 0 : d,
+        y = t.maxMembersPerGroup,
+        C = t.notAddedNames,
+        b = C === void 0 ? p : C,
+        R = t.selection,
+        E = t.template,
+        k = new Map(),
+        I = 0,
+        T = 0,
+        D = R.scope == null ? [] : [R.scope],
+        x = v(R) ? S(n, R.scope) : [],
+        N = new Map(
+          R.tags.map(function (e) {
             return [
               e,
               new Map(
-                S(k, e).map(function (e) {
+                L(x, e).map(function (e) {
                   var t = e.value;
                   return [
                     o(
@@ -47,13 +53,13 @@ __d(
             ];
           }),
         );
-      k.forEach(function (t) {
+      x.forEach(function (t) {
         if (!o("WAWebOrgAdminGroupCandidate").canAddOrgAdminGroupCandidate(t)) {
-          L += 1;
+          T += 1;
           return;
         }
-        var n = D(t, h.tags, I),
-          r = n == null ? null : [].concat(E, n),
+        var n = P(t, R.tags, N),
+          r = n == null ? null : [].concat(D, n),
           a =
             r == null
               ? e
@@ -65,23 +71,27 @@ __d(
                     ).getOrgAdminBulkGroupMemberTagKey(t);
                   })
                   .join(u),
-          i = v.get(a);
+          i = k.get(a);
         if (i == null) {
-          v.set(a, { membersByKey: new Map([[t.key, t]]), tagValues: r });
+          k.set(a, { membersByKey: new Map([[t.key, t]]), tagValues: r });
           return;
         }
-        (i.membersByKey.has(t.key) && (R += 1), i.membersByKey.set(t.key, t));
+        (i.membersByKey.has(t.key) && (I += 1), i.membersByKey.set(t.key, t));
       });
-      var x = new Set(
+      var w = new Map(
           l.map(function (e) {
             var t = e.subject;
-            return f(t);
+            return [h(t), t];
           }),
         ),
-        P = function (t) {
-          return x.has(f(t));
+        A = function (t) {
+          return w.get(h(t));
         },
-        N = Array.from(v.entries())
+        F = new Set(b.map(h)),
+        O = function (t) {
+          return F.has(h(t));
+        },
+        B = Array.from(k.entries())
           .map(function (e) {
             var t,
               n = e[0],
@@ -91,31 +101,41 @@ __d(
               u = Array.from(i.values()),
               c =
                 l == null
-                  ? T(y)
+                  ? $(E)
                   : o(
                       "WAWebOrgAdminBulkGroupNaming",
-                    ).formatOrgAdminBulkGroupName(y, l),
-              d = ((t = a.names.get(n)) != null ? t : "").trim(),
-              m = d === "" ? c : d,
-              p = [];
+                    ).formatOrgAdminBulkGroupName(E, l),
+              d =
+                l == null
+                  ? null
+                  : A(
+                      o(
+                        "WAWebOrgAdminBulkGroupNaming",
+                      ).formatOrgAdminBulkGroupName(_, l),
+                    ),
+              m = ((t = a.names.get(n)) != null ? t : "").trim(),
+              p = m === "" ? c : m,
+              f = [];
             return (
-              m.length > s && p.push("name_too_long"),
-              u.length > g && p.push("too_many_members"),
+              p.length > s && f.push("name_too_long"),
+              u.length > y && f.push("too_many_members"),
               {
                 autoName: c,
-                included: !P(c),
+                existingValueName: d,
+                included: d == null && A(c) == null && !O(c),
                 key: n,
                 members: u,
-                name: m,
-                nameExists: P(m),
-                tagValues: l != null ? l : E,
-                validationErrors: p,
+                name: p,
+                nameExists: A(p) != null,
+                nameIsNotAdded: O(p),
+                tagValues: l != null ? l : D,
+                validationErrors: f,
               }
             );
           })
-          .sort($),
-        M = o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
-          N,
+          .sort(M),
+        W = o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
+          B,
           o("WAWebOrgAdminTableSort").ORG_ADMIN_TABLE_NAME_SORT,
           function (t) {
             var n = t.key,
@@ -129,61 +149,58 @@ __d(
             return (t = (n = r[1]) == null ? void 0 : n.value) != null ? t : "";
           },
         ),
-        w = M.filter(function (e) {
+        q = W.filter(function (e) {
           return e.included;
         }),
-        A = new Set(
-          w.slice(0, p).map(function (e) {
+        U = new Set(
+          q.slice(0, f).map(function (e) {
             var t = e.key;
             return t;
           }),
         ),
-        F = _(
-          M.map(function (e) {
+        V = g(
+          W.map(function (e) {
             var t;
             return babelHelpers.extends({}, e, {
               included:
-                (t = a.includedByKey.get(e.key)) != null ? t : A.has(e.key),
+                (t = a.includedByKey.get(e.key)) != null ? t : U.has(e.key),
             });
           }),
         ),
-        O = F.filter(function (e) {
+        H = V.filter(function (e) {
           return e.included;
         });
       return {
-        collapsedMemberCount: R,
-        excludedMemberCount: L,
-        exceedsGroupsPerRun: w.slice(p).some(function (t) {
+        collapsedMemberCount: I,
+        excludedMemberCount: T,
+        exceedsGroupsPerRun: q.slice(f).some(function (t) {
           var n = t.key;
           return n !== e;
         }),
-        groups: F,
-        includedGroups: O,
-        invalidGroupCount: O.filter(function (e) {
-          return e.validationErrors.length > 0;
-        }).length,
+        groups: V,
+        includedGroups: H,
       };
     }
-    function _(e) {
+    function g(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
           var n,
             r = e.included,
             o = e.name,
-            a = f(o);
+            a = h(o);
           t.set(a, ((n = t.get(a)) != null ? n : 0) + (r ? 1 : 0));
         }),
         e.map(function (e) {
           var n;
           return babelHelpers.extends({}, e, {
             nameIsShared:
-              e.included && ((n = t.get(f(e.name))) != null ? n : 0) > 1,
+              e.included && ((n = t.get(h(e.name))) != null ? n : 0) > 1,
           });
         })
       );
     }
-    function f(e) {
+    function h(e) {
       return o("WAWebOrgAdminBulkGroupNaming")
         .getOrgAdminBulkGroupMemberTagKey(e)
         .replace(d, function (e) {
@@ -191,29 +208,29 @@ __d(
         })
         .normalize();
     }
-    function g() {
+    function y() {
       return s._(/*BTDS*/ "").toString();
     }
-    function h(e) {
+    function C(e) {
       var t = e.scope,
         n = e.tags;
       return t == null ? n : [t.tag].concat(n);
     }
-    function y(e) {
+    function b(e) {
       var t = e.scope,
         n = e.tags;
       return t == null && n.length === 1 ? ["value"] : n;
     }
-    function C(e) {
+    function v(e) {
       return e.scope != null || e.tags.length > 0;
     }
-    function b(e, t) {
+    function S(e, t) {
       if (t == null) return e;
       var n = o(
         "WAWebOrgAdminBulkGroupNaming",
       ).getOrgAdminBulkGroupMemberTagKey(t.value);
       return e.filter(function (e) {
-        var r = v(e, t.tag);
+        var r = R(e, t.tag);
         return (
           r != null &&
           o("WAWebOrgAdminBulkGroupNaming").getOrgAdminBulkGroupMemberTagKey(
@@ -222,7 +239,7 @@ __d(
         );
       });
     }
-    function v(e, t) {
+    function R(e, t) {
       return o(
         "WAWebOrgAdminBulkGroupNaming",
       ).normalizeOrgAdminBulkGroupMemberTag(
@@ -233,12 +250,12 @@ __d(
             ).getOrgAdminGroupCandidateSecondaryMemberTag(e),
       );
     }
-    function S(e, t) {
+    function L(e, t) {
       var n = new Map();
       return (
         e.forEach(function (e) {
           var r,
-            a = v(e, t);
+            a = R(e, t);
           if (a != null) {
             var i = o(
                 "WAWebOrgAdminBulkGroupNaming",
@@ -246,7 +263,7 @@ __d(
               l = n.get(i);
             n.set(i, {
               count: ((r = l == null ? void 0 : l.count) != null ? r : 0) + 1,
-              value: l == null ? a : x(l.value, a),
+              value: l == null ? a : N(l.value, a),
             });
           }
         }),
@@ -269,54 +286,70 @@ __d(
         )
       );
     }
-    function R(e) {
+    function E(e) {
       return e.reduce(function (e, t) {
         return e + t.members.length;
       }, 0);
     }
-    function L(e, t) {
+    function k(e, t) {
       if (e === t) return !0;
-      var n = E(e),
-        r = E(t);
-      return (
-        n.size === r.size &&
-        Array.from(n).every(function (e) {
-          return r.has(e);
-        })
-      );
-    }
-    function E(e) {
-      return new Set(
+      var n = new Set(
         e.flatMap(function (e) {
           var t = e.key,
             n = e.members;
           return n.map(function (e) {
-            return [
-              t,
-              e.key,
-              o("WAWebOrgAdminGroupCandidate").getOrgAdminGroupCandidateLID(e),
-            ].join(u);
+            return I(t, e);
           });
         }),
       );
+      return (
+        t.every(function (e) {
+          var t = e.key,
+            r = e.members;
+          return r.every(function (e) {
+            return (
+              n.delete(I(t, e)) ||
+              T(e).some(function (e) {
+                return n.delete(I(t, e));
+              })
+            );
+          });
+        }) && n.size === 0
+      );
     }
-    function k(e) {
+    function I(e, t) {
+      return [
+        e,
+        t.key,
+        o("WAWebOrgAdminGroupCandidate").getOrgAdminGroupCandidateLID(t),
+      ].join(u);
+    }
+    function T(e) {
+      return o("WAWebOrgAdminGroupCandidate")
+        .getOrgAdminGroupCandidateRosterEntries(e)
+        .map(function (e) {
+          return o("WAWebOrgAdminGroupCandidate").rosterEntryToGroupCandidate(
+            babelHelpers.extends({}, e, { memberLID: null }),
+          );
+        });
+    }
+    function D(e) {
       return e.reduce(function (e, t) {
         return Math.max(e, t.members.length);
       }, 0);
     }
-    function I(e) {
+    function x(e) {
       return (
         e.excludedMemberCount +
-        R(
+        E(
           e.groups.filter(function (e) {
             return !e.included;
           }),
         )
       );
     }
-    function T(e) {
-      var t = g();
+    function $(e) {
+      var t = y();
       return e.organizationName !== "" &&
         e.pattern.includes(
           o("WAWebOrgAdminBulkGroupNaming")
@@ -325,12 +358,12 @@ __d(
         ? t + " \xB7 " + e.organizationName
         : t;
     }
-    function D(e, t, n) {
+    function P(e, t, n) {
       var r = [];
       for (var a of t) {
         var i,
           l,
-          s = v(e, a);
+          s = R(e, a);
         if (s == null) return null;
         r.push({
           tag: a,
@@ -349,10 +382,10 @@ __d(
       }
       return r;
     }
-    function x(e, t) {
+    function N(e, t) {
       return e < t ? e : t;
     }
-    function $(t, n) {
+    function M(t, n) {
       var r = t.key === e;
       return r !== (n.key === e)
         ? r
@@ -365,18 +398,18 @@ __d(
             : 0;
     }
     ((l.ORG_ADMIN_BULK_GROUP_NO_MEMBER_TAG_KEY = e),
-      (l.buildOrgAdminBulkGroupPlan = p),
-      (l.getOrgAdminBulkGroupUnassignedName = g),
-      (l.getOrgAdminBulkGroupSelectionTags = h),
-      (l.getOrgAdminBulkGroupRequiredNameTokens = y),
-      (l.isOrgAdminBulkGroupSelectionReady = C),
-      (l.filterOrgAdminBulkGroupCandidatesToScope = b),
-      (l.getOrgAdminBulkGroupCandidateTag = v),
-      (l.getOrgAdminBulkGroupTagValueCounts = S),
-      (l.countOrgAdminBulkGroupMembers = R),
-      (l.haveSameOrgAdminBulkGroupMembers = L),
-      (l.getOrgAdminBulkGroupLargestMemberCount = k),
-      (l.getOrgAdminBulkGroupLeftOutMemberCount = I));
+      (l.buildOrgAdminBulkGroupPlan = f),
+      (l.getOrgAdminBulkGroupUnassignedName = y),
+      (l.getOrgAdminBulkGroupSelectionTags = C),
+      (l.getOrgAdminBulkGroupRequiredNameTokens = b),
+      (l.isOrgAdminBulkGroupSelectionReady = v),
+      (l.filterOrgAdminBulkGroupCandidatesToScope = S),
+      (l.getOrgAdminBulkGroupCandidateTag = R),
+      (l.getOrgAdminBulkGroupTagValueCounts = L),
+      (l.countOrgAdminBulkGroupMembers = E),
+      (l.haveSameOrgAdminBulkGroupMembers = k),
+      (l.getOrgAdminBulkGroupLargestMemberCount = D),
+      (l.getOrgAdminBulkGroupLeftOutMemberCount = x));
   },
   226,
 );

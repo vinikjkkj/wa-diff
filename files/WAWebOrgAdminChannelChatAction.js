@@ -10,6 +10,7 @@ __d(
     "WAWebNewsletterMetadataGetters",
     "WAWebOpenNewsletterChat",
     "WAWebOpenNewsletterPreviewChat",
+    "WAWebOrgManagedChannelsRepository",
     "WAWebQueryAndUpdateNewslettersMetadataAction",
     "WAWebWamEnumChannelEventSurface",
     "WAWebWamEnumTsSurface",
@@ -20,16 +21,19 @@ __d(
     function u(e) {
       return r("WAWebNewsletterCollection").get(o("WAJids").toNewsletterJid(e));
     }
-    function c(e) {
+    async function c(e) {
       var t,
         n = (t = u(e)) == null ? void 0 : t.newsletterMetadata;
-      n == null ||
-        !o("WAWebNewsletterMetadataGetters").getIsSubscribedOrOwned(n) ||
-        o(
-          "WAWebQueryAndUpdateNewslettersMetadataAction",
-        ).queryAndUpdateNewsletterMetadataAction(
-          o("WAJids").toNewsletterJid(e),
-          {
+      if (
+        !(
+          n == null ||
+          !o("WAWebNewsletterMetadataGetters").getIsSubscribedOrOwned(n)
+        )
+      ) {
+        var r = o("WAJids").toNewsletterJid(e),
+          a = await o(
+            "WAWebQueryAndUpdateNewslettersMetadataAction",
+          ).queryAndUpdateNewsletterMetadataAction(r, {
             fields: {
               description: !0,
               handle: !0,
@@ -43,8 +47,15 @@ __d(
               subscribers: !0,
               verification: !0,
             },
-          },
-        );
+          });
+        (a == null ? void 0 : a.newsletterMetadata) != null &&
+          o(
+            "WAWebOrgManagedChannelsRepository",
+          ).updateOrgManagedChannelFollowerCount(
+            e,
+            o("WAWebNewsletterMetadataGetters").getSize(a.newsletterMetadata),
+          );
+      }
     }
     function d(t, n) {
       if (n == null) {

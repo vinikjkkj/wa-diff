@@ -77,8 +77,8 @@ __d(
       var t = e.notImported;
       return t > 0 ? s._(/*BTDS*/ "", [s._plural(t, "number")]) : null;
     }
-    function f(e, t) {
-      return e.removed + e.updated > 0 || (t && e.notImported > 0)
+    function f(e, t, n) {
+      return e.removed + e.updated > 0 || (t ? e.notImported > 0 : n)
         ? p(e)
         : t
           ? null
