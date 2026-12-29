@@ -13,7 +13,7 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c(e, t) {
-      return m([
+      return _([
         t
           ? s._(/*BTDS*/ "", [
               s._param(
@@ -23,7 +23,7 @@ __d(
             ])
           : null,
         e.emailText,
-        t || !e.isPhoneSkipped ? L(e) : null,
+        t || !e.isPhoneSkipped ? I(e) : null,
         e.memberTag,
         e.secondaryMemberTag,
       ]);
@@ -33,6 +33,13 @@ __d(
       return s._(/*BTDS*/ "");
     }
     function m(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    m.displayName = m.name + " [from " + i.id + "]";
+    function p() {
+      return s._(/*BTDS*/ "");
+    }
+    function _(e) {
       return e.filter(Boolean).map(function (e, t) {
         return u.jsxs(
           u.Fragment,
@@ -46,8 +53,8 @@ __d(
         );
       });
     }
-    m.displayName = m.name + " [from " + i.id + "]";
-    function p(e) {
+    _.displayName = _.name + " [from " + i.id + "]";
+    function f(e) {
       return [
         e.added > 0
           ? s._(/*BTDS*/ "", [s._param("number of new people", e.added, [0])])
@@ -62,7 +69,7 @@ __d(
               s._param("number of people updated", e.updated, [0]),
             ])
           : null,
-        _(e),
+        g(e),
         e.skippedPhones > 0
           ? s._(/*BTDS*/ "", [s._plural(e.skippedPhones, "number")])
           : null,
@@ -73,25 +80,29 @@ __d(
         })
         .join(" \u2022 ");
     }
-    function _(e) {
+    function g(e) {
       var t = e.notImported;
-      return t > 0 ? s._(/*BTDS*/ "", [s._plural(t, "number")]) : null;
+      return t > 0 ? h(t) : null;
     }
-    function f(e, t, n) {
+    function h(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    h.displayName = h.name + " [from " + i.id + "]";
+    function y(e, t, n) {
       return e.removed + e.updated > 0 || (t ? e.notImported > 0 : n)
-        ? p(e)
+        ? f(e)
         : t
           ? null
           : s._(/*BTDS*/ "").toString();
     }
-    function g(e, t) {
+    function C(e, t) {
       return e === 0
         ? null
         : t > 0
           ? s._(/*BTDS*/ "", [s._plural(t, "number")]).toString()
           : s._(/*BTDS*/ "").toString();
     }
-    function h(e, t) {
+    function b(e, t) {
       return e === "name" && !t
         ? s._(/*BTDS*/ "")
         : e === "name"
@@ -105,7 +116,7 @@ __d(
                 );
               })();
     }
-    function y(e, t) {
+    function v(e, t) {
       return e.blocker === "roster_unavailable"
         ? s._(/*BTDS*/ "")
         : e.blocker === "roster_truncated"
@@ -179,7 +190,7 @@ __d(
                       );
                     })();
     }
-    function C(e, t, n, r) {
+    function S(e, t, n, r) {
       return (
         r === void 0 && (r = !1),
         [
@@ -194,7 +205,7 @@ __d(
                 s._param("number of people removed", e.removed, [0]),
               ])
             : null,
-          _(e),
+          g(e),
           n > 0 ? s._(/*BTDS*/ "", [s._plural(n, "number")]) : null,
         ]
           .filter(Boolean)
@@ -204,13 +215,13 @@ __d(
           .join(" \xB7 ")
       );
     }
-    function b(e, t) {
+    function R(e, t) {
       var n = e.done,
         o = e.total,
         a = e.type;
       return t
         ? a === "invites"
-          ? S(n, o)
+          ? E(n, o)
           : s._(/*BTDS*/ "", [
               s._plural(o, "number"),
               s._param(
@@ -222,15 +233,15 @@ __d(
                 r("intlNumUtils").formatNumberWithThousandDelimiters(o, 0),
               ),
             ])
-        : v(o, a);
+        : L(o, a);
     }
-    b.displayName = b.name + " [from " + i.id + "]";
-    function v(e, t) {
+    R.displayName = R.name + " [from " + i.id + "]";
+    function L(e, t) {
       return t === "invites"
         ? s._(/*BTDS*/ "", [s._plural(e, "invite count")])
         : s._(/*BTDS*/ "", [s._plural(e, "change count")]);
     }
-    function S(e, t) {
+    function E(e, t) {
       return s._(/*BTDS*/ "", [
         s._plural(t, "number"),
         s._param(
@@ -243,29 +254,32 @@ __d(
         ),
       ]);
     }
-    S.displayName = S.name + " [from " + i.id + "]";
-    function R(e) {
+    E.displayName = E.name + " [from " + i.id + "]";
+    function k(e) {
       var t = o(
         "WAWebOrgAdminGroupCandidate",
       ).normalizeOrgAdminRosterPhoneNumber(e);
       return t == null ? e : o("WAWebPhoneUtils").formatPhone(t);
     }
-    function L(e) {
+    function I(e) {
       var t = e.phone,
         n = e.phoneText;
-      return t == null ? n : R(t);
+      return t == null ? n : k(t);
     }
     ((l.getOrgAdminRosterUploadRowDetail = c),
       (l.getOrgAdminRosterUploadRepeatedStatus = d),
-      (l.joinOrgAdminRosterUploadValues = m),
-      (l.getOrgAdminRosterUploadSummary = p),
-      (l.getOrgAdminRosterUploadReviewFootnote = f),
-      (l.getOrgAdminRosterUploadInviteFootnote = g),
-      (l.getOrgAdminRosterUploadMissingFieldMessage = h),
-      (l.getOrgAdminRosterUploadBlockerMessage = y),
-      (l.getOrgAdminRosterUploadSuccessMessage = C),
-      (l.getOrgAdminRosterUploadProgressLabel = b),
-      (l.formatOrgAdminRosterUploadPhone = R));
+      (l.getOrgAdminRosterUploadRepeatedText = m),
+      (l.getOrgAdminRosterUploadDownloadLabel = p),
+      (l.joinOrgAdminRosterUploadValues = _),
+      (l.getOrgAdminRosterUploadSummary = f),
+      (l.getOrgAdminRosterUploadNotImportedText = h),
+      (l.getOrgAdminRosterUploadReviewFootnote = y),
+      (l.getOrgAdminRosterUploadInviteFootnote = C),
+      (l.getOrgAdminRosterUploadMissingFieldMessage = b),
+      (l.getOrgAdminRosterUploadBlockerMessage = v),
+      (l.getOrgAdminRosterUploadSuccessMessage = S),
+      (l.getOrgAdminRosterUploadProgressLabel = R),
+      (l.formatOrgAdminRosterUploadPhone = k));
   },
   226,
 );

@@ -176,7 +176,7 @@ __d(
             o(
               "WAWebVoipSctpFallbackFamilyOutcome",
             ).recordSctpFallbackFamilyOpened(c.relayIp),
-            o("WAWebVoipRelayReachability").noteRelayOpened(),
+            o("WAWebVoipRelayReachability").noteRelayOpened("sctp"),
             (n = !0),
             o("WAWebVoipSctpBufferDrain").drainBuffer(u)));
       }

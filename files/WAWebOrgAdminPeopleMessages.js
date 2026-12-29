@@ -15,7 +15,10 @@ __d(
     var e,
       u = e || (e = o("react")),
       c = { hiddenCount: 0, notRemovableLIDs: [] };
-    function d(e) {
+    function d() {
+      return s._(/*BTDS*/ "");
+    }
+    function m(e) {
       var t = e.done,
         n = e.total,
         o = e.type,
@@ -42,18 +45,18 @@ __d(
                 );
               })();
     }
-    function m() {
+    function p() {
       return s._(/*BTDS*/ "");
     }
-    function p(e) {
+    function _(e) {
       return o("WAWebOrgAdminPeople").keepsOrgAdminMembers(e)
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "");
     }
-    function _(e, t, n, r) {
+    function f(e, t, n, r) {
       return (
         r === void 0 && (r = c),
-        f(r, o("WAWebOrgAdminPeople").keepsOrgAdminMembers(e)).reduce(
+        g(r, o("WAWebOrgAdminPeople").keepsOrgAdminMembers(e)).reduce(
           function (e, t) {
             return e == null
               ? t
@@ -62,30 +65,30 @@ __d(
                   s._param("who stays", t),
                 ]);
           },
-          b(e, t, n),
+          v(e, t, n),
         )
       );
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = e.hiddenCount,
         r = e.notRemovableLIDs,
-        a = n === 0 ? [] : [C(t, n)],
+        a = n === 0 ? [] : [b(t, n)],
         i = r.length;
       return i === 0
         ? a
         : i === 1 && o("WAWebOrgAdminPersonName").isOrgAdminViewer(r[0])
-          ? [g(t)].concat(a)
-          : [n === 0 ? h(t, i) : y(t, n, i)];
+          ? [h(t)].concat(a)
+          : [n === 0 ? y(t, i) : C(t, n, i)];
     }
-    function g(e) {
+    function h(e) {
       return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function h(e, t) {
+    function y(e, t) {
       return e
         ? s._(/*BTDS*/ "", [s._plural(t, "number")])
         : s._(/*BTDS*/ "", [s._plural(t, "number")]);
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       return s._(/*BTDS*/ "", [
         s._param("number of people who stay", t + n, [0]),
         s._enum(e ? "from_list" : "from_organization", {
@@ -96,13 +99,13 @@ __d(
         s._plural(n, "number of admins"),
       ]);
     }
-    function C(e, t) {
+    function b(e, t) {
       return e
         ? s._(/*BTDS*/ "", [s._plural(t, "number")])
         : s._(/*BTDS*/ "", [s._plural(t, "number")]);
     }
-    function b(e, t, n) {
-      var r = S(e);
+    function v(e, t, n) {
+      var r = R(e);
       if (
         e.every(function (e) {
           return (
@@ -112,7 +115,7 @@ __d(
         })
       )
         return r;
-      var a = v(e, t);
+      var a = S(e, t);
       return r == null
         ? a
         : s._(/*BTDS*/ "", [
@@ -120,7 +123,7 @@ __d(
             s._param("what happens to their group chats", a),
           ]);
     }
-    function v(e, t) {
+    function S(e, t) {
       var n, r;
       if (e.length > 1) return s._(/*BTDS*/ "");
       var a =
@@ -154,25 +157,25 @@ __d(
               s._param("second group name", u.jsx("bdi", { children: c })),
             ]);
     }
-    function S(e) {
+    function R(e) {
       return e.some(function (e) {
         return o("WAWebOrgAdminPeople").keepsOrgAdminMembers([e]);
       })
         ? e.some(function (e) {
             return e.memberLID != null;
           })
-          ? L(e)
+          ? E(e)
           : e.length === 1
-            ? R(e[0])
+            ? L(e[0])
             : s._(/*BTDS*/ "")
         : null;
     }
-    function R(e) {
+    function L(e) {
       return o("WAWebOrgAdminPeople").isOrgAdminViewerRemoval(e)
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "");
     }
-    function L(e) {
+    function E(e) {
       var t = e.every(function (e) {
         return (
           e.memberLID != null ||
@@ -182,12 +185,12 @@ __d(
       });
       return t ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function E(e, t) {
+    function k(e, t) {
       return t
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function k(e) {
+    function I(e) {
       return e === ""
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "", [
@@ -197,32 +200,34 @@ __d(
             ),
           ]);
     }
-    function I() {
-      return s._(/*BTDS*/ "");
-    }
     function T() {
       return s._(/*BTDS*/ "");
     }
-    function D(e) {
-      return e === 1 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    function D() {
+      return s._(/*BTDS*/ "");
     }
     function x(e) {
-      return s._(/*BTDS*/ "", [s._param("person name", e)]);
+      return e === 1 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     function $(e) {
       return s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function P(e, t) {
+    function P(e) {
+      return s._(/*BTDS*/ "", [s._param("person name", e)]);
+    }
+    function N(e, t) {
       return t
-        ? s._(/*BTDS*/ "", [s._plural(e)])
+        ? e === 1
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "")
         : e === 1
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
-    function N(e) {
+    function M(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
-    function M(e, t) {
+    function w(e, t) {
       return (
         t === void 0 && (t = 0),
         t > 0
@@ -245,19 +250,19 @@ __d(
             ])
       );
     }
-    function w(e) {
-      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
-    }
     function A(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
-    function F(e, t, n) {
+    function F(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
+    }
+    function O(e, t, n) {
       var r = o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(n);
       return (e === "removed" ||
         e === "removed_unreconciled" ||
         e === "row_failed") &&
         n === ""
-        ? O([e], !t, t)
+        ? B([e], !t, t)
         : e === "removed" && !t
           ? {
               message: s._(/*BTDS*/ "", [s._param("member name", r)]),
@@ -290,7 +295,7 @@ __d(
                         );
                       })();
     }
-    function O(e, t, n) {
+    function B(e, t, n) {
       if (e.includes("row_failed"))
         return { message: s._(/*BTDS*/ ""), success: !1 };
       var r = e.filter(function (e) {
@@ -305,7 +310,7 @@ __d(
             success: !1,
           }
         : r !== e.length || !n
-          ? B(r, e.length)
+          ? W(r, e.length)
           : t
             ? {
                 message: s._(/*BTDS*/ "", [
@@ -320,7 +325,7 @@ __d(
                 success: !0,
               };
     }
-    function B(e, t) {
+    function W(e, t) {
       return e === t
         ? {
             message: s._(/*BTDS*/ "", [
@@ -345,10 +350,10 @@ __d(
             success: !1,
           };
     }
-    function W(e, t, n, r) {
+    function q(e, t, n, r) {
       var o,
         a = n - r;
-      if (r === 0) return q(e, t, a);
+      if (r === 0) return U(e, t, a);
       if (
         a === ((o = t == null ? void 0 : t.alreadyMemberCount) != null ? o : 0)
       )
@@ -368,7 +373,7 @@ __d(
           ]),
           success: !0,
         };
-      var i = q(e, t, a),
+      var i = U(e, t, a),
         l = i.message,
         u = i.success;
       return {
@@ -379,12 +384,12 @@ __d(
         success: u,
       };
     }
-    function q(e, t, n) {
+    function U(e, t, n) {
       var o,
         a =
           n - ((o = t == null ? void 0 : t.alreadyMemberCount) != null ? o : 0);
       return (t == null ? void 0 : t.needsGroupAdmin) === !0
-        ? { message: U(e, t.addedMemberCount, a), success: !1 }
+        ? { message: V(e, t.addedMemberCount, a), success: !1 }
         : t == null || (t.failedMemberCount > 0 && t.addedMemberCount === 0)
           ? {
               message: s._(/*BTDS*/ "", [
@@ -408,9 +413,9 @@ __d(
                 ]),
                 success: !1,
               }
-            : { message: V(e, t, a), success: !0 };
+            : { message: H(e, t, a), success: !0 };
     }
-    function U(e, t, n) {
+    function V(e, t, n) {
       return t === 0
         ? s._(/*BTDS*/ "", [s._param("group name", e)])
         : s._(/*BTDS*/ "", [
@@ -419,7 +424,7 @@ __d(
             s._param("group name", e),
           ]);
     }
-    function V(e, t, n) {
+    function H(e, t, n) {
       return n === 0
         ? s._(/*BTDS*/ "", [s._param("group name", e)])
         : t.invitedMemberCount === 0
@@ -444,27 +449,28 @@ __d(
                 s._param("group name", e),
               ]);
     }
-    ((l.getOrgAdminSavingProgressLabel = d),
-      (l.getOrgAdminTakeOffListLabel = m),
-      (l.getOrgAdminRemovePeopleConfirmLabel = p),
-      (l.getOrgAdminRemovePeopleDescription = _),
-      (l.getOrgAdminPersonInviteSentMessage = E),
-      (l.getOrgAdminMadeAdminMessage = k),
-      (l.getOrgAdminPeopleChangedMessage = I),
-      (l.getOrgAdminInvitesStillSendingMessage = T),
-      (l.getOrgAdminInvalidInviteEmailsMessage = D),
-      (l.getOrgAdminPersonInviteFailedMessage = x),
-      (l.getOrgAdminPersonInvitedMeanwhileMessage = $),
-      (l.getOrgAdminInvitesUnconfirmedMessage = P),
-      (l.getOrgAdminInvitesSentMessage = N),
-      (l.getOrgAdminInvitesResentMessage = M),
-      (l.getOrgAdminPeopleInvitedRecentlyMessage = w),
-      (l.getOrgAdminRemindersSentMessage = A),
-      (l.getOrgAdminRemovedPersonMessage = F),
-      (l.getOrgAdminRemovedPeopleMessage = O),
-      (l.getOrgAdminRemovedMembersMessage = B),
-      (l.getOrgAdminAddPeopleToGroupMessage = W),
-      (l.getOrgAdminAddMembersToGroupMessage = q));
+    ((l.getOrgAdminSelectEveryoneShownLabel = d),
+      (l.getOrgAdminSavingProgressLabel = m),
+      (l.getOrgAdminTakeOffListLabel = p),
+      (l.getOrgAdminRemovePeopleConfirmLabel = _),
+      (l.getOrgAdminRemovePeopleDescription = f),
+      (l.getOrgAdminPersonInviteSentMessage = k),
+      (l.getOrgAdminMadeAdminMessage = I),
+      (l.getOrgAdminPeopleChangedMessage = T),
+      (l.getOrgAdminInvitesStillSendingMessage = D),
+      (l.getOrgAdminInvalidInviteEmailsMessage = x),
+      (l.getOrgAdminPersonInviteFailedMessage = $),
+      (l.getOrgAdminPersonInvitedMeanwhileMessage = P),
+      (l.getOrgAdminInvitesUnconfirmedMessage = N),
+      (l.getOrgAdminInvitesSentMessage = M),
+      (l.getOrgAdminInvitesResentMessage = w),
+      (l.getOrgAdminPeopleInvitedRecentlyMessage = A),
+      (l.getOrgAdminRemindersSentMessage = F),
+      (l.getOrgAdminRemovedPersonMessage = O),
+      (l.getOrgAdminRemovedPeopleMessage = B),
+      (l.getOrgAdminRemovedMembersMessage = W),
+      (l.getOrgAdminAddPeopleToGroupMessage = q),
+      (l.getOrgAdminAddMembersToGroupMessage = U));
   },
   226,
 );

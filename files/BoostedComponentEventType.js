@@ -870,6 +870,10 @@ __d(
         "simplified_pixel_creation_developer_instructions_send_to_developer_click",
       SIMPLIFIED_PIXEL_CREATION_DEVELOPER_INSTRUCTIONS_SEND_TO_EM_CLICK:
         "simplified_pixel_creation_developer_instructions_send_to_em_click",
+      SIMPLIFIED_PIXEL_CREATION_SUCCESS_SCREEN_IMPRESSION:
+        "simplified_pixel_creation_success_screen_impression",
+      SIMPLIFIED_PIXEL_CREATION_SUCCESS_SCREEN_CREATE_AD_CLICK:
+        "simplified_pixel_creation_success_screen_create_ad_click",
       PIXEL_CREATION_UPSELL_CLICKED: "pixel_creation_upsell_clicked",
       FIX_INACTIVE_PIXEL_CLICKED: "fix_inactive_pixel_clicked",
       TEAL_V2_FUNNEL: "teal_v2_funnel",

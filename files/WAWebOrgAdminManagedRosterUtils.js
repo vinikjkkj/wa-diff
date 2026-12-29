@@ -77,7 +77,7 @@ __d(
       );
       return t.filter(function (e) {
         return (
-          (e.memberLID == null || !i.has(e.memberLID)) && F(e, o, a) && W(e, r)
+          (e.memberLID == null || !i.has(e.memberLID)) && F(e, o, a) && U(e, r)
         );
       });
     }
@@ -385,7 +385,7 @@ __d(
         ).orgAdminDirectoryMemberMatchesQuery(e, n) ||
         u(e, n) ||
         t.some(function (e) {
-          return W(e, n);
+          return U(e, n);
         });
       return i && w(e, t, r) && A(t, a);
     }
@@ -393,10 +393,20 @@ __d(
       return (
         n == null ||
         n.size === 0 ||
-        (e.memberTag != null && n.has(e.memberTag)) ||
+        W(e.memberTag, n) ||
         t.some(function (e) {
-          return e.memberTag != null && n.has(e.memberTag);
-        })
+          return W(e.memberTag, n);
+        }) ||
+        (n.has(
+          o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER,
+        ) &&
+          q(
+            [e.memberTag].concat(
+              t.map(function (e) {
+                return e.memberTag;
+              }),
+            ),
+          ))
       );
     }
     function A(e, t) {
@@ -404,18 +414,35 @@ __d(
         t == null ||
         t.size === 0 ||
         e.some(function (e) {
-          return e.secondaryMemberTag != null && t.has(e.secondaryMemberTag);
-        })
+          return W(e.secondaryMemberTag, t);
+        }) ||
+        (t.has(
+          o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER,
+        ) &&
+          q(
+            e.map(function (e) {
+              return e.secondaryMemberTag;
+            }),
+          ))
       );
     }
     function F(e, t, n) {
+      var r, a;
       return (
         (t == null ||
           t.size === 0 ||
-          (e.memberTag != null && t.has(e.memberTag))) &&
+          t.has(
+            (r = e.memberTag) != null
+              ? r
+              : o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER,
+          )) &&
         (n == null ||
           n.size === 0 ||
-          (e.secondaryMemberTag != null && n.has(e.secondaryMemberTag)))
+          n.has(
+            (a = e.secondaryMemberTag) != null
+              ? a
+              : o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER,
+          ))
       );
     }
     function O(e, t, n) {
@@ -426,18 +453,34 @@ __d(
     function B(e, t) {
       var n = new Map();
       for (var r of t)
-        for (var o of new Set(r)) {
-          var a;
-          n.set(o, ((a = n.get(o)) != null ? a : 0) + 1);
+        for (var a of new Set(r)) {
+          var i;
+          n.set(a, ((i = n.get(a)) != null ? i : 0) + 1);
         }
-      return new Map(
-        e.map(function (e) {
-          var t;
-          return [e, (t = n.get(e)) != null ? t : 0];
-        }),
+      return (
+        n.set(
+          o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER,
+          t.filter(q).length,
+        ),
+        new Map(
+          e.map(function (e) {
+            var t;
+            return [e, (t = n.get(e)) != null ? t : 0];
+          }),
+        )
       );
     }
     function W(e, t) {
+      return (
+        e != null &&
+        e !== o("WAWebOrgAdminDirectoryMemberDisplay").UNTAGGED_MEMBER_FILTER &&
+        t.has(e)
+      );
+    }
+    function q(e) {
+      return !e.some(Boolean);
+    }
+    function U(e, t) {
       return t === "" || c(e, t);
     }
     ((l.INVITE_LIFETIME_SECONDS = e),
@@ -463,7 +506,7 @@ __d(
       (l.getWAWebOrgAdminRosterDetailsByMemberLID = D),
       (l.getSavedOrgAdminRosterEntries = x),
       (l.isOrgAdminRosterEntryAsSent = $),
-      (l.orgAdminRosterEntryMatchesQuery = W));
+      (l.orgAdminRosterEntryMatchesQuery = U));
   },
   98,
 );

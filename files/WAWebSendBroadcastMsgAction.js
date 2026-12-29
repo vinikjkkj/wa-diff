@@ -30,10 +30,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d, m, p, _, f, g, h, y, C;
-    function b() {
-      return o("WAWebUserUtils").getMeLidUserOrThrow();
-    }
-    async function v(t) {
+    async function b(t) {
       try {
         var n = o("WAWebBroadcastFanoutKeys").getBroadcastFanoutKeys(t);
         if (n == null) {
@@ -75,7 +72,7 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    async function S(e) {
+    async function v(e) {
       var t = e.authorId,
         n = e.businessMetadata,
         a = e.contextSource,
@@ -104,12 +101,12 @@ __d(
           o("WAWebOutgoingMessage").OutgoingMessageOriginType.Chat,
           y,
         ),
-        b = l;
+        v = l;
       if (i != null) {
         var S = o("WAWebBroadcastEphemeralUtils").addSharedSecretToProto(C, i),
           R = S.injected,
           L = S.proto;
-        ((C = L), R || (b = null));
+        ((C = L), R || (v = null));
       }
       o("WAWebBroadcastODS").bumpBroadcastSend();
       try {
@@ -122,7 +119,7 @@ __d(
               authorId: t,
               businessMetadata: n,
               contextSource: a,
-              ephSettingMap: b,
+              ephSettingMap: v,
               msgProtobuf: C,
               recipients: u,
               sendMsgRecord: y,
@@ -155,7 +152,7 @@ __d(
           ),
           o("WAWebBroadcastODS").bumpBroadcastSendSuccess(),
           f.postSuccess(),
-          k == null && v(s),
+          k == null && b(s),
           {
             messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult.OK,
             msgId: g,
@@ -207,9 +204,9 @@ __d(
         };
       }
     }
-    async function R(e) {
+    async function S(e) {
       var t = e.msgData,
-        n = b(),
+        n = o("WAWebUserUtils").getMeLidUserOrThrow(),
         a = await Promise.all(
           e.recipients.map(async function (e) {
             try {
@@ -229,7 +226,7 @@ __d(
         l = null,
         s = null;
       try {
-        var u = await L(t, i, n);
+        var u = await R(t, i, n);
         u != null && ((l = u.sharedSecret), (s = u.ephSettingMap));
       } catch (e) {
         (o("WAWebBroadcastODS").bumpBroadcastEphemeralSetupError(),
@@ -260,47 +257,47 @@ __d(
         p = m.chatsIdWithNewMsgs,
         _ = m.msgs;
       await o("WAWebDBMessageBulkHelper").persistNewMessagesInBulk(_, p);
-      var v = o("WAWebBroadcastMsgCollectionUtils").addMsgsToCollections(
+      var b = o("WAWebBroadcastMsgCollectionUtils").addMsgsToCollections(
           d.mainMessage,
           d.messageClones,
         ),
-        R = new (o("WAWebMessageSendReporter").MessageSendReporter)(v, {
+        S = new (o("WAWebMessageSendReporter").MessageSendReporter)(b, {
           frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
             .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
         });
-      R.setParticipantCount(e.recipients.length);
-      var E = e.beforeSend;
+      S.setParticipantCount(e.recipients.length);
+      var L = e.beforeSend;
       try {
-        E != null &&
-          (await v.waitForPrep(),
+        L != null &&
+          (await b.waitForPrep(),
           o("WALogger").LOG(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:send] Media prep complete: msgId=",
                 "",
               ])),
-            v.id,
+            b.id,
           ),
-          (v.wamMessageSendReporter = R),
-          await E(v),
+          (b.wamMessageSendReporter = S),
+          await L(b),
           o("WALogger").LOG(
             h ||
               (h = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:send] Media upload complete: msgId=",
                 "",
               ])),
-            v.id,
+            b.id,
           ),
           await o(
             "WAWebBuildBroadcastMsgModels",
-          ).propagateMediaFieldsToBroadcastClones(v),
+          ).propagateMediaFieldsToBroadcastClones(b),
           o("WALogger").LOG(
             y ||
               (y = babelHelpers.taggedTemplateLiteralLoose([
                 "[broadcast:send] media fields persisted to clones msgId=",
                 "",
               ])),
-            v.id,
+            b.id,
           ));
       } catch (e) {
         return (
@@ -314,33 +311,33 @@ __d(
             .catching(r("getErrorSafe")(e))
             .sendLogs("broadcast-media-prep-upload-error"),
           o("WAWebBroadcastODS").bumpBroadcastSendError(),
-          R.postFailure({
+          S.postFailure({
             isTerminal: !1,
             result: o("WAWebWamEnumMessageSendResultType")
               .MESSAGE_SEND_RESULT_TYPE.ERROR_UPLOAD,
           }),
-          await v.updateAck(o("WAWebAck").ACK.FAILED),
+          await b.updateAck(o("WAWebAck").ACK.FAILED),
           {
             messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
               .ERROR_UPLOAD,
-            msgId: v.id.toString(),
+            msgId: b.id.toString(),
           }
         );
       } finally {
-        v.wamMessageSendReporter = null;
+        b.wamMessageSendReporter = null;
       }
-      return S({
+      return v({
         authorId: n,
         businessMetadata: e.businessMetadata,
         contextSource: e.contextSource,
         ephemeralSharedSecret: l,
         ephSettingMap: s,
-        msg: v,
+        msg: b,
         recipients: e.recipients,
-        reporter: R,
+        reporter: S,
       });
     }
-    async function L(e, t, n) {
+    async function R(e, t, n) {
       var r = await Promise.all(
         t.map(async function (e) {
           var t = e.lid,
@@ -387,7 +384,7 @@ __d(
         { sharedSecret: a, ephSettingMap: l }
       );
     }
-    l.sendBroadcastMsgAction = R;
+    l.sendBroadcastMsgAction = S;
   },
   98,
 );

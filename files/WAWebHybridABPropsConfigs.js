@@ -684,12 +684,6 @@ __d(
       ],
       web_windows_calling_32p_version: [31845, "int", 3, 3],
       webview2_disable_gpu_acceleration: [18262, "bool", !1, !1],
-      webview2_disable_gpu_acceleration_memory_threshold_mb: [
-        23073,
-        "int",
-        -1,
-        -1,
-      ],
       win_call_log_send_outgoing_syncd_mutations: [5308, "bool", !1, !0],
       win_enable_ss_button_audio: [9633, "bool", !1, !1],
       win_hybrid_add_call_participants_async_lookup_enabled: [

@@ -15,7 +15,7 @@ __d(
     "use strict";
     var e,
       s = null,
-      u = !1,
+      u = null,
       c = !1,
       d = new Set(),
       m = o("WAWebBoolFunc").returnFalse,
@@ -32,11 +32,11 @@ __d(
       e.isWebTransportWarmStandby !== !0 &&
         (d.delete(e.id), s == null && (s = Date.now()));
     }
-    function C() {
-      u = !0;
+    function C(e) {
+      u != null || (u = e);
     }
     function b(e) {
-      e || C();
+      e || C("sctp");
     }
     function v(e, t, n) {
       return t ||
@@ -45,20 +45,30 @@ __d(
         e.isWebTransportWarmStandby === !0 ||
         e.connectionStartTime === 0
         ? !1
-        : (d.add(e.id), L());
+        : (d.add(e.id), E());
     }
     function S() {
-      (I(),
-        D(o("WAWebVoipLocalCallStateStore").getLocalCallState()) &&
+      (T(),
+        x(o("WAWebVoipLocalCallStateStore").getLocalCallState()) &&
           (p = window.setTimeout(function () {
-            ((p = null), L());
+            ((p = null), E());
           }, f)));
     }
     function R() {
-      return L();
+      return E();
     }
     function L() {
-      if (p != null || c || !navigator.onLine || !T()) return !1;
+      if (!navigator.onLine) return "offline";
+      if (u != null)
+        return u === "webtransport" ? "webtransport_opened" : "sctp_opened";
+      if (o("WAWebVoipSctpConnectionState").currentRelayState.size === 0)
+        return "no_relay_list";
+      if (p != null) return "accept_wait";
+      var e = P();
+      return e != null ? e : $() ? "other" : "relay_not_failed";
+    }
+    function E() {
+      if (p != null || c || !navigator.onLine || !D()) return !1;
       c = !0;
       var t = s,
         n = t != null ? Date.now() - t : -1;
@@ -79,38 +89,38 @@ __d(
         !0
       );
     }
-    function E() {
+    function k() {
       (d.clear(), c && ((c = !1), _ == null || _(!1)));
     }
-    function k() {
-      (I(), (s = null), (u = !1), (c = !1), d.clear());
-    }
     function I() {
-      p != null && (window.clearTimeout(p), (p = null));
+      (T(), (s = null), (u = null), (c = !1), d.clear());
     }
     function T() {
+      p != null && (window.clearTimeout(p), (p = null));
+    }
+    function D() {
       return (
-        !u &&
-        D(o("WAWebVoipLocalCallStateStore").getLocalCallState()) &&
-        x() &&
-        !$()
+        u == null &&
+        x(o("WAWebVoipLocalCallStateStore").getLocalCallState()) &&
+        $() &&
+        P() == null
       );
     }
-    function D(e) {
+    function x(e) {
       return (
         e === o("WAWebVoipWaCallEnums").CallState.AcceptSent ||
         e === o("WAWebVoipWaCallEnums").CallState.AcceptReceived ||
         e === o("WAWebVoipWaCallEnums").CallState.Link
       );
     }
-    function x() {
+    function $() {
       if (o("WAWebVoipSctpConnectionState").currentRelayState.size === 0)
         return !1;
       for (var e of o("WAWebVoipSctpConnectionState").currentRelayState.keys())
         if (!d.has(e)) return !1;
       return !0;
     }
-    function $() {
+    function P() {
       for (var e of o("WAWebVoipSctpConnectionState").sctpConnections.values())
         if (
           e.isWebTransportWarmStandby !== !0 &&
@@ -120,15 +130,17 @@ __d(
               o("WAWebVoipRelayConnectionUtils").ConnectionState.Open ||
             e.isReconnecting === !0)
         )
-          return !0;
-      return (
-        o("WAWebVoipSctpConnectionState").pendingReconnectTimeouts.size > 0 ||
-        o("WAWebVoipSctpIceTcpFallback").canIceTcpFallbackStillFire(
-          o("WAWebVoipLocalCallStateStore").getLocalCallState() !==
-            o("WAWebVoipWaCallEnums").CallState.Link,
-        ) ||
-        m()
-      );
+          return "sctp_connecting";
+      return o("WAWebVoipSctpConnectionState").pendingReconnectTimeouts.size > 0
+        ? "reconnect_pending"
+        : o("WAWebVoipSctpIceTcpFallback").canIceTcpFallbackStillFire(
+              o("WAWebVoipLocalCallStateStore").getLocalCallState() !==
+                o("WAWebVoipWaCallEnums").CallState.Link,
+            )
+          ? "ice_tcp_pending"
+          : m()
+            ? "webtransport_connecting"
+            : null;
     }
     ((l.registerRelaysUnreachableListener = g),
       (l.registerWebTransportConnectingCheck = h),
@@ -138,8 +150,9 @@ __d(
       (l.noteRelayConnectionFailed = v),
       (l.noteCallStateChanged = S),
       (l.recheckRelayReachability = R),
-      (l.forgetRelayFailures = E),
-      (l.resetRelayReachability = k));
+      (l.getRelaysUnreachableBlocker = L),
+      (l.forgetRelayFailures = k),
+      (l.resetRelayReachability = I));
   },
   98,
 );

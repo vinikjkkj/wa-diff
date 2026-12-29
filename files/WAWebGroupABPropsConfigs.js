@@ -20,6 +20,12 @@ __d(
         !1,
       ],
       group_history_settings_toggle_ui_group_level: [23246, "bool", !1, !1],
+      group_membership_form_setting_enabled_group_level: [
+        48478,
+        "bool",
+        !1,
+        !0,
+      ],
       group_settings_ia_group_level: [35639, "int", -1, -1],
       in_chat_expanded_pinboard_enabled_group_level: [48096, "int", -1, -1],
       member_tag_chip_on_bubble_version_group_level: [35227, "int", -1, -1],

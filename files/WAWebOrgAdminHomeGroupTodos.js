@@ -3,14 +3,19 @@ __d(
   [
     "fbt",
     "WAWebMiscGatingUtils",
+    "WAWebOrgAdminBulkGroupTags",
     "WAWebOrgAdminGroupInvitesNotSent",
     "WAWebOrgAdminGroupStatus",
     "WDSIconIcGroup.react",
+    "WDSIconIcGroupAdd.react",
     "WDSIconIcMail.react",
     "WDSIconWdsIcPersonPending.react",
+    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
-    function e(e, t, n) {
+    var e,
+      u = e || (e = o("react"));
+    function c(e, t, n) {
       var a = o("WAWebOrgAdminGroupInvitesNotSent").countInvitesNotSent(t);
       return a === 0
         ? []
@@ -33,7 +38,46 @@ __d(
             },
           ];
     }
-    function u(e, t, n) {
+    function d(e, t, n, o, a) {
+      return o == null || t.length === 0
+        ? []
+        : [
+            {
+              Icon: r("WDSIconIcGroupAdd.react"),
+              actionLabel: s._(/*BTDS*/ ""),
+              body: s._(/*BTDS*/ ""),
+              disabled: a,
+              ids: [e + ":create_groups"],
+              kind: "create_groups",
+              onPress: function () {
+                return o(t.length === 1 ? t[0] : null);
+              },
+              title: m(t, n),
+            },
+          ];
+    }
+    function m(e, t) {
+      var n = e.map(function (e) {
+          return u.jsx(
+            "bdi",
+            {
+              children: o(
+                "WAWebOrgAdminBulkGroupTags",
+              ).getOrgAdminBulkGroupTagLabel(e, t),
+            },
+            e,
+          );
+        }),
+        r = n[0],
+        a = n[1];
+      return a == null
+        ? s._(/*BTDS*/ "", [s._param("field name", r)])
+        : s._(/*BTDS*/ "", [
+            s._param("field name", r),
+            s._param("second field name", a),
+          ]);
+    }
+    function p(e, t, n) {
       var o = t.reduce(function (e, t) {
         var n = t.requests;
         return e + n.length;
@@ -61,14 +105,14 @@ __d(
             },
           ];
     }
-    function c(e, t, n) {
+    function _(e, t, n) {
       var o = t.size;
       return o === 0
         ? []
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
-              actionLabel: f(),
+              actionLabel: C(),
               body: s._(/*BTDS*/ "", [s._plural(o)]),
               ids: Array.from(t, function (t) {
                 return e + ":at_member_limit:" + t;
@@ -79,7 +123,7 @@ __d(
             },
           ];
     }
-    function d(e, t, n, a) {
+    function f(e, t, n, a) {
       var i = t.filter(function (e) {
           return o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit(e, n);
         }),
@@ -89,8 +133,8 @@ __d(
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
-              actionLabel: f(),
-              body: _(),
+              actionLabel: C(),
+              body: y(),
               ids: i.map(function (t) {
                 var n = t.gid;
                 return e + ":near_member_limit:" + n;
@@ -101,14 +145,14 @@ __d(
             },
           ];
     }
-    function m(e, t, n) {
+    function g(e, t, n) {
       var o = t.size;
       return o === 0
         ? []
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
-              actionLabel: f(),
+              actionLabel: C(),
               body: s._(/*BTDS*/ "", [s._plural(o)]),
               ids: Array.from(t, function (t) {
                 return e + ":quiet:" + t;
@@ -119,14 +163,14 @@ __d(
             },
           ];
     }
-    function p(e, t, n) {
+    function h(e, t, n) {
       var o = t.size;
       return o === 0
         ? []
         : [
             {
               Icon: r("WDSIconIcGroup.react"),
-              actionLabel: f(),
+              actionLabel: C(),
               body: s._(/*BTDS*/ "", [s._plural(o)]),
               ids: Array.from(t, function (t) {
                 return e + ":only_admin:" + t;
@@ -137,7 +181,7 @@ __d(
             },
           ];
     }
-    function _() {
+    function y() {
       return s._(/*BTDS*/ "", [
         s._plural(
           o("WAWebMiscGatingUtils").getGroupSizeLimit(),
@@ -145,15 +189,16 @@ __d(
         ),
       ]);
     }
-    function f() {
+    function C() {
       return s._(/*BTDS*/ "");
     }
-    ((l.getInvitesNotSentTodos = e),
-      (l.getJoinRequestsTodos = u),
-      (l.getFullGroupsTodos = c),
-      (l.getNearMemberLimitTodos = d),
-      (l.getQuietGroupsTodos = m),
-      (l.getOnlyAdminTodos = p));
+    ((l.getInvitesNotSentTodos = c),
+      (l.getCreateGroupsTodos = d),
+      (l.getJoinRequestsTodos = p),
+      (l.getFullGroupsTodos = _),
+      (l.getNearMemberLimitTodos = f),
+      (l.getQuietGroupsTodos = g),
+      (l.getOnlyAdminTodos = h));
   },
   226,
 );

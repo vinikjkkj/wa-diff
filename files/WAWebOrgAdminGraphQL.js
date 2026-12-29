@@ -158,12 +158,11 @@ __d(
           org_id: e,
           secondary_member_tag_name: t.secondaryMemberTagName,
         },
-        r = await o("WAWebOrgRelayClient").commitMutation(N, { input: n }, J),
-        a = r == null ? void 0 : r.xwa_org_update,
-        i = a == null ? void 0 : a.org;
-      if (a == null || a.status !== "SUCCESS" || i == null)
-        throw $e(a == null ? void 0 : a.error_reason);
-      var l = we(i);
+        a = await o("WAWebOrgRelayClient").commitMutation(N, { input: n }, J),
+        i = a == null ? void 0 : a.xwa_org_update;
+      if (i == null) throw r("err")("EMPTY_ANSWER");
+      if (i.status !== "SUCCESS") throw $e(i.error_reason);
+      var l = i.org == null ? null : we(i.org);
       if (l == null || l.id !== e) throw $e(Ee);
       return (Te("xwa_org_update", "", "id=" + l.id), l);
     }
@@ -651,22 +650,24 @@ __d(
       throw i == null ? r("err")("EMPTY_ANSWER") : $e(i.error_reason);
     }
     async function Se(e, t, n) {
-      var r = await o("WAWebOrgRelayClient").commitMutation(
+      var a = await o("WAWebOrgRelayClient").commitMutation(
           X,
           { gid: t, orgID: e, rosterEntryIDs: n, utmCampaign: Z },
           J,
         ),
-        a = r == null ? void 0 : r.xwa_org_managed_group_send_email_invites;
-      if ((a == null ? void 0 : a.status) !== "SUCCESS")
-        throw xe(
+        i = a == null ? void 0 : a.xwa_org_managed_group_send_email_invites;
+      if ((i == null ? void 0 : i.status) !== "SUCCESS") {
+        var l = De(
           "xwa_org_managed_group_send_email_invites",
-          a == null ? void 0 : a.error_reason,
+          i == null ? "EMPTY_ANSWER" : i.error_reason,
         );
+        throw i == null ? r("err")(l) : Pe(l);
+      }
       return (
         Te("xwa_org_managed_group_send_email_invites", "emails=" + n.length),
         n.filter(function (e, t) {
           var n;
-          return ((n = a.results[t]) == null ? void 0 : n.status) !== "SENT";
+          return ((n = i.results[t]) == null ? void 0 : n.status) !== "SENT";
         })
       );
     }

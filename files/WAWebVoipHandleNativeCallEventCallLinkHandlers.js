@@ -10,6 +10,7 @@ __d(
     "WAWebUserUtils",
     "WAWebVoipErrorLogUpload",
     "WAWebVoipP2PConnectionManager",
+    "WAWebVoipRelayReachability",
     "WAWebVoipRelayReachabilityOutcomes",
     "WAWebVoipSignalingEnums",
     "WAWebVoipStackInterface",
@@ -509,7 +510,9 @@ __d(
       if (t.type === "web") {
         var n = t.parsers.parseRelayBindsFailedData(e);
         (o("WAWebCoreActionsODS").logCallErrorTerminal(),
-          o("WAWebVoipRelayReachabilityOutcomes").noteRelayBindsFailed(),
+          o("WAWebVoipRelayReachabilityOutcomes").noteRelayBindsFailed(
+            o("WAWebVoipRelayReachability").getRelaysUnreachableBlocker,
+          ),
           await o("WAWebBackendApi").frontendSendAndReceive(
             "handleRelayBindsFailed",
             { selfBadAsn: n.selfBadAsn },

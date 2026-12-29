@@ -1428,7 +1428,7 @@ __d(
               o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Opened,
               null,
             ),
-            o("WAWebVoipRelayReachability").noteRelayOpened(),
+            o("WAWebVoipRelayReachability").noteRelayOpened("webtransport"),
             o("WALogger").LOG(
               B ||
                 (B = babelHelpers.taggedTemplateLiteralLoose([
