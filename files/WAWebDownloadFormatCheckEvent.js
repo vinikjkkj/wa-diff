@@ -4,6 +4,7 @@ __d(
     "WAKaleidoscopeClassifyRoute",
     "WAWebDownloadFormatCheckMessageType",
     "WAWebMediaCryptoEligibilityUtils",
+    "WAWebMimeTypeEssence",
     "WAWebMimeTypes",
     "WAWebMmsMediaTypes",
     "WAWebWamEnumDownloadOriginType",
@@ -101,7 +102,7 @@ __d(
         o("WAWebMmsMediaTypes").mediaTypeToMsgTypeSupportedByAllowlist(e),
       );
       if ((n == null ? void 0 : n.has(t)) === !0) return t;
-      var r = t.split(";")[0].trim().toLowerCase();
+      var r = o("WAWebMimeTypeEssence").getMimeTypeEssence(t);
       return m.has(r) ? r : null;
     }
     function g(e) {

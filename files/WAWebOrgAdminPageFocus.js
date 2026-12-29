@@ -12,7 +12,7 @@ __d(
           : e.querySelector("main");
     }
     function s(e) {
-      d(e) ||
+      m(e) ||
         (e.hasAttribute("tabindex") ||
           ((e.tabIndex = -1),
           e.addEventListener("blur", function t() {
@@ -21,15 +21,20 @@ __d(
           })),
         e.focus({ preventScroll: !0 }));
     }
-    function u(e) {
+    function u(e, t) {
+      e == null || e.focus();
+      var n = t == null ? void 0 : t.closest("main");
+      document.activeElement === document.body && n != null && s(n);
+    }
+    function c(e) {
       e == null ||
         e.scrollIntoView == null ||
         e.scrollIntoView({ block: "center" });
     }
-    function c(e) {
+    function d(e) {
       e != null && (e.scrollTop = 0);
     }
-    function d(e) {
+    function m(e) {
       var t,
         n,
         r =
@@ -47,11 +52,11 @@ __d(
           t.getState() === o("WAWebUim").UIMState.ACTIVE &&
           !n.contains(e) &&
           !e.contains(n) &&
-          !m(n)
+          !p(n)
         );
       });
     }
-    function m(e) {
+    function p(e) {
       return (
         !o("WDSDialogBridge").isWDSDialogOpen() &&
         e.closest(o("WDSDialogBridge").WDS_DIALOG_OVERLAY_SELECTOR) != null
@@ -59,9 +64,10 @@ __d(
     }
     ((l.findOrgAdminPage = e),
       (l.focusOrgAdminPage = s),
-      (l.scrollToOrgAdminError = u),
-      (l.scrollToOrgAdminListTop = c),
-      (l.isOrgAdminCovered = d));
+      (l.focusOrgAdminControl = u),
+      (l.scrollToOrgAdminError = c),
+      (l.scrollToOrgAdminListTop = d),
+      (l.isOrgAdminCovered = m));
   },
   98,
 );

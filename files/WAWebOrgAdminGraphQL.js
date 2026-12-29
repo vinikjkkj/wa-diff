@@ -24,7 +24,7 @@ __d(
     "WAWebOrgAdminGraphQLSubmitBulkGroupRequestMutation.graphql",
     "WAWebOrgAdminGraphQLUpdateOrgMutation.graphql",
     "WAWebOrgMemberDisplayName",
-    "WAWebRelayClient",
+    "WAWebOrgRelayClient",
     "err",
   ],
   function (t, n, r, o, a, i, l) {
@@ -136,7 +136,7 @@ __d(
       ee = 5e3,
       te = 25;
     async function ne() {
-      var e = await o("WAWebRelayClient").fetchQuery(
+      var e = await o("WAWebOrgRelayClient").fetchQuery(
           P,
           {},
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -158,7 +158,7 @@ __d(
           org_id: e,
           secondary_member_tag_name: t.secondaryMemberTagName,
         },
-        r = await o("WAWebRelayClient").commitMutation(N, { input: n }, J),
+        r = await o("WAWebOrgRelayClient").commitMutation(N, { input: n }, J),
         a = r == null ? void 0 : r.xwa_org_update,
         i = a == null ? void 0 : a.org;
       if (a == null || a.status !== "SUCCESS" || i == null)
@@ -169,7 +169,7 @@ __d(
     }
     async function oe(e) {
       var t,
-        n = await o("WAWebRelayClient").fetchQuery(
+        n = await o("WAWebOrgRelayClient").fetchQuery(
           F,
           { orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -191,7 +191,7 @@ __d(
     }
     async function ae(e, t, n, a) {
       var i,
-        l = await o("WAWebRelayClient").commitMutation(
+        l = await o("WAWebOrgRelayClient").commitMutation(
           O,
           {
             input: {
@@ -241,7 +241,7 @@ __d(
     }
     async function se(e, t, n) {
       var a,
-        i = await o("WAWebRelayClient").commitMutation(
+        i = await o("WAWebOrgRelayClient").commitMutation(
           M,
           { input: { member_lid: t, org_id: e, role: n } },
           J,
@@ -268,7 +268,7 @@ __d(
     }
     async function ue(e, t) {
       var n,
-        a = await o("WAWebRelayClient").commitMutation(
+        a = await o("WAWebOrgRelayClient").commitMutation(
           A,
           { input: { member_lid: t, org_id: e } },
           J,
@@ -294,7 +294,7 @@ __d(
         : { status: "success_needs_refresh" };
     }
     async function ce(e) {
-      var t = await o("WAWebRelayClient").commitMutation(w, { orgID: e }, J),
+      var t = await o("WAWebOrgRelayClient").commitMutation(w, { orgID: e }, J),
         n = t == null ? void 0 : t.xwa_org_leave;
       if (n == null || n.status !== "SUCCESS")
         throw xe("xwa_org_leave", n == null ? void 0 : n.error_reason);
@@ -305,7 +305,7 @@ __d(
         i,
         l,
         s,
-        u = await o("WAWebRelayClient").fetchQuery(
+        u = await o("WAWebOrgRelayClient").fetchQuery(
           G,
           { after: r, first: te, memberTag: n, orgID: e, query: t.trim() },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -339,7 +339,7 @@ __d(
     }
     async function me(e) {
       var t,
-        n = await o("WAWebRelayClient").fetchQuery(
+        n = await o("WAWebOrgRelayClient").fetchQuery(
           W,
           { orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -371,7 +371,7 @@ __d(
     async function pe(e, t) {
       var n,
         r,
-        a = await o("WAWebRelayClient").fetchQuery(
+        a = await o("WAWebOrgRelayClient").fetchQuery(
           q,
           { channelID: t, orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -395,7 +395,7 @@ __d(
     }
     async function _e(e) {
       var t,
-        n = await o("WAWebRelayClient").fetchQuery(
+        n = await o("WAWebOrgRelayClient").fetchQuery(
           U,
           { orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -435,7 +435,7 @@ __d(
         n,
         r,
         a,
-        i = await o("WAWebRelayClient").fetchQuery(
+        i = await o("WAWebOrgRelayClient").fetchQuery(
           V,
           { eventID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -458,7 +458,7 @@ __d(
       var n, r, a;
       if (t != null && t > ee)
         return { memberCount: t, status: "roster_too_large" };
-      var i = await o("WAWebRelayClient").fetchQuery(
+      var i = await o("WAWebOrgRelayClient").fetchQuery(
           H,
           { first: ee, orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -506,7 +506,7 @@ __d(
     }
     async function he(e) {
       var t,
-        n = await o("WAWebRelayClient").fetchQuery(
+        n = await o("WAWebOrgRelayClient").fetchQuery(
           B,
           { orgID: e },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -541,7 +541,7 @@ __d(
         a,
         i,
         l,
-        s = await o("WAWebRelayClient").fetchQuery(
+        s = await o("WAWebOrgRelayClient").fetchQuery(
           z,
           { orgID: e, gid: t },
           babelHelpers.extends({}, J, { fetchPolicy: "network-only" }),
@@ -570,7 +570,7 @@ __d(
       );
     }
     async function Ce(e, t) {
-      var n = await o("WAWebRelayClient").commitMutation(
+      var n = await o("WAWebOrgRelayClient").commitMutation(
           j,
           { orgID: e, gid: t },
           J,
@@ -586,7 +586,7 @@ __d(
     }
     async function be(e, t) {
       var n,
-        r = await o("WAWebRelayClient").commitMutation(
+        r = await o("WAWebOrgRelayClient").commitMutation(
           K,
           { channelID: t, orgID: e },
           J,
@@ -610,15 +610,15 @@ __d(
     }
     async function ve(e, t, n) {
       n === void 0 && (n = !1);
-      var r = await o("WAWebRelayClient").commitMutation(
+      var a = await o("WAWebOrgRelayClient").commitMutation(
           Q,
           { orgID: e, resend: n, rosterEntryIDs: t },
           J,
         ),
-        a = r == null ? void 0 : r.xwa_org_invite_members;
-      if ((a == null ? void 0 : a.status) === "SUCCESS")
+        i = a == null ? void 0 : a.xwa_org_invite_members;
+      if ((i == null ? void 0 : i.status) === "SUCCESS")
         return (Te("xwa_org_invite_members", "entries=" + t.length), "success");
-      if ((a == null ? void 0 : a.error_reason) === "INVALID_EMAIL_BATCH")
+      if ((i == null ? void 0 : i.error_reason) === "INVALID_EMAIL_BATCH")
         return (
           o("WALogger").WARN(
             I ||
@@ -628,7 +628,7 @@ __d(
           ),
           "invalid_email_batch"
         );
-      if ((a == null ? void 0 : a.error_reason) === "STALE_ROSTER_VERSION")
+      if ((i == null ? void 0 : i.error_reason) === "STALE_ROSTER_VERSION")
         return (
           o("WALogger").WARN(
             T ||
@@ -638,7 +638,7 @@ __d(
           ),
           "stale_roster"
         );
-      if ((a == null ? void 0 : a.error_reason) === "INVALID_ROSTER_ENTRY")
+      if ((i == null ? void 0 : i.error_reason) === "INVALID_ROSTER_ENTRY")
         return (
           o("WALogger").WARN(
             D ||
@@ -648,10 +648,10 @@ __d(
           ),
           "stale_roster"
         );
-      throw $e(a == null ? void 0 : a.error_reason);
+      throw i == null ? r("err")("EMPTY_ANSWER") : $e(i.error_reason);
     }
     async function Se(e, t, n) {
-      var r = await o("WAWebRelayClient").commitMutation(
+      var r = await o("WAWebOrgRelayClient").commitMutation(
           X,
           { gid: t, orgID: e, rosterEntryIDs: n, utmCampaign: Z },
           J,
@@ -671,7 +671,7 @@ __d(
       );
     }
     async function Re(e, t) {
-      var n = await o("WAWebRelayClient").commitMutation(
+      var n = await o("WAWebOrgRelayClient").commitMutation(
           Y,
           {
             createGroupsPlan: t.groups.map(function (e) {
@@ -759,7 +759,12 @@ __d(
     }
     function Ne(e) {
       return e instanceof o("WAWebGraphQLServerError").GraphQLServerError
-        ? o("WAWebGraphQLServerError").formatGraphQLServerError(e)
+        ? e.source.errors
+            .map(function (e) {
+              var t = e.code;
+              return "code=" + t;
+            })
+            .join("; ")
         : e instanceof Error && Ie.has(e)
           ? e.message
           : "non_server_error";

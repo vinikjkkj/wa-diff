@@ -3,6 +3,7 @@ __d(
   [
     "WAJids",
     "WALogger",
+    "WATimeUtils",
     "WAWebChatEntryPoint",
     "WAWebFollowNewsletter",
     "WAWebLoadNewsletterPreviewChatAction",
@@ -31,7 +32,8 @@ __d(
         )
       ) {
         var r = o("WAJids").toNewsletterJid(e),
-          a = await o(
+          a = o("WATimeUtils").monotonicTime(),
+          i = await o(
             "WAWebQueryAndUpdateNewslettersMetadataAction",
           ).queryAndUpdateNewsletterMetadataAction(r, {
             fields: {
@@ -48,12 +50,13 @@ __d(
               verification: !0,
             },
           });
-        (a == null ? void 0 : a.newsletterMetadata) != null &&
+        (i == null ? void 0 : i.newsletterMetadata) != null &&
           o(
             "WAWebOrgManagedChannelsRepository",
           ).updateOrgManagedChannelFollowerCount(
             e,
-            o("WAWebNewsletterMetadataGetters").getSize(a.newsletterMetadata),
+            o("WAWebNewsletterMetadataGetters").getSize(i.newsletterMetadata),
+            a,
           );
       }
     }

@@ -9,6 +9,7 @@ __d(
     "WAWebNetworkStatus",
     "WAWebNoop",
     "WAWebOrgAdminGraphQL",
+    "WAWebOrgAdminRefusal",
     "WAWebOrgBridgeApi",
     "WAWebOrgCollection",
     "WAWebOrgLazyActions",
@@ -212,7 +213,9 @@ __d(
         .sendLogs("org-admin-orgs-load-failed");
     }
     function O(e, t) {
-      return B(t) || W(t) || q(e);
+      return (
+        B(t) || W(t) || q(e) || o("WAWebOrgAdminRefusal").isOrgAdminRefusal(e)
+      );
     }
     function B(e) {
       return (

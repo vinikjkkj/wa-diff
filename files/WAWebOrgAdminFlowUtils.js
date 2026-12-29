@@ -88,21 +88,45 @@ __d(
         );
       }
     }
-    function g(e, t, n) {
+    function g(e, t) {
+      var n = new Map(e.joinedLIDs),
+        r = new Set(e.leftLIDs);
+      return (
+        t.forEach(function (e) {
+          var t = e.id,
+            o = e.status;
+          if (o !== "JOINED") {
+            var a = n.get(t);
+            (n.delete(t), a != null && r.add(a));
+          }
+        }),
+        t.forEach(function (e) {
+          var t = e.id,
+            o = e.memberLID,
+            a = e.status;
+          (r.delete(o),
+            a === "JOINED" &&
+              !n.has(t) &&
+              (n.set(t, o), o == null && r.clear()));
+        }),
+        babelHelpers.extends({}, e, { joinedLIDs: n, leftLIDs: r })
+      );
+    }
+    function h(e, t, n) {
       return babelHelpers.extends({}, e, {
         members: e.members.map(function (e) {
           return e.lid === t ? babelHelpers.extends({}, e, { role: n }) : e;
         }),
       });
     }
-    function h(e, t) {
+    function y(e, t) {
       return babelHelpers.extends({}, e, {
         members: e.members.filter(function (e) {
           return e.lid !== t;
         }),
       });
     }
-    function y(e, t) {
+    function C(e, t) {
       return e.status === "failed"
         ? t
           ? "not_loaded"
@@ -118,17 +142,17 @@ __d(
                 );
               })();
     }
-    function C(e, t) {
+    function b(e, t) {
       return !e && t !== "";
     }
-    function b(e, t) {
+    function v(e, t) {
       return e ? (t ? "truncated" : "loaded") : "unavailable";
     }
-    function v(e, t, n) {
+    function S(e, t, n) {
       var r = new Map(e);
       return (n == null ? r.delete(t) : r.set(t, n), r);
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = new Set(
         e.map(function (e) {
           return e.lid;
@@ -147,13 +171,14 @@ __d(
       (l.getOrganizationStatusMessage = p),
       (l.loadAdminRosterForHome = _),
       (l.loadPrivateDirectoryForHome = f),
-      (l.withPrivateMemberRole = g),
-      (l.withoutPrivateMember = h),
-      (l.getPrivateDirectoryLoadStatus = y),
-      (l.canStartRosterAppend = C),
-      (l.getRosterUploadStatus = b),
-      (l.withRosterMemberCount = v),
-      (l.getManagedMemberCount = S));
+      (l.withLatestRoster = g),
+      (l.withPrivateMemberRole = h),
+      (l.withoutPrivateMember = y),
+      (l.getPrivateDirectoryLoadStatus = C),
+      (l.canStartRosterAppend = b),
+      (l.getRosterUploadStatus = v),
+      (l.withRosterMemberCount = S),
+      (l.getManagedMemberCount = R));
   },
   226,
 );

@@ -6,6 +6,7 @@ __d(
     "WAWebChatCollection",
     "WAWebChatEntryPoint",
     "WAWebCmd",
+    "WAWebComposeBoxActions",
     "WAWebContactCollection",
     "WAWebDrawerManager",
     "WAWebOrgAdminGroupParticipantsAction",
@@ -46,10 +47,11 @@ __d(
       i &&
         t.active &&
         o("WAWebOrgAdminNavigation").isCurrentOrgAdminNavigationSession(a) &&
-        o("WAWebOrgAdminNavigation").publishOrgAdminOpenedGroupChat({
+        (o("WAWebOrgAdminNavigation").publishOrgAdminOpenedGroupChat({
           chat: t,
           organizationID: n,
-        });
+        }),
+        o("WAWebComposeBoxActions").ComposeBoxActions.focus(t));
     }
     function d(e, t) {
       var n,

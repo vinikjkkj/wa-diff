@@ -109,9 +109,6 @@ __d(
           !0);
     }
     function C(e) {
-      return b(e).request;
-    }
-    function b(e) {
       var t =
           o(
             "WAWebGroupMembershipFormGating",
@@ -173,8 +170,7 @@ __d(
       (l.saveDevStoredGroupMembershipFormRequest = g),
       (l.clearStoredGroupMembershipFormRequest = h),
       (l.resubmitStoredGroupMembershipFormRequest = y),
-      (l.useStoredGroupMembershipFormRequest = C),
-      (l.useStoredGroupMembershipFormRequestState = b));
+      (l.useStoredGroupMembershipFormRequestState = C));
   },
   98,
 );

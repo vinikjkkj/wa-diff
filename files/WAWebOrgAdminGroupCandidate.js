@@ -10,6 +10,7 @@ __d(
     "WAWebOrgAdminPersonName",
     "WAWebOrgAdminSearch",
     "WAWebPhoneUtils",
+    "WAWebWid",
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
@@ -246,22 +247,20 @@ __d(
       return F(e, new Set([t]), new Set([n]));
     }
     function F(e, t, n) {
+      var a;
       if (e.memberLID != null) return t.has(e.memberLID);
-      var r = O(e.phoneNumber);
-      if (r == null) return !1;
-      if (n.has(r)) return !0;
-      try {
-        var a,
-          i =
-            (a = o("WAWebApiContact").getCurrentLid(
-              o("WAWebWidFactory").createUserWidOrThrow(r),
-            )) == null
-              ? void 0
-              : a.user;
-        return i != null && t.has(i);
-      } catch (e) {
-        return !1;
-      }
+      var i = O(e.phoneNumber);
+      if (i == null) return !1;
+      if (n.has(i)) return !0;
+      var l = i + "@c.us";
+      if (!r("WAWebWid").isWid(l)) return !1;
+      var s =
+        (a = o("WAWebApiContact").getCurrentLid(
+          o("WAWebWidFactory").createUserWidOrThrow(l),
+        )) == null
+          ? void 0
+          : a.user;
+      return s != null && t.has(s);
     }
     function O(e) {
       if (e == null) return null;
