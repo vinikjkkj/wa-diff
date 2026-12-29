@@ -7,6 +7,7 @@ __d(
         "ESTIMATED_METRIC",
         "ESTIMATED_RESULTS_RANGE",
         "ESTIMATED_THIRD_PARTY_METRIC",
+        "PEER_BENCHMARK",
         "SIMILAR_ADVERTISER_BUDGET_RECOMMENDATION",
       ]),
       l = e;

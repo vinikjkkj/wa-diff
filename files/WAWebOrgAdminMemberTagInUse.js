@@ -12,18 +12,29 @@ __d(
         n ||
         r != null ||
         (o != null ? o : []).length > 0 ||
-        t.some(s) ||
-        a.some(s)
+        t.some(u) ||
+        a.some(u)
       );
     }
-    function s(e) {
+    function s(e, t) {
+      return (
+        (e == null ? void 0 : e.secondaryMemberTagName) != null ||
+        t.some(function (e) {
+          var t = e.secondaryMemberTag;
+          return t != null;
+        })
+      );
+    }
+    function u(e) {
       var t = e.memberTag;
       return (
         t != null &&
         o("WAWebOrgAdminMemberTagOptions").normalizeMemberTagOption(t) !== ""
       );
     }
-    ((l.isOrgAdminMemberTagInUse = e), (l.hasOrgAdminMemberTag = s));
+    ((l.isOrgAdminMemberTagInUse = e),
+      (l.isOrgAdminSecondaryMemberTagInUse = s),
+      (l.hasOrgAdminMemberTag = u));
   },
   98,
 );

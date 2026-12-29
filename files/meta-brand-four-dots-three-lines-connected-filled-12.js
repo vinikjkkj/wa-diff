@@ -1,14 +1,13 @@
 __d(
   "meta-brand-four-dots-three-lines-connected-filled-12",
-  ["ix", "cr:25535", "cr:28800", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandFourDotsThreeLinesConnectedFilled12Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:25535") != null ? n("cr:25535") : n("cr:28800"),
-      u = e != null ? [e, 12] : null,
-      c = u != null ? u : o("fbicon")._(s("487668"), 12),
-      d = u != null ? u : o("fbicon")._(s("487668"), 12);
-    ((l.metaBrandFourDotsThreeLinesConnectedLineChartFilled12 = c),
-      (l.metaBrandFourDotsThreeLinesConnectedFilled12 = d));
+    var e = [r("MetaBrandFourDotsThreeLinesConnectedFilled12Icon.react"), 12],
+      s = e,
+      u = e;
+    ((l.metaBrandFourDotsThreeLinesConnectedLineChartFilled12 = s),
+      (l.metaBrandFourDotsThreeLinesConnectedFilled12 = u));
   },
   98,
 );

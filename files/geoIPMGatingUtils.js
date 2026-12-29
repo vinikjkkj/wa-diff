@@ -10,7 +10,7 @@ __d(
       return r("qex")._("2041") === !0 || r("gkx")("8831") || r("gkx")("11576");
     }
     function u() {
-      return L() && r("qex")._("3268") === !0;
+      return L() && r("qex")._("5951") === !0;
     }
     function c() {
       return (
@@ -20,12 +20,8 @@ __d(
         r("gkx")("11967")
       );
     }
-    function d(e) {
-      return L()
-        ? e
-          ? r("qex")._("21") === !0
-          : r("qex")._("4699") === !0
-        : r("gkx")("8871");
+    function d() {
+      return !L() && r("gkx")("8871");
     }
     function m() {
       return r("gkx")("14773");
@@ -58,7 +54,7 @@ __d(
     }
     ((l.shouldShowNewBrandingStatusIcon = e),
       (l.shouldShowInfoDarkGrayColor = s),
-      (l.shouldShowPrimaryLightGrayColor = u),
+      (l.shouldShowInfoLightGrayWithFilledIcon = u),
       (l.isInInfoColorGrayExperiment = c),
       (l.shouldShowFilledIcon = d),
       (l.shouldShowNewBrandingColors = m),

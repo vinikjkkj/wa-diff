@@ -1,16 +1,12 @@
 __d(
   "relayFBGetDataIDGating",
-  ["gkx", "justknobx"],
+  ["gkx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return r("justknobx")._("3927");
-    }
-    function s() {
       return r("gkx")("29517");
     }
-    ((l.shouldNamespaceIGUserExportForCAM = e),
-      (l.shouldNamespaceMessageSenderTypes = s));
+    l.shouldNamespaceMessageSenderTypes = e;
   },
   98,
 );

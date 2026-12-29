@@ -32,7 +32,6 @@ __d(
     "goURI",
     "removeFromArray",
     "shield",
-    "vulture",
   ],
   function $module_Dialog(
     global,
@@ -68,109 +67,101 @@ __d(
         function Dialog(e) {
           var t = this;
           ((this._renderDialog = function () {
+            var e;
             if (
-              (t._updateZIndex(),
-              t._pushOntoStack(),
-              (t._obj.style.height = null),
-              t._obj && t._obj.style.display
-                ? ((t._obj.style.visibility = "hidden"),
-                  (t._obj.style.display = ""),
+              (t.$66(),
+              t.pushOntoStack(),
+              (t.$36.style.height = null),
+              t.$36 && t.$36.style.display
+                ? ((t.$36.style.visibility = "hidden"),
+                  (t.$36.style.display = ""),
                   t.resetDialogPosition(),
-                  (t._obj.style.visibility = ""),
-                  (t._obj.dialog = t))
+                  (t.$36.style.visibility = ""),
+                  (t.$36.dialog = t))
                 : t.resetDialogPosition(),
-              clearInterval(t.active_hiding),
-              (t.active_hiding = setInterval(t._activeResize.bind(t), 500)),
-              (t._submit_on_enter = !1),
-              t._auto_focus)
+              clearInterval((e = t.active_hiding) != null ? e : void 0),
+              (t.active_hiding = window.setInterval(t.$67.bind(t), 500)),
+              (t.$48 = !1),
+              t.$9)
             ) {
-              var e = importNamespace("Form").getFirstElement(t._content, [
+              var n = importNamespace("Form").getFirstElement(t.$20, [
                 'input[type="text"]',
                 "textarea",
                 'input[type="password"]',
               ]);
-              e
-                ? setTimeout(
-                    importNamespace("Form").focusFirst.bind(t, t._content),
+              n
+                ? window.setTimeout(
+                    importNamespace("Form").focusFirst.bind(t, t.$20),
                     0,
                   )
-                : (t._submit_on_enter = !0);
+                : (t.$48 = !0);
             }
-            var n =
-              importDefault("Vector").getElementDimensions(t._content).y +
-              importDefault("Vector").getElementPosition(t._content).y;
-            return (
-              Dialog._bottoms.push(n),
-              (t._bottom = n),
-              Dialog._updateMaxBottom(),
-              t
-            );
+            var r =
+              importDefault("Vector").getElementDimensions(t.$20).y +
+              importDefault("Vector").getElementPosition(t.$20).y;
+            return (Dialog.$1.push(r), (t.$12 = r), Dialog.$68(), t);
           }),
-            (this._activeResize = function () {
-              t.last_offset_height != t._content.offsetHeight &&
-                ((t.last_offset_height = t._content.offsetHeight),
+            (this.$67 = function () {
+              t.last_offset_height != t.$20.offsetHeight &&
+                ((t.last_offset_height = t.$20.offsetHeight),
                 t.resetDialogPosition());
             }),
-            (this._hide = function (e) {
-              t._obj && (t._obj.style.display = "none");
-              var n = document.documentElement;
+            (this.$57 = function (e) {
+              var n;
+              t.$36 && (t.$36.style.display = "none");
+              var r = document.documentElement;
               if (
-                (n &&
+                (r &&
                   importNamespace("CSS").removeClass(
-                    n,
+                    r,
                     "generic_dialog_overflow_mode",
                   ),
-                clearInterval(t.active_hiding),
-                t._bottom)
+                clearInterval((n = t.active_hiding) != null ? n : void 0),
+                t.$12)
               ) {
-                var r = Dialog._bottoms;
-                (r.splice(r.indexOf(t._bottom), 1), Dialog._updateMaxBottom());
+                var o = Dialog.$1;
+                (o.splice(o.indexOf(t.$12), 1), Dialog.$68());
               }
-              (t._previous_focus &&
+              (t.$41 &&
                 document.activeElement &&
-                importDefault("DOM").contains(t._obj, document.activeElement) &&
-                importNamespace("Focus").set(t._previous_focus),
+                importDefault("DOM").contains(t.$36, document.activeElement) &&
+                importNamespace("Focus").set(t.$41),
                 !e && t.destroy());
             }),
-            (this._handleButton = function (e) {
-              if (
-                (typeof e == "string" &&
-                  (e = Dialog._findButton(t._buttons, e)),
-                !!e)
-              ) {
+            (this.$61 = function (e) {
+              var n = typeof e == "string" ? Dialog.$58(t.$13, e) : e;
+              if (n) {
                 if (
-                  (e.href != null && importDefault("goURI")(e.href, !0),
-                  e.sjsp != null)
+                  (n.href != null && importDefault("goURI")(n.href, !0),
+                  n.sjsp != null)
                 ) {
-                  var n = e.sjsp;
-                  new (importDefault("ServerJS"))().handle(n);
+                  var r = n.sjsp;
+                  new (importDefault("ServerJS"))().handle(r);
                 }
-                var r = Dialog.call_or_eval(e, e.handler);
-                r !== !1 &&
-                  (e.name == "cancel"
+                var o = Dialog.call_or_eval(n, n.handler);
+                o !== !1 &&
+                  (n.name == "cancel"
                     ? t.cancel()
-                    : t._handler_sjsp != null
-                      ? (new (importDefault("ServerJS"))().handle(
-                          t._handler_sjsp,
-                        ),
+                    : t.$29 != null
+                      ? (new (importDefault("ServerJS"))().handle(t.$29),
                         t.hide())
-                      : Dialog.call_or_eval(t, t._handler, { button: e }) !==
-                          !1 && t.hide());
+                      : Dialog.call_or_eval(t, t.$28, { button: n }) !== !1 &&
+                        t.hide());
               }
             }),
-            (this._submitForm = function (e, n, r) {
+            (this.$63 = function (e, n, r) {
               var o = t.getFormData();
               (r && (o[r.name] = r.name),
-                t._extra_data && Object.assign(o, t._extra_data));
+                t.$24 && (o = babelHelpers.extends({}, o, t.$24)));
               var a = new (importDefault("AsyncRequest"))()
                 .setURI(n)
                 .setData(o)
                 .setMethod(e)
-                .setNectarModuleDataSafe(t._causal_elem)
+                .setNectarModuleDataSafe(t.$15)
                 .setReadOnly(e == "GET");
               return (t.setAsync(a), !1);
             }),
-            (this._pushOntoStack = function () {
+            (this.pushOntoStack = function () {
               var e = Dialog._stack;
               (e.length ||
                 importDefault("Arbiter").inform("layer_shown", {
@@ -180,100 +171,81 @@ __d(
                 e.push(t));
               for (var n = e.length - 2; n >= 0; n--) {
                 var r = e[n];
-                !r._is_stackable && !r._async_request
-                  ? r._hide()
-                  : r._shown_while_stacked || r._hide(!0);
+                !r.$32 && !r.$8 ? r.$57() : r.$47 || r.$57(!0);
               }
             }),
-            (this._show_loading = !0),
-            (this._auto_focus = !0),
-            (this._submit_on_enter = !1),
-            (this._fade_enabled = !0),
-            (this._onload_handlers = []),
-            (this._top = 125),
-            (this._uniqueID = "dialog_" + Dialog._globalCount++),
-            (this._content = null),
-            (this._obj = null),
-            (this._popup = null),
-            (this._overlay = null),
-            (this._causal_elem = null),
-            (this._previous_focus = null),
-            (this._buttons = []),
-            this._buildDialog(),
-            e && this._setFromModel(e),
+            (this.$45 = !0),
+            (this.$9 = !0),
+            (this.$48 = !1),
+            (this.$25 = !0),
+            (this.$37 = []),
+            (this.$49 = 125),
+            (this.$50 = "dialog_" + Dialog.$2++),
+            (this.$20 = null),
+            (this.$36 = null),
+            (this.$40 = null),
+            (this.$39 = null),
+            (this.$15 = null),
+            (this.$41 = null),
+            (this.$13 = []),
+            this.$53(),
+            e && this.$54(e),
             Dialog._init());
         }
         var _proto = Dialog.prototype;
         return (
           (_proto.show = function () {
             return (
-              (this._showing = !0),
-              this._async_request
-                ? this._show_loading && this.showLoading()
-                : this._update(),
+              (this.$46 = !0),
+              this.$8 ? this.$45 && this.showLoading() : this.$55(),
               this
             );
           }),
           (_proto.showLoading = function () {
             return (
-              (this._loading = !0),
-              importNamespace("CSS").addClass(
-                this._frame,
-                "dialog_loading_shown",
-              ),
+              (this.$33 = !0),
+              importNamespace("CSS").addClass(this.$26, "dialog_loading_shown"),
               this._renderDialog(),
               this
             );
           }),
           (_proto.hide = function () {
-            return !this._showing && !this._loading
+            return !this.$46 && !this.$33
               ? this
-              : ((this._showing = !1),
-                this._autohide_timeout &&
-                  (clearTimeout(this._autohide_timeout),
-                  (this._autohide_timeout = null)),
-                this._fade_enabled && Dialog._stack.length <= 1
-                  ? this._fadeOut()
-                  : this._hide(),
+              : ((this.$46 = !1),
+                this.$11 && (window.clearTimeout(this.$11), (this.$11 = null)),
+                this.$25 && Dialog._stack.length <= 1 ? this.$56() : this.$57(),
                 this);
           }),
           (_proto.cancel = function () {
-            (!this._cancelHandler || this._cancelHandler() !== !1) &&
-              this.hide();
+            (!this.$14 || this.$14() !== !1) && this.hide();
           }),
           (_proto.getRoot = function () {
-            return this._obj;
+            return this.$36;
           }),
           (_proto.getBody = function () {
-            return importDefault("DOM").scry(this._obj, "div.dialog_body")[0];
+            return importDefault("DOM").scry(this.$36, "div.dialog_body")[0];
           }),
           (_proto.getButtonElement = function (t) {
-            if (
-              (typeof t == "string" &&
-                (t = Dialog._findButton(this._buttons, t)),
-              !t || !t.name)
-            )
-              return null;
-            var e = importDefault("DOM").scry(this._popup, "input"),
-              n = function (n) {
-                return n.name == t.name;
+            var e = typeof t == "string" ? Dialog.$58(this.$13, t) : t;
+            if (!e || !e.name) return null;
+            var n = importDefault("DOM").scry(this.$40, "input"),
+              r = function (n) {
+                return n.name == e.name;
               };
-            return e.filter(n)[0] || null;
+            return n.filter(r)[0] || null;
           }),
           (_proto.getContentNode = function () {
-            return importDefault("DOM").find(
-              this._content,
-              "div.dialog_content",
-            );
+            return importDefault("DOM").find(this.$20, "div.dialog_content");
           }),
           (_proto.getFormData = function () {
             return importNamespace("Form").serialize(this.getContentNode());
           }),
           (_proto.setAllowCrossPageTransition = function (t) {
-            return ((this._cross_transition = t), this);
+            return ((this.$23 = t), this);
           }),
           (_proto.setAllowCrossQuicklingNavigation = function (t) {
-            return ((this._cross_quickling = t), this);
+            return ((this.$22 = t), this);
           }),
           (_proto.setShowing = function () {
             return (this.show(), this);
@@ -282,11 +254,11 @@ __d(
             return (this.hide(), this);
           }),
           (_proto.setTitle = function (t) {
-            var e = this._nodes.title,
-              n = this._nodes.title_inner,
-              r = this._nodes.content;
+            var e = this.$35.title,
+              n = this.$35.title_inner,
+              r = this.$35.content;
             return (
-              importDefault("DOM").setContent(n, this._format(t || "", !0)),
+              importDefault("DOM").setContent(n, this.$59(t || "", !0)),
               importNamespace("CSS").conditionShow(e, !!t),
               importNamespace("CSS").conditionClass(
                 r,
@@ -296,79 +268,66 @@ __d(
               this
             );
           }),
-          (_proto.setInvertTitleColor = function (t) {
-            return (
-              importDefault("vulture")("eSjzkBq4yY8mNTWhjoI0h_-HEXA="),
-              t
-                ? (this._nodes.title.className = "dialog_title_inverted")
-                : (this._nodes.title.className = "dialog_title"),
-              this
-            );
-          }),
           (_proto.setBody = function (t) {
             return (
-              importDefault("DOM").setContent(
-                this._nodes.body,
-                this._format(t),
-              ),
+              importDefault("DOM").setContent(this.$35.body, this.$59(t)),
               this
             );
           }),
           (_proto.setHiddenFields = function (t) {
             return (
               importDefault("DOM").setContent(
-                this._nodes.hidden_fields,
-                this._format(t),
+                this.$35.hidden_fields,
+                this.$59(t),
               ),
               this
             );
           }),
           (_proto.setExtraData = function (t) {
-            return ((this._extra_data = t), this);
+            return ((this.$24 = t), this);
           }),
           (_proto.setReturnData = function (t) {
-            return ((this._return_data = t), this);
+            return ((this.$42 = t), this);
           }),
           (_proto.setShowLoading = function (t) {
-            return ((this._show_loading = t), this);
+            return ((this.$45 = t), this);
           }),
           (_proto.setFullBleed = function (t) {
             return (
-              (this._full_bleed = t),
-              this._updateWidth(),
-              importNamespace("CSS").conditionClass(this._obj, "full_bleed", t),
+              (this.$27 = t),
+              this.$60(),
+              importNamespace("CSS").conditionClass(this.$36, "full_bleed", t),
               this
             );
           }),
           (_proto.setCausalElement = function (t) {
-            return ((this._causal_elem = t), this);
+            return ((this.$15 = t), this);
           }),
           (_proto.setUserData = function (t) {
-            return ((this._user_data = t), this);
+            return ((this.$51 = t), this);
           }),
           (_proto.getUserData = function () {
-            return this._user_data;
+            return this.$51;
           }),
           (_proto.setAutohide = function (t) {
             return (
               t
-                ? this._showing
-                  ? (this._autohide_timeout = setTimeout(
+                ? this.$46
+                  ? (this.$11 = window.setTimeout(
                       importDefault("shield")(this.hide, this),
                       t,
                     ))
-                  : (this._autohide = t)
-                : ((this._autohide = null),
-                  this._autohide_timeout &&
-                    (clearTimeout(this._autohide_timeout),
-                    (this._autohide_timeout = null))),
+                  : (this.$10 = t)
+                : ((this.$10 = null),
+                  this.$11 &&
+                    (window.clearTimeout(this.$11), (this.$11 = null))),
               this
             );
           }),
           (_proto.setSummary = function (t) {
-            var e = this._nodes.summary;
+            var e = this.$35.summary;
             return (
-              importDefault("DOM").setContent(e, this._format(t || "")),
+              importDefault("DOM").setContent(e, this.$59(t || "")),
               importNamespace("CSS").conditionShow(e, !!t),
               this
             );
@@ -379,10 +338,9 @@ __d(
             for (var r = 0; r < e.length; ++r) {
               var o = e[r];
               typeof o == "string" &&
-                ((n = Dialog._findButton(Dialog._STANDARD_BUTTONS, o)),
-                (e[r] = n));
+                ((n = Dialog.$58(Dialog.$3, o)), (e[r] = n));
             }
-            this._buttons = e;
+            this.$13 = e;
             var a = [];
             if (e && e.length > 0) {
               for (var i = 0; i < e.length; i++)
@@ -418,7 +376,7 @@ __d(
                     importDefault("Event").listen(
                       l,
                       "click",
-                      this._handleButton.bind(this, n.name),
+                      this.$61.bind(this, n.name),
                     ));
                   for (var u in n)
                     u.indexOf("data-") === 0 &&
@@ -428,30 +386,27 @@ __d(
                 }
             }
             return (
-              importDefault("DOM").setContent(this._nodes.buttons, a),
-              this._updateButtonVisibility(),
+              importDefault("DOM").setContent(this.$35.buttons, a),
+              this.$62(),
               this
             );
           }),
           (_proto.setButtonsMessage = function (t) {
             return (
               importDefault("DOM").setContent(
-                this._nodes.button_message,
-                this._format(t || ""),
+                this.$35.button_message,
+                this.$59(t || ""),
               ),
-              (this._has_button_message = !!t),
-              this._updateButtonVisibility(),
+              (this.$31 = !!t),
+              this.$62(),
               this
             );
           }),
-          (_proto._updateButtonVisibility = function () {
-            var e = this._buttons.length > 0 || this._has_button_message;
-            (importNamespace("CSS").conditionShow(
-              this._nodes.button_wrapper,
-              e,
-            ),
+          (_proto.$62 = function () {
+            var e = this.$13.length > 0 || this.$31;
+            (importNamespace("CSS").conditionShow(this.$35.button_wrapper, e),
               importNamespace("CSS").conditionClass(
-                this._obj,
+                this.$36,
                 "omitDialogFooter",
                 !e,
               ));
@@ -459,19 +414,19 @@ __d(
           (_proto.setClickButtonOnEnter = function (t, n) {
             var e = this;
             return (
-              (this._clickOnEnterTarget = t),
-              this._clickOnEnterListener ||
-                (this._clickOnEnterListener = importDefault("Event").listen(
-                  this._nodes.body,
+              (this.$17 = t),
+              this.$16 ||
+                (this.$16 = importDefault("Event").listen(
+                  this.$35.body,
                   "keypress",
                   function (t) {
                     var r = t.getTarget();
                     return (
                       r &&
-                        r.id === e._clickOnEnterTarget &&
+                        r.id === e.$17 &&
                         importDefault("Event").getKeyCode(t) ===
                           importDefault("Keys").RETURN &&
-                        (e._handleButton(n), t.kill()),
+                        (e.$61(n), t.kill()),
                       !0
                     );
                   },
@@ -480,66 +435,51 @@ __d(
             );
           }),
           (_proto.setStackable = function (t, n) {
-            return (
-              (this._is_stackable = t),
-              (this._shown_while_stacked = t && n),
-              this
-            );
+            return ((this.$32 = t), (this.$47 = t && n), this);
           }),
           (_proto.setHandler = function (t) {
-            return ((this._handler = t), this);
+            return ((this.$28 = t), this);
           }),
           (_proto.setHandlerSJSP = function (t) {
-            return ((this._handler_sjsp = t), this);
+            return ((this.$29 = t), this);
           }),
           (_proto.setCancelHandler = function (t) {
-            return (
-              (this._cancelHandler = Dialog.call_or_eval.bind(null, this, t)),
-              this
-            );
+            return ((this.$14 = Dialog.call_or_eval.bind(null, this, t)), this);
           }),
           (_proto.setCloseHandler = function (t) {
-            return (
-              (this._close_handler = Dialog.call_or_eval.bind(null, this, t)),
-              this
-            );
+            return ((this.$18 = Dialog.call_or_eval.bind(null, this, t)), this);
           }),
           (_proto.setCloseHandlerSJSP = function (t) {
-            return ((this._close_sjsp = t), this);
+            return ((this.$19 = t), this);
           }),
           (_proto.clearHandler = function () {
             return this.setHandler(null);
           }),
           (_proto.setPostURI = function (t, n, r) {
-            var e = this;
-            return (
-              n === void 0 && (n = !0),
-              r &&
+            var e = this,
+              o = n === void 0 ? !0 : n;
+            return r &&
               (
                 _importDefault_closure_Env ||
                 (_importDefault_closure_Env = importDefault("Env"))
               ).isCQuick
-                ? (importDefault("PageTransitions").go(t), this)
-                : (n
-                    ? this.setHandler(this._submitForm.bind(this, "POST", t))
-                    : this.setHandler(function () {
-                        (importNamespace("Form").post(t, e.getFormData()),
-                          e.hide());
-                      }),
-                  this)
-            );
+              ? (importDefault("PageTransitions").go(t), this)
+              : (o
+                  ? this.setHandler(this.$63.bind(this, "POST", t))
+                  : this.setHandler(function () {
+                      (importNamespace("Form").post(t, e.getFormData()),
+                        e.hide());
+                    }),
+                this);
           }),
           (_proto.setGetURI = function (t) {
-            return (
-              this.setHandler(this._submitForm.bind(this, "GET", t)),
-              this
-            );
+            return (this.setHandler(this.$63.bind(this, "GET", t)), this);
           }),
           (_proto.setModal = function (t) {
             return (
-              (this._modal = t),
+              (this.$34 = t),
               importNamespace("CSS").conditionClass(
-                this._obj,
+                this.$36,
                 "generic_dialog_modal",
                 t,
               ),
@@ -551,37 +491,37 @@ __d(
             return (
               t
                 ? (this.setModal(!0),
-                  (this._semiModalListener = importDefault("Event").listen(
-                    this._obj,
+                  (this.$43 = importDefault("Event").listen(
+                    this.$36,
                     "click",
                     function (t) {
-                      importDefault("DOM").contains(e._popup, t.getTarget()) ||
+                      importDefault("DOM").contains(e.$40, t.getTarget()) ||
                         e.hide();
                     },
                   )))
-                : this._semiModalListener && this._semiModalListener.remove(),
-              (this._semi_modal = t),
+                : this.$43 && this.$43.remove(),
+              (this.$44 = t),
               this
             );
           }),
           (_proto.setWideDialog = function (t) {
-            return ((this._wide_dialog = t), this._updateWidth(), this);
+            return ((this.$52 = t), this.$60(), this);
           }),
           (_proto.setContentWidth = function (t) {
-            return ((this._content_width = t), this._updateWidth(), this);
+            return ((this.$21 = t), this.$60(), this);
           }),
           (_proto.setTitleLoading = function (t) {
-            t === void 0 && (t = !0);
-            var e = importDefault("DOM").find(this._popup, "h2.dialog_title");
+            var e = t === void 0 ? !0 : t,
+              n = importDefault("DOM").find(this.$40, "h2.dialog_title");
             return (
-              e && importNamespace("CSS").conditionClass(e, "loading", t),
+              n && importNamespace("CSS").conditionClass(n, "loading", e),
               this
             );
           }),
           (_proto.setSecure = function (t) {
             return (
               importNamespace("CSS").conditionClass(
-                this._nodes.title,
+                this.$35.title,
                 "secure",
                 t,
               ),
@@ -592,44 +532,45 @@ __d(
             var e = this;
             return (
               t.split(/\s+/).forEach(function (t) {
-                return importNamespace("CSS").addClass(e._obj, t);
+                return importNamespace("CSS").addClass(e.$36, t);
               }),
               this
             );
           }),
           (_proto.setFadeEnabled = function (t) {
-            return ((this._fade_enabled = t), this);
+            return ((this.$25 = t), this);
           }),
           (_proto.setFooter = function (t) {
-            var e = this._nodes.footer;
+            var e = this.$35.footer;
             return (
-              importDefault("DOM").setContent(e, this._format(t || "")),
+              importDefault("DOM").setContent(e, this.$59(t || "")),
               importNamespace("CSS").conditionShow(e, !!t),
               this
             );
           }),
           (_proto.setAutoFocus = function (t) {
-            return ((this._auto_focus = t), this);
+            return ((this.$9 = t), this);
           }),
           (_proto.setTop = function (t) {
-            return ((this._top = t), this._resetDialogObj(), this);
+            return ((this.$49 = t), this.$64(), this);
           }),
           (_proto.onloadRegister = function (t) {
             var e = this;
             return (
               importDefault("createArrayFromMixed")(t).forEach(function (t) {
-                (typeof t == "string" &&
+                var n = t;
+                (typeof n == "string" &&
                   (importDefault("FBLogger")("fb_desktop_web").warn(
-                    "Dialog.js Function usage: " + t,
+                    "Dialog.js Function usage: " + n,
                   ),
-                  (t = new Function(t))),
-                  e._onload_handlers.push(t.bind(e)));
+                  (n = new Function(n))),
+                  e.$37.push(n.bind(e)));
               }),
               this
             );
           }),
           (_proto.onloadRegisterSJSP = function (t) {
-            return ((this._onload_sjsp = t), this);
+            return ((this.$38 = t), this);
           }),
           (_proto.setAsyncURL = function (t) {
             return this.setAsync(new (importDefault("AsyncRequest"))(t));
@@ -637,13 +578,13 @@ __d(
           (_proto.setAsync = function (t) {
             var e = this,
               n = function (r) {
-                if (e._async_request == t) {
-                  e._async_request = null;
+                if (e.$8 == t) {
+                  e.$8 = null;
                   var n = r.getPayload(),
                     o = n;
-                  (e._loading && (e._showing = !0),
-                    typeof o == "string" ? e.setBody(o) : e._setFromModel(o),
-                    e._update());
+                  (e.$33 && (e.$46 = !0),
+                    typeof o == "string" ? e.setBody(o) : e.$54(o),
+                    e.$55());
                 }
               },
               r = t.getData();
@@ -657,16 +598,14 @@ __d(
               l =
                 a.getTransportErrorHandler() || importDefault("emptyFunction"),
               s = function () {
-                ((e._async_request = null),
-                  (e._loading = !1),
-                  e._showing && e._shown_while_stacked
-                    ? e._update()
-                    : e._hide(e._is_stackable));
+                ((e.$8 = null),
+                  (e.$33 = !1),
+                  e.$46 && e.$47 ? e.$55() : e.$57(e.$32));
               },
               u = a.getServerDialogCancelHandler() || s;
             return (
               a
-                .setAllowCrossPageTransition(this._cross_transition)
+                .setAllowCrossPageTransition(this.$23)
                 .setErrorHandler(function (e) {
                   (s(), i(e));
                 })
@@ -675,97 +614,96 @@ __d(
                 })
                 .setServerDialogCancelHandler(u),
               t.send(),
-              (this._async_request = t),
-              this._showing && this.show(),
+              (this.$8 = t),
+              this.$46 && this.show(),
               this
             );
           }),
-          (_proto._format = function (t, n) {
+          (_proto.$59 = function (t, n) {
+            n === void 0 && (n = !1);
+            var e = t;
             return (
-              n === void 0 && (n = !1),
-              typeof t == "string"
-                ? n || (t = importDefault("HTML")(t))
-                : (t = importDefault("HTML").replaceJSONWrapper(t)),
-              t instanceof importDefault("HTML") && t.setDeferred(!0),
-              t
+              typeof e == "string"
+                ? n || (e = new (importDefault("HTML"))(e))
+                : (e = importDefault("HTML").replaceJSONWrapper(e)),
+              e instanceof importDefault("HTML") && e.setDeferred(!0),
+              e
             );
           }),
-          (_proto._update = function () {
-            this._showing &&
-              (this._autohide &&
-                !this._async_request &&
-                !this._autohide_timeout &&
-                (this._autohide_timeout = setTimeout(
+          (_proto.$55 = function () {
+            this.$46 &&
+              (this.$10 &&
+                !this.$8 &&
+                !this.$11 &&
+                (this.$11 = window.setTimeout(
                   importDefault("bind")(this, "hide"),
-                  this._autohide,
+                  this.$10,
                 )),
               importNamespace("CSS").removeClass(
-                this._frame,
+                this.$26,
                 "dialog_loading_shown",
               ),
-              (this._loading = !1),
+              (this.$33 = !1),
               this._renderDialog(),
-              this._runOnloads(),
-              (this._previous_focus = document.activeElement),
-              importNamespace("Focus").set(this._frame));
+              this.$65(),
+              (this.$41 = document.activeElement),
+              importNamespace("Focus").set(this.$26));
           }),
-          (_proto._runOnloads = function () {
-            if (this._onload_sjsp != null) {
-              var e = this._onload_sjsp;
-              (new (importDefault("ServerJS"))().handle(e),
-                (this._onload_sjsp = null));
+          (_proto.$65 = function () {
+            if (this.$38 != null) {
+              var e = this.$38;
+              (new (importDefault("ServerJS"))().handle(e), (this.$38 = null));
             }
-            if (this._onload_handlers != null) {
-              for (var t = 0; t < this._onload_handlers.length; ++t)
+            if (this.$37 != null) {
+              for (var t = 0; t < this.$37.length; ++t)
                 try {
-                  this._onload_handlers[t]();
+                  this.$37[t]();
                 } catch (e) {}
-              this._onload_handlers = [];
+              this.$37 = [];
             }
           }),
-          (_proto._updateWidth = function () {
-            var e = 2 * (Dialog._BORDER_WIDTH + Dialog._HALO_WIDTH);
-            (this._content_width
-              ? ((e += this._content_width),
-                this._full_bleed || (e += 2 * Dialog._PADDING_WIDTH))
-              : this._wide_dialog
+          (_proto.$60 = function () {
+            var e = 2 * (Dialog.$5 + Dialog.$4);
+            (this.$21
+              ? ((e += this.$21), this.$27 || (e += 2 * Dialog.$6))
+              : this.$52
                 ? (e += Dialog.SIZE.WIDE)
                 : (e += Dialog.SIZE.STANDARD),
-              (this._popup.style.width = e + "px"));
+              (this.$40.style.width = e + "px"));
           }),
-          (_proto._updateZIndex = function () {
-            if (!this._hasSetZIndex && this._causal_elem) {
+          (_proto.$66 = function () {
+            if (!this.$30 && this.$15) {
               for (
-                var e = importDefault("getOverlayZIndex")(this._causal_elem),
-                  t = this._causal_elem;
+                var e = importDefault("getOverlayZIndex")(this.$15),
+                  t = this.$15;
                 !e && (t = importNamespace("ContextualThing").getContext(t));
               )
                 e = importDefault("getOverlayZIndex")(t);
-              ((this._hasSetZIndex = e > (this._modal ? 400 : 200)),
+              ((this.$30 = e > (this.$34 ? 400 : 200)),
                 importDefault("Style").set(
-                  this._obj,
+                  this.$36,
                   "z-index",
-                  this._hasSetZIndex ? e : "",
+                  this.$30 ? e : "",
                 ));
             }
           }),
-          (_proto._buildDialog = function () {
-            ((this._obj = importDefault("DOM").create("div", {
+          (_proto.$53 = function () {
+            ((this.$36 = importDefault("DOM").create("div", {
               className: "generic_dialog",
-              id: this._uniqueID,
+              id: this.$50,
             })),
-              (this._obj.style.display = "none"),
-              importDefault("DOM").appendContent(document.body, this._obj),
-              this._popup ||
-                (this._popup = importDefault("DOM").create("div", {
+              (this.$36.style.display = "none"),
+              importDefault("DOM").appendContent(document.body, this.$36),
+              this.$40 ||
+                (this.$40 = importDefault("DOM").create("div", {
                   className: "generic_dialog_popup",
                 })),
-              this._obj.appendChild(this._popup),
-              importNamespace("CSS").addClass(this._obj, "pop_dialog"),
+              this.$36.appendChild(this.$40),
+              importNamespace("CSS").addClass(this.$36, "pop_dialog"),
               importNamespace("Locale").isRTL() &&
-                importNamespace("CSS").addClass(this._obj, "pop_dialog_rtl"),
+                importNamespace("CSS").addClass(this.$36, "pop_dialog_rtl"),
               importDefault("DOM").setContent(
-                this._popup,
+                this.$40,
                 importDefault("DOM").create(
                   "div",
                   { className: "pop_container_advanced" },
@@ -775,21 +713,21 @@ __d(
                   }),
                 ),
               ));
-            var e = importDefault("DOM").find(this._popup, "div.pop_content");
+            var e = importDefault("DOM").find(this.$40, "div.pop_content");
             (e.setAttribute("tabIndex", "0"),
               e.setAttribute("role", "alertdialog"),
-              (this._frame = this._content = e));
+              (this.$26 = this.$20 = e));
             var t = importDefault("DOM").create(
                 "div",
                 { className: "dialog_loading" },
-                fbt._(/*BTDS*/ "Loading..."),
+                fbt._(/*BTDS*/ ""),
               ),
               n = importDefault("DOM").create("span"),
               r = importDefault("DOM").create(
                 "h2",
                 {
                   className: "dialog_title hidden_elem",
-                  id: "title_" + this._uniqueID,
+                  id: "title_" + this.$50,
                 },
                 n,
               ),
@@ -821,7 +759,7 @@ __d(
                 { className: "dialog_content" },
                 [o, a, s, u, c],
               );
-            ((this._nodes = {
+            ((this.$35 = {
               summary: o,
               body: a,
               buttons: i,
@@ -833,32 +771,32 @@ __d(
               title: r,
               title_inner: n,
             }),
-              importDefault("DOM").setContent(this._frame, [r, d, t]));
+              importDefault("DOM").setContent(this.$26, [r, d, t]));
           }),
           (_proto.resetDialogPosition = function () {
-            this._popup && this._resetDialogObj();
+            this.$40 && this.$64();
           }),
-          (_proto._resetDialogObj = function () {
-            var e = 2 * Dialog._PAGE_MARGIN,
+          (_proto.$64 = function () {
+            var e = 2 * Dialog.$7,
               t = importDefault("Vector").getViewportDimensions(),
               n = t.x - e,
               r = t.y - e,
-              o = 2 * Dialog._HALO_WIDTH,
-              a = importDefault("Vector").getElementDimensions(this._content),
+              o = 2 * Dialog.$4,
+              a = importDefault("Vector").getElementDimensions(this.$20),
               i = a.x + o,
               l = a.y + o,
-              s = this._top,
+              s = this.$49,
               u = n - i,
               c = r - l;
             c < 0
-              ? (s = Dialog._PAGE_MARGIN)
-              : s > c && (s = Dialog._PAGE_MARGIN + Math.max(c, 0) / 2);
+              ? (s = Dialog.$7)
+              : s > c && (s = Dialog.$7 + Math.max(c, 0) / 2);
             var d = _supportsPositionFixed();
             (d || (s += importDefault("Vector").getScrollPosition().y),
-              importDefault("Style").set(this._popup, "marginTop", s + "px"));
+              importDefault("Style").set(this.$40, "marginTop", s + "px"));
             var m = d && (u < 0 || c < 0);
             importNamespace("CSS").conditionClass(
-              this._obj,
+              this.$36,
               "generic_dialog_fixed_overflow",
               m,
             );
@@ -870,39 +808,38 @@ __d(
                 m,
               );
           }),
-          (_proto._fadeOut = function (t) {
-            if (this._popup)
+          (_proto.$56 = function (t) {
+            if (this.$40)
               try {
-                new (importDefault("Animation"))(this._obj)
+                new (importDefault("Animation"))(this.$36)
                   .duration(0)
                   .checkpoint()
                   .to("opacity", 0)
                   .hide()
                   .duration(250)
-                  .ondone(this._hide.bind(this, t))
+                  .ondone(this.$57.bind(this, t))
                   .go();
               } catch (e) {
-                this._hide(t);
+                this.$57(t);
               }
           }),
           (_proto.destroy = function () {
+            var e;
             if (
-              (this._popFromStack(),
-              clearInterval(this.active_hiding),
-              this._obj &&
-                (importDefault("DOM").remove(this._obj), (this._obj = null)),
-              this._clickOnEnterListener && this._clickOnEnterListener.remove(),
-              this._close_handler &&
-                this._close_handler({ return_data: this._return_data }),
-              this._close_sjsp != null)
+              (this.$69(),
+              clearInterval((e = this.active_hiding) != null ? e : void 0),
+              this.$36 &&
+                (importDefault("DOM").remove(this.$36), (this.$36 = null)),
+              this.$16 && this.$16.remove(),
+              this.$18 && this.$18({ return_data: this.$42 }),
+              this.$19 != null)
             ) {
-              var e = this._close_sjsp;
-              new (importDefault("ServerJS"))().handle(e);
+              var t = this.$19;
+              new (importDefault("ServerJS"))().handle(t);
             }
           }),
-          (_proto._setFromModel = function (t) {
-            var e = {};
-            Object.assign(e, t);
+          (_proto.$54 = function (t) {
+            var e = babelHelpers.extends({}, t);
             for (var n in e) {
               if (n == "onloadRegister") {
                 this.onloadRegister(e[n]);
@@ -915,14 +852,13 @@ __d(
               r.apply(this, importDefault("createArrayFromMixed")(e[n]));
             }
           }),
-          (_proto._updateBottom = function () {
+          (_proto.$70 = function () {
             var e =
-              importDefault("Vector").getElementDimensions(this._content).y +
-              importDefault("Vector").getElementPosition(this._content).y;
-            ((Dialog._bottoms[Dialog._bottoms.length - 1] = e),
-              Dialog._updateMaxBottom());
+              importDefault("Vector").getElementDimensions(this.$20).y +
+              importDefault("Vector").getElementPosition(this.$20).y;
+            ((Dialog.$1[Dialog.$1.length - 1] = e), Dialog.$68());
           }),
-          (_proto._popFromStack = function () {
+          (_proto.$69 = function () {
             var e = Dialog._stack,
               t = e[e.length - 1] === this;
             (importDefault("removeFromArray")(e, this),
@@ -932,8 +868,8 @@ __d(
                     type: "Dialog",
                   }));
           }),
-          (Dialog._updateMaxBottom = function () {
-            Dialog.max_bottom = Math.max.apply(Math, Dialog._bottoms);
+          (Dialog.$68 = function () {
+            Dialog.max_bottom = Math.max.apply(Math, Dialog.$1);
           }),
           (Dialog.newButton = function (t, n, r, o) {
             var e = { name: t, label: n, className: void 0, handler: void 0 };
@@ -956,133 +892,107 @@ __d(
               );
           }),
           (Dialog.bootstrap = function (t, n, r, o, a, i) {
-            ((n = n || {}),
-              Object.assign(
-                n,
-                new (
-                  _importDefault_closure_URI ||
-                  (_importDefault_closure_URI = importDefault("URI"))
-                )(t).getQueryData(),
-              ),
-              (o = o || (r ? "GET" : "POST")));
-            var e = importNamespace("Parent").byClass(i, "stat_elem") || i;
+            var e = n || {};
+            Object.assign(
+              e,
+              new (
+                _importDefault_closure_URI ||
+                (_importDefault_closure_URI = importDefault("URI"))
+              )(t).getQueryData(),
+            );
+            var l = o || (r ? "GET" : "POST"),
+              s = importNamespace("Parent").byClass(i, "stat_elem") || i;
             if (
-              (e && importNamespace("CSS").hasClass(e, "async_saving")) ||
-              !(e instanceof HTMLElement)
+              (s && importNamespace("CSS").hasClass(s, "async_saving")) ||
+              !(s instanceof HTMLElement)
             )
               return !1;
-            var l = new (importDefault("AsyncRequest"))()
+            var u = new (importDefault("AsyncRequest"))()
                 .setReadOnly(!!r)
-                .setMethod(o)
+                .setMethod(l)
                 .setRelativeTo(i)
-                .setStatusElement(e)
+                .setStatusElement(s)
                 .setURI(t)
                 .setNectarModuleDataSafe(i)
-                .setData(n),
-              s = new Dialog(a).setCausalElement(i).setAsync(l);
-            return (s.show(), !1);
+                .setData(e),
+              c = new Dialog(a).setCausalElement(i).setAsync(u);
+            return (c.show(), !1);
           }),
           (Dialog.showFromModel = function (t, n) {
             var e = new Dialog(t).setCausalElement(n).show();
             t.hiding && e.hide();
           }),
-          (Dialog._init = function () {
-            ((this._init = importDefault("emptyFunction")),
-              importNamespace("Run").onLeave(
-                importDefault("shield")(Dialog._tearDown, null, !1),
-              ),
-              importDefault("Arbiter").subscribe(
-                "page_transition",
-                importDefault("shield")(Dialog._tearDown, null, !0),
-              ),
-              importDefault("Event").listen(
-                document.documentElement,
-                "keydown",
-                function (e) {
-                  importDefault("Event").getKeyCode(e) ===
-                    importDefault("Keys").ESC && !e.getModifiers().any
-                    ? Dialog._escape() && e.kill()
-                    : importDefault("Event").getKeyCode(e) ===
-                        importDefault("Keys").RETURN &&
-                      !e.getModifiers().any &&
-                      Dialog._enter() &&
-                      e.kill();
-                },
-              ),
-              importDefault("Event").listen(window, "resize", function (e) {
-                var t = Dialog.getCurrent();
-                t && t._resetDialogObj();
-              }));
-          }),
-          (Dialog._findButton = function (t, n) {
+          (Dialog.$58 = function (t, n) {
             if (t) {
               for (var e = 0; e < t.length; ++e)
                 if (t[e].name == n) return t[e];
             }
             return null;
           }),
-          (Dialog._tearDown = function (t) {
+          (Dialog.$71 = function (t) {
             for (var e = Dialog._stack.slice(), n = e.length - 1; n >= 0; n--)
-              ((t && !e[n]._cross_transition) ||
-                (!t && !e[n]._cross_quickling)) &&
-                e[n].hide();
+              ((t && !e[n].$23) || (!t && !e[n].$22)) && e[n].hide();
           }),
-          (Dialog._escape = function () {
+          (Dialog.$72 = function () {
             var e = Dialog.getCurrent();
             if (!e) return !1;
-            var t = e._semi_modal,
-              n = e._buttons;
+            var t = e.$44,
+              n = e.$13;
             if (!n.length && !t) return !1;
             if (t && !n.length) return (e.hide(), !0);
             var r,
-              o = Dialog._findButton(n, "cancel");
-            if (e._cancelHandler) return (e.cancel(), !0);
+              o = Dialog.$58(n, "cancel");
+            if (e.$14) return (e.cancel(), !0);
             if (o) r = o;
             else if (n.length === 1) r = n[0];
             else return !1;
-            return (e._handleButton(r), !0);
+            return (e.$61(r), !0);
           }),
-          (Dialog._enter = function () {
+          (Dialog.$73 = function () {
             var e = Dialog.getCurrent();
-            if (!e || !e._submit_on_enter || document.activeElement != e._frame)
-              return !1;
-            var t = e._buttons;
-            return t ? (e._handleButton(t[0]), !0) : !1;
+            if (!e || !e.$48 || document.activeElement != e.$26) return !1;
+            var t = e.$13;
+            return t ? (e.$61(t[0]), !0) : !1;
           }),
           (Dialog.call_or_eval = function call_or_eval(obj, func, args) {
             if (func) {
-              if (((args = args || {}), typeof func == "string")) {
-                var params = Object.keys(args).join(", ");
+              var callArgs = args || {},
+                callback = func;
+              if (typeof callback == "string") {
+                var params = Object.keys(callArgs).join(", ");
                 (importDefault("FBLogger")("fb_desktop_web").warn(
-                  "Dialog.js call_or_eval usage: " + func,
+                  "Dialog.js call_or_eval usage: " + callback,
                 ),
-                  (func = eval(
-                    "({f: function(" + params + ") { " + func + "}})",
+                  (callback = eval(
+                    "({f: function(" + params + ") { " + callback + "}})",
                   ).f));
               }
-              return func.apply(obj, importDefault("getObjectValues")(args));
+              return callback.apply(
+                obj,
+                importDefault("getObjectValues")(callArgs),
+              );
             }
           }),
           Dialog
         );
       })();
-    ((_Dialog.OK = { name: "ok", label: fbt._(/*BTDS*/ "OK") }),
+    ((_Dialog.OK = { name: "ok", label: fbt._(/*BTDS*/ "") }),
       (_Dialog.CANCEL = {
         name: "cancel",
-        label: fbt._(/*BTDS*/ "Cancel"),
+        label: fbt._(/*BTDS*/ ""),
         className: "inputaux",
       }),
-      (_Dialog.CLOSE = { name: "close", label: fbt._(/*BTDS*/ "Close") }),
-      (_Dialog.NEXT = { name: "next", label: fbt._(/*BTDS*/ "Next") }),
-      (_Dialog.SAVE = { name: "save", label: fbt._(/*BTDS*/ "Save") }),
-      (_Dialog.SUBMIT = { name: "submit", label: fbt._(/*BTDS*/ "Submit") }),
-      (_Dialog.CONFIRM = { name: "confirm", label: fbt._(/*BTDS*/ "Confirm") }),
-      (_Dialog.DELETE = { name: "delete", label: fbt._(/*BTDS*/ "Delete") }),
-      (_Dialog._bottoms = [0]),
+      (_Dialog.CLOSE = { name: "close", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.NEXT = { name: "next", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.SAVE = { name: "save", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.SUBMIT = { name: "submit", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.CONFIRM = { name: "confirm", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.DELETE = { name: "delete", label: fbt._(/*BTDS*/ "") }),
+      (_Dialog.$1 = [0]),
       (_Dialog.max_bottom = 0),
-      (_Dialog._globalCount = 0),
+      (_Dialog.$2 = 0),
       (_Dialog.OK_AND_CANCEL = [_Dialog.OK, _Dialog.CANCEL]),
-      (_Dialog._STANDARD_BUTTONS = [
+      (_Dialog.$3 = [
         _Dialog.OK,
         _Dialog.CANCEL,
         _Dialog.CLOSE,
@@ -1092,11 +1002,39 @@ __d(
         _Dialog.DELETE,
       ]),
       (_Dialog.SIZE = { WIDE: 555, STANDARD: 445 }),
-      (_Dialog._HALO_WIDTH = 10),
-      (_Dialog._BORDER_WIDTH = 1),
-      (_Dialog._PADDING_WIDTH = 10),
-      (_Dialog._PAGE_MARGIN = 40),
+      (_Dialog.$4 = 10),
+      (_Dialog.$5 = 1),
+      (_Dialog.$6 = 10),
+      (_Dialog.$7 = 40),
       (_Dialog._stack = []),
+      (_Dialog._init = function () {
+        ((_Dialog._init = importDefault("emptyFunction")),
+          importNamespace("Run").onLeave(
+            importDefault("shield")(_Dialog.$71, null, !1),
+          ),
+          importDefault("Arbiter").subscribe(
+            "page_transition",
+            importDefault("shield")(_Dialog.$71, null, !0),
+          ),
+          importDefault("Event").listen(
+            document.documentElement,
+            "keydown",
+            function (e) {
+              importDefault("Event").getKeyCode(e) ===
+                importDefault("Keys").ESC && !e.getModifiers().any
+                ? _Dialog.$72() && e.kill()
+                : importDefault("Event").getKeyCode(e) ===
+                    importDefault("Keys").RETURN &&
+                  !e.getModifiers().any &&
+                  _Dialog.$73() &&
+                  e.kill();
+            },
+          ),
+          importDefault("Event").listen(window, "resize", function (e) {
+            var t = _Dialog.getCurrent();
+            t && t.$64();
+          }));
+      }),
       (global.Dialog = _Dialog),
       (exports.default = _Dialog));
   },

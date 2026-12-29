@@ -1,11 +1,6 @@
 __d(
   "GeoDomID",
-  [
-    "GeoSSRSafeIdsContext",
-    "react",
-    "react-compiler-runtime",
-    "useShallowEqualMemo",
-  ],
+  ["GeoSSRSafeIdsContext", "react", "useShallowEqualMemo"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -39,21 +34,25 @@ __d(
       return n;
     }
     function p(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = u(r("GeoSSRSafeIdsContext")),
-        a = r("useShallowEqualMemo")(e),
-        i;
-      if (t[0] !== n || t[1] !== a) {
-        for (var l = new Map(), s = Object.keys(a), c = 0; c < s.length; c++) {
-          var d = s[c];
-          if (Object.prototype.hasOwnProperty.call(a, d)) {
-            var p = a[d];
-            p != null && l.set(d, new Set([p]));
+      var t = u(r("GeoSSRSafeIdsContext")),
+        n = r("useShallowEqualMemo")(e);
+      return c(
+        function () {
+          for (
+            var e = new Map(), r = Object.keys(n), o = 0;
+            o < r.length;
+            o++
+          ) {
+            var a = r[o];
+            if (Object.prototype.hasOwnProperty.call(n, a)) {
+              var i = n[a];
+              i != null && e.set(a, new Set([i]));
+            }
           }
-        }
-        ((i = m(l, n)), (t[0] = n), (t[1] = a), (t[2] = i));
-      } else i = t[2];
-      return i;
+          return m(e, t);
+        },
+        [t, n],
+      );
     }
     l.useApplyGeoDomIDsDirectly = p;
   },

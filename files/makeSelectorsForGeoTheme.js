@@ -4,6 +4,7 @@ __d(
     "createAnimationSelector",
     "createAppearanceSelectors",
     "createBorderColorSelector",
+    "createBrandGradientSelector",
     "createCategoricalColorSelector",
     "createElevationSelector",
     "createFontSelector",
@@ -34,6 +35,9 @@ __d(
         selectBorderColor: o(
           "createBorderColorSelector",
         ).createBorderColorSelector(e),
+        selectBrandGradient: o(
+          "createBrandGradientSelector",
+        ).createBrandGradientSelector(e),
         selectCategoricalBackgroundColor: o(
           "createCategoricalColorSelector",
         ).createCategoricalBackgroundColorSelector(e),

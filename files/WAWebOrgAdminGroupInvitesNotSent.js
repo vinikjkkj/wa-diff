@@ -1,9 +1,12 @@
 __d(
   "WAWebOrgAdminGroupInvitesNotSent",
   [
+    "WAWebChatCollection",
     "WAWebGroupMetadataCollection",
+    "WAWebMiscGatingUtils",
     "WAWebOrgAdminGroupCandidate",
     "WAWebOrgAdminGroupParticipantsAction",
+    "WAWebOrgAdminGroupStatus",
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
@@ -28,10 +31,28 @@ __d(
           : t.some(function (e) {
               return e.lid === r;
             })) === !0 ||
-          c(e, r))
+          d(e, r))
       );
     }
-    function c(e, t) {
+    function c(e) {
+      var t,
+        n =
+          (t = o("WAWebChatCollection").ChatCollection.get(
+            o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(
+              e.gid,
+            ),
+          )) == null
+            ? void 0
+            : t.groupMetadata;
+      return (
+        o("WAWebOrgAdminGroupStatus").isOrgAdminGroupFull(e) ||
+        (n != null &&
+          (n.isSuspendedOrTerminated() ||
+            n.participants.length >=
+              o("WAWebMiscGatingUtils").getGroupSizeLimit()))
+      );
+    }
+    function d(e, t) {
       var n = r("WAWebGroupMetadataCollection").get(
         o("WAWebOrgAdminGroupParticipantsAction").getOrgAdminGroupJid(e),
       );
@@ -46,7 +67,8 @@ __d(
     }
     ((l.getGroupInvitesNotSent = e),
       (l.countInvitesNotSent = s),
-      (l.isInOrgAdminGroup = u));
+      (l.isInOrgAdminGroup = u),
+      (l.isOrgAdminGroupClosed = c));
   },
   98,
 );

@@ -1,18 +1,17 @@
 __d(
   "meta-brand-clock-filled-20",
-  ["ix", "cr:23463", "cr:27730", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandClockFilled20Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:23463") != null ? n("cr:23463") : n("cr:27730"),
-      u = e != null ? [e, 20] : null,
-      c = u != null ? u : o("fbicon")._(s("478795"), 20),
-      d = u != null ? u : o("fbicon")._(s("577851"), 20),
-      m = u != null ? u : o("fbicon")._(s("478795"), 20),
-      p = u != null ? u : o("fbicon")._(s("558307"), 20);
-    ((l.metaBrandClockFilled20 = c),
-      (l.metaBrandClockRecentsFilled20 = d),
-      (l.metaBrandClockClockFilled20 = m),
-      (l.metaBrandClockNucleusClockFilled20 = p));
+    var e = [r("MetaBrandClockFilled20Icon.react"), 20],
+      s = e,
+      u = e,
+      c = e,
+      d = e;
+    ((l.metaBrandClockFilled20 = s),
+      (l.metaBrandClockRecentsFilled20 = u),
+      (l.metaBrandClockClockFilled20 = c),
+      (l.metaBrandClockNucleusClockFilled20 = d));
   },
   98,
 );

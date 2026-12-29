@@ -8,6 +8,8 @@ __d(
     "WAWebOrgAdminGroupParticipantsAction",
     "WAWebOrgAdminGroupStatus",
     "WAWebOrgAdminGroupViewerAccess",
+    "WAWebOrgCollection",
+    "WAWebOrgFetchDirectoryAction",
     "WAWebOrgManagedGroupEmailInvites",
     "WAWebOrgManagedGroupsRepository",
     "WAWebUserPrefsMeUser",
@@ -51,62 +53,64 @@ __d(
             t,
           );
         },
-        c = function (t) {
+        c = function (n) {
           return (
-            o(
+            u(n) ||
+            (o(
               "WAWebOrgAdminGroupParticipantsAction",
-            ).canAddOrgGroupCandidateDirectly(t) || u(t)
+            ).canAddOrgGroupCandidateDirectly(n) &&
+              !d(t, n))
           );
         },
-        p = r.filter(u).length,
-        _ = r.filter(c),
-        f = r
+        _ = r.filter(u).length,
+        f = r.filter(c),
+        g = r
           .filter(function (e) {
             return !c(e);
           })
           .flatMap(
             o("WAWebOrgManagedGroupEmailInvites").getEmailInviteRosterEntryIDs,
           ),
-        g = _.length - p,
-        h = f.length;
-      if (d(n, g, h)) {
-        var y = r.length - p;
+        h = f.length - _,
+        y = g.length;
+      if (m(n, h, y)) {
+        var C = r.length - _;
         return {
           emailedRosterEntryIDs: [],
           result: babelHelpers.extends({}, e, {
-            alreadyMemberCount: p,
-            failedMemberCount: y,
+            alreadyMemberCount: _,
+            failedMemberCount: C,
             needsGroupAdmin:
               o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(n) &&
-              g + h === y,
+              h + y === C,
           }),
         };
       }
-      var C = await o(
+      var b = await o(
           "WAWebOrgAdminAddMembersToGroupAction",
-        ).addOrgAdminMembersToGroup(t, n, _),
-        b = new Set(f.filter(a)),
-        v = await o("WAWebOrgManagedGroupEmailInvites").sendEmailInvites(
+        ).addOrgAdminMembersToGroup(t, n, f),
+        v = new Set(g.filter(a)),
+        S = await o("WAWebOrgManagedGroupEmailInvites").sendEmailInvites(
           t,
           n.gid,
-          f.filter(function (e) {
-            return !b.has(e);
+          g.filter(function (e) {
+            return !v.has(e);
           }),
         ),
-        S = v.notSentIDs,
-        R = v.sentIDs,
-        L = v.unconfirmedIDs,
-        E = new Set(S);
-      (L.forEach(function (e) {
-        return E.delete(e);
+        R = S.notSentIDs,
+        L = S.sentIDs,
+        E = S.unconfirmedIDs,
+        k = new Set(R);
+      (E.forEach(function (e) {
+        return k.delete(e);
       }),
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           t,
           n.gid,
           r,
-          E,
+          k,
         ));
-      var k = new Set(
+      var I = new Set(
           r
             .filter(u)
             .flatMap(
@@ -114,47 +118,58 @@ __d(
                 .getEmailInviteRosterEntryIDs,
             ),
         ),
-        I = L.filter(function (e) {
-          return k.has(e);
+        T = E.filter(function (e) {
+          return I.has(e);
         }).length,
-        T =
-          (i = C == null ? void 0 : C.failedMemberCount) != null
+        D =
+          (i = b == null ? void 0 : b.failedMemberCount) != null
             ? i
-            : _.length - p,
-        D = await m(t, n.gid, { notAdded: T, notEmailed: E.size });
-      D.notEmailed > 0 &&
+            : f.length - _,
+        x = await p(t, n.gid, { notAdded: D, notEmailed: k.size });
+      x.notEmailed > 0 &&
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           t,
           n.gid,
           r,
           new Set(),
         );
-      var x = Array.from(b).concat(R),
-        $ = L.length - I,
-        P = r.length - _.length - x.length - I,
-        N = T + P,
-        M =
-          N > 0 &&
-          D.notAdded + D.notEmailed === N &&
-          ((l = C == null ? void 0 : C.invitedMemberCount) != null ? l : 0) ===
+      var $ = Array.from(v).concat(L),
+        P = E.length - T,
+        N = r.length - f.length - $.length - T,
+        M = D + N,
+        w =
+          M > 0 &&
+          x.notAdded + x.notEmailed === M &&
+          ((l = b == null ? void 0 : b.invitedMemberCount) != null ? l : 0) ===
             0;
       return {
-        emailedRosterEntryIDs: x,
+        emailedRosterEntryIDs: $,
         result:
-          C == null && !M && $ === 0
+          b == null && !w && P === 0
             ? null
-            : babelHelpers.extends({}, e, C, {
+            : babelHelpers.extends({}, e, b, {
                 alreadyMemberCount:
-                  ((s = C == null ? void 0 : C.alreadyMemberCount) != null
+                  ((s = b == null ? void 0 : b.alreadyMemberCount) != null
                     ? s
-                    : p) + I,
-                failedMemberCount: N,
-                needsGroupAdmin: M,
-                unconfirmedEmailCount: $,
+                    : _) + T,
+                failedMemberCount: M,
+                needsGroupAdmin: w,
+                unconfirmedEmailCount: P,
               }),
       };
     }
-    function d(e, t, n) {
+    function d(e, t) {
+      var n,
+        r = t.source === "roster" ? t.rosterEntry.memberLID : null;
+      return (
+        r != null &&
+        o("WAWebOrgFetchDirectoryAction").isOrgDirectoryLoaded(e) &&
+        ((n = o("WAWebOrgCollection").OrgCollection.get(e)) == null
+          ? void 0
+          : n.members.get(r)) == null
+      );
+    }
+    function m(e, t, n) {
       return t + n === 0 ||
         o("WAWebOrgAdminGroupViewerAccess").canInviteToOrgAdminGroup(e, t === 0)
         ? !1
@@ -162,7 +177,7 @@ __d(
             o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(e) ||
             o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e);
     }
-    async function m(e, t, n) {
+    async function p(e, t, n) {
       var r, a;
       if (n.notAdded + n.notEmailed === 0) return s;
       await o("WAWebOrgManagedGroupsRepository").refreshOrgManagedGroup(e, t);

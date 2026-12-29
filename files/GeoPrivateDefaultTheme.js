@@ -65,6 +65,7 @@ __d(
             glimmerStyles: s.glimmerStyles,
             glimmerVariantsStyles: s.glimmerVariantsStyles,
             shimmerStyles: s.shimmerStyles,
+            brandGradientStyles: s.brandGradientStyles,
             progressElementLightStyles: s.progressElementLightStyles,
             progressElementDarkStyles: s.progressElementDarkStyles,
             outlineActiveStyles: s.outlineActiveStyles,
@@ -146,6 +147,8 @@ __d(
             transitionDurationStyles: o(
               "GeoPrivateDefaultTransitionGeneratedStyles",
             ).transitionDurationStyles,
+            transitionPresets: o("GeoPrivateDefaultTransitionGeneratedStyles")
+              .transitionPresets,
             transitionTimingStyles: o(
               "GeoPrivateDefaultTransitionGeneratedStyles",
             ).transitionTimingStyles,

@@ -1961,6 +1961,10 @@ __d(
         "ig_placement_recoverable_by_ad_account_api",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI:
         "ig_placement_recoverable_by_app_allowlist_mapi",
+      AMD_DUPLICATION_PLACEMENT_DESTINATION_MISMATCH:
+        "amd_duplication_placement_destination_mismatch",
+      AMD_DUPLICATION_PLACEMENT_LOSS_FROM_SOURCE_DESTINATION:
+        "amd_duplication_placement_loss_from_source_destination",
       MAPI_IG_PLACEMENT_CREATE_ATTEMPT: "mapi_ig_placement_create_attempt",
       MAPI_IG_PLACEMENT_CREATE_RESULT: "mapi_ig_placement_create_result",
       IG_PLACEMENT_BLOCKED_BY_MISSING_PROFILE_PICTURE_ADS_MANAGER:

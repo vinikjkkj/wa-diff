@@ -11,19 +11,28 @@ __d(
           $$css: !0,
         },
       };
-    function u(t) {
+    function u(e, t) {
+      var n = t.direction,
+        r = t.duration,
+        o = t.preset,
+        a = e[o][n];
+      return { duration: r != null ? r : a.duration, timing: a.timing };
+    }
+    function c(t) {
       var n = t.styles,
         r = n.transition,
         o = r.transitionDurationStyles,
-        a = r.transitionTimingStyles;
+        a = r.transitionPresets,
+        i = r.transitionTimingStyles;
       return function (n) {
-        var t = n.duration,
-          r = n.timing,
-          i = t === "extraShort" ? "fast" : t;
-        return [o[i], e.properties, a[r], s.root];
+        var t = "preset" in n ? u(a, n) : n,
+          r = t.duration,
+          l = t.timing,
+          c = r === "extraShort" ? "fast" : r;
+        return [o[c], e.properties, i[l], s.root];
       };
     }
-    l.createTransitionSelector = u;
+    l.createTransitionSelector = c;
   },
   98,
 );

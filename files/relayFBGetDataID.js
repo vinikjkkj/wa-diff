@@ -34,8 +34,7 @@ __d(
         t === "ArtemisTaskAnalysisFeedback" ||
         t === "GlobalSupportAssignmentShiftCity" ||
         t === "GlobalSupportAssignmentTriagerCity" ||
-        (t === "XFBPAYIGUserExportForCAM" &&
-          o("relayFBGetDataIDGating").shouldNamespaceIGUserExportForCAM()) ||
+        t === "XFBPAYIGUserExportForCAM" ||
         ((t === "SlideUser" || t === "XDTUserDict") &&
           o("relayFBGetDataIDGating").shouldNamespaceMessageSenderTypes())
       )

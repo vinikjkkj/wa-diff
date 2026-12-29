@@ -1209,14 +1209,18 @@ __d(
         },
       },
       X = {
+        orbitContainer: { backgroundImage: "x10jzswz x17bf82y", $$css: !0 },
+        orbitControl: { backgroundImage: "xaigp0h x304frb", $$css: !0 },
+      },
+      Y = {
         track: { stroke: "x1tnjt92", $$css: !0 },
         bar: { stroke: "x1606d9y", $$css: !0 },
       },
-      Y = {
+      J = {
         track: { stroke: "x18z1ann", $$css: !0 },
         bar: { stroke: "x4mwgaj", $$css: !0 },
       },
-      J = {
+      Z = {
         button: { boxShadow: "x15u2huf", $$css: !0 },
         buttonInverted: { boxShadow: "xbmzmm3", $$css: !0 },
         creation: { boxShadow: "x1uxo1h7", $$css: !0 },
@@ -1236,7 +1240,7 @@ __d(
         warning: { boxShadow: "x152fx68", $$css: !0 },
         wash: { boxShadow: "x15u2huf", $$css: !0 },
       },
-      Z = {
+      ee = {
         button: { boxShadow: "x1d0qdvz", $$css: !0 },
         buttonInverted: { boxShadow: "x1hcs357", $$css: !0 },
         creation: { boxShadow: "x1xnc237", $$css: !0 },
@@ -1256,9 +1260,9 @@ __d(
         warning: { boxShadow: "x1pk199o", $$css: !0 },
         wash: { boxShadow: "x1d0qdvz", $$css: !0 },
       },
-      ee = { base: { boxShadow: "xs03m01", $$css: !0 } },
-      te = "xc1ozs-B",
-      ne = {
+      te = { base: { boxShadow: "xs03m01", $$css: !0 } },
+      ne = "xc1ozs-B",
+      re = {
         base: {
           animationName: "xr1tz83",
           animationIterationCount: "xa4qsjk",
@@ -1266,11 +1270,11 @@ __d(
           $$css: !0,
         },
       },
-      re = "xgn8xxl-B",
-      oe = "x1y9nga8-B",
-      ae = "x8fkpd8-B",
-      ie = "xqer4ze-B",
-      le = {
+      oe = "xgn8xxl-B",
+      ae = "x1y9nga8-B",
+      ie = "x8fkpd8-B",
+      le = "xqer4ze-B",
+      se = {
         error: {
           animationName: "x1mz8vpf",
           animationIterationCount: "xuij49y",
@@ -1332,13 +1336,14 @@ __d(
       (l.interactiveOverlayActiveStyles = q),
       (l.glimmerStyles = j),
       (l.glimmerVariantsStyles = Q),
-      (l.progressElementLightStyles = X),
-      (l.progressElementDarkStyles = Y),
-      (l.outlineActiveStyles = J),
-      (l.outlineFocusedStyles = Z),
-      (l.onboardingTourHighlightStyles = ee),
-      (l.onboardingPulseAnimationStyles = ne),
-      (l.guidedHighlightAnimationStyles = le));
+      (l.brandGradientStyles = X),
+      (l.progressElementLightStyles = Y),
+      (l.progressElementDarkStyles = J),
+      (l.outlineActiveStyles = Z),
+      (l.outlineFocusedStyles = ee),
+      (l.onboardingTourHighlightStyles = te),
+      (l.onboardingPulseAnimationStyles = re),
+      (l.guidedHighlightAnimationStyles = se));
   },
   98,
 );

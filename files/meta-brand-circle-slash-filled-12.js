@@ -1,18 +1,17 @@
 __d(
   "meta-brand-circle-slash-filled-12",
-  ["ix", "cr:24905", "cr:27687", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandCircleSlashFilled12Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:24905") != null ? n("cr:24905") : n("cr:27687"),
-      u = e != null ? [e, 12] : null,
-      c = u != null ? u : o("fbicon")._(s("847215"), 12),
-      d = u != null ? u : o("fbicon")._(s("847215"), 12),
-      m = u != null ? u : o("fbicon")._(s("792035"), 12),
-      p = u != null ? u : o("fbicon")._(s("648667"), 12);
-    ((l.metaBrandCircleSlashFilled12 = c),
-      (l.metaBrandCircleSlashQuitFilled12 = d),
-      (l.metaBrandCircleSlashNucleusSlashCircleFilled12 = m),
-      (l.metaBrandCircleSlashSlashCircleFilled12 = p));
+    var e = [r("MetaBrandCircleSlashFilled12Icon.react"), 12],
+      s = e,
+      u = e,
+      c = e,
+      d = e;
+    ((l.metaBrandCircleSlashFilled12 = s),
+      (l.metaBrandCircleSlashQuitFilled12 = u),
+      (l.metaBrandCircleSlashNucleusSlashCircleFilled12 = c),
+      (l.metaBrandCircleSlashSlashCircleFilled12 = d));
   },
   98,
 );

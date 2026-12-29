@@ -158,16 +158,30 @@ __d(
             return t;
           }),
         ),
-        V = g(
+        V = function (t, n) {
+          var e,
+            r = (e = a.groupsWhenTickedByKey) == null ? void 0 : e.get(t);
+          return (
+            n != null &&
+            r != null &&
+            !r.some(function (e) {
+              var t = e.subject;
+              return h(t) === h(n);
+            })
+          );
+        },
+        H = g(
           W.map(function (e) {
             var t;
             return babelHelpers.extends({}, e, {
               included:
-                (t = a.includedByKey.get(e.key)) != null ? t : U.has(e.key),
+                ((t = a.includedByKey.get(e.key)) != null ? t : U.has(e.key)) &&
+                !V(e.key, A(e.name)) &&
+                !V(e.key, e.existingValueName),
             });
           }),
         ),
-        H = V.filter(function (e) {
+        G = H.filter(function (e) {
           return e.included;
         });
       return {
@@ -177,8 +191,8 @@ __d(
           var n = t.key;
           return n !== e;
         }),
-        groups: V,
-        includedGroups: H,
+        groups: H,
+        includedGroups: G,
       };
     }
     function g(e) {
