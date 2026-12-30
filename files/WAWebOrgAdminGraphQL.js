@@ -143,7 +143,10 @@ __d(
         ),
         t = e == null ? void 0 : e.xwa_org_list;
       if (t == null) throw $e(null);
-      var n = t.orgs.flatMap(Me);
+      var n = t.orgs.flatMap(function (e) {
+        var t;
+        return (t = Me(e)) != null ? t : [];
+      });
       if (n.length !== t.orgs.length) throw xe("xwa_org_list", Ee);
       return (Te("xwa_org_list", "orgs=" + n.length), n);
     }
@@ -162,7 +165,7 @@ __d(
         i = a == null ? void 0 : a.xwa_org_update;
       if (i == null) throw r("err")("EMPTY_ANSWER");
       if (i.status !== "SUCCESS") throw $e(i.error_reason);
-      var l = i.org == null ? null : we(i.org);
+      var l = i.org == null ? null : Me(i.org);
       if (l == null || l.id !== e) throw $e(Ee);
       return (Te("xwa_org_update", "", "id=" + l.id), l);
     }
@@ -183,9 +186,9 @@ __d(
             : "NOT_FOUND_OR_UNAVAILABLE",
         );
       }
-      var s = Ae(i, a.org_info),
+      var s = we(i, a.org_info),
         u = i.version;
-      if (s == null || !Be(u)) throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
+      if (s == null || !Oe(u)) throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
       return babelHelpers.extends({}, s, { version: u });
     }
     async function ae(e, t, n, a) {
@@ -194,8 +197,8 @@ __d(
           O,
           {
             input: {
-              adds: n.map(qe),
-              changes: a.map(Ue),
+              adds: n.map(We),
+              changes: a.map(qe),
               expected_version: t,
               org_id: e,
             },
@@ -212,10 +215,10 @@ __d(
         };
       var u = (i = s.error_reason) != null ? i : "NOT_FOUND_OR_UNAVAILABLE";
       if (u === "STALE_ROSTER_VERSION") return { status: "stale" };
-      if (!We(u)) throw r("err")(u);
+      if (!Be(u)) throw r("err")(u);
       return {
         errorReason: u,
-        invalidChange: Ve(s.invalid_change),
+        invalidChange: Ue(s.invalid_change),
         status: "validation_error",
       };
     }
@@ -323,7 +326,7 @@ __d(
             var t = e.member;
             return t == null
               ? []
-              : Ke(
+              : Ge(
                   t.lid,
                   t.display_name,
                   t.display_last_name,
@@ -354,16 +357,18 @@ __d(
       return (
         Te("xwa_org_get.managed_channels", "channels=" + a.length),
         a.flatMap(function (e) {
-          var t;
-          return He(
+          var t, n;
+          return (t = Ve(
             e.id,
             e.name,
             e.description,
             e.invite_code,
-            (t = e.picture) == null ? void 0 : t.uri,
+            (n = e.picture) == null ? void 0 : n.uri,
             e.follower_count,
             e.creation_timestamp_s,
-          );
+          )) != null
+            ? t
+            : [];
         })
       );
     }
@@ -474,7 +479,7 @@ __d(
         throw xe("xwa_org_get", Ee);
       if (c > ee) return { memberCount: c, status: "roster_too_large" };
       var d = s.nodes.flatMap(function (e) {
-          return Ke(
+          return Ge(
             e.lid,
             e.display_name,
             e.display_last_name,
@@ -519,18 +524,20 @@ __d(
             : t.nodes;
       if (a == null) throw $e(r == null ? void 0 : r.error_reason);
       var i = a.flatMap(function (e) {
-        var t, n, r;
-        return ze(
+        var t, n, r, o;
+        return (t = He(
           e.gid,
           e.subject,
           e.creation_timestamp_s,
           e.participant_count,
-          ((t = e.participants) != null ? t : []).flatMap(function (e) {
-            return Qe(e.lid, e.role);
+          ((n = e.participants) != null ? n : []).flatMap(function (e) {
+            return ze(e.lid, e.role);
           }),
           e.roster_partial,
-          (n = (r = e.picture) == null ? void 0 : r.uri) != null ? n : null,
-        );
+          (r = (o = e.picture) == null ? void 0 : o.uri) != null ? r : null,
+        )) != null
+          ? t
+          : [];
       });
       return (Te("xwa_org_get.managed_groups", "groups=" + i.length), i);
     }
@@ -548,13 +555,13 @@ __d(
         u = s == null ? void 0 : s.xwa_org_get,
         c = u == null || (n = u.org_info) == null ? void 0 : n.managed_group;
       if (c == null) throw $e(u == null ? void 0 : u.error_reason);
-      var d = je(
+      var d = He(
         c.gid,
         c.subject,
         c.creation_timestamp_s,
         c.participant_count,
         ((r = c.participants) != null ? r : []).flatMap(function (e) {
-          return Qe(e.lid, e.role);
+          return ze(e.lid, e.role);
         }),
         c.roster_partial,
       );
@@ -579,7 +586,7 @@ __d(
         throw $e(r == null ? void 0 : r.error_reason);
       var a = r.group;
       if (a == null) throw $e(null);
-      var i = je(a.gid, a.subject, a.creation_timestamp_s, a.participant_count);
+      var i = He(a.gid, a.subject, a.creation_timestamp_s, a.participant_count);
       if (i == null) throw $e(null);
       return (Te("xwa_org_managed_group_add", "", "gid=" + i.gid), i);
     }
@@ -595,7 +602,7 @@ __d(
         throw $e(a == null ? void 0 : a.error_reason);
       var i = a.channel;
       if (i == null) throw $e(null);
-      var l = Ge(
+      var l = Ve(
         i.id,
         i.name,
         i.description,
@@ -771,10 +778,6 @@ __d(
           : "non_server_error";
     }
     function Me(e) {
-      var t = we(e);
-      return t == null ? [] : [t];
-    }
-    function we(e) {
       var t,
         n,
         r,
@@ -820,13 +823,13 @@ __d(
             viewerRole: (_ = e.viewer_role) != null ? _ : null,
           };
     }
-    function Ae(e, t) {
+    function we(e, t) {
       var n = e.entries;
       if (!Array.isArray(n)) return null;
       var r = [];
       for (var o of n) {
         if (o == null) return null;
-        var a = Oe(
+        var a = Fe(
           o.id,
           o.name,
           o.last_name,
@@ -844,9 +847,9 @@ __d(
       var i = e.is_truncated;
       return typeof i != "boolean"
         ? null
-        : babelHelpers.extends({}, Fe(t), { entries: r, isTruncated: i });
+        : babelHelpers.extends({}, Ae(t), { entries: r, isTruncated: i });
     }
-    function Fe(e) {
+    function Ae(e) {
       var t, n;
       return {
         memberTagName:
@@ -857,10 +860,10 @@ __d(
             : null,
       };
     }
-    function Oe(e, t, n, r, o, a, i, l, s, u) {
+    function Fe(e, t, n, r, o, a, i, l, s, u) {
       return typeof e != "string" ||
         typeof t != "string" ||
-        ![n, r, o, a, i, l].every(Be) ||
+        ![n, r, o, a, i, l].every(Oe) ||
         (u != null && typeof u != "number")
         ? null
         : {
@@ -876,10 +879,10 @@ __d(
             status: s,
           };
     }
-    function Be(e) {
+    function Oe(e) {
       return e == null || typeof e == "string";
     }
-    function We(e) {
+    function Be(e) {
       return (
         e === "INVALID_ROSTER_ENTRY" ||
         e === "DUPLICATE_ROSTER_CONTACT" ||
@@ -888,7 +891,7 @@ __d(
         e === "DUPLICATE_EMAIL"
       );
     }
-    function qe(e) {
+    function We(e) {
       var t;
       return {
         email_address: (t = e.emailAddress) != null ? t : "",
@@ -899,7 +902,7 @@ __d(
         secondary_member_tag: e.secondaryMemberTag,
       };
     }
-    function Ue(e) {
+    function qe(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -936,16 +939,12 @@ __d(
         );
       })(e);
     }
-    function Ve(e) {
+    function Ue(e) {
       var t = e == null ? void 0 : e.index,
         n = e == null ? void 0 : e.kind;
       return t == null || n == null ? null : { index: t, kind: n };
     }
-    function He(e, t, n, r, o, a, i) {
-      var l = Ge(e, t, n, r, o, a, i);
-      return l == null ? [] : [l];
-    }
-    function Ge(e, t, n, r, o, a, i) {
+    function Ve(e, t, n, r, o, a, i) {
       return e == null || t == null
         ? null
         : {
@@ -958,11 +957,7 @@ __d(
             pictureURI: o != null ? o : null,
           };
     }
-    function ze(e, t, n, r, o, a, i) {
-      var l = je(e, t, n, r, o, a, i);
-      return l == null ? [] : [l];
-    }
-    function je(e, t, n, r, o, a, i) {
+    function He(e, t, n, r, o, a, i) {
       if (e == null || t == null || n == null || r == null) return null;
       var l = {
         gid: e,
@@ -977,7 +972,7 @@ __d(
         l
       );
     }
-    function Ke(e, t, n, r, a, i, l) {
+    function Ge(e, t, n, r, a, i, l) {
       if (e == null || e === "" || t == null || r == null) return [];
       var s = t === e ? "" : t;
       return [
@@ -996,7 +991,7 @@ __d(
         },
       ];
     }
-    function Qe(e, t) {
+    function ze(e, t) {
       return e == null || t == null ? [] : [{ lid: e, role: t }];
     }
     ((l.MAX_ORG_DIRECTORY_MEMBERS = ee),

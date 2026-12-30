@@ -1,6 +1,6 @@
 __d(
   "WAWebWorkHoursForm",
-  ["WAWebL10N"],
+  ["WAWebL10N", "WAWebWorkDirectoryWorkHours"],
   function (t, n, r, o, a, i, l) {
     var e = [0, 1, 2, 3, 4, 5, 6],
       s = 60,
@@ -19,26 +19,26 @@ __d(
         r =
           ((t = e.silenceOutsideWorkHours) == null ? void 0 : t.messages) ===
           !0,
-        o = (n = e.workHours) != null ? n : [],
-        a = v(o);
-      return a == null
+        a = (n = e.workHours) != null ? n : [],
+        i = o("WAWebWorkDirectoryWorkHours").getFirstDayInterval(a);
+      return i == null
         ? { days: c, start: d, end: m, silenceOutsideWorkHours: r }
         : {
             days: new Set(
-              o.map(function (e) {
+              a.map(function (e) {
                 var t = e.day;
                 return t;
               }),
             ),
-            start: L(a.startMinute),
-            end: L(a.endMinute),
+            start: R(i.startMinute),
+            end: R(i.endMinute),
             silenceOutsideWorkHours: r,
           };
     }
     function f(e) {
       if (e.days.size === 0) return "no-days";
-      var t = E(e.start),
-        n = E(e.end);
+      var t = L(e.start),
+        n = L(e.end);
       return t == null || n == null || n <= t ? "invalid-range" : null;
     }
     function g(e, t) {
@@ -46,24 +46,32 @@ __d(
         !b(e, t) || e.silenceOutsideWorkHours !== t.silenceOutsideWorkHours
       );
     }
-    function h(e, t, n, r, o) {
+    function h(e, t, n, r, a) {
       if (f(e) != null) return null;
-      var a = e.silenceOutsideWorkHours;
+      var i = e.silenceOutsideWorkHours;
       return n == null
-        ? { intervals: S(e), timeZone: r, silenceOutsideWorkHours: a }
-        : !o && !g(e, t)
+        ? { intervals: v(e), timeZone: r, silenceOutsideWorkHours: i }
+        : !a && !g(e, t)
           ? null
           : {
-              intervals: b(e, t) ? n.intervals : S(e, t, v(n.intervals)),
-              timeZone: o ? r : n.timeZone,
-              silenceOutsideWorkHours: a,
+              intervals: b(e, t)
+                ? n.intervals
+                : v(
+                    e,
+                    t,
+                    o("WAWebWorkDirectoryWorkHours").getFirstDayInterval(
+                      n.intervals,
+                    ),
+                  ),
+              timeZone: a ? r : n.timeZone,
+              silenceOutsideWorkHours: i,
             };
     }
     function y(e, t, n, r) {
-      var o = I(t, r);
-      return e == null || n || k(e.timeZone) === k(t)
+      var o = k(t, r);
+      return e == null || n || E(e.timeZone) === E(t)
         ? { source: "browser", name: o }
-        : { source: "saved", name: I(e.timeZone, r) };
+        : { source: "saved", name: k(e.timeZone, r) };
     }
     function C() {
       return Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -78,18 +86,13 @@ __d(
         })
       );
     }
-    function v(e) {
-      return [].concat(e).sort(function (e, t) {
-        return e.day - t.day;
-      })[0];
-    }
-    function S(t, n, r) {
-      var o = R(
+    function v(t, n, r) {
+      var o = S(
           t.start,
           n == null ? void 0 : n.start,
           r == null ? void 0 : r.startMinute,
         ),
-        a = R(
+        a = S(
           t.end,
           n == null ? void 0 : n.end,
           r == null ? void 0 : r.endMinute,
@@ -102,23 +105,23 @@ __d(
           return { day: e, startMinute: o, endMinute: a };
         });
     }
-    function R(e, t, n) {
+    function S(e, t, n) {
       var r;
-      return e === t && n != null ? n : (r = E(e)) != null ? r : 0;
+      return e === t && n != null ? n : (r = L(e)) != null ? r : 0;
     }
-    function L(e) {
+    function R(e) {
       var t = Math.min(e, u),
         n = Math.floor(t / s),
         r = t % s;
       return String(n).padStart(2, "0") + ":" + String(r).padStart(2, "0");
     }
-    function E(e) {
+    function L(e) {
       var t = e.split(":").map(Number),
         n = t[0],
         r = t[1];
       return Number.isInteger(n) && Number.isInteger(r) ? n * s + r : null;
     }
-    function k(e) {
+    function E(e) {
       try {
         return new Intl.DateTimeFormat("en-US", {
           timeZone: e,
@@ -127,7 +130,7 @@ __d(
         return e;
       }
     }
-    function I(e, t) {
+    function k(e, t) {
       try {
         var n, o;
         return (n =

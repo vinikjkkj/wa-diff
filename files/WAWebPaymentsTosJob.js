@@ -74,14 +74,18 @@ __d(
       }
     }
     function p(e) {
-      switch (e) {
-        case d:
-          return o("WAWebProtobufSyncAction.pb")
+      return e === d
+        ? o("WAWebProtobufSyncAction.pb")
             .SyncActionValue$PaymentTosAction$PaymentNotice
-            .BR_PAY_PRIVACY_POLICY;
-        default:
-          return null;
-      }
+            .BR_PAY_PRIVACY_POLICY
+        : e === "br_p2p_consent" || e === "br_pay_tos" || e === "br_pay_wa_tos"
+          ? null
+          : (function () {
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e,
+              );
+            })();
     }
     async function _(e) {
       var t = await r("WAWebPaymentTosSync").getPaymentTosSetMutation(e);

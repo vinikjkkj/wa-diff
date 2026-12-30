@@ -241,19 +241,41 @@ __d(
           };
     }
     function b(e, t, n, r, a) {
-      if (!(e !== "replace" || t))
+      if (!(e !== "replace" || t)) {
+        var i = new Map(
+            [].concat(n.updated, n.unchanged).map(function (e) {
+              var t = e.entry,
+                n = e.match;
+              return [n == null ? void 0 : n.id, t];
+            }),
+          ),
+          l = new Set(a),
+          s = r
+            .filter(function (e) {
+              return !l.has(e);
+            })
+            .map(function (e) {
+              var t;
+              return ((t = i.get(e.id)) != null ? t : e).memberTag;
+            });
         return Array.from(
           new Set(
             o("WAWebOrgAdminMemberTagOptions").normalizeMemberTagOptions(
-              o("WAWebOrgAdminRosterUploadPlan")
-                .getOrgAdminRosterUploadReplacement(n, r, a)
-                .flatMap(function (e) {
-                  var t = e.entry.memberTag;
-                  return t == null ? [] : [t];
+              []
+                .concat(
+                  s,
+                  n.added.map(function (e) {
+                    var t = e.entry;
+                    return t.memberTag;
+                  }),
+                )
+                .filter(function (e) {
+                  return e != null;
                 }),
             ),
           ),
         );
+      }
     }
     function v(e, t) {
       var n = new Set(e);

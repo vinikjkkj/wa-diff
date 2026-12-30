@@ -5,7 +5,6 @@ __d(
     "WAWebMiscGatingUtils",
     "WAWebOrgAdminBulkGroupTags",
     "WAWebOrgAdminGroupInvitesNotSent",
-    "WAWebOrgAdminGroupStatus",
     "WDSIconIcGroup.react",
     "WDSIconIcGroupAdd.react",
     "WDSIconIcMail.react",
@@ -105,83 +104,55 @@ __d(
             },
           ];
     }
-    function _(e, t, n) {
-      var o = t.size;
-      return o === 0
-        ? []
-        : [
-            {
-              Icon: r("WDSIconIcGroup.react"),
-              actionLabel: C(),
-              body: s._(/*BTDS*/ "", [s._plural(o)]),
-              ids: Array.from(t, function (t) {
-                return e + ":at_member_limit:" + t;
-              }),
-              kind: "at_member_limit",
-              onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(o, "group count")]),
-            },
-          ];
-    }
-    function f(e, t, n, a) {
-      var i = t.filter(function (e) {
-          return o("WAWebOrgAdminGroupStatus").isGroupNearMemberLimit(e, n);
+    function _(e, t, n, o) {
+      var a = Array.from(n, function (n) {
+          return e + ":" + t + ":" + n;
         }),
-        l = i.length;
-      return l === 0
-        ? []
-        : [
-            {
-              Icon: r("WDSIconIcGroup.react"),
-              actionLabel: C(),
-              body: y(),
-              ids: i.map(function (t) {
-                var n = t.gid;
-                return e + ":near_member_limit:" + n;
-              }),
-              kind: "near_member_limit",
-              onPress: a,
-              title: s._(/*BTDS*/ "", [s._plural(l, "group count")]),
+        i = a.length;
+      if (i === 0) return [];
+      var l =
+        t === "at_member_limit"
+          ? {
+              body: s._(/*BTDS*/ "", [s._plural(i)]),
+              title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+            }
+          : t === "near_member_limit"
+            ? {
+                body: f(),
+                title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+              }
+            : t === "only_admin"
+              ? {
+                  body: s._(/*BTDS*/ "", [s._plural(i)]),
+                  title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+                }
+              : t === "quiet"
+                ? {
+                    body: s._(/*BTDS*/ "", [s._plural(i)]),
+                    title: s._(/*BTDS*/ "", [s._plural(i, "group count")]),
+                  }
+                : (function () {
+                    throw Error(
+                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                        t,
+                    );
+                  })();
+      return [
+        babelHelpers.extends(
+          {
+            Icon: r("WDSIconIcGroup.react"),
+            actionLabel: s._(/*BTDS*/ ""),
+            ids: a,
+            kind: t,
+            onPress: function () {
+              return o(t);
             },
-          ];
+          },
+          l,
+        ),
+      ];
     }
-    function g(e, t, n) {
-      var o = t.size;
-      return o === 0
-        ? []
-        : [
-            {
-              Icon: r("WDSIconIcGroup.react"),
-              actionLabel: C(),
-              body: s._(/*BTDS*/ "", [s._plural(o)]),
-              ids: Array.from(t, function (t) {
-                return e + ":quiet:" + t;
-              }),
-              kind: "quiet",
-              onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(o, "group count")]),
-            },
-          ];
-    }
-    function h(e, t, n) {
-      var o = t.size;
-      return o === 0
-        ? []
-        : [
-            {
-              Icon: r("WDSIconIcGroup.react"),
-              actionLabel: C(),
-              body: s._(/*BTDS*/ "", [s._plural(o)]),
-              ids: Array.from(t, function (t) {
-                return e + ":only_admin:" + t;
-              }),
-              kind: "only_admin",
-              onPress: n,
-              title: s._(/*BTDS*/ "", [s._plural(o, "group count")]),
-            },
-          ];
-    }
-    function y() {
+    function f() {
       return s._(/*BTDS*/ "", [
         s._plural(
           o("WAWebMiscGatingUtils").getGroupSizeLimit(),
@@ -189,16 +160,10 @@ __d(
         ),
       ]);
     }
-    function C() {
-      return s._(/*BTDS*/ "");
-    }
     ((l.getInvitesNotSentTodos = c),
       (l.getCreateGroupsTodos = d),
       (l.getJoinRequestsTodos = p),
-      (l.getFullGroupsTodos = _),
-      (l.getNearMemberLimitTodos = f),
-      (l.getQuietGroupsTodos = g),
-      (l.getOnlyAdminTodos = h));
+      (l.getGroupStatusTodos = _));
   },
   226,
 );

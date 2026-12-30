@@ -1123,6 +1123,17 @@ __d(
       MADA_PIXEL_SETUP_NOTICE_IMPRESSION: "mada_pixel_setup_notice_impression",
       MADA_PIXEL_SETUP_NOTICE_CTA_CLICKED:
         "mada_pixel_setup_notice_cta_clicked",
+      MADA_LFO_UPSELL_CARD_IMPRESSION: "mada_lfo_upsell_card_impression",
+      MADA_LFO_UPSELL_CARD_CTA_CLICKED: "mada_lfo_upsell_card_cta_clicked",
+      MADA_LFO_UPSELL_CARD_EDITED: "mada_lfo_upsell_card_edited",
+      MADA_LFO_UPSELL_PUBLISH_MODAL_IMPRESSION:
+        "mada_lfo_upsell_publish_modal_impression",
+      MADA_LFO_UPSELL_PUBLISH_MODAL_CTA_CLICKED:
+        "mada_lfo_upsell_publish_modal_cta_clicked",
+      MADA_LFO_UPSELL_PIXEL_SETUP_COMPLETED:
+        "mada_lfo_upsell_pixel_setup_completed",
+      MADA_LFO_UPSELL_AD_CREATION_CLICKED:
+        "mada_lfo_upsell_ad_creation_clicked",
       PRODUCT_EXTENSION_AD_CREATED: "product_extension_ad_created",
       PRODUCT_EXTENSION_ELIGIBLE_AD_CREATED_WITHOUT_PE:
         "product_extension_eligible_ad_created_without_pe",
@@ -1161,6 +1172,18 @@ __d(
       TOP_CTX_POST_SCORES: "top_ctx_post_scores",
       PASS_HIGH_INTENT_PREFILL: "pass_high_intent_prefill",
       FAIL_HIGH_INTENT_PREFILL: "fail_high_intent_prefill",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_DEFERRED:
+        "mada_lfo_pixel_activation_boost_deferred",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_CHECK:
+        "mada_lfo_pixel_activation_boost_check",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_ACTIVATED:
+        "mada_lfo_pixel_activation_boost_activated",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_FALLBACK_APPLIED:
+        "mada_lfo_pixel_activation_boost_fallback_applied",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_FAILED:
+        "mada_lfo_pixel_activation_boost_failed",
+      MADA_LFO_PIXEL_ACTIVATION_BOOST_CANCELLED:
+        "mada_lfo_pixel_activation_boost_cancelled",
       SCHEDULED_BOOST_SUBMIT_ERROR: "scheduled_boost_submit_error",
       SCHEDULED_BOOST_DRAFT_LOADING_ERROR:
         "scheduled_boost_draft_loading_error",
@@ -1961,12 +1984,15 @@ __d(
         "ig_placement_recoverable_by_ad_account_api",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI:
         "ig_placement_recoverable_by_app_allowlist_mapi",
+      IG_BOOST_AGAIN_FACEBOOK_PLACEMENT_MISS:
+        "ig_boost_again_facebook_placement_miss",
       AMD_DUPLICATION_PLACEMENT_DESTINATION_MISMATCH:
         "amd_duplication_placement_destination_mismatch",
       AMD_DUPLICATION_PLACEMENT_LOSS_FROM_SOURCE_DESTINATION:
         "amd_duplication_placement_loss_from_source_destination",
       MAPI_IG_PLACEMENT_CREATE_ATTEMPT: "mapi_ig_placement_create_attempt",
       MAPI_IG_PLACEMENT_CREATE_RESULT: "mapi_ig_placement_create_result",
+      MAPI_COPY_PLACEMENT_MISS: "mapi_copy_placement_miss",
       IG_PLACEMENT_BLOCKED_BY_MISSING_PROFILE_PICTURE_ADS_MANAGER:
         "ig_placement_blocked_by_missing_profile_picture_ads_manager",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI_VIDEO:

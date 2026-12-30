@@ -23,7 +23,7 @@ __d(
             ])
           : null,
         e.emailText,
-        t || !e.isPhoneSkipped ? I(e) : null,
+        t || !e.isPhoneSkipped ? T(e) : null,
         e.memberTag,
         e.secondaryMemberTag,
       ]);
@@ -96,13 +96,18 @@ __d(
           : s._(/*BTDS*/ "").toString();
     }
     function C(e, t) {
+      return e.removed > 0 && t > 0
+        ? f(babelHelpers.extends({}, e, { notImported: 0, skippedPhones: 0 }))
+        : null;
+    }
+    function b(e, t) {
       return e === 0
         ? null
         : t > 0
           ? s._(/*BTDS*/ "", [s._plural(t, "number")]).toString()
           : s._(/*BTDS*/ "").toString();
     }
-    function b(e, t) {
+    function v(e, t) {
       return e === "name" && !t
         ? s._(/*BTDS*/ "")
         : e === "name"
@@ -116,7 +121,7 @@ __d(
                 );
               })();
     }
-    function v(e, t) {
+    function S(e, t) {
       return e.blocker === "roster_unavailable"
         ? s._(/*BTDS*/ "")
         : e.blocker === "roster_truncated"
@@ -190,7 +195,7 @@ __d(
                       );
                     })();
     }
-    function S(e, t, n, r) {
+    function R(e, t, n, r) {
       return (
         r === void 0 && (r = !1),
         [
@@ -215,13 +220,13 @@ __d(
           .join(" \xB7 ")
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = e.done,
         o = e.total,
         a = e.type;
       return t
         ? a === "invites"
-          ? E(n, o)
+          ? k(n, o)
           : s._(/*BTDS*/ "", [
               s._plural(o, "number"),
               s._param(
@@ -233,15 +238,15 @@ __d(
                 r("intlNumUtils").formatNumberWithThousandDelimiters(o, 0),
               ),
             ])
-        : L(o, a);
+        : E(o, a);
     }
-    R.displayName = R.name + " [from " + i.id + "]";
-    function L(e, t) {
+    L.displayName = L.name + " [from " + i.id + "]";
+    function E(e, t) {
       return t === "invites"
         ? s._(/*BTDS*/ "", [s._plural(e, "invite count")])
         : s._(/*BTDS*/ "", [s._plural(e, "change count")]);
     }
-    function E(e, t) {
+    function k(e, t) {
       return s._(/*BTDS*/ "", [
         s._plural(t, "number"),
         s._param(
@@ -254,17 +259,17 @@ __d(
         ),
       ]);
     }
-    E.displayName = E.name + " [from " + i.id + "]";
-    function k(e) {
+    k.displayName = k.name + " [from " + i.id + "]";
+    function I(e) {
       var t = o(
         "WAWebOrgAdminGroupCandidate",
       ).normalizeOrgAdminRosterPhoneNumber(e);
       return t == null ? e : o("WAWebPhoneUtils").formatPhone(t);
     }
-    function I(e) {
+    function T(e) {
       var t = e.phone,
         n = e.phoneText;
-      return t == null ? n : k(t);
+      return t == null ? n : I(t);
     }
     ((l.getOrgAdminRosterUploadRowDetail = c),
       (l.getOrgAdminRosterUploadRepeatedStatus = d),
@@ -274,12 +279,13 @@ __d(
       (l.getOrgAdminRosterUploadSummary = f),
       (l.getOrgAdminRosterUploadNotImportedText = h),
       (l.getOrgAdminRosterUploadReviewFootnote = y),
-      (l.getOrgAdminRosterUploadInviteFootnote = C),
-      (l.getOrgAdminRosterUploadMissingFieldMessage = b),
-      (l.getOrgAdminRosterUploadBlockerMessage = v),
-      (l.getOrgAdminRosterUploadSuccessMessage = S),
-      (l.getOrgAdminRosterUploadProgressLabel = R),
-      (l.formatOrgAdminRosterUploadPhone = k));
+      (l.getOrgAdminRosterUploadRemovalFootnote = C),
+      (l.getOrgAdminRosterUploadInviteFootnote = b),
+      (l.getOrgAdminRosterUploadMissingFieldMessage = v),
+      (l.getOrgAdminRosterUploadBlockerMessage = S),
+      (l.getOrgAdminRosterUploadSuccessMessage = R),
+      (l.getOrgAdminRosterUploadProgressLabel = L),
+      (l.formatOrgAdminRosterUploadPhone = I));
   },
   226,
 );

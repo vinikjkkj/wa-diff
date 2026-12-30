@@ -140,48 +140,36 @@ __d(
       var u = s == null ? void 0 : s.xwa_whatsapp_for_work_employee_directory;
       if (u == null) throw r("err")("Directory page is missing its connection");
       I(u.edges, e, t);
-      var m = T({ after: n, pageInfo: u.page_info, seenCursors: i });
+      var m = T({ pageInfo: u.page_info, seenCursors: i });
       if (m != null) return k(e, t, m, a, i);
     }
     function I(e, t, n) {
       for (var r of e != null ? e : []) {
         var o = r == null ? void 0 : r.node,
-          a = x(
-            {
-              designation: o == null ? void 0 : o.designation,
-              enrollmentStatus: o == null ? void 0 : o.enrollment_status,
-              lid: o == null ? void 0 : o.lid,
-              location: o == null ? void 0 : o.location,
-              memberId: o == null ? void 0 : o.member_id,
-              name: o == null ? void 0 : o.name,
-              team: o == null ? void 0 : o.team,
-            },
-            n,
-          );
+          a = o == null ? null : x(o, n);
         a != null && !t.has(a.memberId) && t.set(a.memberId, a);
       }
     }
     function T(e) {
-      var t = e.after,
-        n = e.pageInfo,
-        o = e.seenCursors;
-      if ((n == null ? void 0 : n.has_next_page) !== !0) return null;
-      var a = n.end_cursor;
-      if (a == null || a === "")
+      var t = e.pageInfo,
+        n = e.seenCursors;
+      if ((t == null ? void 0 : t.has_next_page) !== !0) return null;
+      var o = t.end_cursor;
+      if (o == null || o === "")
         throw r("err")("Directory page is missing its next cursor");
-      if (a === t || o.has(a))
+      if (n.has(o))
         throw r("err")("Directory pagination returned a repeated cursor");
-      return (o.add(a), a);
+      return (n.add(o), o);
     }
     function D(e) {
       if (e.aborted) throw r("err")("Directory request was aborted");
     }
     function x(e, t) {
       var n = e.designation,
-        r = e.enrollmentStatus,
+        r = e.enrollment_status,
         o = e.lid,
         a = e.location,
-        i = e.memberId,
+        i = e.member_id,
         l = e.name,
         s = e.team;
       return i == null || i === "" || l == null || l === ""

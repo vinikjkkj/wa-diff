@@ -27,10 +27,10 @@ __d(
       f = 10,
       g = 11;
     function h(e) {
-      return G(e, null);
+      return H(e, null);
     }
     function y(e) {
-      return z(e, null);
+      return G(e, null);
     }
     function C(e) {
       var t = e.adminRoster,
@@ -46,7 +46,7 @@ __d(
           "WAWebOrgAdminManagedRosterUtils",
         ).getWAWebOrgAdminRosterDetailsByMemberLID(t);
         return l.map(function (e) {
-          return G(e, s.get(e.lid));
+          return H(e, s.get(e.lid));
         });
       }
       var u = new Map(
@@ -66,7 +66,7 @@ __d(
               return !F(e, a, i);
             })
             .map(function (e) {
-              return z(e, u.get(e.memberLID));
+              return G(e, u.get(e.memberLID));
             }),
           l
             .filter(function (e) {
@@ -197,7 +197,7 @@ __d(
       var t = e.rosterEntry,
         n = t.emailAddress,
         r = t.phoneNumber,
-        a = B(r);
+        a = O(r);
       return n != null && n !== ""
         ? a == null
           ? n
@@ -273,25 +273,21 @@ __d(
       return D(e) != null || N(e) != null;
     }
     function F(e, t, n) {
-      return O(e, new Set([t]), new Set([n]));
-    }
-    function O(e, t, n) {
       var a;
-      if (e.memberLID != null) return t.has(e.memberLID);
-      var i = B(e.phoneNumber);
+      if (e.memberLID != null) return e.memberLID === t;
+      var i = O(e.phoneNumber);
       if (i == null) return !1;
-      if (n.has(i)) return !0;
+      if (i === n) return !0;
       var l = i + "@c.us";
-      if (!r("WAWebWid").isWid(l)) return !1;
-      var s =
-        (a = o("WAWebApiContact").getCurrentLid(
-          o("WAWebWidFactory").createUserWidOrThrow(l),
-        )) == null
-          ? void 0
-          : a.user;
-      return s != null && t.has(s);
+      return r("WAWebWid").isWid(l)
+        ? ((a = o("WAWebApiContact").getCurrentLid(
+            o("WAWebWidFactory").createUserWidOrThrow(l),
+          )) == null
+            ? void 0
+            : a.user) === t
+        : !1;
     }
-    function B(e) {
+    function O(e) {
       if (e == null) return null;
       var t = e
         .trim()
@@ -307,11 +303,11 @@ __d(
         ? t
         : null;
     }
-    function W(e) {
-      var t = q(e),
+    function B(e) {
+      var t = W(e),
         n = t.replace(s, ""),
         r = n.replace(d, ""),
-        a = r === n ? H(t, n) : U(t, r);
+        a = r === n ? V(t, n) : q(t, r);
       return a != null &&
         (!a.startsWith(p) ||
           (a.length === g &&
@@ -322,7 +318,7 @@ __d(
         ? a
         : null;
     }
-    function q(e) {
+    function W(e) {
       return e
         .replace(c, function (e) {
           return e.normalize("NFKC");
@@ -330,11 +326,11 @@ __d(
         .trim()
         .replace(u, "$1");
     }
-    function U(e, t) {
+    function q(e, t) {
       var n;
-      return (n = m.test(e) ? B(V(t)) : null) != null ? n : B(t);
+      return (n = m.test(e) ? O(U(t)) : null) != null ? n : O(t);
     }
-    function V(e) {
+    function U(e) {
       var t,
         n = o("WAPhoneFindCC").findCC(e),
         a = e.slice(n.length),
@@ -347,14 +343,14 @@ __d(
           }, "");
       return "" + n + a.slice(i.length);
     }
-    function H(e, t) {
+    function V(e, t) {
       var n = o("WAWebPhoneUtils").isValidMobileForRegistration(
         p,
         t.slice(0, f),
       );
-      return n && t.length === f ? "" + p + t : n && _.test(e) ? null : B(t);
+      return n && t.length === f ? "" + p + t : n && _.test(e) ? null : O(t);
     }
-    function G(e, t) {
+    function H(e, t) {
       var n;
       return {
         directoryMember: e,
@@ -367,7 +363,7 @@ __d(
         source: "directory",
       };
     }
-    function z(e, t) {
+    function G(e, t) {
       var n;
       return {
         directoryMember: t,
@@ -403,9 +399,9 @@ __d(
       (l.orgAdminGroupCandidateMatchesQuery = w),
       (l.canAddOrgAdminGroupCandidate = A),
       (l.isCurrentUserOrgAdminRosterEntry = F),
-      (l.normalizeOrgAdminRosterPhoneNumber = B),
-      (l.normalizeOrgAdminRosterPhoneNumberInput = W),
-      (l.readPhoneNumberInput = q));
+      (l.normalizeOrgAdminRosterPhoneNumber = O),
+      (l.normalizeOrgAdminRosterPhoneNumberInput = B),
+      (l.readPhoneNumberInput = W));
   },
   98,
 );

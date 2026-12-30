@@ -96,7 +96,9 @@ __d(
         return e.join(", ");
       }
     }
-    ((l.formatWorkHoursSummary = p), (l.formatHours = h));
+    ((l.formatWorkHoursSummary = p),
+      (l.getFirstDayInterval = _),
+      (l.formatHours = h));
   },
   226,
 );
