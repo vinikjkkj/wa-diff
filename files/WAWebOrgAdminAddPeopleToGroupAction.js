@@ -41,9 +41,16 @@ __d(
             });
       return l == null
         ? { emailedRosterEntryIDs: [], result: null }
-        : c(e, l, n, r);
+        : d(e, l, n, r);
     }
-    async function c(t, n, r, a) {
+    function c(e, t) {
+      return (
+        o(
+          "WAWebOrgAdminGroupParticipantsAction",
+        ).canAddOrgAdminRosterEntryDirectly(t) && !m(e, t.memberLID)
+      );
+    }
+    async function d(t, n, r, a) {
       var i,
         l,
         s,
@@ -53,32 +60,26 @@ __d(
             t,
           );
         },
-        c = function (n) {
-          return (
-            u(n) ||
-            (o(
-              "WAWebOrgAdminGroupParticipantsAction",
-            ).canAddOrgGroupCandidateDirectly(n) &&
-              !d(t, n))
-          );
+        d = function (n) {
+          return u(n) || n.source === "directory" || c(t, n.rosterEntry);
         },
-        _ = r.filter(u).length,
-        f = r.filter(c),
+        m = r.filter(u).length,
+        f = r.filter(d),
         g = r
           .filter(function (e) {
-            return !c(e);
+            return !d(e);
           })
           .flatMap(
             o("WAWebOrgManagedGroupEmailInvites").getEmailInviteRosterEntryIDs,
           ),
-        h = f.length - _,
+        h = f.length - m,
         y = g.length;
-      if (m(n, h, y)) {
-        var C = r.length - _;
+      if (p(n, h, y)) {
+        var C = r.length - m;
         return {
           emailedRosterEntryIDs: [],
           result: babelHelpers.extends({}, e, {
-            alreadyMemberCount: _,
+            alreadyMemberCount: m,
             failedMemberCount: C,
             needsGroupAdmin:
               o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(n) &&
@@ -124,8 +125,8 @@ __d(
         D =
           (i = b == null ? void 0 : b.failedMemberCount) != null
             ? i
-            : f.length - _,
-        x = await p(t, n.gid, { notAdded: D, notEmailed: k.size });
+            : f.length - m,
+        x = await _(t, n.gid, { notAdded: D, notEmailed: k.size });
       x.notEmailed > 0 &&
         o("WAWebOrgManagedGroupsRepository").recordOrgManagedGroupEmailInvites(
           t,
@@ -151,25 +152,24 @@ __d(
                 alreadyMemberCount:
                   ((s = b == null ? void 0 : b.alreadyMemberCount) != null
                     ? s
-                    : _) + T,
+                    : m) + T,
                 failedMemberCount: M,
                 needsGroupAdmin: w,
                 unconfirmedEmailCount: P,
               }),
       };
     }
-    function d(e, t) {
-      var n,
-        r = t.source === "roster" ? t.rosterEntry.memberLID : null;
+    function m(e, t) {
+      var n;
       return (
-        r != null &&
+        t != null &&
         o("WAWebOrgFetchDirectoryAction").isOrgDirectoryLoaded(e) &&
         ((n = o("WAWebOrgCollection").OrgCollection.get(e)) == null
           ? void 0
-          : n.members.get(r)) == null
+          : n.members.get(t)) == null
       );
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       return t + n === 0 ||
         o("WAWebOrgAdminGroupViewerAccess").canInviteToOrgAdminGroup(e, t === 0)
         ? !1
@@ -177,7 +177,7 @@ __d(
             o("WAWebOrgAdminGroupStatus").hasOrgAdminGroupRoom(e) ||
             o("WAWebOrgAdminGroupMembers").isOrgAdminGroupMemberListComplete(e);
     }
-    async function p(e, t, n) {
+    async function _(e, t, n) {
       var r, a;
       if (n.notAdded + n.notEmailed === 0) return s;
       await o("WAWebOrgManagedGroupsRepository").refreshOrgManagedGroup(e, t);
@@ -211,7 +211,7 @@ __d(
           : n.notEmailed,
       };
     }
-    l.addPeopleToGroup = u;
+    ((l.addPeopleToGroup = u), (l.isOrgAdminRosterEntryAddedDirectly = c));
   },
   98,
 );

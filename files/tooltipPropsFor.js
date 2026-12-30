@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i) {
     "use strict";
     function e(e, t, n) {
-      if (!e) return {};
+      if (e == null || e === "") return {};
       var r = { "data-tooltip-content": e, "data-hover": "tooltip" };
       return (
         t && (r["data-tooltip-position"] = t),

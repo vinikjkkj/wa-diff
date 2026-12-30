@@ -4,7 +4,6 @@ __d(
     "invariant",
     "AdsTransitionExemptActions",
     "TypedFluxStore",
-    "abstractMethod",
     "react",
     "requireWeak",
   ],
@@ -18,7 +17,13 @@ __d(
         c = e;
       });
     } catch (e) {}
-    var d = (function (e) {
+    var d = null;
+    try {
+      r("requireWeak")("AdsTransitionPendingEvents", function (e) {
+        d = e;
+      });
+    } catch (e) {}
+    var m = (function (e) {
       function t(t) {
         var n;
         return (
@@ -34,10 +39,23 @@ __d(
           return this.$FluxReduceStore$p_1;
         }),
         (n.getInitialState = function () {
-          return r("abstractMethod")("FluxReduceStore", "getInitialState");
+          return s(
+            !1,
+            "Subclasses of %s must override %s() with their own implementation.",
+            "FluxReduceStore",
+            "getInitialState",
+          );
         }),
         (n.reduce = function (t, n) {
-          return r("abstractMethod")("FluxReduceStore", "reduce");
+          return s(
+            !1,
+            "Subclasses of %s must override %s() with their own implementation.",
+            "FluxReduceStore",
+            "reduce",
+          );
+        }),
+        (n.__reduceForDispatch = function (t, n) {
+          return this.reduce(t, n);
         }),
         (n.areEqual = function (t, n) {
           return t === n;
@@ -70,13 +88,15 @@ __d(
           var e = this;
           (n === void 0 && (n = !0),
             u(function () {
-              e.__invokeOnDispatchWithoutTransition(t, n);
+              var r;
+              ((r = d) == null || r.emitInsideTransition(t),
+                e.__invokeOnDispatchWithoutTransition(t, n));
             }));
         }),
         (n.__invokeOnDispatchWithoutTransition = function (t, n) {
           (n === void 0 && (n = !0), (this.__changed = !1));
           var e = this.$FluxReduceStore$p_1,
-            r = this.reduce(e, t);
+            r = this.__reduceForDispatch(e, t);
           (r !== void 0 || s(0, 2189, this.constructor.name),
             this.areEqual(e, r) ||
               ((this.$FluxReduceStore$p_1 = r), this.__emitChange()),
@@ -88,7 +108,7 @@ __d(
         t
       );
     })(r("TypedFluxStore"));
-    ((d.__moduleID = i.id), (l.default = d));
+    ((m.__moduleID = i.id), (l.default = m));
   },
   98,
 );

@@ -52,56 +52,58 @@ __d(
       })(r("FluxReduceStore"));
       return ((n.__moduleID = i.id), new n(r("AdsDataAtomShared")));
     }
-    function u(t, n, a, i) {
-      i === void 0 && (i = []);
-      var l = t.initialState,
-        u = t.legacyFluxReduce,
-        c = null,
-        d = function (t) {
-          (c != null || s(0, 5463), c.dispatch({ reducer: t }));
+    function u(t, n, a, i, l) {
+      var u = t.initialState,
+        c = t.legacyFluxReduce,
+        d = null,
+        m = function (t) {
+          (d != null || s(0, 5463), d.dispatch({ reducer: t }));
         },
-        m = o("AdsDataPluginsInternalUtils").memoize(function () {
-          return typeof l == "function" ? l(d) : l;
+        p = o("AdsDataPluginsInternalUtils").memoize(function () {
+          return typeof u == "function" ? u(m) : u;
         }),
-        p = function (t) {
+        _ = function (t) {
           if (!t) {
             var e = new Error(
               "'state' must be present. If 'state' is 'undefined' make sure\n       you passed the altered state to the selector function. Example:\n         AdsExampleSelector(\n           AdsDataAtom.getAlteredState(),\n         );",
             );
             throw (e.stack, e);
           }
-          return Object.prototype.hasOwnProperty.call(t, n) ? t[n] : m();
+          return Object.prototype.hasOwnProperty.call(t, n) ? t[n] : p();
         },
-        _ = function () {
-          return p(r("AdsDataAtomShared").getAlteredState());
+        f = function () {
+          return _(r("AdsDataAtomShared").getAlteredState());
         },
-        f = o("AdsDataPluginsInternalUtils").memoize(function () {
-          return e(y, n);
-        }),
         g = o("AdsDataPluginsInternalUtils").memoize(function () {
-          return Object.assign(_, {
-            getStores: o("AdsDataPluginsInternalUtils").memoize(function () {
-              return [f()];
-            }),
-            isGetStoresStatic: !0,
-            isGetStoresPure: !0,
-            rawSelectFn: _,
-          });
+          return e(C, n);
         }),
-        h = a != null ? r("filterNulls")(a()) : [],
-        y = Object.assign(_, {
+        h = o("AdsDataPluginsInternalUtils").memoize(function () {
+          return (
+            (f.getStores = o("AdsDataPluginsInternalUtils").memoize(
+              function () {
+                return [g()];
+              },
+            )),
+            (f.isGetStoresStatic = !0),
+            (f.isGetStoresPure = !0),
+            (f.rawSelectFn = f),
+            f
+          );
+        }),
+        y = a != null ? r("filterNulls")(a()) : [],
+        C = Object.assign(f, {
           providers: [n],
           provider: n,
-          select: p,
-          getInitialState: m,
+          select: _,
+          getInitialState: p,
           shouldLegacyFluxReduceOnly: !!t.shouldLegacyFluxReduceOnly,
-          toFluxStore: f,
-          toFluxSelector: g,
-          triggerReducers: h,
+          toFluxStore: g,
+          toFluxSelector: h,
+          triggerReducers: y,
           registries: i == null ? [] : i,
         });
       return (
-        (c = o("Laminar").__createAction(
+        (d = o("Laminar").__createAction(
           function () {
             return [
               o("Laminar").__createReducer(
@@ -110,7 +112,7 @@ __d(
                     return n.reducer(t);
                   },
                 },
-                y,
+                C,
                 {},
                 n + "SetStateReducer",
               ),
@@ -120,17 +122,20 @@ __d(
             return [];
           },
           n + "SetStateAction",
+          void 0,
+          void 0,
+          l,
         )),
-        u &&
+        c &&
           r("AdsDataAtomShared").laminarRegisterLegacyFluxReducer(
             o("Laminar").__createLegacyReducer(
-              { reduce: u },
-              y,
+              { reduce: c },
+              C,
               {},
               n + "LegacyFluxReducer",
             ),
           ),
-        y
+        C
       );
     }
     l.create = u;

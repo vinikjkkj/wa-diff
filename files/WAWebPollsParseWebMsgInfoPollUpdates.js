@@ -123,13 +123,10 @@ __d(
             .ERROR(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "[history sync] parseWebMsgInfoPollUpdates failed: ",
-                  " ",
-                  "",
+                  "[history sync] parseWebMsgInfoPollUpdates failed",
                 ])),
-              m == null ? void 0 : m.name,
-              m == null ? void 0 : m.stack,
             )
+            .catching(m)
             .sendLogs("parseWebMsgInfoPollUpdates-error"),
           []
         );

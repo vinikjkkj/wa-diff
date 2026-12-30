@@ -16,16 +16,16 @@ __d(
       s;
     function u(t) {
       var n,
-        o,
-        a = t.getAttribute("data-tooltip-delay"),
-        i = a ? parseInt(a, 10) || 1e3 : 250,
-        l = (n = r("DataStore").get(t, "tooltip")) != null ? n : {},
-        s = l.content,
-        u = babelHelpers.objectWithoutPropertiesLoose(l, e),
-        c = t.getAttribute("data-tooltip-content");
+        a,
+        i = t.getAttribute("data-tooltip-delay"),
+        l = i ? parseInt(i, 10) || 1e3 : 250,
+        s = (n = o("DataStore").get(t, "tooltip")) != null ? n : {},
+        u = s.content,
+        c = babelHelpers.objectWithoutPropertiesLoose(s, e),
+        d = t.getAttribute("data-tooltip-content");
       return (
-        !r("isStringNullOrEmpty")(s) &&
-          !r("isStringNullOrEmpty")(c) &&
+        !r("isStringNullOrEmpty")(u) &&
+          !r("isStringNullOrEmpty")(d) &&
           r("FBLogger")("tooltip").warn(
             'Getting DataStore tooltip content on an element that has both a "data-tooltip-content" attribute value (set to %s) and a value coming from the DataStore',
             t.getAttribute("data-tooltip-content"),
@@ -33,7 +33,7 @@ __d(
         babelHelpers.extends(
           {
             className: t.getAttribute("data-tooltip-root-class"),
-            delay: i,
+            delay: l,
             position: t.getAttribute("data-tooltip-position") || "above",
             alignH: t.getAttribute("data-tooltip-alignh") || "left",
             offsetY: t.getAttribute("data-tooltip-offsety") || 0,
@@ -42,96 +42,100 @@ __d(
               t.getAttribute("data-tooltip-display") === "overflow",
             persistOnClick: t.getAttribute("data-pitloot-persistonclick"),
             textDirection: t.getAttribute("data-tooltip-text-direction"),
-            content: (o = c != null ? c : s) != null ? o : null,
+            content: (a = d != null ? d : u) != null ? a : null,
           },
-          u,
+          c,
         )
       );
     }
     function c(e, t) {
       var n,
-        o = u(e);
+        a = u(e);
       ((typeof t.content != "string" || !r("isStringNullOrEmpty")(t.content)) &&
         !r("isStringNullOrEmpty")(e.getAttribute("data-tooltip-content")) &&
         r("FBLogger")("tooltip").warn(
           'Setting DataStore tooltip content on an element that already has the "data-tooltip-content" attribute (set to %s) is invalid',
           e.getAttribute("data-tooltip-content"),
         ),
-        r("DataStore").set(e, "tooltip", {
+        o("DataStore").set(e, "tooltip", {
           content:
             t.content ||
-            ((n = r("DataStore").get(e, "tooltip")) != null ? n : {}).content,
-          position: t.position || o.position,
-          alignH: t.alignH || o.alignH,
-          suppress: t.suppress !== void 0 ? t.suppress : o.suppress,
-          overflowDisplay: t.overflowDisplay || o.overflowDisplay,
-          persistOnClick: t.persistOnClick || o.persistOnClick,
+            ((n = o("DataStore").get(e, "tooltip")) != null ? n : {}).content,
+          position: t.position || a.position,
+          alignH: t.alignH || a.alignH,
+          suppress: t.suppress !== void 0 ? t.suppress : a.suppress,
+          overflowDisplay: t.overflowDisplay || a.overflowDisplay,
+          persistOnClick: t.persistOnClick || a.persistOnClick,
         }));
     }
     function d(e, t) {
       (c(e, t), e.setAttribute("data-hover", "tooltip"));
     }
     function m(e, t) {}
-    var p = {
-      remove: function (t, n) {
-        var e = n === void 0 ? {} : n,
-          o = e.onlyCleanupDataStore,
-          a = o === void 0 ? !1 : o;
-        (r("DataStore").remove(t, "tooltip"),
-          a ||
-            (t.removeAttribute("data-hover"),
-            t.removeAttribute("data-tooltip-position"),
-            t.removeAttribute("data-tooltip-alignh"),
-            r("ifRequired")("Tooltip", function (e) {
-              e.isActive(t) && e.hide();
-            })));
-      },
-      set: function (t, n, o, a) {
-        n instanceof (s || (s = r("URI")))
-          ? (t.setAttribute("data-tooltip-uri", n.toString()),
-            r("ifRequired")("Tooltip", function (e) {
-              e.isActive(t) && e.fetchIfNecessary(t);
-            }))
-          : (t.removeAttribute("data-tooltip-content"),
-            p._store({ context: t, content: n, position: o, alignH: a }),
-            p.refreshIfActive(t));
-      },
-      refreshIfActive: function (t) {
-        r("ifRequired")("Tooltip", function (e) {
-          e.isActive(t) && e.show(t);
-        });
-      },
-      _store: function (t) {
-        var e = t.alignH,
-          n = t.content,
-          o = t.context,
-          a = t.position,
-          i = n;
-        r("isTextNode")(i) &&
-          i instanceof Element &&
-          (i = r("getElementText")(i));
-        var l = !1;
-        typeof i != "string"
-          ? (i = r("DOM").create("div", {}, i))
-          : (l = i === "");
-        var s = { alignH: e, content: i, position: a, suppress: l };
-        return (d(o, s), s);
-      },
-      propsFor: r("tooltipPropsFor"),
-      enableDisplayOnOverflow: function (t) {
-        (t.removeAttribute("data-tooltip-display"),
-          d(t, { overflowDisplay: !0 }));
-      },
-      enablePersistOnClick: function (t) {
-        (t.removeAttribute("data-pitloot-persistOnClick"),
-          d(t, { persistOnClick: !0 }));
-      },
-      suppress: function (t, n) {
-        c(t, { suppress: n });
-      },
-      _get: u,
-    };
-    i.exports = p;
+    function p(e, t) {
+      var n = t === void 0 ? {} : t,
+        a = n.onlyCleanupDataStore,
+        i = a === void 0 ? !1 : a;
+      (o("DataStore").remove(e, "tooltip"),
+        i ||
+          (e.removeAttribute("data-hover"),
+          e.removeAttribute("data-tooltip-position"),
+          e.removeAttribute("data-tooltip-alignh"),
+          r("ifRequired")("Tooltip", function (t) {
+            t.isActive(e) && t.hide();
+          })));
+    }
+    function _(e, t, n, o) {
+      t instanceof (s || (s = r("URI")))
+        ? (e.setAttribute("data-tooltip-uri", t.toString()),
+          r("ifRequired")("Tooltip", function (t) {
+            t.isActive(e) && t.fetchIfNecessary(e);
+          }))
+        : (e.removeAttribute("data-tooltip-content"),
+          g({ context: e, content: t, position: n, alignH: o }),
+          f(e));
+    }
+    function f(e) {
+      r("ifRequired")("Tooltip", function (t) {
+        t.isActive(e) && t.show(e);
+      });
+    }
+    function g(e) {
+      var t = e.alignH,
+        n = e.content,
+        o = e.context,
+        a = e.position,
+        i = n;
+      r("isTextNode")(i) &&
+        i instanceof Element &&
+        (i = r("getElementText")(i));
+      var l = !1;
+      typeof i != "string"
+        ? (i = r("DOM").create("div", {}, i))
+        : (l = i === "");
+      var s = { alignH: t, content: i, position: a, suppress: l };
+      return (d(o, s), s);
+    }
+    function h(e) {
+      (e.removeAttribute("data-tooltip-display"),
+        d(e, { overflowDisplay: !0 }));
+    }
+    function y(e) {
+      (e.removeAttribute("data-pitloot-persistOnClick"),
+        d(e, { persistOnClick: !0 }));
+    }
+    function C(e, t) {
+      c(e, { suppress: t });
+    }
+    ((l.remove = p),
+      (l.set = _),
+      (l.refreshIfActive = f),
+      (l._store = g),
+      (l.propsFor = r("tooltipPropsFor")),
+      (l.enableDisplayOnOverflow = h),
+      (l.enablePersistOnClick = y),
+      (l.suppress = C),
+      (l._get = u));
   },
-  34,
+  98,
 );

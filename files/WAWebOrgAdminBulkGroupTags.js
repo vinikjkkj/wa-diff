@@ -1,10 +1,14 @@
 __d(
   "WAWebOrgAdminBulkGroupTags",
-  ["fbt", "WAWebOrgAdminBulkGroupPlan", "WAWebOrgAdminGroupCandidate"],
-  function (t, n, r, o, a, i, l, s) {
+  [
+    "WAWebOrgAdminBulkGroupPlan",
+    "WAWebOrgAdminGroupCandidate",
+    "WAWebOrgAdminRosterUploadMessages",
+  ],
+  function (t, n, r, o, a, i, l) {
     var e = ["member_tag", "secondary_member_tag"],
-      u = ["member_tag"];
-    function c(t) {
+      s = ["member_tag"];
+    function u(t) {
       return e.filter(function (e) {
         return t.some(function (t) {
           return (
@@ -16,14 +20,14 @@ __d(
         });
       });
     }
-    function d(e) {
-      return e.length === 0 ? u : e;
+    function c(e) {
+      return e.length === 0 ? s : e;
     }
-    function m(e, t) {
+    function d(e, t) {
       var n = t.filter(
           o("WAWebOrgAdminGroupCandidate").canAddOrgAdminGroupCandidate,
         ),
-        r = d(c(n)),
+        r = c(u(n)),
         a =
           o(
             "WAWebOrgAdminBulkGroupPlan",
@@ -37,25 +41,15 @@ __d(
         ? e
         : { scope: a, tags: i };
     }
-    function p(e, t) {
-      var n =
-        e === "member_tag"
-          ? t == null
-            ? void 0
-            : t.memberTagName
-          : t == null
-            ? void 0
-            : t.secondaryMemberTagName;
-      return n != null
-        ? n
-        : e === "member_tag"
-          ? s._(/*BTDS*/ "")
-          : s._(/*BTDS*/ "");
+    function m(e, t) {
+      return o(
+        "WAWebOrgAdminRosterUploadMessages",
+      ).getOrgAdminRosterUploadColumnLabel(e, t);
     }
-    ((l.getOrgAdminBulkGroupTagsWithValues = c),
-      (l.getOrgAdminBulkGroupSplitTags = d),
-      (l.getOrgAdminBulkGroupAvailableSelection = m),
-      (l.getOrgAdminBulkGroupTagLabel = p));
+    ((l.getOrgAdminBulkGroupTagsWithValues = u),
+      (l.getOrgAdminBulkGroupSplitTags = c),
+      (l.getOrgAdminBulkGroupAvailableSelection = d),
+      (l.getOrgAdminBulkGroupTagLabel = m));
   },
-  226,
+  98,
 );

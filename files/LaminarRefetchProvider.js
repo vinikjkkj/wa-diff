@@ -3,26 +3,25 @@ __d(
   ["invariant", "AdsDataAtomShared", "Laminar", "LaminarProvider"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    function e(e, t, n, a, i) {
-      i === void 0 && (i = []);
-      var l = o("LaminarProvider").create(e, n, a, i),
-        u = null,
-        c = function (t) {
-          (u != null || s(0, 5463), u.dispatch({ reducer: t }));
+    function e(e, t, n, a, i, l) {
+      var u = o("LaminarProvider").create(e, n, a, i, l),
+        c = null,
+        d = function (t) {
+          (c != null || s(0, 5463), c.dispatch({ reducer: t }));
         },
-        d = function () {
-          return l.select(r("AdsDataAtomShared").getAlteredState());
+        m = function () {
+          return u.select(r("AdsDataAtomShared").getAlteredState());
         },
-        m = Object.assign(
-          d,
-          babelHelpers.extends({}, l, {
+        p = Object.assign(
+          m,
+          babelHelpers.extends({}, u, {
             refetch: function (n) {
-              return t(c, n);
+              return t(d, n);
             },
           }),
         );
       return (
-        (u = o("Laminar").__createAction(
+        (c = o("Laminar").__createAction(
           function () {
             return [
               o("Laminar").__createReducer(
@@ -31,7 +30,7 @@ __d(
                     return n.reducer(t);
                   },
                 },
-                l,
+                u,
                 {},
                 n + "QuerySetStateReducer",
               ),
@@ -41,8 +40,11 @@ __d(
             return [];
           },
           n + "QuerySetStateAction",
+          void 0,
+          void 0,
+          l,
         )),
-        m
+        p
       );
     }
     l.create = e;

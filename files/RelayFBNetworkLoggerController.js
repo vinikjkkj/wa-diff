@@ -1,73 +1,73 @@
 __d(
   "RelayFBNetworkLoggerController",
   ["RelayAPIConfig"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e =
-        n("RelayAPIConfig").enableNetworkLogger &&
+        r("RelayAPIConfig").enableNetworkLogger &&
         console.groupCollapsed != null,
-      l = e && n("RelayAPIConfig").enableVerboseNetworkLogger,
-      s = [],
-      u = [];
+      s = e && r("RelayAPIConfig").enableVerboseNetworkLogger,
+      u = [],
+      c = [];
     typeof document == "undefined"
       ? typeof window != "undefined" &&
         ((window.RelayFBNetworkLoggerController = this),
         e ||
-          c(
+          d(
             "RelayFBNetworkLoggerController.enableLogging(/*true for verbose*/)",
           ))
       : e ||
-        c(
+        d(
           "require('RelayFBNetworkLoggerController').enableLogging(/*true for verbose*/);",
         );
-    function c(e) {
+    function d(e) {
       var n;
       ((n = t) == null || (n = n.process) == null || (n = n.env) == null
         ? void 0
         : n.NODE_ENV) == null && "" + e;
     }
-    function d() {
+    function m() {
       return e;
     }
-    function m(t) {
+    function p(t) {
       (t === void 0 && (t = !1),
-        console.groupCollapsed != null && ((e = !0), t && (l = !0)));
-    }
-    function p() {
-      e = !1;
+        console.groupCollapsed != null && ((e = !0), t && (s = !0)));
     }
     function _() {
-      return u;
+      e = !1;
     }
     function f() {
+      return c;
+    }
+    function g() {
       for (var t = arguments.length, n = new Array(t), r = 0; r < t; r++)
         n[r] = arguments[r];
-      if ((u.push([].concat(s, n)), u.length > 1e3 && u.shift(), e)) {
+      if ((c.push([].concat(u, n)), c.length > 1e3 && c.shift(), e)) {
         var o;
         (o = console).log.apply(o, n);
       }
     }
-    function g(t, n, r) {
+    function h(t, n, r) {
       r === void 0 && (r = !1);
-      var o = r && !l,
+      var o = r && !s,
         a = e && !o;
       if (a) {
-        (s.push(t), console.groupCollapsed(t));
+        (u.push(t), console.groupCollapsed(t));
         try {
           n();
         } finally {
-          (s.pop(), console.groupEnd());
+          (u.pop(), console.groupEnd());
         }
       }
     }
-    a.exports = {
-      disableLogging: p,
-      dumpLogs: _,
-      enableLogging: m,
-      isEnabled: d,
-      log: f,
-      logGroup: g,
+    i.exports = {
+      disableLogging: _,
+      dumpLogs: f,
+      enableLogging: p,
+      isEnabled: m,
+      log: g,
+      logGroup: h,
     };
   },
-  null,
+  34,
 );

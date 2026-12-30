@@ -10,8 +10,9 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     var e,
       u,
-      c = { isTruncated: !1, members: [], status: "idle" };
-    function d(e, t, n, r) {
+      c = 15e3,
+      d = { isTruncated: !1, members: [], status: "idle" };
+    function m(e, t, n, r) {
       return e && t
         ? s._(/*BTDS*/ "").toString()
         : r === "settings" && n
@@ -24,13 +25,13 @@ __d(
                 ? s._(/*BTDS*/ "").toString()
                 : null;
     }
-    function m(e, t, n, r, o, a) {
+    function p(e, t, n, r, o, a) {
       if (n != null && n.notLoaded == null) return !1;
       if (o == null) return n != null || r;
       var i = e === "groups" && t !== "join_requests" && !(a && r);
       return !i;
     }
-    function p(e, t, n, r) {
+    function _(e, t, n, r) {
       return e || n
         ? null
         : t
@@ -39,7 +40,7 @@ __d(
             ? s._(/*BTDS*/ "")
             : null;
     }
-    async function _(t) {
+    async function f(t) {
       try {
         return babelHelpers.extends(
           {},
@@ -64,11 +65,11 @@ __d(
         );
       }
     }
-    async function f(e) {
+    async function g(e) {
       try {
         var t = await o("WAWebOrgAdminGraphQL").loadOrgAdminDirectory(e, null);
         return t.status === "roster_too_large"
-          ? babelHelpers.extends({}, c, { isTruncated: !0, status: "loaded" })
+          ? babelHelpers.extends({}, d, { isTruncated: !0, status: "loaded" })
           : { isTruncated: !1, members: t.members, status: "loaded" };
       } catch (e) {
         return (
@@ -84,11 +85,11 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("org-admin-load-private-directory-failed"),
-          babelHelpers.extends({}, c, { status: "failed" })
+          babelHelpers.extends({}, d, { status: "failed" })
         );
       }
     }
-    function g(e, t) {
+    function h(e, t) {
       var n = new Map(e.joinedLIDs),
         r = new Set(e.leftLIDs);
       return (
@@ -112,21 +113,21 @@ __d(
         babelHelpers.extends({}, e, { joinedLIDs: n, leftLIDs: r })
       );
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       return babelHelpers.extends({}, e, {
         members: e.members.map(function (e) {
           return e.lid === t ? babelHelpers.extends({}, e, { role: n }) : e;
         }),
       });
     }
-    function y(e, t) {
+    function C(e, t) {
       return babelHelpers.extends({}, e, {
         members: e.members.filter(function (e) {
           return e.lid !== t;
         }),
       });
     }
-    function C(e, t) {
+    function b(e, t) {
       return e.status === "failed"
         ? t
           ? "not_loaded"
@@ -142,17 +143,17 @@ __d(
                 );
               })();
     }
-    function b(e, t) {
+    function v(e, t) {
       return !e && t !== "";
     }
-    function v(e, t) {
+    function S(e, t) {
       return e ? (t ? "truncated" : "loaded") : "unavailable";
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       var r = new Map(e);
       return (n == null ? r.delete(t) : r.set(t, n), r);
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = new Set(
         e.map(function (e) {
           return e.lid;
@@ -165,20 +166,21 @@ __d(
         }).length
       );
     }
-    ((l.EMPTY_PRIVATE_DIRECTORY = c),
-      (l.getHomeLoadErrorMessage = d),
-      (l.canRetryReadsFromMessage = m),
-      (l.getOrganizationStatusMessage = p),
-      (l.loadAdminRosterForHome = _),
-      (l.loadPrivateDirectoryForHome = f),
-      (l.withLatestRoster = g),
-      (l.withPrivateMemberRole = h),
-      (l.withoutPrivateMember = y),
-      (l.getPrivateDirectoryLoadStatus = C),
-      (l.canStartRosterAppend = b),
-      (l.getRosterUploadStatus = v),
-      (l.withRosterMemberCount = S),
-      (l.getManagedMemberCount = R));
+    ((l.ROSTER_REUSED_MS = c),
+      (l.EMPTY_PRIVATE_DIRECTORY = d),
+      (l.getHomeLoadErrorMessage = m),
+      (l.canRetryReadsFromMessage = p),
+      (l.getOrganizationStatusMessage = _),
+      (l.loadAdminRosterForHome = f),
+      (l.loadPrivateDirectoryForHome = g),
+      (l.withLatestRoster = h),
+      (l.withPrivateMemberRole = y),
+      (l.withoutPrivateMember = C),
+      (l.getPrivateDirectoryLoadStatus = b),
+      (l.canStartRosterAppend = v),
+      (l.getRosterUploadStatus = S),
+      (l.withRosterMemberCount = R),
+      (l.getManagedMemberCount = L));
   },
   226,
 );

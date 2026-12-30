@@ -710,8 +710,9 @@ __d(
         (r("Style").set(t, "opacity", 0),
           n(e, t),
           new u(t).from("opacity", 0).to("opacity", 1).duration(400).go());
-      }),
-      (i.exports = u));
+      }));
+    var I = u;
+    l.default = I;
   },
-  34,
+  98,
 );

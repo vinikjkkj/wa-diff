@@ -28,38 +28,40 @@ __d(
             (this.$3 = {}),
             (this.startPerformanceMeasurements = function (t, n) {
               if (t != null) {
-                var a =
-                  typeof t == "object" && typeof t.type == "string"
-                    ? t.type
-                    : "";
-                (m && console.time && console.time(a),
-                  p && (e.$3[a] = (u || (u = r("performanceNow")))()),
-                  n && o("UserTimingUtils").measureStart("AdsDataAtom " + a));
+                var a = n,
+                  i =
+                    typeof t == "object" && typeof t.type == "string"
+                      ? t.type
+                      : "";
+                (m && console.time && console.time(i),
+                  p && (e.$3[i] = (u || (u = r("performanceNow")))()),
+                  a && o("UserTimingUtils").measureStart("AdsDataAtom " + i));
               }
             }),
             (this.endPerformanceMeasurements = function (t, n) {
               if (t != null) {
-                var a =
-                  typeof t == "object" && typeof t.type == "string"
-                    ? t.type
-                    : "";
-                if ((m && console.timeEnd && console.timeEnd(a), p)) {
-                  var i = e.$3[a];
-                  (delete e.$3[a],
-                    e.$1[a] ||
-                      (e.$1[a] = { count: 0, totalFluxTime: 0, totalTime: 0 }),
-                    (e.$1[a].count += 1),
-                    (e.$1[a].totalFluxTime +=
-                      (u || (u = r("performanceNow")))() - i),
-                    e.$5(a, function () {
-                      e.$1[a].totalTime +=
-                        (u || (u = r("performanceNow")))() - i;
+                var a = n,
+                  i =
+                    typeof t == "object" && typeof t.type == "string"
+                      ? t.type
+                      : "";
+                if ((m && console.timeEnd && console.timeEnd(i), p)) {
+                  var l = e.$3[i];
+                  (delete e.$3[i],
+                    e.$1[i] ||
+                      (e.$1[i] = { count: 0, totalFluxTime: 0, totalTime: 0 }),
+                    (e.$1[i].count += 1),
+                    (e.$1[i].totalFluxTime +=
+                      (u || (u = r("performanceNow")))() - l),
+                    e.$5(i, function () {
+                      e.$1[i].totalTime +=
+                        (u || (u = r("performanceNow")))() - l;
                     }));
                 }
-                n &&
+                a &&
                   o("UserTimingUtils").measureEnd(
-                    "\u221E " + a,
-                    "AdsDataAtom " + a,
+                    "\u221E " + i,
+                    "AdsDataAtom " + i,
                   );
               }
             }),

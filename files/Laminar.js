@@ -31,6 +31,8 @@ __d(
       (l.__createRefetchProvider = o("LaminarRefetchProvider").create),
       (l.__createTriggerReducer = o("LaminarTriggerReducer").create),
       (l.useProvider = o("LaminarReactHooks").useProvider),
+      (l.useProviderWithServerSnapshot =
+        o("LaminarReactHooks").useProviderWithServerSnapshot),
       (l.laminarContainer = o("LaminarReactHooks").laminarContainer),
       (l.useServerProvider = o("LaminarReactHooks").useServerProvider),
       (l.withFluxSelectors = r("LaminarReducerWithFluxSelectors")));

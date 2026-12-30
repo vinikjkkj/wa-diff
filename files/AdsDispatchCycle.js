@@ -1,6 +1,6 @@
 __d(
   "AdsDispatchCycle",
-  ["invariant", "AdsDataAtomInstrumentation"],
+  ["invariant", "$InternalEnum", "AdsDataAtomInstrumentation"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
@@ -12,11 +12,7 @@ __d(
           : function () {
               return Date.now();
             },
-      c = Object.freeze({
-        PENDING: "PENDING",
-        STARTED: "STARTED",
-        COMPLETE: "COMPLETE",
-      }),
+      c = n("$InternalEnum").Mirrored(["PENDING", "STARTED", "COMPLETE"]),
       d = (function () {
         function e(e, t, n, r) {
           var a = this;
@@ -82,8 +78,6 @@ __d(
                     })
                     .join(", "),
                 );
-              default:
-                break;
             }
           }),
           e

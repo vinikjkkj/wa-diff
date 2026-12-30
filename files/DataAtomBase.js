@@ -23,8 +23,14 @@ __d(
         c = e;
       });
     } catch (e) {}
-    var d = typeof jest != "undefined",
-      m = (function () {
+    var d = null;
+    try {
+      r("requireWeak")("AdsTransitionPendingEvents", function (e) {
+        d = e;
+      });
+    } catch (e) {}
+    var m = typeof jest != "undefined",
+      p = (function () {
         function e(e, t) {
           var n = this;
           ((this.registerContainer = function (e, t) {
@@ -51,7 +57,7 @@ __d(
             (this.$11 = null),
             (this.$12 = new Set()),
             (this.__dispatchSeqNumber = 0),
-            (this.__catchErrors = !d),
+            (this.__catchErrors = !m),
             (this.$13 = []),
             (this.__laminarAlteredState = {}),
             (this.$14 = new (r("EventEmitter"))()),
@@ -306,12 +312,12 @@ __d(
                 data: t,
               },
               i = { action: a };
-            (f(o, this.$1),
-              f(o, this.$5),
+            (g(o, this.$1),
+              g(o, this.$5),
               (this.$11 = new (r("AdsDispatchCycle"))(
                 o,
                 i,
-                p(i),
+                _(i),
                 this.__callbacksNames,
               )),
               this.$11.start(),
@@ -368,7 +374,7 @@ __d(
             (this.$18.forEach(function (e) {
               e.onDispatchStart != null && e.onDispatchStart(n);
             }),
-              this.$11 && _(this.$11.getPayload(), t));
+              this.$11 && f(this.$11.getPayload(), t));
             var i = new Map(),
               l = o("AdsDataDispatchUtils").mergeReducers(
                 o("AdsDataDispatchUtils").getDataReducers(n),
@@ -394,8 +400,8 @@ __d(
                     i.set(t, e.$1[t]);
                   }),
                 this.$28(i, i.keys()),
-                f(i, this.$4))
-              : (f(i, this.$3), f(i, this.$2[a]), f(i, this.$4));
+                g(i, this.$4))
+              : (g(i, this.$3), g(i, this.$2[a]), g(i, this.$4));
             var d = o("AdsDataDispatchUtils").getDataLoggers(n),
               m = function (n) {
                 (n.registries.length === 0 ||
@@ -414,12 +420,12 @@ __d(
                   }),
                   (e.__callbacksNames[n.id] = n.id));
               };
-            for (var g of d) m(g);
+            for (var p of d) m(p);
             if (
               ((this.$11 = new (r("AdsDispatchCycle"))(
                 i,
                 t,
-                p(t),
+                _(t),
                 this.__callbacksNames,
               )),
               this.$11.start(),
@@ -472,7 +478,9 @@ __d(
           (t.__dispatchWithTransition = function (t, n) {
             var e = this;
             u(function () {
-              e.__dispatchWithoutTransition(t, n);
+              var r;
+              ((r = d) == null || r.emitInsideTransition(t),
+                e.__dispatchWithoutTransition(t, n));
             });
           }),
           (t.__dispatchWithoutTransition = function (t, n) {
@@ -533,13 +541,13 @@ __d(
           e
         );
       })();
-    function p(e) {
+    function _(e) {
       return (e && e.action && e.action.type) || "<unknown>";
     }
-    function _(e, t) {
-      s(0, 1336, p(t), p(e));
-    }
     function f(e, t) {
+      s(0, 1336, _(t), _(e));
+    }
+    function g(e, t) {
       if (t != null) {
         var n = t;
         Object.keys(n).forEach(function (t) {
@@ -547,7 +555,7 @@ __d(
         });
       }
     }
-    l.default = m;
+    l.default = p;
   },
   98,
 );

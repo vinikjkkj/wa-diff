@@ -104,16 +104,14 @@ __d(
       } catch (e) {
         a == null || a();
         var L = r("getErrorSafe")(e);
-        o("WALogger").ERROR(
-          s ||
-            (s = babelHelpers.taggedTemplateLiteralLoose([
-              "[history sync] parseWebMsgInfoPinInChat err=",
-              " stack=",
-              "",
-            ])),
-          L == null ? void 0 : L.name,
-          L == null ? void 0 : L.stack,
-        );
+        o("WALogger")
+          .ERROR(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[history sync] parseWebMsgInfoPinInChat",
+              ])),
+          )
+          .catching(L);
       }
       return i;
     }

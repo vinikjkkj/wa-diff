@@ -13,7 +13,7 @@ __d(
     }
     function c(t) {
       var n = t.getTarget();
-      if (e[n.id] && e[n.id].length > 0) {
+      if (n instanceof Element && e[n.id] && e[n.id].length > 0) {
         var r = t.type === "focusin" || t.type === "focus";
         e[n.id].forEach(function (e) {
           e(r);

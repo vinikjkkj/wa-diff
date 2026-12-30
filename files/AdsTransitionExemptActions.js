@@ -7,10 +7,16 @@ __d(
     "AdsCampaignStructureExitActionMenuUIActionFlux",
     "AdsCampaignStructureOpenActionMenuUIActionFlux",
     "AdsCanvasElementUpdateDataActionFlux",
+    "AdsCopyCopyCompletedDataActionFlux",
     "AdsFinservSetRegionalRegulationIdentityInfoActionFlux",
     "AdsLeadGenFormEditorContextCardSetContentActionFlux",
     "AdsLocationBulkInputChangeTextDataActionFlux",
+    "AdsMessengerPACreationStateConfirmationMessageActionFlux",
+    "AdsMessengerPACreationStateDisqualifyMessageActionFlux",
+    "AdsMessengerPACreationStateIntroMessageActionFlux",
     "AdsMessengerPACreationStateQuestionItemsActionFlux",
+    "AdsMessengerPACreationStateReminderTextActionFlux",
+    "AdsMessengerPACreationStateStopQuestionMessageActionFlux",
     "AdsMgmtSetAssetPickerMediaTypeActionFlux",
     "AdsOutcomeCampaignSelectPostPromotedObjectTypeDataActionFlux",
     "AdsSavedLocationViewInputDialogSetNameDataActionFlux",
@@ -21,7 +27,11 @@ __d(
     "AdsUEditorAdgroupSetSAOffOptinStatusActionFlux",
     "AdsUEditorCampaignDeliveryChangeScheduleActionFlux",
     "AdsUEditorCampaignDestinationSetAutomaticManualDataActionFlux",
+    "AdsUEditorCampaignPlacementApplyDefaultsActionFlux",
+    "AdsUEditorCampaignPlacementResetActionFlux",
+    "AdsUEditorCampaignResetInDestinationDataActionFlux",
     "AdsUEditorCampaignSetDeliveryActionFlux",
+    "AdsUEditorCampaignSetInDestinationDataActionFlux",
     "AdsUEditorCampaignSetPageIdDataActionFlux",
     "AdsUEditorCampaignSetProductAudienceSpecDataActionFlux",
     "AdsUEditorCampaignSetSavedAudienceActionFlux",
@@ -49,6 +59,13 @@ __d(
         r("AdsAdgroupSetLinkPostFormatDataActionFlux").actionType,
       ]),
       s = new Set([
+        r("AdsMessengerPACreationStateIntroMessageActionFlux").actionType,
+        r("AdsMessengerPACreationStateConfirmationMessageActionFlux")
+          .actionType,
+        r("AdsMessengerPACreationStateDisqualifyMessageActionFlux").actionType,
+        r("AdsMessengerPACreationStateReminderTextActionFlux").actionType,
+        r("AdsMessengerPACreationStateStopQuestionMessageActionFlux")
+          .actionType,
         r("AdsSavedLocationViewInputDialogSetNameDataActionFlux").actionType,
         r("AdsCPASProducerReportSetInputActionFlux").actionType,
         r("SignalsServerEventCustomDataPayloadUpdateActionFlux").actionType,
@@ -58,6 +75,7 @@ __d(
         r("SignalsServerOriginalEventPayloadUpdateActionFlux").actionType,
         "lm.claim_page.dialog.set_raw_page_id",
         r("AdsLeadGenFormEditorContextCardSetContentActionFlux").actionType,
+        "AdsLeadGenFormEditorActionTypes.CUSTOM_DISCLAIMER.SET_EDITOR_STATE",
         r("AdsUEditorCampaignSetProductAudienceSpecDataActionFlux").actionType,
         o("AdsUEditorCampaignTargetingSetFlexibleTargetingActionFlux")
           .actionType,
@@ -82,6 +100,10 @@ __d(
         o(
           "AdsUEditorPromotedObjectSetLeadAdsCustomEventTypeFieldsDataActionFlux",
         ).actionType,
+        r("AdsUEditorCampaignPlacementResetActionFlux").actionType,
+        r("AdsUEditorCampaignPlacementApplyDefaultsActionFlux").actionType,
+        r("AdsUEditorCampaignSetInDestinationDataActionFlux").actionType,
+        r("AdsUEditorCampaignResetInDestinationDataActionFlux").actionType,
       ]),
       u = new Set([
         r("AdsCampaignStructureOpenActionMenuUIActionFlux").actionType,
@@ -90,10 +112,10 @@ __d(
       c = new Set(["ADS_ADD_TOAST_CARD"]),
       d = new Set([
         "AdsDraft.DRAFT.PUBLISH",
+        "AdsDraft.DRAFT.PUBLISH_COMPLETED",
         "PowerEditor.BATCH_INSTANT_PUBLISH",
         "PowerEditor.UPLOAD.UPDATE_SELECTION",
         "AdsUEditorPreviewHubModalActionPlugin",
-        "AdsManusUpsellAdsCreationAfterpartyActionPlugin",
         "PE.ON_LEAVE_EDITOR.QUEUED_ACTION",
       ]),
       m = new Set([
@@ -102,8 +124,9 @@ __d(
         o("AdsUseExistingPostModalOnPostTypeToggleChangeActionFlux").actionType,
         o("AdsUseExistingPostModalOnTabChangeDataActionFlux").actionType,
       ]),
-      p = new Set([r("AdsMgmtSetAssetPickerMediaTypeActionFlux").actionType]);
-    function _(t) {
+      p = new Set([r("AdsMgmtSetAssetPickerMediaTypeActionFlux").actionType]),
+      _ = new Set([r("AdsCopyCopyCompletedDataActionFlux").actionType]);
+    function f(t) {
       return t == null
         ? !1
         : e.has(t) ||
@@ -112,10 +135,11 @@ __d(
             c.has(t) ||
             d.has(t) ||
             m.has(t) ||
-            p.has(t);
+            p.has(t) ||
+            _.has(t);
     }
-    var f = { shouldSkipTransition: _ };
-    l.default = f;
+    var g = { shouldSkipTransition: f };
+    l.default = g;
   },
   98,
 );

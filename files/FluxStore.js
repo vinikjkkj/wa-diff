@@ -52,8 +52,11 @@ __d(
                     a = r("concatArrays")(
                       n
                         .map(function (e) {
-                          var t =
-                            e && e.getActionTypes ? e.getActionTypes() : null;
+                          var t = e
+                            ? e.getActionTypes == null
+                              ? void 0
+                              : e.getActionTypes()
+                            : null;
                           return (t == null && (o = !0), t);
                         })
                         .filter(Boolean),
@@ -77,7 +80,10 @@ __d(
             return (
               this.$5 ||
                 (this.$5 = this.getDependencyStores().map(function (e) {
-                  return e && e.getDispatchToken && e.getDispatchToken();
+                  return (
+                    e &&
+                    (e.getDispatchToken == null ? void 0 : e.getDispatchToken())
+                  );
                 })),
               this.$5
             );

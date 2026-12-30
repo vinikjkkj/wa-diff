@@ -14,8 +14,7 @@ __d(
           (e || (e = o("AdsSelectorUtils"))).getStoreDispatchTokens(s),
         );
         var u = l.reduce(function (e, n) {
-          var r;
-          return Object.assign(e, ((r = {}), (r[n] = t[n]()), r));
+          return ((e[n] = t[n]()), e);
         }, {});
         return n(a, i, u);
       };

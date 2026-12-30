@@ -1,37 +1,37 @@
 __d(
   "RelayFBSubscription",
   ["ClientIDs", "warning"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return function (r, o) {
+      return function (n, a) {
         var t = {},
-          a = o.variables.input;
-        if (a != null && typeof a == "object") {
-          var i = "client_subscription_id" in a;
-          (n("warning")(
-            !i,
+          i = a.variables.input;
+        if (i != null && typeof i == "object") {
+          var l = "client_subscription_id" in i;
+          (r("warning")(
+            !l,
             "RelayFBSubscription: found `client_subscription_id` in `input`. In the Facebook context, `client_subscription_id` are added automatically.",
           ),
-            (t = babelHelpers.extends({}, o.variables, {
-              input: babelHelpers.extends({}, a, {
-                client_subscription_id: n("ClientIDs").getNewClientID(),
+            (t = babelHelpers.extends({}, a.variables, {
+              input: babelHelpers.extends({}, i, {
+                client_subscription_id: o("ClientIDs").getNewClientID(),
               }),
             })));
-        } else t = babelHelpers.extends({}, o.variables);
-        return e(r, {
-          cacheConfig: o.cacheConfig,
-          configs: o.configs,
-          onCompleted: o.onCompleted,
-          onError: o.onError,
-          onNext: o.onNext,
-          subscription: o.subscription,
-          updater: o.updater,
+        } else t = babelHelpers.extends({}, a.variables);
+        return e(n, {
+          cacheConfig: a.cacheConfig,
+          configs: a.configs,
+          onCompleted: a.onCompleted,
+          onError: a.onError,
+          onNext: a.onNext,
+          subscription: a.subscription,
+          updater: a.updater,
           variables: t,
         });
       };
     }
-    a.exports = { addFBisms: e };
+    i.exports = { addFBisms: e };
   },
-  null,
+  34,
 );

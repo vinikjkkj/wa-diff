@@ -23,46 +23,48 @@ __d(
         a =
           (n = r("ErrorNormalizeUtils").ifNormalizedError(e)) != null
             ? n
-            : r("ErrorNormalizeUtils").normalizeError(r("getErrorSafe")(e));
+            : r("ErrorNormalizeUtils").normalizeError(r("getErrorSafe")(e)),
+        i = t;
       try {
         JSON.stringify(t);
       } catch (e) {
-        t = null;
+        i = null;
       }
-      var i = a.messageWithParams,
-        l = babelHelpers.extends(
+      var l = a.messageWithParams,
+        s = babelHelpers.extends(
           {
             stack_trace: a.stack,
             action_type_on_error: o(
               "AdsFluxContextInstrumentation",
             ).getLastAction(),
           },
-          t,
+          i,
           {
             normalized_error: a,
             error_name: a.name,
             message: a.message,
-            meta_message: i ? i[0] : "-",
+            meta_message: l ? l[0] : "-",
             error_line: a.line,
             error_script: a.script,
           },
         );
       if (a.message.includes("Minified React error") && a.cause != null)
         try {
-          var s,
-            u =
-              (s = r("ErrorNormalizeUtils").ifNormalizedError(a.cause)) != null
-                ? s
+          var u,
+            c =
+              (u = r("ErrorNormalizeUtils").ifNormalizedError(a.cause)) != null
+                ? u
                 : r("ErrorNormalizeUtils").normalizeError(
                     r("getErrorSafe")(a.cause),
                   );
+          c != null && (s.meta_message = c.name + ": " + c.message);
         } catch (e) {
-          var c = r("getErrorSafe")(e);
+          var d = r("getErrorSafe")(e);
           r("FBLogger")("ads_speed", "react_minification_cause_logging")
-            .catching(c)
+            .catching(d)
             .mustfix("Failed to log react minification cause");
         }
-      return l;
+      return s;
     }
     function c(e, t, n) {
       var a = u(e, n),

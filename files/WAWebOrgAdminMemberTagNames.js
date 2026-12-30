@@ -31,9 +31,9 @@ __d(
         Object.keys(c).length === 0)
       )
         return e;
-      var d = { memberTagName: p(i), secondaryMemberTagName: p(l) };
+      var d = { memberTagName: _(i), secondaryMemberTagName: _(l) };
       return (
-        (a = d[r]) != null || (d[r] = _(i, l)),
+        (a = d[r]) != null || (d[r] = f(i, l)),
         {
           changed: !0,
           changes: c,
@@ -42,26 +42,40 @@ __d(
         }
       );
     }
-    function d(e) {
+    function d(e, t) {
+      var n, r;
+      if (t.memberTagName != null) return { error: null };
+      var a = o("WAWebOrgAdminMemberTagOptions").normalizeMemberTagOption(e);
+      return {
+        changes: { memberTagName: a },
+        error:
+          a === ""
+            ? s._(/*BTDS*/ "")
+            : (n = _(a)) != null
+              ? n
+              : f(a, (r = t.secondaryMemberTagName) != null ? r : ""),
+      };
+    }
+    function m(e) {
       var t = {};
       return (
-        e.memberTagName != null && (t.memberTagName = m(e.memberTagName)),
+        e.memberTagName != null && (t.memberTagName = p(e.memberTagName)),
         e.secondaryMemberTagName != null &&
-          (t.secondaryMemberTagName = m(e.secondaryMemberTagName)),
+          (t.secondaryMemberTagName = p(e.secondaryMemberTagName)),
         t
       );
     }
-    function m(e) {
+    function p(e) {
       return e === "" ? null : e;
     }
-    function p(e) {
+    function _(e) {
       return o("WAWebOrgAdminMemberTagOptions").hasBlockedMemberTagCharacters(e)
         ? s._(/*BTDS*/ "")
         : o("WAWebOrgAdminMemberTagOptions").isMemberTagOptionTooLong(e)
           ? s._(/*BTDS*/ "")
           : null;
     }
-    function _(e, t) {
+    function f(e, t) {
       return t === "" ||
         o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(e) !==
           o("WAWebOrgAdminMemberTagOptions").getCanonicalMemberTagOption(t)
@@ -70,7 +84,8 @@ __d(
     }
     ((l.createOrgAdminMemberTagNameDrafts = u),
       (l.getOrgAdminMemberTagNameEdit = c),
-      (l.getSavedOrgAdminMemberTagNames = d));
+      (l.getOrgAdminFirstMemberTagNameEdit = d),
+      (l.getSavedOrgAdminMemberTagNames = m));
   },
   226,
 );

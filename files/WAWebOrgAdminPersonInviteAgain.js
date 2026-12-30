@@ -7,6 +7,7 @@ __d(
     "WAWebOrgAdminIsolatedText",
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPeople",
+    "WAWebOrgAdminPeopleColumns",
     "WAWebOrgAdminPersonAddBack",
     "WAWebOrgAdminPersonEdit",
     "WAWebOrgAdminPersonName",
@@ -23,33 +24,44 @@ __d(
         i = a == null ? null : await C(e);
       if (a == null || i == null) return L(r);
       var l = o("WAWebOrgAdminPersonAddBack").getOrgAdminPersonAddBack(i, a);
-      if (l.status !== "ready") return I(r, l.problem, e.memberTagName);
-      var s = await y(e, i, {
+      if (l.status !== "ready") {
+        var s;
+        return I(
+          r,
+          l.problem,
+          (s = e.memberTagName) != null
+            ? s
+            : o("WAWebOrgAdminPeopleColumns")
+                .getOrgAdminPeopleColumnLabel("member_tag")
+                .toString(),
+        );
+      }
+      var u = await y(e, i, {
         entries: [],
         inviteEmails: [],
         removes: [a],
         roster: e.roster,
       });
-      if (g(s))
+      if (g(u))
         return o(
           "WAWebOrgAdminRosterUploadMessages",
         ).getOrgAdminStillSavingMessage();
-      var u = await p(e, a, s);
-      return u == null
+      var d = await p(e, a, u);
+      return d == null
         ? (R(
             "could not read the roster after a write",
-            s,
+            u,
             "org-admin-invite-again-roster-unavailable",
           ),
           k(r))
         : o("WAWebOrgAdminPersonEdit").findOrgAdminRosterEntryByEmail(
-              u,
+              d,
               l.emailAddress,
             ) != null
           ? L(r)
           : await m(
               { context: e, entry: a, name: r, onAddedBack: n },
-              u,
+              d,
               i,
               l,
               c,
@@ -233,7 +245,7 @@ __d(
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : t === "name"
           ? s._(/*BTDS*/ "")
-          : t === "member_tag" && n != null
+          : t === "member_tag"
             ? s._(/*BTDS*/ "", [
                 s._param(
                   "field name",
@@ -241,16 +253,14 @@ __d(
                 ),
                 s._param("person name", e),
               ])
-            : t === "member_tag"
-              ? s._(/*BTDS*/ "", [s._param("person name", e)])
-              : t == null
-                ? L(e)
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        t,
-                    );
-                  })();
+            : t == null
+              ? L(e)
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      t,
+                  );
+                })();
     }
     l.inviteOrgAdminPersonAgain = d;
   },

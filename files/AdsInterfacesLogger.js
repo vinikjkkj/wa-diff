@@ -32,20 +32,19 @@ __d(
           }),
           (e.log = function (t, n) {
             var e = this;
-            if ((n === void 0 && (n = c), r("gkx")("9794")))
-              (u || (u = r("JSScheduler"))).scheduleSpeculativeCallback(
-                function () {
-                  e.$1(t, n);
-                },
-              );
-            else if (r("gkx")("17832"))
-              r("requestIdleCallback")(
-                function () {
-                  e.$1(t, n);
-                },
-                { timeout: 2e3 },
-              );
-            else return this.$1(t, n);
+            (n === void 0 && (n = c),
+              r("gkx")("9794")
+                ? (u || (u = o("JSScheduler"))).scheduleSpeculativeCallback(
+                    function () {
+                      e.$1(t, n);
+                    },
+                  )
+                : r("requestIdleCallback")(
+                    function () {
+                      e.$1(t, n);
+                    },
+                    { timeout: 2e3 },
+                  ));
           }),
           (e.logSync = function (t, n) {
             (n === void 0 && (n = c), this.$1(t, n));
@@ -59,26 +58,25 @@ __d(
             var o = f.get(this.getPath(t));
             (o || s(0, 2975), o instanceof e || s(0, 2976), o.__log(n));
           }),
-          (e.logOnce = function (t, n) {
+          (e.logOnce = function (t, n, a) {
             var e = this;
-            if ((n === void 0 && (n = c), r("gkx")("9794")))
-              (u || (u = r("JSScheduler"))).scheduleSpeculativeCallback(
-                function () {
-                  e.$2(t, n);
-                },
-              );
-            else if (r("gkx")("17832"))
-              r("requestIdleCallback")(
-                function () {
-                  e.$2(t, n);
-                },
-                { timeout: 2e3 },
-              );
-            else return this.$2(t, n);
+            (n === void 0 && (n = c),
+              r("gkx")("9794")
+                ? (u || (u = o("JSScheduler"))).scheduleSpeculativeCallback(
+                    function () {
+                      e.$2(t, n, a);
+                    },
+                  )
+                : r("requestIdleCallback")(
+                    function () {
+                      e.$2(t, n, a);
+                    },
+                    { timeout: 2e3 },
+                  ));
           }),
-          (e.$2 = function (n, r) {
+          (e.$2 = function (n, r, o) {
             r === void 0 && (r = c);
-            var t = JSON.stringify(n);
+            var t = JSON.stringify(o != null ? o : n);
             g.has(t) || (e.$1(n, r), g.add(t));
           }),
           (e.get = function (t) {

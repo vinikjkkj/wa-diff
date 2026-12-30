@@ -1,6 +1,6 @@
 __d(
   "WAWebOrgAdminPeopleColumns",
-  ["fbt", "WAWebUICustomizationStore"],
+  ["fbt", "WAWebOrgAdminRosterUploadMessages", "WAWebUICustomizationStore"],
   function (t, n, r, o, a, i, l, s) {
     var e = [
         "phone",
@@ -39,31 +39,23 @@ __d(
       );
     }
     function p(e, t) {
-      var n, r;
-      return e === "name"
-        ? s._(/*BTDS*/ "")
-        : e === "phone"
-          ? s._(/*BTDS*/ "")
-          : e === "email"
-            ? s._(/*BTDS*/ "")
-            : e === "member_tag"
-              ? (n = t == null ? void 0 : t.memberTagName) != null
-                ? n
-                : s._(/*BTDS*/ "")
-              : e === "secondary_member_tag"
-                ? (r = t == null ? void 0 : t.secondaryMemberTagName) != null
-                  ? r
-                  : s._(/*BTDS*/ "")
-                : e === "status"
-                  ? s._(/*BTDS*/ "")
-                  : e === "groups"
-                    ? s._(/*BTDS*/ "")
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            e,
-                        );
-                      })();
+      return (function (e) {
+        if (e === "name") return s._(/*BTDS*/ "");
+        if (e === "phone") return s._(/*BTDS*/ "");
+        if (e === "email") return s._(/*BTDS*/ "");
+        if (e === "member_tag" || e === "secondary_member_tag") {
+          var n = e;
+          return o(
+            "WAWebOrgAdminRosterUploadMessages",
+          ).getOrgAdminRosterUploadColumnLabel(n, t);
+        }
+        if (e === "status") return s._(/*BTDS*/ "");
+        if (e === "groups") return s._(/*BTDS*/ "");
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(e);
     }
     function _(t) {
       if (!Array.isArray(t)) return null;

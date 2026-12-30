@@ -42,6 +42,10 @@ __d(
         OPEN_SIDE_PANEL: "open_side_panel",
         CLOSE_SIDE_PANEL: "close_side_panel",
         RETURN_TO_MAIBA: "return_to_maiba",
+        RESUME_AFTER_INSTALL: "resume_after_install",
+        RESOLVE_WOOCOMMERCE_STORE_URL: "resolve_woocommerce_store_url",
+        OPEN_URL_FOR_PIXEL_VERIFICATION: "open_url_for_pixel_verification",
+        GET_STORE_REVIEW_PROMPT_STATUS: "get_store_review_prompt_status",
       }),
       s = e({
         ACTION: "action",
@@ -67,25 +71,31 @@ __d(
         NONE: "none",
       }),
       d = e({
+        OPEN_SIDE_PANEL: "open_side_panel",
+        COEFFICIENT_GOOGLE_SHEETS_CAPI: "coefficient_google_sheets_capi",
         GOOGLE_TAG_MANAGER_SERVER_SIDE: "gtm_setup",
         GTM_PROVISION_SERVER: "gtm_provision_server",
         GTM_CREATE_ACCOUNT: "gtm_create_account",
         GA_CREATE_ACCOUNT: "ga_create_account",
         SGW_GTM_SETUP: "sgw_gtm_setup",
         SHOPIFY_PRODUCT_SYNC: "shopify_product_sync",
+        SHOPIFY_PRODUCT_SYNC_AGENTIC: "shopify_product_sync_agentic",
         SHOPIFY_SIGNALS_SETUP: "shopify_signals_setup",
-        INSTALL_FACEBOOK_FOR_WOOCOMMERCE: "install_facebook_for_woocommerce",
-        INSTALL_FACEBOOK_FOR_WOOCOMMERCE_AGENTIC:
-          "install_facebook_for_woocommerce_agentic",
+        INSTALL_FACEBOOK_FOR_WOOCOMMERCE_FBE:
+          "install_facebook_for_woocommerce_fbe",
         HUBSPOT_CRM_CAPI_SETUP: "hubspot_crm_capi_setup",
         LEADCONNECTOR_CRM_CAPI_SETUP: "leadconnector_crm_capi_setup",
         SALESFORCE_WEBHOOK: "salesforce_webhook",
-      });
+        WIX_SIGNALS_SETUP: "wix_signals_setup",
+        BIGCOMMERCE_SIGNALS_SETUP: "bigcommerce_signals_setup",
+      }),
+      m = e({ FEEDBACK: "feedback" });
     ((i.MessageTaskTypes = l),
       (i.MessagePayloadTypes = s),
       (i.MutationStatus = u),
       (i.AutomationPage = c),
-      (i.PartnerIntegrationRecipe = d));
+      (i.PartnerIntegrationRecipe = d),
+      (i.SidePanelLandingPage = m));
   },
   66,
 );
