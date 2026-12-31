@@ -116,7 +116,7 @@ __d(
             {
               brandID: t,
               fields: c,
-              limit: o("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
+              limit: r("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
               summary: !0,
               handleError: function (t, n, r) {
                 (o("AnalyticsLogger.brands").logApiCall(n, r), a());
@@ -138,7 +138,7 @@ __d(
             {
               brandID: t,
               fields: c.concat(["permitted_roles"]),
-              limit: o("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
+              limit: r("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
               summary: !0,
               handleError: function (t, n, r) {
                 (o("AnalyticsLogger.brands").logApiCall(n, r), a());
@@ -148,7 +148,7 @@ __d(
         },
         fetchAuthorizedAdAccountsForApp: function (t, n, a, l) {
           r("promiseDone")(
-            r("GraphAPI")(o("AppConstants.brands").GRAPH_API_VERSION, i.id)
+            r("GraphAPI")(r("AppConstants.brands").GRAPH_API_VERSION, i.id)
               .object("application", n)
               .edge("authorized_adaccounts")
               .get({ fields: u, business: t })
@@ -157,18 +157,18 @@ __d(
             l,
           );
         },
-        fetchAllAdAccountsForUser: function (t, n, r, a) {
+        fetchAllAdAccountsForUser: function (t, n, a, i) {
           var e = o("GraphDAO.brands").forBrand(n);
           e.fetch.accountsForUser.accumulate(
             function (t) {
-              (a(t), e.fetch.accountsForUser.clearCache());
+              (i(t), e.fetch.accountsForUser.clearCache());
             },
             {
-              access_token: r,
+              access_token: a,
               fields: s,
-              limit: o("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
+              limit: r("AppConstants.brands").DEFAULT_API_ACCUMULATE_LIMIT,
               handleError: function (t, n, r) {
-                (o("AnalyticsLogger.brands").logApiCall(n, r), a([]));
+                (o("AnalyticsLogger.brands").logApiCall(n, r), i([]));
               },
             },
           );

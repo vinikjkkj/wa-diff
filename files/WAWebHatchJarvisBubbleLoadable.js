@@ -84,17 +84,18 @@ __d(
         a = e.fallback,
         i = e.isForwardedCopy,
         l = e.isGroupMuseMemberCard,
-        s = e.msgKey,
-        c = e.onContentCommit,
-        d = e.unrenderableFallback,
-        m = _(
+        s = e.loadingPlaceholder,
+        c = e.msgKey,
+        d = e.onContentCommit,
+        m = e.unrenderableFallback,
+        p = _(
           function () {
-            return { fallback: a, msgId: s.toString() };
+            return { fallback: a, loadingPlaceholder: s, msgId: c.toString() };
           },
-          [a, s],
+          [a, s, c],
         );
       return u.jsx(g.Provider, {
-        value: m,
+        value: p,
         children: u.jsx(v, {
           contentRef: t,
           displayAuthor: n,
@@ -103,38 +104,47 @@ __d(
           fallback: a,
           isForwardedCopy: i,
           isGroupMuseMemberCard: l,
-          msgKey: s,
-          onContentCommit: c,
-          unrenderableFallback: d,
+          msgKey: c,
+          onContentCommit: d,
+          unrenderableFallback: m,
         }),
       });
     }
     S.displayName = S.name + " [from " + i.id + "]";
     function R(e) {
-      var t = e.hasFailed,
-        n = m(g),
-        a = o("WAWebBotReplyTimingContext").useBotReplyTiming();
+      var t,
+        n = e.hasFailed,
+        a = m(g),
+        i = o("WAWebBotReplyTimingContext").useBotReplyTiming();
       p(
         function () {
-          var e = a == null ? void 0 : a.markRendererLoadStart;
-          t ||
+          var e = i == null ? void 0 : i.markRendererLoadStart;
+          n ||
             y ||
-            n == null ||
             a == null ||
+            i == null ||
             e == null ||
-            (h.has(n.msgId) || e(), h.set(n.msgId, a));
+            (h.has(a.msgId) || e(), h.set(a.msgId, i));
         },
-        [t, n, a],
+        [n, a, i],
       );
-      var i = a == null ? void 0 : a.failRender;
+      var l = i == null ? void 0 : i.failRender;
       return u.jsxs(u.Fragment, {
         children: [
-          n == null ? void 0 : n.fallback,
-          t && i != null
+          n
+            ? a == null
+              ? void 0
+              : a.fallback
+            : (t = a == null ? void 0 : a.loadingPlaceholder) != null
+              ? t
+              : a == null
+                ? void 0
+                : a.fallback,
+          n && l != null
             ? u.jsx(r("WAWebLazyLoadFailureSignal.react"), {
-                contentKey: a == null ? void 0 : a.contentKey,
+                contentKey: i == null ? void 0 : i.contentKey,
                 onLoadFailure: function () {
-                  return i(f);
+                  return l(f);
                 },
               })
             : null,

@@ -2,6 +2,7 @@ __d(
   "WAWebBotResponseQPLUtils",
   [
     "WAWebBotTypes",
+    "WAWebHatchJarvisPayload",
     "WAWebRichResponse.flow",
     "WAWebUnifiedResponseUtils",
     "WAWebWamEnumBotResponseType",
@@ -196,7 +197,8 @@ __d(
       return (
         t != null &&
         o("WAWebUnifiedResponseUtils").hasWalkableUnifiedSections(t) &&
-        o("WAWebUnifiedResponseUtils").hasUnifiedResponseContent(t) &&
+        (o("WAWebUnifiedResponseUtils").hasUnifiedResponseContent(t) ||
+          o("WAWebHatchJarvisPayload").hasHatchJarvisPresentation(t)) &&
         o("WAWebUnifiedResponseUtils").hasEveryUnifiedViewModel(t) &&
         o("WAWebUnifiedResponseUtils").isUnifiedResponseVisible(e)
       );

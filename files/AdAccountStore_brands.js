@@ -10,6 +10,7 @@ __d(
     "CallbackManagerFactory.brands",
     "ClientServerIDMap",
     "ImmutableObject",
+    "TypedImmutableObject",
     "ads-lib-connect_DEPRECATED",
     "filterObject",
     "forEachObject",
@@ -291,7 +292,7 @@ __d(
             .CREATE_SUCCESS,
         },
       );
-      var n = new (r("ImmutableObject"))({
+      var n = r("TypedImmutableObject").create({
         id: e.adAccountID,
         status: e.status,
         assetType: t.ASSET_TYPE.AD_ACCOUNT,
@@ -457,7 +458,7 @@ __d(
           )));
     }
     function V(e, t) {
-      var n = new (r("ImmutableObject"))(t);
+      var n = r("TypedImmutableObject").create(t);
       (u[e] || (u[e] = {}), (u[e][n.id] = n));
     }
     function H(e) {

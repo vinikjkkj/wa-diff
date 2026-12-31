@@ -51,11 +51,18 @@ __d(
         v = m(t, c, l, s.stage),
         S = [C].concat(b).some(function (e) {
           return [e.toJid(), e.toString()].some(function (e) {
-            var t,
-              n = _(
-                (t = g.get(e)) == null ? void 0 : t.trim().replace(/\s+/g, " "),
+            var n,
+              r = _(
+                (n = g.get(e)) == null ? void 0 : n.trim().replace(/\s+/g, " "),
               );
-            return f(h, n);
+            return (
+              r != null &&
+              !o("WAWebCustomerManagerImportRecordInput").isOwnPhoneNumber(
+                t,
+                r,
+              ) &&
+              f(h, r)
+            );
           });
         })
           ? [u].concat(v)

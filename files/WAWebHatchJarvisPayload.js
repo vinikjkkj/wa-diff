@@ -1,20 +1,23 @@
 __d(
   "WAWebHatchJarvisPayload",
-  ["WAWebHatchJsonReaders", "WAWebHatchSecureMediaDecoder", "WAWebHatchUrl"],
+  [
+    "WAWebHatchJarvisPresentation",
+    "WAWebHatchJsonReaders",
+    "WAWebHatchSecureMediaDecoder",
+    "WAWebHatchUrl",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "XMSGGenAIJarvisPayload",
-      s = "1",
-      u = "delta.presentation",
-      c = "citation",
-      d = new Set([
+      s = "citation",
+      u = new Set([
         "connector",
         "connector_add_account",
         "connector_reconnect",
         "connector_scope",
         "credentials_vault",
       ]);
-    function m(e) {
+    function c(e) {
       return (function (e) {
         return (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -22,14 +25,18 @@ __d(
         );
       })(e == null ? void 0 : e.passthrough_payload);
     }
-    function p(e) {
-      if (e == null || !m(e)) return !1;
-      var t = h(e);
+    function d(e) {
+      var t;
+      return ((t = g(e)) == null ? void 0 : t.presentation) != null;
+    }
+    function m(e) {
+      if (e == null || !c(e)) return !1;
+      var t = g(e);
       return t == null || t.declaresFiles;
     }
-    function _(e) {
+    function p(e) {
       var t,
-        n = e != null ? ((t = h(e)) == null ? void 0 : t.presentation) : null;
+        n = e != null ? ((t = g(e)) == null ? void 0 : t.presentation) : null;
       return (function (e) {
         if (
           e === "browser_task" ||
@@ -39,7 +46,7 @@ __d(
           return !0;
         if (e === "internal_link_action_card") {
           var t, r;
-          return d.has(
+          return u.has(
             (t =
               (r = o("WAWebHatchJsonReaders").readString(
                 n == null ? void 0 : n.data,
@@ -54,23 +61,26 @@ __d(
         return e === "generic_list"
           ? o("WAWebHatchJsonReaders")
               .readObjects(n == null ? void 0 : n.data, "items")
-              .some(y)
+              .some(h)
           : !1;
       })(n == null ? void 0 : n.kind);
     }
-    function f(t) {
+    function _(t) {
       var n = t.passthrough_payload;
-      return n == null || n.__typename !== e || n.envelope_schema_version !== s
+      return n == null ||
+        n.__typename !== e ||
+        n.envelope_schema_version !==
+          o("WAWebHatchJarvisPresentation").SUPPORTED_ENVELOPE_SCHEMA_VERSION
         ? null
-        : C(n.jarvis_envelope);
+        : y(n.jarvis_envelope);
     }
-    var g = new WeakMap();
+    var f = new WeakMap();
+    function g(e) {
+      if (f.has(e)) return f.get(e);
+      var t = _(e);
+      return (f.set(e, t), t);
+    }
     function h(e) {
-      if (g.has(e)) return g.get(e);
-      var t = f(e);
-      return (g.set(e, t), t);
-    }
-    function y(e) {
       return (
         o("WAWebHatchJsonReaders").readString(e, "type") === "link" &&
         o("WAWebHatchUrl").getHatchConnectLinkConnectorId(
@@ -81,7 +91,7 @@ __d(
         ) != null
       );
     }
-    function C(e) {
+    function y(e) {
       var t, n, r;
       try {
         r = JSON.parse(e);
@@ -90,10 +100,12 @@ __d(
       }
       var a = o("WAWebHatchJsonReaders").readObject(r, "stream_event_row");
       if (a == null) return null;
-      var i = o("WAWebHatchJsonReaders").readString(a, "event_name") === u,
+      var i =
+          o("WAWebHatchJsonReaders").readString(a, "event_name") ===
+          o("WAWebHatchJarvisPresentation").PRESENTATION_EVENT_NAME,
         l = i ? o("WAWebHatchJsonReaders").readObject(a, "payload") : null,
-        s = b(l),
-        c =
+        s = C(l),
+        u =
           (t = [
             o("WAWebHatchJsonReaders").readString(l, "fallback_text"),
             o("WAWebHatchJsonReaders").readString(a, "display_text"),
@@ -103,28 +115,28 @@ __d(
           })) != null
             ? t
             : "";
-      if (c === "" && s == null) return null;
-      var d =
+      if (u === "" && s == null) return null;
+      var c =
           (n = o("WAWebHatchJsonReaders").readBool(a, "display_text_ready")) !=
           null
             ? n
             : !0,
-        m = o("WAWebHatchJsonReaders").readObject(r, "file_metadata"),
-        p = o("WAWebHatchJsonReaders").readArray(r, "inline_widgets");
+        d = o("WAWebHatchJsonReaders").readObject(r, "file_metadata"),
+        m = o("WAWebHatchJsonReaders").readArray(r, "inline_widgets");
       return {
-        citations: S(o("WAWebHatchJsonReaders").readArray(a, "resources")),
-        declaresFiles: R(m),
-        displayText: c,
-        displayTextReady: d,
-        fileMetadata: L(m),
-        hasInlineWidgets: I(p),
-        inlineWidgets: s == null && d ? v(p) : [],
+        citations: v(o("WAWebHatchJsonReaders").readArray(a, "resources")),
+        declaresFiles: S(d),
+        displayText: u,
+        displayTextReady: c,
+        fileMetadata: R(d),
+        hasInlineWidgets: k(m),
+        inlineWidgets: s == null && c ? b(m) : [],
         isPresentationRow: i,
         messageId: o("WAWebHatchJsonReaders").readString(a, "message_id"),
         presentation: s,
       };
     }
-    function b(e) {
+    function C(e) {
       var t,
         n = o("WAWebHatchJsonReaders").readNonEmptyString(e, "kind");
       return n == null
@@ -138,16 +150,16 @@ __d(
             kind: n,
           };
     }
-    function v(e) {
+    function b(e) {
       if (e == null) return [];
       var t = [];
       for (var n of e) {
-        var r = o("WAWebHatchJsonReaders").isObject(n) ? b(n) : null;
+        var r = o("WAWebHatchJsonReaders").isObject(n) ? C(n) : null;
         r != null && t.push(r);
       }
       return t;
     }
-    function S(e) {
+    function v(e) {
       if (e == null) return [];
       var t = [];
       for (var n of e) {
@@ -155,12 +167,12 @@ __d(
           a = o("WAWebHatchJsonReaders").readString(n, "uri");
         if (
           !(
-            o("WAWebHatchJsonReaders").readString(n, "kind") !== c ||
+            o("WAWebHatchJsonReaders").readString(n, "kind") !== s ||
             r == null ||
             a == null
           )
         ) {
-          var i = k(o("WAWebHatchJsonReaders").readString(n, "metadata"));
+          var i = E(o("WAWebHatchJsonReaders").readString(n, "metadata"));
           t.push({
             domain: o("WAWebHatchJsonReaders").readString(i, "domain"),
             faviconUrl: o("WAWebHatchJsonReaders").readString(i, "favicon_url"),
@@ -171,10 +183,10 @@ __d(
       }
       return t;
     }
-    function R(e) {
+    function S(e) {
       return e != null && typeof e == "object" && Object.keys(e).length > 0;
     }
-    function L(e) {
+    function R(e) {
       var t = new Map();
       if (e == null || typeof e != "object") return t;
       for (var n of Object.keys(e)) {
@@ -183,7 +195,7 @@ __d(
         if (a != null) {
           var i = o("WAWebHatchJsonReaders").readObject(r, "encrypted_media");
           t.set(n, {
-            encryptedMedia: E(i),
+            encryptedMedia: L(i),
             envelopeFilehash: o("WAWebHatchJsonReaders").readNonEmptyString(
               i,
               "file_sha256_b64",
@@ -207,7 +219,7 @@ __d(
       }
       return t;
     }
-    function E(e) {
+    function L(e) {
       var t = o("WAWebHatchSecureMediaDecoder").hasMmgTransport(e)
           ? o("WAWebHatchSecureMediaDecoder").decodeMmgMediaKeys(e)
           : null,
@@ -227,7 +239,7 @@ __d(
             width: o("WAWebHatchJsonReaders").readInteger(e, "width"),
           });
     }
-    function k(e) {
+    function E(e) {
       if (e == null) return null;
       try {
         var t = JSON.parse(e);
@@ -236,14 +248,15 @@ __d(
         return null;
       }
     }
-    function I(e) {
+    function k(e) {
       return e != null && e.length > 0;
     }
-    ((l.hasHatchJarvisPayload = m),
-      (l.hatchJarvisPayloadMayCarryMedia = p),
-      (l.isHatchJarvisAccountBoundPayload = _),
-      (l.parseHatchJarvisPayload = f),
-      (l.getHatchJarvisPayload = h));
+    ((l.hasHatchJarvisPayload = c),
+      (l.hasHatchJarvisPresentation = d),
+      (l.hatchJarvisPayloadMayCarryMedia = m),
+      (l.isHatchJarvisAccountBoundPayload = p),
+      (l.parseHatchJarvisPayload = _),
+      (l.getHatchJarvisPayload = g));
   },
   98,
 );

@@ -24,7 +24,7 @@ __d(
           n.task,
         ) == null
         ? !1
-        : _(e, t, n, r);
+        : p(e, t, n, r);
     }
     var u = 100;
     function c(e, t, n) {
@@ -83,7 +83,7 @@ __d(
       var a = m(r, e);
       return a == null
         ? !1
-        : _(
+        : p(
             {
               botSignatureVerificationMetadata:
                 a.botSignatureVerificationMetadata,
@@ -106,42 +106,24 @@ __d(
         ),
         r = null,
         a = -1 / 0;
-      for (var i of e)
-        for (var l of p(i.unifiedResponse)) {
-          var s,
-            u = (s = C(l)) != null ? s : -1 / 0;
+      for (var i of e) {
+        var l = i.unifiedResponse;
+        for (var s of l != null
+          ? o("WAWebHatchBrowserTaskMessageData").browserTaskCards(l)
+          : []) {
+          var u,
+            c = (u = y(s)) != null ? u : -1 / 0;
           o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
-            l.browser_task_id,
+            s.browser_task_id,
           ) === n &&
-            !y(t, l) &&
-            (r == null || u > a) &&
-            ((r = i), (a = u));
+            !h(t, s) &&
+            (r == null || c > a) &&
+            ((r = i), (a = c));
         }
+      }
       return r;
     }
-    function p(e) {
-      var t;
-      return ((t = e == null ? void 0 : e.sections) != null ? t : []).flatMap(
-        function (e) {
-          return o("WAWebHatchBrowserTaskMessageData")
-            .writableBrowserTaskPrimitives(e.view_model)
-            .flatMap(function (e) {
-              return (function (e) {
-                if (
-                  ((typeof e == "object" && e !== null) ||
-                    typeof e == "function") &&
-                  e.__typename === "GenAIBrowserTaskPrimitive"
-                ) {
-                  var t = e;
-                  return [t];
-                }
-                return [];
-              })(e);
-            });
-        },
-      );
-    }
-    async function _(e, t, n, a) {
+    async function p(e, t, n, a) {
       var i = o("WAWebModelStorageUtils").getStorage(),
         l = e.id,
         s = e.rowId,
@@ -183,7 +165,7 @@ __d(
                 return o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
                   e.browser_task_id,
                 ) === o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(t)
-                  ? f(e, c)
+                  ? _(e, c)
                   : e;
               },
             );
@@ -196,20 +178,20 @@ __d(
         );
       return m != null && d();
     }
-    function f(e, t) {
+    function _(e, t) {
       return (function (t) {
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "stop"
         )
-          return g(e);
+          return f(e);
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "canonical" &&
           "task" in t
         ) {
           var n = t.task;
-          return h(e, n);
+          return g(e, n);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -217,8 +199,8 @@ __d(
         );
       })(t);
     }
-    function g(t) {
-      return o("WAWebHatchBrowserTaskMessageData").terminal(R(t)) != null
+    function f(t) {
+      return o("WAWebHatchBrowserTaskMessageData").terminal(S(t)) != null
         ? t
         : babelHelpers.extends({}, t, {
             state: null,
@@ -228,7 +210,7 @@ __d(
             terminal_reason: e,
           });
     }
-    function h(e, t) {
+    function g(e, t) {
       var n,
         r = o(
           "WAWebHatchBrowserTaskTerminalState",
@@ -239,10 +221,10 @@ __d(
           t.version,
           e.version,
         ) ||
-        y(t, e)
+        h(t, e)
       )
         return e;
-      if (b(e, t)) {
+      if (C(e, t)) {
         var a;
         return babelHelpers.extends({}, e, {
           version: t.version,
@@ -261,49 +243,49 @@ __d(
             ? n
             : e.title,
         status_label: null,
-        activity_title: v(e, t, r),
-        terminal_reason: S(e, t, r),
+        activity_title: b(e, t, r),
+        terminal_reason: v(e, t, r),
       });
     }
-    function y(e, t) {
+    function h(e, t) {
       var n = e.updatedAtMs,
-        r = C(t);
+        r = y(t);
       return n != null && r != null && n < r;
     }
-    function C(e) {
+    function y(e) {
       var t = e.updated_at_ms != null ? Number(e.updated_at_ms) : NaN;
       return Number.isFinite(t) ? t : null;
     }
-    function b(e, t) {
+    function C(e, t) {
       return (
-        o("WAWebHatchBrowserTaskMessageData").terminal(R(e)) != null &&
+        o("WAWebHatchBrowserTaskMessageData").terminal(S(e)) != null &&
         o("WAWebHatchBrowserTaskTerminalState").browserTaskTerminalStatus(t) ==
           null
       );
     }
-    function v(e, t, n) {
+    function b(e, t, n) {
       var r;
       return n !== "completed"
         ? null
         : (r = o("WAWebHatchBrowserTaskState").nonBlank(t.activityTitle)) !=
             null
           ? r
-          : o("WAWebHatchBrowserTaskMessageData").terminal(R(e)) === "completed"
+          : o("WAWebHatchBrowserTaskMessageData").terminal(S(e)) === "completed"
             ? e.activity_title
             : null;
     }
-    function S(e, t, n) {
+    function v(e, t, n) {
       var r;
       return n !== "failed" && n !== "stopped"
         ? null
         : (r = o("WAWebHatchBrowserTaskState").nonBlank(t.terminalReason)) !=
             null
           ? r
-          : o("WAWebHatchBrowserTaskMessageData").terminal(R(e)) === n
+          : o("WAWebHatchBrowserTaskMessageData").terminal(S(e)) === n
             ? e.terminal_reason
             : null;
     }
-    function R(e) {
+    function S(e) {
       return e.state == null ? e.status : String(e.state);
     }
     ((l.persistBrowserTaskMessage = s),

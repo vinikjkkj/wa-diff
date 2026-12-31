@@ -967,29 +967,37 @@ __d(
             n == null
           );
         });
-      return r.length === 0
-        ? [{ item: { fileMetadata: n, list: e, type: "list" }, type: "item" }]
-        : [].concat(
-            j(K(e.title, e.subtitle)),
-            r,
-            a.length > 0
-              ? [
-                  {
-                    item: {
-                      fileMetadata: n,
-                      list: {
-                        moreRows: e.moreRows,
-                        rows: a,
-                        subtitle: null,
-                        title: null,
-                      },
-                      type: "list",
-                    },
-                    type: "item",
+      if (r.length === 0)
+        return [
+          { item: { fileMetadata: n, list: e, type: "list" }, type: "item" },
+        ];
+      var i =
+        a.length > 0
+          ? K(e.title, e.subtitle)
+          : [[e.title, e.subtitle].filter(Boolean).join("\n\n")].filter(
+              Boolean,
+            );
+      return [].concat(
+        j(i),
+        r,
+        a.length > 0
+          ? [
+              {
+                item: {
+                  fileMetadata: n,
+                  list: {
+                    moreRows: e.moreRows,
+                    rows: a,
+                    subtitle: null,
+                    title: null,
                   },
-                ]
-              : [],
-          );
+                  type: "list",
+                },
+                type: "item",
+              },
+            ]
+          : [],
+      );
     }
     function re(e) {
       var t = e.map(function (e) {

@@ -11,6 +11,7 @@ __d(
     "WAWebCustomerManagerCustomerCell.react",
     "WAWebCustomerManagerDateFormatUtils",
     "WAWebCustomerManagerListCell.react",
+    "WAWebCustomerManagerListSort",
     "WAWebCustomerManagerListViewColumnWidths",
     "WAWebCustomerManagerNotesCell.react",
     "WAWebCustomerManagerSMBUserJourneyLogger",
@@ -542,14 +543,19 @@ __d(
     function F(t) {
       return {
         cell: function (a) {
-          var n = o("WAWebContactCollection").ContactCollection.get(
+          var n,
+            i = o("WAWebContactCollection").ContactCollection.get(
               a.item.chatJid,
             ),
-            i =
-              n != null
-                ? o("WAWebFrontendContactGetters").getFormattedPhoneAndType(n)
-                    .displayName
-                : null;
+            l =
+              (n = o("WAWebCustomerManagerListSort").displayNameOf(
+                a.item.leadData,
+              )) != null
+                ? n
+                : i != null
+                  ? o("WAWebFrontendContactGetters").getFormattedPhoneAndType(i)
+                      .displayName
+                  : null;
           return c.jsx(
             "div",
             babelHelpers.extends(
@@ -563,8 +569,8 @@ __d(
               {
                 children: c.jsx(r("WDSBaseCheckbox.react"), {
                   "aria-label":
-                    i != null
-                      ? s._(/*BTDS*/ "", [s._param("name", i)])
+                    l != null
+                      ? s._(/*BTDS*/ "", [s._param("name", l)])
                       : s._(/*BTDS*/ ""),
                   onChange: function (n) {
                     (n != null && n.stopPropagation(),

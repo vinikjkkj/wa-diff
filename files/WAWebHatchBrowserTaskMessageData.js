@@ -1,6 +1,10 @@
 __d(
   "WAWebHatchBrowserTaskMessageData",
-  ["WAWebHatchBrowserTaskState", "WAWebUnifiedResponseUtils"],
+  [
+    "WAWebHatchBrowserTaskState",
+    "WAWebHatchJarvisPresentation",
+    "WAWebHatchJsonReaders",
+  ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
       return (function (e) {
@@ -27,26 +31,98 @@ __d(
     }
     function s(e, t) {
       var n = function (n) {
-        return (function (e) {
-          if (
-            ((typeof e == "object" && e !== null) || typeof e == "function") &&
-            e.__typename === "GenAIBrowserTaskPrimitive"
-          ) {
-            var r = e;
-            return t(r);
-          }
-          return n;
-        })(n);
-      };
-      return babelHelpers.extends({}, e, {
-        sections: e.sections.map(function (e) {
-          return babelHelpers.extends({}, e, {
-            view_model: u(e.view_model, n),
+          return (function (e) {
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.__typename === "GenAIBrowserTaskPrimitive"
+            ) {
+              var r = e;
+              return t(r);
+            }
+            return n;
+          })(n);
+        },
+        r = d(e, t);
+      return e.sections == null
+        ? r
+        : babelHelpers.extends({}, r, {
+            sections: e.sections.map(function (e) {
+              return babelHelpers.extends({}, e, {
+                view_model: p(e.view_model, n),
+              });
+            }),
+          });
+    }
+    function u(t) {
+      var n,
+        r = c(t);
+      return [].concat(
+        r != null ? [r] : [],
+        ((n = t.sections) != null ? n : []).flatMap(function (t) {
+          return e(t.view_model).flatMap(function (e) {
+            return (function (e) {
+              if (
+                ((typeof e == "object" && e !== null) ||
+                  typeof e == "function") &&
+                e.__typename === "GenAIBrowserTaskPrimitive"
+              ) {
+                var t = e;
+                return [t];
+              }
+              return [];
+            })(e);
           });
         }),
-      });
+      );
     }
-    function u(t, n) {
+    function c(e) {
+      var t,
+        n = o("WAWebHatchJarvisPresentation").getHatchJarvisPresentation(e);
+      return (n == null ? void 0 : n.kind) === "browser_task" &&
+        o("WAWebHatchJsonReaders").readNonEmptyString(
+          n.data,
+          "browser_task_id",
+        ) != null
+        ? babelHelpers.extends(
+            {},
+            JSON.parse((t = JSON.stringify(n.data)) != null ? t : ""),
+            { __typename: "GenAIBrowserTaskPrimitive" },
+          )
+        : null;
+    }
+    function d(e, t) {
+      var n = c(e),
+        r = n != null ? t(n) : null;
+      return r == null || r === n
+        ? e
+        : (function (t) {
+            if (
+              ((typeof t == "object" && t !== null) ||
+                typeof t == "function") &&
+              t.__typename === "XMSGGenAIJarvisPayload"
+            ) {
+              var n = t;
+              return babelHelpers.extends({}, e, {
+                passthrough_payload: babelHelpers.extends({}, n, {
+                  jarvis_envelope: m(
+                    n.jarvis_envelope,
+                    babelHelpers.extends({}, r, {
+                      display_state: null,
+                      display_status: null,
+                    }),
+                  ),
+                }),
+              });
+            }
+            return e;
+          })(e.passthrough_payload);
+    }
+    function m(e, t) {
+      var n = JSON.parse(e);
+      return ((n.stream_event_row.payload.data = t), JSON.stringify(n));
+    }
+    function p(t, n) {
       return e(t).length === 0
         ? t
         : (function (e) {
@@ -72,12 +148,12 @@ __d(
             return t;
           })(t);
     }
-    function c(e, t) {
+    function _(e, t) {
       return e == null
         ? t == null
         : Number.isFinite(e) && e >= 0 && (t == null || e >= t);
     }
-    function d(e) {
+    function f(e) {
       return (function (e) {
         return e === "complete" || e === "completed"
           ? "completed"
@@ -86,12 +162,12 @@ __d(
             : e === "stopped"
               ? "stopped"
               : null;
-      })(m(e));
+      })(g(e));
     }
-    function m(e) {
+    function g(e) {
       return e == null ? void 0 : e.trim().toLowerCase();
     }
-    function p(e) {
+    function h(e) {
       var t, n, r, o, a, i;
       return JSON.stringify(
         [
@@ -112,24 +188,18 @@ __d(
         },
       );
     }
-    function _(e, t) {
+    function y(e, t) {
       var n = e.unifiedResponse,
         r = t == null ? void 0 : t.unifiedResponse;
-      if (t == null || r == null || n == null || p(t) !== p(e)) return n;
+      if (t == null || r == null || n == null || h(t) !== h(e)) return n;
       var a = new Map();
-      for (var i of r.sections)
-        for (var l of o("WAWebUnifiedResponseUtils").getPrimitives(
-          i.view_model,
-        )) {
-          var u = f(l);
-          if (u != null) {
-            var m = o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
-                u.browser_task_id,
-              ),
-              _ = a.get(m);
-            (_ == null || c(u.version, _.version)) && a.set(m, u);
-          }
-        }
+      for (var i of u(r)) {
+        var l = o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
+            i.browser_task_id,
+          ),
+          c = a.get(l);
+        (c == null || _(i.version, c.version)) && a.set(l, i);
+      }
       return s(n, function (e) {
         var t = a.get(
           o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
@@ -137,8 +207,8 @@ __d(
           ),
         );
         return t == null ||
-          !c(t.version, e.version) ||
-          d(t.state == null ? t.status : String(t.state)) == null
+          !_(t.version, e.version) ||
+          f(t.state == null ? t.status : String(t.state)) == null
           ? e
           : babelHelpers.extends({}, e, {
               state: t.state,
@@ -151,24 +221,14 @@ __d(
             });
       });
     }
-    function f(e) {
-      return (function (e) {
-        if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.__typename === "GenAIBrowserTaskPrimitive"
-        ) {
-          var t = e;
-          return t;
-        }
-        return null;
-      })(e);
-    }
     ((l.writableBrowserTaskPrimitives = e),
       (l.mapBrowserTasks = s),
-      (l.canReplace = c),
-      (l.terminal = d),
-      (l.messageIdentity = p),
-      (l.preserveBrowserTaskMessageResponse = _));
+      (l.browserTaskCards = u),
+      (l.presentedBrowserTask = c),
+      (l.canReplace = _),
+      (l.terminal = f),
+      (l.messageIdentity = h),
+      (l.preserveBrowserTaskMessageResponse = y));
   },
   98,
 );

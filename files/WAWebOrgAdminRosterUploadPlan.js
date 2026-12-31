@@ -522,9 +522,11 @@ __d(
       var i = (r = (a = e.phone) == null ? void 0 : a.trim()) != null ? r : "";
       return c.filter(function (r) {
         return r === "name"
-          ? e.name != null && !Ce(e.name.trim())
+          ? e.name != null &&
+              !Ce(o("WAWebOrgAdminRosterCSVParser").readCell(e.name))
           : r === "last_name"
-            ? e.last_name != null && !be(e.last_name.trim())
+            ? e.last_name != null &&
+              !be(o("WAWebOrgAdminRosterCSVParser").readCell(e.last_name))
             : r === "email"
               ? e.email != null &&
                 !o("WAWebOrgAdminInviteMembersUtils").isWellFormedOrgEmail(
@@ -693,55 +695,57 @@ __d(
         l,
         s,
         u,
-        c,
-        d,
-        m = r.getMemberTag,
-        p = r.getSecondaryMemberTag,
-        _ = r.hasPhoneNumbers,
-        f = r.isWholeName,
-        h = r.phoneCountryCode,
-        y = r.refusedPhones,
-        C = function (r) {
+        c = r.getMemberTag,
+        d = r.getSecondaryMemberTag,
+        m = r.hasPhoneNumbers,
+        p = r.isWholeName,
+        _ = r.phoneCountryCode,
+        f = r.refusedPhones,
+        h = function (r) {
           var n,
             o = t.indexOf(r);
           return o === -1 ? "" : ((n = e.cells[o]) != null ? n : "").trim();
         },
-        b = o("WAWebOrgAdminRosterCSVParser").getOrgAdminRosterCSVFirstValue(
-          C("email"),
+        y = o("WAWebOrgAdminRosterCSVParser").getOrgAdminRosterCSVFirstValue(
+          h("email"),
         ),
-        v = Z(b),
-        S = (a = n == null ? void 0 : n.email) != null ? a : b,
-        R = o("WAWebOrgAdminRosterCSVParser")
-          .getOrgAdminRosterCSVFirstValue(C("phone"))
+        C = Z(y),
+        b = (a = n == null ? void 0 : n.email) != null ? a : y,
+        v = o("WAWebOrgAdminRosterCSVParser")
+          .getOrgAdminRosterCSVFirstValue(h("phone"))
           .trim(),
-        E = _ && !L.test(R) ? "" : R,
-        k =
+        S = m && !L.test(v) ? "" : v,
+        R =
           (i = n == null || (l = n.phone) == null ? void 0 : l.trim()) != null
             ? i
-            : E,
-        I = J(k, y, h),
-        T = C("member_tag"),
-        D = C("secondary_member_tag"),
-        x = (
-          (s = n == null ? void 0 : n.last_name) != null ? s : C("last_name")
-        ).trim(),
-        $ = f ? ee(C("first_name"), x) : C("first_name");
+            : S,
+        E = J(R, f, _),
+        k = h("member_tag"),
+        I = h("secondary_member_tag"),
+        T =
+          (n == null ? void 0 : n.last_name) == null
+            ? h("last_name")
+            : o("WAWebOrgAdminRosterCSVParser").readCell(n.last_name),
+        D = p ? ee(h("first_name"), T) : h("first_name");
       return {
-        email: (n == null ? void 0 : n.email) == null ? v : Z(n.email),
-        emailInFile: v,
+        email: (n == null ? void 0 : n.email) == null ? C : Z(n.email),
+        emailInFile: C,
         emailName:
-          (u = (c = g.exec(S)) == null ? void 0 : c[0]) != null ? u : "",
-        emailText: te(S),
-        isMemberTagSkipped: T !== "" && m(T) == null,
-        isPhoneSkipped: I == null && E !== "",
-        isSecondaryMemberTagSkipped: D !== "" && p(D) == null,
-        lastName: x === "" ? null : x,
-        memberTag: T === "" ? null : m(T),
-        name: ((d = n == null ? void 0 : n.name) != null ? d : $).trim(),
+          (s = (u = g.exec(b)) == null ? void 0 : u[0]) != null ? s : "",
+        emailText: te(b),
+        isMemberTagSkipped: k !== "" && c(k) == null,
+        isPhoneSkipped: E == null && S !== "",
+        isSecondaryMemberTagSkipped: I !== "" && d(I) == null,
+        lastName: T === "" ? null : T,
+        memberTag: k === "" ? null : c(k),
+        name:
+          (n == null ? void 0 : n.name) == null
+            ? D.trim()
+            : o("WAWebOrgAdminRosterCSVParser").readCell(n.name),
         nameTyped: (n == null ? void 0 : n.name) != null,
-        phone: I,
-        phoneText: k,
-        secondaryMemberTag: D === "" ? null : p(D),
+        phone: E,
+        phoneText: R,
+        secondaryMemberTag: I === "" ? null : d(I),
       };
     }
     function J(e, t, n) {
@@ -1097,6 +1101,7 @@ __d(
       (l.getOrgAdminRosterUploadFixErrors = W),
       (l.getOrgAdminRosterUploadFixFromFile = q),
       (l.getOrgAdminRosterUploadNewEmails = H),
+      (l.readEmail = te),
       (l.isValidName = Ce),
       (l.isValidLastName = be),
       (l.toEntryInput = Se));

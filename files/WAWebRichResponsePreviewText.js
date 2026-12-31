@@ -3,6 +3,7 @@ __d(
   [
     "WAWebGetPlainTextFromBotMsg",
     "WAWebHatchJarvisPayload",
+    "WAWebHatchJarvisPresentation",
     "WAWebHatchJarvisReplyGate",
     "WAWebHatchJarvisText",
     "WAWebMsgGetters",
@@ -79,7 +80,8 @@ __d(
       if (t == null) return "";
       var n = m(e, t);
       return n == null
-        ? r("getPlainTextFromUnifiedResponse")(t)
+        ? r("getPlainTextFromUnifiedResponse")(t) ||
+            o("WAWebHatchJarvisPresentation").getHatchJarvisListText(t)
         : o("WAWebHatchJarvisText").getHatchJarvisReplyText(n);
     }
     function m(e, t) {

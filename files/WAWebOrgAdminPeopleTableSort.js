@@ -5,6 +5,7 @@ __d(
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPeople",
     "WAWebOrgAdminPersonName",
+    "WAWebOrgAdminSearch",
     "WAWebOrgAdminTableSort",
     "WAWebPhoneUtils",
   ],
@@ -15,16 +16,22 @@ __d(
       c = 1,
       d = 2,
       m = 3;
-    function p(e, t, n) {
-      return o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
-        e,
-        t,
-        function (e, t) {
-          return h(e, t, n);
-        },
-        function (e) {
-          return g(e, n.rosterDetailsByMemberLID);
-        },
+    function p(e, t, n, r) {
+      return (
+        r === void 0 && (r = ""),
+        o("WAWebOrgAdminTableSort").sortOrgAdminTableRows(
+          e,
+          t,
+          function (e, t) {
+            return h(e, t, n);
+          },
+          function (e) {
+            return g(e, n.rosterDetailsByMemberLID);
+          },
+          r === ""
+            ? null
+            : o("WAWebOrgAdminSearch").createOrgAdminPrefixSearch(r),
+        )
       );
     }
     function _(e) {

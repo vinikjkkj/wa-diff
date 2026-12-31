@@ -13,15 +13,26 @@ __d(
         testid: r + "_" + t,
       };
     }
-    function s(e, t, n, r) {
-      var o = new Intl.Collator(void 0, { numeric: !0, sensitivity: "base" }),
-        a = t.direction === "asc" ? 1 : -1;
+    function s(e, t, n, r, o) {
+      var a = new Intl.Collator(void 0, { numeric: !0, sensitivity: "base" }),
+        i = t.direction === "asc" ? 1 : -1;
       return e
         .map(function (e) {
-          return { name: r(e), row: e, value: n(e, t.key) };
+          var a,
+            i = r(e);
+          return {
+            isFirst: (a = o == null ? void 0 : o(i)) != null ? a : !1,
+            name: i,
+            row: e,
+            value: n(e, t.key),
+          };
         })
         .sort(function (e, t) {
-          return u(e.value, t.value, a, o) || o.compare(e.name, t.name);
+          return (
+            Number(t.isFirst) - Number(e.isFirst) ||
+            u(e.value, t.value, i, a) ||
+            a.compare(e.name, t.name)
+          );
         })
         .map(function (e) {
           var t = e.row;

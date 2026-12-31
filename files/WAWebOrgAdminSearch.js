@@ -22,7 +22,7 @@ __d(
     function g(e, t) {
       var n = new WeakMap();
       return function (r, o) {
-        var a = h({ query: o }),
+        var a = y({ query: o }),
           i = a.digits,
           l = a.exactQuery,
           s = a.foldedQuery,
@@ -32,41 +32,43 @@ __d(
           return (
             l === "" ||
             e(r).some(function (e) {
-              return C(e != null ? e : "").includes(l);
+              return v(e != null ? e : "").includes(l);
             })
           );
         var d = n.get(r);
         return (
           d == null &&
             ((d = e(r).map(function (e) {
-              return " " + b(e);
+              return " " + S(e);
             })),
             n.set(r, d)),
           d.some(function (e) {
-            return (
-              e.includes(s) ||
-              c.every(function (t) {
-                return e.includes(t);
-              })
-            );
+            return e.includes(s) || C(e, c);
           }) ||
             (t != null &&
               i != null &&
               t(r).some(function (e) {
-                return y(e, i, u);
+                return b(e, i, u);
               }))
         );
       };
     }
-    var h = r("WAMemoizeOne")(function (e) {
+    function h(e) {
+      var t = y({ query: e }),
+        n = t.wordBeginnings;
+      return function (e) {
+        return C(" " + S(e), n);
+      };
+    }
+    var y = r("WAMemoizeOne")(function (e) {
       var t,
         n = e.query,
-        r = b(n);
+        r = S(n);
       return {
         digits: f.test(r)
           ? o("WAWebPhoneNumberSearch").numberSearch(r.replace(_, " "))
           : null,
-        exactQuery: r === "" || p.test(n.trim()) ? C(n.trim()) : null,
+        exactQuery: r === "" || p.test(n.trim()) ? v(n.trim()) : null,
         foldedQuery: r,
         internationalDigits:
           (t = r.replace(/[^+\d]/g, "").match(/^(?:\+|00)(\d*)$/)) == null
@@ -77,7 +79,12 @@ __d(
         }),
       };
     });
-    function y(e, t, n) {
+    function C(e, t) {
+      return t.every(function (t) {
+        return e.includes(t);
+      });
+    }
+    function b(e, t, n) {
       var a,
         i,
         l = (a = e == null ? void 0 : e.replace(/\D/g, "")) != null ? a : "",
@@ -99,10 +106,10 @@ __d(
           ))
       );
     }
-    function C(t) {
+    function v(t) {
       return t.toLowerCase().replace(e, "'").replace(s, "-");
     }
-    function b(t) {
+    function S(t) {
       var n = t != null ? t : "";
       return (
         m.test(n) ? n.toLowerCase() : o("WAWebL10NAccentFold").accentFold(n)
@@ -112,7 +119,7 @@ __d(
         .replace(c, d)
         .trim();
     }
-    l.createOrgAdminSearch = g;
+    ((l.createOrgAdminSearch = g), (l.createOrgAdminPrefixSearch = h));
   },
   98,
 );

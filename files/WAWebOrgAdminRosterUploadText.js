@@ -15,7 +15,7 @@ __d(
       u = e || (e = o("react")),
       c = 4;
     function d(e, t) {
-      return f([
+      return g([
         t
           ? s._(/*BTDS*/ "", [
               s._param(
@@ -25,7 +25,7 @@ __d(
             ])
           : null,
         e.emailText,
-        t || !e.isPhoneSkipped ? x(e) : null,
+        t || !e.isPhoneSkipped ? $(e) : null,
         e.memberTag,
         e.secondaryMemberTag,
       ]);
@@ -41,7 +41,10 @@ __d(
     function _() {
       return s._(/*BTDS*/ "");
     }
-    function f(e) {
+    function f() {
+      return s._(/*BTDS*/ "");
+    }
+    function g(e) {
       return e.filter(Boolean).map(function (e, t) {
         return u.jsxs(
           u.Fragment,
@@ -55,8 +58,8 @@ __d(
         );
       });
     }
-    f.displayName = f.name + " [from " + i.id + "]";
-    function g(e) {
+    g.displayName = g.name + " [from " + i.id + "]";
+    function h(e) {
       return [
         e.added > 0
           ? s._(/*BTDS*/ "", [s._param("number of new people", e.added, [0])])
@@ -71,7 +74,7 @@ __d(
               s._param("number of people updated", e.updated, [0]),
             ])
           : null,
-        h(e),
+        y(e),
         e.skippedPhones > 0
           ? s._(/*BTDS*/ "", [s._plural(e.skippedPhones, "number")])
           : null,
@@ -82,15 +85,15 @@ __d(
         })
         .join(" \u2022 ");
     }
-    function h(e) {
-      var t = e.notImported;
-      return t > 0 ? y(t) : null;
-    }
     function y(e) {
+      var t = e.notImported;
+      return t > 0 ? C(t) : null;
+    }
+    function C(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
-    y.displayName = y.name + " [from " + i.id + "]";
-    function C(e) {
+    C.displayName = C.name + " [from " + i.id + "]";
+    function b(e) {
       var t = r("WAWebFbtIntlList")(
           e.slice(0, c).map(function (e, t) {
             return u.jsx("bdi", { children: e }, t);
@@ -106,26 +109,26 @@ __d(
           ])
         : s._(/*BTDS*/ "", [s._plural(e.length), s._param("column names", t)]);
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       return e.removed + e.updated > 0 || (t ? e.notImported > 0 : n)
-        ? g(e)
+        ? h(e)
         : t
           ? null
           : s._(/*BTDS*/ "").toString();
     }
-    function v(e, t) {
+    function S(e, t) {
       return e.removed > 0 && t > 0
-        ? g(babelHelpers.extends({}, e, { notImported: 0, skippedPhones: 0 }))
+        ? h(babelHelpers.extends({}, e, { notImported: 0, skippedPhones: 0 }))
         : null;
     }
-    function S(e, t) {
+    function R(e, t) {
       return e === 0
         ? null
         : t > 0
           ? s._(/*BTDS*/ "", [s._plural(t, "number")]).toString()
           : s._(/*BTDS*/ "").toString();
     }
-    function R(e, t) {
+    function L(e, t) {
       return e === "name" && !t
         ? s._(/*BTDS*/ "")
         : e === "name"
@@ -139,7 +142,7 @@ __d(
                 );
               })();
     }
-    function L(e, t) {
+    function E(e, t) {
       return e.blocker === "roster_unavailable"
         ? s._(/*BTDS*/ "")
         : e.blocker === "roster_truncated"
@@ -213,7 +216,7 @@ __d(
                       );
                     })();
     }
-    function E(e, t, n, r) {
+    function k(e, t, n, r) {
       return (
         r === void 0 && (r = !1),
         [
@@ -228,7 +231,7 @@ __d(
                 s._param("number of people removed", e.removed, [0]),
               ])
             : null,
-          h(e),
+          y(e),
           n > 0 ? s._(/*BTDS*/ "", [s._plural(n, "number")]) : null,
         ]
           .filter(Boolean)
@@ -238,13 +241,13 @@ __d(
           .join(" \xB7 ")
       );
     }
-    function k(e, t) {
+    function I(e, t) {
       var n = e.done,
         o = e.total,
         a = e.type;
       return t
         ? a === "invites"
-          ? T(n, o)
+          ? D(n, o)
           : s._(/*BTDS*/ "", [
               s._plural(o, "number"),
               s._param(
@@ -256,15 +259,15 @@ __d(
                 r("intlNumUtils").formatNumberWithThousandDelimiters(o, 0),
               ),
             ])
-        : I(o, a);
+        : T(o, a);
     }
-    k.displayName = k.name + " [from " + i.id + "]";
-    function I(e, t) {
+    I.displayName = I.name + " [from " + i.id + "]";
+    function T(e, t) {
       return t === "invites"
         ? s._(/*BTDS*/ "", [s._plural(e, "invite count")])
         : s._(/*BTDS*/ "", [s._plural(e, "change count")]);
     }
-    function T(e, t) {
+    function D(e, t) {
       return s._(/*BTDS*/ "", [
         s._plural(t, "number"),
         s._param(
@@ -277,34 +280,35 @@ __d(
         ),
       ]);
     }
-    T.displayName = T.name + " [from " + i.id + "]";
-    function D(e) {
+    D.displayName = D.name + " [from " + i.id + "]";
+    function x(e) {
       var t = o(
         "WAWebOrgAdminGroupCandidate",
       ).normalizeOrgAdminRosterPhoneNumber(e);
       return t == null ? e : o("WAWebPhoneUtils").formatPhone(t);
     }
-    function x(e) {
+    function $(e) {
       var t = e.phone,
         n = e.phoneText;
-      return t == null ? n : D(t);
+      return t == null ? n : x(t);
     }
     ((l.getOrgAdminRosterUploadRowDetail = d),
       (l.getOrgAdminRosterUploadRepeatedStatus = m),
       (l.getOrgAdminRosterUploadRepeatedText = p),
       (l.getOrgAdminRosterUploadDownloadLabel = _),
-      (l.joinOrgAdminRosterUploadValues = f),
-      (l.getOrgAdminRosterUploadSummary = g),
-      (l.getOrgAdminRosterUploadNotImportedText = y),
-      (l.getOrgAdminRosterUploadSkippedColumnsText = C),
-      (l.getOrgAdminRosterUploadReviewFootnote = b),
-      (l.getOrgAdminRosterUploadRemovalFootnote = v),
-      (l.getOrgAdminRosterUploadInviteFootnote = S),
-      (l.getOrgAdminRosterUploadMissingFieldMessage = R),
-      (l.getOrgAdminRosterUploadBlockerMessage = L),
-      (l.getOrgAdminRosterUploadSuccessMessage = E),
-      (l.getOrgAdminRosterUploadProgressLabel = k),
-      (l.formatOrgAdminRosterUploadPhone = D));
+      (l.getOrgAdminGroupChatsStayText = f),
+      (l.joinOrgAdminRosterUploadValues = g),
+      (l.getOrgAdminRosterUploadSummary = h),
+      (l.getOrgAdminRosterUploadNotImportedText = C),
+      (l.getOrgAdminRosterUploadSkippedColumnsText = b),
+      (l.getOrgAdminRosterUploadReviewFootnote = v),
+      (l.getOrgAdminRosterUploadRemovalFootnote = S),
+      (l.getOrgAdminRosterUploadInviteFootnote = R),
+      (l.getOrgAdminRosterUploadMissingFieldMessage = L),
+      (l.getOrgAdminRosterUploadBlockerMessage = E),
+      (l.getOrgAdminRosterUploadSuccessMessage = k),
+      (l.getOrgAdminRosterUploadProgressLabel = I),
+      (l.formatOrgAdminRosterUploadPhone = x));
   },
   226,
 );

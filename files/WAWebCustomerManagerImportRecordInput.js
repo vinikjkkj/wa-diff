@@ -61,7 +61,11 @@ __d(
       var r = o("WAWebContactImportFileProcessor").normalizePhoneNumber(n);
       return (
         r !== "" &&
-        e.test(n) &&
+        e.test(
+          o(
+            "WAWebCustomerManagerImportedProfileFields",
+          ).stripEdgeMarksAndSpaces(n),
+        ) &&
         (r ===
           o("WAWebContactImportFileProcessor").normalizePhoneNumber(t.phone) ||
           r === u(t))
@@ -70,7 +74,8 @@ __d(
     ((l.buildCustomerRecordInput = s),
       (l.getImportedInternationalPhoneNumber = u),
       (l.getImportedCustomerName = c),
-      (l.getImportedProfileName = d));
+      (l.getImportedProfileName = d),
+      (l.isOwnPhoneNumber = m));
   },
   98,
 );

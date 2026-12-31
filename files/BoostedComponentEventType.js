@@ -1993,8 +1993,16 @@ __d(
       MAPI_IG_PLACEMENT_CREATE_ATTEMPT: "mapi_ig_placement_create_attempt",
       MAPI_IG_PLACEMENT_CREATE_RESULT: "mapi_ig_placement_create_result",
       MAPI_COPY_PLACEMENT_MISS: "mapi_copy_placement_miss",
+      IG_PLACEMENT_BLOCKED_NO_ACCOUNT_MAPI:
+        "ig_placement_blocked_no_account_mapi",
       IG_PLACEMENT_BLOCKED_BY_MISSING_PROFILE_PICTURE_ADS_MANAGER:
         "ig_placement_blocked_by_missing_profile_picture_ads_manager",
+      IG_PLACEMENT_BLOCKED_NO_ACCOUNT_ADS_MANAGER:
+        "ig_placement_blocked_no_account_ads_manager",
+      IG_PLACEMENT_ACCOUNT_RESOLUTION_ADS_MANAGER:
+        "ig_placement_account_resolution_ads_manager",
+      IG_PLACEMENT_PUBLISH_BLOCKED_NO_ACCOUNT_ADS_MANAGER:
+        "ig_placement_publish_blocked_no_account_ads_manager",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI_VIDEO:
         "ig_placement_recoverable_by_app_allowlist_mapi_video",
       IG_MEDIA_BOOST_DENIED_BY_MISSING_PROFILE_PICTURE:

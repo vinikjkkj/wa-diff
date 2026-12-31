@@ -25,13 +25,13 @@ __d(
       return e.map(function (e) {
         return babelHelpers.extends({}, e, {
           isMemberDirectoryEnabled: e.isMemberDirectoryEnabled === !0,
-          viewerRole: g(e.viewerRole),
+          viewerRole: f(e.viewerRole),
         });
       });
     }
     function c(e) {
       return e.flatMap(function (e) {
-        var t = g(e.role);
+        var t = f(e.role);
         if (t == null) return [];
         var n = o("WAWebOrgContactIdentityResolver").resolveOrgContactIdentity(
           d(e.lid),
@@ -72,42 +72,38 @@ __d(
             ? "loaded"
             : "not_loaded";
     }
-    function p(t) {
-      var n = new Map();
-      return (
-        t.forEach(function (e) {
+    function p(e) {
+      var t = e
+        .map(function (e) {
           var t = e.memberTag;
-          if (t != null && t !== "") {
-            var r;
-            n.set(t, ((r = n.get(t)) != null ? r : 0) + 1);
-          }
-        }),
-        Array.from(n.entries())
-          .sort(_)
-          .slice(0, e)
-          .map(function (e) {
-            var t = e[0];
-            return t;
-          })
-          .sort(function (e, t) {
-            return e.localeCompare(t);
-          })
-      );
+          return t;
+        })
+        .filter(Boolean);
+      return Array.from(new Set(t)).sort(function (e, t) {
+        return e.localeCompare(t);
+      });
     }
-    function _(e, t) {
-      var n = e[0],
-        r = e[1],
-        o = t[0],
-        a = t[1],
-        i = a - r;
-      if (i !== 0) return i;
-      var l = f(n.toLowerCase(), o.toLowerCase());
-      return l !== 0 ? l : f(n, o);
+    function _(t, n) {
+      if (t.length <= e) return t;
+      var r = function (t) {
+          var e;
+          return (e = n.get(t)) != null ? e : 0;
+        },
+        o = new Set(
+          t
+            .filter(function (e) {
+              return r(e) > 0;
+            })
+            .sort(function (e, t) {
+              return r(t) - r(e);
+            })
+            .slice(0, e),
+        );
+      return t.filter(function (e) {
+        return o.has(e);
+      });
     }
-    function f(e, t) {
-      return e === t ? 0 : e < t ? -1 : 1;
-    }
-    function g(e) {
+    function f(e) {
       return e === o("WAWebSchemaOrg").OrgMemberRole.Admin
         ? "ADMIN"
         : e === o("WAWebSchemaOrg").OrgMemberRole.Creator
@@ -126,7 +122,8 @@ __d(
     ((l.getAdministeredOrgViews = s),
       (l.toOrgAdminDirectoryMembers = c),
       (l.getDirectoryLoadStatus = m),
-      (l.getTopMemberTags = p));
+      (l.getAllMemberTags = p),
+      (l.getTopMemberTags = _));
   },
   98,
 );

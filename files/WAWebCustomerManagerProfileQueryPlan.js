@@ -15,7 +15,8 @@ __d(
         leadStages: [],
       },
       m = { clientFilterKeys: [], options: d, query: "" },
-      p = /[\s+().\-\u2010-\u2015]/g,
+      p =
+        /(?:[\t-\r \(\)\+\x2D\.\xA0\u058A\u05BE\u1400\u1680\u1806\u2000-\u200A\u2010-\u2015\u2028\u2029\u202F\u205F\u2212\u2E17\u2E1A\u2E3A\u2E3B\u2E40\u2E5D\u3000\u301C\u3030\u30A0\u30FC\uFE31\uFE32\uFE58\uFE63\uFEFF\uFF0D\uFF70]|\uD803[\uDD6E\uDEAD])/g,
       _ = /^[0-9]+$/;
     function f(t, n, r, a) {
       var i;

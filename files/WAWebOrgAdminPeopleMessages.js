@@ -190,15 +190,26 @@ __d(
         ? s._(/*BTDS*/ "", [s._param("person name", e)])
         : s._(/*BTDS*/ "", [s._param("person name", e)]);
     }
-    function I(e) {
+    function I(e, t) {
       return e === ""
         ? s._(/*BTDS*/ "")
-        : s._(/*BTDS*/ "", [
-            s._param(
-              "member name",
-              o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(e),
-            ),
-          ]);
+        : t === ""
+          ? s._(/*BTDS*/ "", [
+              s._param(
+                "member name",
+                o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(e),
+              ),
+            ])
+          : s._(/*BTDS*/ "", [
+              s._param(
+                "member name",
+                o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(e),
+              ),
+              s._param(
+                "organization name",
+                o("WAWebOrgAdminIsolatedText").isolateOrgAdminText(t),
+              ),
+            ]);
     }
     function T() {
       return s._(/*BTDS*/ "");

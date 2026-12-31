@@ -260,7 +260,8 @@ __d(
     }
     ((l.sortContactRowsForDisplay = m),
       (l.sortsWithoutProfiles = p),
-      (l.orderContactRowsByIds = _));
+      (l.orderContactRowsByIds = _),
+      (l.displayNameOf = S));
   },
   98,
 );

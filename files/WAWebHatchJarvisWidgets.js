@@ -176,11 +176,16 @@ __d(
       return {
         __typename: "GenAISpaceCardPrimitive",
         artifact_ref: l != null ? l : i,
-        can_open: l != null && !s,
+        can_open:
+          l != null &&
+          !s &&
+          o("WAWebHatchJsonReaders").readBool(e, "can_open") !== !1,
         display_name: i,
+        icon: o("WAWebHatchJsonReaders").readObject(e, "icon"),
         slug: l,
         source: "LOCAL",
         status: s ? "CONSTRUCTING" : "READY",
+        thumbnail: o("WAWebHatchJsonReaders").readObject(e, "thumbnail"),
       };
     }
     function E(e) {
@@ -225,45 +230,55 @@ __d(
       var t,
         n,
         r,
-        a = o("WAWebHatchBrowserTask").decodeHatchBrowserTask(e),
-        i = b(a == null ? void 0 : a.browserTaskID);
-      if (a == null || i == null) return null;
-      var l = o("WAWebHatchJsonReaders").readObject(e, "current_site"),
-        s = b(a.displayStatus),
-        u = b(a.status);
+        a,
+        i,
+        l = o("WAWebHatchBrowserTask").decodeHatchBrowserTask(e),
+        s = b(l == null ? void 0 : l.browserTaskID);
+      if (l == null || s == null) return null;
+      var u = o("WAWebHatchJsonReaders").readObject(e, "current_site"),
+        c = b(l.displayStatus),
+        d = b(l.status);
       return {
         __typename: "GenAIBrowserTaskPrimitive",
-        activity_title: b(a.activityTitle),
-        browser_task_id: i,
+        activity_title: b(l.activityTitle),
+        browser_task_id: s,
         current_site:
-          l != null
+          u != null
             ? {
                 __typename: "GenAIBrowserTaskSite",
-                domain: b(a.siteDomain),
-                page_title: b(a.pageTitle),
+                domain: b(l.siteDomain),
+                page_title: b(l.pageTitle),
                 url: o("WAWebHatchUrl").toWebUrl(
-                  o("WAWebHatchJsonReaders").readString(l, "url"),
+                  o("WAWebHatchJsonReaders").readString(u, "url"),
                 ),
               }
             : null,
-        preview_available: a.previewAvailable === !0,
-        state: ae(u, s),
-        status: u != null ? u : "",
-        status_label: s,
+        preview_available: l.previewAvailable === !0,
+        state:
+          (t = b(o("WAWebHatchJsonReaders").readString(e, "state"))) != null
+            ? t
+            : ae(d, c),
+        status: d != null ? d : "",
+        status_label:
+          (n = b(o("WAWebHatchJsonReaders").readString(e, "status_label"))) !=
+          null
+            ? n
+            : c,
+        terminal_reason: l.terminalReason,
         title:
-          (t =
-            (n = b(a.title)) != null
-              ? n
+          (r =
+            (a = b(l.title)) != null
+              ? a
               : b(
                   o("WAWebHatchJsonReaders").readString(
                     o("WAWebHatchJsonReaders").readObject(e, "latest_tab"),
                     "title",
                   ),
                 )) != null
-            ? t
-            : b(a.pageTitle),
-        updated_at_ms: a.updatedAtMs,
-        version: (r = a.version) != null ? r : 0,
+            ? r
+            : b(l.pageTitle),
+        updated_at_ms: l.updatedAtMs,
+        version: (i = l.version) != null ? i : 0,
       };
     }
     function D(e, t) {
@@ -724,11 +739,13 @@ __d(
                         ? "COMPLETED"
                         : e === "failed"
                           ? "FAILED"
-                          : e === "superseded"
-                            ? n === "needs_you"
-                              ? "NEEDS_USER"
-                              : "STOPPED"
-                            : "WORKING";
+                          : e === "stopped"
+                            ? "STOPPED"
+                            : e === "superseded"
+                              ? n === "needs_you"
+                                ? "NEEDS_USER"
+                                : "STOPPED"
+                              : "WORKING";
           })(ie(e));
     }
     function ie(e) {

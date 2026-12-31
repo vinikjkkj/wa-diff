@@ -37,7 +37,7 @@ __d(
       var b = u(),
         v =
           g != null ? g : o("BusinessLoginAuthUtils").getRequestIDForF3Login(),
-        S = o("CurrentUser").getAppID(),
+        S = r("CurrentUser").getAppID(),
         R = {
           create_business_manager: l,
           csrf_nonce: p,
