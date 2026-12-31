@@ -25,18 +25,14 @@ __d(
           (n.orderChats = function (t, n) {
             if (n !== this.$2) return t;
             if (this.$6 === void 0) {
-              var e, r, o;
-              ((this.$6 =
-                (e = (r = this.$1) == null ? void 0 : r.session.chatRanks(n)) !=
-                null
-                  ? e
-                  : null),
-                (o = this.$6) != null && o.size && (this.$5 = {}));
+              var e;
+              ((this.$6 = this.$8(n)),
+                (e = this.$6) != null && e.size && (this.$5 = {}));
             }
-            var a = this.$6;
-            return this.$1 == null || a == null || a.size === 0
+            var r = this.$6;
+            return this.$1 == null || r == null || r.size === 0
               ? t
-              : this.$1.runtime.orderChats(t, n, a);
+              : this.$1.runtime.orderChats(t, n, r);
           }),
           (n.chatOrder = function (t) {
             return t === this.$2 ? this.$5 : null;
@@ -52,6 +48,14 @@ __d(
               o != null && (this.$3 = { query: t, runtime: n, order: o });
             }
             return this.$3;
+          }),
+          (n.$8 = function (t) {
+            var e = this.$1;
+            return e == null ||
+              typeof e.session.chatRanks != "function" ||
+              typeof e.runtime.orderChats != "function"
+              ? null
+              : e.session.chatRanks(t);
           }),
           (n.$7 = async function () {
             this.$4 = !0;

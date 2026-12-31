@@ -28,8 +28,8 @@ __d(
         throw r("err")(
           "[CustomerManager] fetchCustomerProfile: chatJid must be a LID-based JID",
         );
-      var c = null,
-        d = await o(
+      var d = null,
+        m = await o(
           "WAWebCustomerManagerProfileRequest",
         ).runCustomerProfileRequest(
           "fetchCustomerProfile",
@@ -39,7 +39,7 @@ __d(
               { lid: u, includeCustomFields: l },
               babelHelpers.extends({}, e, {
                 getInlineDataReader: function (t) {
-                  c = t;
+                  d = t;
                 },
               }),
             );
@@ -50,21 +50,21 @@ __d(
             },
           },
         );
-      if (d == null || d.xfb_wa_customer_profile === void 0)
+      if (m == null || m.xfb_wa_customer_profile === void 0)
         throw new (o(
           "WAWebCustomerManagerMissingContainerError",
         ).CustomerManagerMissingContainerError)(
           "[CustomerManager] fetchCustomerProfile: incomplete response",
         );
-      var m = d.xfb_wa_customer_profile;
-      if (m == null) return null;
-      var p = m.etag;
-      if (p == null || p === "")
+      var p = m.xfb_wa_customer_profile;
+      if (p == null) return null;
+      var _ = p.etag;
+      if (_ == null || _ === "")
         throw r("err")(
           "[CustomerManager] fetchCustomerProfile: missing profile etag",
         );
-      var _ = m.last_updates,
-        f = _.map(function (e) {
+      var f = p.last_updates,
+        g = f.map(function (e) {
           var t = e.field_name,
             n = e.item_key,
             r = e.source,
@@ -76,55 +76,58 @@ __d(
             ts: o,
           };
         }),
-        g = _.flatMap(function (e) {
+        h = f.flatMap(function (e) {
           var t = e.field_name;
           return t != null && t !== "" ? [t] : [];
         });
       return {
         acquisitionSource: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
-        ).toProfileAcquisitionSourceId(m.acquisition_source),
-        address: m.address,
-        aiSummary: m.ai_summary,
-        birthday: o("WAWebCustomerProfileBirthday").parseBirthdayFromIso(m.dob),
-        birthdayIso: m.dob,
-        confirmedAppointmentDate: m.confirmed_appointment_date,
+        ).toProfileAcquisitionSourceId(p.acquisition_source),
+        address: c(p.address),
+        aiSummary: p.ai_summary,
+        birthday: o("WAWebCustomerProfileBirthday").parseBirthdayFromIso(p.dob),
+        birthdayIso: p.dob,
+        confirmedAppointmentDate: p.confirmed_appointment_date,
         customFieldValues: o(
           "WAWebContactManagerCustomerProfilesQuery",
         ).decodeCustomFieldValues(
-          m.custom_field_values,
-          r("nullthrows")(c, "fetchQuery resolved without a data reader"),
+          p.custom_field_values,
+          r("nullthrows")(d, "fetchQuery resolved without a data reader"),
         ),
-        etag: p,
-        email: m.email,
+        etag: _,
+        email: p.email,
         fieldUpdates: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
-        ).toFieldUpdates(f),
-        hasLeadStageUpdate: g.includes("lead_stage"),
+        ).toFieldUpdates(g),
+        hasLeadStageUpdate: h.includes("lead_stage"),
         hasUnparsableLeadStage: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
-        ).isUnparsableLeadStage(m.lead_stage),
-        lastOrderDescription: m.last_order,
+        ).isUnparsableLeadStage(p.lead_stage),
+        lastOrderDescription: c(p.last_order),
         leadStage: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
-        ).toLeadStageType(m.lead_stage),
+        ).toLeadStageType(p.lead_stage),
         modifiedAt: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
         ).latestUpdateTs(
-          _.map(function (e) {
+          f.map(function (e) {
             var t = e.ts;
             return t;
           }),
         ),
-        name: m.name,
+        name: p.name,
         orderPreferences: o("WAWebCustomerOrderPreferences").toOrderPreferences(
-          m.order_preferences,
+          p.order_preferences,
         ),
         orderPreferenceSlotUpdates: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
-        ).toOrderPreferenceSlotUpdates(f),
-        updatedFields: g.length === _.length ? g : void 0,
+        ).toOrderPreferenceSlotUpdates(g),
+        updatedFields: h.length === f.length ? h : void 0,
       };
+    }
+    function c(e) {
+      return (e == null ? void 0 : e.trim()) === "" ? "" : e;
     }
     l.fetchCustomerProfile = u;
   },

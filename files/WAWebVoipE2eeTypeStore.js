@@ -43,17 +43,13 @@ __d(
     function h(e, t) {
       t != null && e.groupCallSegmentIdx == null && (e.e2eeType = t);
     }
-    function y() {
-      (s.clear(), (u = null));
-    }
     ((l.recordCallE2eeSessionType = c),
       (l.getCallE2eeType = d),
       (l.noteInProgressCall = m),
       (l.getInProgressCallE2eeType = p),
       (l.resetInProgressCall = _),
       (l.stampCallE2eeType = g),
-      (l.stampE2eeType = h),
-      (l.resetCallE2eeTypesForTesting = y));
+      (l.stampE2eeType = h));
   },
   98,
 );

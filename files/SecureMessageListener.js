@@ -60,18 +60,18 @@ __d(
               if (!this.$5 && t.origin !== this.$1.location.origin) return;
             } else if (!this.isSupportedOrigin(this.$3, t.origin)) return;
             if (this.$2) {
-              var a = function (a) {
+              var o = function (o) {
                 if (e != null)
                   throw r("err")(
                     "Reply to an opaque frame using its MessagePort.",
                   );
-                o("SecurePostMessage").sendMessageToSpecificOrigin(
+                r("SecurePostMessage").sendMessageToSpecificOrigin(
                   t.source,
-                  a,
+                  o,
                   t.origin,
                 );
               };
-              this.$2(t, a);
+              this.$2(t, o);
             }
           }),
           (n.isSupportedOrigin = function (n, o) {

@@ -295,16 +295,18 @@ __d(
                     message: s._(/*BTDS*/ "", [s._param("person name", r)]),
                     success: !1,
                   }
-                : (e === "failed" || e === "skipped") && !t
-                  ? { message: s._(/*BTDS*/ ""), success: !1 }
-                  : e === "failed" || e === "skipped"
+                : e === "joined"
+                  ? { message: T(), success: !1 }
+                  : (e === "failed" || e === "skipped") && !t
                     ? { message: s._(/*BTDS*/ ""), success: !1 }
-                    : (function () {
-                        throw Error(
-                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            e,
-                        );
-                      })();
+                    : e === "failed" || e === "skipped"
+                      ? { message: s._(/*BTDS*/ ""), success: !1 }
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              e,
+                          );
+                        })();
     }
     function B(e, t, n) {
       if (e.includes("row_failed"))
@@ -312,29 +314,31 @@ __d(
       var r = e.filter(function (e) {
         return e === "removed" || e === "removed_unreconciled";
       }).length;
-      return r === e.length && e.includes("removed_unreconciled")
-        ? {
-            message: n
-              ? s._(/*BTDS*/ "", [s._plural(r, "number of people removed")])
-              : s._(/*BTDS*/ "", [s._plural(r, "number of people removed")]),
-            staysOnPage: !0,
-            success: !1,
-          }
-        : r !== e.length || !n
-          ? W(r, e.length)
-          : t
-            ? {
-                message: s._(/*BTDS*/ "", [
-                  s._plural(r, "number of people removed"),
-                ]),
-                success: !0,
-              }
-            : {
-                message: s._(/*BTDS*/ "", [
-                  s._plural(r, "number of people removed"),
-                ]),
-                success: !0,
-              };
+      return r === 0 && e.includes("joined")
+        ? { message: T(), success: !1 }
+        : r === e.length && e.includes("removed_unreconciled")
+          ? {
+              message: n
+                ? s._(/*BTDS*/ "", [s._plural(r, "number of people removed")])
+                : s._(/*BTDS*/ "", [s._plural(r, "number of people removed")]),
+              staysOnPage: !0,
+              success: !1,
+            }
+          : r !== e.length || !n
+            ? W(r, e.length)
+            : t
+              ? {
+                  message: s._(/*BTDS*/ "", [
+                    s._plural(r, "number of people removed"),
+                  ]),
+                  success: !0,
+                }
+              : {
+                  message: s._(/*BTDS*/ "", [
+                    s._plural(r, "number of people removed"),
+                  ]),
+                  success: !0,
+                };
     }
     function W(e, t) {
       return e === t

@@ -35,6 +35,17 @@ __d(
       e != null && (e.scrollTop = 0);
     }
     function m(e) {
+      return _(e) != null;
+    }
+    function p(e) {
+      var t = _(e);
+      return (
+        t == null || t.activate(),
+        t == null || t.requestFocus(),
+        t != null
+      );
+    }
+    function _(e) {
       var t,
         n,
         r =
@@ -44,7 +55,7 @@ __d(
               : n.children) != null
             ? t
             : [];
-      return r.some(function (t) {
+      return r.findLast(function (t) {
         var n = t.getNode();
         return (
           n != null &&
@@ -52,11 +63,11 @@ __d(
           t.getState() === o("WAWebUim").UIMState.ACTIVE &&
           !n.contains(e) &&
           !e.contains(n) &&
-          !p(n)
+          !f(n)
         );
       });
     }
-    function p(e) {
+    function f(e) {
       return (
         !o("WDSDialogBridge").isWDSDialogOpen() &&
         e.closest(o("WDSDialogBridge").WDS_DIALOG_OVERLAY_SELECTOR) != null
@@ -67,7 +78,8 @@ __d(
       (l.focusOrgAdminControl = u),
       (l.scrollToOrgAdminError = c),
       (l.scrollToOrgAdminListTop = d),
-      (l.isOrgAdminCovered = m));
+      (l.isOrgAdminCovered = m),
+      (l.focusOrgAdminLayerAbove = p));
   },
   98,
 );

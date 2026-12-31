@@ -462,6 +462,7 @@ __d(
       return c.jsx(r("WDSText.react"), {
         type: "Body1",
         colorName: "contentDefault",
+        dir: "auto",
         maxLines: 1,
         children: l,
       });
@@ -684,6 +685,7 @@ __d(
               return c.jsx(r("WDSText.react"), {
                 type: "Body1",
                 colorName: "contentDefault",
+                dir: "auto",
                 maxLines: 1,
                 children: (t = e.item.leadData.email) != null ? t : "\u2014",
               });
@@ -693,6 +695,7 @@ __d(
               return c.jsx(r("WDSText.react"), {
                 type: "Body1",
                 colorName: "contentDefault",
+                dir: "auto",
                 maxLines: 1,
                 children: (t = e.item.leadData.address) != null ? t : "\u2014",
               });
@@ -728,6 +731,7 @@ __d(
                 return c.jsx(r("WDSText.react"), {
                   type: "Body1",
                   colorName: "contentDefault",
+                  dir: "auto",
                   maxLines: 1,
                   children:
                     (t = e.item.leadData.lastOrderDescription) != null
@@ -782,6 +786,7 @@ __d(
         return c.jsx(r("WDSText.react"), {
           type: "Body2",
           colorName: "contentDefault",
+          dir: "auto",
           maxLines: 1,
           children: o(
             "WAWebCustomerManagerCustomFieldDisplay",

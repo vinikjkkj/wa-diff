@@ -245,26 +245,20 @@ __d(
         : { endIndex: t, lineEnding: "LF" };
     }
     function k(e, t) {
-      for (var n = [1], r = !0, o = !1, a = 1, i = 0; i < e.length; i++) {
-        var l = e[i];
-        o
-          ? l === '"'
-            ? e[i + 1] === '"'
-              ? i++
-              : (o = !1)
-            : (l === "\r" ||
-                l ===
-                  `
-`) &&
-              ((i = E(e, i).endIndex), a++)
-          : l === "\r" ||
-              l ===
-                `
+      for (var n = [1], r = !0, o = 1, a = 0; a < e.length; a++) {
+        var i = e[a];
+        if (
+          i === "\r" ||
+          i ===
+            `
 `
-            ? ((i = E(e, i).endIndex), a++, n.push(a), (r = !0))
-            : l === t
-              ? (r = !0)
-              : (l === '"' && r && (o = !0), (r = !1));
+        )
+          ((a = E(e, a).endIndex), o++, n.push(o), (r = !0));
+        else if (i === t) r = !0;
+        else if (i === '"' && r) {
+          var l = S(e, a + 1, o, t);
+          ((a = l.endIndex), (o = l.physicalRow), (r = !1));
+        } else r = !1;
       }
       return n;
     }

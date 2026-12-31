@@ -222,24 +222,34 @@ __d(
         status: "validation_error",
       };
     }
-    async function ie(e, t) {
-      var n = await le(e, t),
-        o = (n == null ? void 0 : n.status) === "stale" ? await le(e, t) : n;
-      if (o != null && o.status !== "success")
+    async function ie(e, t, n) {
+      n === void 0 && (n = new Set());
+      var o = function () {
+          return le(e, t, n);
+        },
+        a = await o(),
+        i = (a == null ? void 0 : a.status) === "stale" ? await o() : a;
+      if (i != null && i.status !== "success")
         throw r("err")(
-          o.status === "stale" ? "STALE_ROSTER_VERSION" : o.errorReason,
+          i.status === "stale" ? "STALE_ROSTER_VERSION" : i.errorReason,
         );
     }
-    async function le(e, t) {
-      var n = await oe(e),
-        o = n.version;
-      if (n.isTruncated || o == null)
+    async function le(e, t, n) {
+      var o = await oe(e),
+        a = o.version;
+      if (o.isTruncated || a == null)
         throw r("err")("NOT_FOUND_OR_UNAVAILABLE");
-      var a = new Set(t),
-        i = n.entries.flatMap(function (e) {
-          return a.has(e.id) ? [{ entry: e, type: "remove" }] : [];
+      var i = function (t) {
+        var e = t.id,
+          r = t.memberLID;
+        return r != null && n.has(e);
+      };
+      if (o.entries.some(i)) throw r("err")("ROSTER_ENTRY_JOINED");
+      var l = new Set(t),
+        s = o.entries.flatMap(function (e) {
+          return l.has(e.id) ? [{ entry: e, type: "remove" }] : [];
         });
-      return i.length === 0 ? null : await ae(e, o, [], i);
+      return s.length === 0 ? null : await ae(e, a, [], s);
     }
     async function se(e, t, n) {
       var a,

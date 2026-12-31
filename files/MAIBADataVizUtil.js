@@ -380,14 +380,14 @@ __d(
           return function (e) {
             if (e === "N/A") return e;
             if (typeof e == "number")
-              return r("AdsCurrencyFormatter").replaceWithSymbol(
+              return o("AdsCurrencyFormatter").replaceWithSymbol(
                 n != null ? n : J(),
                 re(e),
               );
             if (!ne(e)) return e;
             var t = Number(e.trim());
             return Number.isFinite(t)
-              ? r("AdsCurrencyFormatter").replaceWithSymbol(
+              ? o("AdsCurrencyFormatter").replaceWithSymbol(
                   n != null ? n : J(),
                   re(t),
                 )
@@ -415,7 +415,7 @@ __d(
             return e === "N/A"
               ? e
               : j(e, function (e) {
-                  return r("AdsCurrencyFormatter").replaceWithSymbol(l, te(e));
+                  return o("AdsCurrencyFormatter").replaceWithSymbol(l, te(e));
                 });
           };
         } else if (a === y.INTEGER || a === y.INT || a === y.FLOAT)
@@ -431,7 +431,7 @@ __d(
         var n = t != null ? t : J();
         return function (e) {
           return j(e, function (e) {
-            return r("AdsCurrencyFormatter").replaceWithSymbol(
+            return o("AdsCurrencyFormatter").replaceWithSymbol(
               n,
               Number.isInteger(e) ? e.toFixed(0) : e.toFixed(2),
             );

@@ -15,7 +15,7 @@ __d(
                 : Number.isInteger(e)
                   ? e.toFixed(0)
                   : e.toFixed(2);
-            return r("AdsCurrencyFormatter").replaceWithSymbol(n, t);
+            return o("AdsCurrencyFormatter").replaceWithSymbol(n, t);
           };
         if (a === "PERCENTAGE")
           return function (t) {

@@ -32,51 +32,51 @@ __d(
       v = s._(/*BTDS*/ "");
     function S(e, t) {
       var n = function (n) {
-        return r("AdsCurrencyFormatter").formatCurrency(t, n);
+        return o("AdsCurrencyFormatter").formatCurrency(t, n);
       };
       return s._(/*BTDS*/ "", [s._param("budget", n(e))]);
     }
     function R(e, t) {
       var n = function (n) {
-        return r("AdsCurrencyFormatter").formatCurrency(t, n);
+        return o("AdsCurrencyFormatter").formatCurrency(t, n);
       };
       return s._(/*BTDS*/ "", [s._param("budget", n(e))]);
     }
-    function L(e, t, n, a) {
-      if (a) {
-        var i = o(
+    function L(e, t, n, r) {
+      if (r) {
+        var a = o(
             "AdsClickToMessageBudgetGuidanceUtils",
           ).getFormattedBudgetRange(e, n),
-          l = i.formattedLower,
-          u = i.formattedUpper;
+          i = a.formattedLower,
+          l = a.formattedUpper;
         return s._(/*BTDS*/ "", [
-          s._param("lowerBudget", l),
-          s._param("upperBudget", u),
+          s._param("lowerBudget", i),
+          s._param("upperBudget", l),
           s._param("optimalConversations", t),
         ]);
       }
-      var c = r("AdsCurrencyFormatter").formatCurrency(n, e);
+      var u = o("AdsCurrencyFormatter").formatCurrency(n, e);
       return s._(/*BTDS*/ "", [
-        s._param("optimalBudget", c),
+        s._param("optimalBudget", u),
         s._param("optimalConversations", t),
       ]);
     }
-    function E(e, t, n, a) {
-      if (a) {
-        var i = o(
+    function E(e, t, n, r) {
+      if (r) {
+        var a = o(
             "AdsClickToMessageBudgetGuidanceUtils",
           ).getFormattedBudgetRange(e, n),
-          l = i.formattedLower,
-          u = i.formattedUpper;
+          i = a.formattedLower,
+          l = a.formattedUpper;
         return s._(/*BTDS*/ "", [
-          s._param("lowerBudget", l),
-          s._param("upperBudget", u),
+          s._param("lowerBudget", i),
+          s._param("upperBudget", l),
           s._param("optimalConversations", t),
         ]);
       }
-      var c = r("AdsCurrencyFormatter").formatCurrency(n, e);
+      var u = o("AdsCurrencyFormatter").formatCurrency(n, e);
       return s._(/*BTDS*/ "", [
-        s._param("optimalBudget", c),
+        s._param("optimalBudget", u),
         s._param("optimalConversations", t),
       ]);
     }
