@@ -1,7 +1,7 @@
 __d(
   "BladeRunnerTypes",
   [],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i) {
     var e = {
         REQUEST: 1,
         DATA: 2,
@@ -10,8 +10,8 @@ __d(
         REWRITE_REQUEST: 5,
         LOG: 6,
       },
-      s = { BLADE_RUNNER: 1, GATEWAY: 2 };
-    ((l.StreamFrameType = e), (l.StreamRequestType = s));
+      l = { BLADE_RUNNER: 1, GATEWAY: 2 };
+    ((i.StreamFrameType = e), (i.StreamRequestType = l));
   },
-  98,
+  66,
 );

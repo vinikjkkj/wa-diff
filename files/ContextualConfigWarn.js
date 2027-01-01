@@ -1,10 +1,12 @@
 __d(
   "ContextualConfigWarn",
-  [],
-  function (t, n, r, o, a, i) {
+  ["FBLogger"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {}
-    i.default = e;
+    function e(e) {
+      r("FBLogger")("contextual_config").warn(e);
+    }
+    l.default = e;
   },
-  66,
+  98,
 );

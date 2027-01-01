@@ -1,91 +1,74 @@
 __d(
   "DGWInternalCertPriming",
-  ["Promise", "asyncToGeneratorRuntime"],
+  [],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e,
-      l = new Set(["gateway.internalfb.com"]),
-      s = 4e3,
-      u = new Map(),
-      c = new Map();
-    function d(e) {
+    var e = new Set(["gateway.internalfb.com", "gateway.internalmeta.com"]),
+      l = 4e3,
+      s = new Map(),
+      u = new Map();
+    function c(t) {
       try {
-        var t = new URL(e);
-        return t.protocol === "wss:" && l.has(t.hostname) ? t.host : null;
+        var n = new URL(t);
+        return n.protocol === "wss:" && e.has(n.hostname) ? n.host : null;
       } catch (e) {
         return null;
       }
     }
-    function m(e) {
-      return d(e) != null;
+    function d(e) {
+      return c(e) != null;
     }
-    function p(t) {
-      var r = t.replace(/^wss:/i, "https:");
-      return new (e || (e = n("Promise")))(function (e) {
-        var t = Reflect.get(globalThis, "clearTimeout"),
-          n = Reflect.get(globalThis, "setTimeout"),
+    function m(e) {
+      var t = e.replace(/^wss:/i, "https:");
+      return new Promise(function (e) {
+        var n = Reflect.get(globalThis, "clearTimeout"),
+          r = Reflect.get(globalThis, "setTimeout"),
           o = !1,
           a = function (r) {
-            o || ((o = !0), t(i), e(r));
+            o || ((o = !0), n(i), e(r));
           },
-          i = n(function () {
+          i = r(function () {
             return a(!1);
-          }, s);
+          }, l);
         try {
-          var l = new XMLHttpRequest();
-          ((l.onloadend = function () {
+          var s = new XMLHttpRequest();
+          ((s.onloadend = function () {
             return a(!0);
           }),
-            l.open("GET", r),
-            (l.withCredentials = !0),
-            l.send());
+            s.open("GET", t),
+            (s.withCredentials = !0),
+            s.send());
         } catch (e) {
           a(!1);
         }
       });
     }
-    function _(e) {
-      return f.apply(this, arguments);
+    async function p(e) {
+      var t = c(e);
+      if (t == null) return !1;
+      var n = s.get(t);
+      if (n != null) return (await n, !1);
+      var r = m(e);
+      s.set(t, r);
+      var o = await r;
+      return (!o && s.get(t) === r && s.delete(t), !0);
     }
-    function f() {
+    async function _(e) {
+      var t = c(e);
+      if (t == null) return !1;
+      var n = u.get(t);
+      if (n != null) return (await n, !1);
+      var r = m(e);
+      (u.set(t, r), s.set(t, r));
+      var o = await r;
       return (
-        (f = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          var t = d(e);
-          if (t == null) return !1;
-          var n = u.get(t);
-          if (n != null) return (yield n, !1);
-          var r = p(e);
-          u.set(t, r);
-          var o = yield r;
-          return (!o && u.get(t) === r && u.delete(t), !0);
-        })),
-        f.apply(this, arguments)
+        o || (u.get(t) === r && u.delete(t), s.get(t) === r && s.delete(t)),
+        !0
       );
     }
-    function g(e) {
-      return h.apply(this, arguments);
-    }
-    function h() {
-      return (
-        (h = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          var t = d(e);
-          if (t == null) return !1;
-          var n = c.get(t);
-          if (n != null) return (yield n, !1);
-          var r = p(e);
-          (c.set(t, r), u.set(t, r));
-          var o = yield r;
-          return (
-            o || (c.get(t) === r && c.delete(t), u.get(t) === r && u.delete(t)),
-            !0
-          );
-        })),
-        h.apply(this, arguments)
-      );
-    }
-    ((i.shouldPrimeInternalCert = m),
-      (i.primeInternalCertOnce = _),
-      (i.primeInternalCertForRetryOnce = g));
+    ((i.shouldPrimeInternalCert = d),
+      (i.primeInternalCertOnce = p),
+      (i.primeInternalCertForRetryOnce = _));
   },
   66,
 );

@@ -1,37 +1,35 @@
 __d(
   "DGWH2SessionPriming",
-  ["Promise", "asyncToGeneratorRuntime"],
+  [],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e,
-      l = "gateway.",
-      s = "gateway.internalfb.com",
-      u = 2e3,
-      c = new Map(),
-      d = new Map();
-    function m(e) {
+    var e = "gateway.",
+      l = new Set(["gateway.internalfb.com", "gateway.internalmeta.com"]),
+      s = 2e3,
+      u = new Map(),
+      c = new Map();
+    function d(t) {
       try {
-        var t = new URL(e),
-          n = t.hostname.replace(/\.$/, "");
-        return t.protocol === "wss:" && n.startsWith(l) && n !== s
-          ? "https://" + t.host
+        var n = new URL(t),
+          r = n.hostname.replace(/\.$/, "");
+        return n.protocol === "wss:" && r.startsWith(e) && !l.has(r)
+          ? "https://" + n.host
           : null;
       } catch (e) {
         return null;
       }
     }
-    function p(e) {
-      return m(e) != null;
+    function m(e) {
+      return d(e) != null;
     }
-    function _(t) {
-      var r = c.get(t);
-      if (r != null) return r;
-      if (typeof globalThis.fetch != "function")
-        return (e || (e = n("Promise"))).resolve(!1);
-      var o;
+    function p(e) {
+      var t = u.get(e);
+      if (t != null) return t;
+      if (typeof globalThis.fetch != "function") return Promise.resolve(!1);
+      var n;
       try {
-        o = globalThis
-          .fetch(t + "/", {
+        n = globalThis
+          .fetch(e + "/", {
             credentials: "include",
             method: "HEAD",
             mode: "no-cors",
@@ -44,57 +42,49 @@ __d(
               return !1;
             },
           )
-          .then(function (e) {
-            return (c.get(t) === o && c.delete(t), e);
+          .then(function (t) {
+            return (u.get(e) === n && u.delete(e), t);
           });
-      } catch (t) {
-        return (e || (e = n("Promise"))).resolve(!1);
+      } catch (e) {
+        return Promise.resolve(!1);
       }
-      return (c.set(t, o), o);
+      return (u.set(e, n), n);
+    }
+    async function _(e) {
+      var t = d(e);
+      if (t == null || c.has(t)) return !1;
+      var n = Reflect.get(globalThis, "clearTimeout"),
+        r = Reflect.get(globalThis, "setTimeout"),
+        o,
+        a = new Promise(function (e) {
+          o = r(function () {
+            return e(!1);
+          }, s);
+        });
+      try {
+        return await Promise.race([p(t), a]);
+      } finally {
+        o != null && n(o);
+      }
     }
     function f(e) {
-      return g.apply(this, arguments);
-    }
-    function g() {
-      return (
-        (g = n("asyncToGeneratorRuntime").asyncToGenerator(function* (t) {
-          var r = m(t);
-          if (r == null || d.has(r)) return !1;
-          var o = Reflect.get(globalThis, "clearTimeout"),
-            a = Reflect.get(globalThis, "setTimeout"),
-            i,
-            l = new (e || (e = n("Promise")))(function (e) {
-              i = a(function () {
-                return e(!1);
-              }, u);
-            });
-          try {
-            return yield (e || (e = n("Promise"))).race([_(r), l]);
-          } finally {
-            i != null && o(i);
-          }
-        })),
-        g.apply(this, arguments)
-      );
-    }
-    function h(e) {
       var t,
-        n = m(e);
+        n = d(e);
       if (n == null) return function () {};
-      d.set(n, ((t = d.get(n)) != null ? t : 0) + 1);
+      c.set(n, ((t = c.get(n)) != null ? t : 0) + 1);
       var r = !1;
       return function () {
         var e;
         if (!r) {
           r = !0;
-          var t = ((e = d.get(n)) != null ? e : 1) - 1;
-          t > 0 ? d.set(n, t) : d.delete(n);
+          var t = ((e = c.get(n)) != null ? e : 1) - 1;
+          t > 0 ? c.set(n, t) : c.delete(n);
         }
       };
     }
-    ((i.shouldPrimeH2Session = p),
-      (i.primeH2Session = f),
-      (i.trackOpenPrimedTransport = h));
+    ((i.shouldPrimeH2Session = m),
+      (i.primeH2Session = _),
+      (i.trackOpenPrimedTransport = f));
   },
   66,
 );

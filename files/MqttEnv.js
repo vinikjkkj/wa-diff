@@ -37,6 +37,9 @@ __d(
           (t.setIsUserLoggedInNow = function (t) {
             this.$2 = t;
           }),
+          (t.isMqttDisabled = function () {
+            return o("MqttEnvWebSocket").isMqttDisabledByEnv();
+          }),
           (t.clearTimeout = function (t) {
             if (this.$3 != null) {
               this.$3(t);

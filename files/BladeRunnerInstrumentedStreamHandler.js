@@ -78,7 +78,9 @@ __d(
                   ".s",
               );
             }
-            window.clearTimeout(this.$BladeRunnerInstrumentedStreamHandler$p_5);
+            globalThis.clearTimeout(
+              this.$BladeRunnerInstrumentedStreamHandler$p_5,
+            );
           }),
           n
         );

@@ -1,27 +1,24 @@
 __d(
   "generateLiteTypedLogger",
-  ["Banzai", "JstlMigrationFalcoEvent", "getDataWithLoggerOptions"],
+  ["JstlMigrationFalcoEvent", "getDataWithLoggerOptions"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t, n) {
-      var o = e.split(":")[0],
-        a = e.split(":")[1];
-      o == "logger"
-        ? r("JstlMigrationFalcoEvent").log(function () {
-            return { logger_config_name: a, payload: t };
-          })
-        : r("Banzai").post(e, t, n);
+      var o = r("getDataWithLoggerOptions")(t, n);
+      return function () {
+        return { logger_config_name: e, payload: o };
+      };
     }
     function s(t) {
       return {
         log: function (o, a) {
-          e(t, r("getDataWithLoggerOptions")(o, a), r("Banzai").BASIC);
+          r("JstlMigrationFalcoEvent").log(e(t, o, a));
         },
         logVital: function (o, a) {
-          e(t, r("getDataWithLoggerOptions")(o, a), r("Banzai").VITAL);
+          r("JstlMigrationFalcoEvent").logImmediately(e(t, o, a));
         },
         logImmediately: function (o, a) {
-          e(t, r("getDataWithLoggerOptions")(o, a), { signal: !0 });
+          r("JstlMigrationFalcoEvent").logCritical(e(t, o, a));
         },
       };
     }

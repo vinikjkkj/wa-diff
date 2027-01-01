@@ -17,7 +17,7 @@ __d(
             );
           var n = new (r("Deferred"))(),
             o = Date.now(),
-            a = window.setTimeout(function () {
+            a = globalThis.setTimeout(function () {
               e.$2.has(t) &&
                 e.reject(
                   t,
@@ -68,7 +68,7 @@ __d(
           return e;
         }),
         (t.$6 = function (t) {
-          (window.clearTimeout(t.timeoutId), this.$2.delete(t.id));
+          (globalThis.clearTimeout(t.timeoutId), this.$2.delete(t.id));
         }),
         (t.$5 = function (t) {
           return this.$2.get(t);

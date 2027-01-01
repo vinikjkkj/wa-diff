@@ -1,11 +1,11 @@
 __d(
   "StreamRetryState",
-  [],
-  function (t, n, r, o, a, i) {
+  ["InsecureRandom"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 1e3,
-      l = 120 * 1e3,
-      s = (function () {
+      s = 120 * 1e3,
+      u = (function () {
         function t() {
           this.$1 = 0;
         }
@@ -22,16 +22,16 @@ __d(
           }),
           (n.getBackoffDelayMs = function () {
             if (this.$1 <= 1) return 0;
-            if (this.$1 === 2) return e * Math.random();
+            if (this.$1 === 2) return e * r("InsecureRandom").random();
             var t = e * Math.pow(2, this.$1 - 3),
-              n = t * Math.random(),
-              r = t + n;
-            return Math.min(r, l);
+              n = t * r("InsecureRandom").random(),
+              o = t + n;
+            return Math.min(o, s);
           }),
           t
         );
       })();
-    i.default = s;
+    l.default = u;
   },
-  66,
+  98,
 );

@@ -88,7 +88,8 @@ __d(
             this.$11.bumpCounter("logged_out_init");
             return;
           }
-          (this.$10.addHook(this.$16),
+          o("MqttEnv").Env.isMqttDisabled() ||
+            (this.$10.addHook(this.$16),
             this.$10.addHook(
               new (r("IrisSubscribeChecker"))(function () {
                 return t.$4.size > 0;

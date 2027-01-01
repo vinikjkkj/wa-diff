@@ -2,7 +2,7 @@ __d(
   "FbtEnv",
   [
     "FbtErrorListenerWWW",
-    "FbtHooks",
+    "FbtHooksImpl",
     "IntlViewerContext",
     "cr:7730",
     "getFbsResult",
@@ -13,13 +13,12 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = r("requireDeferred")("FbtLogging").__setRef("FbtEnv"),
-      u = !1;
-    function c() {
-      u ||
-        ((u = !0),
-        (e || (e = n("FbtHooks"))).register({
+    var e = r("requireDeferred")("FbtLogging").__setRef("FbtEnv"),
+      s = !1;
+    function u() {
+      s ||
+        ((s = !0),
+        n("FbtHooksImpl").register({
           errorListener: function (t) {
             return new (r("FbtErrorListenerWWW"))(t);
           },
@@ -30,16 +29,16 @@ __d(
           getViewerContext: function () {
             return r("IntlViewerContext");
           },
-          logImpression: function (t) {
+          logImpression: function (n) {
             return r("promiseDone")(
-              s.load().then(function (e) {
-                e.logImpression == null || e.logImpression(t);
+              e.load().then(function (e) {
+                e.logImpression == null || e.logImpression(n);
               }),
             );
           },
         }));
     }
-    l.setupOnce = c;
+    l.setupOnce = u;
   },
   98,
 );

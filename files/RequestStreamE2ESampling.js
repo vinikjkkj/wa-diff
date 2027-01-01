@@ -1,6 +1,6 @@
 __d(
   "RequestStreamE2ESampling",
-  ["invariant", "uuidv4"],
+  ["invariant", "InsecureRandom", "uuidv4"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e) {
@@ -43,15 +43,15 @@ __d(
       for (var s of Object.keys(t).sort()) l[s] = t[s];
       return JSON.stringify(l);
     }
-    function d(t, n, r, o, a) {
-      r &&
-        ((!r.requestId.includes("/") && !r.requestId.includes("#")) ||
+    function d(t, n, o, a, i) {
+      o &&
+        ((!o.requestId.includes("/") && !o.requestId.includes("#")) ||
           s(0, 41721));
-      var i = u(t, n.method, a != null ? a : 1);
-      return i !== 0 && Math.random() * i < 1
-        ? c(n, r || { requestId: "" }, i, o)
-        : e(r)
-          ? c(n, r || { requestId: "" }, null, o)
+      var l = u(t, n.method, i != null ? i : 1);
+      return l !== 0 && r("InsecureRandom").random() * l < 1
+        ? c(n, o || { requestId: "" }, l, a)
+        : e(o)
+          ? c(n, o || { requestId: "" }, null, a)
           : "";
     }
     ((l.isForceLogged = e),

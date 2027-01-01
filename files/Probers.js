@@ -18,14 +18,14 @@ __d(
             var e = this;
             (this.stop(),
               this.$5++,
-              (this.$6 = window.setTimeout(function () {
+              (this.$6 = globalThis.setTimeout(function () {
                 return e.$7();
               }, this.$4)));
           }),
           (t.stop = function () {
             (this.$5++,
               this.$6 != null &&
-                (window.clearTimeout(this.$6), (this.$6 = null)));
+                (globalThis.clearTimeout(this.$6), (this.$6 = null)));
           }),
           (t.$7 = function () {
             var e = this,
@@ -41,7 +41,7 @@ __d(
               )
               .finally(function () {
                 t === e.$5 &&
-                  (e.$6 = window.setTimeout(function () {
+                  (e.$6 = globalThis.setTimeout(function () {
                     return e.$7();
                   }, e.$4));
               });
@@ -62,11 +62,11 @@ __d(
             var t = this;
             if (this.$3 != null) return this.$3;
             var n = new AbortController(),
-              r = window.setTimeout(function () {
+              r = globalThis.setTimeout(function () {
                 return n.abort();
               }, e);
             return (
-              (this.$3 = window
+              (this.$3 = globalThis
                 .fetch(this.$2, {
                   signal: n.signal,
                   cache: "no-store",
@@ -79,7 +79,7 @@ __d(
                   return !1;
                 })
                 .finally(function () {
-                  (window.clearTimeout(r), (t.$3 = null));
+                  (globalThis.clearTimeout(r), (t.$3 = null));
                 })),
               this.$3
             );

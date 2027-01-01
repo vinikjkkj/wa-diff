@@ -16,33 +16,30 @@ __d(
     "GroupedStream",
     "IDGWLoggingContext",
     "NoOpDGWLoggingContext",
-    "Promise",
     "Random",
     "Run",
     "StreamIdGenerator",
-    "asyncToGeneratorRuntime",
     "err",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = !1,
-      u = function (t, n, a, i, l) {
+    var e = !1,
+      s = function (t, n, a, i, l) {
         var e = this;
         ((this.groupedStream = t),
-          (this.$1 = window.setTimeout(function () {
+          (this.$1 = globalThis.setTimeout(function () {
             a(r("err")(o("DGWStream").StreamError.ESTABLISHMENT_TIMEOUT));
           }, i)),
           (this.handleEstablishFrameReceived = function () {
-            (window.clearTimeout(e.$1), n(e.groupedStream));
+            (globalThis.clearTimeout(e.$1), n(e.groupedStream));
           }),
           (this.abortStream = function (e) {
             (l(), a(r("err")(e)));
           }));
       },
-      c = (function () {
-        function t(e, n, a, i, l, s, u, c, d) {
+      u = (function () {
+        function e(t, n, a, i, l, s, u, c, d) {
           var m = this,
             p;
           ((this.$19 = -1),
@@ -166,7 +163,7 @@ __d(
                 fbId: i.fbId,
                 tier: i.tier,
                 loggingId: (h = i.loggingId) != null ? h : void 0,
-                headers: t.__prefixAppHeaders(i.headers),
+                headers: e.__prefixAppHeaders(i.headers),
                 endpoint: i.connectEndpoint,
                 serviceId: i.serviceId,
                 regionHint: (y = i.regionHint) != null ? y : void 0,
@@ -198,7 +195,7 @@ __d(
                 m.$18.putBackStreamId(b);
               },
             );
-          } else this.$1 = n(e);
+          } else this.$1 = n(t);
           (this.$23.streamRequested(i.serviceId),
             this.$25.qplMarkerStart(
               o("IDGWLoggingContext").QPLEvent.STREAM_GROUP_TRANSPORT,
@@ -211,9 +208,9 @@ __d(
               },
             }));
         }
-        var a = t.prototype;
+        var t = e.prototype;
         return (
-          (a.send = function (t) {
+          (t.send = function (t) {
             try {
               return (this.$1.send(t), !0);
             } catch (e) {
@@ -227,7 +224,7 @@ __d(
               );
             }
           }),
-          (a.close = function () {
+          (t.close = function () {
             var e;
             (this.$23.streamClosed(this.$15.serviceId),
               this.__markerPoint("teardown"),
@@ -239,7 +236,7 @@ __d(
               this.$16(),
               this.$1.close());
           }),
-          (a.onClose = function (t) {
+          (t.onClose = function (t) {
             var e;
             (this.$23.streamClosed(this.$15.serviceId),
               this.__markerPoint("abort"),
@@ -248,10 +245,10 @@ __d(
               (e = this.$11) == null || e.cancel(),
               this.$1.close(t));
           }),
-          (a.abort = function (t, n, r, o, a) {
+          (t.abort = function (t, n, r, o, a) {
             this.$27(t, n, r, o, a, !1);
           }),
-          (a.deauth = function () {
+          (t.deauth = function () {
             this.$27(
               o("DGWStreamGroupCallbacks").DGWStreamGroupError.TRANSPORT_DEAUTH,
               o("DGWStream").StreamError.DEAUTH,
@@ -261,7 +258,7 @@ __d(
               !0,
             );
           }),
-          (a.$27 = function (t, n, a, i, l, s) {
+          (t.$27 = function (t, n, a, i, l, s) {
             var e = this;
             if (!this.$8)
               if (
@@ -312,142 +309,116 @@ __d(
                 o("DGWBestEffortCallbacks").runCallbacksBestEffort(d, m);
               }
           }),
-          (a.$30 = function (t) {
+          (t.$30 = function (t) {
             this.$15.streamGroupCallbacks.onStreamGroupError(t);
           }),
-          (a.$28 = function (t, n) {
+          (t.$28 = function (t, n) {
             t.__transportCloseHook(n);
           }),
-          (a.$29 = function (t, n) {
+          (t.$29 = function (t, n) {
             t.abortStream(n);
           }),
-          (t.getTransportWithInitialStream = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, n, r, a, i, l, s) {
-                yield o("DGWUtils").DGWCodec.initialize();
-                var u = new (o("DGWTransportEvents").DGWTransportEvents)(a);
-                u.transportEstablishmentPending();
-                var c = function () {
-                  return t.$31("", r, u, i, a, e, n, s);
-                };
-                try {
-                  var d = yield o(
-                      "DGWExponentialBackoff",
-                    ).callWithExponentialBackoff(c, l),
-                    m =
-                      s != null
-                        ? s(e.loggingId, e.disableFalcoLogging)
-                        : new (o(
-                            "NoOpDGWLoggingContext",
-                          ).NoOpDGWLoggingContext)(),
-                    p =
-                      d.$17 != null ? d.$17 : d.establishGroupedStream(n, e, m);
-                  return { transport: d, streamPromise: p };
-                } catch (e) {
-                  throw e;
-                }
+          (e.getTransportWithInitialStream = async function (
+            n,
+            r,
+            a,
+            i,
+            l,
+            s,
+            u,
+          ) {
+            await o("DGWUtils").DGWCodec.initialize();
+            var t = new (o("DGWTransportEvents").DGWTransportEvents)(i);
+            t.transportEstablishmentPending();
+            var c = function () {
+              return e.$31("", a, t, l, i, n, r, u);
+            };
+            try {
+              var d = await o(
+                  "DGWExponentialBackoff",
+                ).callWithExponentialBackoff(c, s),
+                m =
+                  u != null
+                    ? u(n.loggingId, n.disableFalcoLogging)
+                    : new (o("NoOpDGWLoggingContext").NoOpDGWLoggingContext)(),
+                p = d.$17 != null ? d.$17 : d.establishGroupedStream(r, n, m);
+              return { transport: d, streamPromise: p };
+            } catch (e) {
+              throw e;
+            }
+          }),
+          (e.getTransport_DEPRECATED = async function (n, r, a, i, l, s) {
+            await o("DGWUtils").DGWCodec.initialize();
+            var t = new (o("DGWTransportEvents").DGWTransportEvents)(a);
+            t.transportEstablishmentPending();
+            var u = function () {
+              return e.$31(n, r, t, i, a, void 0, void 0, s);
+            };
+            try {
+              return await o(
+                "DGWExponentialBackoff",
+              ).callWithExponentialBackoff(u, l);
+            } catch (e) {
+              throw e;
+            }
+          }),
+          (t.establishGroupedStream = async function (t, n, a, i, l, s) {
+            var e = this;
+            l === void 0 && (l = !0);
+            var u = this.getStreamId(),
+              c = this.createEstablishStreamFrame(u, n),
+              d = this.__createGroupedStream(u, t, n, a);
+            (d.__markerAnnotate({
+              string: {
+                serviceId: this.$15.serviceId,
+                streamGroupId: this.$15.loggingId,
+                streamId: n.streamTraceId,
+              },
+            }),
+              s != null && d.__markerAnnotate(s));
+            var m = this.waitForEstablishStream(
+              u,
+              d,
+              n,
+              function (t) {
+                e.$5.set(u, t);
+              },
+              function () {
+                e.$18.putBackStreamId(u);
               },
             );
-            function r(t, n, r, o, a, i, l) {
-              return e.apply(this, arguments);
+            if (i != null) {
+              var p;
+              (d.__markerPoint("send_payload_start"),
+                d.__markerAnnotate({
+                  int: { establishStreamPayloadSize: i.byteLength },
+                }));
+              var _ = (p = n.ackTimeoutMs) != null ? p : 3e4,
+                f = l ? await d.sendFrame(c, i, _) : d.sendFrameAndForget(c, i);
+              return f
+                ? (d.__markerPoint("send_payload_end"),
+                  d.__endMarker(o("IDGWLoggingContext").QPLResult.SUCCESS),
+                  Promise.resolve(d))
+                : (d.__endMarker(o("IDGWLoggingContext").QPLResult.FAIL),
+                  Promise.reject(
+                    r("err")("Failed to send data when establishing stream"),
+                  ));
             }
-            return r;
-          })()),
-          (t.getTransport_DEPRECATED = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, n, r, a, i, l) {
-                yield o("DGWUtils").DGWCodec.initialize();
-                var s = new (o("DGWTransportEvents").DGWTransportEvents)(r);
-                s.transportEstablishmentPending();
-                var u = function () {
-                  return t.$31(e, n, s, a, r, void 0, void 0, l);
-                };
-                try {
-                  return yield o(
-                    "DGWExponentialBackoff",
-                  ).callWithExponentialBackoff(u, i);
-                } catch (e) {
-                  throw e;
-                }
-              },
-            );
-            function r(t, n, r, o, a, i) {
-              return e.apply(this, arguments);
-            }
-            return r;
-          })()),
-          (a.establishGroupedStream = (function () {
-            var t = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (t, a, i, l, s, u) {
-                var c = this;
-                s === void 0 && (s = !0);
-                var d = this.getStreamId(),
-                  m = this.createEstablishStreamFrame(d, a),
-                  p = this.__createGroupedStream(d, t, a, i);
-                (p.__markerAnnotate({
-                  string: {
-                    serviceId: this.$15.serviceId,
-                    streamGroupId: this.$15.loggingId,
-                    streamId: a.streamTraceId,
-                  },
-                }),
-                  u != null && p.__markerAnnotate(u));
-                var _ = this.waitForEstablishStream(
-                  d,
-                  p,
-                  a,
-                  function (e) {
-                    c.$5.set(d, e);
-                  },
-                  function () {
-                    c.$18.putBackStreamId(d);
-                  },
-                );
-                if (l != null) {
-                  var f;
-                  (p.__markerPoint("send_payload_start"),
-                    p.__markerAnnotate({
-                      int: { establishStreamPayloadSize: l.byteLength },
-                    }));
-                  var g = (f = a.ackTimeoutMs) != null ? f : 3e4,
-                    h = s
-                      ? yield p.sendFrame(m, l, g)
-                      : p.sendFrameAndForget(m, l);
-                  return h
-                    ? (p.__markerPoint("send_payload_end"),
-                      p.__endMarker(o("IDGWLoggingContext").QPLResult.SUCCESS),
-                      (e || (e = n("Promise"))).resolve(p))
-                    : (p.__endMarker(o("IDGWLoggingContext").QPLResult.FAIL),
-                      (e || (e = n("Promise"))).reject(
-                        r("err")(
-                          "Failed to send data when establishing stream",
-                        ),
-                      ));
-                }
-                if (
-                  (p.__markerPoint("send_establish_stream_start"),
-                  !this.send(m))
+            if ((d.__markerPoint("send_establish_stream_start"), !this.send(c)))
+              throw (
+                d.__endMarker(o("IDGWLoggingContext").QPLResult.FAIL),
+                r("err")(
+                  "Websocket connection closed before stream established",
                 )
-                  throw (
-                    p.__endMarker(o("IDGWLoggingContext").QPLResult.FAIL),
-                    r("err")(
-                      "Websocket connection closed before stream established",
-                    )
-                  );
-                p.__markerPoint("send_establish_stream_end");
-                var y = yield _;
-                return (
-                  p.__endMarker(o("IDGWLoggingContext").QPLResult.SUCCESS),
-                  y
-                );
-              },
+              );
+            d.__markerPoint("send_establish_stream_end");
+            var g = await m;
+            return (
+              d.__endMarker(o("IDGWLoggingContext").QPLResult.SUCCESS),
+              g
             );
-            function a(e, n, r, o, a, i) {
-              return t.apply(this, arguments);
-            }
-            return a;
-          })()),
-          (t.__prefixAppHeaders = function (t) {
+          }),
+          (e.__prefixAppHeaders = function (t) {
             return Object.keys(t).reduce(function (e, n) {
               return (
                 (e[
@@ -457,218 +428,181 @@ __d(
               );
             }, {});
           }),
-          (a.waitForEstablishStream = (function () {
-            var t = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (t, r, o, a, i) {
-                var l = this;
-                this.$14.streamEstablishmentPending(t, o.loggingId);
-                try {
-                  var s = yield new (e || (e = n("Promise")))(function (e, n) {
-                    l.$6.set(
-                      t,
-                      new u(r, e, n, 3e4, function () {
-                        l.streamEndCallback(t);
-                      }),
+          (t.waitForEstablishStream = async function (t, n, r, o, a) {
+            var e = this;
+            this.$14.streamEstablishmentPending(t, r.loggingId);
+            try {
+              var i = await new Promise(function (r, o) {
+                e.$6.set(
+                  t,
+                  new s(n, r, o, 3e4, function () {
+                    e.streamEndCallback(t);
+                  }),
+                );
+              });
+              return (
+                o(n),
+                this.$14.streamEstablishmentSuccess(t, r.loggingId),
+                i
+              );
+            } catch (e) {
+              throw (
+                a(),
+                this.$14.streamEstablishmentTimeout(
+                  "Stream establishment timeout. readyState: " +
+                    this.$1.readyState,
+                  t,
+                  r.loggingId,
+                ),
+                e
+              );
+            }
+          }),
+          (e.$31 = async function (n, a, i, l, s, u, c, d, m) {
+            m === void 0 && (m = !1);
+            var t = n !== "" ? n : a.connectEndpoint;
+            !m &&
+              o("DGWInternalCertPriming").shouldPrimeInternalCert(t) &&
+              o("DGWWebSocketGating").isInternalCertPrimingEnabled() &&
+              (await o("DGWInternalCertPriming").primeInternalCertOnce(t));
+            var p = !1;
+            o("DGWH2SessionPriming").shouldPrimeH2Session(t) &&
+              o("DGWWebSocketGating").isH2SessionPrimingEnabled() &&
+              (p = await o("DGWH2SessionPriming").primeH2Session(t));
+            var _ = null,
+              f = new e(
+                n,
+                o("DGWWebSocketTransport").getWebSocketConnection,
+                i,
+                a,
+                function () {
+                  (_ == null || _(), l());
+                },
+                s,
+                u,
+                c,
+                d,
+              );
+            ((f.$1.onmessage = e.$32(f)),
+              (f.$1.onopen = function () {
+                (f.__markerPoint("onopen"),
+                  p &&
+                    _ == null &&
+                    (_ = o("DGWH2SessionPriming").trackOpenPrimedTransport(t)),
+                  i.transportEstablished(n),
+                  f.$11 != null && f.$11.cancel(),
+                  f.$7 != null &&
+                    (f.$11 = new (o("DGWPinger").DGWPinger)(
+                      f.$7,
+                      function () {
+                        f.$33();
+                      },
+                      function () {
+                        f.abort(
+                          o("DGWStreamGroupCallbacks").DGWStreamGroupError
+                            .TRANSPORT_KEEPALIVE_TIMEOUT,
+                          o("DGWStream").StreamError.KEEPALIVE_TIMEOUT,
+                          o("DGWConstants").WebsocketCloseCodes
+                            .KEEPALIVE_TIMEOUT,
+                          "Aborting transport because of keepalive timeout",
+                          "readyState:" +
+                            f.$1.readyState +
+                            ", bufferedAmount:" +
+                            f.$1.bufferedAmount,
+                        );
+                      },
+                      s,
+                    )));
+              }),
+              (f.$1.onerror = function () {
+                (f.__markerPoint("onerror"),
+                  f.$14.transportError(
+                    "onerror",
+                    "readyState: " + f.$1.readyState,
+                  ));
+              }),
+              (f.$1.onclose = e.$34(f)));
+            try {
+              return await e.getTransportPromise(f);
+            } catch (t) {
+              if (!m && f.$3) {
+                var g = await o(
+                  "DGWInternalCertPriming",
+                ).primeInternalCertForRetryOnce(f.$1.url);
+                if (g) {
+                  var h = "url:" + f.$1.url;
+                  (f.__markerPoint("internal_cert_priming_retry_attempt"),
+                    i.internalCertPrimingRetryAttempt(h));
+                  try {
+                    var y = await e.$31(n, a, i, l, s, u, c, d, !0);
+                    return (
+                      f.__markerPoint("internal_cert_priming_retry_success"),
+                      i.internalCertPrimingRetrySuccess(h),
+                      y
                     );
-                  });
-                  return (
-                    a(r),
-                    this.$14.streamEstablishmentSuccess(t, o.loggingId),
-                    s
-                  );
-                } catch (e) {
-                  throw (
-                    i(),
-                    this.$14.streamEstablishmentTimeout(
-                      "Stream establishment timeout. readyState: " +
-                        this.$1.readyState,
-                      t,
-                      o.loggingId,
-                    ),
-                    e
-                  );
-                }
-              },
-            );
-            function r(e, n, r, o, a) {
-              return t.apply(this, arguments);
-            }
-            return r;
-          })()),
-          (t.$31 = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e, n, a, i, l, s, u, c, d) {
-                d === void 0 && (d = !1);
-                var m = e !== "" ? e : n.connectEndpoint;
-                !d &&
-                  o("DGWInternalCertPriming").shouldPrimeInternalCert(m) &&
-                  o("DGWWebSocketGating").isInternalCertPrimingEnabled() &&
-                  (yield o("DGWInternalCertPriming").primeInternalCertOnce(m));
-                var p = !1;
-                o("DGWH2SessionPriming").shouldPrimeH2Session(m) &&
-                  o("DGWWebSocketGating").isH2SessionPrimingEnabled() &&
-                  (p = yield o("DGWH2SessionPriming").primeH2Session(m));
-                var _ = null,
-                  f = new t(
-                    e,
-                    o("DGWWebSocketTransport").getWebSocketConnection,
-                    a,
-                    n,
-                    function () {
-                      (_ == null || _(), i());
-                    },
-                    l,
-                    s,
-                    u,
-                    c,
-                  );
-                ((f.$1.onmessage = t.$32(f)),
-                  (f.$1.onopen = function () {
-                    (f.__markerPoint("onopen"),
-                      p &&
-                        _ == null &&
-                        (_ = o("DGWH2SessionPriming").trackOpenPrimedTransport(
-                          m,
-                        )),
-                      a.transportEstablished(e),
-                      f.$11 != null && f.$11.cancel(),
-                      f.$7 != null &&
-                        (f.$11 = new (o("DGWPinger").DGWPinger)(
-                          f.$7,
-                          function () {
-                            f.$33();
-                          },
-                          function () {
-                            f.abort(
-                              o("DGWStreamGroupCallbacks").DGWStreamGroupError
-                                .TRANSPORT_KEEPALIVE_TIMEOUT,
-                              o("DGWStream").StreamError.KEEPALIVE_TIMEOUT,
-                              o("DGWConstants").WebsocketCloseCodes
-                                .KEEPALIVE_TIMEOUT,
-                              "Aborting transport because of keepalive timeout",
-                              "readyState:" +
-                                f.$1.readyState +
-                                ", bufferedAmount:" +
-                                f.$1.bufferedAmount,
-                            );
-                          },
-                          l,
-                        )));
-                  }),
-                  (f.$1.onerror = function () {
-                    (f.__markerPoint("onerror"),
-                      f.$14.transportError(
-                        "onerror",
-                        "readyState: " + f.$1.readyState,
-                      ));
-                  }),
-                  (f.$1.onclose = t.$34(f)));
-                try {
-                  return yield t.getTransportPromise(f);
-                } catch (m) {
-                  if (!d && f.$3) {
-                    var g = yield o(
-                      "DGWInternalCertPriming",
-                    ).primeInternalCertForRetryOnce(f.$1.url);
-                    if (g) {
-                      var h = "url:" + f.$1.url;
-                      (f.__markerPoint("internal_cert_priming_retry_attempt"),
-                        a.internalCertPrimingRetryAttempt(h));
-                      try {
-                        var y = yield t.$31(e, n, a, i, l, s, u, c, !0);
-                        return (
-                          f.__markerPoint(
-                            "internal_cert_priming_retry_success",
-                          ),
-                          a.internalCertPrimingRetrySuccess(h),
-                          y
-                        );
-                      } catch (e) {
-                        throw (
-                          f.__markerPoint(
-                            "internal_cert_priming_retry_failure",
-                          ),
-                          a.internalCertPrimingRetryFailure(
-                            r("getErrorSafe")(e).message,
-                            h,
-                          ),
-                          e
-                        );
-                      }
-                    }
+                  } catch (e) {
+                    throw (
+                      f.__markerPoint("internal_cert_priming_retry_failure"),
+                      i.internalCertPrimingRetryFailure(
+                        r("getErrorSafe")(e).message,
+                        h,
+                      ),
+                      e
+                    );
                   }
-                  throw m;
                 }
-              },
-            );
-            function a(t, n, r, o, a, i, l, s, u) {
-              return e.apply(this, arguments);
+              }
+              throw t;
             }
-            return a;
-          })()),
-          (t.getTransportPromise = (function () {
-            var t = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (t) {
-                var a,
-                  i = t.$1.onerror,
-                  l = t.$1.onmessage,
-                  s = t.$1.onclose,
-                  u = new (e || (e = n("Promise")))(function (e, n) {
-                    a = window.setTimeout(function () {
-                      (t.$16(),
-                        t.$14.transportClosed(!1, "TIMEOUT"),
-                        t.__markerPoint("connect_timeout"),
-                        t.close(),
-                        n(
-                          r("err")(
-                            o("DGWStream").StreamError
-                              .TRANSPORT_ESTABLISHMENT_TIMEOUT,
-                          ),
-                        ));
-                    }, t.$24);
+          }),
+          (e.getTransportPromise = async function (t) {
+            var e,
+              n = t.$1.onerror,
+              a = t.$1.onmessage,
+              i = t.$1.onclose,
+              l = new Promise(function (n, a) {
+                e = globalThis.setTimeout(function () {
+                  (t.$16(),
+                    t.$14.transportClosed(!1, "TIMEOUT"),
+                    t.__markerPoint("connect_timeout"),
+                    t.close(),
+                    a(
+                      r("err")(
+                        o("DGWStream").StreamError
+                          .TRANSPORT_ESTABLISHMENT_TIMEOUT,
+                      ),
+                    ));
+                }, t.$24);
+              }),
+              s = new Promise(function (e, l) {
+                ((t.$1.onerror = function () {
+                  (n(),
+                    t.close(),
+                    l(
+                      r("err")(o("DGWStream").StreamError.ESTABLISHMENT_ERROR),
+                    ));
+                }),
+                  (t.$1.onclose = function (e) {
+                    (i(e),
+                      e.code ===
+                      o("DGWConstants").WebsocketCloseCodes.UNAUTHORIZED
+                        ? l(r("err")(o("DGWStream").StreamError.UNAUTHORIZED))
+                        : l(r("err")(e.code + ":" + e.reason)));
                   }),
-                  c = new e(function (e, n) {
-                    ((t.$1.onerror = function () {
-                      (i(),
-                        t.close(),
-                        n(
-                          r("err")(
-                            o("DGWStream").StreamError.ESTABLISHMENT_ERROR,
-                          ),
-                        ));
-                    }),
-                      (t.$1.onclose = function (e) {
-                        (s(e),
-                          e.code ===
-                          o("DGWConstants").WebsocketCloseCodes.UNAUTHORIZED
-                            ? n(
-                                r("err")(
-                                  o("DGWStream").StreamError.UNAUTHORIZED,
-                                ),
-                              )
-                            : n(r("err")(e.code + ":" + e.reason)));
-                      }),
-                      (t.$1.onmessage = function (n) {
-                        (l(n),
-                          t.$3 || (t.__markerPoint("connect_success"), e(t)));
-                      }));
-                  });
-                try {
-                  return yield (e || (e = n("Promise"))).race([c, u]);
-                } finally {
-                  (a != null && window.clearTimeout(a),
-                    (t.$1.onerror = i),
-                    (t.$1.onmessage = l),
-                    (t.$1.onclose = s));
-                }
-              },
-            );
-            function a(e) {
-              return t.apply(this, arguments);
+                  (t.$1.onmessage = function (n) {
+                    (a(n), t.$3 || (t.__markerPoint("connect_success"), e(t)));
+                  }));
+              });
+            try {
+              return await Promise.race([s, l]);
+            } finally {
+              (e != null && globalThis.clearTimeout(e),
+                (t.$1.onerror = n),
+                (t.$1.onmessage = a),
+                (t.$1.onclose = i));
             }
-            return a;
-          })()),
-          (t.$32 = function (t) {
+          }),
+          (e.$32 = function (t) {
             return function (e) {
               var n;
               if (t.$2 == null) {
@@ -696,7 +630,7 @@ __d(
               (t.$2.append(new Uint8Array(e.data)), t.$2.processData());
             };
           }),
-          (t.$34 = function (t) {
+          (e.$34 = function (t) {
             return function (e) {
               var n,
                 r = t.$23.getGlobalState();
@@ -820,7 +754,7 @@ __d(
               }
             };
           }),
-          (a.$33 = function () {
+          (t.$33 = function () {
             var e = this.$2.encodePing();
             if (e == null) throw r("err")("Failed to encode Ping Frame");
             var t = this.send(e);
@@ -836,23 +770,23 @@ __d(
                   String(t),
               ));
           }),
-          (a.isClosedLocally = function () {
+          (t.isClosedLocally = function () {
             return this.$3 || this.$8 || this.$4;
           }),
-          (a.streamEndCallback = function (t) {
+          (t.streamEndCallback = function (t) {
             (this.$5.delete(t), this.$6.delete(t), this.$18.putBackStreamId(t));
           }),
-          (a.canCreateGroupedStream = function () {
+          (t.canCreateGroupedStream = function () {
             return this.$18.streamIdAvailable();
           }),
-          (a.createEstablishStreamFrame = function (n, a) {
-            var e = t.__prefixAppHeaders(a.groupedStreamHeaders);
+          (t.createEstablishStreamFrame = function (n, a) {
+            var t = e.__prefixAppHeaders(a.groupedStreamHeaders);
             a.streamTraceId != null &&
-              (e[o("DGWConstants").HEADER_CONSTANTS.HEADER_STREAM_TRACE_ID] =
+              (t[o("DGWConstants").HEADER_CONSTANTS.HEADER_STREAM_TRACE_ID] =
                 a.streamTraceId);
             var i = this.$2.encodeEstablishStream(
               n,
-              new Uint8Array(this.$12.encode(JSON.stringify(e))),
+              new Uint8Array(this.$12.encode(JSON.stringify(t))),
             );
             if (i == null)
               throw (
@@ -861,7 +795,7 @@ __d(
               );
             return i;
           }),
-          (a.getStreamId = function () {
+          (t.getStreamId = function () {
             try {
               return this.$18.getNextStreamId();
             } catch (e) {
@@ -876,7 +810,7 @@ __d(
               );
             }
           }),
-          (a.__createGroupedStream = function (t, n, r, a) {
+          (t.__createGroupedStream = function (t, n, r, a) {
             var e = this;
             return new (o("GroupedStream").GroupedStream)(
               t,
@@ -890,34 +824,34 @@ __d(
               },
             );
           }),
-          (a.__getStreamIdGenerator = function () {
+          (t.__getStreamIdGenerator = function () {
             return new (o("StreamIdGenerator").StreamIdGeneratorImpl)();
           }),
-          (a.__markerPoint = function (t) {
+          (t.__markerPoint = function (t) {
             this.$25.qplMarkerPoint(
               o("IDGWLoggingContext").QPLEvent.STREAM_GROUP_TRANSPORT,
               t,
               this.$20,
             );
           }),
-          (a.__markerAnnotate = function (t) {
+          (t.__markerAnnotate = function (t) {
             this.$25.qplMarkerAnnotate(
               o("IDGWLoggingContext").QPLEvent.STREAM_GROUP_TRANSPORT,
               t,
               this.$20,
             );
           }),
-          (a.__endMarker = function (t) {
+          (t.__endMarker = function (t) {
             this.$25.qplMarkerEnd(
               o("IDGWLoggingContext").QPLEvent.STREAM_GROUP_TRANSPORT,
               t,
               this.$20,
             );
           }),
-          t
+          e
         );
       })();
-    l.StreamGroupWebSocketTransport = c;
+    l.StreamGroupWebSocketTransport = u;
   },
   98,
 );

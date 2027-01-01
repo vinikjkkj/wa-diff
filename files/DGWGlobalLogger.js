@@ -24,7 +24,7 @@ __d(
         var t = e.prototype;
         return (
           (t.$1 = function (t) {
-            return window.BroadcastChannel != null
+            return globalThis.BroadcastChannel != null
               ? new BroadcastChannel(t)
               : { onmessage: function (t) {}, postMessage: function (t) {} };
           }),

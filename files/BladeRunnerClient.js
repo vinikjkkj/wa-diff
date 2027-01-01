@@ -42,31 +42,36 @@ __d(
         }),
         (t.$3 = function (t, n, a, i) {
           var e,
-            l = new (o("BladeRunnerTypesInternal").GatewayStreamRequest)();
+            l,
+            s = new (o("BladeRunnerTypesInternal").GatewayStreamRequest)();
           return (
-            (l.streamId = this.$1.getNextStreamId()),
-            (l.requestType =
+            (s.streamId = this.$1.getNextStreamId()),
+            (s.requestType =
               o("BladeRunnerTypes").StreamRequestType.BLADE_RUNNER),
-            (l.headers = r("BladeRunnerConfig").patchRequestHeaders(t)),
-            (l.extraHeader = JSON.stringify(l.headers)),
-            (l.payload = n != null ? r("Base64").encode(n) : null),
+            (s.headers = r("BladeRunnerConfig").patchRequestHeaders(t)),
+            (s.extraHeader = JSON.stringify(s.headers)),
+            (s.payload = n != null ? r("Base64").encode(n) : null),
             i != null && (i.transport = "WEB_RS_MQTT"),
-            (l.instrumentationData = o(
+            (s.instrumentationData = o(
               "RequestStreamE2ESampling",
             ).validateInstrumentationData(
               r("RequestStreamE2EClientSamplingConfig"),
-              l.headers || {},
+              s.headers || {},
               i,
             )),
-            (l.e2eLogger = o("RequestStreamE2ELogger").createStreamLogger(
-              l.headers,
-              l.instrumentationData,
+            (s.e2eLogger = o("RequestStreamE2ELogger").createStreamLogger(
+              s.headers,
+              s.instrumentationData,
               this.$2,
               {
                 domain:
-                  (e = o("ConstUriUtils").getUri(window.location.href)) == null
-                    ? void 0
-                    : e.getDomain(),
+                  ((e = globalThis.location) == null ? void 0 : e.href) != null
+                    ? (l = o("ConstUriUtils").getUri(
+                        globalThis.location.href,
+                      )) == null
+                      ? void 0
+                      : l.getDomain()
+                    : null,
                 rs_e2e_client_event_logger: r(
                   "RtiRequestStreamE2eClientFalcoEvent",
                 ),
@@ -75,7 +80,7 @@ __d(
                 ),
               },
             )),
-            new (r("BladeRunnerSocketStream"))(a, l, this.$1)
+            new (r("BladeRunnerSocketStream"))(a, s, this.$1)
           );
         }),
         e

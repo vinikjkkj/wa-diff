@@ -18,8 +18,8 @@ __d(
                 u != null &&
                 (i["XRSO-" + s] = r("Base64").encode(JSON.stringify(u)));
       }
-      return (
-        t && (i["xrs-body"] = "true"),
+      if (
+        (t && (i["xrs-body"] = "true"),
         n != null &&
           n.length > 0 &&
           (i["xrs-instrumentation"] = r("Base64").encode(n)),
@@ -27,8 +27,13 @@ __d(
         o != null &&
           o.ackTimeoutSec != null &&
           (i["XRS-SRAck-Timeout"] = o.ackTimeoutSec.toString()),
-        i["XRSS-http_referer"] == null &&
-          (i["XRSS-http_referer"] = window.location.href),
+        i["XRSS-http_referer"] == null)
+      ) {
+        var c,
+          d = (c = globalThis.location) == null ? void 0 : c.href;
+        d != null && (i["XRSS-http_referer"] = d);
+      }
+      return (
         a != null &&
           ((i["XRSB-is_test"] = "true"), (i["XRSS-original_request_id"] = a)),
         i

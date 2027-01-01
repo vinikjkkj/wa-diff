@@ -1,12 +1,16 @@
 __d(
   "MqttEnvWebSocket",
-  [],
-  function (t, n, r, o, a, i) {
+  ["Env"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
+    var e;
+    function s(e) {
       return new WebSocket(e);
     }
-    i.createWebSocket = e;
+    function u() {
+      return (e || (e = r("Env"))).realtime_disabled_for_sandbox_testing === !0;
+    }
+    ((l.createWebSocket = s), (l.isMqttDisabledByEnv = u));
   },
-  66,
+  98,
 );

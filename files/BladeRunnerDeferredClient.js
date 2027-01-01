@@ -3,7 +3,10 @@ __d(
   ["Promise", "nullthrows", "requireDeferred"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = (function () {
+      s = r("requireDeferred")("BladeRunnerClient").__setRef(
+        "BladeRunnerDeferredClient",
+      ),
+      u = (function () {
         function t() {
           this.$1 = null;
         }
@@ -36,18 +39,16 @@ __d(
           (o.$2 = function () {
             this.$1 == null &&
               (this.$1 = new (e || (e = n("Promise")))(function (e) {
-                r("requireDeferred")("BladeRunnerClient")
-                  .__setRef("BladeRunnerDeferredClient")
-                  .onReady(function (t) {
-                    e(new t());
-                  });
+                s.onReady(function (t) {
+                  e(new t());
+                });
               }));
           }),
           t
         );
       })(),
-      u = new s();
-    l.default = u;
+      c = new u();
+    l.default = c;
   },
   98,
 );

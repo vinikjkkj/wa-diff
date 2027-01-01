@@ -3,7 +3,7 @@ __d(
   ["generateLiteTypedLogger"],
   function (t, n, r, o, a, i) {
     "use strict";
-    a.exports = n("generateLiteTypedLogger")("logger:MqttWsClientLoggerConfig");
+    a.exports = n("generateLiteTypedLogger")("MqttWsClientLoggerConfig");
   },
   null,
 );

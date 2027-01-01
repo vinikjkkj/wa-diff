@@ -53,10 +53,10 @@ __d(
                 return p.processEvent({ type: "network_ping_timeout" });
               },
             )),
-            (this.$9 = window.setTimeout(function () {
+            (this.$9 = globalThis.setTimeout(function () {
               return p.$12();
             }, d)),
-            (this.$10 = window.setInterval(function () {
+            (this.$10 = globalThis.setInterval(function () {
               return p.$5.heartbeat();
             }, c)));
         }
@@ -81,20 +81,26 @@ __d(
               this.$7.stop(),
               this.$8.stop(),
               this.$9 != null &&
-                (window.clearTimeout(this.$9), (this.$9 = null)),
+                (globalThis.clearTimeout(this.$9), (this.$9 = null)),
               this.$10 != null &&
-                (window.clearInterval(this.$10), (this.$10 = null)),
+                (globalThis.clearInterval(this.$10), (this.$10 = null)),
               this.$5.heartbeat(),
               this.$5.finalize(),
               this.$4.log(function () {
-                var t;
+                var t, n, r;
                 return {
                   request_id: e.$1,
                   method: e.$2,
                   user_id: e.$3,
-                  domain: window.location.hostname,
+                  domain:
+                    (t =
+                      (n = globalThis.location) == null
+                        ? void 0
+                        : n.hostname) != null
+                      ? t
+                      : "",
                   policy: "foreground_only",
-                  ts_start_ms: String((t = e.$5.getStartMs()) != null ? t : 0),
+                  ts_start_ms: String((r = e.$5.getStartMs()) != null ? r : 0),
                   duration_ms: String(e.$5.getDurationMs()),
                   total_unavailability_ms: String(
                     e.$5.getTotalUnavailabilityMs(),

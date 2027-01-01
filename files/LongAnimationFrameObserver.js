@@ -1,6 +1,7 @@
 __d(
   "LongAnimationFrameObserver",
   [
+    "InsecureRandom",
     "OneTraceCore",
     "OneTraceSetup",
     "ScriptPositionMapper",
@@ -188,7 +189,10 @@ __d(
         e.observe({ buffered: !0, type: "long-animation-frame" });
         var t = 0;
         (R(async function (e) {
-          if (!(t > m) && !(t > p && Math.random() > v(e.duration))) {
+          if (
+            !(t > m) &&
+            !(t > p && r("InsecureRandom").random() > v(e.duration))
+          ) {
             var n = e.startTime + ":" + e.duration;
             if (!_.has(n)) {
               ++t;

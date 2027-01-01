@@ -164,7 +164,7 @@ __d(
       var t = e.match(/\.(\w+)(\?|$)/);
       return t && t.length > 1 ? t[1] : "";
     }
-    var E = { brackenlintel: "feedImage", fescue3dormer: "feedImage" };
+    var E = { fescue3dormer: "feedImage", WealdCoping: "feedImage" };
     function k(e) {
       var t,
         n = e.getAttribute("data-imgperflogname");

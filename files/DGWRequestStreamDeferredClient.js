@@ -3,14 +3,12 @@ __d(
   [
     "ConstUriUtils",
     "CurrentUser",
-    "Promise",
     "RequestStreamE2EClientSamplingConfig",
     "RtiRequestStreamE2eClientBatchFalcoEvent",
     "RtiRequestStreamE2eClientFalcoEvent",
     "RtiRequestStreamQosFalcoEvent",
     "RtiWebRequestStreamClient",
     "WebDriverConfig",
-    "asyncToGeneratorRuntime",
     "cr:3024",
     "gkx",
     "nullthrows",
@@ -18,63 +16,54 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = (function () {
-        function t() {
-          this.$1 = null;
-        }
-        var o = t.prototype;
-        return (
-          (o.refreshStreamGroup = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e) {
-                var t = yield this.$1;
-                t == null || t.refreshStreamGroup(e);
-              },
-            );
-            function t(t) {
-              return e.apply(this, arguments);
-            }
-            return t;
-          })()),
-          (o.createStream = function (t, n, o, a, i) {
-            return (
-              this.$2(),
-              r("nullthrows")(this.$1).then(function (e) {
-                return e.createStream(t, n, o, a, i);
-              })
-            );
-          }),
-          (o.$2 = function () {
-            if (this.$1 == null) {
-              var t = new (e || (e = n("Promise")))(function (e) {
-                  r("requireDeferred")("DGWRequestStreamClient")
-                    .__setRef("DGWRequestStreamDeferredClient")
-                    .onReady(e);
-                }),
-                o = new e(function (e) {
-                  r("requireDeferred")("DGWClient")
-                    .__setRef("DGWRequestStreamDeferredClient")
-                    .onReady(e);
-                }),
-                a = new e(function (e) {
-                  r("requireDeferred")("DGWEnvUtil")
-                    .__setRef("DGWRequestStreamDeferredClient")
-                    .onReady(e);
-                });
-              this.$1 = e.all([t, o, a]).then(function (e) {
-                var t = e[0],
-                  n = e[1],
-                  r = e[2];
-                return new t(u(n, r));
+    var e = (function () {
+      function e() {
+        this.$1 = null;
+      }
+      var t = e.prototype;
+      return (
+        (t.refreshStreamGroup = async function (t) {
+          var e = await this.$1;
+          e == null || e.refreshStreamGroup(t);
+        }),
+        (t.createStream = function (t, n, o, a, i) {
+          return (
+            this.$2(),
+            r("nullthrows")(this.$1).then(function (e) {
+              return e.createStream(t, n, o, a, i);
+            })
+          );
+        }),
+        (t.$2 = function () {
+          if (this.$1 == null) {
+            var e = new Promise(function (e) {
+                r("requireDeferred")("DGWRequestStreamClient")
+                  .__setRef("DGWRequestStreamDeferredClient")
+                  .onReady(e);
+              }),
+              t = new Promise(function (e) {
+                r("requireDeferred")("DGWClient")
+                  .__setRef("DGWRequestStreamDeferredClient")
+                  .onReady(e);
+              }),
+              n = new Promise(function (e) {
+                r("requireDeferred")("DGWEnvUtil")
+                  .__setRef("DGWRequestStreamDeferredClient")
+                  .onReady(e);
               });
-            }
-          }),
-          t
-        );
-      })();
-    function u(e, t) {
-      var a;
+            this.$1 = Promise.all([e, t, n]).then(function (e) {
+              var t = e[0],
+                n = e[1],
+                r = e[2];
+              return new t(s(n, r));
+            });
+          }
+        }),
+        e
+      );
+    })();
+    function s(e, t) {
+      var a, i;
       return {
         dgwStreamFactoryConfig: {
           get_log_dgw_streamgroup: function () {
@@ -98,9 +87,12 @@ __d(
           },
           e2e_logger_config: {
             domain:
-              (a = o("ConstUriUtils").getUri(window.location.href)) == null
-                ? void 0
-                : a.getDomain(),
+              ((a = globalThis.location) == null ? void 0 : a.href) != null
+                ? (i = o("ConstUriUtils").getUri(globalThis.location.href)) ==
+                  null
+                  ? void 0
+                  : i.getDomain()
+                : null,
             rs_e2e_client_event_logger: r(
               "RtiRequestStreamE2eClientFalcoEvent",
             ),
@@ -133,8 +125,8 @@ __d(
         qosLoggingUserId: String(r("CurrentUser").getID()),
       };
     }
-    var c = new s();
-    l.default = c;
+    var u = new e();
+    l.default = u;
   },
   98,
 );

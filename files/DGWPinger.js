@@ -26,7 +26,7 @@ __d(
                 o("IDGWLoggingContext").DGWLoggingComponent.PINGER,
                 "timeout.newtimeout",
               ),
-              (this.$2 = window.setTimeout(function () {
+              (this.$2 = globalThis.setTimeout(function () {
                 e.$7();
               }, this.$1)))
             : (this.$6.bumpODSKey(
@@ -44,14 +44,14 @@ __d(
               o("IDGWLoggingContext").DGWLoggingComponent.PINGER,
               "reset",
             ),
-            window.clearTimeout(t),
+            globalThis.clearTimeout(t),
             (this.$2 = null)),
             this.$1 > 0 &&
               (this.$6.bumpODSKey(
                 o("IDGWLoggingContext").DGWLoggingComponent.PINGER,
                 "reset.newtimeout",
               ),
-              (this.$2 = window.setTimeout(function () {
+              (this.$2 = globalThis.setTimeout(function () {
                 e.$7();
               }, this.$1))));
         }),
@@ -62,7 +62,7 @@ __d(
               o("IDGWLoggingContext").DGWLoggingComponent.PINGER,
               "canceled",
             ),
-            window.clearTimeout(e),
+            globalThis.clearTimeout(e),
             (this.$2 = null));
         }),
         e

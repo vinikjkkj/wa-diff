@@ -138,7 +138,7 @@ __d(
         (t.$9 = function () {
           var e = {
             currentNetworkCondition:
-              window.navigator && window.navigator.onLine === !0,
+              globalThis.navigator && globalThis.navigator.onLine === !0,
             establishRequestTimestamp: this.$2,
             establishedTimestamp: this.$3,
             streamClosedTimestamp: this.$7,

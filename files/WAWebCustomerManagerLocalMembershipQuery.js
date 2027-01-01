@@ -3,7 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebCTWAConstants",
-    "WAWebDetectedOutcomeLabelConstants",
+    "WAWebChatListVisibilityUtils",
     "WAWebGetCollectionVersion",
     "WAWebGetSyncAction",
     "WAWebLeadListConstants",
@@ -165,15 +165,9 @@ __d(
         }
       for (var i of e)
         if (i.type === o("WAWebSchemaLabel").ListType.SERVER_ASSIGNED) {
-          var l =
-              i.predefinedId ===
-              o("WAWebDetectedOutcomeLabelConstants").DO_NEW_ORDER_PREDEFINED_ID
-                ? o("WAWebCTWAConstants").NEW_ORDER_PREDEFINED_ID
-                : i.predefinedId ===
-                    o("WAWebDetectedOutcomeLabelConstants")
-                      .DO_LEAD_PREDEFINED_ID
-                  ? o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID
-                  : null,
+          var l = o(
+              "WAWebChatListVisibilityUtils",
+            ).getManualChatListPredefinedId(i.predefinedId),
             s = l == null ? null : n.get(l);
           s != null && t.set(i.id, s);
         }

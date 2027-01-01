@@ -9,20 +9,22 @@ __d(
         var o = t.prototype;
         return (
           (o.patchRequestHeaders = function (o) {
-            var t = {},
-              a = r("RTISubscriptionManagerConfig").bladerunner_www_sandbox,
-              i = r("RTISubscriptionManagerConfig").is_intern;
+            var t,
+              a = {},
+              i = r("RTISubscriptionManagerConfig").bladerunner_www_sandbox,
+              l = r("RTISubscriptionManagerConfig").is_intern;
             if (
-              (a != null && (t[e] = a),
-              i === !0 && (t[s] = "intern"),
+              (i != null && (a[e] = i),
+              l === !0 && (a[s] = "intern"),
               r("WebDriverConfig").isTestRunning && r("gkx")("20919"))
             ) {
-              var l = n("cr:3024") == null ? void 0 : n("cr:3024").get();
-              l != null && ((t.is_test = "true"), (t.original_request_id = l));
+              var u = n("cr:3024") == null ? void 0 : n("cr:3024").get();
+              u != null && ((a.is_test = "true"), (a.original_request_id = u));
             }
-            r("gkx")("20929") && (t["Accept-Ack"] = "RSAck");
-            for (var u in o) t[u] = o[u];
-            return ((t.http_referer = window.location.href), t);
+            r("gkx")("20929") && (a["Accept-Ack"] = "RSAck");
+            for (var c in o) a[c] = o[c];
+            var d = (t = globalThis.location) == null ? void 0 : t.href;
+            return (d != null && (a.http_referer = d), a);
           }),
           t
         );
