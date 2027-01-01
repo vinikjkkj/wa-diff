@@ -33,14 +33,10 @@ __d(
         };
       });
     }
-    function _(e, t, n) {
+    function _(e, t) {
       return (
-        n === void 0 && (n = null),
-        o("WAWebWorkHoursSchedule").getUtcOffsetMinutes(n, t.getTime()) !==
-          o("WAWebWorkHoursSchedule").getUtcOffsetMinutes(
-            e.timeZone,
-            t.getTime(),
-          )
+        o("WAWebWorkHoursSchedule").getUtcOffsetMinutes(null, t.getTime()) !==
+        o("WAWebWorkHoursSchedule").getUtcOffsetMinutes(e.timeZone, t.getTime())
       );
     }
     function f(e, t) {

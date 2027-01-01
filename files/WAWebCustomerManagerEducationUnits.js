@@ -3,15 +3,16 @@ __d(
   [
     "WAWebCustomerManagerEducationVideos",
     "WAWebCustomerManagerGating",
+    "WAWebFaqUrl",
     "bx",
     "cr:18128",
     "fbs",
     "once",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = "https://faq.whatsapp.com/1500187031836082",
-      s = "https://faq.whatsapp.com/1224599223229626",
-      u = "https://faq.whatsapp.com/1444768304408124",
+    var e = 0x55469832115b2,
+      s = 0x459c439b15cba,
+      u = 0x522025591263c,
       c = "cm_education_importing_contacts",
       d = "cm_education_customer_profiles",
       m = r("once")(f),
@@ -39,7 +40,7 @@ __d(
       return {
         body: r("fbs")._(/*BTDS*/ "").toString(),
         ctaLabel: v(),
-        ctaUrl: e,
+        ctaUrl: o("WAWebFaqUrl").getFullUrl(e),
         durationSeconds: null,
         id: "cm_education_getting_started",
         mediaType: "video",
@@ -58,7 +59,7 @@ __d(
       return {
         body: r("fbs")._(/*BTDS*/ "").toString(),
         ctaLabel: v(),
-        ctaUrl: e,
+        ctaUrl: o("WAWebFaqUrl").getFullUrl(e),
         durationSeconds: null,
         id: "cm_education_finding_customers",
         mediaType: "video",
@@ -79,14 +80,14 @@ __d(
           id: c,
           thumbnailUrl: (t = r("bx")).getURL(t("13644")),
           title: e._(/*BTDS*/ "").toString(),
-          url: s,
+          url: o("WAWebFaqUrl").getFullUrl(s),
         },
         {
           body: e._(/*BTDS*/ "").toString(),
           id: d,
           thumbnailUrl: t.getURL(t("13641")),
           title: e._(/*BTDS*/ "").toString(),
-          url: u,
+          url: o("WAWebFaqUrl").getFullUrl(u),
         },
       ];
     }

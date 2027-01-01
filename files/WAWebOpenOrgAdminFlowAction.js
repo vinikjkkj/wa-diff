@@ -18,8 +18,9 @@ __d(
       d = u,
       m = d.useEffect,
       p = d.useEffectEvent,
-      _ = d.useRef;
-    function f(t, n) {
+      _ = d.useRef,
+      f = o("WAWebDrawerManager").createOwnedDrawerClose("mid");
+    function g(t, n) {
       o("WALogger").LOG(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -30,7 +31,7 @@ __d(
       );
       var r = null;
       o("WAWebDrawerManager").DrawerManager.openDrawerMid(
-        c.jsx(g, {
+        c.jsx(y, {
           getDrawerId: function () {
             return r;
           },
@@ -40,13 +41,16 @@ __d(
         {
           disableRotateFocus: !0,
           onDrawerIdAssigned: function (t) {
-            r = t;
+            ((r = t), f.onDrawerIdAssigned(t));
           },
           transition: "none",
         },
       );
     }
-    function g(e) {
+    function h() {
+      f.close();
+    }
+    function y(e) {
       var t = e.getDrawerId,
         n = e.initialOrganizationID,
         a = e.initialPage,
@@ -83,8 +87,9 @@ __d(
           : null
       );
     }
-    ((g.displayName = g.name + " [from " + i.id + "]"),
-      (l.openOrgAdminFlow = f));
+    ((y.displayName = y.name + " [from " + i.id + "]"),
+      (l.openOrgAdminFlow = g),
+      (l.closeOrgAdminFlow = h));
   },
   226,
 );

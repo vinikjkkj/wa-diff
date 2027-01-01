@@ -6,6 +6,7 @@ __d(
     "WAWebCustomerManagerProfileQueryPlan",
     "WAWebCustomerManagerSearchUtils",
     "WAWebExternalLink.react",
+    "WAWebFaqUrl",
     "WAWebLabelCollection",
     "WDSIconIcFormatListBulleted.react",
     "WDSIconIcSpaceDashboard.react",
@@ -15,7 +16,8 @@ __d(
       u = "pipeline",
       c = { direction: "desc", key: "lastMessage" },
       d = [],
-      m = [
+      m = 0x55469832115b2,
+      p = [
         {
           value: e,
           label: function () {
@@ -33,16 +35,16 @@ __d(
           testid: "customer-manager-view-pipeline",
         },
       ];
-    function p(e) {
+    function _(e) {
       return (
         (e == null ? void 0 : e.key) === c.key &&
         (e == null ? void 0 : e.direction) === c.direction
       );
     }
-    function _(e, t, n, r) {
+    function f(e, t, n, r) {
       return JSON.stringify([e, t, n, r]);
     }
-    function f(e, t, n, r) {
+    function g(e, t, n, r) {
       var a = [].concat(e).sort(function (e, t) {
         var r, o;
         return (
@@ -56,12 +58,12 @@ __d(
         r,
       );
     }
-    function g() {
+    function h() {
       o("WAWebExternalLink.react").openExternalLink(
-        "https://faq.whatsapp.com/1500187031836082",
+        o("WAWebFaqUrl").getFullUrl(m),
       );
     }
-    function h(e, t) {
+    function y(e, t) {
       var n;
       if (t !== u)
         return e ===
@@ -90,12 +92,12 @@ __d(
       (l.MAX_SMALL_CONTACT_COUNT = o(
         "WAWebCustomerManagerProfileQueryPlan",
       ).MAX_DIRECT_PROFILE_CANDIDATES),
-      (l.viewItems = m),
-      (l.isUnreadChatsSort = p),
-      (l.toVisiblePageScopeKey = _),
-      (l.sortExportRows = f),
-      (l.openCustomerManagerHelpArticle = g),
-      (l.toViewLabelFilter = h));
+      (l.viewItems = p),
+      (l.isUnreadChatsSort = _),
+      (l.toVisiblePageScopeKey = f),
+      (l.sortExportRows = g),
+      (l.openCustomerManagerHelpArticle = h),
+      (l.toViewLabelFilter = y));
   },
   226,
 );

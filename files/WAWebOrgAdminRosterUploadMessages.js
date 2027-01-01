@@ -87,12 +87,14 @@ __d(
                       ? s._(/*BTDS*/ "")
                       : e.code === "unsupported_encoding"
                         ? s._(/*BTDS*/ "")
-                        : (function () {
-                            throw Error(
-                              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                e.code,
-                            );
-                          })();
+                        : e.code === "zip_file"
+                          ? s._(/*BTDS*/ "")
+                          : (function () {
+                              throw Error(
+                                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                  e.code,
+                              );
+                            })();
     }
     function _() {
       return s._(/*BTDS*/ "");

@@ -9,6 +9,7 @@ __d(
     "WAWebSettingGatingUtils",
     "WAWebUsernameWorkerCompatibleGatingUtils",
     "WAWebVoipGatingUtils",
+    "WAWebWorkFeature",
   ],
   function (t, n, r, o, a, i, l, s) {
     function e() {
@@ -136,7 +137,9 @@ __d(
       return s._(/*BTDS*/ "");
     }
     function j() {
-      return s._(/*BTDS*/ "");
+      return o("WAWebWorkFeature").isWork()
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
     }
     function K() {
       return s._(/*BTDS*/ "");
