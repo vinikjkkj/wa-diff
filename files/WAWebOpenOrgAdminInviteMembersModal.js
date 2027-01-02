@@ -10,7 +10,7 @@ __d(
     var e,
       s = e || (e = o("react"));
     function u(e, t) {
-      o("WAWebOrgAdminDialogAction").openOrgAdminDialog(
+      o("WAWebOrgAdminDialogAction").openOrgAdminDialogOnCancel(
         s.jsx(r("WAWebOrgAdminInviteMembersModal.react"), {
           onClose: o("WDSDialogBridge").closeWDSDialog,
           onInviteMembers: e,

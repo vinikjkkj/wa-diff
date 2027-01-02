@@ -34,9 +34,9 @@ __d(
       f = 0;
     async function g(e) {
       var t = ++f,
-        n = W(),
+        n = B(),
         r = o("WAWebHatchApiKeyGating").getHatchDeclaredConnectActions(),
-        a = await P(
+        a = await $(
           function (e) {
             return e.connectors(r, { timeoutMs: c });
           },
@@ -44,7 +44,7 @@ __d(
           e,
         ),
         i = o("WAWebHatchConnectorsListDecoder").decodeHatchConnectorsList(a);
-      if (i == null) throw O("malformed_catalog", a);
+      if (i == null) throw F("malformed_catalog", a);
       var l =
         r.length === 0 &&
         o("WAWebHatchGating").getHatchSupportedConnectActions().length > 0
@@ -52,11 +52,11 @@ __d(
               return e.state === "connected";
             })
           : i;
-      return (B(t, n, l), l);
+      return (O(t, n, l), l);
     }
     async function h(e, t) {
       var n = await Promise.all([
-          P(
+          $(
             function (e) {
               return e.connectorsHomepage(
                 o("WAWebHatchConnectorsEligibility")
@@ -74,7 +74,7 @@ __d(
         i = o(
           "WAWebHatchConnectorsHomepageDecoder",
         ).decodeHatchConnectorsHomepage(r);
-      if (i == null) throw O("malformed_homepage", r);
+      if (i == null) throw F("malformed_homepage", r);
       return babelHelpers.extends({}, i, {
         featured: o(
           "WAWebHatchConnectorsEligibility",
@@ -121,7 +121,7 @@ __d(
       );
     }
     async function v(e, t, n, r, a, i) {
-      var l = await P(
+      var l = await $(
           function (t) {
             return e(t, n);
           },
@@ -129,7 +129,7 @@ __d(
           i,
         ),
         s = o("WAWebHatchConnectorsListDecoder").decodeHatchConnectorsPage(l);
-      if (s == null) throw O("malformed_" + t, l);
+      if (s == null) throw F("malformed_" + t, l);
       var u = n == null ? r : [].concat(r, [n]),
         c = s.nextCursor;
       return c == null || a <= 1 || u.includes(c)
@@ -138,16 +138,16 @@ __d(
     }
     async function S(e) {
       var t = ++f,
-        n = W(),
+        n = B(),
         r = await Promise.allSettled([
-          P(
+          $(
             function (e) {
               return e.settingsConnectors({ timeoutMs: c });
             },
             "settings_catalog",
             e,
           ),
-          P(
+          $(
             function (e) {
               return e.permissions({ timeoutMs: c });
             },
@@ -161,8 +161,8 @@ __d(
       var l = o("WAWebHatchConnectorsListDecoder").decodeHatchConnectorsList(
         a.value,
       );
-      if (l == null) throw O("malformed_settings_catalog", a.value);
-      if ((B(t, n, l), i.status === "rejected")) throw i.reason;
+      if (l == null) throw F("malformed_settings_catalog", a.value);
+      if ((O(t, n, l), i.status === "rejected")) throw i.reason;
       return o(
         "WAWebHatchConnectorsEligibility",
       ).listHatchPermissionsConnectors(
@@ -173,7 +173,7 @@ __d(
       );
     }
     async function R(e, t) {
-      var n = await P(
+      var n = await $(
           function (t) {
             return t.connectorPermissions(e, { timeoutMs: c });
           },
@@ -183,12 +183,12 @@ __d(
         r = o(
           "WAWebHatchConnectorPermissionsDecoder",
         ).decodeHatchConnectorPermissions(n);
-      if (r == null) throw O("malformed_permissions", n);
+      if (r == null) throw F("malformed_permissions", n);
       return r;
     }
     async function L(e, t, n) {
-      var a = await A("connector", n),
-        i = await M(a, function (t) {
+      var a = await w("connector", n),
+        i = await N(a, function (t) {
           return t.connector(e.id, {
             responseShape: "flat-or-envelope",
             timeoutMs: c,
@@ -201,16 +201,16 @@ __d(
         : babelHelpers.extends(
             { kind: "loaded" },
             o("WAWebHatchConnectorFileDecoder").decodeHatchConnectorFile(
-              w(i, "connector"),
+              M(i, "connector"),
               e.filePath,
               t,
             ),
           );
     }
     async function E(e, t) {
-      var n = await A("connect_info", t),
-        r = await D(n),
-        a = await N(
+      var n = await w("connect_info", t),
+        r = await T(n),
+        a = await P(
           n,
           function (t) {
             return t.connectorConnectInfo(e, r, { timeoutMs: c });
@@ -218,14 +218,14 @@ __d(
           "connect_info",
         ),
         i = o("WAWebHatchConnectInfoDecoder").decodeHatchConnectInfo(a);
-      if (i == null) throw O("malformed_connect_info", null);
-      return babelHelpers.extends({}, i, { action: q(i.action) });
+      if (i == null) throw F("malformed_connect_info", null);
+      return babelHelpers.extends({}, i, { action: W(i.action) });
     }
     async function k(e, t) {
       return (await E(e, t)).action;
     }
     async function I(e, t) {
-      var n = await P(
+      var n = await $(
           function (t) {
             return t.foaAccounts(e, { timeoutMs: c });
           },
@@ -233,21 +233,12 @@ __d(
           t,
         ),
         r = o("WAWebHatchFoaAccountsDecoder").decodeHatchFoaAccounts(n, e);
-      if (r == null) throw O("malformed_foa_accounts", null);
+      if (r == null) throw F("malformed_foa_accounts", null);
       return r;
     }
     async function T(e) {
-      var t;
       try {
-        t = await A("chats", e);
-      } catch (e) {
-        return $(e);
-      }
-      return D(t);
-    }
-    async function D(e) {
-      try {
-        var t = await N(
+        var t = await P(
             e,
             function (e) {
               return e.chats({ timeoutMs: d });
@@ -258,14 +249,14 @@ __d(
             t,
             "whatsapp",
           );
-        if (n == null) throw O("malformed_chats", null);
+        if (n == null) throw F("malformed_chats", null);
         return n.chatId;
       } catch (e) {
-        return $(e);
+        return x(e);
       }
     }
-    async function x(e, t) {
-      var n = await P(
+    async function D(e, t) {
+      var n = await $(
           function (t) {
             return t.connectorAccounts(e, { timeoutMs: c });
           },
@@ -275,10 +266,10 @@ __d(
         r = o(
           "WAWebHatchConnectorAccountsDecoder",
         ).decodeHatchConnectorAccounts(n);
-      if (r == null) throw O("malformed_accounts", null);
+      if (r == null) throw F("malformed_accounts", null);
       return r;
     }
-    function $(t) {
+    function x(t) {
       if (t instanceof o("WAAbortError").AbortError) throw t;
       return (
         o("WALogger")
@@ -292,29 +283,29 @@ __d(
         null
       );
     }
+    async function $(e, t, n) {
+      return P(await w(t, n), e, t);
+    }
     async function P(e, t, n) {
-      return N(await A(t, n), e, t);
+      return M(await N(e, t), n);
     }
-    async function N(e, t, n) {
-      return w(await M(e, t), n);
-    }
-    async function M(e, t) {
+    async function N(e, t) {
       r("WAWebODS").incr("web.hatch.connectors.vm_read.attempt");
       var n = await t(e);
       return n.kind === "Failure" ? t(e) : n;
     }
-    function w(e, t) {
+    function M(e, t) {
       if (e.kind !== "Ok")
         throw (
           r("WAWebODS").incr("web.hatch.connectors.vm_read.failure"),
-          O(t + "_" + e.kind.toLowerCase(), e, F(t, e))
+          F(t + "_" + e.kind.toLowerCase(), e, A(t, e))
         );
       return (
         r("WAWebODS").incr("web.hatch.connectors.vm_read.success"),
         e.value
       );
     }
-    async function A(e, t) {
+    async function w(e, t) {
       var n,
         a = await o("WAWebHatchVmConnection").connectHatchVmApiWithResult(
           t != null ? t : new AbortController().signal,
@@ -324,7 +315,7 @@ __d(
       if (a.kind === "ready") return a.api;
       throw (
         r("WAWebODS").incr("web.hatch.connectors.vm_read.no_session"),
-        O(
+        F(
           e + "_no_session",
           a,
           "call=" +
@@ -336,7 +327,7 @@ __d(
         )
       );
     }
-    function F(e, t) {
+    function A(e, t) {
       if (t.kind === "Failure") {
         var n;
         return (
@@ -356,7 +347,7 @@ __d(
             : "unknown";
       return "call=" + e + " status=" + i + " code=" + a;
     }
-    function O(e, t, n) {
+    function F(e, t, n) {
       var a =
         n == null
           ? o("WALogger").WARN(
@@ -385,10 +376,10 @@ __d(
         r("err")("hatch connectors read failed: %s", e)
       );
     }
-    function B(e, t, n) {
-      e === f && t === W() && r("WAWebHatchConnectorsSnapshot").replace(n);
+    function O(e, t, n) {
+      e === f && t === B() && r("WAWebHatchConnectorsSnapshot").replace(n);
     }
-    function W() {
+    function B() {
       var e, t;
       return (e =
         (t = r("WAWebHatchLinkedStatusManager").getLinkedStatus()) == null
@@ -397,7 +388,7 @@ __d(
         ? e
         : null;
     }
-    function q(e) {
+    function W(e) {
       if (e.kind === "unsupported") return e;
       var t = o("WAWebHatchApiKeyGating").getHatchDeclaredConnectActions();
       return o("WAWebHatchGating").getHatchSupportedConnectActions().length ===
@@ -416,9 +407,8 @@ __d(
       (l.requestHatchConnectInfo = E),
       (l.requestHatchConnectAction = k),
       (l.requestHatchFoaAccounts = I),
-      (l.requestHatchWhatsAppSessionId = T),
-      (l.readHatchWhatsAppSessionId = D),
-      (l.requestHatchConnectorAccounts = x));
+      (l.readHatchWhatsAppSessionId = T),
+      (l.requestHatchConnectorAccounts = D));
   },
   98,
 );
